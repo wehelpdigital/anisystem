@@ -215,6 +215,15 @@
         .qa-panel.is-grid .qa-tile .tl-lock { position: absolute; top: 3.4rem; left: calc(50% + .95rem); margin: 0; transform: scale(.85); }
         .qa-panel.is-grid .qa-tile .qa-trash-n, .qa-panel.is-grid .qa-tile .qa-lots-old { margin-left: .25rem; }
         @media (hover: hover) { .qa-panel.is-grid .qa-tile:hover { transform: translateY(-2px); } }
+        /* A phone (2026-11-29, the owner: "make the icon in mobile for each feature bigger"): three to a row leaves
+           room for a plate a third larger, so the icon is what the eye finds first, like a phone's home screen. */
+        @media (max-width: 559.98px) {
+            .qa-panel.is-grid .qa-tile { min-height: 8rem; gap: .5rem; }
+            .qa-panel.is-grid .qa-tile .qa-ico { width: 3.75rem; height: 3.75rem; border-radius: 1.1rem; }
+            .qa-panel.is-grid .qa-tile .qa-ico img { width: 2.4rem !important; height: 2.4rem !important; }
+            .qa-panel.is-grid .qa-tile .qa-ico svg { width: 2rem; height: 2rem; }
+            .qa-panel.is-grid .qa-tile .tl-lock { top: 4.2rem; left: calc(50% + 1.35rem); }
+        }
 </style>
 @endpush
 @endonce
