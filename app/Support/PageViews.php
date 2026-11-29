@@ -156,11 +156,19 @@ final class PageViews
         return $n + DB::table(self::TABLE)->where('viewedAt', '<', now()->subDays(400))->delete();
     }
 
+    /**
+     * The live site's own address (anee.io). A local copy shares the live database, and its clicks are ours; the
+     * Laravel Cloud address serves the same pages to crawlers that run scripts (2026-11-29). Neither is a visitor.
+     */
+    public static function liveSite(Request $request): bool
+    {
+        return in_array(strtolower($request->getHost()), array_map('strtolower', (array) config('services.analytics.hosts')), true);
+    }
+
     /** Whether this person's pages are counted at all. */
     public static function countsFor(Request $request, ?User $user, string $path): bool
     {
-        // The live site only: a local copy shares the live database, and its clicks are ours, not a visitor's.
-        if (! in_array(strtolower($request->getHost()), array_map('strtolower', (array) config('services.analytics.hosts')), true)) {
+        if (! self::liveSite($request)) {
             return false;
         }
         $first = strtolower((string) explode('/', ltrim($path, '/'))[0]);

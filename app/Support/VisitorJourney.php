@@ -169,7 +169,7 @@ final class VisitorJourney
         try {
             $vid = self::vid($request);
             $held = $vid ? self::pending($request, $vid) : null;
-            if ($held && ! $request->cookie(self::ROBOT) && self::isPerson($request)) {
+            if ($held && ! $request->cookie(self::ROBOT) && self::isPerson($request) && PageViews::liveSite($request)) {
                 app()->terminating(fn () => self::flush($held));
             }
         } catch (\Throwable $e) {
@@ -368,7 +368,7 @@ final class VisitorJourney
     /** Whether this answer is a person's own page view worth a step. */
     private static function counts(Request $request, Response $response): bool
     {
-        if (! self::isPageView($request, $response)) {
+        if (! self::isPageView($request, $response) || ! PageViews::liveSite($request)) {
             return false;
         }
         $first = strtolower((string) explode('/', ltrim($request->path(), '/'))[0]);
