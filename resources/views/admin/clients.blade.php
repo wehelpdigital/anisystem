@@ -253,7 +253,7 @@
         else if (doLast.ts - r.ts > 1800) head = '<li class="pt-1.5"><span class="block border-t border-dashed border-gray-200 dark:border-gray-700"></span></li>';
         doLast = r;
         const tag = DO_SAY[r.t] ? ` <span class="text-[10px] font-extrabold uppercase tracking-wider" style="color:${DO_DOT[r.t]}">${DO_SAY[r.t]}</span>` : '';
-        const sub = [r.sub, r.path, r.detail, r.before ? 'before signing up' : ''].filter(Boolean).map(esc).join(' · ');
+        const sub = [r.sub, r.path, r.detail, r.before ? 'before signing up' : '', r.rec ? 'from their records' : ''].filter(Boolean).map(esc).join(' · ');
         return head + `<li class="flex gap-2 items-baseline ${r.before ? 'opacity-60' : ''}">
             <span class="shrink-0 w-14 text-[11px] text-gray-400">${esc(r.time)}</span>
             <span class="shrink-0 w-2 h-2 rounded-full" style="background:${DO_DOT[r.t] || DO_DOT.view};transform:translateY(-.05rem)" aria-hidden="true"></span>
@@ -268,18 +268,40 @@
         doLast = null;
         const chip = (t, cls = 'badge-gray') => `<span class="badge ${cls}">${esc(t)}</span>`;
         const group = (title, list, cls) => list && list.length ? `<div><p class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 mb-1">${title}</p><div class="flex flex-wrap gap-1.5">${list.map((x) => `<span class="badge ${cls}">${esc(x.label)} · ${x.n}</span>`).join(' ')}</div></div>` : '';
+        // On their account, all time (UserActions::records, 2026-11-29): the seasons, lots and tasks themselves, so a
+        // season made before the counting began is never "0 things done".
+        const rec = p.records || {};
+        const cnt = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+        const recBlock = rec.ready ? `<div>
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 mb-1">On their account</p>
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                    ${chip(cnt(rec.seasons, 'season', 'seasons'), rec.seasons ? 'badge-green' : 'badge-gray')}
+                    ${chip(cnt(rec.seasonLots, 'lot in a season', 'lots in seasons'), rec.seasonLots ? 'badge-green' : 'badge-gray')}
+                    ${chip(cnt(rec.tasks, 'task', 'tasks') + (rec.tasks ? ', ' + rec.tasksDone + ' done' : ''), rec.tasks ? 'badge-green' : 'badge-gray')}
+                    ${rec.farmLots ? chip(cnt(rec.farmLots, 'farm lot', 'farm lots'), 'badge-green') : ''}
+                    ${rec.notes ? chip(cnt(rec.notes, 'note', 'notes'), 'badge-green') : ''}
+                    ${rec.workers ? chip(cnt(rec.workers, 'worker', 'workers'), 'badge-green') : ''}
+                    ${chip(rec.anee ? 'Used Anee ' + cnt(rec.anee, 'time', 'times') : 'Never used Anee', rec.anee ? 'badge-green' : 'badge-gray')}
+                    ${chip(rec.paid ? 'Paid' : 'Not paid yet', rec.paid ? 'badge-green' : 'badge-gray')}
+                </div>
+                ${(rec.list || []).map((x) => `<p class="text-xs text-gray-600 dark:text-gray-300 mt-1.5"><b class="text-gray-900">${esc(x.title)}</b> · made ${esc(x.made)} · ${x.lots ? cnt(x.lots, 'lot', 'lots') : 'no lots yet'} · ${x.tasks ? cnt(x.tasks, 'task', 'tasks') + ', ' + x.done + ' done' : 'no tasks yet'}</p>`).join('')}
+            </div>` : '';
+        const deeds = p.ready ? p.did + p.opened + p.locked + p.refused + p.failed : 0;
         const body = tl.rows.length
             ? `<ol class="space-y-1.5 border-l-2 border-gray-100 dark:border-gray-700 pl-2.5" id="ceDoList">${tl.rows.map(doLine).join('')}</ol>
                ${tl.next ? `<button type="button" class="btn btn-white btn-sm w-full" id="ceDoMore" data-offset="${tl.next}">Show older</button>` : ''}`
             : '<p class="text-xs text-gray-400">Nothing on record yet. Pages are kept from Nov 23, 2026, and what they do from Nov 26.</p>';
         return `<p class="font-bold text-sm text-gray-900">What they do</p>
-            ${p.ready ? `<div class="flex flex-wrap gap-1.5 text-xs">
+            ${recBlock}
+            ${p.ready ? `<p class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 -mb-1">Taps and saves, counted from ${esc(p.countedFrom || 'Nov 26')}</p>
+            ${deeds ? '' : `<p class="text-xs text-gray-400">Nothing saved or tapped since ${esc(p.countedFrom || 'Nov 26')}.</p>`}
+            ${deeds ? `<div class="flex flex-wrap gap-1.5 text-xs">
                 ${chip(p.did + ' thing' + (p.did === 1 ? '' : 's') + ' done', p.did ? 'badge-green' : 'badge-gray')}
                 ${p.lastDid ? chip('last ' + p.lastDid) : ''}
                 ${p.opened ? chip(p.opened + ' window' + (p.opened === 1 ? '' : 's') + ' opened', 'badge-blue') : ''}
                 ${p.locked ? chip(p.locked + ' locked door' + (p.locked === 1 ? '' : 's'), 'badge-yellow') : ''}
                 ${p.refused + p.failed ? chip((p.refused + p.failed) + ' stuck', 'badge-red') : ''}
-            </div>
+            </div>` : ''}
             ${group('Does most', p.top, 'badge-green')}
             ${group('Wanted, but locked', p.locks, 'badge-yellow')}
             ${group('Got stuck on', p.stuck, 'badge-red')}` : ''}

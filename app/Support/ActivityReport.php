@@ -172,6 +172,8 @@ final class ActivityReport
             'team' => $withTeam,
             'leftOut' => count($out),
             'since' => $since->format('M j, Y'),
+            // The deeds began to be counted after this period began: the page says so beside every deed count.
+            'countedFrom' => $since->lt(Carbon::parse(UserActions::SINCE)) ? Carbon::parse(UserActions::SINCE)->format('M j') : null,
             'asOf' => now()->format('g:i A'),
             'totals' => [
                 'people' => count($ids),
@@ -233,12 +235,12 @@ final class ActivityReport
             + $set(DB::table('anisystem_ai_credit_purchases')->whereIn('userId', $ids)->whereNotNull('grantedAt')->pluck('userId'))
             + $set(DB::table('as_orders')->whereIn('userId', $ids)->where('status', 'approved')->pluck('userId'));
 
-        $did = [
+        $tests = [
             'Signed up' => fn ($u) => true,
             'Confirmed their email' => fn ($u) => ! empty($u->emailVerifiedAt) && $u->status !== 'pending',
             'Came into the app' => fn ($u) => in_array((int) $u->id, array_map('intval', $owner), true) || (int) ($viewDays[$u->id]->app ?? 0) > 0
                 || isset($actDays[$u->id]) || ($u->lastSeenAt && strtotime($u->lastSeenAt) - strtotime($u->created_at) > 120),
-            'Started a season' => fn ($u) => in_array($u->id, array_map('intval', $owner), true),
+            'Started a season' => fn ($u) => in_array((int) $u->id, array_map('intval', $owner), true),
             'Added a lot' => fn ($u) => isset($lots[$u->id]),
             'Added a task' => fn ($u) => isset($tasks[$u->id]),
             'Came back another day' => fn ($u) => max((int) ($viewDays[$u->id]->d ?? 0), (int) ($actDays[$u->id]->d ?? 0)) > 1
@@ -246,26 +248,30 @@ final class ActivityReport
             'Used Anee' => fn ($u) => isset($anee[$u->id]),
             'Paid' => fn ($u) => isset($paid[$u->id]),
         ];
+        // A true funnel (2026-11-29, the owner: "make the data clear"): each step counts only the people who did every
+        // step before it, so a number never grows down the list, and it names who did it and who stopped before it.
         $list = [];
         $prev = null;
-        foreach ($did as $label => $test) {
-            $yes = [];
-            foreach ($users as $u) {
-                if ($test($u)) {
-                    $yes[] = (int) $u->id;
-                }
-            }
+        foreach (['Signed up', 'Confirmed their email', 'Came into the app', 'Started a season', 'Added a lot', 'Added a task'] as $label) {
+            $pool = $prev ?? array_map('intval', $users->keys()->all());
+            $yes = array_values(array_filter($pool, fn ($id) => (bool) $tests[$label]($users[$id])));
             $list[] = [
                 'label' => $label,
                 'n' => count($yes),
                 'share' => round(count($yes) / max(1, count($users)) * 100),
-                // Did the step before, not this one: the people this step lost.
+                'did' => $who($yes),
                 'lost' => $prev === null ? [] : $who(array_values(array_diff($prev, $yes))),
             ];
             $prev = $yes;
         }
+        // Not in any order: whoever did it, from everyone who signed up.
+        $also = [];
+        foreach (['Came back another day', 'Used Anee', 'Paid'] as $label) {
+            $yes = array_values(array_filter(array_map('intval', $users->keys()->all()), fn ($id) => (bool) $tests[$label]($users[$id])));
+            $also[] = ['label' => $label, 'n' => count($yes), 'share' => round(count($yes) / max(1, count($users)) * 100), 'did' => $who($yes)];
+        }
 
-        return ['total' => count($users), 'list' => $list];
+        return ['total' => count($users), 'list' => $list, 'also' => $also];
     }
 
     /** Whether the deeds are being kept yet (asked of the table itself: the schema list misses a temporary one). */

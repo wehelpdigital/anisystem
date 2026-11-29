@@ -45,6 +45,11 @@
         background: var(--color-brand-50); color: var(--color-brand-700); }
     .av-step .av-track { grid-column: 2 / -1; }
     .av-lost { grid-column: 2 / -1; font-size: .72rem; color: var(--color-gray-500); }
+    .av-lost b { font-weight: 800; }
+    .av-lost .is-ok { color: #2d5016; } .av-lost .is-no { color: #9a3412; }
+    html.dark .av-lost .is-ok { color: #c9e0ad; } html.dark .av-lost .is-no { color: #fdba74; }
+    .av-also { margin-top: .9rem; padding-top: .7rem; border-top: 1px dashed var(--color-gray-200); }
+    .av-step.is-also .av-step-i { background: var(--color-gray-100); color: var(--color-gray-600); }
 
     /* The newest lines: a dot that says what kind, the person, the deed. */
     .av-feed li { display: flex; gap: .55rem; align-items: baseline; padding: .4rem 0; border-bottom: 1px solid var(--color-gray-100); font-size: .8rem; }
@@ -127,22 +132,31 @@
         const t = d.totals;
         const stepsCard = d.steps.total ? `
             <div class="card p-4 mt-3">
-                <div class="av-h"><p>How far new accounts got</p><p class="av-note">${people(d.steps.total)} signed up since ${esc(d.since)} · under each step, who stopped before it</p></div>
+                <div class="av-h"><p>How far new accounts got</p><p class="av-note">${people(d.steps.total)} signed up since ${esc(d.since)} · each step counts only people who did every step before it · read from their accounts, so it goes back before the counting began</p></div>
                 ${d.steps.list.map((s, i) => `
                     <div class="av-step">
                         <span class="av-step-i">${i + 1}</span>
                         <span class="av-name">${esc(s.label)}</span>
                         <span class="av-num"><b>${s.n}</b> of ${d.steps.total} · ${s.share}%</span>
                         <span class="av-track" aria-hidden="true"><span class="av-fill" data-w="${Math.max(2, s.share)}%"></span></span>
-                        ${s.lost.length ? `<span class="av-lost">Stopped before this: ${who(s.lost)}</span>` : ''}
+                        ${i > 0 && s.did && s.did.length ? `<span class="av-lost"><b class="is-ok">Did it:</b> ${who(s.did)}</span>` : ''}
+                        ${s.lost.length ? `<span class="av-lost"><b class="is-no">Did the step before, not this:</b> ${who(s.lost)}</span>` : ''}
                     </div>`).join('')}
+                ${(d.steps.also || []).length ? `<div class="av-also"><p class="av-note">Also, in any order</p>${d.steps.also.map((s) => `
+                    <div class="av-step is-also">
+                        <span class="av-step-i">+</span>
+                        <span class="av-name">${esc(s.label)}</span>
+                        <span class="av-num"><b>${s.n}</b> of ${d.steps.total} · ${s.share}%</span>
+                        <span class="av-track" aria-hidden="true"><span class="av-fill" data-w="${Math.max(2, s.share)}%"></span></span>
+                        ${s.did.length ? `<span class="av-lost"><b class="is-ok">Did it:</b> ${who(s.did)}</span>` : ''}
+                    </div>`).join('')}</div>` : ''}
             </div>` : `<div class="card p-4 mt-3"><p class="av-empty">Nobody signed up in this period.</p></div>`;
 
         $id('avBody').innerHTML = `
             ${d.ready ? '' : `<div class="card p-4 mb-3"><p class="text-sm font-bold text-gray-900">Counting starts with the next update</p><p class="av-note mt-1">Pages and first steps are shown now. What people do and what stops them is kept from Nov 26, 2026.</p></div>`}
             <div class="ad-stats ad-rise">
                 <div class="card ad-stat"><b>${t.people.toLocaleString()}</b><span>Members active</span><small>${plural(t.visits, 'visit')} · usually ${esc(mins(t.median))}</small></div>
-                <div class="card ad-stat"><b>${t.doers.toLocaleString()}</b><span>Did something</span><small>${plural(t.did, 'thing')} done</small></div>
+                <div class="card ad-stat"><b>${t.doers.toLocaleString()}</b><span>Did something</span><small>${plural(t.did, 'thing')} done${d.countedFrom ? ' · counted from ' + esc(d.countedFrom) : ''}</small></div>
                 <div class="card ad-stat"><b>${t.lockedPeople.toLocaleString()}</b><span>Tapped a locked door</span></div>
                 <div class="card ad-stat"><b>${t.stuckPeople.toLocaleString()}</b><span>Got stuck</span><small>${plural(t.stuck, 'time')} the app said no or broke</small></div>
             </div>
@@ -150,8 +164,8 @@
             ${stepsCard}
 
             <div class="card p-4 mt-3">
-                <div class="av-h"><p>What they tried to do</p><p class="av-note">Every save, add and ask, by people · the orange tag is how often it did not go through</p></div>
-                ${rows(d.tried, 'Nothing done in this period yet.', (x) => `
+                <div class="av-h"><p>What they tried to do</p><p class="av-note">Every save, add and ask, by people · the orange tag is how often it did not go through${d.countedFrom ? ' · counted from ' + esc(d.countedFrom) : ''}</p></div>
+                ${rows(d.tried, d.countedFrom ? 'Nothing done since ' + d.countedFrom + '. What new accounts did before that is in How far new accounts got.' : 'Nothing done in this period yet.', (x) => `
                     <div class="av-row">
                         <div class="av-top">
                             <span class="av-t">${esc(x.label)} ${x.no ? `<span class="av-tag is-no">${x.no} not through</span>` : ''}</span>

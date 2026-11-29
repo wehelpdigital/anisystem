@@ -32,6 +32,9 @@ final class UserActions
 {
     public const TABLE = 'as_user_actions';
 
+    /** Deeds are counted from this moment (the update that began it); before it, the account's records tell. */
+    public const SINCE = '2026-11-26 13:00:00';
+
     public const KINDS = ['did', 'refused', 'locked', 'opened', 'failed'];
 
     /** What the page may send. */
@@ -429,20 +432,26 @@ final class UserActions
     public static function timeline(int $userId, int $offset = 0, int $limit = 40): array
     {
         $offset = max(0, $offset);
+        $take = $offset + $limit + 1;
         try {
             $rows = DB::select(
                 'SELECT * FROM ('
                 . " (SELECT 'view' t, id, viewedAt at, title label, area, topic, path, query, NULL status, NULL detail, NULL name FROM " . PageViews::TABLE . ' WHERE userId = ?)'
                 . " UNION ALL (SELECT kind t, id, createdAt at, label, area, NULL topic, path, NULL query, status, detail, name FROM " . self::TABLE . ' WHERE userId = ?)'
-                . ') x ORDER BY at DESC, id DESC LIMIT ? OFFSET ?',
-                [$userId, $userId, $limit + 1, $offset]
+                . ') x ORDER BY at DESC, id DESC LIMIT ?',
+                [$userId, $userId, $take]
             );
         } catch (\Throwable $e) {
             // Before the table exists: the pages alone.
-            $rows = DB::table(PageViews::TABLE)->where('userId', $userId)->orderByDesc('viewedAt')->orderByDesc('id')->offset($offset)->limit($limit + 1)
+            $rows = DB::table(PageViews::TABLE)->where('userId', $userId)->orderByDesc('viewedAt')->orderByDesc('id')->limit($take)
                 ->get(['id', 'viewedAt as at', 'title as label', 'area', 'topic', 'path', 'query'])
                 ->map(fn ($r) => (object) ((array) $r + ['t' => 'view', 'status' => null, 'detail' => null, 'name' => null]))->all();
         }
+        // Before the deeds were counted, the records say what was done (2026-11-29, the owner: the Activity page named
+        // someone who made a season while their sheet said 0 things done).
+        $rows = array_merge($rows, self::recordEvents($userId, $take));
+        usort($rows, fn ($a, $b) => [strtotime((string) $b->at), $b->id] <=> [strtotime((string) $a->at), $a->id]);
+        $rows = array_slice($rows, $offset, $limit + 1);
         $more = count($rows) > $limit;
         $signed = DB::table('anisystem_users')->where('id', $userId)->value('created_at');
 
@@ -462,6 +471,7 @@ final class UserActions
                     'detail' => $r->detail,
                     'status' => $r->status !== null ? (int) $r->status : null,
                     'before' => $signed && $at->lt(Carbon::parse($signed)),
+                    'rec' => ! empty($r->rec),
                 ];
             }, array_slice($rows, 0, $limit)),
             'next' => $more ? $offset + $limit : null,
@@ -486,6 +496,9 @@ final class UserActions
 
         return [
             'ready' => true,
+            // What is on the account, all time, and the day the deeds below began to be counted.
+            'records' => self::records($userId),
+            'countedFrom' => Carbon::parse(self::SINCE)->format('M j'),
             'since' => $first ? Carbon::parse($first)->format('M j, Y') : null,
             'did' => $n('did'), 'refused' => $n('refused'), 'locked' => $n('locked'), 'opened' => $n('opened'), 'failed' => $n('failed'),
             'lastDid' => $lastDid ? Carbon::parse($lastDid)->diffForHumans() : null,
@@ -493,5 +506,112 @@ final class UserActions
             'locks' => $locks->map(fn ($r) => ['label' => $r->label, 'n' => (int) $r->n])->all(),
             'stuck' => $stuck->map(fn ($r) => ['label' => $r->label . ($r->detail ? ': ' . $r->detail : ''), 'n' => (int) $r->n])->all(),
         ];
+    }
+
+    /**
+     * What is on the account, read from the records themselves and for all time: seasons (with their lots and tasks),
+     * farm lots, notes, workers, Anee and payments. The deeds above start on SINCE; this does not.
+     */
+    public static function records(int $userId): array
+    {
+        try {
+            $seasons = DB::table('as_cropping_schedules')->where('anisystemUserId', $userId)->where('deleteStatus', 1)
+                ->orderByDesc('created_at')->get(['id', 'title', 'status', 'created_at']);
+            $sids = $seasons->pluck('id')->all() ?: [0];
+            $lotsBy = DB::table('as_schedule_lots')->whereIn('croppingScheduleId', $sids)->where('deleteStatus', 1)
+                ->selectRaw('croppingScheduleId s, COUNT(*) n')->groupBy('s')->pluck('n', 's');
+            $tasksBy = DB::table('as_schedule_activities')->whereIn('croppingScheduleId', $sids)->where('deleteStatus', 1)
+                ->selectRaw('croppingScheduleId s, COUNT(*) n, SUM(isDone = 1) done')->groupBy('s')->get()->keyBy('s');
+            $farmLots = DB::table('as_field_profiles')->where('userId', $userId)->where('deleteStatus', 1)->count();
+            $notes = DB::table('as_schedule_notes')->whereIn('croppingScheduleId', $sids)->where('deleteStatus', 1)->count();
+            $workers = DB::table('as_global_workers')->where('userId', $userId)->where('deleteStatus', 1)->count();
+            $anee = self::aneeUse($userId)->count();
+            $paid = DB::table('as_orders')->where('userId', $userId)->where('status', 'approved')->exists()
+                || DB::table('anisystem_subscriptions')->where('userId', $userId)->where('price', '>', 0)->exists();
+        } catch (\Throwable $e) {
+            return ['ready' => false];
+        }
+
+        return [
+            'ready' => true,
+            'seasons' => $seasons->count(),
+            'seasonLots' => (int) $lotsBy->sum(),
+            'farmLots' => $farmLots,
+            'tasks' => (int) $tasksBy->sum('n'),
+            'tasksDone' => (int) $tasksBy->sum('done'),
+            'notes' => $notes,
+            'workers' => $workers,
+            'anee' => $anee,
+            'paid' => $paid,
+            'list' => $seasons->take(6)->map(fn ($x) => [
+                'title' => (string) ($x->title ?: 'A season'),
+                'made' => Carbon::parse($x->created_at)->format('M j, Y'),
+                'lots' => (int) ($lotsBy[$x->id] ?? 0),
+                'tasks' => (int) ($tasksBy[$x->id]->n ?? 0),
+                'done' => (int) ($tasksBy[$x->id]->done ?? 0),
+            ])->values()->all(),
+        ];
+    }
+
+    /**
+     * The timeline's lines from before SINCE, read from the records: a season made, lots and tasks added (tasks by the
+     * day), farm lots, notes, workers, Anee by the day, payments. After SINCE the deeds say it, so nothing shows twice.
+     */
+    private static function recordEvents(int $userId, int $take): array
+    {
+        $ev = [];
+        $add = function ($at, string $label, ?string $sub) use (&$ev) {
+            if ($at && strtotime((string) $at) < strtotime(self::SINCE)) {
+                $ev[] = (object) ['t' => 'did', 'id' => -1 - count($ev), 'at' => (string) $at, 'label' => $label, 'area' => $sub,
+                    'topic' => null, 'path' => null, 'query' => null, 'status' => null, 'detail' => null, 'name' => null, 'rec' => true];
+            }
+        };
+        try {
+            $seasons = DB::table('as_cropping_schedules')->where('anisystemUserId', $userId)->get(['id', 'title', 'created_at', 'deleteStatus']);
+            $title = $seasons->mapWithKeys(fn ($x) => [(int) $x->id => (string) ($x->title ?: 'A season')])->all();
+            foreach ($seasons as $x) {
+                $add($x->created_at, 'Made a season', $title[(int) $x->id] . ((int) $x->deleteStatus !== 1 ? ' (deleted since)' : ''));
+            }
+            $sids = array_keys($title) ?: [0];
+            foreach (DB::table('as_schedule_lots')->whereIn('croppingScheduleId', $sids)->where('created_at', '<', self::SINCE)
+                ->orderByDesc('created_at')->limit($take)->get(['croppingScheduleId', 'lotName', 'created_at']) as $l) {
+                $add($l->created_at, 'Added a lot', ($l->lotName ?: 'A lot') . ' · ' . ($title[(int) $l->croppingScheduleId] ?? 'a season'));
+            }
+            foreach (DB::table('as_schedule_activities')->whereIn('croppingScheduleId', $sids)->where('created_at', '<', self::SINCE)
+                ->selectRaw('croppingScheduleId s, DATE(created_at) d, COUNT(*) n, MIN(created_at) at')->groupBy('s', 'd')
+                ->orderByDesc('at')->limit($take)->get() as $t) {
+                $add($t->at, (int) $t->n === 1 ? 'Added a task' : 'Added ' . $t->n . ' tasks', $title[(int) $t->s] ?? null);
+            }
+            foreach (DB::table('as_field_profiles')->where('userId', $userId)->where('created_at', '<', self::SINCE)
+                ->orderByDesc('created_at')->limit($take)->get(['name', 'created_at']) as $f) {
+                $add($f->created_at, 'Added a farm lot', $f->name ?: 'Global Lots');
+            }
+            foreach (DB::table('as_schedule_notes')->where('userId', $userId)->where('created_at', '<', self::SINCE)
+                ->orderByDesc('created_at')->limit($take)->get(['croppingScheduleId', 'created_at']) as $n) {
+                $add($n->created_at, 'Wrote a note', $title[(int) $n->croppingScheduleId] ?? null);
+            }
+            foreach (DB::table('as_global_workers')->where('userId', $userId)->where('created_at', '<', self::SINCE)
+                ->orderByDesc('created_at')->limit($take)->get(['created_at']) as $w) {
+                $add($w->created_at, 'Added a worker', 'Global Workers');
+            }
+            foreach (self::aneeUse($userId)->where('created_at', '<', self::SINCE)->selectRaw('DATE(created_at) d, COUNT(*) n, MIN(created_at) at')
+                ->groupBy('d')->orderByDesc('at')->limit($take)->get() as $a) {
+                $add($a->at, (int) $a->n === 1 ? 'Used Anee' : 'Used Anee ' . $a->n . ' times', 'Anee');
+            }
+            foreach (DB::table('as_orders')->where('userId', $userId)->where('status', 'approved')->where('created_at', '<', self::SINCE)
+                ->orderByDesc('created_at')->limit($take)->get(['itemName', 'created_at']) as $o) {
+                $add($o->created_at, 'Paid', $o->itemName);
+            }
+        } catch (\Throwable $e) {
+            // The records are a bonus; the deeds and pages stand alone.
+        }
+
+        return $ev;
+    }
+
+    /** Anee's work for this person (never the site's own: the news, the market notes, the page writer). */
+    private static function aneeUse(int $userId)
+    {
+        return DB::table('as_ai_usage')->where('userId', $userId)->where('kind', 'not like', 'news%')->whereNotIn('kind', ['market-news', 'page-writer']);
     }
 }
