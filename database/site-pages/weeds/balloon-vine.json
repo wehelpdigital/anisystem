@@ -13,7 +13,9 @@
     "parol parolan",
     "lubo lobohan",
     "Cardiospermum halicacabum",
-    "climbing weed in rice"
+    "climbing weed in rice",
+    "how to stop balloon vine",
+    "how to control balloon vine"
   ],
   "excerpt": "Balloon vine is a climbing broadleaf weed that grows in rainfed lowland rice fields in the Philippines. Its papery, lantern shaped fruits make it easy to recognize, but by then it may already be climbing your crop. This page shows how to spot it early and how to remove it before it covers your palay.",
   "heroImage": {
@@ -213,6 +215,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Balloon Vine with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Balloon vine is cheapest to stop before it sets seed, while the crop is young. anee.io keeps those jobs on your calendar, counted from the day you planted each lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other broadleaf weeds, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "Pull the vines before the papery balloons ripen, and keep the field edges clean where it climbs. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on broadleaf weeds at that age. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Weed the bunds and canals before the plants seed, and sow clean seed. Mark the patches in a [note with a photo](/features/notes-photos-and-voice) for next season."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -227,6 +268,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I get rid of balloon vine (alalayon)?",
+          "a": "Pull the vines before the papery balloons ripen, and keep the field edges clean where it climbs. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on broadleaf weeds at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
+        },
+        {
+          "q": "Which app helps control weeds like balloon vine in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
         {
           "q": "What is balloon vine called in Tagalog?",
           "a": "Many farmers call it parol parolan or lubo lobohan, names that point to its lantern or balloon shaped fruit. In other areas you may hear alalayon, bangkolon, paltu paltukan, parya aso or paspalya. Whatever you call it, the papery fruit and the climbing stems make it easy to know in the field."

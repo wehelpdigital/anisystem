@@ -13,7 +13,9 @@
     "Fimbristylis miliacea",
     "bungot bungot",
     "buntot pusa",
-    "sedge weed in rice"
+    "sedge weed in rice",
+    "how to stop globe fringerush",
+    "how to control globe fringerush"
   ],
   "excerpt": "Globe fringerush, or Fimbristylis miliacea, is a sedge weed of irrigated and rainfed lowland rice fields in the Philippines. Farmers know it as bungot bungot, gumi, siraw siraw and other names. A single plant can make a huge number of seeds. This page shows how to spot it and how to control it before it sets seed.",
   "heroImage": {
@@ -214,6 +216,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Globe Fringerush with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop globe fringerush, start before planting and hit it while it is small. Never let it seed. It is a perennial and comes back from its roots, so one weeding is rarely enough. anee.io, the farm app we built on our own farms in the Philippines, dates each of those jobs from your planting day."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other sedges, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "Keep water on the field early and level it well. Pull the tufts before the round brown heads drop their seed. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on sedges at that age. Of these, 6 name globe fringerush on Philippine labels for palay. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Pull the plants that slip past before they seed, and keep the bunds clean. Record each patch in a [note with a photo](/features/notes-photos-and-voice)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -228,6 +269,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I get rid of globe fringerush (bungot bungot)?",
+          "a": "Keep water on the field early and level it well. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on sedges at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
+        },
+        {
+          "q": "Which app helps control weeds like globe fringerush in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
         {
           "q": "What do farmers call globe fringerush in Tagalog and other local languages?",
           "a": "It has many local names. Farmers call it bungot bungot, buntot pusa, gumi, siraw siraw, sirisibayas or sumpana balik. Its scientific name is Fimbristylis miliacea. Forked fimbry shares some of these names, so check the spikelets. This weed has many small, round spikelets, while forked fimbry has fewer and bigger ones."

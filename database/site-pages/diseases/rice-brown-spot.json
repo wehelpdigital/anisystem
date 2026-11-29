@@ -15,7 +15,9 @@
     "brown leaf spot",
     "Bipolaris oryzae",
     "pecky rice",
-    "brown spot disease in palay"
+    "brown spot disease in palay",
+    "how to stop rice brown spot",
+    "how to control rice brown spot"
   ],
   "excerpt": "Rice brown spot is a fungus that covers palay leaves with round brown spots and leaves the grain stained and light. It follows hungry, dry soil and infected seed. A survey of 53 provinces now counts it among the top pests of Philippine rice. Much of the control starts with the seed and the soil.",
   "heroImage": {
@@ -215,6 +217,49 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Rice Brown Spot with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Rice brown spot is easier to prevent than to cure. A spray works best before the fungus spreads. anee.io, the farm app we built on our own farms in the Philippines, puts each step on your phone. It works for every lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick palay and what you see. The finder shows rice brown spot with photos and signs. Look for this: small, circular, dark brown to purple brown spots on the leaves from tillering on. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Rain, dew and wind spread the fungus. The [farm weather forecast](/features/farm-weather-forecast) shows rain for your lot six days ahead. [Satellite Weather](/features/satellite-weather) shows the storms coming, so you protect the crop before a wet spell."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "In [Variety Ranking](/features/variety-research), Anee compares the newest varieties of your crop for your field. Yield, maturity and resistance sit side by side."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "Too much nitrogen feeds many leaf diseases. [NPK Plus](/features/npk-plus-calculator) adds up every nutrient in your plan against the usual rate. An overdose shows before you buy."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 5 active ingredients on Philippine labels for rice brown spot on palay. They come best first, each with its FRAC group. The first three are tebuconazole plus trifloxystrobin, mancozeb and propineb. Change groups between sprays so the fungus cannot learn to survive one. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Use clean seed, or treat your own seed in hot water at 53 to 54 degrees Celsius for 10 to 12 minutes, after an 8 hour cold soak. Test the soil and give what it lacks, above all potash, and silicon on poor soils. Mark the sick patches in a [note with a photo](/features/notes-photos-and-voice), so next season starts where this one ended."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -229,6 +274,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop rice brown spot?",
+          "a": "Use clean seed, or treat your own seed in hot water at 53 to 54 degrees Celsius for 10 to 12 minutes, after an 8 hour cold soak. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. The finder lists the 5 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control rice brown spot in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names rice brown spot, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What causes rice brown spot?",
           "a": "The fungus Bipolaris oryzae. It spreads through infected seed and through the air, and it hits hardest where the soil is poor, dry or holds toxic substances."

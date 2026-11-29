@@ -12,7 +12,9 @@
     "sheath blight",
     "sheath blight disease",
     "fungicide",
-    "armure fungicide"
+    "armure fungicide",
+    "how to stop sheath blight",
+    "how to control sheath blight"
   ],
   "excerpt": "Sheath blight is a fungal disease of rice caused by Rhizoctonia solani. It starts as greenish gray spots on the leaf sheath near the water and climbs the plant until leaves and young tillers die. It thrives in dense, heavily fertilized palay in hot, humid weather, which is why it shows up often in irrigated and rainfed fields that get a lot of nitrogen.",
   "heroImage": {
@@ -235,6 +237,49 @@
       "text": "anee.io can carry much of this for you. The [growth stages](/features/growth-stages-and-weather) view shows when each lot reaches maximum tillering, the time to drain and start checking the lower sheaths. The weekly forecast for each lot warns you of the hot, humid stretches the fungus likes. If you find odd spots, send a photo to Anee, the [smart farm technician](/features/ai-agricultural-technician), who answers in Tagalog or English. And the [farm inventory](/features/farm-inventory-and-expenses) tracks the fungicide you bought and what each spray cost."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Sheath Blight with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop sheath blight, plant a variety that resists it and feed the crop without overfeeding. Then catch the first spots early. anee.io, the farm app we built on our own farms, carries each step for every lot. It works for every lot of palay and corn."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick your crop and what you see. The finder shows sheath blight with photos and signs. Look for this: oval, gray green spots on the sheath near the water that climb the plant. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Rain, dew and wind spread the fungus. The [farm weather forecast](/features/farm-weather-forecast) shows rain for your lot six days ahead. [Satellite Weather](/features/satellite-weather) shows the storms coming, so you protect the crop before a wet spell."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "Before you buy seed, let Anee run [Variety Ranking](/features/variety-research). She lines up the newest varieties with their yield, maturity and resistance."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "A crop fed too much nitrogen catches leaf diseases more easily. Check your plan in [NPK Plus](/features/npk-plus-calculator) first. It totals every nutrient against the usual rate."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 22 active ingredients on Philippine labels for sheath blight on palay. They come best first, each with its FRAC group. The first three are azoxystrobin plus difenoconazole, difenoconazole plus propiconazole and tebuconazole plus trifloxystrobin. The sheath blight fungus has learned to survive strobilurins (group 11) where they were sprayed alone, so far outside Asia. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Use the right seeding rate and avoid close spacing, so air and light reach the base of the hills. Use a moderate nitrogen rate for the season and split it. Too much nitrogen feeds the disease. Save a [note with a photo](/features/notes-photos-and-voice) of every sick patch, lot by lot."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Spot the risky weeks before the fungus does",
       "text": "anee.io shows each lot's growth stage and the week's weather at your farm, and lets Anee read a photo of the spots on your palay.",
@@ -249,6 +294,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop sheath blight?",
+          "a": "Use the right seeding rate and avoid close spacing, so air and light reach the base of the hills. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. The finder lists the 22 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control sheath blight in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names sheath blight, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What causes sheath blight in rice?",
           "a": "The soilborne fungus Rhizoctonia solani. Dense planting, high nitrogen, heat and humidity in the canopy help it spread."

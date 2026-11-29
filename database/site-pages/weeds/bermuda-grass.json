@@ -13,7 +13,9 @@
     "Cynodon dactylon",
     "bakbaka",
     "kawad kawad",
-    "grass weed in rice fields"
+    "grass weed in rice fields",
+    "how to stop Bermuda grass",
+    "how to control Bermuda grass"
   ],
   "excerpt": "Bermuda grass is a tough, creeping perennial grass weed that spreads across rainfed lowland rice fields in the Philippines. It roots at every joint of its runners, so one plant soon covers a wide patch of bukid. This page shows how to spot it, how it hurts your harvest and how to control it.",
   "heroImage": {
@@ -214,6 +216,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Bermuda Grass in Rice Fields with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Bermuda grass is cheapest to stop before it sets seed, while the crop is young. It is a perennial and comes back from its roots, so one weeding is rarely enough. anee.io keeps those jobs on your calendar, counted from the day you planted each lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other grasses, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "It grows back from runners and buried stems: plow and dry the runners in the sun, plow once more before planting, and never carry soil with its runners into a clean field. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on grasses at that age. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Weed the bunds and canals before the plants seed, and sow clean seed. Mark the patches in a [note with a photo](/features/notes-photos-and-voice) for next season."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -228,6 +269,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I get rid of Bermuda grass (bakbaka)?",
+          "a": "It grows back from runners and buried stems: plow and dry the runners in the sun, plow once more before planting, and never carry soil with its runners into a clean field. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on grasses at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
+        },
+        {
+          "q": "Which app helps control weeds like Bermuda grass in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
         {
           "q": "What do Filipino farmers call Bermuda grass?",
           "a": "It goes by several local names. You may hear bakbaka, buku buku, galud galud or kawad kawad, depending on the province. All of these point to the same creeping weed, Cynodon dactylon. If a neighbor uses a different name, compare the runners and the finger shaped spikes so you both mean the same plant."

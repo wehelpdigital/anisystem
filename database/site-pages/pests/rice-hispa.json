@@ -14,7 +14,9 @@
     "hispa",
     "dicladispa armigera",
     "white streaks on rice leaves",
-    "rice beetle"
+    "rice beetle",
+    "how to stop rice hispa",
+    "how to control rice hispa"
   ],
   "excerpt": "Rice hispa is a small spiny beetle that scrapes the green tissue of rice leaves. The leaves show white streaks and turn papery, and heavy attacks make a field look burnt. This page shows how to spot rice hispa and how to keep it low without wasteful spraying.",
   "heroImage": {
@@ -177,6 +179,45 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Rice Hispa with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "You stop the rice hispa by finding it early and working against it in the field. No product names rice hispa on its label yet. Cultural steps and its natural enemies keep it down. Ask a technician before any spray. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick palay and the leaves. The finder shows the rice hispa with photos and signs. Look for this: white streaks run along the leaf, parallel to the midrib. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows each lot's stage on any date. Add a scouting task for the weeks the rice hispa does harm."
+        },
+        {
+          "title": "Count before you act",
+          "text": "Walk the field before the end of tillering and count beetles, grubs and freshly streaked leaves on 20 hills. A common action level is 1 to 2 adults or freshly damaged leaves per hill. Below that, young rice regrows the lost leaf, and a technician should confirm before any spray. Save each count in a [note with a photo](/features/notes-photos-and-voice), lot by lot, before you spend."
+        },
+        {
+          "title": "Know when a spray will not help",
+          "text": "Here the field work does the job. Ask Anee to plan it for your own lot before you buy anything."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Do not over fertilize. Heavily fertilized, lush fields draw the beetles. Use the recommended spacing, not closer, so the leaves stay less dense. Spare its natural enemies: small wasps attack the eggs and grubs inside the leaf, and reduviid bugs and spiders hunt the adults. Keep them as tasks on next season's calendar."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -191,6 +232,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop rice hispa?",
+          "a": "No product names rice hispa on its label yet. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. Anee helps you plan the field work for your lot."
+        },
+        {
+          "q": "Which app helps control rice hispa in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names rice hispa, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Is rice hispa common in the Philippines?",
           "a": "EPPO lists it as present in the Philippines, but gives no detail on how common it is here."

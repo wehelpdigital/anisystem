@@ -14,7 +14,9 @@
     "bud rot of coconut",
     "Phytophthora palmivora coconut",
     "coconut seedling disease",
-    "coconut spear leaf wilt"
+    "coconut spear leaf wilt",
+    "how to stop coconut bud rot",
+    "how to control coconut bud rot"
   ],
   "excerpt": "Coconut bud rot is a disease of the growing point that makes the spear leaf droop and the crown rot with a bad smell. Young palms and nursery seedlings suffer most. This guide shows you the signs and the steps that keep your palms dry and clean.",
   "heroImage": {
@@ -183,6 +185,49 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Coconut Bud Rot with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Coconut bud rot is easier to prevent than to cure. A spray works best before the water mold spreads. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of coconut."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick coconut and what you see. The finder shows coconut bud rot with photos and signs. Look for this: the spear leaf wilts or bends over, and may turn light green. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Wet, humid days feed the water mold. Check the [farm weather forecast](/features/farm-weather-forecast) and [Satellite Weather](/features/satellite-weather) before a long rain. Plan any protective spray for the dry hours before it."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "In [Variety Ranking](/features/variety-research), Anee compares the newest varieties of your crop for your field. Yield, maturity and resistance sit side by side."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "A crop fed too much nitrogen catches leaf diseases more easily. Check your plan in [NPK Plus](/features/npk-plus-calculator) first. It totals every nutrient against the usual rate."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 1 active ingredients on Philippine labels for coconut bud rot on coconut. They come best first, each with its FRAC group. The first one is fosetyl aluminium. Change groups between sprays so the water mold cannot learn to survive one. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Open drains in low, wet parts of the farm and avoid planting coconut where water stands after rain. Do not crowd the palms, and clear trash around young palms, so air moves through the crowns and they dry after rain. Mark the sick patches in a [note with a photo](/features/notes-photos-and-voice), so next season starts where this one ended."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -197,6 +242,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop coconut bud rot?",
+          "a": "Open drains in low, wet parts of the farm and avoid planting coconut where water stands after rain. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. The finder lists the 1 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control coconut bud rot in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names coconut bud rot, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Why do the youngest palms die of bud rot?",
           "a": "The fact sheet says the disease mostly affects palms under five years old. It also says wet weather and humid, badly drained plantings favor the water mold."

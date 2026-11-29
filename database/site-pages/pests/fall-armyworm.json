@@ -12,7 +12,9 @@
     "fall armyworm",
     "asian corn borer",
     "insecticide karate",
-    "cymbush"
+    "cymbush",
+    "how to stop fall armyworm",
+    "how to control fall armyworm"
   ],
   "excerpt": "The fall armyworm (Spodoptera frugiperda) is a caterpillar that chews corn from the seedling stage to the ear. The first Philippine report came in June 2019, from Piat, Cagayan. By October 2019 it had reached 83 towns and cities in 15 regions. This guide shows how to recognize it, scout your field, and combine natural enemies with the right insecticides.",
   "heroImage": {
@@ -262,6 +264,49 @@
       "text": "Both caterpillars attack the whorl, so farmers often mix them up. The [Asian corn borer](/pests/asian-corn-borer) larva is creamy to pinkish with dark spots, and it tunnels into the stalk. The FAW larva is darker, carries the upside down Y and the four dots, and feeds in the whorl without boring the stem, as the ASEAN FAW Action program notes. Name the pest first, because Trichogramma timing and labels differ between the two."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Fall Armyworm with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop the fall armyworm, catch it while still few. Act only in the weeks of harm, with a product that still works. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of corn, palay and sorghum."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and the leaves or the grains. The finder shows the fall armyworm with photos and signs. Look for this: ragged holes in the whorl and wet, sawdust like droppings. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Your [cropping calendar](/features/cropping-calendar) dates every lot from its own planting day. Put a scouting task on the weeks the fall armyworm likes to strike. The [growth stages](/features/growth-stages-and-weather) view shows when each lot gets there."
+        },
+        {
+          "title": "Count before you act",
+          "text": "Walk a W through the field each week from emergence to tasseling and check 10 plants at each of five stops. Act when more than 10 percent of plants show fresh whorl damage with live larvae, while the larvae are still small. On rice keep the usual rule: no spray in the first 30 to 40 days unless this threshold is passed. Log each count as a [note with a photo](/features/notes-photos-and-voice), so you see whether the numbers climb."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 18 active ingredients on Philippine labels for fall armyworm on corn. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are chlorantraniliprole, bacillus thuringiensis aizawai and emamectin benzoate. Fall armyworm reached Asia carrying resistance to pyrethroids, organophosphates and carbamates, and some fields in China now respond less to chlorantraniliprole."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. The Compatibility Checker tells you what can share a tank. The [Coverage Planner](/features/residual-effect-calendar) shows how many days a spray keeps working."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Plant at the same time as the farms around you, and never plant beside older corn that already carries larvae. Plow and harrow well before planting, so birds and the sun kill the pupae in the soil. Spare its natural enemies: earwigs, ants, ground beetles, spiders and birds eat the eggs and larvae. Put these jobs on next season's calendar so they happen on time."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch the pest early with anee.io",
       "text": "Put weekly scouting on your cropping calendar, log what you find with photos, and ask Anee in Tagalog or English when you are not sure what you are looking at.",
@@ -276,6 +321,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop fall armyworm?",
+          "a": "Walk a W through the field each week from emergence to tasseling and check 10 plants at each of five stops. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 18 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control fall armyworm in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names fall armyworm, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "When did fall armyworm reach the Philippines?",
           "a": "The first suspected case came from Piat, Cagayan on June 20, 2019. Scientists confirmed it by DNA barcoding, and by October 2019 it was in 15 regions."

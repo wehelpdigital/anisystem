@@ -16,7 +16,9 @@
     "Aspergillus ear rot",
     "aflatoxin in corn",
     "fumonisin in corn",
-    "moldy corn cob"
+    "moldy corn cob",
+    "how to stop corn ear rot",
+    "how to control corn ear rot"
   ],
   "excerpt": "Corn ear rot is a group of fungal diseases. They grow as pink white, greenish or powdery mold on the cob and rot the kernels. The harm goes beyond lost yield. Some of the fungi leave toxins in the grain that hurt animals and people.",
   "heroImage": {
@@ -207,6 +209,49 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Corn Ear Rot with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "You stop corn ear rot by starting clean and watching the weather that feeds it. Spray only when it pays. anee.io, the farm app we built on our own farms, carries each step for every lot. It works for every lot of corn."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick corn and what you see. The finder shows corn ear rot with photos and signs. Look for this: pinkish white, cottony or powdery growth on the cob and between kernels, the sign of Fusarium. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Rain, dew and wind spread the fungus. The [farm weather forecast](/features/farm-weather-forecast) shows rain for your lot six days ahead. [Satellite Weather](/features/satellite-weather) shows the storms coming, so you protect the crop before a wet spell."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "In [Variety Ranking](/features/variety-research), Anee compares the newest varieties of your crop for your field. Yield, maturity and resistance sit side by side."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "Too much nitrogen feeds many leaf diseases. [NPK Plus](/features/npk-plus-calculator) adds up every nutrient in your plan against the usual rate. An overdose shows before you buy."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 3 active ingredients on Philippine labels for corn ear rot on corn. They come best first, each with its FRAC group. The first three are difenoconazole plus propiconazole, azoxystrobin and captan. Change groups between sprays so the fungus cannot learn to survive one. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Control earworm and corn borer, whose holes let the ear rot fungi in. Plant tolerant hybrids with tight husks that cover the ear tip. Mark the sick patches in a [note with a photo](/features/notes-photos-and-voice), so next season starts where this one ended."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -222,16 +267,20 @@
       "type": "faq",
       "items": [
         {
+          "q": "How do I stop corn ear rot?",
+          "a": "Control earworm and corn borer, whose holes let the ear rot fungi in. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. The finder lists the 3 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control corn ear rot in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names corn ear rot, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
+        {
           "q": "Is moldy corn safe to feed to animals?",
           "a": "No. Some ear rot fungi make toxins, fumonisin from Fusarium and aflatoxin from Aspergillus, that can sicken animals and people. Throw moldy ears away."
         },
         {
           "q": "What is the difference between Fusarium and Aspergillus ear rot?",
           "a": "Fusarium makes pinkish white cottony mold and fumonisin. Aspergillus makes greenish yellow powdery mold and aflatoxin, and it likes hot, dry stress years."
-        },
-        {
-          "q": "How do I stop ear rot after harvest?",
-          "a": "Harvest when the ears are mature, dry them fast, clean the store and reject moldy ears. The Pacific Pests fact sheet says cobs should be below 18 percent moisture."
         }
       ]
     },

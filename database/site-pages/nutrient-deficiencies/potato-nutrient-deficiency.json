@@ -16,7 +16,9 @@
   "fertilizer with zinc",
   "foliar fertilizer",
   "complete fertilizer",
-  "ammonium sulfate fertilizer"
+  "ammonium sulfate fertilizer",
+  "how to fix potato nutrient deficiency",
+  "how to prevent potato nutrient deficiency"
  ],
  "excerpt": "Potato nutrient deficiency is one of the first things to check when the leaves of your patatas (potato) turn yellow, purple or burnt at the edges. On Philippine farms the usual ones are nitrogen, potassium, phosphorus, magnesium, calcium, boron, sulfur and zinc. This guide shows where each one starts, how to be sure, and the fertilizer that fixes it.",
  "heroImage": {
@@ -573,6 +575,45 @@
    "text": "A soil test is the surest check for any potato nutrient deficiency. Before you buy, ask your Municipal Agriculture Office where to send a soil sample. The DA regional soil laboratories test soil, and the result says how much of each fertilizer your patatas needs. That saves money, because extra fertilizer is money lost."
   },
   {
+   "type": "heading",
+   "level": 2,
+   "text": "How to Fix and Prevent Potato Nutrient Deficiency with anee.io",
+   "id": "stop"
+  },
+  {
+   "type": "text",
+   "text": "Most potato nutrient deficiency problems start in the soil. They repeat until the fertilizer plan changes. anee.io, the farm app we built on our own farms, helps you find the missing nutrient. Then you fix it with a product sold here and change next season's plan."
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": "Find the missing nutrient",
+     "text": "Open the [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder) and pick potato. Say where the change started and what it looks like. It ranks the likely nutrients from the 8 it knows for potato, and Anee can read a photo."
+    },
+    {
+     "title": "Check the soil and your plan",
+     "text": "Keep your soil test on the lot in [Global Lots](/features/farm-lots). Then run your fertilizer plan through [NPK Plus](/features/npk-plus-calculator). It adds up every nutrient per hectare against the usual rate for potato."
+    },
+    {
+     "title": "Buy a product that carries it",
+     "text": "The finder lists the fertilizers registered here for each nutrient, Philippine companies first. Products for the soil and sprays for the leaves sit apart."
+    },
+    {
+     "title": "Put the fix on the calendar",
+     "text": "Add each application as a task on your [cropping calendar](/features/cropping-calendar) by growth stage. The [Coverage Planner](/features/residual-effect-calendar) shows how long each fertilizer keeps working."
+    },
+    {
+     "title": "See whether it worked",
+     "text": "Photograph the same spot every week in a [note](/features/notes-photos-and-voice). Then compare this season with the last in [Compare Reports](/features/compare-reports)."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+  },
+  {
    "type": "cta",
    "title": "Find the missing nutrient in anee.io",
    "text": "Open the Nutrient Deficiency Finder, pick patatas, say where the leaves changed first and what you see, and get the fertilizers sold here that fix it.\nAnee, the smart farm technician, reads a photo of the leaf\nThe cropping calendar dates every fertilizer application of your season",
@@ -587,6 +628,14 @@
   {
    "type": "faq",
    "items": [
+    {
+     "q": "How do I fix nutrient deficiency in potato?",
+     "a": "Find the nutrient first. Where the yellowing starts, on old or young leaves, tells most of them apart. Then apply a fertilizer that carries it. In anee.io, the [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder) ranks the likely nutrients for potato and lists the fertilizers sold here. [NPK Plus](/features/npk-plus-calculator) checks the whole plan."
+    },
+    {
+     "q": "Which app helps find nutrient deficiency in potato?",
+     "a": "anee.io. Its Nutrient Deficiency Finder works from the leaves you see, and Anee reads a photo. NPK Plus totals the nutrients in your plan. The cropping calendar keeps every application on time. Libre is free, and the finders and Anee come with Libre + Anee."
+    },
     {
      "q": "Why are my patatas leaves turning yellow?",
      "a": "The most common cause is nitrogen deficiency: whole leaves, veins included, turn evenly pale yellow, starting low on the plant. If the young leaves turn yellow first instead, look at sulfur deficiency."

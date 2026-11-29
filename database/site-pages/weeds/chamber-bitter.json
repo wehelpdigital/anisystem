@@ -13,7 +13,9 @@
     "Phyllanthus urinaria",
     "apoy apoyan",
     "payog weed",
-    "broadleaf weed in rice"
+    "broadleaf weed in rice",
+    "how to stop chamber bitter",
+    "how to control chamber bitter"
   ],
   "excerpt": "Chamber bitter is a small, slender broadleaf weed with reddish stems that farmers call apoy apoyan, payog or turutalikod. It comes up in rainfed lowland rice fields, mostly on soil that is not under water. This page shows you how to spot it, how to tell it apart from its look alike, and how to control it in your palay.",
   "heroImage": {
@@ -214,6 +216,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Chamber Bitter in Rice Fields with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop chamber bitter, start before planting and hit it while it is small. Never let it seed. anee.io, the farm app we built on our own farms in the Philippines, dates each of those jobs from your planting day."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other broadleaf weeds, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "Hoe it young and mulch the rows. It ripens seed within weeks under its branches. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on broadleaf weeds at that age. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Pull the plants that slip past before they seed, and keep the bunds clean. Record each patch in a [note with a photo](/features/notes-photos-and-voice)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -229,12 +270,16 @@
       "type": "faq",
       "items": [
         {
-          "q": "What is chamber bitter called in Tagalog and other dialects?",
-          "a": "Local names vary by region. Some farmers say apoy apoyan or payog, while others use tabi, takum takum, talindanon, minuhminuh, lurulaioan, ibaiba an, sursampalok or turutalikod. Its scientific name is Phyllanthus urinaria. Because sursampalok and turutalikod also name its cousin, check for the reddish stems to be sure."
+          "q": "How do I get rid of chamber bitter (apoy apoyan)?",
+          "a": "Hoe it young and mulch the rows. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on broadleaf weeds at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
         },
         {
-          "q": "How do I get rid of this weed in my rice field?",
-          "a": "Begin with prevention. Prepare the land well and keep plants on the bunds from setting seed. Hold water in the field when rain allows. Hand weed early, while plants are still small and before the capsules ripen. If you need a herbicide, choose one by weed group and the age of your rice, and always follow the FPA registered label."
+          "q": "Which app helps control weeds like chamber bitter in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
+        {
+          "q": "What is chamber bitter called in Tagalog and other dialects?",
+          "a": "Local names vary by region. Some farmers say apoy apoyan or payog, while others use tabi, takum takum, talindanon, minuhminuh, lurulaioan, ibaiba an, sursampalok or turutalikod. Its scientific name is Phyllanthus urinaria. Because sursampalok and turutalikod also name its cousin, check for the reddish stems to be sure."
         },
         {
           "q": "How do I tell chamber bitter from niruri?",

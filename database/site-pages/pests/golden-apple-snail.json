@@ -15,7 +15,9 @@
     "pink snail eggs in rice",
     "kuhol in rice field",
     "snail damage in palay",
-    "how to kill golden snail"
+    "how to kill golden snail",
+    "how to stop golden apple snail",
+    "how to control golden apple snail"
   ],
   "excerpt": "The golden apple snail, Pomacea canaliculata, is the pink egged snail that eats newly planted palay from the base. It can wipe out a paddy in a night, so the first weeks after planting decide your stand. This page shows the signs, the damage and the steps that work.",
   "heroImage": {
@@ -212,6 +214,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Golden Apple Snail with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop the golden apple snail, catch it while still few. Act only in the weeks of harm, with a product that still works. anee.io, the farm app we built on our own farms in the Philippines, puts each step on your phone. It works for every lot of palay and water spinach."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and the seedlings or the leaves. The finder shows the golden apple snail with photos and signs. Look for this: seedlings are cut at the base and the leaves float on the water. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Your [cropping calendar](/features/cropping-calendar) dates every lot from its own planting day. Put a scouting task on the weeks the golden apple snail likes to strike. The [growth stages](/features/growth-stages-and-weather) view shows when each lot gets there."
+        },
+        {
+          "title": "Count before you act",
+          "text": "Count snails and pink egg masses in the paddy and canals before you transplant. The danger window is the first 15 days after transplanting and the first 21 days after wet seeding. Rice about 30 days old resists the snail. Pick, drain and screen first, and treat only spots where snails stay many after that, the day after transplanting. Save each count in a [note with a photo](/features/notes-photos-and-voice), lot by lot, before you spend."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 4 active ingredients on Philippine labels for golden apple snail on palay. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are niclosamide, metaldehyde and saponin (tea seed). Change groups from one spray to the next, so the snail cannot learn to survive one."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Spray on a dry day. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. Then the Compatibility Checker and the [Coverage Planner](/features/residual-effect-calendar) tell you what can share a tank and how long it protects."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Put wire or woven bamboo screens on the water inlet and outlet to keep snails and hatchlings out and to trap them. At the last harrowing, dig small canals about 25 cm wide and 5 cm deep along the edges. Snails gather there when you drain. Spare its natural enemies: herd ducks into the field after harvest until the last harrowing, and again once the rice is past the danger stage. Put these jobs on next season's calendar so they happen on time."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -226,6 +271,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop golden apple snail (kuhol)?",
+          "a": "Count snails and pink egg masses in the paddy and canals before you transplant. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 4 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control golden apple snail in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names golden apple snail, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "How long does the golden apple snail threaten my rice?",
           "a": "Plants about 30 days old can resist it. The worst damage comes in the first 10 to 15 days after transplanting and in the first 21 days after wet seeding."

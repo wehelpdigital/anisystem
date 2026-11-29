@@ -15,7 +15,9 @@
     "false smut of rice",
     "Ustilaginoidea virens",
     "smut balls in rice",
-    "false smut control"
+    "false smut control",
+    "how to stop false smut",
+    "how to control false smut"
   ],
   "excerpt": "False smut is a fungal disease of rice that turns a few grains on a panicle into velvety balls. They start orange and later turn greenish black. It is not a true smut, but it can cost grain weight and quality, mostly in humid and rainy seasons.",
   "heroImage": {
@@ -188,6 +190,49 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent False Smut with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop false smut, plant a variety that resists it and feed the crop without overfeeding. Then catch the first spots early. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick palay and what you see. The finder shows false smut with photos and signs. Look for this: A few grains on a panicle swell into balls that are over twice the size of a normal grain. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Wet, humid days feed the fungus. Check the [farm weather forecast](/features/farm-weather-forecast) and [Satellite Weather](/features/satellite-weather) before a long rain. Plan any protective spray for the dry hours before it."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "Before you buy seed, let Anee run [Variety Ranking](/features/variety-research). She lines up the newest varieties with their yield, maturity and resistance."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "Too much nitrogen feeds many leaf diseases. [NPK Plus](/features/npk-plus-calculator) adds up every nutrient in your plan against the usual rate. An overdose shows before you buy."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 2 active ingredients on Philippine labels for false smut on palay. They come best first, each with its FRAC group. The first two are propiconazole and copper fungicides. Change groups between sprays so the fungus cannot learn to survive one. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Use clean, certified seed. If unsure, treat it in hot water at 52 degrees Celsius for 10 minutes before sowing. Keep nitrogen moderate and split it. Heavy nitrogen before heading invites the fungus. Save a [note with a photo](/features/notes-photos-and-voice) of every sick patch, lot by lot."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -202,6 +247,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop false smut?",
+          "a": "Use clean, certified seed. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. The finder lists the 2 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control false smut in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names false smut, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What causes false smut in rice?",
           "a": "The fungus Ustilaginoidea virens causes it. It infects the flowers at flowering and turns single grains into balls of spores."

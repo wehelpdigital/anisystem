@@ -15,7 +15,9 @@
     "Rhizoctonia solani maize",
     "corn sheath blight",
     "banded blight of mais",
-    "sheath blight of corn"
+    "sheath blight of corn",
+    "how to stop banded leaf and sheath blight",
+    "how to control banded leaf and sheath blight"
   ],
   "excerpt": "Banded leaf and sheath blight is a fungal disease of corn that paints brown and tan bands on the lower sheaths. Then it climbs the plant. A 2016 review calls it one of the most widespread and destructive diseases of maize in Southeast Asia. So it matters for any mais grower in the Philippines.",
   "heroImage": {
@@ -209,6 +211,49 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Banded Leaf and Sheath Blight with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop banded leaf and sheath blight, plant a variety that resists it and feed the crop without overfeeding. Then catch the first spots early. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of corn."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick corn and what you see. The finder shows banded leaf and sheath blight with photos and signs. Look for this: water soaked, discolored bands and rings on the leaf sheaths, brown, tan or gray. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Rain, dew and wind spread the fungus. The [farm weather forecast](/features/farm-weather-forecast) shows rain for your lot six days ahead. [Satellite Weather](/features/satellite-weather) shows the storms coming, so you protect the crop before a wet spell."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "In [Variety Ranking](/features/variety-research), Anee compares the newest varieties of your crop for your field. Yield, maturity and resistance sit side by side."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "Too much nitrogen feeds many leaf diseases. [NPK Plus](/features/npk-plus-calculator) adds up every nutrient in your plan against the usual rate. An overdose shows before you buy."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 4 active ingredients on Philippine labels for banded leaf and sheath blight on corn. They come best first, each with its FRAC group. The first three are difenoconazole plus propiconazole, azoxystrobin and tebuconazole plus trifloxystrobin. Change groups between sprays so the fungus cannot learn to survive one. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Strip the two or three lowest leaves with their sheaths at about day 40. It slows the fungus as it climbs. Use wider spacing and avoid dense stands that hold humidity. Save a [note with a photo](/features/notes-photos-and-voice) of every sick patch, lot by lot."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -223,6 +268,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop banded leaf and sheath blight?",
+          "a": "Strip the two or three lowest leaves with their sheaths at about day 40. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. The finder lists the 4 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control banded leaf and sheath blight in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names banded leaf and sheath blight, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What is BLSB in corn?",
           "a": "It is a fungal disease of corn caused by Rhizoctonia solani. It makes brown, tan or gray bands on the sheaths and leaves, and then climbs to the ear."

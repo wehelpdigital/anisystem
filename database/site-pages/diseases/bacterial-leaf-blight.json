@@ -15,7 +15,9 @@
     "kresek",
     "bacterial blight of rice",
     "Xanthomonas oryzae",
-    "leaf blight of palay"
+    "leaf blight of palay",
+    "how to stop bacterial leaf blight",
+    "how to control bacterial leaf blight"
   ],
   "excerpt": "Bacterial leaf blight, caused by the bacterium Xanthomonas oryzae pv. oryzae, is one of the most serious diseases of rice and a top threat in the Philippines. It turns leaves yellow and straw colored from the tips down. In young plants it causes kresek, a wilt that can kill the whole plant. No spray cures it well, so prevention is the real control.",
   "heroImage": {
@@ -239,6 +241,49 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Bacterial Leaf Blight with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "You stop bacterial leaf blight by starting clean and watching the weather that feeds it. Spray only when it pays. anee.io, the farm app we built on our own farms in the Philippines, puts each step on your phone. It works for every lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick palay and what you see. The finder shows bacterial leaf blight with photos and signs. Look for this: yellow to orange stripes that start at the leaf tip or edge and move down with a wavy margin. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Wet, humid days feed the bacterium. Check the [farm weather forecast](/features/farm-weather-forecast) and [Satellite Weather](/features/satellite-weather) before a long rain. Plan any protective spray for the dry hours before it."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "Before you buy seed, let Anee run [Variety Ranking](/features/variety-research). She lines up the newest varieties with their yield, maturity and resistance."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "A crop fed too much nitrogen catches leaf diseases more easily. Check your plan in [NPK Plus](/features/npk-plus-calculator) first. It totals every nutrient against the usual rate."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 7 active ingredients on Philippine labels for bacterial leaf blight on palay. They come best first, each with its FRAC group. The first three are copper oxychloride plus copper hydroxide, copper hydroxide and bordeaux mixture. Change groups between sprays so the bacterium cannot learn to survive one. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Plant a resistant variety, and change to another resistant variety if blight starts to break through. Use clean seed from a healthy crop, and do not cut or bruise seedlings at pulling and transplanting. Mark the sick patches in a [note with a photo](/features/notes-photos-and-voice), so next season starts where this one ended."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -253,6 +298,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop bacterial leaf blight (nauga nga dahon and natala nga tanum (Cebuano))?",
+          "a": "Plant a resistant variety, and change to another resistant variety if blight starts to break through. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. The finder lists the 7 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control bacterial leaf blight in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names bacterial leaf blight, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What is kresek in rice?",
           "a": "Kresek is the seedling wilt form of bacterial leaf blight. The sick leaves go grayish green and curl up, then fade to yellow and straw color until the whole seedling dries out and dies."

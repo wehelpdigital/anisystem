@@ -13,7 +13,9 @@
     "Eleusine indica",
     "bakis bakisan",
     "paragis",
-    "grass weed in rice fields"
+    "grass weed in rice fields",
+    "how to stop goosegrass",
+    "how to control goosegrass"
   ],
   "excerpt": "Goosegrass is a tough, clumping grass weed of rainfed lowland rice fields in the Philippines. It hugs the ground in a flat tuft and sends up spikes shaped like fingers. Besides taking food from your palay, it hosts three rice diseases. This page shows how to spot it, why it matters and how to control it.",
   "heroImage": {
@@ -215,6 +217,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Goosegrass in Rice Fields with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "You stop goosegrass with a clean start and water and weeding on time. Then use the right herbicide for the age of your crop. anee.io keeps those jobs on your calendar, counted from the day you planted each lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other grasses, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "Its tough roots hold on: pull or hoe it young, mulch the rows, and switch herbicide groups, since it learns to survive one group fast. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on grasses at that age. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Pull the plants that slip past before they seed, and keep the bunds clean. Record each patch in a [note with a photo](/features/notes-photos-and-voice)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -229,6 +270,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I get rid of goosegrass (bakis bakisan)?",
+          "a": "Its tough roots hold on: pull or hoe it young, mulch the rows, and switch herbicide groups, since it learns to survive one group fast. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on grasses at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
+        },
+        {
+          "q": "Which app helps control weeds like goosegrass in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
         {
           "q": "What are the local names of goosegrass?",
           "a": "This grass has more local names than most weeds. You may hear bakis bakisan, bang angan, bikad bikad, bila bila, palagtiki, parangis, paragis, sabung sabungan or sambali. Its scientific name is Eleusine indica. Since names change from town to town, check for the whitish, flat stem base and the 3 to 6 finger spikes to be sure."

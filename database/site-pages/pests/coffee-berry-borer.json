@@ -14,7 +14,9 @@
     "Hypothenemus hampei",
     "coffee pest Philippines",
     "coffee bean borer",
-    "coffee berry damage"
+    "coffee berry damage",
+    "how to stop coffee berry borer",
+    "how to control coffee berry borer"
   ],
   "excerpt": "The coffee berry borer, Hypothenemus hampei, is a tiny black beetle that bores into coffee berries and breeds inside the bean. Even a light attack lowers the quality and the price of your coffee. This page shows how to spot it and how to break its life cycle.",
   "heroImage": {
@@ -217,6 +219,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Coffee Berry Borer with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Stopping the coffee berry borer takes three things. Know it on sight, act at the right time, and pick a control that still works. anee.io, the farm app we built on our own farms in the Philippines, puts each step on your phone. It works for every lot of coffee."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick coffee and the fruit. The finder shows the coffee berry borer with photos and signs. Look for this: A small round entry hole shows on the berry, with brown frass over it. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Your [cropping calendar](/features/cropping-calendar) dates every lot from its own planting day. Put a scouting task on the weeks the coffee berry borer likes to strike. The [growth stages](/features/growth-stages-and-weather) view shows when each lot gets there."
+        },
+        {
+          "title": "Count before you act",
+          "text": "From about 3 months after flowering, take 5 green berries from each of 20 trees across the block every 2 weeks. Act when more than 2 percent carry fresh holes and the females are still in the hole. Once they are inside the bean, a spray does little. Log each count as a [note with a photo](/features/notes-photos-and-voice), so you see whether the numbers climb."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 2 active ingredients on Philippine labels for coffee berry borer on coffee. They come best first, each with its IRAC group. It also marks the ones not advised. The first two are carbaryl and dimethoate. The berry borer once resisted endosulfan in New Caledonia after years of one product."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Spray on a dry day. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. Then the Compatibility Checker and the [Coverage Planner](/features/residual-effect-calendar) tell you what can share a tank and how long it protects."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Pick ripe berries every 2 to 3 weeks through the season, and do not leave over ripe berries on the tree. Gather fallen and black berries from the ground and destroy them. Borers wait in them for the next crop. Spare its natural enemies: spray Beauveria bassiana early in the season when females are boring in. Put these jobs on next season's calendar so they happen on time."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -231,6 +276,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop coffee berry borer?",
+          "a": "From about 3 months after flowering, take 5 green berries from each of 20 trees across the block every 2 weeks. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 2 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control coffee berry borer in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names coffee berry borer, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "How big is the coffee berry borer?",
           "a": "About 1.5 mm long and black. You need a close look to see it."

@@ -14,7 +14,9 @@
     "white backed planthopper",
     "sogatella furcifera",
     "hopperburn in rice",
-    "planthopper in rice"
+    "planthopper in rice",
+    "how to stop whitebacked planthopper",
+    "how to control whitebacked planthopper"
   ],
   "excerpt": "The whitebacked planthopper is a small sap sucking insect found at the base of rice plants. Heavy numbers cause stunting and hopperburn, where patches of plants dry out. This page shows how to spot it and how to protect the spiders and bugs that keep it in check.",
   "heroImage": {
@@ -221,6 +223,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Whitebacked Planthopper with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "The surest way to stop the whitebacked planthopper: find it early, act only when the count says so, and use a product that still works. anee.io, the farm app we built on our own farms in the Philippines, puts each step on your phone. It works for every lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick palay and the whole plant or the stems. The finder shows the whitebacked planthopper with photos and signs. Look for this: small pale brown insects with a white stripe on the back sit low on the plant. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows each lot's stage on any date. Add a scouting task for the weeks the whitebacked planthopper does harm."
+        },
+        {
+          "title": "Count before you act",
+          "text": "Count it with brown planthopper: tap 20 hills a week over the water from 30 days after transplanting. It peaks earlier, from tillering to booting. At 1 hopper per tiller or fewer do nothing. Consider a spray only near 25 hoppers per hill when hoppers outnumber spiders and mirid bugs. Log each count as a [note with a photo](/features/notes-photos-and-voice), so you see whether the numbers climb."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 3 active ingredients on Philippine labels for whitebacked planthopper on palay. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are thiamethoxam, clothianidin and dimethoate. Whitebacked planthopper in East and Southeast Asia resists fipronil (IRAC 2B), so do not lean on it."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. The Compatibility Checker tells you what can share a tank. The [Coverage Planner](/features/residual-effect-calendar) shows how many days a spray keeps working."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Plant within about three weeks of the farms around you, and grow no more than two rice crops a year. Split the nitrogen into doses. Too much nitrogen, often on hybrid rice, builds up this hopper fast. Spare its natural enemies: the mirid bug Cyrtorhinus lividipennis and Anagrus egg wasps are its main enemies. Keep them as tasks on next season's calendar."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -235,6 +280,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop whitebacked planthopper?",
+          "a": "Count it with brown planthopper: tap 20 hills a week over the water from 30 days after transplanting. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 3 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control whitebacked planthopper in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names whitebacked planthopper, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Is the whitebacked planthopper the same as the brown planthopper?",
           "a": "No. It is a different species. Its color is paler, with a white stripe on the back, but it causes similar damage and hopperburn."

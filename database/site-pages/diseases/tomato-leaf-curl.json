@@ -14,7 +14,9 @@
     "tomato leaf curl virus",
     "tomato yellow leaf curl",
     "begomovirus tomato",
-    "whitefly virus tomato"
+    "whitefly virus tomato",
+    "how to stop tomato leaf curl",
+    "how to control tomato leaf curl"
   ],
   "excerpt": "Tomato leaf curl is a virus disease that rolls and puckers tomato leaves, stunts the plant and cuts the number of fruits. There is no cure, so you protect the crop by keeping whiteflies off the seedlings and starting with healthy plants.",
   "heroImage": {
@@ -220,6 +222,45 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Tomato Leaf Curl with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "No spray cures tomato leaf curl once a plant has it. You stop it by keeping the carrier away and the field clean. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of tomato, chili and bell pepper."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick your crop and what you see. The finder shows tomato leaf curl with photos and signs. Look for this: the leaf edges curl upward and inward, and the leaflets are small and puckered. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Stop the insect that carries it",
+          "text": "The virus spreads on the whitefly. Look the carrier up in the Pest Finder and count it after planting. Pull sick plants as soon as you see them."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "In [Variety Ranking](/features/variety-research), Anee compares the newest varieties of your crop for your field. Yield, maturity and resistance sit side by side."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "Too much nitrogen feeds many leaf diseases. [NPK Plus](/features/npk-plus-calculator) adds up every nutrient in your plan against the usual rate. An overdose shows before you buy."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Raise seedlings under fine insect net, and plant only seedlings free of whiteflies and curled leaves. Plant a tolerant or resistant tomato variety where one is sold. It is the surest protection in whitefly seasons. Mark the sick patches in a [note with a photo](/features/notes-photos-and-voice), so next season starts where this one ended."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -234,6 +275,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop tomato leaf curl?",
+          "a": "No spray cures the virus. Raise seedlings under net, pull sick plants early, keep whiteflies down and plant resistant varieties. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The Pest Finder helps you watch the whitefly that carries it. Anee helps you plan the clean up for your own lot."
+        },
+        {
+          "q": "Which app helps control tomato leaf curl in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names tomato leaf curl, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Is there a cure for tomato leaf curl?",
           "a": "No. A virus cannot be cured. You protect the crop by controlling whiteflies and using healthy seedlings."

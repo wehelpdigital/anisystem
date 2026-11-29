@@ -12,7 +12,9 @@
     "anthracnose",
     "diseased in tagalog",
     "fungicide",
-    "ortiva top fungicide"
+    "ortiva top fungicide",
+    "how to stop anthracnose",
+    "how to control anthracnose"
   ],
   "excerpt": "Anthracnose is the fungal disease behind black, sunken spots on ripening mango and rotting sili pods. It also causes the twisted onion leaves known locally as kulot. Colletotrichum fungi cause it and rain spreads it. Even a mango that looks clean at harvest can break out in spots once it ripens. This guide shows you how to spot anthracnose early, cut its sources, and use a fungicide only where it pays.",
   "heroImage": {
@@ -280,6 +282,49 @@
       "text": "Anthracnose control is mostly timing: scout at flowering, protect before a wet week, and remember where the disease started last season. With anee.io, all three sit in one place.\n\nPick a date and the [growth stages and weather](/features/growth-stages-and-weather) view shows where each lot stands, from flowering to fruit set, next to the week's forecast for that lot. When you find spots, take a photo and ask [Anee, the smart farm technician](/features/ai-agricultural-technician). Anee looks at the picture, reads your schedule and weather first, and answers in Tagalog or English.\n\nYour photos and [notes](/features/notes-photos-and-voice) stay in the gallery, so next season you know which trees or which corner of the field got sick first. The [inventory](/features/farm-inventory-and-expenses) also keeps count of every fungicide you buy and what each spray used."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Anthracnose with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop anthracnose, plant a variety that resists it and feed the crop without overfeeding. Then catch the first spots early. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of mango, banana, sorghum and other crops."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick your crop and what you see. The finder shows anthracnose with photos and signs. Look for this: black, sunken spots on ripening fruit, rotting sili pods and twisted onion leaves. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Wet, humid days feed the fungus. Check the [farm weather forecast](/features/farm-weather-forecast) and [Satellite Weather](/features/satellite-weather) before a long rain. Plan any protective spray for the dry hours before it."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "In [Variety Ranking](/features/variety-research), Anee compares the newest varieties of your crop for your field. Yield, maturity and resistance sit side by side."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "A crop fed too much nitrogen catches leaf diseases more easily. Check your plan in [NPK Plus](/features/npk-plus-calculator) first. It totals every nutrient against the usual rate."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 30 active ingredients on Philippine labels for anthracnose on mango. They come best first, each with its FRAC group. The first three are chlorothalonil, mancozeb and azoxystrobin plus difenoconazole. Anthracnose fungi in Asian mango orchards often resist group 1 (benomyl, carbendazim, thiophanate methyl), and group 11 (strobilurins) loses ground fast when used alone. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Mango: induce flowering for a dry stretch if you can. Flowers that open in steady rain are where anthracnose starts. Bag mango fruit with paper bags at 55 to 60 days after flower induction, and dip the harvest 10 minutes in water at 53 degrees Celsius. Mark the sick patches in a [note with a photo](/features/notes-photos-and-voice), so next season starts where this one ended."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Show Anee a photo of the spots",
       "text": "Sign up for anee.io, set up your lots and growth stages, and when spots appear, send Anee a picture. You get an answer in Tagalog or English that fits your crop and its stage.",
@@ -294,6 +339,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop anthracnose (kulot (twisted onion leaves))?",
+          "a": "Mango: induce flowering for a dry stretch if you can. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. The finder lists the 30 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control anthracnose in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names anthracnose, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Can anthracnose be cured?",
           "a": "Not on the tissue it has already spotted. A fungicide protects healthy flowers, leaves and fruit from new infection. Remove what is sick, clean up the sources in the field, and protect the new growth."

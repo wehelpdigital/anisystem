@@ -15,7 +15,9 @@
     "foolish seedling disease",
     "Fusarium fujikuroi",
     "rice seedling disease",
-    "tall rice seedlings"
+    "tall rice seedlings",
+    "how to stop bakanae",
+    "how to control bakanae"
   ],
   "excerpt": "Bakanae is a seed borne fungal disease of rice that makes some seedlings shoot up tall, thin and yellowish while their neighbors stay normal. The name is Japanese for foolish seedling, and it is easy to miss until you see those tall plants arching over the rest of the palay.",
   "heroImage": {
@@ -214,6 +216,49 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Bakanae with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop bakanae, plant a variety that resists it and feed the crop without overfeeding. Then catch the first spots early. anee.io, the farm app we built on our own farms in the Philippines, puts each step on your phone. It works for every lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick palay and what you see. The finder shows bakanae with photos and signs. Look for this: seedlings several inches taller than their neighbors, thin and arching over the healthy plants. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Rain, dew and wind spread the fungus. The [farm weather forecast](/features/farm-weather-forecast) shows rain for your lot six days ahead. [Satellite Weather](/features/satellite-weather) shows the storms coming, so you protect the crop before a wet spell."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "In [Variety Ranking](/features/variety-research), Anee compares the newest varieties of your crop for your field. Yield, maturity and resistance sit side by side."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "Too much nitrogen feeds many leaf diseases. [NPK Plus](/features/npk-plus-calculator) adds up every nutrient in your plan against the usual rate. An overdose shows before you buy."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 4 active ingredients on Philippine labels for bakanae on palay. They come best first, each with its FRAC group. The first three are thiram, carbendazim and thiophanate methyl. Bakanae fungus in China, Japan and Korea has resisted benzimidazoles (carbendazim, thiophanate methyl) after long seed treatment use. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Buy certified, clean seed, and never save seed from a field that had tall, pale plants. Float the seed in salt water or plain water and throw away the light seeds that float. Mark the sick patches in a [note with a photo](/features/notes-photos-and-voice), so next season starts where this one ended."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -228,6 +273,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop bakanae?",
+          "a": "Buy certified, clean seed, and never save seed from a field that had tall, pale plants. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. The finder lists the 4 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control bakanae in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names bakanae, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What does bakanae mean?",
           "a": "Bakanae is Japanese for foolish seedling. It names the way infected rice seedlings grow too tall and thin."

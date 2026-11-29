@@ -13,7 +13,9 @@
     "higis manok",
     "Eclipta prostrata",
     "tinta tinta",
-    "broadleaf weed in rice"
+    "broadleaf weed in rice",
+    "how to stop false daisy",
+    "how to control false daisy"
   ],
   "excerpt": "False daisy is a broadleaf weed that many Filipino farmers call higis manok. It has reddish stems, and when it blooms, it shows small white flower heads. You can find it in both irrigated and rainfed lowland rice fields across the Philippines. This page shows you how to spot it among your palay and how it competes with your crop. It also shows how to control it before it seeds.",
   "heroImage": {
@@ -215,6 +217,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop False Daisy (Higis Manok) with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "False daisy is cheapest to stop before it sets seed, while the crop is young. anee.io keeps those jobs on your calendar, counted from the day you planted each lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other broadleaf weeds, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "It sprouts on moist, open soil: flood rice early, mulch upland crops and pull it before it seeds. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on broadleaf weeds at that age. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Pull the plants that slip past before they seed, and keep the bunds clean. Record each patch in a [note with a photo](/features/notes-photos-and-voice)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -230,12 +271,16 @@
       "type": "faq",
       "items": [
         {
-          "q": "What is false daisy called in Tagalog and other local names?",
-          "a": "Farmers know it by several names. Many call it higis manok, tultulisan or tinta tinta. In English it is false daisy, and its scientific name is Eclipta prostrata. A close cousin, Eclipta zippeliana, shares the same local names. So if you need to tell them apart, check the leaf color and the hairs."
+          "q": "How do I get rid of false daisy (higis Manok)?",
+          "a": "It sprouts on moist, open soil: flood rice early, mulch upland crops and pull it before it seeds. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on broadleaf weeds at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
         },
         {
-          "q": "How do I get rid of higis manok in my rice field?",
-          "a": "Start with good land preparation and clean seed, then keep proper water in the paddy. Hand weed early and pull out the whole plant with its rooted joints. If you need a herbicide, choose one for broadleaf weeds that matches the age of your rice. Always follow the FPA registered label on the product."
+          "q": "Which app helps control weeds like false daisy in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
+        {
+          "q": "What is false daisy called in Tagalog and other local names?",
+          "a": "Farmers know it by several names. Many call it higis manok, tultulisan or tinta tinta. In English it is false daisy, and its scientific name is Eclipta prostrata. A close cousin, Eclipta zippeliana, shares the same local names. So if you need to tell them apart, check the leaf color and the hairs."
         },
         {
           "q": "Why does higis manok keep coming back every season?",

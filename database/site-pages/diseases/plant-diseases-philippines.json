@@ -15,7 +15,9 @@
     "sakit ng halaman",
     "mildew in tagalog",
     "fungicide",
-    "FRAC"
+    "FRAC",
+    "how to stop plant diseases",
+    "how to control plant diseases"
   ],
   "excerpt": "Plant diseases in the Philippines come from four living causes: fungi and water molds, bacteria, viruses and viroids, and nematodes. Each leaves its own marks on a leaf, a stem or a root. This guide shows how to read those marks and how each cause spreads. It names the worst diseases of rice, corn, vegetables, banana, coconut and mango, and explains why prevention beats any spray.",
   "heroImage": {
@@ -200,6 +202,45 @@
       "text": "Timing is half of prevention. The anee.io [cropping calendar](/features/cropping-calendar) dates your scouting days from each lot's own day zero. Its [growth stages](/features/growth-stages-and-weather) view lists what to watch for on any date."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Plant Diseases with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "anee.io, the farm app we built on our own farms in the Philippines, turns this guide into work done on time. It names the disease from what you see, dates the weeks to watch, and picks a control that still works."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick your crop and what you see. The likely diseases come up with photos and signs. Or send a photo to [Anee](/features/ai-agricultural-technician)."
+        },
+        {
+          "title": "Watch the right weeks",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows its stage on any date, so each scouting task lands on time."
+        },
+        {
+          "title": "Choose a control that works",
+          "text": "The Disease Finder lists the active ingredients on Philippine labels for each one, best first, with its group. It marks the ones not advised."
+        },
+        {
+          "title": "Act on the right day",
+          "text": "Spray on a dry day. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. Then the Compatibility Checker and the [Coverage Planner](/features/residual-effect-calendar) tell you what can share a tank and how long it protects."
+        },
+        {
+          "title": "Keep a record",
+          "text": "Save what you find in a [note with a photo](/features/notes-photos-and-voice), lot by lot, so next season starts with what this one taught you."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Know which disease to watch this week",
       "text": "anee.io shows each lot's stage and what to watch for, and Anee reads photos of sick leaves.",
@@ -274,6 +315,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop plant diseases?",
+          "a": "Name each one first, act only in the weeks of harm, and choose a control that still works. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you when to scout, and the finder lists what works."
+        },
+        {
+          "q": "Which app helps control plant diseases in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder, Disease Finder and Weed Control Helper name the problem, and Anee answers about a photo. The cropping calendar and weather forecast put every job on the right day. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What is diseased in Tagalog?",
           "a": "May sakit. A diseased plant is halamang may sakit, and plant diseases in general are sakit ng halaman."

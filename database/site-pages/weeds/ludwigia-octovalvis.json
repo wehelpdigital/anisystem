@@ -13,7 +13,9 @@
     "Mexican primrose willow",
     "Kahoy kahoy",
     "malapako",
-    "broadleaves weeds"
+    "broadleaves weeds",
+    "how to stop Ludwigia octovalvis",
+    "how to control Ludwigia octovalvis"
   ],
   "excerpt": "Ludwigia octovalvis is a tall broadleaf weed with big yellow flowers that farmers call Kahoy kahoy, malapako or tina tina. It grows in irrigated and rainfed lowland rice fields in the Philippines, and it is a special problem in dry seeded rice. This page shows you how to spot it and how to control it before it towers over your palay.",
   "heroImage": {
@@ -221,6 +223,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Ludwigia octovalvis with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Ludwigia octovalvis is cheapest to stop before it sets seed, while the crop is young. It is a perennial and comes back from its roots, so one weeding is rarely enough. anee.io, the farm app we built on our own farms in the Philippines, dates each of those jobs from your planting day."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other broadleaf weeds, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "Flood the field early, pull it young, and spare the small black Altica beetle, which eats its leaves. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on broadleaf weeds at that age. Of these, 7 name Ludwigia octovalvis on Philippine labels for palay. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Weed the bunds and canals before the plants seed, and sow clean seed. Mark the patches in a [note with a photo](/features/notes-photos-and-voice) for next season."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -235,6 +276,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I get rid of Ludwigia octovalvis (kahoy kahoy)?",
+          "a": "Flood the field early, pull it young, and spare the small black Altica beetle, which eats its leaves. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on broadleaf weeds at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
+        },
+        {
+          "q": "Which app helps control weeds like Ludwigia octovalvis in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
         {
           "q": "What is Ludwigia octovalvis called in the Philippines?",
           "a": "Farmers call it Kahoy kahoy, malapako or tina tina. In English it is the Mexican primrose willow. The same local names are used for other Ludwigia weeds. Even so, this one is easy to tell apart, because it has bigger yellow flowers than its cousins and can grow up to 3 m tall."

@@ -15,7 +15,9 @@
     "root galls",
     "nematode in tomato",
     "rice root knot nematode",
-    "nematode control"
+    "nematode control",
+    "how to stop root knot nematode",
+    "how to control root knot nematode"
   ],
   "excerpt": "Root knot nematode is a tiny soil worm. It turns the roots of tomato, eggplant, beans, onion and many other crops into knots, or galls. The plants above ground stay small, turn yellow and wilt even in moist soil. This guide shows you how to confirm it, what it costs and how to bring the numbers down.",
   "heroImage": {
@@ -217,6 +219,49 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Root Knot Nematode with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Root knot nematode is easier to prevent than to cure. A spray works best before the nematode spreads. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of palay, banana, papaya and other crops."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick your crop and what you see. The finder shows root knot nematode with photos and signs. Look for this: plants stay stunted and uneven across the field, often in patches. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Wet, humid days feed the nematode. Check the [farm weather forecast](/features/farm-weather-forecast) and [Satellite Weather](/features/satellite-weather) before a long rain. Plan any protective spray for the dry hours before it."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "In [Variety Ranking](/features/variety-research), Anee compares the newest varieties of your crop for your field. Yield, maturity and resistance sit side by side."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "A crop fed too much nitrogen catches leaf diseases more easily. Check your plan in [NPK Plus](/features/npk-plus-calculator) first. It totals every nutrient against the usual rate."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 4 active ingredients on Philippine labels for root knot nematode on banana. They come best first, each with its FRAC group. The first three are fluopyram, carbofuran and cadusafos. Change groups between sprays so the nematode cannot learn to survive one. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Raise seedlings in pasteurized or soilless mix, and never transplant seedlings with knotted roots. Solarize beds before planting: wet the soil and cover it with clear plastic for 4 to 6 weeks in the dry season. Save a [note with a photo](/features/notes-photos-and-voice) of every sick patch, lot by lot."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -231,6 +276,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop root knot nematode?",
+          "a": "Raise seedlings in pasteurized or soilless mix, and never transplant seedlings with knotted roots. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. The finder lists the 4 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control root knot nematode in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names root knot nematode, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "How do I know if my plants have root knot nematode?",
           "a": "Pull a few weak plants and wash the roots. Knots or swellings on the roots, on plants that stay small and wilt even in moist soil, point to root knot nematode. For a sure answer, take several soil samples at 15 to 25 cm deep across the field. Send them to a laboratory. Keep the samples cool and moist, out of the sun."

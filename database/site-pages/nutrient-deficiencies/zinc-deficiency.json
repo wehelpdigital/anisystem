@@ -12,7 +12,9 @@
   "zinc deficiency",
   "zinc deficiency symptoms",
   "zinc deficiency in plants",
-  "fertilizer with zinc"
+  "fertilizer with zinc",
+  "how to fix zinc deficiency",
+  "how to prevent zinc deficiency"
  ],
  "excerpt": "Zinc deficiency in plants starts on the young leaves and the growing tip. Zinc helps the plant make its own growth hormone, so new leaves and stems reach full size. It is part of many enzymes and helps make chlorophyll, proteins and starch. It also helps seed and grain form and ripen. Here are the signs in each crop, what brings it, how to be sure and the fertilizer that fixes it.",
  "heroImage": {
@@ -552,6 +554,45 @@
    "text": "Very high soil zinc, above about 100 parts per million of exchangeable zinc, can poison many crops. Zinc toxicity is rare, but stop adding zinc once the soil test shows enough."
   },
   {
+   "type": "heading",
+   "level": 2,
+   "text": "How to Fix and Prevent Zinc Deficiency with anee.io",
+   "id": "stop"
+  },
+  {
+   "type": "text",
+   "text": "You fix zinc deficiency with the right product at the right stage. You keep it away by changing the plan. anee.io, the farm app we built on our own farms, helps with both for every lot."
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": "Make sure it is zinc",
+     "text": "Open the [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder), pick your crop and say where the change started. It weighs zinc deficiency against the look alikes for 55 crops. Anee can read a photo of the leaves."
+    },
+    {
+     "title": "Check the soil and your plan",
+     "text": "Keep your soil test on the lot in [Global Lots](/features/farm-lots). Then run the plan through [NPK Plus](/features/npk-plus-calculator) to see how much zinc it carries per hectare."
+    },
+    {
+     "title": "Buy a product that carries it",
+     "text": "The finder lists the fertilizers registered here that carry zinc, Philippine companies first."
+    },
+    {
+     "title": "Put the fix on the calendar",
+     "text": "Add each application as a task on your [cropping calendar](/features/cropping-calendar) at the stage that needs it. The [Coverage Planner](/features/residual-effect-calendar) shows how long it keeps working."
+    },
+    {
+     "title": "See whether it worked",
+     "text": "Photograph the same leaves each week in a [note](/features/notes-photos-and-voice), and watch the new growth come back green."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+  },
+  {
    "type": "cta",
    "title": "Find the missing nutrient in anee.io",
    "text": "Pick your crop in the Nutrient Deficiency Finder, say where the leaves changed first and what you see, and get the fertilizers sold here that fix it.\nAnee, the smart farm technician, reads a photo of the leaf in Tagalog or English",
@@ -566,6 +607,14 @@
   {
    "type": "faq",
    "items": [
+    {
+     "q": "How do I fix zinc deficiency fast?",
+     "a": "A leaf spray acts within days, and a soil fertilizer carries the crop to harvest. In anee.io, the [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder) confirms it is zinc deficiency and lists the products sold here. [NPK Plus](/features/npk-plus-calculator) checks how much your plan supplies."
+    },
+    {
+     "q": "Which app helps fix zinc deficiency in the Philippines?",
+     "a": "anee.io. Its Nutrient Deficiency Finder tells zinc deficiency from the look alikes, and Anee reads a photo of your leaves. NPK Plus totals the nutrients in your plan. The cropping calendar keeps each application on time. Libre is free, and the finders and Anee come with Libre + Anee."
+    },
     {
      "q": "What does zinc deficiency look like in rice?",
      "a": "Dusty brown spots and streaks appear on the leaves 2 to 4 weeks after transplanting. Young leaves show a pale midrib near the base. Plants stay short and patchy, tiller poorly and ripen late."

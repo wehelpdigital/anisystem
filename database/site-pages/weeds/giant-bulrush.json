@@ -13,7 +13,9 @@
     "tikiw",
     "Scirpus grossus",
     "sedge weed in rice",
-    "bulrush in rice"
+    "bulrush in rice",
+    "how to stop giant bulrush",
+    "how to control giant bulrush"
   ],
   "excerpt": "Giant bulrush, or Scirpus grossus, is a large sedge weed of irrigated and rainfed lowland rice fields in the Philippines. Farmers know it as tikiw. It spreads by seed and by rootstocks under the soil. This page shows how to spot it in your palay and how to control it so it does not come back.",
   "heroImage": {
@@ -213,6 +215,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Giant Bulrush with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Giant bulrush is cheapest to stop before it sets seed, while the crop is young. It is a perennial and comes back from its roots, so one weeding is rarely enough. anee.io keeps those jobs on your calendar, counted from the day you planted each lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other sedges, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "It spreads by thick underground runners in wet, low spots: dig out the clumps with their runners at land preparation, and level or drain the low spots. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on sedges at that age. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Weed the bunds and canals before the plants seed, and sow clean seed. Mark the patches in a [note with a photo](/features/notes-photos-and-voice) for next season."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -227,6 +268,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I get rid of giant bulrush (tikiw)?",
+          "a": "It spreads by thick underground runners in wet, low spots: dig out the clumps with their runners at land preparation, and level or drain the low spots. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on sedges at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
+        },
+        {
+          "q": "Which app helps control weeds like giant bulrush in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
         {
           "q": "What do Filipino farmers call giant bulrush?",
           "a": "Filipino farmers call it tikiw. Its scientific name is Scirpus grossus, and it belongs to the sedge family, Cyperaceae. If you are unsure, look for a tall plant with a thick, triangular stem and many brown, egg shaped spikelets at the top. Those traits set it apart from rice and from smaller sedges."

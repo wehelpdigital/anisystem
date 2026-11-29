@@ -14,7 +14,9 @@
     "banana bunchy top virus",
     "BBTV",
     "banana aphid",
-    "bunchy top of abaca"
+    "bunchy top of abaca",
+    "how to stop banana bunchy top",
+    "how to control banana bunchy top"
   ],
   "excerpt": "Banana bunchy top is a virus disease that leaves banana plants short, stiff and bunched at the top, with narrow leaves and little or no fruit. It has no cure, so the work is to catch it early, remove sick plants and keep the aphids down. This guide shows you how.",
   "heroImage": {
@@ -241,6 +243,45 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Banana Bunchy Top with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "No spray cures banana bunchy top once a plant has it. You stop it by keeping the carrier away and the field clean. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of banana and abaca."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick your crop and what you see. The finder shows banana bunchy top with photos and signs. Look for this: new leaves come out narrow, short and stiff, and they crowd together at the top of the plant. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Stop the insect that carries it",
+          "text": "The virus spreads on the banana aphid. Look the carrier up in the Pest Finder and count it after planting. Pull sick plants as soon as you see them."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "In [Variety Ranking](/features/variety-research), Anee compares the newest varieties of your crop for your field. Yield, maturity and resistance sit side by side."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "A crop fed too much nitrogen catches leaf diseases more easily. Check your plan in [NPK Plus](/features/npk-plus-calculator) first. It totals every nutrient against the usual rate."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Plant only virus tested tissue culture plantlets. Never take suckers from a bunched mat or from a farm where bunchy top is found. On a sick mat, kill the aphids first with soap, oil or a banana aphid spray, then inject herbicide or dig out the whole mat and all its suckers. Mark the sick patches in a [note with a photo](/features/notes-photos-and-voice), so next season starts where this one ended."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -255,6 +296,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop banana bunchy top?",
+          "a": "No spray cures a bunchy top plant. Kill the aphids on it first, then destroy the whole mat and replant with virus tested plantlets. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The Pest Finder helps you watch the banana aphid that carries it. Anee helps you plan the clean up for your own lot."
+        },
+        {
+          "q": "Which app helps control banana bunchy top in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names banana bunchy top, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Can banana bunchy top be cured?",
           "a": "No. It has no known cure. You can only remove sick plants, keep aphids low and plant clean material."

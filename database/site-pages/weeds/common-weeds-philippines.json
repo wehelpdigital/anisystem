@@ -16,7 +16,9 @@
     "broadleaves",
     "broadleaves weeds",
     "weeds in tagalog",
-    "grass in tagalog"
+    "grass in tagalog",
+    "how to stop common weeds in the Philippines",
+    "how to control common weeds in the Philippines"
   ],
   "excerpt": "The common weeds in the Philippines fall into three groups: grasses, sedges and broadleaves. In rice and corn fields they steal light, water and fertilizer, and they shelter pests. This guide names the main weeds of each group, with the local names farmers use, and shows how to control them before they cut your harvest.",
   "heroImage": {
@@ -242,6 +244,45 @@
       "text": "Most weed losses come from doing the right thing a week late. In anee.io, the [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero. So the pre emergence spray lands on day 0 to 4 and hand weeding lands well before day 40, even when you run several lots. The weather forecast for each lot helps you avoid spraying right before rain.\n\nYou can also log each herbicide in [inventory](/features/farm-inventory-and-expenses), so you know the stock, the cost and which lot used it. If a weed you do not know shows up, take a photo and ask Anee, the smart farm technician, in Tagalog or English. For step by step rice planting, see [pagtatanim ng palay](/crops/pagtatanim-ng-palay)."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Weeds with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "anee.io, the farm app we built on our own farms in the Philippines, turns this guide into work done on time. It names the weed from what you see, dates the weeks to watch, and picks a control that still works."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Open the [Weed Control Helper](/features/pest-and-disease-finders) and pick your crop and what you see. The likely weeds come up with photos and signs. Or send a photo to [Anee](/features/ai-agricultural-technician)."
+        },
+        {
+          "title": "Watch the right weeks",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows its stage on any date, so each scouting task lands on time."
+        },
+        {
+          "title": "Choose a control that works",
+          "text": "The Weed Control Helper lists the active ingredients on Philippine labels for each one, best first, with its group. It marks the ones not advised."
+        },
+        {
+          "title": "Act on the right day",
+          "text": "Spray on a dry day. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. Then the Compatibility Checker and the [Coverage Planner](/features/residual-effect-calendar) tell you what can share a tank and how long it protects."
+        },
+        {
+          "title": "Keep a record",
+          "text": "Save what you find in a [note with a photo](/features/notes-photos-and-voice), lot by lot, so next season starts with what this one taught you."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Never miss the weeding window again",
       "text": "Build your season on anee.io and every spray and weeding date follows each lot's own planting day.",
@@ -256,6 +297,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop weeds?",
+          "a": "Name each one first, act only in the weeks of harm, and choose a control that still works. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you when to scout, and the finder lists what works."
+        },
+        {
+          "q": "Which app helps control weeds in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder, Disease Finder and Weed Control Helper name the problem, and Anee answers about a photo. The cropping calendar and weather forecast put every job on the right day. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What are the common weeds in the Philippines?",
           "a": "In rice: grasses such as barnyard grass, Chinese sprangletop and Ischaemum rugosum, sedges such as mutha and umbrella sedge, and broadleaves such as Monochoria vaginalis and gooseweed. In corn, aguingay, mutha and kulitis are common."

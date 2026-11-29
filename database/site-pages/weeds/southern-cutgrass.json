@@ -13,7 +13,9 @@
     "Leersia hexandra",
     "amgid",
     "barit",
-    "perennial grass weed in rice"
+    "perennial grass weed in rice",
+    "how to stop southern cutgrass",
+    "how to control southern cutgrass"
   ],
   "excerpt": "Southern cutgrass is a creeping perennial grass weed of irrigated and rainfed lowland rice fields in the Philippines. Its leaves carry tiny backward spines that feel rough and can scratch your skin. This page shows how to spot it, how it hurts your palay and how to keep it in check, season after season.",
   "heroImage": {
@@ -215,6 +217,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Southern Cutgrass in Rice Fields with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Southern cutgrass is cheapest to stop before it sets seed, while the crop is young. It is a perennial and comes back from its roots, so one weeding is rarely enough. anee.io, the farm app we built on our own farms in the Philippines, dates each of those jobs from your planting day."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other grasses, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "It spreads by creeping stems in wet ground: rake out the runners and let them dry at land preparation, and keep canals and bunds free of it. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on grasses at that age. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Weed the bunds and canals before the plants seed, and sow clean seed. Mark the patches in a [note with a photo](/features/notes-photos-and-voice) for next season."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -230,12 +271,16 @@
       "type": "faq",
       "items": [
         {
-          "q": "What do farmers call southern cutgrass locally?",
-          "a": "Farmers call it amgid or barit. Its scientific name is Leersia hexandra. Be careful with barit, because the same name also goes to knotgrass in some places. To be sure, run your fingers along the back of a leaf. This grass has tiny backward spines on the midrib that catch your skin, and its stems root at the joints."
+          "q": "How do I get rid of southern cutgrass (amgid)?",
+          "a": "It spreads by creeping stems in wet ground: rake out the runners and let them dry at land preparation, and keep canals and bunds free of it. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on grasses at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
         },
         {
-          "q": "How do I get rid of it in my rice field?",
-          "a": "Prevention starts at land preparation. Dig out clumps with their rootstocks, rake out broken pieces and keep the bunds and canals clean. Water alone will not drown it, so hand weed and dig early while patches are small. If you need a herbicide, choose one for grass weeds that fits the age of your rice. Always follow the FPA registered label."
+          "q": "Which app helps control weeds like southern cutgrass in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
+        {
+          "q": "What do farmers call southern cutgrass locally?",
+          "a": "Farmers call it amgid or barit. Its scientific name is Leersia hexandra. Be careful with barit, because the same name also goes to knotgrass in some places. To be sure, run your fingers along the back of a leaf. This grass has tiny backward spines on the midrib that catch your skin, and its stems root at the joints."
         },
         {
           "q": "Why does southern cutgrass keep coming back?",

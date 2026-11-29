@@ -14,7 +14,9 @@
     "papaya ringspot virus",
     "PRSV",
     "papaya virus disease",
-    "ringspot on papaya fruit"
+    "ringspot on papaya fruit",
+    "how to stop papaya ringspot",
+    "how to control papaya ringspot"
   ],
   "excerpt": "Papaya ringspot is a virus disease that mottles papaya leaves in yellow and green and marks the fruit with dark rings. Aphids spread it fast, and no spray cures it. This guide shows you the signs and the steps that protect your orchard.",
   "heroImage": {
@@ -177,6 +179,45 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Papaya Ringspot with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "No spray cures papaya ringspot once a plant has it. You stop it by keeping the carrier away and the field clean. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of papaya."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick papaya and what you see. The finder shows papaya ringspot with photos and signs. Look for this: the leaves get a mottled mosaic of bright yellow and green. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Stop what spreads it",
+          "text": "The virus moves from sick plants to healthy ones, often in planting material and on tools. Pull sick plants as soon as you see them. Plant clean material, and clean your tools between plants."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "Before you buy seed, let Anee run [Variety Ranking](/features/variety-research). She lines up the newest varieties with their yield, maturity and resistance."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "Too much nitrogen feeds many leaf diseases. [NPK Plus](/features/npk-plus-calculator) adds up every nutrient in your plan against the usual rate. An overdose shows before you buy."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Raise seedlings under fine net or buy from a nursery you trust, and check each seedling for mosaic before planting. Plant new papaya far from old papaya and from squash, melon and other cucurbits, and time planting for months when aphids are fewer. Save a [note with a photo](/features/notes-photos-and-voice) of every sick patch, lot by lot."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -191,6 +232,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop papaya ringspot?",
+          "a": "No spray cures it, and insecticides rarely help: aphids pass the virus in a few seconds of probing, before any spray can kill them. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The Pest Finder helps you watch the insect that carries it. Anee helps you plan the clean up for your own lot."
+        },
+        {
+          "q": "Which app helps control papaya ringspot in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names papaya ringspot, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Can I cure a papaya tree with ringspot?",
           "a": "No. No spray cures the virus. You can remove sick trees, plant clean seedlings and use resistant varieties where they are available."

@@ -11,7 +11,9 @@
   "keywords": [
     "fusarium wilt",
     "fungicide",
-    "banana farming philippines"
+    "banana farming philippines",
+    "how to stop fusarium wilt",
+    "how to control fusarium wilt"
   ],
   "excerpt": "Fusarium wilt is a soil fungus disease that plugs a plant's water pipes from the inside. In banana, farmers know it as Panama disease, and its Tropical Race 4 strain has hit Cavendish farms in Mindanao. In tomato it shows up as plants that yellow and wilt on one side. Once a plant has fusarium wilt, nothing cures it, so the work is to spot it early and keep it off your farm.",
   "heroImage": {
@@ -155,6 +157,49 @@
       "text": "The disease spreads quietly, so a good record is half the fight. In anee.io, each lot has its own map, so you can draw the infested block on your [farm map](/features/farm-maps) and keep workers from walking through it.\n\nWhen a plant yellows, take a photo and ask [Anee, the smart farm technician](/features/ai-agricultural-technician). Anee can look at a picture of a yellowing banana or a wilting tomato and walk you through the checks on this page in Tagalog or English. You can also put 'clean boots at the foot bath' on the [cropping calendar](/features/cropping-calendar) as a daily task, so it shows up in the 6 AM morning email with the rest of the day's plan."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Fusarium Wilt with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Fusarium wilt is easier to prevent than to cure. A spray works best before the fungus spreads. anee.io, the farm app we built on our own farms, carries each step for every lot. It works for every lot of banana, abaca, cotton and other crops."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick your crop and what you see. The finder shows fusarium wilt with photos and signs. Look for this: older leaves yellow and wilt, with brown streaks inside the stem. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Rain, dew and wind spread the fungus. The [farm weather forecast](/features/farm-weather-forecast) shows rain for your lot six days ahead. [Satellite Weather](/features/satellite-weather) shows the storms coming, so you protect the crop before a wet spell."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "Before you buy seed, let Anee run [Variety Ranking](/features/variety-research). She lines up the newest varieties with their yield, maturity and resistance."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "Too much nitrogen feeds many leaf diseases. [NPK Plus](/features/npk-plus-calculator) adds up every nutrient in your plan against the usual rate. An overdose shows before you buy."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 2 active ingredients on Philippine labels for fusarium wilt on banana. They come best first, each with its FRAC group. The first two are bacillus amyloliquefaciens and cyclobutrifluram. Change groups between sprays so the fungus cannot learn to survive one. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Plant clean tissue culture plantlets from an accredited nursery. Never take suckers from a sick mat or from another farm. Where TR4 is near, plant resistant Cavendish selections or tolerant types, and never replant a susceptible banana where a sick one stood. Save a [note with a photo](/features/notes-photos-and-voice) of every sick patch, lot by lot."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Keep a record of every sick plant",
       "text": "Sign up for anee.io, map your lots, and show Anee a photo the day you see a plant wilt. You get answers in Tagalog or English, and a record you can use next season.",
@@ -169,6 +214,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop fusarium wilt (panama disease (banana))?",
+          "a": "Plant clean tissue culture plantlets from an accredited nursery. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. The finder lists the 2 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control fusarium wilt in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names fusarium wilt, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Is there a fungicide that cures fusarium wilt?",
           "a": "No. Philippine researchers note that there is no proven chemical control for fusarium wilt of banana, and an infected plant rarely recovers. Clean planting material, sanitation and resistant varieties are the tools that work."

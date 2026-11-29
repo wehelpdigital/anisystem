@@ -15,7 +15,9 @@
     "banana moko",
     "bacterial wilt of banana",
     "saba bugtok",
-    "Ralstonia banana"
+    "Ralstonia banana",
+    "how to stop moko disease",
+    "how to control moko disease"
   ],
   "excerpt": "Moko disease is a bacterial wilt of banana, and bugtok is the same bacterium rotting the fruit of cooking bananas such as saba and cardaba. Both are hard to cure once they are in the field, so the work is to keep the bacterium out. This guide shows you the signs and the steps.",
   "heroImage": {
@@ -168,6 +170,49 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Moko Disease and Bugtok with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "You stop moko disease by starting clean and watching the weather that feeds it. Spray only when it pays. anee.io, the farm app we built on our own farms in the Philippines, puts each step on your phone. It works for every lot of banana."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick banana and what you see. The finder shows moko disease with photos and signs. Look for this: on Cavendish and other dessert bananas, leaves turn yellow and then wilt. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Wet, humid days feed the bacterium. Check the [farm weather forecast](/features/farm-weather-forecast) and [Satellite Weather](/features/satellite-weather) before a long rain. Plan any protective spray for the dry hours before it."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "Before you buy seed, let Anee run [Variety Ranking](/features/variety-research). She lines up the newest varieties with their yield, maturity and resistance."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "A crop fed too much nitrogen catches leaf diseases more easily. Check your plan in [NPK Plus](/features/npk-plus-calculator) first. It totals every nutrient against the usual rate."
+        },
+        {
+          "title": "Know when a spray will not help",
+          "text": "No spray cures it. Kill and remove sick mats, disinfect tools between plants, and bag the bunch and remove the male bud early."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Plant tissue culture plantlets or suckers from a farm known to be clean. Never take suckers or fruit from a farm with moko or bugtok. Kill a sick mat where it stands with herbicide, together with the healthy looking mats right beside it, and leave the dead plants to dry in place. Save a [note with a photo](/features/notes-photos-and-voice) of every sick patch, lot by lot."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -183,16 +228,20 @@
       "type": "faq",
       "items": [
         {
+          "q": "How do I stop moko disease (bugtok is also called tapurok)?",
+          "a": "No spray cures it. Kill and remove sick mats, disinfect tools between plants, and bag the bunch and remove the male bud early. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. Anee helps you plan the clean up for your own lot."
+        },
+        {
+          "q": "Which app helps control moko disease in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names moko disease, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
+        {
           "q": "Are moko and bugtok the same disease?",
           "a": "They are the same bacterium. Moko is the name when the bacterium wilts Cavendish and other dessert bananas. Bugtok is the name when it discolors the fruit of cooking bananas like saba and cardaba."
         },
         {
           "q": "Can sick fruit and suckers spread the disease?",
           "a": "Yes. The Pacific fact sheet says infected suckers and fruit exchanged between farmers carry moko over long distances. So never sell or trade suckers from a sick farm, and burn sick plants where they stand."
-        },
-        {
-          "q": "How do I stop insects from spreading bugtok?",
-          "a": "Bag the young flower bud and remove the male bud early with a forked stick. This keeps flower visiting insects from picking up the bacterium and carrying it to healthy plants."
         }
       ]
     },

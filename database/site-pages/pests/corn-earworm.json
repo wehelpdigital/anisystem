@@ -15,7 +15,9 @@
     "helicoverpa armigera",
     "fruitworm",
     "gram pod borer",
-    "worm in corn ear"
+    "worm in corn ear",
+    "how to stop corn earworm",
+    "how to control corn earworm"
   ],
   "excerpt": "The corn earworm, Helicoverpa armigera, is a caterpillar that eats the silks and then the kernels of mais. It also hollows out tomato and bean fruits. Once it is inside the ear it is hard to kill, so the timing of your control matters most.",
   "heroImage": {
@@ -263,6 +265,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Corn Earworm with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "The surest way to stop the corn earworm: find it early, act only when the count says so, and use a product that still works. anee.io, the farm app we built on our own farms, carries each step for every lot. It works for every lot of corn, sorghum, peanut and other crops."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and the grains or the fruit. The finder shows the corn earworm with photos and signs. Look for this: silks are chewed and frass lies at the ear tip. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Your [cropping calendar](/features/cropping-calendar) dates every lot from its own planting day. Put a scouting task on the weeks the corn earworm likes to strike. The [growth stages](/features/growth-stages-and-weather) view shows when each lot gets there."
+        },
+        {
+          "title": "Count before you act",
+          "text": "From the first silks, check 20 ears at each of five spots twice a week for round white eggs and small larvae on the silks. On field corn a spray rarely pays. On sweet and glutinous corn sold fresh, act when 1 ear in 10 carries eggs or young larvae, in the first week of silking. On tomato, pepper and okra, check flowers and small fruits and act on young larvae before they bore in. Log each count as a [note with a photo](/features/notes-photos-and-voice), so you see whether the numbers climb."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 18 active ingredients on Philippine labels for corn earworm on tobacco. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are chlorantraniliprole, bacillus thuringiensis kurstaki and chlorantraniliprole plus thiamethoxam. Corn earworm (Helicoverpa armigera) resists pyrethroids across Asia through a gene now found almost everywhere, and in places resists organophosphates, carbamates and Bt cotton too."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Spray on a dry day. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. Then the Compatibility Checker and the [Coverage Planner](/features/residual-effect-calendar) tell you what can share a tank and how long it protects."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Plow after harvest to break the pupal cells in the soil, and keep weeds and volunteer plants out of the field. Plant corn at the same time as your neighbors, so silking does not drag on across the area. Spare its natural enemies: Trichogramma egg wasp cards cut earworm damage on corn in local trials. Keep them as tasks on next season's calendar."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -277,6 +322,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop corn earworm?",
+          "a": "From the first silks, check 20 ears at each of five spots twice a week for round white eggs and small larvae on the silks. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 18 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control corn earworm in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names corn earworm, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Is the corn earworm the same as the corn borer?",
           "a": "No. The Asian corn borer, Ostrinia furnacalis, is the main corn pest in the Philippines and tunnels in the stalk. The earworm feeds on silks and kernels."

@@ -15,7 +15,9 @@
     "yellow stem borer",
     "deadheart in rice",
     "whitehead in rice",
-    "stem borer control in rice"
+    "stem borer control in rice",
+    "how to stop rice stem borer",
+    "how to control rice stem borer"
   ],
   "excerpt": "The rice stem borer is a group of moths whose larvae tunnel inside the stem of palay. They cause deadhearts before flowering and whiteheads after it. This page shows the signs, the damage and what to do first, long before any spray.",
   "heroImage": {
@@ -275,6 +277,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Rice Stem Borer with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop the rice stem borer, catch it while still few. Act only in the weeks of harm, with a product that still works. anee.io, the farm app we built on our own farms in the Philippines, puts each step on your phone. It works for every lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick palay and the stems or the grains. The finder shows the rice stem borer with photos and signs. Look for this: the central shoot dries up and pulls out easily, which is a deadheart. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows each lot's stage on any date. Add a scouting task for the weeks the rice stem borer does harm."
+        },
+        {
+          "title": "Count before you act",
+          "text": "From tillering, check 20 hills a week for egg masses and deadhearts, and run a light trap from panicle initiation. Act only when you find about 1 egg mass per square meter or deadhearts on 10 percent of tillers, and the egg jar test hatches more larvae than wasps. Save each count in a [note with a photo](/features/notes-photos-and-voice), lot by lot, before you spend."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 32 active ingredients on Philippine labels for rice stem borer on palay. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are cartap hydrochloride, chlorantraniliprole and chlorantraniliprole plus thiamethoxam. Striped stem borer in China now resists the diamides (IRAC 28) after years of heavy use."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Spray on a dry day. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. Then the Compatibility Checker and the [Coverage Planner](/features/residual-effect-calendar) tell you what can share a tank and how long it protects."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "After harvest, plow and flood the field and cut stubble low, so the larvae resting in old stems die. Plant in the same weeks as your neighbors and keep a fallow gap, so the moths find no young tillers between crops. Spare its natural enemies: egg wasps (Trichogramma, Telenomus, Tetrastichus) destroy many egg masses. Put these jobs on next season's calendar so they happen on time."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -289,6 +334,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop rice stem borer?",
+          "a": "From tillering, check 20 hills a week for egg masses and deadhearts, and run a light trap from panicle initiation. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 32 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control rice stem borer in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names rice stem borer, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What is the difference between a deadheart and a whitehead?",
           "a": "A deadheart is a dried central tiller before flowering. A whitehead is a white, empty panicle after flowering. Both come from a larva feeding inside the stem."

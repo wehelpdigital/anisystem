@@ -14,7 +14,9 @@
     "root grub",
     "leucopholis irrorata",
     "white grub in corn",
-    "white grub in sugarcane"
+    "white grub in sugarcane",
+    "how to stop white grub",
+    "how to control white grub"
   ],
   "excerpt": "The white grub, Leucopholis irrorata, is the fat, curled larva of a chafer beetle that eats roots underground. You see yellow, wilting and dying plants, and you find the grubs when you dig. This page shows the signs and the steps that cut the number of beetles and grubs.",
   "heroImage": {
@@ -223,6 +225,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop White Grub with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop the white grub, catch it while still few. Act only in the weeks of harm, with a product that still works. anee.io, the farm app we built on our own farms, carries each step for every lot. It works for every lot of corn, palay, sugarcane and other crops."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and the roots or the whole plant. The finder shows the white grub with photos and signs. Look for this: leaves turn orange yellow, and plants wilt and stunt in patches. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows each lot's stage on any date. Add a scouting task for the weeks the white grub does harm."
+        },
+        {
+          "title": "Count before you act",
+          "text": "Before plowing and again in the first month, dig a square of soil one spade deep at ten spots per hectare and count the grubs, and check the roots of a few wilting plants. Treat in the furrow only where grubs turn up at most spots, timed for young grubs soon after the beetles fly with the first rains. Log each count as a [note with a photo](/features/notes-photos-and-voice), so you see whether the numbers climb."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 3 active ingredients on Philippine labels for white grub on corn. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are fipronil, tetraniliprole and carbofuran. Change groups from one spray to the next, so the pest cannot learn to survive one."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Spray on a dry day. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. Then the Compatibility Checker and the [Coverage Planner](/features/residual-effect-calendar) tell you what can share a tank and how long it protects."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Collect the beetles by hand and with light traps for about three weeks from their first flight at the start of the rains, as a whole village. Plow deep and harrow more than once. Pick up the grubs and let birds, earwigs and fire ants take the rest. Spare its natural enemies: scoliid wasps lay their eggs on the grubs, and ground beetles, birds, toads and fungus diseases kill many more. Put these jobs on next season's calendar so they happen on time."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -237,6 +282,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop white grub?",
+          "a": "Before plowing and again in the first month, dig a square of soil one spade deep at ten spots per hectare and count the grubs, and check the roots of a few wilting plants. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 3 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control white grub in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names white grub, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What does a white grub look like?",
           "a": "A fat, creamy white, C shaped larva with a brown head that lives in the soil near the roots. It turns into a chafer beetle."

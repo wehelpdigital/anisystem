@@ -13,7 +13,9 @@
     "higis manok",
     "tultulisan",
     "broadleaf weed in rice",
-    "broadleaves weeds"
+    "broadleaves weeds",
+    "how to stop Eclipta zippeliana",
+    "how to control Eclipta zippeliana"
   ],
   "excerpt": "Eclipta zippeliana is a hairy broadleaf weed that looks almost the same as false daisy. That is why farmers call both plants higis manok. It grows in irrigated and rainfed lowland rice fields in the Philippines. This page shows you how to tell the two apart and how this weed competes with your palay. It also shows how to control it before it seeds.",
   "heroImage": {
@@ -210,6 +212,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Eclipta zippeliana with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Eclipta zippeliana is cheapest to stop before it sets seed, while the crop is young. anee.io, the farm app we built on our own farms in the Philippines, dates each of those jobs from your planting day."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other broadleaf weeds, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "It sprouts on moist, open soil: flood the paddy early and pull it before it seeds. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on broadleaf weeds at that age. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Weed the bunds and canals before the plants seed, and sow clean seed. Mark the patches in a [note with a photo](/features/notes-photos-and-voice) for next season."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -224,6 +265,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I get rid of Eclipta zippeliana (higis manok)?",
+          "a": "It sprouts on moist, open soil: flood the paddy early and pull it before it seeds. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on broadleaf weeds at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
+        },
+        {
+          "q": "Which app helps control weeds like Eclipta zippeliana in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
         {
           "q": "What is Eclipta zippeliana called in the Philippines?",
           "a": "Farmers call it higis manok, tultulisan or tinta tinta. These are the same names used for false daisy, Eclipta prostrata, because the two look so alike. If you need to tell them apart, check the leaves. This one has lighter green, hairier leaves with coarse, spiny teeth, while false daisy has dark green leaves."

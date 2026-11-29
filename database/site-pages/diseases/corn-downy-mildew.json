@@ -15,7 +15,9 @@
     "downy mildew of corn",
     "Peronosclerospora philippinensis",
     "mais downy mildew",
-    "corn seedling disease"
+    "corn seedling disease",
+    "how to stop corn downy mildew",
+    "how to control corn downy mildew"
   ],
   "excerpt": "Corn downy mildew is the disease behind pale, striped, stunted mais seedlings with white fuzz on the leaves. In the Philippines, Peronosclerospora philippinensis causes it. It is one of the main diseases that can destroy a young corn stand.",
   "heroImage": {
@@ -214,6 +216,49 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Corn Downy Mildew with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Corn downy mildew is easier to prevent than to cure. A spray works best before the water mold spreads. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of corn, sorghum and sugarcane."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick your crop and what you see. The finder shows corn downy mildew with photos and signs. Look for this: pale or yellow stripes on the first true leaves of young seedlings. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Rain, dew and wind spread the water mold. The [farm weather forecast](/features/farm-weather-forecast) shows rain for your lot six days ahead. [Satellite Weather](/features/satellite-weather) shows the storms coming, so you protect the crop before a wet spell."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "Before you buy seed, let Anee run [Variety Ranking](/features/variety-research). She lines up the newest varieties with their yield, maturity and resistance."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "A crop fed too much nitrogen catches leaf diseases more easily. Check your plan in [NPK Plus](/features/npk-plus-calculator) first. It totals every nutrient against the usual rate."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 4 active ingredients on Philippine labels for corn downy mildew on corn. They come best first, each with its FRAC group. The first three are dimethomorph, cyazofamid and metalaxyl. This mildew has lost sensitivity to metalaxyl (group 4) seed treatment in parts of Asia. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Plant treated seed of a resistant or tolerant hybrid. Resistance is the main defense. Plant on time with your neighbors, so young corn never stands beside older infected corn or sugarcane. Save a [note with a photo](/features/notes-photos-and-voice) of every sick patch, lot by lot."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -228,6 +273,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop corn downy mildew?",
+          "a": "Plant treated seed of a resistant or tolerant hybrid. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. The finder lists the 4 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control corn downy mildew in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names corn downy mildew, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What does corn downy mildew look like?",
           "a": "Young plants show pale stripes or yellowing on the first true leaves. Then a grayish white downy growth appears on the leaf. Later the leaves turn narrow and upright and the tassels come out malformed."

@@ -15,7 +15,9 @@
     "mango midge",
     "mango leaf gall",
     "mango fruit spots",
-    "mango pest Philippines"
+    "mango pest Philippines",
+    "how to stop mango cecid fly",
+    "how to control mango cecid fly"
   ],
   "excerpt": "The mango cecid fly, known to farmers as kurikong, is a tiny mosquito like fly whose larvae bore into young mango fruit. It leaves circular brown, scab like spots, and bad outbreaks have cost growers most of the crop. This page shows when it strikes and what to do before the fruit sets.",
   "heroImage": {
@@ -235,6 +237,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Mango Cecid Fly (Kurikong) with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Stopping the mango cecid fly takes three things. Know it on sight, act at the right time, and pick a control that still works. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of mango."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick mango and the leaves or the fruit. The finder shows the mango cecid fly with photos and signs. Look for this: circular brown to black scab like spots are scattered over the fruit skin. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Your [cropping calendar](/features/cropping-calendar) dates every lot from its own planting day. Put a scouting task on the weeks the mango cecid fly likes to strike. The [growth stages](/features/growth-stages-and-weather) view shows when each lot gets there."
+        },
+        {
+          "title": "Count before you act",
+          "text": "Mark the flower induction date. From day 30, check 20 young fruits and the new leaves on 5 to 10 trees each week. The attack runs from about day 32 to day 70. Act at the first fresh raised spots on young fruit, because once the scab turns dark the larva has already left. Log each count as a [note with a photo](/features/notes-photos-and-voice), so you see whether the numbers climb."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 8 active ingredients on Philippine labels for mango cecid fly on mango. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are cyantraniliprole, tetraniliprole and lambda cyhalothrin plus thiamethoxam. Sprays given week after week with the same product breed flies that survive it."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. The Compatibility Checker tells you what can share a tank. The [Coverage Planner](/features/residual-effect-calendar) shows how many days a spray keeps working."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Write down the flower induction date. The fly starts on young fruit at about day 32 to 35, so plan checks and any spray around it. Bag the fruits once they are big enough to hold a bag, about 45 to 55 days after induction, to keep the egg laying females off. Spare its natural enemies: tiny parasitic wasps attack the larvae inside the spots. Put these jobs on next season's calendar so they happen on time."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -249,6 +294,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop mango cecid fly (kurikong)?",
+          "a": "Mark the flower induction date. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 8 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control mango cecid fly in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names mango cecid fly, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What does kurikong mean?",
           "a": "It is the common name for the scab like spots left by the mango cecid fly on the fruit. Buti, armalite and saksak walis are also used."

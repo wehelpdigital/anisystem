@@ -15,7 +15,9 @@
     "eggplant borer",
     "wilted eggplant shoots",
     "holes in eggplant fruit",
-    "Leucinodes orbonalis"
+    "Leucinodes orbonalis",
+    "how to stop eggplant fruit and shoot borer",
+    "how to control eggplant fruit and shoot borer"
   ],
   "excerpt": "The eggplant fruit and shoot borer is a small moth caterpillar that tunnels into the shoots and fruits of talong. It is the main reason many eggplant growers spray so often. This page shows how to spot it early and how to cut the damage with clean fields, traps and careful sprays.",
   "heroImage": {
@@ -263,6 +265,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Eggplant Fruit and Shoot Borer with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "The surest way to stop the eggplant fruit and shoot borer: find it early, act only when the count says so, and use a product that still works. anee.io, the farm app we built on our own farms, carries each step for every lot. It works for every lot of eggplant."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick eggplant and the stems or the fruit. The finder shows the eggplant fruit and shoot borer with photos and signs. Look for this: shoot tips that wilt and dry while the lower leaves stay green. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows each lot's stage on any date. Add a scouting task for the weeks the eggplant fruit and shoot borer does harm."
+        },
+        {
+          "title": "Count before you act",
+          "text": "Walk the field weekly from 2 weeks after transplanting, check 20 plants and clip every wilted tip and bored fruit. Spray only when fresh damage still shows on more than 5 in 100 shoots or fruits after clipping, or when the pheromone trap catch climbs two weeks in a row. Save each count in a [note with a photo](/features/notes-photos-and-voice), lot by lot, before you spend."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 29 active ingredients on Philippine labels for eggplant fruit and shoot borer on eggplant. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are chlorantraniliprole, spinosad and flubendiamide. In South Asia the borer resists pyrethroids and organophosphates."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. The Compatibility Checker tells you what can share a tank. The [Coverage Planner](/features/residual-effect-calendar) shows how many days a spray keeps working."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Clip wilted shoot tips and bored fruits every week, bag them and bury them deep. Never leave them on the ground. Raise seedlings under fine net and plant only seedlings with clean, unbored tips. Spare its natural enemies: earwigs, the wasp Trathala flavoorbitalis and egg wasps attack the borer. Keep them as tasks on next season's calendar."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -277,6 +322,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop eggplant fruit and shoot borer?",
+          "a": "Walk the field weekly from 2 weeks after transplanting, check 20 plants and clip every wilted tip and bored fruit. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 29 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control eggplant fruit and shoot borer in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names eggplant fruit and shoot borer, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Why do my eggplant fruits have holes under the cap?",
           "a": "That small hole under the calyx is the entry point of the borer larva. Cut the fruit open. If you find a tunnel with frass, this borer is the cause."

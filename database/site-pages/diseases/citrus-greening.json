@@ -15,7 +15,9 @@
     "HLB citrus",
     "calamansi disease",
     "citrus psyllid",
-    "Diaphorina citri"
+    "Diaphorina citri",
+    "how to stop citrus greening",
+    "how to control citrus greening"
   ],
   "excerpt": "Citrus greening, also called huanglongbing or HLB, is a bacterial disease that blotches the leaves and spoils the fruit of calamansi, mandarin and other citrus. It has no cure. This guide shows the signs, the insect that spreads it and the steps that keep your orchard productive longer.",
   "heroImage": {
@@ -206,6 +208,49 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Citrus Greening with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Citrus greening is easier to prevent than to cure. A spray works best before the bacterium spreads. anee.io, the farm app we built on our own farms in the Philippines, puts each step on your phone. It works for every lot of citrus, calamansi and pomelo."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick your crop and what you see. The finder shows citrus greening with photos and signs. Look for this: leaves show a blotchy mottle, with yellow and green patches in an uneven pattern. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Stop the insect that carries it",
+          "text": "The bacterium spreads on the Asian citrus psyllid. Look the carrier up in the Pest Finder and count it after planting. Pull sick plants as soon as you see them."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "Before you buy seed, let Anee run [Variety Ranking](/features/variety-research). She lines up the newest varieties with their yield, maturity and resistance."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "Too much nitrogen feeds many leaf diseases. [NPK Plus](/features/npk-plus-calculator) adds up every nutrient in your plan against the usual rate. An overdose shows before you buy."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 2 active ingredients on Philippine labels for citrus greening on citrus. They come best first, each with its FRAC group. The first two are imidacloprid and thiamethoxam. Psyllids abroad have lost sensitivity to imidacloprid after years of heavy use. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Plant only certified disease free seedlings raised in insect proof screen houses. Never graft budwood from a tree that shows signs. Every month in greening areas, look for blotchy mottled leaves, yellow shoots and small lopsided fruit. Kill the psyllids on a sick tree, then remove and burn it. Mark the sick patches in a [note with a photo](/features/notes-photos-and-voice), so next season starts where this one ended."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -220,6 +265,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop citrus greening?",
+          "a": "Plant only certified disease free seedlings raised in insect proof screen houses. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The Pest Finder helps you watch the Asian citrus psyllid that carries it. The finder lists the 2 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control citrus greening in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names citrus greening, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Can citrus greening be cured?",
           "a": "No. Once a tree is infected there is no cure, and fertilizer will not cure it. You can remove sick trees, control the psyllid and plant clean seedlings."

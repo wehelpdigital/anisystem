@@ -13,7 +13,9 @@
     "kiapo",
     "Pistia stratiotes",
     "floating weed in rice",
-    "broadleaf weed"
+    "broadleaf weed",
+    "how to stop water lettuce",
+    "how to control water lettuce"
   ],
   "excerpt": "Water lettuce is a floating broadleaf weed that farmers call kiapo or kiyapo. It forms small green rosettes on the water of irrigated lowland rice fields and canals. This page shows you how to spot it early, how much it can cut your palay yield, and how to clear it before it covers the water.",
   "heroImage": {
@@ -214,6 +216,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Water Lettuce in Rice Fields with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop water lettuce, start before planting and hit it while it is small. Never let it seed. It is a perennial and comes back from its roots, so one weeding is rarely enough. anee.io, the farm app we built on our own farms in the Philippines, dates each of those jobs from your planting day."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other broadleaf weeds, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "Scoop it out of canals and ponds, screen the water inlet, and compost it away from the water. Each plant sends out new ones on runners. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on broadleaf weeds at that age. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Pull the plants that slip past before they seed, and keep the bunds clean. Record each patch in a [note with a photo](/features/notes-photos-and-voice)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -229,12 +270,16 @@
       "type": "faq",
       "items": [
         {
-          "q": "What is water lettuce called in Tagalog?",
-          "a": "Most farmers call it kiapo or kiyapo. Its scientific name is Pistia stratiotes. The English name comes from its look, since the floating rosettes resemble small heads of lettuce or cabbage. If you see kiapo in your canals, check your field too, because it travels with the water."
+          "q": "How do I get rid of water lettuce (kiapo)?",
+          "a": "Scoop it out of canals and ponds, screen the water inlet, and compost it away from the water. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on broadleaf weeds at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
         },
         {
-          "q": "How do I get rid of water lettuce in my rice field?",
-          "a": "Prevention starts at the canal, so clean the channels that feed your field. Then remove the plants by hand or with a net while they are young. Pile them on dry ground away from water. Keep checking, because new daughter plants appear fast. If you need a herbicide, choose one by weed group and the age of your rice, and always follow the FPA registered label."
+          "q": "Which app helps control weeds like water lettuce in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
+        {
+          "q": "What is water lettuce called in Tagalog?",
+          "a": "Most farmers call it kiapo or kiyapo. Its scientific name is Pistia stratiotes. The English name comes from its look, since the floating rosettes resemble small heads of lettuce or cabbage. If you see kiapo in your canals, check your field too, because it travels with the water."
         },
         {
           "q": "How does kiapo spread so fast?",

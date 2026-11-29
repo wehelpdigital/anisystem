@@ -11,7 +11,9 @@
   "keywords": [
     "rice leaffolder",
     "rice insect",
-    "virtako insecticide"
+    "virtako insecticide",
+    "how to stop rice leaffolder",
+    "how to control rice leaffolder"
   ],
   "excerpt": "The rice leaffolder, Cnaphalocrocis medinalis, is a small moth whose caterpillar folds a rice leaf into a tube and scrapes the green from the inside. In Tagalog it is mambibilot or maniniklop. The white streaks look alarming, but rice often recovers from damage in the early weeks, so knowing when it truly matters saves you money.",
   "heroImage": {
@@ -238,6 +240,49 @@
       "text": "If the flag leaf is at real risk and your technician agrees, an insecticide for chewing pests can help. Chlorantraniliprole, a Group 28 diamide in the IRAC system, is one active ingredient used against leaffolders. FMC's Prevathon 5SC contains chlorantraniliprole alone, and its Philippine label lists leaffolder and stem borer on rice.\n\nThe Virtako insecticide (Virtako 40 WG) from Syngenta pairs chlorantraniliprole with thiamethoxam. Its Philippine product page lists stem borer, black bug and green leafhopper on rice, not leaffolder. So check the label on the pack before you use it for this rice insect. Karate 2.5 EC, a lambda cyhalothrin product, does list leaffolder on rice, but as a broad spectrum pyrethroid it also kills natural enemies.\n\nWhatever you choose, follow the label rate and interval, respect the FPA registration, and rotate insecticide groups so the pest does not build resistance. Our guides to [Alika, Virtako and Chess](/blog/rice-insecticides-alika-virtako-chess) and to [Karate, Cymbush and Selecron](/blog/karate-cymbush-selecron-insecticides) compare these products."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Rice Leaffolder with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Stopping the rice leaffolder takes three things. Know it on sight, act at the right time, and pick a control that still works. anee.io, the farm app we built on our own farms, carries each step for every lot. It works for every lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick palay and the leaves. The finder shows the rice leaffolder with photos and signs. Look for this: leaves folded into tubes with white streaks where the caterpillar scraped the green. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Your [cropping calendar](/features/cropping-calendar) dates every lot from its own planting day. Put a scouting task on the weeks the rice leaffolder likes to strike. The [growth stages](/features/growth-stages-and-weather) view shows when each lot gets there."
+        },
+        {
+          "title": "Count before you act",
+          "text": "Scout every week from tillering to flowering and open a few fresh folds. Before booting the crop regrows lost leaf, so do not spray. From booting on, act only when the flag leaf and the two leaves below it are heading toward more than half eaten and live caterpillars are in the folds. Save each count in a [note with a photo](/features/notes-photos-and-voice), lot by lot, before you spend."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 29 active ingredients on Philippine labels for rice leaffolder on palay. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are chlorantraniliprole, cartap hydrochloride and chlorantraniliprole plus thiamethoxam. Leaffolder in China has grown less sensitive to chlorantraniliprole after heavy use."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Spray on a dry day. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. Then the Compatibility Checker and the [Coverage Planner](/features/residual-effect-calendar) tell you what can share a tank and how long it protects."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Keep every insecticide off the crop for the first 30 to 40 days. Early leaf damage rarely costs grain. Plant at a moderate density and give balanced fertilizer. Lush, dark green rice draws the moths. Spare its natural enemies: many small wasps lay their eggs in leaffolder eggs and caterpillars. Keep them as tasks on next season's calendar."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Protect the flag leaf on time",
       "text": "anee.io shows when each lot reaches booting and heading, reminds your team to scout, and lets Anee read a photo of the folded leaves.",
@@ -252,6 +297,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop rice leaffolder (mambibilot)?",
+          "a": "Scout every week from tillering to flowering and open a few fresh folds. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 29 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control rice leaffolder in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names rice leaffolder, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What is the leaffolder called in Tagalog?",
           "a": "It is mambibilot or maniniklop. Both names describe how the caterpillar rolls or folds the leaf."

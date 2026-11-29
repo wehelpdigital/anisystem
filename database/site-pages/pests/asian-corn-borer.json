@@ -11,7 +11,9 @@
   "keywords": [
     "asian corn borer",
     "asiatic corn borer",
-    "fall armyworm"
+    "fall armyworm",
+    "how to stop Asian corn borer",
+    "how to control Asian corn borer"
   ],
   "excerpt": "The Asian corn borer (Ostrinia furnacalis), also called the Asiatic corn borer, is the caterpillar that drills into corn stalks, tassels and ears. It is the most widespread and destructive corn stemborer in Southeast Asia, and Filipino farmers have fought it for decades. This guide covers how to spot it, how it hurts the crop, and the Philippine methods that keep it down.",
   "heroImage": {
@@ -258,6 +260,49 @@
       "text": "On anee.io, the [growth stages](/features/growth-stages-and-weather) view shows the stage of each lot on any date, so you can see when the eight leaf stage, the Trichogramma windows and tasseling arrive. Put those tasks on the cropping calendar, and anee.io reminds you when they fall due."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Asian Corn Borer with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "The surest way to stop the Asian corn borer: find it early, act only when the count says so, and use a product that still works. anee.io, the farm app we built on our own farms, carries each step for every lot. It works for every lot of corn and sorghum."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and the stems or the grains. The finder shows the Asian corn borer with photos and signs. Look for this: pinholes in the leaves, tunnels in the stalk, broken tassels and bored ears. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Your [cropping calendar](/features/cropping-calendar) dates every lot from its own planting day. Put a scouting task on the weeks the Asian corn borer likes to strike. The [growth stages](/features/growth-stages-and-weather) view shows when each lot gets there."
+        },
+        {
+          "title": "Count before you act",
+          "text": "From about day 20 to silking, check 20 plants at each of five spots every week for egg masses under the leaves and pinholes in the whorl. Egg laying peaks near day 40 to 45. The old local rule is to act at more than 100 larvae per 100 plants, or when half the plants show fresh pinhole and shot hole feeding, while larvae are still in the whorl. Log each count as a [note with a photo](/features/notes-photos-and-voice), so you see whether the numbers climb."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 25 active ingredients on Philippine labels for Asian corn borer on corn. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are chlorantraniliprole, emamectin benzoate and pyridalyl. Change groups from one spray to the next, so the pest cannot learn to survive one."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Spray on a dry day. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. Then the Compatibility Checker and the [Coverage Planner](/features/residual-effect-calendar) tell you what can share a tank and how long it protects."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Plant at the same time as the farms around you, so the moths find no younger corn to move into. Detassel 75 percent of plants at early tasseling, before pollen shed: keep one tasseled row in every four, and always detassel the first row. Spare its natural enemies: Trichogramma egg wasps stop borer eggs from hatching: release cards near day 28 to 30 and again near day 35 to 37. Put these jobs on next season's calendar so they happen on time."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Time every corn borer task on anee.io",
       "text": "Set your planting date and anee.io dates your Trichogramma releases, detasseling and scouting by days after planting. Ask Anee, the smart farm technician, in Tagalog or English if you find damage you cannot name.",
@@ -272,6 +317,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop Asian corn borer?",
+          "a": "From about day 20 to silking, check 20 plants at each of five spots every week for egg masses under the leaves and pinholes in the whorl. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 25 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control Asian corn borer in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names Asian corn borer, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Is the Asiatic corn borer the same as the Asian corn borer?",
           "a": "Yes. Both names refer to Ostrinia furnacalis."

@@ -14,7 +14,9 @@
     "hellula undalis",
     "webworm in cabbage",
     "cabbage heart worm",
-    "cabbage pests in the Philippines"
+    "cabbage pests in the Philippines",
+    "how to stop cabbage webworm",
+    "how to control cabbage webworm"
   ],
   "excerpt": "The cabbage webworm, Hellula undalis, is a small striped caterpillar that eats the growing point of young cabbage. It leaves silk webbing and frass, and a damaged plant may not make a head. Here is how to spot it early and keep your seedlings safe.",
   "heroImage": {
@@ -178,6 +180,45 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Cabbage Webworm with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "You stop the cabbage webworm by finding it early and working against it in the field. No product names the webworm on its label yet. Sprays you use for diamondback moth, such as Bt or spinosad, also hit it when they reach the heart of young plants. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of cabbage, pechay, mustard and other crops."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and the leaves or the stems. The finder shows the cabbage webworm with photos and signs. Look for this: silk webbing and frass sit in the heart of young plants. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Your [cropping calendar](/features/cropping-calendar) dates every lot from its own planting day. Put a scouting task on the weeks the cabbage webworm likes to strike. The [growth stages](/features/growth-stages-and-weather) view shows when each lot gets there."
+        },
+        {
+          "title": "Count before you act",
+          "text": "For the first month after transplanting, check the hearts of 20 plants at 5 spots twice a week for silk and fresh frass. Act when more than 1 in 20 hearts is webbed, since one larva in the growing point can kill the head. Save each count in a [note with a photo](/features/notes-photos-and-voice), lot by lot, before you spend."
+        },
+        {
+          "title": "Know when a spray will not help",
+          "text": "Here the field work does the job. Ask Anee to plan it for your own lot before you buy anything."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Raise seedlings under fine net, in a seedbed kept clean of weeds and old crop remains. Transplant strong seedlings about 5 to 6 inches tall. They outgrow early damage better. Spare its natural enemies: the wasp Chelonus blackburni and other small wasps attack the eggs and larvae. Keep them as tasks on next season's calendar."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -192,6 +233,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop cabbage webworm?",
+          "a": "No product names the webworm on its label yet. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. Anee helps you plan the field work for your lot."
+        },
+        {
+          "q": "Which app helps control cabbage webworm in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names cabbage webworm, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Why is the webworm so harmful?",
           "a": "It feeds at the growing point, so one larva can stunt or ruin a young plant."

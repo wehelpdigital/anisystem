@@ -25,7 +25,9 @@
     "brown planthopper",
     "brown plant hopper symptoms",
     "rice leaffolder",
-    "sheath blight"
+    "sheath blight",
+    "how to stop rice insects",
+    "how to control rice insects"
   ],
   "excerpt": "Rice insects in the Philippines range from stem borers that kill tillers to rice bugs that empty the grain. Most fields also hold spiders, wasps and beetles that eat those pests for free. This guide names the main pests by crop stage, shows the damage to look for, and links to a full page on each one.",
   "heroImage": {
@@ -208,6 +210,45 @@
       "text": "When your counts justify a spray, match the product to the pest. Chlorantraniliprole products such as Virtako and Prevathon list stem borer on rice. Pymetrozine in Chess targets the brown planthopper, while lambda cyhalothrin in Karate and Alika covers a broad range that includes the rice bug. Always follow the label and the FPA registration. Our guides to [rice insecticides](/blog/rice-insecticides-alika-virtako-chess) and to the [FPA](/blog/fertilizer-and-pesticide-authority) explain more."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Rice Insects with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "anee.io, the farm app we built on our own farms in the Philippines, turns this guide into work done on time. It names the pest from what you see, dates the weeks to watch, and picks a control that still works."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and what you see. The likely pests come up with photos and signs. Or send a photo to [Anee](/features/ai-agricultural-technician)."
+        },
+        {
+          "title": "Watch the right weeks",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows its stage on any date, so each scouting task lands on time."
+        },
+        {
+          "title": "Choose a control that works",
+          "text": "The Pest Finder lists the active ingredients on Philippine labels for each one, best first, with its group. It marks the ones not advised."
+        },
+        {
+          "title": "Act on the right day",
+          "text": "Spray on a dry day. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. Then the Compatibility Checker and the [Coverage Planner](/features/residual-effect-calendar) tell you what can share a tank and how long it protects."
+        },
+        {
+          "title": "Keep a record",
+          "text": "Save what you find in a [note with a photo](/features/notes-photos-and-voice), lot by lot, so next season starts with what this one taught you."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Know which pest to expect this week",
       "text": "anee.io dates every lot from its own day zero, shows the growth stage and what to watch for, and lets Anee read a photo of the insect you found.",
@@ -222,6 +263,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop rice insects?",
+          "a": "Name each one first, act only in the weeks of harm, and choose a control that still works. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you when to scout, and the finder lists what works."
+        },
+        {
+          "q": "Which app helps control rice insects in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder, Disease Finder and Weed Control Helper name the problem, and Anee answers about a photo. The cropping calendar and weather forecast put every job on the right day. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What are the most common rice insects in the Philippines?",
           "a": "Stem borers, the rice bug or atangya, the rice black bug, the brown planthopper, the rice leaffolder, the whorl maggot, armyworms and thrips."

@@ -18,7 +18,9 @@
     "alika insecticide",
     "karate insecticide",
     "lambda cyhalothrin",
-    "rice insects"
+    "rice insects",
+    "how to stop rice bug",
+    "how to control rice bug"
   ],
   "excerpt": "The rice bug, Leptocorisa oratorius, is the slender, foul smelling insect that Tagalog farmers call atangya. It sucks the grains of palay (rice still in the husk) while they are still milky, and a heavy attack leaves panicles full of empty, spotted grains. This guide shows how to tell it from the black bug, when to count it, and when a spray really pays.",
   "heroImage": {
@@ -261,6 +263,49 @@
       "text": "The table stops at the ten best. 13 more on Philippine labels for it, most of them older or broad chemistry, are left out. The [Pest Finder](/features/pest-and-disease-finders) in anee.io lists every one, crop by crop, with the products sold here and the popular brands marked."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Rice Bug (Alitangya or Atangya) with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop the rice bug, catch it while still few. Act only in the weeks of harm, with a product that still works. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick palay and the grains. The finder shows the rice bug with photos and signs. Look for this: empty or spotted grains at the milk stage, and a strong smell in the field. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows each lot's stage on any date. Add a scouting task for the weeks the rice bug does harm."
+        },
+        {
+          "title": "Count before you act",
+          "text": "From the start of flowering to hard dough, walk the field at dawn or late afternoon every few days and count bugs on 20 hills. Act only when you find more than 10 bugs in 20 hills, or more than 5 bugs per square meter at the milk stage. Save each count in a [note with a photo](/features/notes-photos-and-voice), lot by lot, before you spend."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 23 active ingredients on Philippine labels for rice bug on palay. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are lambda cyhalothrin, malathion and lambda cyhalothrin plus thiamethoxam. Change groups from one spray to the next, so the pest cannot learn to survive one."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Spray on a dry day. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. Then the Compatibility Checker and the [Coverage Planner](/features/residual-effect-calendar) tell you what can share a tank and how long it protects."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Cut grassy weeds on the pilapil, the canals and the field edges before the crop flowers, so the bugs have nowhere to breed and wait. Plant in the same weeks as your neighbors after a fallow of a month or more, so bugs cannot move from early fields to late ones. Spare its natural enemies: tiny egg wasps (Gryon) and long horned grasshoppers destroy rice bug eggs on the leaves. Put these jobs on next season's calendar so they happen on time."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "See the milky stage coming",
       "text": "anee.io dates every lot from its own day zero, shows its growth stage on any date, and lets you ask Anee about a photo of the bug you found.",
@@ -275,6 +320,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop rice bug (alitangya)?",
+          "a": "From the start of flowering to hard dough, walk the field at dawn or late afternoon every few days and count bugs on 20 hills. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 23 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control rice bug in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names rice bug, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What is the rice bug called in Tagalog?",
           "a": "Atangya or alitangya in Tagalog, dangaw in Ilocano, and tiangaw in many Visayan towns. One Camarines Sur source gives tayangaw. Tagalog dictionaries also use alitangya for the rice black bug, so look at the insect before you decide."

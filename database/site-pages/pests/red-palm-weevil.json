@@ -14,7 +14,9 @@
     "Rhynchophorus ferrugineus",
     "palm weevil coconut",
     "coconut trunk borer",
-    "sago palm weevil"
+    "sago palm weevil",
+    "how to stop red palm weevil",
+    "how to control red palm weevil"
   ],
   "excerpt": "The red palm weevil, Rhynchophorus ferrugineus, is a large reddish weevil whose grubs tunnel inside the trunk and crown of the palm. The damage stays hidden for a long time, and a hollowed palm can collapse. This page shows the early signs and the farm practices that keep it out.",
   "heroImage": {
@@ -207,6 +209,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Red Palm Weevil with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop the red palm weevil, catch it while still few. Act only in the weeks of harm, with a product that still works. anee.io, the farm app we built on our own farms in the Philippines, puts each step on your phone. It works for every lot of coconut and oil palm."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and the stems or the whole plant. The finder shows the red palm weevil with photos and signs. Look for this: holes appear at the base of the fronds or in the trunk. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Your [cropping calendar](/features/cropping-calendar) dates every lot from its own planting day. Put a scouting task on the weeks the red palm weevil likes to strike. The [growth stages](/features/growth-stages-and-weather) view shows when each lot gets there."
+        },
+        {
+          "title": "Count before you act",
+          "text": "Walk the palms each month and look for holes oozing brown liquid with chewed fiber at the trunk or frond bases, a wilting spear leaf, or a gnawing sound when you put an ear to the trunk. Act on the first palm you find, and look harder at its neighbors. A rising trap catch means more palms are being hit. Log each count as a [note with a photo](/features/notes-photos-and-voice), so you see whether the numbers climb."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 1 active ingredients on Philippine labels for red palm weevil on coconut. They come best first, each with its IRAC group. It also marks the ones not advised. The first one is imidacloprid."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. The Compatibility Checker tells you what can share a tank. The [Coverage Planner](/features/residual-effect-calendar) shows how many days a spray keeps working."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Do not wound the trunk: cut no climbing steps, and cut green fronds about 120 cm from the trunk. Seal any trunk wound or cut at once with tar or mud. The females lay eggs in fresh wounds. Spare its natural enemies: earwigs and assassin bugs eat the eggs and young grubs. Keep them as tasks on next season's calendar."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -221,6 +266,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop red palm weevil?",
+          "a": "Walk the palms each month and look for holes oozing brown liquid with chewed fiber at the trunk or frond bases, a wilting spear leaf, or a gnawing sound when you put an ear to the trunk. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 1 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control red palm weevil in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names red palm weevil, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Why do I see no damage until the palm collapses?",
           "a": "The grubs live and feed inside the palm. A palm can be badly eaten inside long before anything shows outside."

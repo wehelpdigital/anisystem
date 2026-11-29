@@ -13,7 +13,9 @@
     "haspan flatsedge",
     "bungot bungot",
     "manik manikan",
-    "sedge weed in rice"
+    "sedge weed in rice",
+    "how to stop Cyperus haspan",
+    "how to control Cyperus haspan"
   ],
   "excerpt": "Cyperus haspan, or haspan flatsedge, is a slender sedge weed of irrigated and rainfed lowland rice fields in the Philippines. Farmers know it as bungot bungot, manik manikan and other names. It spreads by seed and by rootstocks. This page shows how to spot it and how to control it in your palay.",
   "heroImage": {
@@ -213,6 +215,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Cyperus haspan with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "You stop Cyperus haspan with a clean start and water and weeding on time. Then use the right herbicide for the age of your crop. It is a perennial and comes back from its roots, so one weeding is rarely enough. anee.io keeps those jobs on your calendar, counted from the day you planted each lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other sedges, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "Keep the paddy flooded early and pull it young, before the loose heads seed. Dig out older clumps with their base. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on sedges at that age. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Weed the bunds and canals before the plants seed, and sow clean seed. Mark the patches in a [note with a photo](/features/notes-photos-and-voice) for next season."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -227,6 +268,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I get rid of Cyperus haspan (balabalangutan)?",
+          "a": "Keep the paddy flooded early and pull it young, before the loose heads seed. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on sedges at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
+        },
+        {
+          "q": "Which app helps control weeds like Cyperus haspan in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
         {
           "q": "What do farmers call Cyperus haspan in Tagalog and other local languages?",
           "a": "Farmers call it balabalangutan, barsanga, bungot bungot or manik manikan. Its English name is haspan flatsedge. Note that barsanga is also a name for purple nutsedge, so check the plant itself before you choose how to control it. Look for slender stems with a rib on each side and finger like spikelet clusters."

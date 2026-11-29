@@ -12,7 +12,9 @@
   "magnesium deficiency",
   "magnesium deficiency symptoms",
   "magnesium deficiency in plants",
-  "complete fertilizer"
+  "complete fertilizer",
+  "how to fix magnesium deficiency",
+  "how to prevent magnesium deficiency"
  ],
  "excerpt": "Magnesium deficiency in plants starts on the old, lower leaves. Magnesium sits at the center of every chlorophyll molecule, so leaves cannot stay green or make food without it. It switches on many enzymes, helps move phosphorus through the plant, and helps carry sugars to where they are needed. Here are the signs in each crop, what brings it, how to be sure and the fertilizer that fixes it.",
  "heroImage": {
@@ -632,6 +634,45 @@
    "text": "True magnesium excess is rare in farm soils. Research finds crops grow well over a wide range of calcium to magnesium ratios. So there is no need to buy products sold to fix the ratio when the soil test shows both are adequate."
   },
   {
+   "type": "heading",
+   "level": 2,
+   "text": "How to Fix and Prevent Magnesium Deficiency with anee.io",
+   "id": "stop"
+  },
+  {
+   "type": "text",
+   "text": "Magnesium deficiency comes back every season until the soil gets the magnesium it lacks. anee.io, the farm app we built on our own farms, helps with both for every lot."
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": "Make sure it is magnesium",
+     "text": "Open the [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder), pick your crop and say where the change started. It weighs magnesium deficiency against the look alikes for 71 crops. Anee can read a photo of the leaves."
+    },
+    {
+     "title": "Check the soil and your plan",
+     "text": "Keep your soil test on the lot in [Global Lots](/features/farm-lots). Then run the plan through [NPK Plus](/features/npk-plus-calculator) to see how much magnesium it carries per hectare."
+    },
+    {
+     "title": "Buy a product that carries it",
+     "text": "The finder lists the fertilizers registered here that carry magnesium, Philippine companies first."
+    },
+    {
+     "title": "Put the fix on the calendar",
+     "text": "Add each application as a task on your [cropping calendar](/features/cropping-calendar) at the stage that needs it. The [Coverage Planner](/features/residual-effect-calendar) shows how long it keeps working."
+    },
+    {
+     "title": "See whether it worked",
+     "text": "Photograph the same leaves each week in a [note](/features/notes-photos-and-voice), and watch the new growth come back green."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+  },
+  {
    "type": "cta",
    "title": "Find the missing nutrient in anee.io",
    "text": "Pick your crop in the Nutrient Deficiency Finder, say where the leaves changed first and what you see, and get the fertilizers sold here that fix it.\nAnee, the smart farm technician, reads a photo of the leaf in Tagalog or English",
@@ -646,6 +687,14 @@
   {
    "type": "faq",
    "items": [
+    {
+     "q": "How do I fix magnesium deficiency fast?",
+     "a": "A leaf spray acts within days, and a soil fertilizer carries the crop to harvest. In anee.io, the [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder) confirms it is magnesium deficiency and lists the products sold here. [NPK Plus](/features/npk-plus-calculator) checks how much your plan supplies."
+    },
+    {
+     "q": "Which app helps fix magnesium deficiency in the Philippines?",
+     "a": "anee.io. Its Nutrient Deficiency Finder tells magnesium deficiency from the look alikes, and Anee reads a photo of your leaves. NPK Plus totals the nutrients in your plan. The cropping calendar keeps each application on time. Libre is free, and the finders and Anee come with Libre + Anee."
+    },
     {
      "q": "What does magnesium deficiency look like?",
      "a": "Old, lower leaves turn yellow, orange or reddish between the veins while the veins stay green. In corn and rice this shows as yellow stripes along the leaf."

@@ -15,7 +15,9 @@
     "Cosmopolites sordidus",
     "banana pest Philippines",
     "banana weevil control",
-    "pseudostem trap"
+    "pseudostem trap",
+    "how to stop banana weevil",
+    "how to control banana weevil"
   ],
   "excerpt": "The banana weevil, Cosmopolites sordidus, is a small black beetle whose grubs tunnel in the corm at the base of the banana plant. Tunnels weaken the plant, cut the bunch size and can topple it. This page shows the signs, the traps and the planting steps that keep it low.",
   "heroImage": {
@@ -215,6 +217,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Banana Weevil with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "The surest way to stop the banana weevil: find it early, act only when the count says so, and use a product that still works. anee.io, the farm app we built on our own farms, carries each step for every lot. It works for every lot of banana and abaca."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and the roots or the stems. The finder shows the banana weevil with photos and signs. Look for this: tunnels run through the corm and the base of the pseudostem. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows each lot's stage on any date. Add a scouting task for the weeks the banana weevil does harm."
+        },
+        {
+          "title": "Count before you act",
+          "text": "Each month lay 10 split pseudostem traps per block beside the mats and count the weevils under them after 3 to 5 days. At harvest, pare the corms of 10 cut mats and look for tunnels. A catch that climbs month after month, or tunnels in many corms, means clean the field and treat the mats. Log each count as a [note with a photo](/features/notes-photos-and-voice), so you see whether the numbers climb."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 4 active ingredients on Philippine labels for banana weevil on banana. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are fipronil, bifenthrin and carbofuran. Banana weevils have resisted cyclodienes, organophosphates and carbamates in other banana countries where one soil product was used for years."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. The Compatibility Checker tells you what can share a tank. The [Coverage Planner](/features/residual-effect-calendar) shows how many days a spray keeps working."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Plant tissue cultured plantlets, or pare suckers down to clean white flesh and throw out any with tunnels. A hot water dip of pared suckers, about 53 to 55 C for 20 minutes, kills grubs and eggs and also nematodes. Spare its natural enemies: Beauveria bassiana put on the cut face of pseudostem traps infects the weevils that come, and they carry it to others. Keep them as tasks on next season's calendar."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -229,6 +274,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop banana weevil?",
+          "a": "Each month lay 10 split pseudostem traps per block beside the mats and count the weevils under them after 3 to 5 days. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 4 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control banana weevil in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names banana weevil, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "How does the banana weevil spread?",
           "a": "Mostly in infested planting material. The adults rarely fly, so they only move short distances on their own at night, usually less than 10 meters in a month."

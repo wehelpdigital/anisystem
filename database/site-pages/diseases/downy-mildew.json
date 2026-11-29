@@ -15,7 +15,9 @@
     "downy mildew in ampalaya",
     "Pseudoperonospora cubensis",
     "cucumber downy mildew",
-    "yellow spots on ampalaya leaves"
+    "yellow spots on ampalaya leaves",
+    "how to stop downy mildew",
+    "how to control downy mildew"
   ],
   "excerpt": "Downy mildew is a leaf disease of ampalaya, cucumber, squash, melon and the other cucurbits. It makes yellow, angular spots on top of the leaf and a gray fuzz underneath, and in wet weather it can kill the vines. This page shows how to spot it early and how to stop it.",
   "heroImage": {
@@ -235,6 +237,49 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Downy Mildew with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Downy mildew is easier to prevent than to cure. A spray works best before the water mold spreads. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of bitter gourd, squash, cucumber and other crops."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick your crop and what you see. The finder shows downy mildew with photos and signs. Look for this: yellow spots appear on older leaves, round at first, then angular between the veins. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Wet, humid days feed the water mold. Check the [farm weather forecast](/features/farm-weather-forecast) and [Satellite Weather](/features/satellite-weather) before a long rain. Plan any protective spray for the dry hours before it."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "In [Variety Ranking](/features/variety-research), Anee compares the newest varieties of your crop for your field. Yield, maturity and resistance sit side by side."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "Too much nitrogen feeds many leaf diseases. [NPK Plus](/features/npk-plus-calculator) adds up every nutrient in your plan against the usual rate. An overdose shows before you buy."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 7 active ingredients on Philippine labels for downy mildew on watermelon. They come best first, each with its FRAC group. The first three are mancozeb, chlorothalonil and cyazofamid. Cucurbit downy mildew resists the strobilurins (FRAC 11) and metalaxyl (FRAC 4) widely in Asia, and resistance to the CAA group (FRAC 40) has been found in some countries. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Plant a tolerant or resistant variety. In the rainy season it is the cheapest protection you can buy. Water early in the day at the base of the vines so the leaves dry before night. Mark the sick patches in a [note with a photo](/features/notes-photos-and-voice), so next season starts where this one ended."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -249,6 +294,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop downy mildew?",
+          "a": "Plant a tolerant or resistant variety. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. The finder lists the 7 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control downy mildew in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names downy mildew, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What causes downy mildew in ampalaya?",
           "a": "A water mold called Pseudoperonospora cubensis. It survives on living cucurbits and weeds, and its spores spread in wind and rain splash. It does best in warm, damp weather, above all when there is fog or a heavy dew."

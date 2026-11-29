@@ -13,7 +13,9 @@
     "Kangkong dapa",
     "Ludwigia adscendens",
     "broadleaf weed",
-    "water weeds in rice"
+    "water weeds in rice",
+    "how to stop creeping water primrose",
+    "how to control creeping water primrose"
   ],
   "excerpt": "Creeping water primrose is a floating, creeping broadleaf weed that farmers call Kangkong dapa. It grows in both irrigated and rainfed lowland rice fields in the Philippines, wherever water stands for long. This page shows you how to spot it by its white flowers and spongy roots, and how to control it before it takes over.",
   "heroImage": {
@@ -215,6 +217,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Creeping Water Primrose with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop creeping water primrose, start before planting and hit it while it is small. Never let it seed. It is a perennial and comes back from its roots, so one weeding is rarely enough. anee.io, the farm app we built on our own farms in the Philippines, dates each of those jobs from your planting day."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other broadleaf weeds, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "Pull the floating stems out of canals and the paddy before transplanting. Pieces root again, so carry them out of the field. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on broadleaf weeds at that age. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Pull the plants that slip past before they seed, and keep the bunds clean. Record each patch in a [note with a photo](/features/notes-photos-and-voice)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -229,6 +270,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I get rid of creeping water primrose (kangkong dapa)?",
+          "a": "Pull the floating stems out of canals and the paddy before transplanting. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on broadleaf weeds at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
+        },
+        {
+          "q": "Which app helps control weeds like creeping water primrose in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
         {
           "q": "What is creeping water primrose called in Tagalog?",
           "a": "Farmers call it Kangkong dapa. Its scientific name is Ludwigia adscendens, and it is a relative of the yellow flowered kahoy kahoy weeds. Local names can change between provinces. So check for the white flowers with a yellow center and the clusters of white, spongy roots on the stem to be sure you have the right plant."

@@ -14,7 +14,9 @@
     "black rot of cabbage",
     "black rot of crucifers",
     "Xanthomonas campestris pv. campestris",
-    "cabbage leaf disease"
+    "cabbage leaf disease",
+    "how to stop black rot",
+    "how to control black rot"
   ],
   "excerpt": "Black rot is a bacterial disease of cabbage and other crucifers that makes yellow, V shaped patches along the leaf edge. The veins turn black. It spreads fast in hot, wet weather, and it travels in the seed, so clean seed is your first defense.",
   "heroImage": {
@@ -204,6 +206,49 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Black Rot of Cabbage with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "You stop black rot by starting clean and watching the weather that feeds it. Spray only when it pays. anee.io, the farm app we built on our own farms in the Philippines, puts each step on your phone. It works for every lot of cabbage, pechay, mustard and other crops."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick your crop and what you see. The finder shows black rot with photos and signs. Look for this: yellow to brown V shaped patches start at the leaf edge. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Wet, humid days feed the bacterium. Check the [farm weather forecast](/features/farm-weather-forecast) and [Satellite Weather](/features/satellite-weather) before a long rain. Plan any protective spray for the dry hours before it."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "Before you buy seed, let Anee run [Variety Ranking](/features/variety-research). She lines up the newest varieties with their yield, maturity and resistance."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "A crop fed too much nitrogen catches leaf diseases more easily. Check your plan in [NPK Plus](/features/npk-plus-calculator) first. It totals every nutrient against the usual rate."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 3 active ingredients on Philippine labels for black rot on cabbage. They come best first, each with its FRAC group. The first three are copper hydroxide, bordeaux mixture and cuprous oxide. Change groups between sprays so the bacterium cannot learn to survive one. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Buy certified clean seed, and never save seed from a crop that had black rot. The bacterium lives in seed for years. Soak doubtful cabbage seed in hot water at 50 degrees Celsius for 25 minutes. It lowers the risk but can lower germination. Save a [note with a photo](/features/notes-photos-and-voice) of every sick patch, lot by lot."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -218,6 +263,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop black rot?",
+          "a": "Buy certified clean seed, and never save seed from a crop that had black rot. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. The finder lists the 3 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control black rot in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names black rot, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What causes black rot in cabbage?",
           "a": "The bacterium Xanthomonas campestris pv. campestris causes it. It travels in seed, seedlings, splashing water and crop debris."

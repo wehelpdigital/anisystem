@@ -15,7 +15,9 @@
     "Alternaria solani",
     "early blight on potato",
     "target spot on tomato leaves",
-    "tomato blight control"
+    "tomato blight control",
+    "how to stop early blight",
+    "how to control early blight"
   ],
   "excerpt": "Early blight is a fungal disease of tomato, potato, eggplant and pepper caused by Alternaria solani. It starts as small brown spots with target rings on the oldest leaves, then strips the plant from the bottom up. This page shows how to spot it, how much harm it does and how to control it.",
   "heroImage": {
@@ -260,6 +262,49 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Early Blight with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop early blight, plant a variety that resists it and feed the crop without overfeeding. Then catch the first spots early. anee.io, the farm app we built on our own farms in the Philippines, puts each step on your phone. It works for every lot of potato and tomato."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick your crop and what you see. The finder shows early blight with photos and signs. Look for this: small brown spots with yellow edges appear first on the oldest, lowest leaves. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Wet, humid days feed the fungus. Check the [farm weather forecast](/features/farm-weather-forecast) and [Satellite Weather](/features/satellite-weather) before a long rain. Plan any protective spray for the dry hours before it."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "Before you buy seed, let Anee run [Variety Ranking](/features/variety-research). She lines up the newest varieties with their yield, maturity and resistance."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "A crop fed too much nitrogen catches leaf diseases more easily. Check your plan in [NPK Plus](/features/npk-plus-calculator) first. It totals every nutrient against the usual rate."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 18 active ingredients on Philippine labels for early blight on tomato. They come best first, each with its FRAC group. The first three are chlorothalonil, mancozeb and azoxystrobin plus difenoconazole. Early blight has become resistant to the strobilurins (FRAC 11) and to some SDHI fungicides (FRAC 7) in many countries. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Start with clean seed and healthy seedlings, and throw out any seedling with dark leaf spots or a sunken lesion on the stem. Stake or trellis tomato and prune the lowest leaves so the canopy dries fast after rain. Save a [note with a photo](/features/notes-photos-and-voice) of every sick patch, lot by lot."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -274,6 +319,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop early blight?",
+          "a": "Start with clean seed and healthy seedlings, and throw out any seedling with dark leaf spots or a sunken lesion on the stem. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. The finder lists the 18 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control early blight in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names early blight, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What causes early blight in tomato?",
           "a": "The fungus Alternaria solani, also named Alternaria linariae on tomato. It survives in old crop debris and on seed, and its spores spread by wind, rain splash and overhead watering. Warm, humid weather with heavy dew helps it most."

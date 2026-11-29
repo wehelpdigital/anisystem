@@ -13,7 +13,9 @@
     "Echinochloa crus galli",
     "bayakibok",
     "humay humay",
-    "grass weed in rice fields"
+    "grass weed in rice fields",
+    "how to stop barnyard grass",
+    "how to control barnyard grass"
   ],
   "excerpt": "Barnyard grass is a tall, fast growing grass weed of irrigated and rainfed lowland rice fields in the Philippines. When young, it looks almost exactly like palay, so many plants escape weeding. This page shows how to spot it, how much harm it does and how to control it, even where some herbicides no longer work.",
   "heroImage": {
@@ -220,6 +222,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Barnyard Grass with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop barnyard grass, start before planting and hit it while it is small. Never let it seed. anee.io, the farm app we built on our own farms in the Philippines, dates each of those jobs from your planting day."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other grasses, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "Sow clean seed, flood the field early and keep the water steady, and pull the plants that slip past before their heads open. It drops seed within about two months. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on grasses at that age. Of these, 9 name barnyard grass on Philippine labels for palay. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Weed the bunds and canals before the plants seed, and sow clean seed. Mark the patches in a [note with a photo](/features/notes-photos-and-voice) for next season."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -234,6 +275,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I get rid of barnyard grass (antena)?",
+          "a": "Sow clean seed, flood the field early and keep the water steady, and pull the plants that slip past before their heads open. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on grasses at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
+        },
+        {
+          "q": "Which app helps control weeds like barnyard grass in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
         {
           "q": "What do farmers call barnyard grass in the Philippines?",
           "a": "It has many local names. You may hear antena, bayakibok, biyuro, humay humay, marapagay, naik, palay pato or telebisyon, depending on the region. Its scientific name is Echinochloa crus galli. A few of these names also cover close relatives, such as Echinochloa glabrescens. So check the plant itself before you decide which weed you have."

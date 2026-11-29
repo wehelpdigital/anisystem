@@ -15,7 +15,9 @@
     "mayang simbahan",
     "birds eating palay",
     "tree sparrow rice",
-    "how to stop birds from eating rice"
+    "how to stop birds from eating rice",
+    "how to stop rice birds",
+    "how to control rice birds"
   ],
   "excerpt": "Rice birds, the small maya, feed on palay when the grain turns milky and ripe. Only four species out of dozens eat rice, so not every bird in your field is a pest. Here is how to tell them apart and what helps.",
   "heroImage": {
@@ -178,6 +180,45 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Rice Birds with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "You stop rice birds by finding them early and working against them in the field. No spray or poison is advised. Bird poisons kill other birds and wildlife, and none is named for rice birds. anee.io, the farm app we built on our own farms, carries each step for every lot. It works for every lot of palay and sorghum."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and the grains. The finder shows rice birds with photos and signs. Look for this: flocks of small brown or chestnut birds land on the panicles at the milky stage. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names them."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Your [cropping calendar](/features/cropping-calendar) dates every lot from its own planting day. Put a scouting task on the weeks rice birds strike. The [growth stages](/features/growth-stages-and-weather) view shows when each lot gets there."
+        },
+        {
+          "title": "Count before you act",
+          "text": "Watch the field at dawn and late afternoon from the milk stage to harvest and make sure the flock really feeds on the panicles. Start guarding at the first flocks. Birds that settle into a habit of one field are hard to move. Save each count in a [note with a photo](/features/notes-photos-and-voice), lot by lot, before you spend."
+        },
+        {
+          "title": "Know when a spray will not help",
+          "text": "Here the field work does the job. Ask Anee to plan it for your own lot before you buy anything."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Plant together with the farms around you, so the ripening window is short and the flocks spread across many fields. Guard the field at dawn and dusk from the milk stage to ripening, and change the scaring method often. Birds soon ignore one trick. Spare its natural enemies: leave egrets, herons, harriers and owls alone: they eat insects, frogs and rats, not grain. Keep them as tasks on next season's calendar."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -192,6 +233,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop rice birds (maya is the name for all four species. Mayang simbahan is the tree sparrow.)?",
+          "a": "No spray or poison is advised. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names them from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks them do harm. Anee helps you plan the field work for your lot."
+        },
+        {
+          "q": "Which app helps control rice birds in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names rice birds, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Which birds are the maya?",
           "a": "There are four: the tree sparrow Passer montanus and three munias, the chestnut, the scaly breasted and the white bellied munia."

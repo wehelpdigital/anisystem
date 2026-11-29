@@ -14,7 +14,9 @@
     "armyworm in onion",
     "spodoptera exigua",
     "beet armyworm",
-    "onion pests in Nueva Ecija"
+    "onion pests in Nueva Ecija",
+    "how to stop onion armyworm",
+    "how to control onion armyworm"
   ],
   "excerpt": "The onion armyworm, Spodoptera exigua, is a caterpillar that scrapes and eats onion leaves, and it moves like an army. It caused a huge outbreak in Nueva Ecija in 2016. This page shows the signs, the traps and the steps that work.",
   "heroImage": {
@@ -219,6 +221,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Onion Armyworm with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Stopping the onion armyworm takes three things. Know it on sight, act at the right time, and pick a control that still works. anee.io, the farm app we built on our own farms, carries each step for every lot. It works for every lot of onion, spring onion, shallot and other crops."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and the leaves. The finder shows the onion armyworm with photos and signs. Look for this: white, cotton like egg masses sit on the leaves. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows each lot's stage on any date. Add a scouting task for the weeks the onion armyworm does harm."
+        },
+        {
+          "title": "Count before you act",
+          "text": "From 2 weeks after transplanting, check 20 plants at 5 spots twice a week for white, cottony egg masses and groups of tiny larvae. Crush them by hand. Spray only when young larvae show in many spots after handpicking, or when pheromone trap catches jump. Log each count as a [note with a photo](/features/notes-photos-and-voice), so you see whether the numbers climb."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 6 active ingredients on Philippine labels for onion armyworm on onion. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are flubendiamide, cyantraniliprole and emamectin benzoate. Beet armyworm in Asia resists pyrethroids, organophosphates and carbamates, and in China many fields now resist diamides and some resist emamectin."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. The Compatibility Checker tells you what can share a tank. The [Coverage Planner](/features/residual-effect-calendar) shows how many days a spray keeps working."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Crush the white, cottony egg masses and the groups of tiny larvae (harabas) by hand while scouting. Hang sex pheromone traps from transplanting and read them every few days to time your control. Spare its natural enemies: spiders, earwigs and predatory wasps eat eggs and larvae. Put these jobs on next season's calendar so they happen on time."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -233,6 +278,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop onion armyworm?",
+          "a": "From 2 weeks after transplanting, check 20 plants at 5 spots twice a week for white, cottony egg masses and groups of tiny larvae. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 6 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control onion armyworm in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names onion armyworm, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Why is it called armyworm?",
           "a": "Because the caterpillars move in large groups across the field, like an army, when food runs out."

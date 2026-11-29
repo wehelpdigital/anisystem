@@ -15,7 +15,9 @@
     "sheath blight",
     "rice blast",
     "bacterial leaf blight",
-    "tungro"
+    "tungro",
+    "how to stop rice diseases",
+    "how to control rice diseases"
   ],
   "excerpt": "Rice diseases cut into the palay harvest every season, and most of them strike at a predictable stage. This guide walks the crop from seedbed to ripening and names the diseases to scout for at each step. Then it sets out what works: resistant varieties, clean seed, balanced nitrogen, good water and, only when it pays, a fungicide.",
   "heroImage": {
@@ -177,6 +179,45 @@
       "text": "Timing is everything here. The anee.io [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero. So the nitrogen splits, the drain and the scouting walks land on the right day. The [growth stages](/features/growth-stages-and-weather) view also lists what to watch for at each stage."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Rice Diseases with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "anee.io, the farm app we built on our own farms in the Philippines, turns this guide into work done on time. It names the disease from what you see, dates the weeks to watch, and picks a control that still works."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick your crop and what you see. The likely diseases come up with photos and signs. Or send a photo to [Anee](/features/ai-agricultural-technician)."
+        },
+        {
+          "title": "Watch the right weeks",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows its stage on any date, so each scouting task lands on time."
+        },
+        {
+          "title": "Choose a control that works",
+          "text": "The Disease Finder lists the active ingredients on Philippine labels for each one, best first, with its group. It marks the ones not advised."
+        },
+        {
+          "title": "Act on the right day",
+          "text": "Spray on a dry day. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. Then the Compatibility Checker and the [Coverage Planner](/features/residual-effect-calendar) tell you what can share a tank and how long it protects."
+        },
+        {
+          "title": "Keep a record",
+          "text": "Save what you find in a [note with a photo](/features/notes-photos-and-voice), lot by lot, so next season starts with what this one taught you."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Scout the right disease at the right stage",
       "text": "anee.io reads each lot's growth stage and what to watch for. Anee can also look at a photo of a sick rice leaf.",
@@ -220,6 +261,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop rice diseases?",
+          "a": "Name each one first, act only in the weeks of harm, and choose a control that still works. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you when to scout, and the finder lists what works."
+        },
+        {
+          "q": "Which app helps control rice diseases in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder, Disease Finder and Weed Control Helper name the problem, and Anee answers about a photo. The cropping calendar and weather forecast put every job on the right day. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What are the most common rice diseases in the Philippines?",
           "a": "Bacterial leaf blight, blast, sheath blight and tungro are the major ones. Brown spot, false smut, bakanae, sheath rot, stem rot and the stunt viruses also turn up."

@@ -12,7 +12,9 @@
     "thrips",
     "thrips insect",
     "philippines insects",
-    "selecron insecticide"
+    "selecron insecticide",
+    "how to stop thrips",
+    "how to control thrips"
   ],
   "excerpt": "Thrips are slender insects about a millimeter long that rasp the skin of leaves, flowers and fruit and suck up what leaks out. The thrips insect leaves silvery streaks on onion, rolled tips on young palay, bronze and upward curled leaves on sili, and brown scars on mango. Because they hide in leaf folds and flowers, you often see the damage before you see the pest.",
   "heroImage": {
@@ -236,6 +238,49 @@
       "text": "The damage builds in days, so timing matters more than the product. The [growth stages and weather](/features/growth-stages-and-weather) view in anee.io shows when each lot reaches the seedling, flowering or bulbing stage. Its forecast also warns you of a hot, dry week.\n\nPut a weekly scouting task on the [cropping calendar](/features/cropping-calendar), then log trap counts and photos in your notes. Not sure what you found? Send a close up photo to [Anee, the smart farm technician](/features/ai-agricultural-technician), and ask in Tagalog or English whether it looks like thrips, mites or something else. If the pest has eight legs, it is a mite, and our page on [hanip, mites and aphids](/pests/hanip-mites-and-aphids) takes over."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Thrips with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "The surest way to stop thrips: find them early, act only when the count says so, and use a product that still works. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of palay, mango, mungbean and other crops."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and the leaves or the fruit. The finder shows thrips with photos and signs. Look for this: silvery streaks on onion leaves, curled sili leaves and scarred fruit. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names them."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows each lot's stage on any date. Add a scouting task for the weeks thrips do harm."
+        },
+        {
+          "title": "Count before you act",
+          "text": "On onion and garlic, open the inner leaves of 20 plants at 5 spots: act at about 1 thrips per leaf on young plants, or 3 per leaf from bulbing. On sili, eggplant and melons, tap young shoots and flowers over white paper twice a week and act once young leaves begin to curl and most shoots carry thrips. Log each count as a [note with a photo](/features/notes-photos-and-voice), so you see whether the numbers climb."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 12 active ingredients on Philippine labels for thrips on watermelon. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are abamectin, cyantraniliprole and isocycloseram. Onion thrips and melon thrips in Asia survive pyrethroids, many organophosphates and carbamates, and often imidacloprid."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Spray on a dry day. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. Then the Compatibility Checker and the [Coverage Planner](/features/residual-effect-calendar) tell you what can share a tank and how long it protects."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Weed the field and its edges. Grasses and weeds carry thrips into the crop. Do not plant onion, garlic or melons beside an old crop of the same kind, and plant on the same dates as your neighbors. Spare its natural enemies: minute pirate bugs, lacewings, predatory mites and predatory thrips eat thrips in fields that are not sprayed too often. Keep them as tasks on next season's calendar."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Let the growth stages tell you when to scout",
       "text": "Sign up for anee.io, set up your lots, and get each lot's stage and weather in one view. When you find damage, Anee reads the photo and answers in Tagalog or English.",
@@ -250,6 +295,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop thrips?",
+          "a": "On onion and garlic, open the inner leaves of 20 plants at 5 spots: act at about 1 thrips per leaf on young plants, or 3 per leaf from bulbing. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names them from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks them do harm. The finder lists the 12 active ingredients on Philippine labels for them, best first."
+        },
+        {
+          "q": "Which app helps control thrips in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names thrips, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What does the thrips insect look like?",
           "a": "Adults are slender, about a millimeter long, pale yellow to dark brown, with two pairs of narrow wings fringed with long hairs. The young ones have no wings and often look pale yellow."

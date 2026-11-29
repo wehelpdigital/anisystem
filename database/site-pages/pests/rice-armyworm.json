@@ -14,7 +14,9 @@
     "armyworm in rice",
     "mythimna separata",
     "ear cutting caterpillar",
-    "rice swarming caterpillar"
+    "rice swarming caterpillar",
+    "how to stop rice armyworm",
+    "how to control rice armyworm"
   ],
   "excerpt": "The rice armyworm is a night feeding caterpillar that strips rice leaves and cuts young seedlings and panicles. A field can look chewed in a few days. This page shows how to find rice armyworm, how to stop it with cultural steps and when a spray is the last resort.",
   "heroImage": {
@@ -248,6 +250,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Rice Armyworm with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "The surest way to stop the rice armyworm: find it early, act only when the count says so, and use a product that still works. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of palay and corn."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and the leaves or the grains. The finder shows the rice armyworm with photos and signs. Look for this: leaves are chewed away, often including the veins, leaving only the midribs. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Your [cropping calendar](/features/cropping-calendar) dates every lot from its own planting day. Put a scouting task on the weeks the rice armyworm likes to strike. The [growth stages](/features/growth-stages-and-weather) view shows when each lot gets there."
+        },
+        {
+          "title": "Count before you act",
+          "text": "Check the seedbed and the young field every week, and every day after heavy rain that ends a dry spell. Spray only at outbreak level, when many caterpillars are marching in from one side and leaves are stripped to the midrib on large patches. Spray late in the afternoon, when the caterpillars come out to feed. Log each count as a [note with a photo](/features/notes-photos-and-voice), so you see whether the numbers climb."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 9 active ingredients on Philippine labels for rice armyworm on palay. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are tebufenozide, lambda cyhalothrin and cypermethrin. Change groups from one spray to the next, so the pest cannot learn to survive one."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Spray on a dry day. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. Then the Compatibility Checker and the [Coverage Planner](/features/residual-effect-calendar) tell you what can share a tank and how long it protects."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Set the seedbed far from weedy ground, and plow fallow land before the next crop. Remove weeds, above all grasses, in and around the field and on the bunds. Spare its natural enemies: wasps, tachinid flies, spiders and birds feed on armyworms. Keep them as tasks on next season's calendar."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -262,6 +307,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop rice armyworm?",
+          "a": "Check the seedbed and the young field every week, and every day after heavy rain that ends a dry spell. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 9 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control rice armyworm in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names rice armyworm, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Why do I never see the caterpillars?",
           "a": "They eat at night or on cloudy days, and in daylight they hide low on the hills or in the soil. Check at dawn."

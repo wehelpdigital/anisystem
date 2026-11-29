@@ -13,7 +13,9 @@
     "planthopper",
     "plant hopper",
     "brown plant hopper symptoms",
-    "chess insecticide"
+    "chess insecticide",
+    "how to stop brown planthopper",
+    "how to control brown planthopper"
   ],
   "excerpt": "The brown planthopper, Nilaparvata lugens, is a tiny brown insect that sucks sap at the base of the rice plant. In Tagalog it is kayumangging ngusong kabayo. When its numbers explode, whole patches of palay dry up in a condition called hopperburn. In 2017 it damaged rice in 18 provinces.",
   "heroImage": {
@@ -307,6 +309,49 @@
       "text": "Use insecticide only as a last resort, and choose a selective one if the infestation is very high. In a seedbed, spray only if all three are true: the stems average over one planthopper each, hoppers outnumber their natural enemies, and you cannot flood the seedbed.\n\nPymetrozine is a common choice. It belongs to IRAC Group 9B, and it stops the hoppers from feeding. Chess insecticide (Chess 50 WG) from Syngenta contains pymetrozine, and its Philippine product page lists brown plant hopper on rice. Syngenta calls it highly selective for beneficial insects. Insect growth regulators also work against the nymphs.\n\nTreat these as examples. Follow the label and the FPA registration, and never add a broad spectrum insecticide to the tank just to be sure. Our guide to [Alika, Virtako and Chess](/blog/rice-insecticides-alika-virtako-chess) compares these products."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Brown Planthopper with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop the brown planthopper, catch it while still few. Act only in the weeks of harm, with a product that still works. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick palay and the stems or the whole plant. The finder shows the brown planthopper with photos and signs. Look for this: hopperburn: round patches of plants that dry and turn brown, with insects at the base. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Your [cropping calendar](/features/cropping-calendar) dates every lot from its own planting day. Put a scouting task on the weeks the brown planthopper likes to strike. The [growth stages](/features/growth-stages-and-weather) view shows when each lot gets there."
+        },
+        {
+          "title": "Count before you act",
+          "text": "From 30 days after transplanting, tap 20 hills a week over the water and count hoppers and spiders. At 1 hopper per tiller or fewer, do nothing. Consider a spray only from booting on, when counts reach 25 or more per hill and hoppers outnumber spiders and mirid bugs. Log each count as a [note with a photo](/features/notes-photos-and-voice), so you see whether the numbers climb."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 17 active ingredients on Philippine labels for brown planthopper on palay. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are pymetrozine, dinotefuran and pymetrozine plus dinotefuran. Brown planthopper in Asia resists imidacloprid and BPMC, and resistance to buprofezin, fipronil and thiamethoxam is rising."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. The Compatibility Checker tells you what can share a tank. The [Coverage Planner](/features/residual-effect-calendar) shows how many days a spray keeps working."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Plant a resistant variety, and plant together with your neighbors with a fallow of one to two months between crops. Space hills about 20 by 20 cm, split the nitrogen into three doses and keep potassium enough. Dense, lush rice breeds hoppers. Spare its natural enemies: wolf spiders, mirid bugs (Cyrtorhinus), lady beetles and water striders eat hoppers and eggs. Keep them as tasks on next season's calendar."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch BPH before hopperburn",
       "text": "Set weekly hopper checks on the anee.io calendar, see each lot's growth stage and the week's weather, and ask Anee about a photo from the field.",
@@ -321,6 +366,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop brown planthopper (kayumangging ngusong kabayo)?",
+          "a": "From 30 days after transplanting, tap 20 hills a week over the water and count hoppers and spiders. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 17 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control brown planthopper in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names brown planthopper, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What does a brown planthopper look like?",
           "a": "A small brown insect, 2.5 to 3 millimeters long, sitting at the base of the tillers. Tap the hill and many drop onto the water."

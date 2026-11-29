@@ -15,7 +15,9 @@
     "Phytophthora infestans",
     "late blight of tomato",
     "blight resistant potato varieties",
-    "potato blight in Benguet"
+    "potato blight in Benguet",
+    "how to stop late blight",
+    "how to control late blight"
   ],
   "excerpt": "Late blight is the most feared disease of potato in the highlands, and it attacks tomato too. A water mold called Phytophthora infestans causes it, and in cool, wet weather it can turn a green field black within days. This page shows how to spot it early and how to keep it in check.",
   "heroImage": {
@@ -248,6 +250,49 @@
       "text": "Take a clear photo of the spots or the damage up close, then the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop and Prevent Late Blight with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "You stop late blight by starting clean and watching the weather that feeds it. Spray only when it pays. anee.io, the farm app we built on our own farms in the Philippines, puts each step on your phone. It works for every lot of potato and tomato."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it early",
+          "text": "Open the [Disease Finder](/features/pest-and-disease-finders) and pick your crop and what you see. The finder shows late blight with photos and signs. Look for this: brown or black patches start at the leaf tips and edges and spread fast across the veins. Or send a photo to [Anee](/features/ai-agricultural-technician). She tells a disease from a pest or a deficiency."
+        },
+        {
+          "title": "Watch the weather that spreads it",
+          "text": "Rain, dew and wind spread the water mold. The [farm weather forecast](/features/farm-weather-forecast) shows rain for your lot six days ahead. [Satellite Weather](/features/satellite-weather) shows the storms coming, so you protect the crop before a wet spell."
+        },
+        {
+          "title": "Start with a variety that resists it",
+          "text": "Before you buy seed, let Anee run [Variety Ranking](/features/variety-research). She lines up the newest varieties with their yield, maturity and resistance."
+        },
+        {
+          "title": "Feed the crop right",
+          "text": "A crop fed too much nitrogen catches leaf diseases more easily. Check your plan in [NPK Plus](/features/npk-plus-calculator) first. It totals every nutrient against the usual rate."
+        },
+        {
+          "title": "Spray only when it pays",
+          "text": "The Disease Finder lists 27 active ingredients on Philippine labels for late blight on potato. They come best first, each with its FRAC group. The first three are chlorothalonil, mancozeb and cymoxanil plus mancozeb. Late blight resists metalaxyl and the other phenylamides (FRAC 4) in many places in Asia, so never use them alone or as a cure. The [Coverage Planner](/features/residual-effect-calendar) shows the days each spray protects."
+        },
+        {
+          "title": "Clean up and keep a record",
+          "text": "Plant certified clean seed tubers and healthy tomato seedlings. One sick tuber can start the disease in a whole field. Grow a resistant or tolerant variety where one suits your area. It cuts the number of sprays a season needs. Mark the sick patches in a [note with a photo](/features/notes-photos-and-voice), so next season starts where this one ended."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Stop it before it spreads",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -262,6 +307,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop late blight?",
+          "a": "Plant certified clean seed tubers and healthy tomato seedlings. In anee.io, the [Disease Finder](/features/pest-and-disease-finders) names it from what you see or a photo. The weather forecast warns you before the wet days that spread it. The finder lists the 27 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control late blight in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Disease Finder names late blight, and Anee answers about a photo of your field. Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What causes late blight in potato and tomato?",
           "a": "A water mold called Phytophthora infestans. It survives in infected tubers, cull piles and volunteer plants. Then its spores spread by wind and rain, mostly when cool nights are followed by misty, rainy days."

@@ -15,7 +15,9 @@
     "fruit fly in ampalaya",
     "fruit fly in cucumber",
     "bagging fruit for fruit fly",
-    "maggots in squash"
+    "maggots in squash",
+    "how to stop melon fly",
+    "how to control melon fly"
   ],
   "excerpt": "The melon fly is the fruit fly that ruins ampalaya, upo, cucumber, squash and melon from the inside. The female stings the young fruit, and the maggots turn the flesh to rot. This page shows how to spot the melon fly early and how to stop it with bagging, clean fields and bait.",
   "heroImage": {
@@ -198,6 +200,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Melon Fly with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Stopping the melon fly takes three things. Know it on sight, act at the right time, and pick a control that still works. anee.io, the farm app we built on our own farms, carries each step for every lot. It works for every lot of bitter gourd, squash, cucumber and other crops."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and the fruit. The finder shows the melon fly with photos and signs. Look for this: small sting marks on young fruit where the female laid her eggs. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Your [cropping calendar](/features/cropping-calendar) dates every lot from its own planting day. Put a scouting task on the weeks the melon fly likes to strike. The [growth stages](/features/growth-stages-and-weather) view shows when each lot gets there."
+        },
+        {
+          "title": "Count before you act",
+          "text": "From flowering, check 20 young fruits at 5 spots twice a week for sting marks, and read cue lure traps weekly. Start weekly bait sprays as soon as traps catch flies every week or the first stings show. By the time fruit rots, it is too late. Save each count in a [note with a photo](/features/notes-photos-and-voice), lot by lot, before you spend."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 1 active ingredients on Philippine labels for melon fly on bitter gourd. They come best first, each with its IRAC group. It also marks the ones not advised. The first one is lambda cyhalothrin plus thiamethoxam."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. The Compatibility Checker tells you what can share a tank. The [Coverage Planner](/features/residual-effect-calendar) shows how many days a spray keeps working."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Bag young fruit as soon as it sets, in paper or fine mesh, before the flies find it. Every few days pick up stung and fallen fruit. Bury it deep, or seal it in a plastic bag in the sun. Spare its natural enemies: ants, ground beetles and spiders eat larvae and pupae in the soil. Put these jobs on next season's calendar so they happen on time."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -212,6 +257,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop melon fly?",
+          "a": "From flowering, check 20 young fruits at 5 spots twice a week for sting marks, and read cue lure traps weekly. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 1 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control melon fly in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names melon fly, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Why do my ampalaya fruits rot while they are still small?",
           "a": "The melon fly may have stung them. The eggs hatch inside, and the maggots and bacteria rot the flesh. Cut an affected fruit open to check for white maggots."

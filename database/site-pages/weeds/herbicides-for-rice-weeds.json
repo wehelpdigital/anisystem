@@ -14,7 +14,9 @@
     "rice herbicide",
     "fertilizer and pesticide authority",
     "pre emergence herbicide",
-    "post emergence herbicide"
+    "post emergence herbicide",
+    "how to stop herbicides for rice",
+    "how to control herbicides for rice"
   ],
   "excerpt": "Choosing herbicides for rice comes down to three questions. How old is your palay (the growing rice), which weeds are up, and what did you spray last season? This guide lists the recommended active ingredients at each rice age. It also shows how to spray them safely.",
   "heroImage": {
@@ -271,6 +273,45 @@
       "text": "A spray bought for the wrong weed group is money lost. So snap a photo in anee.io and ask [Anee](/features/ai-agricultural-technician), the smart farm technician, which weed it is and which group it belongs to. Anee answers in Tagalog or English and reads your season first, so she knows your rice age.\n\nThe [cropping calendar](/features/cropping-calendar) dates each spray window from your lot's own day zero. Also log each herbicide in [inventory](/features/farm-inventory-and-expenses), so next season you see which group you used and can rotate."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Rice Weeds with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "anee.io, the farm app we built on our own farms in the Philippines, turns this guide into work done on time. It names the weed from what you see, dates the weeks to watch, and picks a control that still works."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Open the [Weed Control Helper](/features/pest-and-disease-finders) and pick your crop and what you see. The likely weeds come up with photos and signs. Or send a photo to [Anee](/features/ai-agricultural-technician)."
+        },
+        {
+          "title": "Watch the right weeks",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows its stage on any date, so each scouting task lands on time."
+        },
+        {
+          "title": "Choose a control that works",
+          "text": "The Weed Control Helper lists the active ingredients on Philippine labels for each one, best first, with its group. It marks the ones not advised."
+        },
+        {
+          "title": "Act on the right day",
+          "text": "The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. The Compatibility Checker tells you what can share a tank. The [Coverage Planner](/features/residual-effect-calendar) shows how many days a spray keeps working."
+        },
+        {
+          "title": "Keep a record",
+          "text": "Save what you find in a [note with a photo](/features/notes-photos-and-voice), lot by lot, so next season starts with what this one taught you."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Know the weed before you buy the herbicide",
       "text": "Ask Anee about any weed from a photo, and let anee.io date every spray and weeding window.",
@@ -285,6 +326,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop rice weeds?",
+          "a": "Name each one first, act only in the weeks of harm, and choose a control that still works. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you when to scout, and the finder lists what works."
+        },
+        {
+          "q": "Which app helps control rice weeds in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder, Disease Finder and Weed Control Helper name the problem, and Anee answers about a photo. The cropping calendar and weather forecast put every job on the right day. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What is the best herbicide for rice?",
           "a": "There is no single best one. The right herbicide for rice depends on rice age, planting method, weed group and the group you used last season. Use the tables above, and buy only FPA registered products."

@@ -12,7 +12,9 @@
     "valley redstem",
     "Ammannia coccinea",
     "broadleaf weed in rice",
-    "broadleaves weeds"
+    "broadleaves weeds",
+    "how to stop valley redstem",
+    "how to control valley redstem"
   ],
   "excerpt": "Valley redstem is a broadleaf weed of irrigated and rainfed lowland rice fields in the Philippines. It grows upright to about half a meter, with smooth stems, paired leaves and small purplish flowers. In thick stands it can cut your harvest. This page shows how to spot it early and how to control it before it seeds.",
   "heroImage": {
@@ -212,6 +214,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Valley Redstem with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop valley redstem, start before planting and hit it while it is small. Never let it seed. anee.io keeps those jobs on your calendar, counted from the day you planted each lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other broadleaf weeds, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "Keep standing water early and pull it before the many small seed capsules along its stem ripen. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on broadleaf weeds at that age. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Pull the plants that slip past before they seed, and keep the bunds clean. Record each patch in a [note with a photo](/features/notes-photos-and-voice)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -226,6 +267,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I get rid of valley redstem?",
+          "a": "Keep standing water early and pull it before the many small seed capsules along its stem ripen. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on broadleaf weeds at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
+        },
+        {
+          "q": "Which app helps control weeds like valley redstem in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
         {
           "q": "What is valley redstem commonly called?",
           "a": "Its English name is the common one, and its scientific name is Ammannia coccinea. It has no common Filipino local name. So when you ask neighbors about it, describe the plant instead: an upright weed about knee high, with paired leaves that hug the stem and small purplish flowers at the leaf joints."

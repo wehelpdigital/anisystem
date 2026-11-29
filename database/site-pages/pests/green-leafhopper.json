@@ -14,7 +14,9 @@
     "green rice leafhopper",
     "nephotettix virescens",
     "tungro vector",
-    "leafhopper in rice"
+    "leafhopper in rice",
+    "how to stop green leafhopper",
+    "how to control green leafhopper"
   ],
   "excerpt": "The green leafhopper is a small, wedge shaped insect that lives on rice leaves. Its sap feeding hurts the plant a little, but its real danger is tungro virus. This page shows how to spot it and why spraying often fails to stop the disease.",
   "heroImage": {
@@ -252,6 +254,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Green Leafhopper with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop the green leafhopper, catch it while still few. Act only in the weeks of harm, with a product that still works. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick palay and the leaves or the whole plant. The finder shows the green leafhopper with photos and signs. Look for this: small green wedge shaped insects jump or run sideways when you disturb the hills. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Your [cropping calendar](/features/cropping-calendar) dates every lot from its own planting day. Put a scouting task on the weeks the green leafhopper likes to strike. The [growth stages](/features/growth-stages-and-weather) view shows when each lot gets there."
+        },
+        {
+          "title": "Count before you act",
+          "text": "Tap or sweep 20 hills a week in the first 40 days. A common action level is 2 leafhoppers per hill in tungro areas and 5 per hill elsewhere in the vegetative stage. In tungro areas a spray often fails to stop infection, so ask a technician first and pull yellowing hills at once. Log each count as a [note with a photo](/features/notes-photos-and-voice), so you see whether the numbers climb."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 42 active ingredients on Philippine labels for green leafhopper on palay. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are thiamethoxam, dinotefuran and pymetrozine plus dinotefuran. Green leafhoppers in East Asia resist many organophosphates and carbamates after decades of use."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. The Compatibility Checker tells you what can share a tank. The [Coverage Planner](/features/residual-effect-calendar) shows how many days a spray keeps working."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Plant a tungro resistant or leafhopper resistant variety where tungro has struck before. Plant at the same time across the barangay, and avoid the weeks when leafhoppers peaked in past seasons. Spare its natural enemies: spiders, dragonflies, damselflies and mirid bugs eat leafhoppers. Put these jobs on next season's calendar so they happen on time."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -266,6 +311,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop green leafhopper?",
+          "a": "Tap or sweep 20 hills a week in the first 40 days. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 42 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control green leafhopper in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names green leafhopper, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Does the green leafhopper kill palay by itself?",
           "a": "Seldom. It can stunt plants and reduce tillers, but the main danger is tungro virus."

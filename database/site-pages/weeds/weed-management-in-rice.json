@@ -13,7 +13,9 @@
     "weed control in rice",
     "rice weeds",
     "weeds in tagalog",
-    "common weeds in the philippines"
+    "common weeds in the philippines",
+    "how to stop weed management in rice",
+    "how to control weed management in rice"
   ],
   "excerpt": "Good weed management in rice starts before the first plowing and runs until the palay leaves shade the water. This guide sets out one season in order: keep weed seed out, prepare the land, use water, weed, let nature help, and spray only as a last tool. A table shows what to do at each rice age.",
   "heroImage": {
@@ -204,6 +206,45 @@
       "text": "In anee.io, the [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero. So each weeding lands on the right day, even when you planted your lots a week apart. Anee also reads your weather, so you can ask if today suits a spray."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Rice Weeds with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "anee.io, the farm app we built on our own farms in the Philippines, turns this guide into work done on time. It names the weed from what you see, dates the weeks to watch, and picks a control that still works."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Open the [Weed Control Helper](/features/pest-and-disease-finders) and pick your crop and what you see. The likely weeds come up with photos and signs. Or send a photo to [Anee](/features/ai-agricultural-technician)."
+        },
+        {
+          "title": "Watch the right weeks",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows its stage on any date, so each scouting task lands on time."
+        },
+        {
+          "title": "Choose a control that works",
+          "text": "The Weed Control Helper lists the active ingredients on Philippine labels for each one, best first, with its group. It marks the ones not advised."
+        },
+        {
+          "title": "Act on the right day",
+          "text": "The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. The Compatibility Checker tells you what can share a tank. The [Coverage Planner](/features/residual-effect-calendar) shows how many days a spray keeps working."
+        },
+        {
+          "title": "Keep a record",
+          "text": "Save what you find in a [note with a photo](/features/notes-photos-and-voice), lot by lot, so next season starts with what this one taught you."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Put every weeding day on your calendar",
       "text": "Plan your weed management in rice on anee.io, and each weeding and spray follows your lot's own planting day.",
@@ -236,6 +277,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop rice weeds?",
+          "a": "Name each one first, act only in the weeks of harm, and choose a control that still works. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you when to scout, and the finder lists what works."
+        },
+        {
+          "q": "Which app helps control rice weeds in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder, Disease Finder and Weed Control Helper name the problem, and Anee answers about a photo. The cropping calendar and weather forecast put every job on the right day. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "When should I weed my rice field?",
           "a": "Start within two weeks of planting, and keep the field clean until the canopy shades the soil, about the first 40 days."

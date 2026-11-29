@@ -15,7 +15,9 @@
     "whitefly in tomato",
     "whitefly control",
     "sticky honeydew on leaves",
-    "sooty mold"
+    "sooty mold",
+    "how to stop whitefly",
+    "how to control whitefly"
   ],
   "excerpt": "Whitefly is a tiny white insect that feeds on the underside of vegetable leaves. It weakens the plant, leaves a sticky honeydew and carries plant viruses. This page shows how to spot whitefly early and how to keep it under control without wiping out its natural enemies.",
   "heroImage": {
@@ -259,6 +261,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Whitefly in Vegetables with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "The surest way to stop the whitefly: find it early, act only when the count says so, and use a product that still works. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of cassava, tomato, eggplant and other crops."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and the leaves or the whole plant. The finder shows the whitefly with photos and signs. Look for this: small white flying insects that rise from the leaves when you shake the plant. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows each lot's stage on any date. Add a scouting task for the weeks the whitefly does harm."
+        },
+        {
+          "title": "Count before you act",
+          "text": "Each week turn 30 upper leaves at 5 spots. On tomato, sili and eggplant act at about 5 adults per leaf. On a young crop where leaf curl virus is common, act at the first adults, since a few carriers are enough. Log each count as a [note with a photo](/features/notes-photos-and-voice), so you see whether the numbers climb."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 8 active ingredients on Philippine labels for whitefly on eggplant. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are abamectin plus spiromesifen, afidopyropen and cyantraniliprole. Bemisia whitefly in Asia widely survives organophosphates, pyrethroids and imidacloprid, and in places other neonicotinoids and pyriproxyfen."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. The Compatibility Checker tells you what can share a tank. The [Coverage Planner](/features/residual-effect-calendar) shows how many days a spray keeps working."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Raise seedlings under fine net and check them for eggs and nymphs before transplanting. Hang yellow sticky traps around the field from planting, to catch adults flying in and to count them. Spare its natural enemies: encarsia and Eretmocerus wasps, lacewings and lady beetles eat whitefly. Keep them as tasks on next season's calendar."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -273,6 +318,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop whitefly?",
+          "a": "Each week turn 30 upper leaves at 5 spots. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 8 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control whitefly in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names whitefly, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "How do I tell whitefly from aphids?",
           "a": "Whitefly adults are small and winged, with white wings, and they fly up when you disturb the plant. Aphids are soft, mostly wingless and stay in clusters on young shoots."

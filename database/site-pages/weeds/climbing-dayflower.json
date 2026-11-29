@@ -13,7 +13,9 @@
     "alikbangon",
     "gatilang",
     "Commelina diffusa",
-    "broadleaf weed in rice"
+    "broadleaf weed in rice",
+    "how to stop climbing dayflower",
+    "how to control climbing dayflower"
   ],
   "excerpt": "Climbing dayflower is a fleshy, creeping weed with small blue flowers that grows in rainfed lowland rice fields in the Philippines. It roots again from broken stems, and studies show it can take a large share of your harvest. This page shows how to spot it early and how to control it before it takes over.",
   "heroImage": {
@@ -214,6 +216,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Climbing Dayflower with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "Climbing dayflower is cheapest to stop before it sets seed, while the crop is young. It is a perennial and comes back from its roots, so one weeding is rarely enough. anee.io, the farm app we built on our own farms in the Philippines, dates each of those jobs from your planting day."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other broadleaf weeds, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "Pull whole plants and carry them off the field, since stem pieces left on moist soil root again. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on broadleaf weeds at that age. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Weed the bunds and canals before the plants seed, and sow clean seed. Mark the patches in a [note with a photo](/features/notes-photos-and-voice) for next season."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, the growth stages and your notes cost nothing on Libre. Libre + Anee, at PHP 100 a month, adds the finders, NPK Plus and Anee."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -228,6 +269,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I get rid of climbing dayflower (alikbangon)?",
+          "a": "Pull whole plants and carry them off the field, since stem pieces left on moist soil root again. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on broadleaf weeds at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
+        },
+        {
+          "q": "Which app helps control weeds like climbing dayflower in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
         {
           "q": "What is climbing dayflower called in the Philippines?",
           "a": "Farmers call it alikbangon, gatilang or kilasi. Alikbangon and gatilang also refer to Benghal dayflower, a close cousin. To tell them apart, check the leaves. This one has narrow, lance shaped leaves with a sheath that hugs the stem, while the Benghal kind has broader oval leaves, widest in the middle."

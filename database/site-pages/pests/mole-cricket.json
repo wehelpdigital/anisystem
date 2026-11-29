@@ -14,7 +14,9 @@
     "mole cricket in rice",
     "oriental mole cricket",
     "mole cricket control",
-    "cut seedlings in seedbed"
+    "cut seedlings in seedbed",
+    "how to stop mole cricket",
+    "how to control mole cricket"
   ],
   "excerpt": "The mole cricket, Gryllotalpa orientalis, is a plump, brown, digging insect that cuts seeds, roots and seedlings from below the soil. It strikes at night, so farmers often see only the bare patches. This page shows the signs and the steps that keep it down.",
   "heroImage": {
@@ -199,6 +201,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Mole Cricket with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "To stop the mole cricket, catch it while still few. Act only in the weeks of harm, with a product that still works. anee.io, the farm app we built on our own farms, carries each step for every lot. It works for every lot of palay and corn."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and the seedlings or the roots. The finder shows the mole cricket with photos and signs. Look for this: seedlings are cut at the base and bare patches show in the seedbed or field. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows each lot's stage on any date. Add a scouting task for the weeks the mole cricket does harm."
+        },
+        {
+          "title": "Count before you act",
+          "text": "Check the seedbed and the field at dusk and early morning for burrows, cut seedlings and bare patches, most often on high, dry spots. Flood and level first. Damage stops once the soil stays under water. Use a bait on the bunds only if cutting goes on after that. Save each count in a [note with a photo](/features/notes-photos-and-voice), lot by lot, before you spend."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 1 active ingredients on Philippine labels for mole cricket on corn. They come best first, each with its IRAC group. It also marks the ones not advised. The first one is imidacloprid."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Spray on a dry day. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. Then the Compatibility Checker and the [Coverage Planner](/features/residual-effect-calendar) tell you what can share a tank and how long it protects."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Flood the field for 3 to 4 days before planting where you can. Water drives the crickets out and kills the eggs. Level the field well, so it holds water evenly with no dry pockets for the crickets. Spare its natural enemies: sphecid wasps, carabid beetles, nematodes and fungi attack mole crickets, and the crickets eat each other. Keep them as tasks on next season's calendar."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -213,6 +258,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop mole cricket?",
+          "a": "Check the seedbed and the field at dusk and early morning for burrows, cut seedlings and bare patches, most often on high, dry spots. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 1 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control mole cricket in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names mole cricket, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "What kind of mole cricket attacks rice?",
           "a": "It is the oriental mole cricket, Gryllotalpa orientalis, which lives in all rice environments."

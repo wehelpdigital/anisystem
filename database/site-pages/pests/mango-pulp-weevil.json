@@ -14,7 +14,9 @@
     "Sternochetus frigidus",
     "mango weevil Palawan",
     "mango quarantine pest",
-    "mango export pest"
+    "mango export pest",
+    "how to stop mango pulp weevil",
+    "how to control mango pulp weevil"
   ],
   "excerpt": "The mango pulp weevil, Sternochetus frigidus, is a small dark weevil whose grubs eat the pulp of mango fruit from inside. In the Philippines it is found in the Palawan island group, and the BPI keeps the rest of the country protected by quarantine. This page explains the damage and what a mango farmer should do.",
   "heroImage": {
@@ -165,6 +167,45 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Mango Pulp Weevil with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "You stop the mango pulp weevil by finding it early and working against it in the field. No spray is recommended. Quarantine, orchard sanitation and irradiation of export fruit control it. anee.io, the farm app we built on our own farms in the Philippines, puts each step on your phone. It works for every lot of mango."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick mango and the fruit. The finder shows the mango pulp weevil with photos and signs. Look for this: tunnels in the pulp darken the flesh after the grub feeds. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Your [cropping calendar](/features/cropping-calendar) dates every lot from its own planting day. Put a scouting task on the weeks the mango pulp weevil likes to strike. The [growth stages](/features/growth-stages-and-weather) view shows when each lot gets there."
+        },
+        {
+          "title": "Count before you act",
+          "text": "At harvest, cut open 20 fruits per tree in suspect orchards and look for tunnels and grubs in the flesh. Inside Palawan, a find means stricter sanitation. Outside Palawan, any grub is a quarantine case to report at once to the plant quarantine office. Log each count as a [note with a photo](/features/notes-photos-and-voice), so you see whether the numbers climb."
+        },
+        {
+          "title": "Know when a spray will not help",
+          "text": "Here the field work does the job. Ask Anee to plan it for your own lot before you buy anything."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "Do not carry mango plants, fruits, seeds or scions out of the Palawan island group. Buy planting material only from accredited nurseries outside infested areas. Put these jobs on next season's calendar so they happen on time."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -179,6 +220,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop mango pulp weevil?",
+          "a": "No spray is recommended. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. Anee helps you plan the field work for your lot."
+        },
+        {
+          "q": "Which app helps control mango pulp weevil in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names mango pulp weevil, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Where is the mango pulp weevil in the Philippines?",
           "a": "In certain areas of the Palawan island group. The BPI declared the pest dangerous and placed Palawan under quarantine."

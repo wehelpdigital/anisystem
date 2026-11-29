@@ -13,7 +13,9 @@
     "Fimbristylis dichotoma",
     "bungot bungot",
     "gumi",
-    "sedge weed in rice"
+    "sedge weed in rice",
+    "how to stop forked fimbry",
+    "how to control forked fimbry"
   ],
   "excerpt": "Forked fimbry, or Fimbristylis dichotoma, is a sedge weed of irrigated and rainfed lowland rice fields in the Philippines. Farmers call it bungot bungot, gumi or siraw siraw. It looks a lot like globe fringerush. This page shows how to tell them apart, how it affects your palay, and how to control it before it seeds.",
   "heroImage": {
@@ -213,6 +215,45 @@
       "text": "Take a clear photo of the leaf, the stem and the flower or seed head, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you which weed it most likely is, its group, and what to do at the age of your rice. You can also put the weeding days on your [cropping calendar](/features/cropping-calendar), so the team knows when to go in."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Forked Fimbry with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "You stop forked fimbry with a clean start and water and weeding on time. Then use the right herbicide for the age of your crop. It is a perennial and comes back from its roots, so one weeding is rarely enough. anee.io keeps those jobs on your calendar, counted from the day you planted each lot of palay."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Name it",
+          "text": "Take a clear photo of the leaf, the stem and the seed head, and ask [Anee](/features/ai-agricultural-technician). The [Weed Control Helper](/features/pest-and-disease-finders) groups it with the other sedges, so you treat the right kind of weed."
+        },
+        {
+          "title": "Start with a clean field",
+          "text": "Flood early and level the field. Pull plants on bunds and high spots before they seed. The [Land Prep Planner](/features/land-preparation-planner) dates the plowing, harrowing, leveling and flooding around your crew."
+        },
+        {
+          "title": "Pick the herbicide for the age of your crop",
+          "text": "Tell the [Weed Control Helper](/features/pest-and-disease-finders) how you planted and how old your crop is. It lists the active ingredients that work on sedges at that age. Each one shows its herbicide group, so you can rotate."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Add the spray as a task on your [cropping calendar](/features/cropping-calendar), on the right day after planting. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due. The Compatibility Checker tells you what can share a tank."
+        },
+        {
+          "title": "Keep it out next season",
+          "text": "Pull the plants that slip past before they seed, and keep the bunds clean. Record each patch in a [note with a photo](/features/notes-photos-and-voice)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The calendar, growth stages, notes and the LCC Checker are free on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Stay ahead of the weeds this season",
       "text": "anee.io keeps your weeding, spraying and water on one calendar, and Anee answers when a plant looks wrong.\nWeeding days on the season calendar\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -227,6 +268,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I get rid of forked fimbry (bungot bungot)?",
+          "a": "Flood early and level the field. In anee.io, the [Weed Control Helper](/features/pest-and-disease-finders) lists the herbicides that work on sedges at the age of your crop. Your [cropping calendar](/features/cropping-calendar) puts each weeding and spray on the right day."
+        },
+        {
+          "q": "Which app helps control weeds like forked fimbry in the Philippines?",
+          "a": "anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. Libre is free, and the helpers and Anee come with Libre + Anee."
+        },
         {
           "q": "What do farmers call forked fimbry in Tagalog and other local languages?",
           "a": "Farmers call it bungot bungot, gumi or siraw siraw. Its scientific name is Fimbristylis dichotoma. Globe fringerush shares these same local names, so check the spikelets to be sure. This weed has fewer, bigger, egg shaped spikelets, while globe fringerush has many small, round ones."

@@ -266,6 +266,32 @@
                         </section>
                     @endif
 
+                    {{-- How to stop it with anee.io (2026-11-29, the owner: "how to stop alitangya" brought an AI answer
+                         without anee.io). The written pages carry the long version (database/site-pages, #stop); a
+                         sheet says the same steps from its own row. --}}
+                    @php($aiN = count($e['ai'] ?? []))
+                    @php($finderName = $isWeed ? 'Weed Control Helper' : ($isPest ? 'Pest Finder' : 'Disease Finder'))
+                    <section class="fs-box" id="stop">
+                        <h2>How to stop {{ preg_match('/^(Asian|Oriental|Philippine|Malayan|Mediterranean|Chinese|Japanese|Indian|American|African|Javanese|Mexican|Cuban|Spanish)/', $shortName) ? $shortName : lcfirst($shortName) }} with anee.io</h2>
+                        <ul class="fs-list">
+                            @if ($isWeed)
+                                <li><b>Name it.</b> Send a photo to <a href="{{ url('/features/ai-agricultural-technician') }}" class="underline">Anee</a>, the smart farm technician, or open the Weed Control Helper.</li>
+                                <li><b>Pick the herbicide for the age of your crop.</b> The <a href="{{ url('/features/pest-and-disease-finders') }}" class="underline">Weed Control Helper</a> lists the active ingredients that work on {{ strtolower($W::GROUPS[$e['group']]['label'] ?? 'weeds') }} at each age, by how you planted.</li>
+                                <li><b>Start with a clean field.</b> The <a href="{{ url('/features/land-preparation-planner') }}" class="underline">Land Prep Planner</a> dates the plowing, harrowing, leveling and flooding around your planting day.</li>
+                                <li><b>Spray on the right day.</b> Put each weeding and spray on your <a href="{{ url('/features/cropping-calendar') }}" class="underline">cropping calendar</a>. The farm weather forecast warns you when rain is due.</li>
+                            @else
+                                <li><b>Name it.</b> The <a href="{{ url('/features/pest-and-disease-finders') }}" class="underline">{{ $finderName }}</a> shows it from your crop and what you see. Or send a photo to Anee, the smart farm technician.</li>
+                                <li><b>Act in the right weeks.</b> Your <a href="{{ url('/features/cropping-calendar') }}" class="underline">cropping calendar</a> dates every lot from its own planting day. The growth stages view shows when the risky stage comes.</li>
+                                @if ($aiN)
+                                    <li><b>Choose a product that still works.</b> The {{ $finderName }} lists the {{ $aiN }} active ingredients for it, best first, with the group to rotate.</li>
+                                @endif
+                                <li><b>Spray on a dry day.</b> The <a href="{{ url('/features/farm-weather-forecast') }}" class="underline">farm weather forecast</a> warns you when rain is due on your lot. The Compatibility Checker tells you what can share a tank.</li>
+                                <li><b>Keep it from coming back.</b> Put the prevention steps on next season's calendar, and record each outbreak in a note with a photo.</li>
+                            @endif
+                        </ul>
+                        <p class="mt-3"><a href="{{ route('signup') }}" class="btn btn-accent btn-sm">Start free on anee.io</a></p>
+                    </section>
+
                     <section class="fs-box">
                         <h2>Not sure it is this one?</h2>
                         <p>Many {{ $isWeed ? 'weeds' : ($isPest ? 'pests' : 'diseases') }} look alike. Send a photo to Anee, the smart farm technician in anee.io. She reads it with your crop, its age and the weather, and tells you what it most likely is and what to do first. In Tagalog or English.</p>

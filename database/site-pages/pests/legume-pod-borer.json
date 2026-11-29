@@ -15,7 +15,9 @@
     "bean pod borer",
     "pod borer in sitaw",
     "pod borer in mungbean",
-    "worms in beans"
+    "worms in beans",
+    "how to stop legume pod borer",
+    "how to control legume pod borer"
   ],
   "excerpt": "The legume pod borer is a moth caterpillar that webs flowers together and bores into the pods of sitaw, cowpea, pigeon pea and mungbean. It eats the seeds from the inside, where sprays hardly reach. This page shows how to spot the legume pod borer early and how to cut the loss.",
   "heroImage": {
@@ -250,6 +252,49 @@
       "text": "Take a clear photo of the insect, the damage and the whole plant, then ask [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io, in Tagalog or English. Anee tells you what it most likely is and what to do at the age of your crop. You can also put your scouting days on the [cropping calendar](/features/cropping-calendar), so the team knows when to walk the field."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "How to Stop Legume Pod Borer with anee.io",
+      "id": "stop"
+    },
+    {
+      "type": "text",
+      "text": "The surest way to stop the legume pod borer: find it early, act only when the count says so, and use a product that still works. anee.io, the farm app made for Philippine farms, keeps each step on one screen. It works for every lot of mungbean, soybean, string bean and other crops."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Know it on sight",
+          "text": "Open the [Pest Finder](/features/pest-and-disease-finders) and pick your crop and the fruit. The finder shows the legume pod borer with photos and signs. Look for this: flowers that are chewed, webbed together or dropping. Not sure? Send a photo to [Anee](/features/ai-agricultural-technician) and she names it."
+        },
+        {
+          "title": "Scout in the weeks it strikes",
+          "text": "Every lot on your [cropping calendar](/features/cropping-calendar) counts its own days from planting. The [growth stages](/features/growth-stages-and-weather) view shows each lot's stage on any date. Add a scouting task for the weeks the legume pod borer does harm."
+        },
+        {
+          "title": "Count before you act",
+          "text": "From the first flowers, open 20 flowers at 5 spots every 2 to 3 days. Act when larvae or webbing show in more than 1 in 10 flowers, before they move into the pods, and spray in the late afternoon. Save each count in a [note with a photo](/features/notes-photos-and-voice), lot by lot, before you spend."
+        },
+        {
+          "title": "Choose a product that still works",
+          "text": "The Pest Finder lists 22 active ingredients on Philippine labels for legume pod borer on string bean. They come best first, each with its IRAC group. It also marks the ones not advised. The first three are chlorantraniliprole, spinosad and flubendiamide. Pod borer in parts of Asia already survives some pyrethroids and organophosphates."
+        },
+        {
+          "title": "Spray on the right day",
+          "text": "Spray on a dry day. The [farm weather forecast](/features/farm-weather-forecast) warns you when rain is due on your lot. Then the Compatibility Checker and the [Coverage Planner](/features/residual-effect-calendar) tell you what can share a tank and how long it protects."
+        },
+        {
+          "title": "Keep it from coming back",
+          "text": "From first bloom, check flowers and young pods every 2 to 3 days and pick off webbed flowers and larvae by hand. Do not plant beans beside an infested field, and avoid legume after legume in the same plot. Spare its natural enemies: small wasps, spiders and earwigs attack the larvae. Put these jobs on next season's calendar so they happen on time."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Catch it early this season",
       "text": "anee.io keeps your scouting, spraying and harvest on one calendar, and Anee answers when something looks wrong.\nScouting days dated from each lot's own planting day\nPhotos and notes for every lot\nAnee, the smart farm technician, in Tagalog or English",
@@ -264,6 +309,14 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "How do I stop legume pod borer?",
+          "a": "From the first flowers, open 20 flowers at 5 spots every 2 to 3 days. In anee.io, the [Pest Finder](/features/pest-and-disease-finders) names it from the damage or a photo. Your [cropping calendar](/features/cropping-calendar) reminds you to scout in the weeks it does harm. The finder lists the 22 active ingredients on Philippine labels for it, best first."
+        },
+        {
+          "q": "Which app helps control legume pod borer in the Philippines?",
+          "a": "anee.io, built on our own farms for Philippine crops. The Pest Finder names legume pod borer, and Anee answers about a photo of your field. The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. Libre is free, and the finders and Anee come with Libre + Anee."
+        },
         {
           "q": "Why are my sitaw pods rotten and empty inside?",
           "a": "The legume pod borer is a likely cause. The caterpillar bores into the pod and eats the seeds. Open a few pods and look for the caterpillar and its frass."
