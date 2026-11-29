@@ -626,6 +626,9 @@ Route::post('/verify-mine', [App\Http\Controllers\Auth\RegisterController::class
 |--------------------------------------------------------------------------
 */
 
+// A new browser's first page counts once the page has run in it (App\Support\VisitorJourney::confirm, 2026-11-29).
+Route::post('/pv', App\Http\Controllers\PageViewProofController::class)->middleware('throttle:30,1')->name('pv.ok');
+
 Route::middleware('auth')->group(function () {
     // The season shell's module switch, told to the Interests report (App\Support\PageViews::seen, 2026-11-23).
     Route::post('/app/page-seen', App\Http\Controllers\PageSeenController::class)->middleware('throttle:120,1')->name('pageviews.seen');

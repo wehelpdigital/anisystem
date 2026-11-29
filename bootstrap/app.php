@@ -27,6 +27,8 @@ return Application::configure(basePath: dirname(__DIR__))
             Request::HEADER_X_FORWARDED_PROTO |
             Request::HEADER_X_FORWARDED_PREFIX);
 
+        // The page view beacon carries no form token: it only confirms the caller's own held page (VisitorJourney::confirm).
+        $middleware->validateCsrfTokens(except: ['pv']);
         $middleware->alias([
             'subscription' => \App\Http\Middleware\EnsureSubscriptionActive::class,
             'no-cache' => \App\Http\Middleware\NoCacheHeaders::class,

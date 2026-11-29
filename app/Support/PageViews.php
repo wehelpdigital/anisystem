@@ -71,10 +71,38 @@ final class PageViews
             $row = self::row($path, $query, VisitorJourney::title($response), $user?->id, $vid ?? VisitorJourney::vid($request),
                 VisitorJourney::referrer($request, false), self::device((string) $request->userAgent()));
             if ($row) {
-                app()->terminating(fn () => self::write($row));
+                if (! $user && VisitorJourney::holding()) {
+                    // A browser seen for the first time: counted once it shows it is one (VisitorJourney::HOLD).
+                    VisitorJourney::holdView($row);
+                } else {
+                    app()->terminating(fn () => self::write($row));
+                }
             }
         } catch (\Throwable $e) {
             // Never a page for a count.
+        }
+    }
+
+    /**
+     * A new browser's first page, written once the browser proved it is one (VisitorJourney::confirm, or its second
+     * page), at the time it was opened. Once only, however many ways the proof arrives.
+     */
+    public static function keepHeld(array $row, string $vid, int $t, ?string $title): void
+    {
+        try {
+            if (empty($row['path']) || empty($row['area']) || empty($row['kind'])) {
+                return;
+            }
+            $at = now()->setTimestamp($t);
+            $row = ['userId' => null, 'vid' => $vid, 'title' => $title !== null ? mb_substr($title, 0, 160) : null, 'viewedAt' => $at]
+                + array_intersect_key($row, array_flip(['area', 'kind', 'topic', 'crop', 'path', 'query', 'search', 'referrer', 'device']))
+                + ['topic' => null, 'crop' => null, 'query' => null, 'search' => null, 'referrer' => null, 'device' => 'Computer'];
+            $dup = DB::table(self::TABLE)->where('vid', $vid)->where('path', $row['path'])->where('viewedAt', $at->format('Y-m-d H:i:s'))->exists();
+            if (! $dup) {
+                DB::table(self::TABLE)->insert($row);
+            }
+        } catch (\Throwable $e) {
+            // A lost view is a lost view.
         }
     }
 

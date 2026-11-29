@@ -20,6 +20,8 @@ class TrackJourney
         $response = $next($request);
         $vid = VisitorJourney::note($request, $response);
         PageViews::note($request, $response, $vid);
+        // A browser seen for the first time: its page waits in a cookie, and the page proves the browser (2026-11-29).
+        VisitorJourney::hold($request, $response);
 
         return $response;
     }

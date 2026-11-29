@@ -43,12 +43,37 @@ final class VisitorJourney
 
     private const SKIP = ['app', 'admin', 'mother-api', 'api', 'deploy-check', 'launch.html', 'offline', 'sw.js', 'storage', 'build', 'livewire', 'up'];
 
+    /*
+     * Robots that pass for a browser (2026-11-29, the owner: "stop counting bots"). From 2026-11-24 about 1,600 hits a
+     * day landed on the guides' "sign up to read" links: a browser's name and languages, but no cookie kept, so every
+     * hit was a new visitor with one page. So a browser seen for the first time is not written at once. Its first page
+     * waits in its own cookie (HOLD) and counts when the browser shows it is one: it runs the page (the beacon hold()
+     * adds posts to /pv, confirm()) or it comes back with the cookie for a second page (note()). A browser that keeps
+     * the cookie but opens pages faster than anyone reads (TOO_FAST in a minute) is a robot too: its rows go and the
+     * ROBOT cookie keeps it out from then on.
+     */
+    public const HOLD = 'anee_hold';
+
+    public const ROBOT = 'anee_robot';
+
+    private const TOO_FAST = 10;
+
+    /** The held cookie's words, at most (it travels encrypted, and a cookie holds 4 KB). */
+    private const HOLD_MAX = 1800;
+
+    /** The script that tells /pv this page was opened in a browser that runs it, once it has been seen a moment. */
+    private const BEACON = '<script>(function(){var d=document,go=function(){setTimeout(function(){try{fetch("/pv",{method:"POST",credentials:"same-origin",keepalive:true})}catch(e){}},1200)};if(d.visibilityState==="visible"){go()}else{d.addEventListener("visibilitychange",function v(){if(d.visibilityState==="visible"){d.removeEventListener("visibilitychange",v);go()}})}})();</script>';
+
+    /** This request's new browser and its first page, held (hold() puts it in the cookie). */
+    private static ?array $held = null;
+
     /**
      * After a page was answered: a step for a guest's own visit, written once the answer is out. Answers the browser's
      * id when the visit counted (App\Support\PageViews files the same view under it), else null.
      */
     public static function note(Request $request, Response $response): ?string
     {
+        self::$held = null;
         try {
             if (! self::counts($request, $response)) {
                 return null;
@@ -66,7 +91,26 @@ final class VisitorJourney
                 'utm' => self::utm($request),
                 'device' => self::device((string) $request->userAgent()),
             ];
-            app()->terminating(function () use ($vid, $step, $first) {
+            // A browser never seen before: its first page waits until it shows it is a browser (see HOLD).
+            if ($isNew) {
+                self::$held = ['v' => $vid, 's' => $step, 'f' => $first];
+
+                return $vid;
+            }
+            if (self::tooFast($vid)) {
+                self::robot($request, $vid);
+
+                return null;
+            }
+            // Back with the cookie: the page it was holding counts first, then this one.
+            $held = self::pending($request, $vid);
+            if ($held) {
+                Cookie::queue(Cookie::forget(self::HOLD));
+            }
+            app()->terminating(function () use ($vid, $step, $first, $held) {
+                if ($held) {
+                    self::flush($held);
+                }
                 self::write($vid, $step, $first);
             });
 
@@ -75,6 +119,131 @@ final class VisitorJourney
             // Never a page for a step.
             return null;
         }
+    }
+
+    /** Whether this request's page belongs to a browser seen for the first time (PageViews holds its row too). */
+    public static function holding(): bool
+    {
+        return self::$held !== null;
+    }
+
+    /** The Interests report's row for the held page, kept with it. */
+    public static function holdView(array $row): void
+    {
+        if (self::$held === null) {
+            return;
+        }
+        unset($row['userId'], $row['vid'], $row['viewedAt'], $row['title']);
+        self::$held['pv'] = array_filter($row, fn ($v) => $v !== null);
+    }
+
+    /**
+     * After both notes (TrackJourney): a held first page goes into the browser's own cookie, and the page gets the
+     * beacon that proves the browser runs it. Nothing is written here.
+     */
+    public static function hold(Request $request, Response $response): void
+    {
+        $held = self::$held;
+        self::$held = null;
+        if ($held === null) {
+            return;
+        }
+        try {
+            $json = self::packed($held);
+            if ($json === null) {
+                return;
+            }
+            Cookie::queue(Cookie::make(self::HOLD, $json, 60 * 24, '/', null, $request->isSecure(), true, false, 'lax'));
+            $body = $response->getContent();
+            if (is_string($body) && ($at = strripos($body, '</body>')) !== false) {
+                $response->setContent(substr_replace($body, self::BEACON, $at, 0));
+            }
+        } catch (\Throwable $e) {
+            // An uncounted page is an uncounted page.
+        }
+    }
+
+    /** POST /pv, from the beacon: the browser ran the page, so the page it was holding counts. Answers nothing. */
+    public static function confirm(Request $request): Response
+    {
+        try {
+            $vid = self::vid($request);
+            $held = $vid ? self::pending($request, $vid) : null;
+            if ($held && ! $request->cookie(self::ROBOT) && self::isPerson($request)) {
+                app()->terminating(fn () => self::flush($held));
+            }
+        } catch (\Throwable $e) {
+            // Nothing to say.
+        }
+
+        return response()->noContent()->withCookie(Cookie::forget(self::HOLD))->header('Cache-Control', 'no-store');
+    }
+
+    /** The held page as cookie words, trimmed to fit, or null when even trimmed it would not. */
+    private static function packed(array $held): ?string
+    {
+        // What can go first, least missed first.
+        $drop = [['pv', 'search'], ['pv', 'topic'], ['f', 'referrer'], ['s', 'n'], ['f', 'landing'], ['pv', 'query']];
+        while (true) {
+            $json = json_encode($held, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            if ($json !== false && strlen($json) <= self::HOLD_MAX) {
+                return $json;
+            }
+            if (! $drop) {
+                return null;
+            }
+            [$a, $b] = array_shift($drop);
+            if ($a === 'f' && $b === 'landing') {
+                $held['f']['landing'] = $held['s']['p'] ?? '/';
+            } else {
+                unset($held[$a][$b]);
+            }
+        }
+    }
+
+    /** The page this browser is holding, when the cookie is its own and not older than a day. */
+    private static function pending(Request $request, string $vid): ?array
+    {
+        $raw = $request->cookie(self::HOLD);
+        if (! is_string($raw) || $raw === '') {
+            return null;
+        }
+        $p = json_decode($raw, true);
+        if (! is_array($p) || ($p['v'] ?? null) !== $vid || ! is_array($p['s'] ?? null) || ! is_array($p['f'] ?? null)) {
+            return null;
+        }
+
+        return (int) ($p['s']['t'] ?? 0) >= time() - 86400 ? $p : null;
+    }
+
+    /** The held page written: the step on the browser's road, and its row for the Interests report. */
+    private static function flush(array $held): void
+    {
+        self::write((string) $held['v'], $held['s'], $held['f'] + ['landing' => $held['s']['p'] ?? '/', 'referrer' => null, 'utm' => null, 'device' => '']);
+        if (! empty($held['pv']) && is_array($held['pv'])) {
+            PageViews::keepHeld($held['pv'], (string) $held['v'], (int) $held['s']['t'], $held['s']['n'] ?? null);
+        }
+    }
+
+    /** More pages in the last minute than anyone reads. */
+    private static function tooFast(string $vid): bool
+    {
+        return DB::table(PageViews::TABLE)->where('vid', $vid)->whereNull('userId')
+            ->where('viewedAt', '>=', now()->subMinute())->count() >= self::TOO_FAST;
+    }
+
+    /** A robot that keeps cookies: its rows go, and it is never counted again. */
+    private static function robot(Request $request, string $vid): void
+    {
+        Cookie::queue(Cookie::make(self::ROBOT, '1', 60 * 24 * 365, '/', null, $request->isSecure(), true, false, 'lax'));
+        app()->terminating(function () use ($vid) {
+            try {
+                DB::table(PageViews::TABLE)->where('vid', $vid)->whereNull('userId')->delete();
+                DB::table(self::TABLE)->where('vid', $vid)->whereNull('userId')->delete();
+            } catch (\Throwable $e) {
+                // Next time.
+            }
+        });
     }
 
     /** The account born on this browser takes its road (sign up, both doors). */
@@ -208,6 +377,10 @@ final class VisitorJourney
         }
         // The road is the one before the account; a member's pages are App\Support\PageViews' (2026-11-23).
         if (Auth::check()) {
+            return false;
+        }
+        // Caught opening pages faster than anyone reads (robot()).
+        if ($request->cookie(self::ROBOT)) {
             return false;
         }
 
@@ -360,7 +533,8 @@ final class VisitorJourney
     private static function write(string $vid, array $step, array $first): void
     {
         try {
-            $now = now();
+            // The step's own time: a held first page is written after the browser proved itself.
+            $now = isset($step['t']) ? now()->setTimestamp((int) $step['t']) : now();
             $row = DB::table(self::TABLE)->where('vid', $vid)->first(['id', 'steps', 'utm']);
             if (! $row) {
                 DB::table(self::TABLE)->insertOrIgnore([
