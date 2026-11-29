@@ -63,7 +63,7 @@ class WorkerTools
             'lcc' => ['LCC Checker', 'grow', 'images/icons/leaf-color.svg', ['lcc.*'], []],
             'bilad' => ['Benta o Bilad Calculator', 'harvest', 'images/icons/benta-bilad.svg', ['bilad.*'], []],
             'hatian' => ['Hatian Calculator', 'harvest', 'images/icons/hatian.svg', ['hatian.*'], []],
-            'market' => ['Market Price Forecast', 'harvest', 'images/icons/market-forecast.svg', ['market.*'], []],
+            'market' => ['Market Price Forecast', 'plan', 'images/icons/market-forecast.svg', ['market.*'], []],
             'seedcalc' => ['Seed Count and Distance Calculator', 'plant', 'images/icons/seed-count.svg', ['seedcalc.*'], []],
             'htp' => ['How to Plant', 'plant', 'images/icons/how-to-plant.svg', ['htp.*'], []],
         ];

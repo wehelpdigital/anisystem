@@ -301,10 +301,10 @@
                  groups (App\Support\WorkerTools). A group whose tiles are all off is not drawn. --}}
             @php
                 $qStage = [
-                    'plan' => $qAnyOn(['wtp', 'whatp', 'vary', 'varieties', 'proto', 'pb', 'npk']),
+                    'plan' => $qAnyOn(['wtp', 'whatp', 'vary', 'varieties', 'proto', 'pb', 'npk', 'market']),
                     'plant' => $qAnyOn(['landprep', 'seedcalc', 'htp']),
                     'grow' => $qAnyOn(['sat', 'sky', 'heatmap', 'lcc', 'weeds', 'pests', 'diseases', 'nutrients', 'compat']),
-                    'harvest' => $qMayCompare || $qAnyOn(['bilad', 'hatian', 'market']),
+                    'harvest' => $qMayCompare || $qAnyOn(['bilad', 'hatian']),
                     'records' => $qShowRecords,
                 ];
                 $qFirst = array_key_first(array_filter($qStage));
@@ -316,7 +316,7 @@
                 <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg></span>
                 <b>Planning</b>
                 <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-                <i>Choose what, when and which variety to plant, and write the season's plan. Anee can write it for you.</i>
+                <i>Choose what, when and which variety to plant, see the prices ahead, and write the season's plan.</i>
             </button>
             <div class="qa-sub-fold"><div class="qa-sub-in">
             @if ($qOn('wtp'))
@@ -428,6 +428,23 @@
                 <i>Add up every nutrient in your fertilizer plan, as the element and the oxide, and see if it is enough for your crop and what yield it can feed.</i>
             </span>
             @if ($qNpkLocked)
+                <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
+            @else
+                <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            @endif
+        </a>
+        @endif
+        {{-- Market Price Forecast (2026-10-27, the owner): when to sell, from the crop's prices and the imports that moved them. --}}
+        @if ($qOn('market'))
+        @php $qMarketLocked = ! \App\Support\Tier::farmCan('marketPrices'); $qMarketRung = \App\Support\Tier::farmUnlocksAt('marketPrices'); @endphp
+        <a href="{{ route('market.page') }}" class="qa-tile qa-build"
+           @if ($qMarketLocked) data-tier-lock="{{ $qMarketRung }}" data-lock-say="The Market Price Forecast comes with {{ \App\Support\Tier::withPlan($qMarketRung) }}. See the months your crop sells highest before you plant and before you sell." @endif>
+            <span class="qa-ico"><img src="{{ asset('images/icons/market-forecast.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
+            <span class="qa-txt {{ $qMarketLocked ? 'tl-dim' : '' }}">
+                <b>Market Price Forecast</b>
+                <i>Pick your crop and where you sell. See its price these years, the forecast for this year and next, the best months to sell, and what imports did to it.</i>
+            </span>
+            @if ($qMarketLocked)
                 <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
             @else
                 <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -606,7 +623,7 @@
                 <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l-1.2 11a2 2 0 01-2 1.8H9.2a2 2 0 01-2-1.8L6 8zm3 0V6a3 3 0 016 0v2"/></svg></span>
                 <b>Harvest and selling</b>
                 <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-                <i>Dry or sell, share the harvest fairly, see the price coming, and compare your seasons.</i>
+                <i>Dry or sell, share the harvest fairly, and compare your seasons.</i>
             </button>
             <div class="qa-sub-fold"><div class="qa-sub-in">
         {{-- Benta o Bilad (2026-10-19, the owner): sell the harvest wet, or dry it first? --}}
@@ -629,23 +646,6 @@
                 <i>Share the harvest fairly with your farm manager. Give a percent, sacks or kilos, paid in sacks or in money, keep sacks for your home food, and see what each of you gets.</i>
             </span>
             <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </a>
-        @endif
-        {{-- Market Price Forecast (2026-10-27, the owner): when to sell, from the crop's prices and the imports that moved them. --}}
-        @if ($qOn('market'))
-        @php $qMarketLocked = ! \App\Support\Tier::farmCan('marketPrices'); $qMarketRung = \App\Support\Tier::farmUnlocksAt('marketPrices'); @endphp
-        <a href="{{ route('market.page') }}" class="qa-tile qa-build"
-           @if ($qMarketLocked) data-tier-lock="{{ $qMarketRung }}" data-lock-say="The Market Price Forecast comes with {{ \App\Support\Tier::withPlan($qMarketRung) }}. See the months your crop sells highest before you plant and before you sell." @endif>
-            <span class="qa-ico"><img src="{{ asset('images/icons/market-forecast.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
-            <span class="qa-txt {{ $qMarketLocked ? 'tl-dim' : '' }}">
-                <b>Market Price Forecast</b>
-                <i>Pick your crop and where you sell. See its price these years, the forecast for this year and next, the best months to sell, and what imports did to it.</i>
-            </span>
-            @if ($qMarketLocked)
-                <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
-            @else
-                <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-            @endif
         </a>
         @endif
             {{-- Compare Reports: two saved reports side by side, any season
