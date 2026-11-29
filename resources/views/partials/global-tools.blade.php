@@ -288,10 +288,11 @@
                 $qAneeFace = \App\Models\AiSetting::current()->faceUrl();
                 $qAnee = fn (bool $soft = false, int $i = 0) => '<span class="qa-anee' . ($soft ? ' is-soft' : '') . '" style="--qa-d:' . ($i * 0.35) . 's" title="'
                     . ($soft ? 'You can ask Anee inside this tool' : 'Anee, the smart farm technician, does this for you') . '"><img src="' . e($qAneeFace) . '" alt="">' . ($soft ? '+ Anee' : 'Anee') . '</span>';
-                // The small tag on a tool that has Anee inside.
-                $qPlus = '<span class="qa-anee is-soft is-mini" title="You can ask Anee inside this tool"><img src="' . e($qAneeFace) . '" alt="">+ Anee</span>';
-                // The gold Anee tag after each tool she runs herself (2026-10-15, the owner), its shine taking turns down the list.
-                $qMine = fn (int $i) => '<span class="qa-anee is-mini" style="--qa-d:' . ($i * 0.45) . 's" title="Anee, the smart farm technician, does this for you"><img src="' . e($qAneeFace) . '" alt="">Anee</span>';
+                // The small Anee face in each tile's corner (the gold one where she does the work, the pale one where she can
+                // be asked inside) came off on 2026-11-29, the owner: "remove the small anee face icon in the corner of the
+                // icons". The group headings still say which group is hers.
+                $qPlus = '';
+                $qMine = fn (int $i) => '';
             @endphp
             @php $qWtpLocked = ! \App\Support\Tier::farmCan('aiAnalyses'); $qWtpRung = \App\Support\Tier::farmUnlocksAt('aiAnalyses'); $qWtpWith = \App\Support\Tier::withPlan($qWtpRung); @endphp
             {{-- Grouped by Anee (2026-10-12): what she does for you, what has her inside, and the rest. --}}
@@ -417,7 +418,7 @@
                 <b>Your tools</b>
                 {!! $qAnee(true) !!}
                 <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-                <i>Calculators, checkers and finders that read your farm. The ones marked + Anee can ask her too.</i>
+                <i>Calculators, checkers and finders that read your farm. Many have Anee inside to ask.</i>
             </button>
             <div class="qa-sub-fold"><div class="qa-sub-in">
             {{-- Satellite Weather (2026-10-07): clouds, rain and typhoon
