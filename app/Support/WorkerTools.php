@@ -31,10 +31,13 @@ use Illuminate\Support\Str;
  */
 class WorkerTools
 {
+    /** The season's stages, as the dashboard groups its tiles (2026-11-29, the owner); the farm's records are Misc. */
     public const GROUPS = [
-        'anee' => 'Anee does it for you',
-        'tools' => 'Your tools',
-        'records' => 'Your farm records',
+        'plan' => 'Planning',
+        'plant' => 'Land prep and planting',
+        'grow' => 'Growing and crop care',
+        'harvest' => 'Harvest and selling',
+        'records' => 'Misc',
     ];
 
     /** @return array<string, array{0: string, 1: string, 2: string, 3: array<int, string>, 4: array<int, string>}> */
@@ -46,30 +49,30 @@ class WorkerTools
         }
 
         $all = [
-            'wtp' => ['When to Plant Analysis', 'anee', 'images/appointment.png', ['wtp.*'], []],
-            'whatp' => ['What to Plant Analysis', 'anee', 'images/plant.png', ['whatp.*'], []],
-            'vary' => ['Variety Ranking', 'anee', 'images/icons/biotechnology.png', ['vary.*'], []],
-            'proto' => ['Crop Protocol Analysis', 'anee', 'images/icons/checklist.png', ['proto.*', 'seedcalc.count'], []],
-            'sat' => ['Satellite Analysis', 'anee', 'images/icons/satellite.svg', ['sat.*'], []],
-            'landprep' => ['Land Prep Planner', 'anee', 'images/icons/land-prep.svg', ['landprep.*', 'fh.*@landprep'], []],
-            'sky' => ['Satellite Weather', 'tools', 'images/icons/storm.svg', ['sky.*', 'sat.places'], []],
-            'heatmap' => ['Heat Map Forecast', 'tools', 'images/icons/heat-map.svg', ['heatmap.*'], []],
-            'compare' => ['Compare Reports', 'tools', 'images/icons/ab-testing.png', ['compare.*', 'sm.compare.*'], []],
-            'pb' => ['Protocol Builder', 'tools', 'images/icons/bricks.png', ['pb.*'], []],
-            'npk' => ['NPK Plus Calculator', 'tools', 'images/icons/npk.svg', ['npk.*', 'seedcalc.count'], []],
-            'lcc' => ['LCC Checker', 'tools', 'images/icons/leaf-color.svg', ['lcc.*'], []],
-            'bilad' => ['Benta o Bilad Calculator', 'tools', 'images/icons/benta-bilad.svg', ['bilad.*'], []],
-            'hatian' => ['Hatian Calculator', 'tools', 'images/icons/hatian.svg', ['hatian.*'], []],
-            'market' => ['Market Price Forecast', 'tools', 'images/icons/market-forecast.svg', ['market.*'], []],
-            'seedcalc' => ['Seed Count and Distance Calculator', 'tools', 'images/icons/seed-count.svg', ['seedcalc.*'], []],
-            'htp' => ['How to Plant', 'tools', 'images/icons/how-to-plant.svg', ['htp.*'], []],
+            'wtp' => ['When to Plant Analysis', 'plan', 'images/appointment.png', ['wtp.*'], []],
+            'whatp' => ['What to Plant Analysis', 'plan', 'images/plant.png', ['whatp.*'], []],
+            'vary' => ['Variety Ranking', 'plan', 'images/icons/biotechnology.png', ['vary.*'], []],
+            'proto' => ['Crop Protocol Analysis', 'plan', 'images/icons/checklist.png', ['proto.*', 'seedcalc.count'], []],
+            'sat' => ['Satellite Analysis', 'grow', 'images/icons/satellite.svg', ['sat.*'], []],
+            'landprep' => ['Land Prep Planner', 'plant', 'images/icons/land-prep.svg', ['landprep.*', 'fh.*@landprep'], []],
+            'sky' => ['Satellite Weather', 'grow', 'images/icons/storm.svg', ['sky.*', 'sat.places'], []],
+            'heatmap' => ['Heat Map Forecast', 'grow', 'images/icons/heat-map.svg', ['heatmap.*'], []],
+            'compare' => ['Compare Reports', 'harvest', 'images/icons/ab-testing.png', ['compare.*', 'sm.compare.*'], []],
+            'pb' => ['Protocol Builder', 'plan', 'images/icons/bricks.png', ['pb.*'], []],
+            'npk' => ['NPK Plus Calculator', 'plan', 'images/icons/npk.svg', ['npk.*', 'seedcalc.count'], []],
+            'lcc' => ['LCC Checker', 'grow', 'images/icons/leaf-color.svg', ['lcc.*'], []],
+            'bilad' => ['Benta o Bilad Calculator', 'harvest', 'images/icons/benta-bilad.svg', ['bilad.*'], []],
+            'hatian' => ['Hatian Calculator', 'harvest', 'images/icons/hatian.svg', ['hatian.*'], []],
+            'market' => ['Market Price Forecast', 'harvest', 'images/icons/market-forecast.svg', ['market.*'], []],
+            'seedcalc' => ['Seed Count and Distance Calculator', 'plant', 'images/icons/seed-count.svg', ['seedcalc.*'], []],
+            'htp' => ['How to Plant', 'plant', 'images/icons/how-to-plant.svg', ['htp.*'], []],
         ];
         // The field helpers, in the order the dashboard draws them.
         foreach (FieldHelperController::TOOLS as $key => [$name, , $icon]) {
             if ($key === 'landprep') {
                 continue;
             }
-            $all[$key] = [$name, 'tools', 'images/icons/' . $icon . '.svg', array_merge(['fh.*@' . $key], $key === 'compat' ? ['compat.*'] : []), []];
+            $all[$key] = [$name, $key === 'varieties' ? 'plan' : 'grow', 'images/icons/' . $icon . '.svg', array_merge(['fh.*@' . $key], $key === 'compat' ? ['compat.*'] : []), []];
         }
         $all += [
             'notes' => ['Global Notes', 'records', 'images/sticky-note.png', ['notes.hub', 'notes.hub.store', 'notes.hub.destroy'], []],

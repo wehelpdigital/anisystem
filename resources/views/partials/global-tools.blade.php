@@ -295,15 +295,28 @@
                 $qMine = fn (int $i) => '';
             @endphp
             @php $qWtpLocked = ! \App\Support\Tier::farmCan('aiAnalyses'); $qWtpRung = \App\Support\Tier::farmUnlocksAt('aiAnalyses'); $qWtpWith = \App\Support\Tier::withPlan($qWtpRung); @endphp
-            {{-- Grouped by Anee (2026-10-12): what she does for you, what has her inside, and the rest. --}}
-            @if ($qShowAnee)
-            <div class="qa-sub" data-sub="anee">
-            <button type="button" class="qa-group is-first" aria-expanded="true">
-                <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.5l1.7 4.4 4.4 1.7-4.4 1.7L11 15.7l-1.7-4.4-4.4-1.7 4.4-1.7zM18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>
-                <b>Anee does it for you</b>
-                {!! $qAnee(false, 9) !!}
+            {{-- Grouped by the season's stages (2026-11-29, the owner: "change the icon grouping by stage like planning,
+                 planting, harvest, etc. then just have misc for the other icons"). It was grouped by Anee (what she does
+                 for you, what has her inside, and the farm's records) from 2026-10-12. The worker switches follow the same
+                 groups (App\Support\WorkerTools). A group whose tiles are all off is not drawn. --}}
+            @php
+                $qStage = [
+                    'plan' => $qAnyOn(['wtp', 'whatp', 'vary', 'varieties', 'proto', 'pb', 'npk']),
+                    'plant' => $qAnyOn(['landprep', 'seedcalc', 'htp']),
+                    'grow' => $qAnyOn(['sat', 'sky', 'heatmap', 'lcc', 'weeds', 'pests', 'diseases', 'nutrients', 'compat']),
+                    'harvest' => $qMayCompare || $qAnyOn(['bilad', 'hatian', 'market']),
+                    'records' => $qShowRecords,
+                ];
+                $qFirst = array_key_first(array_filter($qStage));
+                $qFhLocked = \App\Support\FieldPack::lockedHere();
+            @endphp
+            @if ($qStage['plan'])
+            <div class="qa-sub" data-sub="plan">
+            <button type="button" class="qa-group{{ $qFirst === 'plan' ? ' is-first' : '' }}" aria-expanded="true">
+                <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg></span>
+                <b>Planning</b>
                 <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-                <i>She reads your farm and writes it for you. Uses credits.</i>
+                <i>Choose what, when and which variety to plant, and write the season's plan. Anee can write it for you.</i>
             </button>
             <div class="qa-sub-fold"><div class="qa-sub-in">
             @if ($qOn('wtp'))
@@ -353,6 +366,27 @@
                 @endif
             </a>
             @endif
+            {{-- The farm tools, in the same group (2026-10-14, the owner). --}}
+        {{-- Field helpers (2026-10-07): the public site's weed control helper
+             and pest and disease finders, as small modules of their own. --}}
+        
+        @foreach (\App\Http\Controllers\FieldHelperController::TOOLS as $fhKey => [$fhName, $fhLead, $fhIcon])
+            @continue($fhKey !== 'varieties' || ! $qOn($fhKey))
+            <a href="{{ route('fh.page', $fhKey) }}" class="qa-tile qa-build"
+               @if ($qFhLocked) data-field-pack @endif>
+                <span class="qa-ico"><img src="{{ asset('images/icons/' . $fhIcon . '.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
+                <span class="qa-txt {{ $qFhLocked ? 'tl-dim' : '' }}">
+                    <b>{{ $fhName }}</b>
+                    <i>{{ $fhLead }}.</i>
+                </span>
+                @if ($qFhLocked)
+                    <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
+                @else
+                    <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                @endif
+            </a>
+        @endforeach
+            
             {{-- The fourth: the whole season written out by growth stage --
                  bags, sprays, water, watch-list -- for one field. --}}
             @if ($qOn('proto'))
@@ -371,24 +405,46 @@
             </a>
             @endif
 
-            {{-- Satellite Analysis (2026-10-07): a drawn field read from
-                 Sentinel-2 and Sentinel-1, then by Anee. --}}
-            @if ($qOn('sat'))
-            <a href="{{ route('sat.page') }}" class="qa-tile qa-wtp"
-               @if ($qWtpLocked) data-tier-lock="{{ $qWtpRung }}" data-lock-say="Satellite Analysis comes with {{ $qWtpWith }}. Draw your field and Anee reads the newest satellite pictures and radar for crop health, weak spots and threats." @endif>
-                <span class="qa-ico"><img src="{{ asset('images/icons/satellite.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
-                <span class="qa-txt {{ $qWtpLocked ? 'tl-dim' : '' }}">
-                    <b>Satellite Analysis{!! $qMine(4) !!}</b>
-                    <i>Draw your field and see its health from space: greenness, weak spots, radar through clouds, threats and soil.</i>
-                </span>
-                @if ($qWtpLocked)
-                    <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
-                @else
-                    <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                @endif
-            </a>
+        @if ($qOn('pb'))
+        <a href="{{ route('pb.page') }}" class="qa-tile qa-build">
+            <span class="qa-ico"><img src="{{ asset('images/icons/bricks.png') }}" alt="" style="width:1.4rem;height:1.4rem;object-fit:contain"></span>
+            <span class="qa-txt">
+                <b>Protocol Builder{!! $qPlus !!}</b>
+                <i>Write your own protocol ahead of time and save it. Turn it into a new cropping schedule later, or ask Anee to check it for problems and strong points.</i>
+            </span>
+            <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+        @endif
+        {{-- NPK Plus (2026-10-07): the free fertilizer calculator; Anee's
+             reading of a plan is the paid step inside it. --}}
+        {{-- From Libre + Anee up (2026-10-17, the owner). --}}
+        @php $qNpkLocked = ! \App\Support\Tier::farmCan('npkPlus'); $qNpkRung = \App\Support\Tier::farmUnlocksAt('npkPlus'); @endphp
+        @if ($qOn('npk'))
+        <a href="{{ route('npk.page') }}" class="qa-tile qa-build"
+           @if ($qNpkLocked) data-tier-lock="{{ $qNpkRung }}" data-lock-say="The NPK Plus calculator comes with {{ \App\Support\Tier::withPlan($qNpkRung) }}. Add up every nutrient in your fertilizer plan and see if it is enough for your crop and the yield you want." @endif>
+            <span class="qa-ico"><img src="{{ asset('images/icons/npk.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
+            <span class="qa-txt {{ $qNpkLocked ? 'tl-dim' : '' }}">
+                <b>NPK Plus Calculator{!! $qPlus !!}</b>
+                <i>Add up every nutrient in your fertilizer plan, as the element and the oxide, and see if it is enough for your crop and what yield it can feed.</i>
+            </span>
+            @if ($qNpkLocked)
+                <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
+            @else
+                <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             @endif
-
+        </a>
+        @endif
+            </div></div></div>
+            @endif
+            @if ($qStage['plant'])
+            <div class="qa-sub" data-sub="plant">
+            <button type="button" class="qa-group{{ $qFirst === 'plant' ? ' is-first' : '' }}" aria-expanded="true">
+                <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8m0 0c0-4 3-6 7-6 0 4-3 6-7 6zm0 0c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg></span>
+                <b>Land prep and planting</b>
+                <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+                <i>Get the field ready, and plant at the right count and spacing.</i>
+            </button>
+            <div class="qa-sub-fold"><div class="qa-sub-in">
             {{-- Land Prep (2026-10-14, the owner): Anee plans the land preparation
                  of every lot from PhilRice practice, the soil, the weather and the
                  crew, so it is hers to do. --}}
@@ -409,18 +465,71 @@
             </a>
             @endif
 
+            
+        {{-- Seed Count and Distance (2026-10-19, the owner): the seeds for a spacing, or the spacing for the seeds. --}}
+        @if ($qOn('seedcalc'))
+        @php $qSeedcalcLocked = ! \App\Support\Tier::farmCan('seedCount'); $qSeedcalcRung = \App\Support\Tier::farmUnlocksAt('seedCount'); @endphp
+        <a href="{{ route('seedcalc.page') }}" class="qa-tile qa-build"
+           @if ($qSeedcalcLocked) data-tier-lock="{{ $qSeedcalcRung }}" data-lock-say="The Seed Count and Distance Calculator comes with {{ \App\Support\Tier::withPlan($qSeedcalcRung) }}. Buy the right amount of seed for the stand you want." @endif>
+            <span class="qa-ico"><img src="{{ asset('images/icons/seed-count.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
+            <span class="qa-txt {{ $qSeedcalcLocked ? 'tl-dim' : '' }}">
+                <b>Seed Count and Distance Calculator</b>
+                <i>Play with the distance between rows and plants, and see the seeds you need, the plants that will stand and the harvest they can carry. Or start from your seeds and see the spacing.</i>
+            </span>
+            @if ($qSeedcalcLocked)
+                <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
+            @else
+                <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            @endif
+        </a>
+        @endif
+        {{-- How to Plant (2026-10-19, the owner): how traditional farmers plant each crop, step by step, and into the Protocol Builder. --}}
+        @if (\Illuminate\Support\Facades\Route::has('htp.page') && $qOn('htp'))
+        @php $qHtpLocked = ! \App\Support\Tier::farmCan('howToPlant'); $qHtpRung = \App\Support\Tier::farmUnlocksAt('howToPlant'); @endphp
+        <a href="{{ route('htp.page') }}" class="qa-tile qa-build"
+           @if ($qHtpLocked) data-tier-lock="{{ $qHtpRung }}" data-lock-say="How to Plant comes with {{ \App\Support\Tier::withPlan($qHtpRung) }}. See how traditional farmers plant every crop, step by step." @endif>
+            <span class="qa-ico"><img src="{{ asset('images/icons/how-to-plant.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
+            <span class="qa-txt {{ $qHtpLocked ? 'tl-dim' : '' }}">
+                <b>How to Plant</b>
+                <i>How traditional farmers plant every crop, step by step with the days, a video where there is one, and what to change for a higher yield. Send it to your Protocol Builder.</i>
+            </span>
+            @if ($qHtpLocked)
+                <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
+            @else
+                <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            @endif
+        </a>
+        @endif
+
             </div></div></div>
             @endif
-            @if ($qShowInside)
-            <div class="qa-sub" data-sub="inside">
-            <button type="button" class="qa-group{{ ($qShowAnee) ? '' : ' is-first' }}" aria-expanded="true">
-                <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.5 5.2a4.2 4.2 0 00-5.3 5.3L4 15.7 7.3 19l5.2-5.2a4.2 4.2 0 005.3-5.3l-2.6 2.6-2.4-.7-.7-2.4z"/></svg></span>
-                <b>Your tools</b>
-                {!! $qAnee(true) !!}
+            @if ($qStage['grow'])
+            <div class="qa-sub" data-sub="grow">
+            <button type="button" class="qa-group{{ $qFirst === 'grow' ? ' is-first' : '' }}" aria-expanded="true">
+                <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19c8 0 13-6 13-14C10 5 5 10 5 19zm0 0c2.5-4 5.5-6.5 9-8"/></svg></span>
+                <b>Growing and crop care</b>
                 <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-                <i>Calculators, checkers and finders that read your farm. Many have Anee inside to ask.</i>
+                <i>Watch the weather and the field, and stop pests, diseases, weeds and hunger early.</i>
             </button>
             <div class="qa-sub-fold"><div class="qa-sub-in">
+            {{-- Satellite Analysis (2026-10-07): a drawn field read from
+                 Sentinel-2 and Sentinel-1, then by Anee. --}}
+            @if ($qOn('sat'))
+            <a href="{{ route('sat.page') }}" class="qa-tile qa-wtp"
+               @if ($qWtpLocked) data-tier-lock="{{ $qWtpRung }}" data-lock-say="Satellite Analysis comes with {{ $qWtpWith }}. Draw your field and Anee reads the newest satellite pictures and radar for crop health, weak spots and threats." @endif>
+                <span class="qa-ico"><img src="{{ asset('images/icons/satellite.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
+                <span class="qa-txt {{ $qWtpLocked ? 'tl-dim' : '' }}">
+                    <b>Satellite Analysis{!! $qMine(4) !!}</b>
+                    <i>Draw your field and see its health from space: greenness, weak spots, radar through clouds, threats and soil.</i>
+                </span>
+                @if ($qWtpLocked)
+                    <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
+                @else
+                    <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                @endif
+            </a>
+            @endif
+
             {{-- Satellite Weather (2026-10-07): clouds, rain and typhoon
                  tracks over the farm; included in the plan since 2026-11-18
                  (no week pass), Anee's reading priced on its own. --}}
@@ -459,57 +568,6 @@
                 @endif
             </a>
             @endif
-            {{-- Compare Reports: two saved reports side by side, any season
-                 against any other. Gated as CompareController::gate() gates
-                 it -- the farm's plan first (reportsAll), then a worker's
-                 Reports grant. A worker the farm keeps out of Reports does
-                 not see a door that only refuses. --}}
-            @if ($qMayCompare)
-                @php $qCmpLocked = ! \App\Support\Tier::farmCan('reportsAll'); $qCmpRung = \App\Support\Tier::farmUnlocksAt('reportsAll'); @endphp
-                <a href="{{ route('compare.page') }}" class="qa-tile qa-cmp"
-                   @if ($qCmpLocked) data-tier-lock="{{ $qCmpRung }}" data-lock-say="{{ \App\Support\Tier::say($qCmpRung, 'Compare Reports comes with {plan}. See any two saved reports side by side, like this season against the last.') }}" @endif>
-                    <span class="qa-ico"><img src="{{ asset('images/icons/ab-testing.png') }}" alt="" style="width:1.4rem;height:1.4rem;object-fit:contain"></span>
-                    <span class="qa-txt {{ $qCmpLocked ? 'tl-dim' : '' }}">
-                        <b>Compare Reports{!! $qPlus !!}</b>
-                        <i>Put two reports of the same kind side by side, see what changed, and let Anee explain it.</i>
-                    </span>
-                    @if ($qCmpLocked)
-                        <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
-                    @else
-                        <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                    @endif
-                </a>
-            @endif
-
-        @if ($qOn('pb'))
-        <a href="{{ route('pb.page') }}" class="qa-tile qa-build">
-            <span class="qa-ico"><img src="{{ asset('images/icons/bricks.png') }}" alt="" style="width:1.4rem;height:1.4rem;object-fit:contain"></span>
-            <span class="qa-txt">
-                <b>Protocol Builder{!! $qPlus !!}</b>
-                <i>Write your own protocol ahead of time and save it. Turn it into a new cropping schedule later, or ask Anee to check it for problems and strong points.</i>
-            </span>
-            <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </a>
-        @endif
-        {{-- NPK Plus (2026-10-07): the free fertilizer calculator; Anee's
-             reading of a plan is the paid step inside it. --}}
-        {{-- From Libre + Anee up (2026-10-17, the owner). --}}
-        @php $qNpkLocked = ! \App\Support\Tier::farmCan('npkPlus'); $qNpkRung = \App\Support\Tier::farmUnlocksAt('npkPlus'); @endphp
-        @if ($qOn('npk'))
-        <a href="{{ route('npk.page') }}" class="qa-tile qa-build"
-           @if ($qNpkLocked) data-tier-lock="{{ $qNpkRung }}" data-lock-say="The NPK Plus calculator comes with {{ \App\Support\Tier::withPlan($qNpkRung) }}. Add up every nutrient in your fertilizer plan and see if it is enough for your crop and the yield you want." @endif>
-            <span class="qa-ico"><img src="{{ asset('images/icons/npk.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
-            <span class="qa-txt {{ $qNpkLocked ? 'tl-dim' : '' }}">
-                <b>NPK Plus Calculator{!! $qPlus !!}</b>
-                <i>Add up every nutrient in your fertilizer plan, as the element and the oxide, and see if it is enough for your crop and what yield it can feed.</i>
-            </span>
-            @if ($qNpkLocked)
-                <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
-            @else
-                <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-            @endif
-        </a>
-        @endif
         {{-- The LCC Checker (2026-10-14): the leaf color chart read free from
              the farmer's own chart, or by Anee from leaf photos for credits. --}}
         @if ($qOn('lcc'))
@@ -522,6 +580,35 @@
             <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </a>
         @endif
+        
+        @foreach (\App\Http\Controllers\FieldHelperController::TOOLS as $fhKey => [$fhName, $fhLead, $fhIcon])
+            @continue(in_array($fhKey, ['landprep', 'varieties'], true) || ! $qOn($fhKey))
+            <a href="{{ route('fh.page', $fhKey) }}" class="qa-tile qa-build"
+               @if ($qFhLocked) data-field-pack @endif>
+                <span class="qa-ico"><img src="{{ asset('images/icons/' . $fhIcon . '.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
+                <span class="qa-txt {{ $qFhLocked ? 'tl-dim' : '' }}">
+                    <b>{{ $fhName }}</b>
+                    <i>{{ $fhLead }}.</i>
+                </span>
+                @if ($qFhLocked)
+                    <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
+                @else
+                    <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                @endif
+            </a>
+        @endforeach
+            
+            </div></div></div>
+            @endif
+            @if ($qStage['harvest'])
+            <div class="qa-sub" data-sub="harvest">
+            <button type="button" class="qa-group{{ $qFirst === 'harvest' ? ' is-first' : '' }}" aria-expanded="true">
+                <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l-1.2 11a2 2 0 01-2 1.8H9.2a2 2 0 01-2-1.8L6 8zm3 0V6a3 3 0 016 0v2"/></svg></span>
+                <b>Harvest and selling</b>
+                <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+                <i>Dry or sell, share the harvest fairly, see the price coming, and compare your seasons.</i>
+            </button>
+            <div class="qa-sub-fold"><div class="qa-sub-in">
         {{-- Benta o Bilad (2026-10-19, the owner): sell the harvest wet, or dry it first? --}}
         @if ($qOn('bilad'))
         <a href="{{ route('bilad.page') }}" class="qa-tile qa-build">
@@ -561,76 +648,40 @@
             @endif
         </a>
         @endif
-        {{-- Seed Count and Distance (2026-10-19, the owner): the seeds for a spacing, or the spacing for the seeds. --}}
-        @if ($qOn('seedcalc'))
-        @php $qSeedcalcLocked = ! \App\Support\Tier::farmCan('seedCount'); $qSeedcalcRung = \App\Support\Tier::farmUnlocksAt('seedCount'); @endphp
-        <a href="{{ route('seedcalc.page') }}" class="qa-tile qa-build"
-           @if ($qSeedcalcLocked) data-tier-lock="{{ $qSeedcalcRung }}" data-lock-say="The Seed Count and Distance Calculator comes with {{ \App\Support\Tier::withPlan($qSeedcalcRung) }}. Buy the right amount of seed for the stand you want." @endif>
-            <span class="qa-ico"><img src="{{ asset('images/icons/seed-count.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
-            <span class="qa-txt {{ $qSeedcalcLocked ? 'tl-dim' : '' }}">
-                <b>Seed Count and Distance Calculator</b>
-                <i>Play with the distance between rows and plants, and see the seeds you need, the plants that will stand and the harvest they can carry. Or start from your seeds and see the spacing.</i>
-            </span>
-            @if ($qSeedcalcLocked)
-                <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
-            @else
-                <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            {{-- Compare Reports: two saved reports side by side, any season
+                 against any other. Gated as CompareController::gate() gates
+                 it -- the farm's plan first (reportsAll), then a worker's
+                 Reports grant. A worker the farm keeps out of Reports does
+                 not see a door that only refuses. --}}
+            @if ($qMayCompare)
+                @php $qCmpLocked = ! \App\Support\Tier::farmCan('reportsAll'); $qCmpRung = \App\Support\Tier::farmUnlocksAt('reportsAll'); @endphp
+                <a href="{{ route('compare.page') }}" class="qa-tile qa-cmp"
+                   @if ($qCmpLocked) data-tier-lock="{{ $qCmpRung }}" data-lock-say="{{ \App\Support\Tier::say($qCmpRung, 'Compare Reports comes with {plan}. See any two saved reports side by side, like this season against the last.') }}" @endif>
+                    <span class="qa-ico"><img src="{{ asset('images/icons/ab-testing.png') }}" alt="" style="width:1.4rem;height:1.4rem;object-fit:contain"></span>
+                    <span class="qa-txt {{ $qCmpLocked ? 'tl-dim' : '' }}">
+                        <b>Compare Reports{!! $qPlus !!}</b>
+                        <i>Put two reports of the same kind side by side, see what changed, and let Anee explain it.</i>
+                    </span>
+                    @if ($qCmpLocked)
+                        <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
+                    @else
+                        <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    @endif
+                </a>
             @endif
-        </a>
-        @endif
-        {{-- How to Plant (2026-10-19, the owner): how traditional farmers plant each crop, step by step, and into the Protocol Builder. --}}
-        @if (\Illuminate\Support\Facades\Route::has('htp.page') && $qOn('htp'))
-        @php $qHtpLocked = ! \App\Support\Tier::farmCan('howToPlant'); $qHtpRung = \App\Support\Tier::farmUnlocksAt('howToPlant'); @endphp
-        <a href="{{ route('htp.page') }}" class="qa-tile qa-build"
-           @if ($qHtpLocked) data-tier-lock="{{ $qHtpRung }}" data-lock-say="How to Plant comes with {{ \App\Support\Tier::withPlan($qHtpRung) }}. See how traditional farmers plant every crop, step by step." @endif>
-            <span class="qa-ico"><img src="{{ asset('images/icons/how-to-plant.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
-            <span class="qa-txt {{ $qHtpLocked ? 'tl-dim' : '' }}">
-                <b>How to Plant</b>
-                <i>How traditional farmers plant every crop, step by step with the days, a video where there is one, and what to change for a higher yield. Send it to your Protocol Builder.</i>
-            </span>
-            @if ($qHtpLocked)
-                <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
-            @else
-                <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-            @endif
-        </a>
-        @endif
 
-            {{-- The farm tools, in the same group (2026-10-14, the owner). --}}
-        {{-- Field helpers (2026-10-07): the public site's weed control helper
-             and pest and disease finders, as small modules of their own. --}}
-        @php $qFhLocked = \App\Support\FieldPack::lockedHere(); @endphp
-        @foreach (\App\Http\Controllers\FieldHelperController::TOOLS as $fhKey => [$fhName, $fhLead, $fhIcon])
-            @continue($fhKey === 'landprep' || ! $qOn($fhKey))
-            <a href="{{ route('fh.page', $fhKey) }}" class="qa-tile qa-build"
-               @if ($qFhLocked) data-field-pack @endif>
-                <span class="qa-ico"><img src="{{ asset('images/icons/' . $fhIcon . '.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
-                <span class="qa-txt {{ $qFhLocked ? 'tl-dim' : '' }}">
-                    <b>{{ $fhName }}</b>
-                    <i>{{ $fhLead }}.</i>
-                </span>
-                @if ($qFhLocked)
-                    <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
-                @else
-                    <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                @endif
-            </a>
-        @endforeach
             </div></div></div>
             @endif
-            {{-- The farm's own records (2026-10-16, the owner): what is kept, not
-                 what is worked out. Notes, pictures, maps and drawings, the lots,
-                 the crew, the phonebook and the tags, gathered from every season,
-                 and the three quick doors that add to them. --}}
-            @if ($qShowRecords)
+            @if ($qStage['records'])
             <div class="qa-sub" data-sub="records">
-            <button type="button" class="qa-group{{ ($qShowAnee || $qShowInside) ? '' : ' is-first' }}" aria-expanded="true">
-                <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7.5A1.5 1.5 0 015.5 6h4l2 2h7A1.5 1.5 0 0120 9.5v8a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5z"/></svg></span>
-                <b>Your farm records</b>
+            <button type="button" class="qa-group{{ $qFirst === 'records' ? ' is-first' : '' }}" aria-expanded="true">
+                <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7.5A1.5 1.5 0 015.5 6h4l2 2h7A1.5 1.5 0 0120 9.5v8a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5z"/></svg></span>
+                <b>Misc</b>
                 <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-                <i>Notes, pictures, maps, lots, workers and contacts from every season, kept in one place.</i>
+                <i>Notes, pictures, maps, lots, workers and contacts from every season, and quick ways to add to them.</i>
             </button>
             <div class="qa-sub-fold"><div class="qa-sub-in">
+
             @if ($qOn('notes'))
             <a href="{{ route('notes.hub') }}" class="qa-tile qa-notes">
                 <span class="qa-ico"><img src="{{ asset('images/sticky-note.png') }}" alt="" style="width:1.4rem;height:1.4rem;object-fit:contain"></span>
