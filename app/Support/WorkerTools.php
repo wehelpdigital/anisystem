@@ -34,7 +34,6 @@ class WorkerTools
     /** The season's stages, as the dashboard groups its tiles (2026-11-29, the owner); the farm's records are Misc. */
     public const GROUPS = [
         'plan' => 'Planning',
-        'plant' => 'Land prep and planting',
         'grow' => 'Growing and crop care',
         'harvest' => 'Harvest and selling',
         'records' => 'Misc',
@@ -54,7 +53,7 @@ class WorkerTools
             'vary' => ['Variety Ranking', 'plan', 'images/icons/biotechnology.png', ['vary.*'], []],
             'proto' => ['Crop Protocol Analysis', 'plan', 'images/icons/checklist.png', ['proto.*', 'seedcalc.count'], []],
             'sat' => ['Satellite Analysis', 'grow', 'images/icons/satellite.svg', ['sat.*'], []],
-            'landprep' => ['Land Prep Planner', 'plant', 'images/icons/land-prep.svg', ['landprep.*', 'fh.*@landprep'], []],
+            'landprep' => ['Land Prep Planner', 'plan', 'images/icons/land-prep.svg', ['landprep.*', 'fh.*@landprep'], []],
             'sky' => ['Satellite Weather', 'grow', 'images/icons/storm.svg', ['sky.*', 'sat.places'], []],
             'heatmap' => ['Heat Map Forecast', 'grow', 'images/icons/heat-map.svg', ['heatmap.*'], []],
             'compare' => ['Compare Reports', 'harvest', 'images/icons/ab-testing.png', ['compare.*', 'sm.compare.*'], []],
@@ -64,8 +63,8 @@ class WorkerTools
             'bilad' => ['Benta o Bilad Calculator', 'harvest', 'images/icons/benta-bilad.svg', ['bilad.*'], []],
             'hatian' => ['Hatian Calculator', 'harvest', 'images/icons/hatian.svg', ['hatian.*'], []],
             'market' => ['Market Price Forecast', 'plan', 'images/icons/market-forecast.svg', ['market.*'], []],
-            'seedcalc' => ['Seed Count and Distance Calculator', 'plant', 'images/icons/seed-count.svg', ['seedcalc.*'], []],
-            'htp' => ['How to Plant', 'plant', 'images/icons/how-to-plant.svg', ['htp.*'], []],
+            'seedcalc' => ['Seed Count and Distance Calculator', 'plan', 'images/icons/seed-count.svg', ['seedcalc.*'], []],
+            'htp' => ['How to Plant', 'plan', 'images/icons/how-to-plant.svg', ['htp.*'], []],
         ];
         // The field helpers, in the order the dashboard draws them.
         foreach (FieldHelperController::TOOLS as $key => [$name, , $icon]) {

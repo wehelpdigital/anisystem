@@ -188,6 +188,12 @@ class AppController extends Controller
             ->limit(6)
             ->get();
         $latestNews = null;
+        // The What's New window (2026-11-30): the newest roundups under the latest one, and their days for the
+        // number on its icon.
+        $newsList = $roundupPageIds
+            ? \App\Models\AsCommunityBlogPost::active()->published()->whereIn('sitePageId', $roundupPageIds)
+                ->orderByDesc('publishedAt')->orderByDesc('id')->limit(8)->get(['id', 'title', 'publishedAt'])
+            : collect();
         if ($roundupPageIds) {
             $newsPost = \App\Models\AsCommunityBlogPost::active()->published()->whereIn('sitePageId', $roundupPageIds)
                 ->orderByDesc('publishedAt')->orderByDesc('id')->first();
@@ -293,13 +299,8 @@ class AppController extends Controller
         $social->attachAuthorFacts($connectedWall, $meId);
         }
 
-        // AI — my most recent chats.
-        $recentChats = \App\Models\AiConversation::where('userId', $meId)
-            ->where('deleteStatus', 1)
-            ->orderByDesc('updated_at')
-            ->orderByDesc('id')
-            ->limit(4)
-            ->get();
+        // The chats with Anee left the dashboard (2026-11-30, the owner: "remove the chats with anee history"),
+        // so they are not asked for.
 
         // Support — only surfaced when I have an unresolved (not closed) ticket.
         $openTickets = \App\Models\SupportTicket::where('userId', $meId)
@@ -332,6 +333,7 @@ class AppController extends Controller
             'aiUnlimited' => app(\App\Services\AiCreditService::class)->unlimited($aiPayerId),
             'latestBlog' => $latestBlog,
             'latestNews' => $latestNews,
+            'newsList' => $newsList,
             'scheduleNext' => $scheduleNext,
             'dueToday' => $dueToday,
             'dueTomorrow' => $dueTomorrow,
@@ -341,7 +343,6 @@ class AppController extends Controller
             'followingIds' => $wallFollowing,
             'savedIds' => $wallSaved,
             'friendIds' => $friendIds,
-            'recentChats' => $recentChats,
             'openTickets' => $openTickets,
             'canUseAi' => (bool) (\App\Support\Tier::farmLimit('ai') ?? true),
             // Her name and her face, for the section that introduces her. The

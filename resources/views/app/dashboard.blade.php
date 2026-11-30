@@ -568,6 +568,55 @@
     .dash-comp-box { min-height: 6.5rem; font-size: .85rem; line-height: 1.55; resize: vertical; }
     .dash-comp-box::placeholder { font-size: .82rem; }
 
+    /* The day in three facts, under the greeting's sentence (2026-11-30): chips in one row that wraps. */
+    .dash-facts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .15rem;
+        transition: opacity .34s cubic-bezier(.22, 1, .36, 1); }
+    .dash-hero.is-waiting .dash-facts { opacity: 0; }
+    .dash-fact { display: inline-flex; align-items: center; gap: .35rem; padding: .38rem .75rem .38rem .45rem; border-radius: 999px; font: inherit;
+        font-size: .8rem; color: #2f5219; text-decoration: none; cursor: pointer; background: rgb(255 255 255 / .78); border: 1px solid #d6e8c3;
+        box-shadow: 0 6px 14px -12px rgb(20 33 12 / .55); animation: dashFactIn .5s cubic-bezier(.22,1,.36,1) both;
+        transition: transform .28s cubic-bezier(.22,1,.36,1), border-color .28s cubic-bezier(.22,1,.36,1), background-color .28s ease; }
+    .dash-fact:nth-child(2) { animation-delay: .06s; } .dash-fact:nth-child(3) { animation-delay: .12s; }
+    .dash-fact:hover { transform: translateY(-1px); border-color: #a8cc7e; background: #fff; }
+    .dash-fact b { font-weight: 800; color: #1f3a10; font-size: .9rem; }
+    .dash-fact-i { display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 999px; color: #fff; background: #4a7c2a; flex: none; }
+    .dash-fact-i svg { width: .85rem; height: .85rem; }
+    .dash-fact.is-due { background: #fff6d6; border-color: #f5c518; color: #5c4500; }
+    .dash-fact.is-due b { color: #3d2e00; }
+    .dash-fact.is-due .dash-fact-i { background: #f5c518; color: #1f1500; }
+    .dash-fact.is-plan .dash-fact-i { background: #4c65e0; }
+    /* A phone: small enough that two sit side by side. */
+    @media (max-width: 559.98px) {
+        .dash-facts { gap: .3rem; }
+        .dash-fact { gap: .28rem; padding: .28rem .6rem .28rem .3rem; font-size: .72rem; }
+        .dash-fact b { font-size: .82rem; }
+        .dash-fact-i { width: 1.2rem; height: 1.2rem; }
+        .dash-fact-i svg { width: .72rem; height: .72rem; }
+    }
+    /* Nothing in the rail (a paid plan has no advertisement, and the Community is closed): the page takes the width. */
+    @media (min-width: 1024px) {
+        .dash-shell:not(:has(.dash-side > *)) { grid-template-columns: minmax(0, 1fr); }
+        .dash-side:not(:has(> *)) { display: none; }
+    }
+    @keyframes dashFactIn { from { opacity: 0; transform: translateY(4px); } }
+    @media (prefers-reduced-motion: reduce) { .dash-fact { animation: none; transition: none; } }
+    html.dark .dash-fact { background: rgb(20 27 16 / .7); border-color: #2b3a1c; color: #cfe0bd; }
+    html.dark .dash-fact b { color: #eef5e6; }
+    html.dark .dash-fact.is-due { background: rgb(245 197 24 / .14); border-color: rgb(245 197 24 / .5); color: #f5d34a; }
+    /* The windows the icons open. */
+    .dash-today.is-in-sheet { margin: 0; }
+    .dash-wx-up { display: inline-flex; align-items: center; gap: .35rem; font-size: .72rem; font-weight: 700; color: #6b7280; text-decoration: none; }
+    .dash-wx-up svg { width: .85rem; height: .85rem; flex: none; }
+    .dash-wx-up:hover { color: var(--color-brand-700); }
+    .dash-sheet-sub { margin: 1.1rem 0 .4rem; font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--color-gray-500); }
+    .dash-news-more { display: grid; margin: 0; padding: 0; list-style: none; }
+    .dash-news-more li + li { border-top: 1px solid var(--color-gray-100); }
+    .dash-news-more a { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; padding: .6rem .1rem; font-size: .86rem; font-weight: 700; color: var(--color-gray-800); text-decoration: none; }
+    .dash-news-more a:hover { color: var(--color-brand-700); }
+    .dash-news-more i { font-style: normal; font-size: .75rem; font-weight: 600; color: var(--color-gray-400); flex: none; }
+    .dash-sheet-all { display: inline-flex; margin-top: 1rem; font-size: .85rem; font-weight: 800; color: var(--color-brand-700); text-decoration: none; }
+    .dash-sheet-all:hover { text-decoration: underline; }
+    #dashAneeSheet .dash-anee { margin: 0; }
     .dash-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
     .dash-stat { display: flex; flex-direction: column; align-items: center; justify-content: center;
         gap: .1rem; padding: .8rem .6rem; border-radius: .9rem; text-align: center; text-decoration: none;
@@ -736,6 +785,10 @@
     /* The free plan is a plan too: the tiles say "Libre" and "∞", not a
        pair of blanks (the owner's call, 2026-09-16). */
     $isLibre = ! $isSuperAdmin && ! $isActive && \App\Support\Tier::of($user) === 'libre';
+    /* The weather and the temperature on the dashboard are for paid plans (2026-11-30, the owner: "to save cost,
+       the temperature and weather are only applicable or shows for paid users"). Judged by the farm being worked, so
+       a worker on a paying farm sees them. On Libre the forecast is not even asked for: the greeting keeps the hour. */
+    $wxPaid = $isSuperAdmin || \App\Support\Tier::ofFarm() !== 'libre';
 
     $scheduleBadge = fn (?string $s) => match ($s) {
         'draft' => ['badge-gray', 'Draft'],
@@ -778,7 +831,7 @@
                 ? [\App\Support\Region::t('greeting.afternoon'), 'tod-afternoon', 'hapon']
                 : [\App\Support\Region::t('greeting.evening'), 'tod-evening', 'gabi']);
     @endphp
-    <div class="dash-hero is-waiting" id="dashHero">
+    <div class="dash-hero{{ $wxPaid ? ' is-waiting' : '' }}" id="dashHero">
         {{-- Sits over the greeting while the sky is being checked, and takes
              the card's own ground so there is no seam where it ends. --}}
         <div class="dash-hero-load" aria-live="polite">
@@ -936,6 +989,28 @@
                 <a href="{{ route('purchase.plans') }}" class="btn btn-primary btn-sm">Upgrade your plan</a>
             @endif
         </div>
+        {{-- The day in three facts, right under the sentence (2026-11-30, the owner: "move the schedules running,
+             task due today, and your plan below the text ... do not make it 3 column boxes, make it look better"):
+             one row of chips that wraps on a phone. The tasks chip opens the day's work; the plan is not a worker's. --}}
+        @php
+            $dsPlan = $isSuperAdmin ? 'Admin' : ($isActive ? trim(preg_replace('/\s*\(assigned\)\s*$/i', '', (string) $subscription->planName)) : ($isLibre ? config('tiers.libre.name', 'Libre') : 'None'));
+        @endphp
+        <div class="dash-facts">
+            <a href="{{ route('sm.index') }}" class="dash-fact">
+                <span class="dash-fact-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+                <b>{{ number_format($scheduleCount) }}</b><span>{{ $scheduleCount === 1 ? 'schedule running' : 'schedules running' }}</span>
+            </a>
+            <button type="button" class="dash-fact{{ $dueToday ? ' is-due' : '' }}" data-sheet-open="dashTodaySheet">
+                <span class="dash-fact-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2.5 2.5L16 9"/><rect x="3.5" y="3.5" width="17" height="17" rx="4"/></svg></span>
+                <b>{{ number_format($dueToday) }}</b><span>{{ $dueToday === 1 ? 'task due today' : 'tasks due today' }}</span>
+            </button>
+            @unless (\App\Support\WorkerContext::inWorkerContext())
+                <a href="{{ route('account.subscription') }}" class="dash-fact is-plan">
+                    <span class="dash-fact-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.6l2.5 5.1 5.6.8-4 4 .9 5.6L12 16.5l-5 2.6.9-5.6-4-4 5.6-.8z"/></svg></span>
+                    <b>{{ $dsPlan }}</b><span>plan</span>
+                </a>
+            @endunless
+        </div>
     </div>
 
     {{-- ===================== Two columns from here =====================
@@ -952,55 +1027,308 @@
     {{-- A running Anee Auto season gone quiet asks the farmer back first (2026-10-28). --}}
     @include('auto.partials.idle-notice')
 
-    {{-- What the account holds, as labelled tiles rather than three cards
-         each shouting a different size of number.
+    {{-- The AI technician's one thing worth knowing today. It sat at the
+         bottom of the schedules page, where a page of seasons is what people
+         scroll past it to reach; here it is read on the way in. --}}
+    @include('sm.partials.tip-of-day', [
+        'tip' => $tip ?? null,
+        'aiHref' => (($canUseAi ?? false) && $latestSchedules->isNotEmpty())
+            ? route('sm.ai', ['id' => $latestSchedules->first()->id, 'from' => 'dashboard'])
+            : null,
+    ])
 
-         Not for a worker. Two of the three tiles are about a subscription
-         they neither hold nor pay for, and both were reading "—" over
-         "Active plan" and "Days left" — a row of blanks about somebody
-         else's business, on the first screen of their day. --}}
-    @unless (\App\Support\WorkerContext::inWorkerContext())
-    {{-- Said plainly (2026-11-25, the owner: the dashboard "easier to understand"): how many schedules are
-         running, how many tasks are due today (a tap goes to them), and the plan, without the "(assigned)" an
-         admin's grant adds to its name. The days left stay on the greeting's chip, said once. --}}
+            @if ($openTickets->isNotEmpty())
+                <section class="card">
+                    <div class="card-body !p-4">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <h2 class="text-sm md:text-base font-bold text-gray-900">🛟 Open support tickets</h2>
+                            <a href="{{ route('support.index') }}" class="text-xs font-semibold text-brand-600 hover:text-brand-700 shrink-0">All tickets →</a>
+                        </div>
+                        <div class="divide-y divide-gray-100">
+                            @foreach ($openTickets as $ticket)
+                                @php $tAnswered = $ticket->status === 'answered'; $tWhen = $ticket->lastReplyAt ?? $ticket->created_at; @endphp
+                                <a href="{{ route('support.show', ['id' => $ticket->id, 'from' => 'dashboard']) }}" class="block px-1 py-2.5 hover:bg-gray-50 transition">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <p class="font-semibold text-gray-900 text-sm leading-snug min-w-0 line-clamp-1">{{ $ticket->subject }}</p>
+                                        <span class="badge {{ $tAnswered ? 'badge-green' : 'badge-yellow' }} shrink-0">{{ $tAnswered ? 'Answered' : 'Open' }}</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-0.5">
+                                        @if ($ticket->category)<span class="font-semibold text-gray-500">{{ ucfirst($ticket->category) }}</span> · @endif
+                                        Last reply {{ optional($tWhen)->diffForHumans() }}
+                                    </p>
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
+                </section>
+            @endif
+
+    {{-- The free plan carries an advertisement here; a paid plan sees nothing. --}}
+    @include('partials.ad-slot', ['placement' => 'dashboard'])
+
+    {{-- ============== Global and Quick Tools ==============
+         The cross-season doors and the quick add tools, above today's
+         seasons (the owner's call, 2026-09-15): the things you reach for
+         on any visit come before the shelf of what is due today. --}}
+    {{-- Today's tiles (2026-11-30, the owner): the work for today and tomorrow, Anee, What's New and the Technician's
+         Blog are icons now, each opening its window; their numbers are work waiting, or news not read yet (counted on
+         this phone, see the script below). The Stash's shelves are icons in Misc. --}}
     @php
-        $dsPlan = $isSuperAdmin ? 'Admin' : ($isActive ? trim(preg_replace('/\s*\(assigned\)\s*$/i', '', (string) $subscription->planName)) : ($isLibre ? config('tiers.libre.name', 'Libre') : 'None'));
+        $aneeName = $aiSettings->assistantName;
+        $dashTodayTiles = [
+            ['id' => 'dashTodayBtn', 'name' => "Today's Work", 'line' => 'The tasks due today and tomorrow, by schedule' . ($wxPaid ? ', with the weather for your lots.' : '.'),
+                'icon' => '<img src="' . e(asset('images/icons/calendar.png')) . '" alt="" style="width:1.6rem;height:1.6rem;object-fit:contain">', 'sheet' => 'dashTodaySheet', 'badge' => $dueToday + $dueTomorrow],
+            ['id' => 'dashAneeBtn', 'name' => $aneeName, 'line' => 'Meet ' . $aneeName . ', your smart farm technician.', 'face' => true,
+                'icon' => '<img class="qa-face" src="' . e($aiSettings->faceUrl()) . '" alt="">', 'sheet' => 'dashAneeSheet'],
+        ];
+        if (! empty($latestNews)) {
+            $dashTodayTiles[] = ['id' => 'dashNewsBtn', 'name' => "What's New", 'line' => 'The newest farm news in the Philippines, and why it matters.',
+                'icon' => '<img src="' . e(asset('images/newspaper.png')) . '" alt="" style="width:1.6rem;height:1.6rem;object-fit:contain">', 'sheet' => 'dashNewsSheet', 'feed' => 'news'];
+        }
+        if (! empty($latestBlog) && $latestBlog->isNotEmpty()) {
+            $dashTodayTiles[] = ['id' => 'dashBlogBtn', 'name' => "Technician's Blog", 'line' => 'Guides and answers from the anee.io technicians.',
+                'icon' => '<img src="' . e(asset('images/blog.png')) . '" alt="" style="width:1.6rem;height:1.6rem;object-fit:contain">', 'sheet' => 'dashBlogSheet', 'feed' => 'blog'];
+        }
     @endphp
-    <div class="dash-stats">
-        <a href="{{ route('sm.index') }}" class="dash-stat is-lead">
-            <b>{{ number_format($scheduleCount) }}</b>
-            <i>{{ $scheduleCount === 1 ? 'Schedule running' : 'Schedules running' }}</i>
-        </a>
-        <a href="#dashToday" class="dash-stat {{ $dueToday ? 'is-due' : '' }}" data-dash-jump>
-            <b>{{ number_format($dueToday) }}</b>
-            <i>{{ $dueToday === 1 ? 'Task due today' : 'Tasks due today' }}</i>
-        </a>
-        <a href="{{ route('account.subscription') }}" class="dash-stat">
-            <b class="dash-stat-word">{{ $dsPlan }}</b>
-            <i>Your plan</i>
-        </a>
-    </div>
+    @include('partials.global-tools', ['qaToday' => $dashTodayTiles])
+
+    {{-- How anee.io works: a card that opens the seven step tour full screen
+         (the public /how-it-works picture, its links opening the app). --}}
+    @include('app.partials.how-card')
+
+    {{-- Anee Auto (2026-10-12), shown off to the farm owner: Anee plans the
+         season. A simple card that opens (2026-10-14, the owner). --}}
+    @unless (\App\Support\WorkerContext::inWorkerContext())
+        @include('auto.partials.card')
+        @include('auto.partials.start')
     @endunless
 
+            {{-- THE SONG.
+                 Not a feature, and that is the point: a farm app that has a
+                 tune is an app somebody made rather than shipped. It sits
+                 under her because it is hers. The file itself waits for a
+                 press — nobody on mobile data pays five megabytes for a card
+                 they scrolled past. --}}
+            {{-- A Taglish song: sung for the home market, silent elsewhere
+                 (kept in the page so its script finds what it wires). --}}
+            {{-- Bayani ng Lupa (2026-10-12): the anee.io album in place of the
+                 one song (a Taglish album: sung for the home market). --}}
+            @if (\App\Support\Region::ph())
+                {{-- Folded to one slim bar by default (2026-10-14, the owner: too big on a
+                     phone); the bar's own play button plays the album without opening it. --}}
+                @php $dbaCover = asset(\App\Support\BayaniAlbum::COVER); $dbaTracks = \App\Support\BayaniAlbum::tracks(); @endphp
+                <div class="dash-album dba" id="dashAlbumWrap">
+                    <div class="dba-bar">
+                        <button type="button" class="dba-open" data-dba-toggle aria-expanded="false" aria-controls="dashAlbumFold">
+                            <span class="dba-cover"><img src="{{ $dbaCover }}-480.webp" alt="" width="96" height="96" loading="lazy"><i class="dba-disc" aria-hidden="true"></i></span>
+                            <span class="dba-t"><small>The anee.io album</small><b>Bayani ng Lupa</b><em data-dba-now>{{ count($dbaTracks) }} songs · Free to play</em></span>
+                        </button>
+                        <button type="button" class="dba-play" data-dba-play aria-label="Play the album">
+                            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+                            <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></svg>
+                        </button>
+                        <button type="button" class="dba-chev" data-dba-toggle aria-label="Show the album" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button>
+                    </div>
+                    <div class="dba-fold" id="dashAlbumFold"><div>
+                        @include('partials.bayani-album', ['id' => 'dashAlbum', 'h' => 'h2', 'compact' => true])
+                    </div></div>
+                </div>
+            @endif
+
+            {{-- What's New in Agriculture (the owner, 2026-10-07): the newest
+                 farm news roundup on a card of its own, apart from the blog.
+                 Its stories' headlines are listed so the farmer sees what is
+                 inside before opening it. --}}
+            @if (!empty($latestNews))
+                @php
+                    $wnPost = $latestNews['post'];
+                    $wnCover = $wnPost->covers()[0]['url'] ?? null;
+                @endphp
+                @push('head')
+                <style>
+                    .wn-card { display: grid; overflow: hidden; border-radius: 1.2rem; text-decoration: none; color: inherit; background: var(--color-white); border: 1px solid var(--color-gray-200);
+                        box-shadow: 0 16px 36px -30px rgb(15 23 42 / .6); transition: transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1); }
+                    .wn-card:hover { transform: translateY(-2px); box-shadow: 0 22px 40px -28px rgb(15 23 42 / .7); }
+                    @media (min-width: 640px) { .wn-card { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
+                    .wn-cover { position: relative; min-height: 10rem; background: linear-gradient(135deg, #2d5016, #14250a); }
+                    .wn-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+                    .wn-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgb(0 0 0 / .55)); }
+                    .wn-tag { position: absolute; right: .75rem; top: .75rem; z-index: 1; display: inline-flex; align-items: center; padding: .32rem .7rem; border-radius: 999px;
+                        font-size: .72rem; font-weight: 800; color: #1f1500; background: #f5c518; box-shadow: 0 6px 16px -8px rgb(0 0 0 / .6); }
+                    .wn-body { padding: .95rem 1rem 1rem; min-width: 0; }
+                    .wn-body small { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--color-brand-600); }
+                    .wn-title { display: block; margin-top: .25rem; font-family: var(--font-heading); font-weight: 800; font-size: 1.02rem; line-height: 1.3; color: var(--color-gray-900); }
+                    /* The stories, each on its own line with a thin rule between (owner, 2026-10-07). */
+                    .wn-list { margin-top: .5rem; display: grid; counter-reset: wn; }
+                    .wn-list li { position: relative; padding: .5rem 0 .5rem 1.6rem; font-size: .82rem; line-height: 1.4; color: var(--color-gray-700); counter-increment: wn; }
+                    .wn-list li + li { border-top: 1px solid var(--color-gray-100); }
+                    .wn-list li::before { content: counter(wn); position: absolute; left: 0; top: .55rem; width: 1.15rem; height: 1.15rem; border-radius: 999px; display: grid; place-items: center;
+                        font-size: .64rem; font-weight: 800; color: #fff; background: var(--color-brand-600); }
+                    .wn-more { display: inline-flex; align-items: center; gap: .35rem; margin-top: .4rem; font-size: .82rem; font-weight: 800; color: var(--color-brand-700); }
+                    @media (prefers-reduced-motion: reduce) { .wn-card { transition: none; } }
+                </style>
+                @endpush
+            @endif
+
+            {{-- The Technician's Blog's cards are drawn in its window; their styles load with the page. --}}
+            @if (!empty($latestBlog) && $latestBlog->isNotEmpty())
+                @include('community.blog.partials.card-css')
+            @endif
+
+            {{-- The News Feed, only while the Community is open (closed for now since 2026-11-24). --}}
+            @if (\App\Support\WorkerContext::canUseCommunity() && \App\Support\Community::open())
+            <div>
+                <div class="flex items-center justify-between gap-3 mb-3 px-1">
+                    {{-- The signpost, drawn, in place of the house emoji.
+                         Sized in em so it follows the heading between the
+                         phone's size and the desk's, and aligned on the text
+                         rather than the line box so it sits ON the words. --}}
+                    {{-- The same picture the community nav's News Feed wears,
+                         so the block and the page it opens read as one. --}}
+                    <h2 class="text-base md:text-lg font-bold text-gray-900 flex items-center gap-2">
+                        <img src="{{ asset('images/newspaper.png') }}" alt=""
+                             width="512" height="512"
+                             style="width:auto;height:1.15em;flex:none">
+                        News Feed
+                    </h2>
+                    {{-- The same small link as the Technician's Blog's "See all" (2026-10-15, the owner). --}}
+                    <a href="{{ route('community.index') }}" class="text-xs font-semibold text-brand-600 hover:text-brand-700 shrink-0">See more →</a>
+                </div>
+
+                {{-- One button, not a box you scroll past.
+
+                     The composer used to sit open at the top of the homepage
+                     wall, four lines of empty textarea between the reader and
+                     the posts they came for. It is the same composer — the
+                     same ids, the same photo/video/emoji doors — in a sheet
+                     that comes up over the page, which is exactly how the
+                     community wall asks the same question. --}}
+                <div class="wall-bar" id="dashWallBar">
+                    <button type="button" id="dashWriteBtn" class="btn btn-outline btn-sm wb-act">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/></svg>
+                        <span class="wb-act-lbl">New post</span>
+                    </button>
+                    <span class="wb-hint">{{ \App\Support\Region::ph() ? "Ano'ng balita sa bukid?" : "What's new on the farm?" }}</span>
+                </div>
+
+                <div id="dashWallFeed" data-animate-list>
+                    @foreach ($connectedWall as $post)
+                        @include('community.partials.feed-post', [
+                            'post' => $post,
+                            'friendIds' => $friendIds,
+                            'followingIds' => $followingIds ?? [],
+                            'savedIds' => $savedIds ?? [],
+                        ])
+                    @endforeach
+                </div>
+                <a href="{{ route('community.index') }}" id="dashWallEmpty" class="card card-hover block {{ $connectedWall->isEmpty() ? '' : 'hidden' }}">
+                    <div class="card-body text-center py-8">
+                        <div class="text-3xl mb-2">🌱</div>
+                        <h3 class="font-bold text-gray-900">Meet other farmers</h3>
+                        <p class="text-sm text-gray-500 mt-1 max-w-sm mx-auto">Share an update above, or connect with other farmers to see their posts here.</p>
+                    </div>
+                </a>
+            </div>
+            @endif
+
+        </div>
+
+        {{-- SIDEBAR: AI Technician + Latest Discussions --}}
+        <aside class="dash-side space-y-4">
+            @include('partials.ad-slot', ['placement' => 'dashboard', 'compact' => true])
+
+            @if (! \App\Support\WorkerContext::canUseCommunity() || ! \App\Support\Community::open())
+                {{-- No discussions for a worker: the community is not part of a worker's account. Nor for anyone
+                     while the Community is closed (2026-11-24). --}}
+            @elseif ($latestDiscussions->isEmpty())
+                {{-- Nothing has been said yet. A list headed "Latest
+                     Discussions" with one grey row saying so is a card that
+                     reports its own emptiness; this one uses the space to
+                     explain what the rooms are, to somebody who has never
+                     opened one, and points at the door. --}}
+                <section class="card dash-invite">
+                    <div class="card-body !p-4">
+                        <span class="dash-invite-ico" aria-hidden="true">
+                            <img src="{{ asset('images/speech-bubbles.png') }}" alt="">
+                        </span>
+                        <h2>Discussion Groups</h2>
+                        <p>Rooms where farmers help each other. Ask about a pest, a buyer's price, or when to plant. Farmers who grew it can answer.</p>
+                        <a href="{{ route('community.groups.index', ['from' => 'dashboard']) }}" class="btn btn-primary btn-sm">Browse the groups</a>
+                    </div>
+                </section>
+            @else
+            <section class="card">
+                <div class="card-body !p-4">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <h2 class="flex items-center gap-1.5 text-sm font-bold text-gray-900">
+                            <img src="{{ asset('images/speech-bubbles.png') }}" alt="" width="20" height="20" class="shrink-0" style="width:1.25rem;height:1.25rem;">
+                            Latest Discussions
+                        </h2>
+                        <a href="{{ route('community.groups.index', ['from' => 'dashboard']) }}" class="text-xs font-semibold text-brand-600 hover:text-brand-700 shrink-0">See more →</a>
+                    </div>
+                    <div class="divide-y divide-gray-100">
+                        @foreach ($latestDiscussions as $d)
+                            <a href="{{ route('community.groups.show', ['id' => $d->groupId, 'from' => 'dashboard']) }}" class="block px-1 py-2.5 hover:bg-gray-50 transition">
+                                <p class="text-xs text-gray-400 leading-tight truncate">
+                                    <span class="font-semibold text-brand-700">{{ optional($d->group)->name }}</span>
+                                    · {{ optional($d->author)->full_name }}
+                                </p>
+                                @if ($d->title)
+                                    <p class="font-bold text-gray-900 text-sm leading-snug mt-0.5 line-clamp-2">{{ $d->title }}</p>
+                                @else
+                                    <p class="text-sm text-gray-700 leading-snug mt-0.5 line-clamp-2">{{ $snippet($d->body) }}</p>
+                                @endif
+                                <p class="text-xs text-gray-400 mt-1">
+                                    💬 {{ $d->replies?->count() ?? 0 }} {{ \Illuminate\Support\Str::plural('reply', $d->replies?->count() ?? 0) }}
+                                    · {{ $d->created_at?->diffForHumans() }}
+                                </p>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            </section>
+            @endif
+
+        </aside>
+
+    </div>
+
+
+</div>
+
+{{-- Everything the wall's cards and its composer need, about 200 KB of it, only where there is a wall: the Community
+     is closed since 2026-11-24 and this page still carried all of it (2026-11-26). --}}
+@php $plazaOn = \App\Support\WorkerContext::canUseCommunity() && \App\Support\Community::open(); @endphp
+@if ($plazaOn)
+{{-- The wall's cards work here too, so their sheets have to come along. --}}
+@include('community.partials.photo-editor')
+@include('community.partials.post-actions')
+@include('community.partials.wall-comments-modal')
+{{-- Tapping your own photo on the composer asks what is on your mind, the
+     same composer the community profile uses. --}}
+@include('community.partials.status-modal')
+@endif
+@endsection
+
+{{-- The dashboard's windows (2026-11-30, the owner): each opens from its icon in Today. --}}
+@push('sheets')
+<div class="sheet hidden" id="dashTodaySheet" style="--sheet-width:48rem">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+        <h3 class="sheet-title">Work for Today and Tomorrow</h3>
+        <button type="button" data-sheet-close class="btn-ghost p-2 rounded-full" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-body">
     {{-- TODAY, first under the tiles (2026-11-25, the owner: the dashboard "easier to understand"). The work
          due today and tomorrow is what a farmer opens the app for, so it no longer waits under the tools
          (it sat seven phone screens down once the tools grew to thirty). The shelf shows the seasons with
          work today or tomorrow; a quiet day gets one card that says so, and what is next. --}}
-    <section id="dashToday" class="dash-today">
+    <section id="dashToday" class="dash-today is-in-sheet">
     @if ($latestSchedules->isNotEmpty())
     <div>
         <div class="flex items-center justify-between gap-3 mb-3 px-1">
-            {{-- The same calendar the Schedules shelf puts on its own card,
-                 rather than an emoji of one. Two screens naming the same
-                 thing should draw it the same way, and this one is drawn —
-                 the leaf on it sways. --}}
-            <h2 class="text-base md:text-lg font-bold text-gray-900 flex items-center gap-2">
-                <span class="dash-sched-cal fs-slot" data-fs-act="quiet" data-fs-size="26" aria-hidden="true"></span>
-                Work for Today and Tomorrow
-            </h2>
-            @if ($latestSchedules->isNotEmpty())
-                <a href="{{ route('sm.index') }}" class="text-sm font-bold text-brand-700 hover:underline shrink-0">All schedules</a>
-            @endif
+            <p class="text-sm text-gray-500"><b class="text-gray-900">{{ $dueToday }}</b> due today · <b class="text-gray-900">{{ $dueTomorrow }}</b> due tomorrow</p>
+            <a href="{{ route('sm.index') }}" class="text-sm font-bold text-brand-700 hover:underline shrink-0">All schedules</a>
         </div>
 
             {{-- One active schedule fills the row; two or more go side by side. --}}
@@ -1142,7 +1470,15 @@
 
                             {{-- Local weather for this schedule's lot location(s).
                                  Filled by JS from the deduped /app/weather feed. --}}
-                            @if ($scheduleHasLocation[$schedule->id] ?? false)
+                            @if (! $wxPaid)
+                                {{-- The weather is for paid plans (2026-11-30). The owner of a Libre farm is told where it is. --}}
+                                @unless (\App\Support\WorkerContext::inWorkerContext())
+                                    <a href="{{ route('purchase.plans', ['plan' => 'libre-anee']) }}" class="dash-wx-up">
+                                        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path stroke-linecap="round" d="M8 10.5V7a4 4 0 018 0v3.5"/></svg>
+                                        The weather and temperature for your lots come with {{ \App\Support\Tier::withPlan('libreAnee') }}
+                                    </a>
+                                @endunless
+                            @elseif ($scheduleHasLocation[$schedule->id] ?? false)
                                 <div data-weather-for="{{ $schedule->id }}" class="dash-wx">
                                     <div class="wx-loading" role="status" aria-label="Loading">
                                         <div class="wx-skel wx-skel-line"></div>
@@ -1239,56 +1575,17 @@
     </div>
     @endif
     </section>
-
-    {{-- The AI technician's one thing worth knowing today. It sat at the
-         bottom of the schedules page, where a page of seasons is what people
-         scroll past it to reach; here it is read on the way in. --}}
-    @include('sm.partials.tip-of-day', [
-        'tip' => $tip ?? null,
-        'aiHref' => (($canUseAi ?? false) && $latestSchedules->isNotEmpty())
-            ? route('sm.ai', ['id' => $latestSchedules->first()->id, 'from' => 'dashboard'])
-            : null,
-    ])
-
-            @if ($openTickets->isNotEmpty())
-                <section class="card">
-                    <div class="card-body !p-4">
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                            <h2 class="text-sm md:text-base font-bold text-gray-900">🛟 Open support tickets</h2>
-                            <a href="{{ route('support.index') }}" class="text-xs font-semibold text-brand-600 hover:text-brand-700 shrink-0">All tickets →</a>
-                        </div>
-                        <div class="divide-y divide-gray-100">
-                            @foreach ($openTickets as $ticket)
-                                @php $tAnswered = $ticket->status === 'answered'; $tWhen = $ticket->lastReplyAt ?? $ticket->created_at; @endphp
-                                <a href="{{ route('support.show', ['id' => $ticket->id, 'from' => 'dashboard']) }}" class="block px-1 py-2.5 hover:bg-gray-50 transition">
-                                    <div class="flex items-start justify-between gap-2">
-                                        <p class="font-semibold text-gray-900 text-sm leading-snug min-w-0 line-clamp-1">{{ $ticket->subject }}</p>
-                                        <span class="badge {{ $tAnswered ? 'badge-green' : 'badge-yellow' }} shrink-0">{{ $tAnswered ? 'Answered' : 'Open' }}</span>
-                                    </div>
-                                    <p class="text-xs text-gray-400 mt-0.5">
-                                        @if ($ticket->category)<span class="font-semibold text-gray-500">{{ ucfirst($ticket->category) }}</span> · @endif
-                                        Last reply {{ optional($tWhen)->diffForHumans() }}
-                                    </p>
-                                </a>
-                            @endforeach
-                        </div>
-                    </div>
-                </section>
-            @endif
-
-    {{-- The free plan carries an advertisement here; a paid plan sees nothing. --}}
-    @include('partials.ad-slot', ['placement' => 'dashboard'])
-
-    {{-- ============== Global and Quick Tools ==============
-         The cross-season doors and the quick add tools, above today's
-         seasons (the owner's call, 2026-09-15): the things you reach for
-         on any visit come before the shelf of what is due today. --}}
-    <div>
-        @include('partials.global-tools')
-        {{-- The Stash (2026-10-07): partners' resources, folded under the tools. --}}
-        @include('partials.stash-card')
     </div>
+</div>
 
+<div class="sheet hidden" id="dashAneeSheet" style="--sheet-width:44rem">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+        <h3 class="sheet-title">Meet {{ $aiSettings->assistantName }}</h3>
+        <button type="button" data-sheet-close class="btn-ghost p-2 rounded-full" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-body">
+        @php $aneeName = $aiSettings->assistantName; @endphp
             {{-- ===================== Meet the technician =====================
                  Above the wall on purpose: a farmer who has arrived with a
                  question should not have to scroll past everybody else's week
@@ -1298,7 +1595,6 @@
                  her: an introduction is for the people who have not met her,
                  and hiding it from them hides it from exactly the people it
                  is for. The button below says which of the two doors it is. --}}
-            @php $aneeName = $aiSettings->assistantName; @endphp
             <section class="dash-anee" aria-labelledby="dashAneeH">
                 <div class="dash-anee-say">
                     <img class="dash-anee-face" src="{{ $aiSettings->faceUrl() }}" alt="" width="56" height="56">
@@ -1344,93 +1640,23 @@
                 </a>
 
             </section>
+    </div>
+</div>
 
-    {{-- How anee.io works: a card that opens the seven step tour full screen
-         (the public /how-it-works picture, its links opening the app). --}}
-    @include('app.partials.how-card')
-
-    {{-- Anee Auto (2026-10-12), shown off to the farm owner: Anee plans the
-         season. A simple card that opens (2026-10-14, the owner). --}}
-    @unless (\App\Support\WorkerContext::inWorkerContext())
-        @include('auto.partials.card')
-        @include('auto.partials.start')
-    @endunless
-
-            {{-- THE SONG.
-                 Not a feature, and that is the point: a farm app that has a
-                 tune is an app somebody made rather than shipped. It sits
-                 under her because it is hers. The file itself waits for a
-                 press — nobody on mobile data pays five megabytes for a card
-                 they scrolled past. --}}
-            {{-- A Taglish song: sung for the home market, silent elsewhere
-                 (kept in the page so its script finds what it wires). --}}
-            {{-- Bayani ng Lupa (2026-10-12): the anee.io album in place of the
-                 one song (a Taglish album: sung for the home market). --}}
-            @if (\App\Support\Region::ph())
-                {{-- Folded to one slim bar by default (2026-10-14, the owner: too big on a
-                     phone); the bar's own play button plays the album without opening it. --}}
-                @php $dbaCover = asset(\App\Support\BayaniAlbum::COVER); $dbaTracks = \App\Support\BayaniAlbum::tracks(); @endphp
-                <div class="dash-album dba" id="dashAlbumWrap">
-                    <div class="dba-bar">
-                        <button type="button" class="dba-open" data-dba-toggle aria-expanded="false" aria-controls="dashAlbumFold">
-                            <span class="dba-cover"><img src="{{ $dbaCover }}-480.webp" alt="" width="96" height="96" loading="lazy"><i class="dba-disc" aria-hidden="true"></i></span>
-                            <span class="dba-t"><small>The anee.io album</small><b>Bayani ng Lupa</b><em data-dba-now>{{ count($dbaTracks) }} songs · Free to play</em></span>
-                        </button>
-                        <button type="button" class="dba-play" data-dba-play aria-label="Play the album">
-                            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
-                            <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></svg>
-                        </button>
-                        <button type="button" class="dba-chev" data-dba-toggle aria-label="Show the album" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button>
-                    </div>
-                    <div class="dba-fold" id="dashAlbumFold"><div>
-                        @include('partials.bayani-album', ['id' => 'dashAlbum', 'h' => 'h2', 'compact' => true])
-                    </div></div>
-                </div>
-            @endif
-
-            {{-- The Shop, coming soon (2026-10-23): it left the phone's bottom bar for
-                 the Blog, so Home holds its door until it opens; under the album
-                 (the owner, the same day). Not for a worker: the shop buys for
-                 the farm, and the farm is the owner's. --}}
-            @unless (\App\Support\WorkerContext::inWorkerContext())
-                @include('partials.shop-soon-card')
-            @endunless
-
-            {{-- What's New in Agriculture (the owner, 2026-10-07): the newest
-                 farm news roundup on a card of its own, apart from the blog.
-                 Its stories' headlines are listed so the farmer sees what is
-                 inside before opening it. --}}
-            @if (!empty($latestNews))
-                @php
-                    $wnPost = $latestNews['post'];
-                    $wnCover = $wnPost->covers()[0]['url'] ?? null;
-                @endphp
-                @push('head')
-                <style>
-                    .wn-card { display: grid; overflow: hidden; border-radius: 1.2rem; text-decoration: none; color: inherit; background: var(--color-white); border: 1px solid var(--color-gray-200);
-                        box-shadow: 0 16px 36px -30px rgb(15 23 42 / .6); transition: transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1); }
-                    .wn-card:hover { transform: translateY(-2px); box-shadow: 0 22px 40px -28px rgb(15 23 42 / .7); }
-                    @media (min-width: 640px) { .wn-card { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
-                    .wn-cover { position: relative; min-height: 10rem; background: linear-gradient(135deg, #2d5016, #14250a); }
-                    .wn-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-                    .wn-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgb(0 0 0 / .55)); }
-                    .wn-tag { position: absolute; right: .75rem; top: .75rem; z-index: 1; display: inline-flex; align-items: center; padding: .32rem .7rem; border-radius: 999px;
-                        font-size: .72rem; font-weight: 800; color: #1f1500; background: #f5c518; box-shadow: 0 6px 16px -8px rgb(0 0 0 / .6); }
-                    .wn-body { padding: .95rem 1rem 1rem; min-width: 0; }
-                    .wn-body small { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--color-brand-600); }
-                    .wn-title { display: block; margin-top: .25rem; font-family: var(--font-heading); font-weight: 800; font-size: 1.02rem; line-height: 1.3; color: var(--color-gray-900); }
-                    /* The stories, each on its own line with a thin rule between (owner, 2026-10-07). */
-                    .wn-list { margin-top: .5rem; display: grid; counter-reset: wn; }
-                    .wn-list li { position: relative; padding: .5rem 0 .5rem 1.6rem; font-size: .82rem; line-height: 1.4; color: var(--color-gray-700); counter-increment: wn; }
-                    .wn-list li + li { border-top: 1px solid var(--color-gray-100); }
-                    .wn-list li::before { content: counter(wn); position: absolute; left: 0; top: .55rem; width: 1.15rem; height: 1.15rem; border-radius: 999px; display: grid; place-items: center;
-                        font-size: .64rem; font-weight: 800; color: #fff; background: var(--color-brand-600); }
-                    .wn-more { display: inline-flex; align-items: center; gap: .35rem; margin-top: .4rem; font-size: .82rem; font-weight: 800; color: var(--color-brand-700); }
-                    @media (prefers-reduced-motion: reduce) { .wn-card { transition: none; } }
-                </style>
-                @endpush
+@if (!empty($latestNews))
+@php
+    $wnPost = $latestNews['post'];
+    $wnCover = $wnPost->covers()[0]['url'] ?? null;
+@endphp
+<div class="sheet hidden" id="dashNewsSheet" style="--sheet-width:44rem">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+        <h3 class="sheet-title">What's New in Agriculture</h3>
+        <button type="button" data-sheet-close class="btn-ghost p-2 rounded-full" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-body">
                 <section aria-labelledby="dashNewsH">
-                    <div class="flex items-center justify-between gap-3 mb-3 px-1">
+                    <div class="flex items-center justify-between gap-3 mb-3 px-1 sr-only">
                         <h2 id="dashNewsH" class="flex items-center gap-2 text-base md:text-lg font-bold text-gray-900">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-brand-600" style="width:1.3rem;height:1.3rem" aria-hidden="true"><path d="M4 5h13v13a2 2 0 002 2H6a2 2 0 01-2-2V5z"/><path d="M17 9h3v9a2 2 0 01-2 2"/><path d="M8 9h5M8 13h5M8 17h3"/></svg>
                             What's New in Agriculture
@@ -1456,212 +1682,38 @@
                         </div>
                     </a>
                 </section>
-            @endif
-
-            {{-- Latest from the Technician's Blog.
-
-                 The same band the blog's own page draws, from the same partial —
-                 Home had its own 16:9 tile, so one article looked like two different
-                 things depending on which screen you met it on. Three of them here
-                 rather than six: this is a taste, and the page is long already.
-                 Above the News Feed (the owner, 2026-10-07): the technicians' word
-                 comes before the chatter. --}}
-            @if (!empty($latestBlog) && $latestBlog->isNotEmpty())
-                @include('community.blog.partials.card-css')
-                <div>
-                    <div class="flex items-center justify-between gap-3 mb-3 px-1">
-                        <h2 class="flex items-center gap-2 text-base md:text-lg font-bold text-gray-900">
-                            <img src="{{ asset('images/blog.png') }}" alt="" width="22" height="22" class="shrink-0" style="width:1.375rem;height:1.375rem;">
-                            From the Technician's Blog
-                        </h2>
-                        <a href="{{ route('community.blog') }}" class="text-xs font-semibold text-brand-600 hover:text-brand-700 shrink-0">See all →</a>
-                    </div>
-                    <div class="blog-grid blog-grid-inset">
-                        @include('community.blog.partials.cards', ['posts' => $latestBlog->take(3), 'blogFrom' => 'dashboard'])
-                    </div>
-                </div>
-            @endif
-
-            {{-- The News Feed, only while the Community is open (closed for now since 2026-11-24). --}}
-            @if (\App\Support\WorkerContext::canUseCommunity() && \App\Support\Community::open())
-            <div>
-                <div class="flex items-center justify-between gap-3 mb-3 px-1">
-                    {{-- The signpost, drawn, in place of the house emoji.
-                         Sized in em so it follows the heading between the
-                         phone's size and the desk's, and aligned on the text
-                         rather than the line box so it sits ON the words. --}}
-                    {{-- The same picture the community nav's News Feed wears,
-                         so the block and the page it opens read as one. --}}
-                    <h2 class="text-base md:text-lg font-bold text-gray-900 flex items-center gap-2">
-                        <img src="{{ asset('images/newspaper.png') }}" alt=""
-                             width="512" height="512"
-                             style="width:auto;height:1.15em;flex:none">
-                        News Feed
-                    </h2>
-                    {{-- The same small link as the Technician's Blog's "See all" (2026-10-15, the owner). --}}
-                    <a href="{{ route('community.index') }}" class="text-xs font-semibold text-brand-600 hover:text-brand-700 shrink-0">See more →</a>
-                </div>
-
-                {{-- One button, not a box you scroll past.
-
-                     The composer used to sit open at the top of the homepage
-                     wall, four lines of empty textarea between the reader and
-                     the posts they came for. It is the same composer — the
-                     same ids, the same photo/video/emoji doors — in a sheet
-                     that comes up over the page, which is exactly how the
-                     community wall asks the same question. --}}
-                <div class="wall-bar" id="dashWallBar">
-                    <button type="button" id="dashWriteBtn" class="btn btn-outline btn-sm wb-act">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/></svg>
-                        <span class="wb-act-lbl">New post</span>
-                    </button>
-                    <span class="wb-hint">{{ \App\Support\Region::ph() ? "Ano'ng balita sa bukid?" : "What's new on the farm?" }}</span>
-                </div>
-
-                <div id="dashWallFeed" data-animate-list>
-                    @foreach ($connectedWall as $post)
-                        @include('community.partials.feed-post', [
-                            'post' => $post,
-                            'friendIds' => $friendIds,
-                            'followingIds' => $followingIds ?? [],
-                            'savedIds' => $savedIds ?? [],
-                        ])
-                    @endforeach
-                </div>
-                <a href="{{ route('community.index') }}" id="dashWallEmpty" class="card card-hover block {{ $connectedWall->isEmpty() ? '' : 'hidden' }}">
-                    <div class="card-body text-center py-8">
-                        <div class="text-3xl mb-2">🌱</div>
-                        <h3 class="font-bold text-gray-900">Meet other farmers</h3>
-                        <p class="text-sm text-gray-500 mt-1 max-w-sm mx-auto">Share an update above, or connect with other farmers to see their posts here.</p>
-                    </div>
-                </a>
-            </div>
-            @endif
-
-        </div>
-
-        {{-- SIDEBAR: AI Technician + Latest Discussions --}}
-        <aside class="dash-side space-y-4">
-            @include('partials.ad-slot', ['placement' => 'dashboard', 'compact' => true])
-
-            @if ($canUseAi)
-                <section class="card">
-                    <div class="card-body !p-4">
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                            <div class="flex items-baseline gap-2 min-w-0">
-                                {{-- The same room the card above opens. The
-                                     sidebar used to lead to the fuller page —
-                                     the one that still offers Link and an
-                                     attach-a-plan button — so which door you
-                                     took decided what you got. --}}
-                                {{-- Her face and a short name; the credits
-                                     figure that stood beside it retired on
-                                     the owner's call (2026-09-04) — the
-                                     wallet already speaks inside every chat. --}}
-                                <h2 class="flex items-center gap-1.5 text-sm font-bold text-gray-900 min-w-0">
-                                    <img src="{{ $aiSettings->faceUrl() }}" alt="" width="20" height="20" class="rounded-full object-cover shrink-0" style="width:1.25rem;height:1.25rem;">
-                                    <span class="truncate">Chats with {{ $aiSettings->assistantName }}</span>
-                                </h2>
-                            </div>
-                            <a href="{{ route('ai.home') }}" class="text-xs font-semibold text-brand-600 hover:text-brand-700 shrink-0">Open →</a>
-                        </div>
-                        @if ($recentChats->isEmpty())
-                            <a href="{{ route('ai.home') }}" class="flex items-center gap-3 px-1 py-2 rounded-lg hover:bg-gray-50 transition">
-                                <span class="text-2xl leading-none">💬</span>
-                                <div class="min-w-0">
-                                    <p class="font-bold text-gray-900 text-sm">Start a chat</p>
-                                    <p class="text-xs text-gray-500">Ask about pests, fertilizer, planting…</p>
-                                </div>
-                            </a>
-                        @else
-                            <div class="divide-y divide-gray-100">
-                                @foreach ($recentChats as $chat)
-                                    <a href="{{ route('ai.home', ['c' => $chat->id]) }}" class="flex items-start gap-2.5 px-1 py-2.5 hover:bg-gray-50 transition">
-                                        <span class="text-lg leading-none mt-0.5">💬</span>
-                                        <div class="min-w-0">
-                                            <p class="font-semibold text-gray-900 text-sm leading-snug line-clamp-1">{{ $chat->title ?: 'Untitled chat' }}</p>
-                                            <p class="text-xs text-gray-400">Updated {{ $chat->updated_at?->diffForHumans() }}</p>
-                                        </div>
-                                    </a>
-                                @endforeach
-                            </div>
-                        @endif
-                    </div>
-                </section>
-            @endif
-
-            @if (! \App\Support\WorkerContext::canUseCommunity() || ! \App\Support\Community::open())
-                {{-- No discussions for a worker: the community is not part of a worker's account. Nor for anyone
-                     while the Community is closed (2026-11-24). --}}
-            @elseif ($latestDiscussions->isEmpty())
-                {{-- Nothing has been said yet. A list headed "Latest
-                     Discussions" with one grey row saying so is a card that
-                     reports its own emptiness; this one uses the space to
-                     explain what the rooms are, to somebody who has never
-                     opened one, and points at the door. --}}
-                <section class="card dash-invite">
-                    <div class="card-body !p-4">
-                        <span class="dash-invite-ico" aria-hidden="true">
-                            <img src="{{ asset('images/speech-bubbles.png') }}" alt="">
-                        </span>
-                        <h2>Discussion Groups</h2>
-                        <p>Rooms where farmers help each other. Ask about a pest, a buyer's price, or when to plant. Farmers who grew it can answer.</p>
-                        <a href="{{ route('community.groups.index', ['from' => 'dashboard']) }}" class="btn btn-primary btn-sm">Browse the groups</a>
-                    </div>
-                </section>
-            @else
-            <section class="card">
-                <div class="card-body !p-4">
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <h2 class="flex items-center gap-1.5 text-sm font-bold text-gray-900">
-                            <img src="{{ asset('images/speech-bubbles.png') }}" alt="" width="20" height="20" class="shrink-0" style="width:1.25rem;height:1.25rem;">
-                            Latest Discussions
-                        </h2>
-                        <a href="{{ route('community.groups.index', ['from' => 'dashboard']) }}" class="text-xs font-semibold text-brand-600 hover:text-brand-700 shrink-0">See more →</a>
-                    </div>
-                    <div class="divide-y divide-gray-100">
-                        @foreach ($latestDiscussions as $d)
-                            <a href="{{ route('community.groups.show', ['id' => $d->groupId, 'from' => 'dashboard']) }}" class="block px-1 py-2.5 hover:bg-gray-50 transition">
-                                <p class="text-xs text-gray-400 leading-tight truncate">
-                                    <span class="font-semibold text-brand-700">{{ optional($d->group)->name }}</span>
-                                    · {{ optional($d->author)->full_name }}
-                                </p>
-                                @if ($d->title)
-                                    <p class="font-bold text-gray-900 text-sm leading-snug mt-0.5 line-clamp-2">{{ $d->title }}</p>
-                                @else
-                                    <p class="text-sm text-gray-700 leading-snug mt-0.5 line-clamp-2">{{ $snippet($d->body) }}</p>
-                                @endif
-                                <p class="text-xs text-gray-400 mt-1">
-                                    💬 {{ $d->replies?->count() ?? 0 }} {{ \Illuminate\Support\Str::plural('reply', $d->replies?->count() ?? 0) }}
-                                    · {{ $d->created_at?->diffForHumans() }}
-                                </p>
-                            </a>
-                        @endforeach
-                    </div>
-                </div>
-            </section>
-            @endif
-
-        </aside>
-
+        @if (($newsList ?? collect())->count() > 1)
+            <p class="dash-sheet-sub">Earlier roundups</p>
+            <ul class="dash-news-more">
+                @foreach ($newsList->skip(1) as $nl)
+                    <li><a href="{{ route('community.blog.show', ['id' => $nl->id, 'from' => 'dashboard']) }}">
+                        <span>{{ $nl->title }}</span>
+                        <i>{{ optional($nl->publishedAt)->timezone('Asia/Manila')?->format('M j') }}</i>
+                    </a></li>
+                @endforeach
+            </ul>
+        @endif
+        <a href="{{ route('community.blog') }}" class="dash-sheet-all">All the news →</a>
     </div>
-
-
 </div>
-
-{{-- Everything the wall's cards and its composer need, about 200 KB of it, only where there is a wall: the Community
-     is closed since 2026-11-24 and this page still carried all of it (2026-11-26). --}}
-@php $plazaOn = \App\Support\WorkerContext::canUseCommunity() && \App\Support\Community::open(); @endphp
-@if ($plazaOn)
-{{-- The wall's cards work here too, so their sheets have to come along. --}}
-@include('community.partials.photo-editor')
-@include('community.partials.post-actions')
-@include('community.partials.wall-comments-modal')
-{{-- Tapping your own photo on the composer asks what is on your mind, the
-     same composer the community profile uses. --}}
-@include('community.partials.status-modal')
 @endif
-@endsection
+
+@if (!empty($latestBlog) && $latestBlog->isNotEmpty())
+<div class="sheet hidden" id="dashBlogSheet" style="--sheet-width:52rem">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+        <h3 class="sheet-title">From the Technician's Blog</h3>
+        <button type="button" data-sheet-close class="btn-ghost p-2 rounded-full" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-body">
+        <div class="blog-grid blog-grid-inset">
+                        @include('community.blog.partials.cards', ['posts' => $latestBlog->take(6), 'blogFrom' => 'dashboard'])
+                    </div>
+        <a href="{{ route('community.blog') }}" class="dash-sheet-all">See every article →</a>
+    </div>
+</div>
+@endif
+@endpush
 
 @push('scripts')
 {{-- The "tasks due today" tile glides to TODAY, and a quiet day's "See how anee.io works" opens the tour card's
@@ -1676,6 +1728,7 @@
         to.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'start' });
     }));
     document.querySelectorAll('[data-open-tour]').forEach((b) => b.addEventListener('click', () => {
+        window.closeSheet?.('dashTodaySheet');
         const open = document.getElementById('hwcOpen');
         if (open) open.click(); else location.hash = 'how-it-works';
     }));
@@ -2086,6 +2139,8 @@
        and a half seconds is longer than this call has ever taken and short
        enough that nobody is left looking at a gap. */
     setTimeout(showHero, 3500);
+    /* Libre: no forecast is asked for (2026-11-30), so there is nothing to wait for. */
+    if (!@json($wxPaid)) { showHero(); return; }
 
     const slots = Array.from(document.querySelectorAll('[data-weather-for]'));
     /* The greeting looks out of the window whether or not a season's card
@@ -2434,6 +2489,44 @@
     });
 })();
 
+</script>
+@endpush
+
+{{-- The icons' windows (2026-11-30): the day's sliders measure themselves once their window is open, Anee stops
+     talking when hers closes, and What's New and the Technician's Blog count what has not been read on this phone
+     (the newest week on a first visit) and clear the number once opened. --}}
+@push('scripts')
+<script>
+(() => {
+    document.getElementById('dashTodaySheet')?.addEventListener('sheet:open', () => {
+        setTimeout(() => window.dispatchEvent(new Event('resize')), 80);
+    });
+    document.getElementById('dashAneeSheet')?.addEventListener('sheet:close', () => {
+        try { document.getElementById('dashAneeVid')?.pause(); } catch (_) {}
+    });
+    const UID = @json((int) $user->id);
+    const FEEDS = @json([
+        'news' => collect($newsList ?? [])->map(fn ($p) => optional($p->publishedAt)->timestamp)->filter()->values(),
+        'blog' => collect($latestBlog ?? [])->map(fn ($p) => optional($p->publishedAt)->timestamp)->filter()->values(),
+    ]);
+    const keyOf = (k) => 'dashSeen:' + UID + ':' + k;
+    const now = () => Math.floor(Date.now() / 1000);
+    document.querySelectorAll('[data-feed-badge]').forEach((b) => {
+        const k = b.dataset.feedBadge;
+        let seen = 0;
+        try { seen = parseInt(localStorage.getItem(keyOf(k)) || '0', 10) || 0; } catch (_) {}
+        const since = seen || now() - 7 * 86400;
+        const n = (FEEDS[k] || []).filter((t) => t > since).length;
+        if (n > 0) { b.textContent = n > 9 ? '9+' : String(n); b.hidden = false; }
+    });
+    const read = (k) => {
+        try { localStorage.setItem(keyOf(k), String(now())); } catch (_) {}
+        const b = document.querySelector('[data-feed-badge="' + k + '"]');
+        if (b && !b.hidden) { b.classList.add('is-gone'); setTimeout(() => { b.hidden = true; }, 320); }
+    };
+    document.getElementById('dashNewsSheet')?.addEventListener('sheet:open', () => read('news'));
+    document.getElementById('dashBlogSheet')?.addEventListener('sheet:open', () => read('blog'));
+})();
 </script>
 @endpush
 

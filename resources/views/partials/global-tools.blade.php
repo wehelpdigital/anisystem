@@ -66,6 +66,26 @@
         }
 
         .qa-stack { display: grid; gap: .5rem; }
+        /* No box (2026-11-30): the groups sit straight on the page. */
+        .qa-panel.is-flat { border: 0; border-radius: 0; background: none; overflow: visible; }
+        .qa-panel.is-flat .qa-stack { padding: 0; gap: .25rem; }
+        .qa-panel.is-flat .qa-tile { border-color: var(--color-gray-200); background: var(--color-white); }
+        html.dark .qa-panel.is-flat .qa-tile { border-color: #263320; background: #141b10; }
+        .qa-panel.is-flat .qa-group { padding-left: .15rem; padding-right: .15rem; }
+        /* A number on an icon's corner: work waiting, or news not read yet. */
+        .qa-tile .qa-ico { position: relative; }
+        .qa-badge { position: absolute; top: -.4rem; right: -.5rem; min-width: 1.3rem; height: 1.3rem; padding: 0 .32rem; border-radius: 999px;
+            display: inline-grid; place-items: center; font-size: .7rem; font-weight: 800; line-height: 1; color: #fff; background: #e11d48;
+            box-shadow: 0 0 0 2px var(--color-white); animation: qaBadgeIn .45s cubic-bezier(.22,1,.36,1) both;
+            transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .3s ease; }
+        .qa-badge.is-gone { transform: scale(0); opacity: 0; }
+        .qa-badge[hidden] { display: none; }
+        html.dark .qa-badge { box-shadow: 0 0 0 2px #141b10; }
+        @keyframes qaBadgeIn { from { transform: scale(0); opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) { .qa-badge { animation: none; transition: none; } }
+        .qa-tile .qa-ico.is-face { padding: 0; overflow: visible; background: #fdf3c4; }
+        .qa-tile .qa-ico.is-face img.qa-face { width: 100% !important; height: 100% !important; border-radius: inherit; object-fit: cover; }
+        button.qa-tile { font: inherit; }
         .qa-tile { display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left;
             padding: .7rem .8rem; border-radius: .9rem; cursor: pointer; text-decoration: none;
             background: var(--color-white); border: 1px solid var(--color-gray-200);
@@ -266,17 +286,9 @@
             $qShowPanel = $qShowAnee || $qShowInside || $qShowRecords;
         @endphp
         @if ($qShowPanel)
-        <section class="qa-panel is-grid" id="globalTools">
-            <button type="button" class="qa-panel-head" id="globalToolsHead" aria-expanded="true" aria-controls="globalToolsBody">
-                <span class="qa-panel-ico"><img src="{{ asset('images/icons/tool-box.png') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
-                <span class="qa-panel-txt">
-                    <b>Global and Quick Tools</b>
-                    <i>Every tool in one place. Tap one to open it.</i>
-                </span>
-                <svg class="qa-panel-chev" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="qa-panel-fold" id="globalToolsBody">
-              <div>
+        {{-- No box around the tools (2026-11-30, the owner: "do not contain the global and quick tools into a container
+             then sub containers"): the groups of icons stand on the page, each under its own heading. --}}
+        <section class="qa-panel is-grid is-flat" id="globalTools" aria-label="Tools">
         <div class="qa-stack">
             {{-- Its twin: the notes hub gathers the words, this gathers the
                  pictures. Looking for a photo is remembering a picture, not a
@@ -301,8 +313,8 @@
                  groups (App\Support\WorkerTools). A group whose tiles are all off is not drawn. --}}
             @php
                 $qStage = [
-                    'plan' => $qAnyOn(['wtp', 'whatp', 'vary', 'varieties', 'proto', 'pb', 'npk', 'market']),
-                    'plant' => $qAnyOn(['landprep', 'seedcalc', 'htp']),
+                    'today' => ! empty($qaToday),
+                    'plan' => $qAnyOn(['wtp', 'whatp', 'vary', 'varieties', 'proto', 'pb', 'npk', 'market', 'landprep', 'seedcalc', 'htp']),
                     'grow' => $qAnyOn(['sat', 'sky', 'heatmap', 'lcc', 'weeds', 'pests', 'diseases', 'nutrients', 'compat']),
                     'harvest' => $qMayCompare || $qAnyOn(['bilad', 'hatian']),
                     'records' => $qShowRecords,
@@ -310,13 +322,36 @@
                 $qFirst = array_key_first(array_filter($qStage));
                 $qFhLocked = \App\Support\FieldPack::lockedHere();
             @endphp
+            {{-- Today (2026-11-30, the owner): the day's work, Anee, the farm news and the Technician's Blog, each an
+                 icon that opens its window, with a number on the corner for work waiting or news not read yet. The
+                 dashboard hands the tiles over as $qaToday: [id, name, line, icon html, sheet id, badge, feed key]. --}}
+            @if ($qStage['today'])
+            <div class="qa-sub" data-sub="today">
+            <button type="button" class="qa-group{{ $qFirst === 'today' ? ' is-first' : '' }}" aria-expanded="true">
+                <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.4-6.4l-1.4 1.4M7 17l-1.4 1.4m12.8 0L17 17M7 7L5.6 5.6M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></span>
+                <b>Today</b>
+                <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+                <i>Your work for today and tomorrow, Anee, and what is new.</i>
+            </button>
+            <div class="qa-sub-fold"><div class="qa-sub-in">
+            @foreach ($qaToday as $qt)
+                <button type="button" class="qa-tile qa-day" id="{{ $qt['id'] }}" data-sheet-open="{{ $qt['sheet'] }}">
+                    <span class="qa-ico{{ ! empty($qt['face']) ? ' is-face' : '' }}">{!! $qt['icon'] !!}@if (! empty($qt['feed']))<span class="qa-badge" data-feed-badge="{{ $qt['feed'] }}" hidden></span>@elseif (($qt['badge'] ?? 0) > 0)<span class="qa-badge">{{ $qt['badge'] > 99 ? '99+' : $qt['badge'] }}</span>@endif</span>
+                    <span class="qa-txt">
+                        <b>{{ $qt['name'] }}</b>
+                        <i>{{ $qt['line'] }}</i>
+                    </span>
+                </button>
+            @endforeach
+            </div></div></div>
+            @endif
             @if ($qStage['plan'])
             <div class="qa-sub" data-sub="plan">
             <button type="button" class="qa-group{{ $qFirst === 'plan' ? ' is-first' : '' }}" aria-expanded="true">
                 <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg></span>
                 <b>Planning</b>
                 <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-                <i>Choose what, when and which variety to plant, see the prices ahead, and write the season's plan.</i>
+                <i>Choose what, when and which variety to plant, see the prices ahead, plan the season and get the field ready.</i>
             </button>
             <div class="qa-sub-fold"><div class="qa-sub-in">
             @if ($qOn('wtp'))
@@ -451,17 +486,7 @@
             @endif
         </a>
         @endif
-            </div></div></div>
-            @endif
-            @if ($qStage['plant'])
-            <div class="qa-sub" data-sub="plant">
-            <button type="button" class="qa-group{{ $qFirst === 'plant' ? ' is-first' : '' }}" aria-expanded="true">
-                <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8m0 0c0-4 3-6 7-6 0 4-3 6-7 6zm0 0c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg></span>
-                <b>Land prep and planting</b>
-                <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-                <i>Get the field ready, and plant at the right count and spacing.</i>
-            </button>
-            <div class="qa-sub-fold"><div class="qa-sub-in">
+            
             {{-- Land Prep (2026-10-14, the owner): Anee plans the land preparation
                  of every lot from PhilRice practice, the soil, the weather and the
                  crew, so it is hers to do. --}}
@@ -517,7 +542,6 @@
             @endif
         </a>
         @endif
-
             </div></div></div>
             @endif
             @if ($qStage['grow'])
@@ -678,7 +702,7 @@
                 <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7.5A1.5 1.5 0 015.5 6h4l2 2h7A1.5 1.5 0 0120 9.5v8a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5z"/></svg></span>
                 <b>Misc</b>
                 <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-                <i>Notes, pictures, maps, lots, workers and contacts from every season, and quick ways to add to them.</i>
+                <i>Notes, pictures, maps, lots, workers and contacts, quick ways to add to them, and The Stash.</i>
             </button>
             <div class="qa-sub-fold"><div class="qa-sub-in">
 
@@ -845,6 +869,28 @@
                     <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                 </button>
             @endif
+            {{-- The Stash (2026-11-30, the owner: "for the stash, make it as icons under misc"): every shelf of the Anee
+                 Knowledgebase (it opens in its own window) and every partner's shelf, one icon each. --}}
+            @foreach (\App\Support\Knowledge::SHELVES as $qKk => $qK)
+                <button type="button" class="qa-tile qa-build" data-kb-open="{{ $qKk }}">
+                    <span class="qa-ico"><img src="{{ asset('images/icons/fertilizer.png') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
+                    <span class="qa-txt">
+                        <b>{{ ['nutrients' => 'Nutrient Guides'][$qKk] ?? ($qK['label'] . ' Guides') }}</b>
+                        <i>The Anee Knowledgebase: {{ $qK['about'] }}</i>
+                    </span>
+                </button>
+            @endforeach
+            @foreach (\App\Support\Stash::PARTNERS as $qPk => $qP)
+                @foreach ($qP['types'] as $qTk => $qT)
+                    <a href="{{ route('stash.shelf', [$qPk, $qTk]) }}" class="qa-tile qa-build">
+                        <span class="qa-ico"><img src="{{ asset($qP['logo']) }}" alt="" style="width:1.6rem;height:1.6rem;object-fit:contain"></span>
+                        <span class="qa-txt">
+                            <b>{{ $qP['name'] }} {{ $qT['label'] }}</b>
+                            <i>From The Stash: {{ $qP['full'] }}, shared free with anee.io farmers.</i>
+                        </span>
+                    </a>
+                @endforeach
+            @endforeach
             {{-- The global Trash (2026-10-23, the owner): what was deleted waits 30 days. Last, after Quick Voice (2026-10-28, the owner).
                  here. The owner's alone, so a worker in the farm does not see it. --}}
             @unless (\App\Support\WorkerContext::inWorkerContext())
@@ -861,10 +907,10 @@
             </div></div></div>
             @endif
         </div>
-              </div>
-            </div>
         </section>
         @endif
+        {{-- The Stash's Anee Knowledgebase opens in its own window (its icons are in Misc). --}}
+        @include('partials.knowledge-modal')
 
     {{-- The season tag picker (which season is chosen in the sheet) and the
          member's own picker (voice notes are global) come along for the
@@ -946,8 +992,8 @@
     <script>
     (function globalToolsFold() {
         const panel = document.getElementById('globalTools');
-        const head = document.getElementById('globalToolsHead');
-        if (!panel || !head) return;
+        const head = document.getElementById('globalToolsHead');   // gone since the box went (2026-11-30)
+        if (!panel) return;
 
         const KEY = 'smToolsFolded:' + @json(\App\Support\WorkerContext::effectiveOwnerId());
         const paint = (folded) => {
@@ -959,9 +1005,9 @@
         // changes a grid row, so there is nothing to flash.
         let folded = false;
         try { folded = localStorage.getItem(KEY) === '1'; } catch (_) {}
-        paint(folded);
+        if (head) paint(folded);
 
-        head.addEventListener('click', () => {
+        head?.addEventListener('click', () => {
             folded = !panel.classList.contains('is-folded');
             paint(folded);
             try { localStorage.setItem(KEY, folded ? '1' : '0'); } catch (_) {}
