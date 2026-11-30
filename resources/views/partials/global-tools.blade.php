@@ -335,13 +335,7 @@
             </button>
             <div class="qa-sub-fold"><div class="qa-sub-in">
             @foreach ($qaToday as $qt)
-                <button type="button" class="qa-tile qa-day" id="{{ $qt['id'] }}" data-sheet-open="{{ $qt['sheet'] }}">
-                    <span class="qa-ico{{ ! empty($qt['face']) ? ' is-face' : '' }}">{!! $qt['icon'] !!}@if (! empty($qt['feed']))<span class="qa-badge" data-feed-badge="{{ $qt['feed'] }}" hidden></span>@elseif (($qt['badge'] ?? 0) > 0)<span class="qa-badge">{{ $qt['badge'] > 99 ? '99+' : $qt['badge'] }}</span>@endif</span>
-                    <span class="qa-txt">
-                        <b>{{ $qt['name'] }}</b>
-                        <i>{{ $qt['line'] }}</i>
-                    </span>
-                </button>
+                @include('partials.qa-dash-tile', ['qt' => $qt])
             @endforeach
             </div></div></div>
             @endif
@@ -891,6 +885,10 @@
                     </a>
                 @endforeach
             @endforeach
+            {{-- The dashboard's own odds and ends (the album, 2026-11-30). --}}
+            @foreach ($qaMisc ?? [] as $qt)
+                @include('partials.qa-dash-tile', ['qt' => $qt])
+            @endforeach
             {{-- The global Trash (2026-10-23, the owner): what was deleted waits 30 days. Last, after Quick Voice (2026-10-28, the owner).
                  here. The owner's alone, so a worker in the farm does not see it. --}}
             @unless (\App\Support\WorkerContext::inWorkerContext())
@@ -1011,6 +1009,14 @@
             folded = !panel.classList.contains('is-folded');
             paint(folded);
             try { localStorage.setItem(KEY, folded ? '1' : '0'); } catch (_) {}
+        });
+
+        // A tile that presses something else on the page (How It Works presses the tour's own card, 2026-11-30).
+        panel.addEventListener('click', (e) => {
+            const t = e.target.closest('[data-press]');
+            if (!t) return;
+            e.preventDefault();
+            document.getElementById(t.dataset.press)?.click();
         });
 
         // Each group folds on its own heading, and is remembered the same way.

@@ -1081,6 +1081,10 @@
             ['id' => 'dashAneeBtn', 'name' => $aneeName, 'line' => 'Meet ' . $aneeName . ', your smart farm technician.', 'face' => true,
                 'icon' => '<img class="qa-face" src="' . e($aiSettings->faceUrl()) . '" alt="">', 'sheet' => 'dashAneeSheet'],
         ];
+        if (! \App\Support\WorkerContext::inWorkerContext()) {
+            $dashTodayTiles[] = ['id' => 'dashAutoBtn', 'name' => 'Anee Auto', 'line' => 'Anee plans your whole season, and you just follow.', 'face' => true,
+                'icon' => '<img class="qa-face" src="' . e(\App\Support\AneeEmoji::url('salute')) . '" alt="">', 'sheet' => 'dashAutoSheet'];
+        }
         if (! empty($latestNews)) {
             $dashTodayTiles[] = ['id' => 'dashNewsBtn', 'name' => "What's New", 'line' => 'The newest farm news in the Philippines, and why it matters.',
                 'icon' => '<img src="' . e(asset('images/newspaper.png')) . '" alt="" style="width:1.6rem;height:1.6rem;object-fit:contain">', 'sheet' => 'dashNewsSheet', 'feed' => 'news'];
@@ -1089,49 +1093,49 @@
             $dashTodayTiles[] = ['id' => 'dashBlogBtn', 'name' => "Technician's Blog", 'line' => 'Guides and answers from the anee.io technicians.',
                 'icon' => '<img src="' . e(asset('images/blog.png')) . '" alt="" style="width:1.6rem;height:1.6rem;object-fit:contain">', 'sheet' => 'dashBlogSheet', 'feed' => 'blog'];
         }
+        $dashTodayTiles[] = ['id' => 'dashHowBtn', 'name' => 'How It Works', 'line' => 'See how Anee helps at every step, from the first plan to the last sack.',
+            'icon' => '<img src="' . e(asset('images/idea.png')) . '" alt="" style="width:1.6rem;height:1.6rem;object-fit:contain">', 'press' => 'hwcOpen'];
+        // The album sits with the odds and ends in Misc.
+        $dashMiscTiles = \App\Support\Region::ph() ? [
+            ['id' => 'dashAlbumBtn', 'name' => 'Bayani ng Lupa', 'line' => 'The anee.io album: seven songs for the heroes of the land. Free to play.',
+                'icon' => '<img src="' . e(asset(\App\Support\BayaniAlbum::COVER) . '-480.webp') . '" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">', 'face' => true, 'sheet' => 'dashAlbumSheet'],
+        ] : [];
     @endphp
-    @include('partials.global-tools', ['qaToday' => $dashTodayTiles])
+    @include('partials.global-tools', ['qaToday' => $dashTodayTiles, 'qaMisc' => $dashMiscTiles])
 
-    {{-- How anee.io works: a card that opens the seven step tour full screen
-         (the public /how-it-works picture, its links opening the app). --}}
-    @include('app.partials.how-card')
+    {{-- How anee.io works, Anee Auto and the album are icons now (2026-11-30, the owner: "remove the see how anee.io
+         works, and anee auto, and make anee auto and how anee works an icon as well. for the album, make it an icon as
+         well"). The tour's card stays in the page, unseen, because its tour and script hang on it: the How It Works
+         icon presses it. Anee Auto's card and the album wait in windows their icons open (a .sheet may sit anywhere;
+         opening it lifts it to the body). --}}
+    <div hidden>@include('app.partials.how-card')</div>
 
-    {{-- Anee Auto (2026-10-12), shown off to the farm owner: Anee plans the
-         season. A simple card that opens (2026-10-14, the owner). --}}
     @unless (\App\Support\WorkerContext::inWorkerContext())
-        @include('auto.partials.card')
+        <div class="sheet hidden" id="dashAutoSheet" style="--sheet-width:40rem">
+            <div class="sheet-handle"></div>
+            <div class="sheet-header">
+                <h3 class="sheet-title">Anee Auto</h3>
+                <button type="button" data-sheet-close class="btn-ghost p-2 rounded-full" aria-label="Close">✕</button>
+            </div>
+            <div class="sheet-body">
+                @include('auto.partials.card')
+            </div>
+        </div>
         @include('auto.partials.start')
     @endunless
 
-            {{-- THE SONG.
-                 Not a feature, and that is the point: a farm app that has a
-                 tune is an app somebody made rather than shipped. It sits
-                 under her because it is hers. The file itself waits for a
-                 press — nobody on mobile data pays five megabytes for a card
-                 they scrolled past. --}}
-            {{-- A Taglish song: sung for the home market, silent elsewhere
-                 (kept in the page so its script finds what it wires). --}}
-            {{-- Bayani ng Lupa (2026-10-12): the anee.io album in place of the
-                 one song (a Taglish album: sung for the home market). --}}
+            {{-- Bayani ng Lupa, the anee.io album (a Taglish album, for the home market), in its own window. The music
+                 keeps playing when the window closes. --}}
             @if (\App\Support\Region::ph())
-                {{-- Folded to one slim bar by default (2026-10-14, the owner: too big on a
-                     phone); the bar's own play button plays the album without opening it. --}}
-                @php $dbaCover = asset(\App\Support\BayaniAlbum::COVER); $dbaTracks = \App\Support\BayaniAlbum::tracks(); @endphp
-                <div class="dash-album dba" id="dashAlbumWrap">
-                    <div class="dba-bar">
-                        <button type="button" class="dba-open" data-dba-toggle aria-expanded="false" aria-controls="dashAlbumFold">
-                            <span class="dba-cover"><img src="{{ $dbaCover }}-480.webp" alt="" width="96" height="96" loading="lazy"><i class="dba-disc" aria-hidden="true"></i></span>
-                            <span class="dba-t"><small>The anee.io album</small><b>Bayani ng Lupa</b><em data-dba-now>{{ count($dbaTracks) }} songs · Free to play</em></span>
-                        </button>
-                        <button type="button" class="dba-play" data-dba-play aria-label="Play the album">
-                            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
-                            <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></svg>
-                        </button>
-                        <button type="button" class="dba-chev" data-dba-toggle aria-label="Show the album" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button>
+                <div class="sheet hidden" id="dashAlbumSheet" style="--sheet-width:42rem">
+                    <div class="sheet-handle"></div>
+                    <div class="sheet-header">
+                        <h3 class="sheet-title">Bayani ng Lupa</h3>
+                        <button type="button" data-sheet-close class="btn-ghost p-2 rounded-full" aria-label="Close">✕</button>
                     </div>
-                    <div class="dba-fold" id="dashAlbumFold"><div>
-                        @include('partials.bayani-album', ['id' => 'dashAlbum', 'h' => 'h2', 'compact' => true])
-                    </div></div>
+                    <div class="sheet-body">
+                        @include('partials.bayani-album', ['id' => 'dashAlbum', 'h' => 'h2', 'compact' => false])
+                    </div>
                 </div>
             @endif
 
@@ -1554,7 +1558,6 @@
                     @unless (\App\Support\WorkerContext::inWorkerContext())
                         <a href="{{ route('sm.index') }}" class="btn btn-primary btn-sm">Start your first schedule</a>
                     @endunless
-                    <button type="button" class="dash-quiet-alt" data-open-tour>See how anee.io works</button>
                 </div>
             @else
                 <b>Nothing due today or tomorrow</b>
@@ -2500,6 +2503,9 @@
 (() => {
     document.getElementById('dashTodaySheet')?.addEventListener('sheet:open', () => {
         setTimeout(() => window.dispatchEvent(new Event('resize')), 80);
+    });
+    document.getElementById('dashAutoSheet')?.addEventListener('click', (e) => {
+        if (e.target.closest('[data-auto-start], [data-ac-more]')) window.closeSheet?.('dashAutoSheet');
     });
     document.getElementById('dashAneeSheet')?.addEventListener('sheet:close', () => {
         try { document.getElementById('dashAneeVid')?.pause(); } catch (_) {}
