@@ -17,6 +17,19 @@ final class AutoLock
 {
     public const ADMINS_ONLY = true;
 
+    /**
+     * Whether its doors show on the dashboard (the Anee Auto icon) and the schedules page (the Anee Auto buttons).
+     * Off for now, for everybody, admins too (2026-11-30, the owner: "remove the anee auto icon for now in schedules
+     * and in the dashboard. let's use it soon but not now since its still development"). Its own pages, the seasons
+     * already made with it, and the admins' way in by address are untouched. Set true to bring the doors back.
+     */
+    public const DOORS = false;
+
+    public static function doorsShown(): bool
+    {
+        return self::DOORS;
+    }
+
     public const TITLE = 'We are still building Anee Auto';
 
     public const SAY = 'We are still building Anee Auto. It opens here as soon as it is ready.';

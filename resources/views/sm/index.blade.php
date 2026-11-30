@@ -643,10 +643,12 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/></svg>
                 Add New Cropping Schedule
             </a>
-            {{-- Anee Auto (2026-10-12): a season Anee plans and keeps planning. --}}
+            {{-- Anee Auto (2026-10-12): a season Anee plans and keeps planning. Its doors are off for now (AutoLock::DOORS). --}}
+            @if (\App\Support\AutoLock::doorsShown())
             <button type="button" class="sch-auto-cta md:hidden" data-auto-start>
                 <span class="sch-auto-face" aria-hidden="true"><img src="{{ \App\Models\AiSetting::current()->faceUrl() }}" alt=""></span> Anee Auto <small>{{ \App\Support\AutoLock::open() ? 'Anee plans the whole season' : 'We are still building it' }}</small>
             </button>
+            @endif
         @endif
 
         {{-- Search runs as you type (see the script below); the button-less form
@@ -668,7 +670,9 @@
              the floating + button is the phone equivalent. --}}
         <div class="hidden md:flex md:justify-end md:items-center gap-2">
             @if (! $isWorkerHere)
+            @if (\App\Support\AutoLock::doorsShown())
             <button type="button" class="sch-auto-cta is-desk" data-auto-start><span class="sch-auto-face" aria-hidden="true"><img src="{{ \App\Models\AiSetting::current()->faceUrl() }}" alt=""></span> Anee Auto</button>
+            @endif
             <a href="{{ route('sm.create') }}" class="btn btn-primary">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/></svg>
                 New Cropping Schedule

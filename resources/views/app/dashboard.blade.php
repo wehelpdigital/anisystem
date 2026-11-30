@@ -607,11 +607,15 @@
         .dash-fact-i { width: 1.2rem; height: 1.2rem; }
         .dash-fact-i svg { width: .72rem; height: .72rem; }
     }
-    /* Nothing in the rail (a paid plan has no advertisement, and the Community is closed): the page takes the width. */
+    /* Nothing in the rail (a paid plan has no advertisement, and the Community is closed): the page takes the width,
+       and on a phone the empty rail leaves no gap under the icons. */
+    .dash-side:not(:has(> *)) { display: none; }
     @media (min-width: 1024px) {
         .dash-shell:not(:has(.dash-side > *)) { grid-template-columns: minmax(0, 1fr); }
-        .dash-side:not(:has(> *)) { display: none; }
     }
+    /* The icons are the last thing seen in the column (the windows after them take no room), so no gap under Misc
+       (2026-11-30, the owner: "remove the extra space below the misc"). The feed, when it is open, keeps its own. */
+    .dash-shell #globalTools { margin-block-end: 0; }
     @keyframes dashFactIn { from { opacity: 0; transform: translateY(4px); } }
     @media (prefers-reduced-motion: reduce) { .dash-fact { animation: none; transition: none; } }
     html.dark .dash-fact { background: rgb(20 27 16 / .7); border-color: #2b3a1c; color: #cfe0bd; }
@@ -1069,7 +1073,7 @@
             array_splice($dashTodayTiles, 1, 0, [['id' => 'dashTipBtn', 'name' => 'Tip of the Day', 'line' => "Anee's one thing worth knowing today, for your crops.",
                 'icon' => '<img src="' . e(asset('images/idea.png')) . '" alt="" style="width:1.6rem;height:1.6rem;object-fit:contain">', 'sheet' => 'dashTipSheet', 'feed' => 'tip']]);
         }
-        if (! \App\Support\WorkerContext::inWorkerContext()) {
+        if (! \App\Support\WorkerContext::inWorkerContext() && \App\Support\AutoLock::doorsShown()) {
             $dashTodayTiles[] = ['id' => 'dashAutoBtn', 'name' => 'Anee Auto', 'line' => 'Anee plans your whole season, and you just follow.', 'face' => true,
                 'icon' => '<img class="qa-face" src="' . e(\App\Support\AneeEmoji::url('salute')) . '" alt="">', 'sheet' => 'dashAutoSheet'];
         }
@@ -1122,7 +1126,7 @@
         </div>
     @endif
 
-    @unless (\App\Support\WorkerContext::inWorkerContext())
+    @if (! \App\Support\WorkerContext::inWorkerContext() && \App\Support\AutoLock::doorsShown())
         <div class="sheet hidden" id="dashAutoSheet" style="--sheet-width:40rem">
             <div class="sheet-handle"></div>
             <div class="sheet-header">
@@ -1134,7 +1138,7 @@
             </div>
         </div>
         @include('auto.partials.start')
-    @endunless
+    @endif
 
             {{-- Bayani ng Lupa, the anee.io album (a Taglish album, for the home market), in its own window. The music
                  keeps playing when the window closes. --}}
@@ -1193,7 +1197,7 @@
 
             {{-- The News Feed, only while the Community is open (closed for now since 2026-11-24). --}}
             @if (\App\Support\WorkerContext::canUseCommunity() && \App\Support\Community::open())
-            <div>
+            <div class="mt-5 md:mt-6">
                 <div class="flex items-center justify-between gap-3 mb-3 px-1">
                     {{-- The signpost, drawn, in place of the house emoji.
                          Sized in em so it follows the heading between the
