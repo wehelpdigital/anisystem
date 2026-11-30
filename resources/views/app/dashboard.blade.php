@@ -291,6 +291,9 @@
     /* Under the words on a phone, beside them once there is room. */
     .dash-hero-state { grid-column: 2; justify-self: start;
         display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+    /* Nothing to say (a super admin, or a worker in somebody's farm): no empty row under the words, so the card's
+       padding stays even above and below (2026-11-30, the owner). */
+    .dash-hero-state:not(:has(*)) { display: none; }
     /* The rank chip, dressed to the dash-chip's measurements so the pair
        reads as one row of facts. The arc colours stay. */
     .dash-hero-state .rankb { padding: .35rem .75rem; font-size: .74rem; max-width: 14rem;

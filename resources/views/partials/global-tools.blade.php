@@ -72,6 +72,41 @@
         .qa-panel.is-flat .qa-tile { border-color: var(--color-gray-200); background: var(--color-white); }
         html.dark .qa-panel.is-flat .qa-tile { border-color: #263320; background: #141b10; }
         .qa-panel.is-flat .qa-group { padding-left: .15rem; padding-right: .15rem; }
+        @media (hover: hover) { .qa-panel.is-flat .qa-group:hover { background: transparent; } }
+        /* Each group in its own frame (2026-11-30, the owner: "make borders for each grouping ... gradient animated"):
+           a two pixel border of the group's own colours drifting slowly round, on a card the tiles sit inside. The
+           border is a masked layer, so the card itself stays plain white (or the night's green). */
+        .qa-panel.is-flat .qa-stack { gap: .9rem; }
+        .qa-panel.is-flat .qa-sub { position: relative; isolation: isolate; border-radius: 1.35rem; padding: .15rem .65rem .75rem;
+            background: var(--color-white); box-shadow: 0 18px 36px -30px rgb(20 33 12 / .55);
+            --g1: #6b9f3d; --g2: #f5c518; --g3: #2f9e7a; animation: qaFrameIn .55s cubic-bezier(.22,1,.36,1) both; }
+        .qa-panel.is-flat .qa-sub::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 2px; pointer-events: none;
+            background: linear-gradient(115deg, var(--g1), var(--g2), var(--g3), var(--g1), var(--g2));
+            background-size: 300% 300%; animation: qaFrameFlow 9s linear infinite;
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+        .qa-panel.is-flat .qa-sub[data-sub="today"] { --g1: #f5c518; --g2: #f08a24; --g3: #6b9f3d; }
+        .qa-panel.is-flat .qa-sub[data-sub="plan"] { --g1: #4c65e0; --g2: #38bdf8; --g3: #6b9f3d; }
+        .qa-panel.is-flat .qa-sub[data-sub="grow"] { --g1: #3f8f3a; --g2: #a3e635; --g3: #0f9b8e; }
+        .qa-panel.is-flat .qa-sub[data-sub="harvest"] { --g1: #d97706; --g2: #f5c518; --g3: #b45309; }
+        .qa-panel.is-flat .qa-sub[data-sub="records"] { --g1: #8b5cf6; --g2: #ec4899; --g3: #4c65e0; }
+        .qa-panel.is-flat .qa-sub:nth-child(2) { animation-delay: .05s; } .qa-panel.is-flat .qa-sub:nth-child(3) { animation-delay: .1s; }
+        .qa-panel.is-flat .qa-sub:nth-child(4) { animation-delay: .15s; } .qa-panel.is-flat .qa-sub:nth-child(5) { animation-delay: .2s; }
+        .qa-panel.is-flat .qa-sub .qa-tile { background: #fbfcf9; border-color: var(--color-gray-100); }
+        @keyframes qaFrameFlow { to { background-position: 300% 50%; } }
+        @keyframes qaFrameIn { from { opacity: 0; transform: translateY(6px); } }
+        html.dark .qa-panel.is-flat .qa-sub { background: #121a0e; box-shadow: none; }
+        html.dark .qa-panel.is-flat .qa-sub .qa-tile { background: #18220f; border-color: #26331b; }
+        @media (prefers-reduced-motion: reduce) { .qa-panel.is-flat .qa-sub, .qa-panel.is-flat .qa-sub::before { animation: none; } }
+        html.sm-still .qa-panel.is-flat .qa-sub::before { animation: none; }
+        /* The heading's badge wears the same colours, the icon white on them. */
+        .qa-panel.is-flat .qa-group-dot { width: 2rem; height: 2rem; border-radius: .7rem; color: #fff;
+            background: linear-gradient(135deg, var(--g1), var(--g3)); box-shadow: 0 8px 16px -10px var(--g1); }
+        .qa-panel.is-flat .qa-group-dot svg { width: 1.15rem; height: 1.15rem; }
+        html.dark .qa-panel.is-flat .qa-group-dot { color: #fff; background: linear-gradient(135deg, var(--g1), var(--g3)); }
+        .qa-panel.is-flat .qa-group { padding-top: .8rem; padding-bottom: .6rem; }
+        .qa-panel.is-flat .qa-group b { font-size: .8rem; color: var(--color-gray-800); }
+        html.dark .qa-panel.is-flat .qa-group b { color: #e3ecd8; }
         /* A number on an icon's corner: work waiting, or news not read yet. */
         .qa-tile .qa-ico { position: relative; }
         .qa-badge { position: absolute; top: -.4rem; right: -.5rem; min-width: 1.3rem; height: 1.3rem; padding: 0 .32rem; border-radius: 999px;
@@ -328,7 +363,7 @@
             @if ($qStage['today'])
             <div class="qa-sub" data-sub="today">
             <button type="button" class="qa-group{{ $qFirst === 'today' ? ' is-first' : '' }}" aria-expanded="true">
-                <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.4-6.4l-1.4 1.4M7 17l-1.4 1.4m12.8 0L17 17M7 7L5.6 5.6M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></span>
+                <span class="qa-group-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="4.2" fill="currentColor" fill-opacity=".28"/><path d="M11 4.5v1.6M11 19.9v1.6M2.5 13h1.6M17.9 13h1.6M5 7l1.1 1.1M15.9 17.9 17 19M5 19l1.1-1.1"/><path d="M18.5 3.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" fill="currentColor"/></svg></span>
                 <b>Today</b>
                 <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
                 <i>Your work for today and tomorrow, Anee, and what is new.</i>
@@ -342,7 +377,7 @@
             @if ($qStage['plan'])
             <div class="qa-sub" data-sub="plan">
             <button type="button" class="qa-group{{ $qFirst === 'plan' ? ' is-first' : '' }}" aria-expanded="true">
-                <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg></span>
+                <span class="qa-group-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16.5" rx="2.6" fill="currentColor" fill-opacity=".2"/><path d="M9 4.5V3.6c0-.6.5-1.1 1.1-1.1h3.8c.6 0 1.1.5 1.1 1.1v.9"/><path d="M8.6 11.2l1.5 1.5 2.7-2.9M8.6 16.3h6.8"/></svg></span>
                 <b>Planning</b>
                 <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
                 <i>Choose what, when and which variety to plant, see the prices ahead, plan the season and get the field ready.</i>
@@ -541,7 +576,7 @@
             @if ($qStage['grow'])
             <div class="qa-sub" data-sub="grow">
             <button type="button" class="qa-group{{ $qFirst === 'grow' ? ' is-first' : '' }}" aria-expanded="true">
-                <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19c8 0 13-6 13-14C10 5 5 10 5 19zm0 0c2.5-4 5.5-6.5 9-8"/></svg></span>
+                <span class="qa-group-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-8"/><path d="M12 12c0-4 2.8-6.6 7-6.6 0 4.1-2.8 6.6-7 6.6z" fill="currentColor" fill-opacity=".3"/><path d="M12 14.2c0-3.1-2.3-5.2-5.6-5.2 0 3.2 2.3 5.2 5.6 5.2z" fill="currentColor" fill-opacity=".3"/><path d="M5 20.5h14"/></svg></span>
                 <b>Growing and crop care</b>
                 <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
                 <i>Watch the weather and the field, and stop pests, diseases, weeds and hunger early.</i>
@@ -638,7 +673,7 @@
             @if ($qStage['harvest'])
             <div class="qa-sub" data-sub="harvest">
             <button type="button" class="qa-group{{ $qFirst === 'harvest' ? ' is-first' : '' }}" aria-expanded="true">
-                <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l-1.2 11a2 2 0 01-2 1.8H9.2a2 2 0 01-2-1.8L6 8zm3 0V6a3 3 0 016 0v2"/></svg></span>
+                <span class="qa-group-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5V8"/><path d="M12 8c-1.7-.8-2.4-2.4-2-4.2 1.7.6 2.5 2.2 2 4.2zM12 8c1.7-.8 2.4-2.4 2-4.2-1.7.6-2.5 2.2-2 4.2z" fill="currentColor" fill-opacity=".35"/><path d="M12 12.5c-2-.6-3.1-2.2-2.9-4.2 2 .5 3.1 2.1 2.9 4.2zM12 12.5c2-.6 3.1-2.2 2.9-4.2-2 .5-3.1 2.1-2.9 4.2z" fill="currentColor" fill-opacity=".35"/><path d="M12 17c-2.2-.5-3.4-2.1-3.3-4.2 2.2.4 3.4 2 3.3 4.2zM12 17c2.2-.5 3.4-2.1 3.3-4.2-2.2.4-3.4 2-3.3 4.2z" fill="currentColor" fill-opacity=".35"/></svg></span>
                 <b>Harvest and selling</b>
                 <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
                 <i>Dry or sell, share the harvest fairly, and compare your seasons.</i>
@@ -693,7 +728,7 @@
             @if ($qStage['records'])
             <div class="qa-sub" data-sub="records">
             <button type="button" class="qa-group{{ $qFirst === 'records' ? ' is-first' : '' }}" aria-expanded="true">
-                <span class="qa-group-dot" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7.5A1.5 1.5 0 015.5 6h4l2 2h7A1.5 1.5 0 0120 9.5v8a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5z"/></svg></span>
+                <span class="qa-group-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2" fill="currentColor" fill-opacity=".3"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2" fill="currentColor" fill-opacity=".3"/></svg></span>
                 <b>Misc</b>
                 <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
                 <i>Notes, pictures, maps, lots, workers and contacts, quick ways to add to them, and The Stash.</i>
