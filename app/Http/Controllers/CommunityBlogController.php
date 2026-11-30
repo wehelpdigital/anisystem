@@ -74,7 +74,8 @@ class CommunityBlogController extends Controller
          * name plate, the nav, the scripts — it already has. */
         if ($request->boolean('rows')) {
             return response()->json(['success' => true, 'data' => [
-                'html' => view('community.blog.partials.cards', ['posts' => $posts])->render(),
+                // The newest of the answer is drawn large, on its first page only (the cards' .is-feature).
+                'html' => view('community.blog.partials.cards', ['posts' => $posts, 'feature' => $posts->onFirstPage()])->render(),
                 'pager' => $posts->hasPages() ? $posts->links('community.partials.blog-pagination')->toHtml() : '',
                 'count' => $posts->count(),
                 'total' => $posts->total(),
@@ -120,7 +121,7 @@ class CommunityBlogController extends Controller
         // The reading page (2026-10-23, the owner: "fix how each blog looks when you read
         // it"): how long it takes, where it lives on the public site (the link a member
         // can share with a farmer who has no account), and what to read next.
-        $minutes = max(1, (int) ceil(str_word_count(strip_tags((string) $post->body)) / 200));
+        $minutes = $post->readMinutes();
         $publicUrl = null;
         if ($post->sitePageId) {
             $page = \App\Models\AsSitePage::live()->where('id', $post->sitePageId)->first(['id', 'section', 'slug']);

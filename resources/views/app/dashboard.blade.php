@@ -835,6 +835,9 @@
         </div>
     @endif
 
+    {{-- The way back to the public website, above the greeting (2026-12-01, the owner). --}}
+    @include('partials.back-to-site')
+
     {{-- The greeting, in the same language as every other page: a calm card
          with the hour drawn on it, not a slab of green. --}}
     @php

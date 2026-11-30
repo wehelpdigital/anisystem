@@ -1,73 +1,51 @@
 @once
-{{-- WHAT AN ARTICLE LOOKS LIKE.
+{{-- WHAT AN ARTICLE LOOKS LIKE (2026-12-01, the owner: "can you make the blog page better? meaning looking better?").
 
-     A band, not a tile. Three 16:9 tiles to a row is half a card of
-     photograph before a word of the article, which is what the blog's own
-     page was rebuilt away from — and Home was still drawing the old shape,
-     so the same article looked like two different things depending on which
-     screen you met it on.
+     On a phone a tidy row: a rounded photo beside the words, so a screen holds five or six articles instead of one
+     and a half. From 640px up a card: the photo on top, the words under it, as many to a row as fit. Each category
+     keeps its own colour on every card it is on (bl-hue-N from the category's name), so a reader learns to spot the
+     news from the guides at a glance. The page's newest article can be drawn large (.is-feature, the blog page only).
 
-     Full-bleed on a phone by default, the way the wall's posts and a
-     discussion's head are. Add `.blog-grid-inset` around them where the
-     surrounding page already has its own gutter and the bleed would push the
-     bands out past it. --}}
+     Shared by the blog page, the article page's "More in" list and the dashboard's Blog window, so an article looks
+     the same wherever it is met. --}}
 <style>
-    /* --- An article is a band, not a tile ---
-       Three to a row on a desktop and one to a row on a phone meant the same
-       page had two personalities, and a 16:9 cover across a full-width tile
-       is half a screen of photograph before a word of the article. One column
-       of bands, each with its own colour along the top and the bottom — the
-       shape the discussions and the wall already read in — and from 640px up
-       the cover steps aside to the left so the words start at the top. */
-    .blog-grid { display:grid; grid-template-columns:1fr; gap:.85rem; }
-    .blog-card { position:relative; display:flex; flex-direction:column; overflow:hidden;
-        border-radius:0; border-left:0; border-right:0;
-        border-top:1px solid var(--color-gray-100); border-bottom:1px solid var(--color-gray-100);
-        margin-left:calc(var(--plaza-gutter, 1rem) * -1);
-        margin-right:calc(var(--plaza-gutter, 1rem) * -1);
-        background:var(--color-white); box-shadow:var(--shadow-card); text-decoration:none;
-        --bl-a:#4a7c2a; --bl-b:#8fc267;
-        transition:box-shadow .28s cubic-bezier(.22,1,.36,1); }
-    /* Above the cover, which starts at the very edge of the band. */
-    .blog-card::before, .blog-card::after { content:''; position:absolute; inset:0 0 auto 0; height:3px;
-        z-index:3; pointer-events:none;
-        background:linear-gradient(90deg, var(--bl-a), var(--bl-b) 55%, transparent); }
-    .blog-card::after { inset:auto 0 0 0;
-        background:linear-gradient(270deg, var(--bl-a), var(--bl-b) 55%, transparent); }
-    /* Each article keeps its colour by id, so it is the same one every visit. */
-    .bl-hue-1 { --bl-a:#1d4ed8; --bl-b:#7aa5f5; }
-    .bl-hue-2 { --bl-a:#b45309; --bl-b:#ecc06a; }
-    .bl-hue-3 { --bl-a:#0f766e; --bl-b:#6cc9bf; }
-    .bl-hue-4 { --bl-a:#7c3aed; --bl-b:#b393f5; }
-    .bl-hue-5 { --bl-a:#be185d; --bl-b:#f090b8; }
-    /* A band that lifts on hover lifts the page with it; it deepens instead. */
-    .blog-card:hover { box-shadow:0 10px 30px -12px rgb(0 0 0 / .25); }
-    /* DESKTOP DRESS: where the rail arrives the bands become cards, the way
-       the discussion rooms do -- corners in desktop mode only. */
-    @media (min-width:1024px) {
-        .blog-card { margin-left:0; margin-right:0; border-radius:1rem;
-            border:1px solid var(--color-gray-200); }
-        html.dark .blog-card { border-color:#2b3a1c; }
-        .blog-card::before { border-radius:1rem 1rem 0 0; }
-        .blog-card::after { border-radius:0 0 1rem 1rem; }
-    }
-    .blog-cover { position:relative; height:9.5rem; background:linear-gradient(120deg,var(--color-brand-100),var(--color-brand-50)); overflow:hidden; }
-    @media (min-width:640px) {
-        .blog-card { flex-direction:row; align-items:stretch; }
-        .blog-cover { flex:none; width:16rem; height:auto; min-height:8.5rem; }
-        .blog-body { flex:1 1 auto; justify-content:center; padding:1rem 1.25rem; }
-        .blog-title { font-size:1.05rem; }
-    }
-    /* Covers fade up out of a shimmer instead of popping in — the gallery's
-       loading language. A 404 just leaves the quiet brand gradient. */
+    .blog-grid { display:grid; grid-template-columns:minmax(0, 1fr); gap:.6rem; }
+    @media (min-width:640px) { .blog-grid { grid-template-columns:repeat(auto-fill, minmax(15rem, 1fr)); gap:1rem; } }
+
+    .blog-card { position:relative; display:flex; align-items:center; min-width:0; overflow:hidden; isolation:isolate;
+        border-radius:1rem; background:var(--color-white); border:1px solid var(--color-gray-200);
+        box-shadow:0 1px 2px rgb(16 24 8 / .04), 0 12px 26px -24px rgb(16 24 8 / .55);
+        color:inherit; text-decoration:none; --bl:#3f7a22; --bl-soft:#edf6e5;
+        transition:transform .32s cubic-bezier(.22,1,.36,1), box-shadow .32s cubic-bezier(.22,1,.36,1), border-color .32s cubic-bezier(.22,1,.36,1); }
+    .blog-card:hover { transform:translateY(-2px); border-color:var(--color-gray-300);
+        box-shadow:0 2px 4px rgb(16 24 8 / .05), 0 20px 36px -24px rgb(16 24 8 / .5); }
+    .blog-card:active { transform:translateY(0) scale(.99); }
+    .blog-card:focus-visible { outline:2px solid var(--color-brand-500); outline-offset:2px; }
+    html.dark .blog-card { border-color:#26331b; box-shadow:none; }
+    html.dark .blog-card:hover { border-color:#3a4d29; }
+
+    /* A category's colour, the same on every card it is on. */
+    .bl-hue-1 { --bl:#1d4ed8; --bl-soft:#e8efff; }
+    .bl-hue-2 { --bl:#b45309; --bl-soft:#fdf1e1; }
+    .bl-hue-3 { --bl:#0f766e; --bl-soft:#e1f4f1; }
+    .bl-hue-4 { --bl:#7c3aed; --bl-soft:#f1eafe; }
+    .bl-hue-5 { --bl:#be185d; --bl-soft:#fce8f1; }
+    html.dark .blog-card { --bl:#9fd27a; --bl-soft:#1b2813; }
+    html.dark .bl-hue-1 { --bl:#93b4ff; --bl-soft:#16203a; }
+    html.dark .bl-hue-2 { --bl:#f2b766; --bl-soft:#2d2112; }
+    html.dark .bl-hue-3 { --bl:#6fd3c6; --bl-soft:#10292a; }
+    html.dark .bl-hue-4 { --bl:#c4a6ff; --bl-soft:#231a38; }
+    html.dark .bl-hue-5 { --bl:#f39bc4; --bl-soft:#2f1624; }
+
+    /* The photo: a rounded square on a phone, the top of the card from 640px. */
+    .blog-cover { position:relative; flex:none; align-self:center; width:5.75rem; height:5.75rem; margin:.6rem 0 .6rem .6rem;
+        border-radius:.8rem; overflow:hidden; background:linear-gradient(135deg, var(--bl-soft), var(--color-gray-50)); }
     .blog-cover img { width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .28s ease; }
     .blog-cover img.is-loaded { opacity:1; }
-    /* A story with several covers stacks them and shows one at a time. The
-       page drifts through them on its own clock (crossfade); a thumb slides
-       them left or right (the prep/out classes give the slide its
-       direction). No dots and no arrows, on purpose. */
+    /* A story with several covers stacks them and shows one at a time: the page drifts through them on its own clock
+       (crossfade) and a thumb slides them left or right (the prep/out classes give the slide its direction). */
     .blog-cover img.bc-img { position:absolute; inset:0; opacity:0;
-        transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1); }
+        transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1), scale .6s cubic-bezier(.22,1,.36,1); }
     .blog-cover img.bc-img.is-on.is-loaded { opacity:1; }
     .blog-cover img.bc-prep-l { transform:translateX(-32%); transition:none; }
     .blog-cover img.bc-prep-r { transform:translateX(32%); transition:none; }
@@ -75,35 +53,75 @@
     .blog-cover img.bc-out-l { transform:translateX(-32%); }
     .blog-cover img.bc-out-r { transform:translateX(32%); }
     .blog-cover[data-covers] { touch-action:pan-y; }
-    .blog-more { font-size:.8rem; font-weight:800; color:var(--color-brand-700);
-        transition:color .28s cubic-bezier(.22,1,.36,1); }
-    .blog-card:hover .blog-more { text-decoration:underline; }
-    html.dark .blog-more { color:var(--color-brand-300, #a3d284); }
-    @media (prefers-reduced-motion: reduce) {
-        .blog-cover .bc-img { transition:opacity .3s ease; transform:none !important; }
-    }
-    .blog-cover:has(img)::before { content:''; position:absolute; inset:0; pointer-events:none;
+    .blog-card:hover .blog-cover img.bc-img { scale:1.045; }
+    /* Covers fade up out of a shimmer instead of popping in; a 404 just leaves the category's soft colour. */
+    .blog-cover:has(img)::before { content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
         background:linear-gradient(100deg, rgba(255,255,255,0) 20%, rgba(255,255,255,.5) 50%, rgba(255,255,255,0) 80%);
         background-size:220% 100%; animation:blogShimmer 1.15s linear infinite; }
     .blog-cover:has(img.is-loaded)::before, .blog-cover:not(:has(img))::before { display:none; }
     @keyframes blogShimmer { from { background-position:220% 0; } to { background-position:-220% 0; } }
+    .blog-cover-fallback { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:1.8rem; }
+    /* "Newest" on the big card's photo. */
+    .blog-flag { position:absolute; top:.6rem; left:.6rem; z-index:2; padding:.22rem .55rem; border-radius:999px;
+        font-size:.66rem; font-weight:800; letter-spacing:.02em; color:#3d2e00; background:#f5c518;
+        box-shadow:0 6px 14px -8px rgb(0 0 0 / .55); }
+
+    .blog-body { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:.22rem; padding:.65rem .85rem .65rem .8rem; }
+    .blog-kicker { display:flex; align-items:center; gap:.4rem; min-width:0; font-size:.64rem; font-weight:800;
+        letter-spacing:.06em; text-transform:uppercase; color:var(--bl); }
+    .blog-kicker > span:first-child { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .blog-new { flex:none; padding:.12rem .4rem; border-radius:999px; font-size:.6rem; letter-spacing:.03em;
+        color:#3d2e00; background:#fde68a; }
+    html.dark .blog-new { color:#fde68a; background:rgb(245 197 24 / .18); }
+    .blog-title { font-family:var(--font-heading); font-weight:700; font-size:.92rem; line-height:1.28; color:var(--color-gray-900);
+        display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden;
+        transition:color .28s cubic-bezier(.22,1,.36,1); }
+    .blog-card:hover .blog-title { color:var(--color-brand-800, #2d5016); }
+    html.dark .blog-card:hover .blog-title { color:#cfe6b8; }
+    .blog-excerpt { display:none; font-size:.8rem; line-height:1.5; color:var(--color-gray-500);
+        -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+    .blog-meta { display:flex; flex-wrap:wrap; align-items:center; gap:.1rem 0; font-size:.7rem; font-weight:600; color:var(--color-gray-400); }
+    .blog-meta > span { display:inline-flex; align-items:center; gap:.25rem; }
+    .blog-meta > span + span::before { content:''; width:3px; height:3px; margin:0 .45rem; border-radius:999px; background:currentColor; opacity:.6; }
+    .blog-meta svg { width:.8rem; height:.8rem; }
+
+    @media (min-width:640px) {
+        .blog-card { flex-direction:column; align-items:stretch; }
+        .blog-cover { align-self:stretch; width:auto; height:auto; aspect-ratio:16 / 10; margin:0; border-radius:0; }
+        .blog-body { flex:1 1 auto; gap:.35rem; padding:.85rem 1rem 1rem; }
+        .blog-title { font-size:1rem; }
+        .blog-excerpt { display:-webkit-box; }
+        .blog-meta { margin-top:auto; padding-top:.3rem; }
+    }
+
+    /* THE NEWEST, LARGE (the blog page's first card). On a phone the photo across the top; on a tablet the photo
+       beside the words across the row; on a desk two columns wide and two rows tall, with two cards stacked beside it. */
+    .blog-card.is-feature { flex-direction:column; align-items:stretch; }
+    .blog-card.is-feature .blog-cover { align-self:stretch; width:auto; height:auto; aspect-ratio:16 / 9; margin:0; border-radius:0; }
+    .blog-card.is-feature .blog-body { padding:.85rem 1rem 1rem; gap:.35rem; }
+    .blog-card.is-feature .blog-title { font-size:1.15rem; line-height:1.25; }
+    .blog-card.is-feature .blog-excerpt { display:-webkit-box; -webkit-line-clamp:3; font-size:.83rem; }
+    @media (min-width:640px) and (max-width:1023.98px) {
+        .blog-card.is-feature { grid-column:1 / -1; flex-direction:row; }
+        .blog-card.is-feature .blog-cover { flex:0 0 56%; aspect-ratio:auto; min-height:15rem; }
+        .blog-card.is-feature .blog-body { justify-content:center; padding:1.25rem 1.4rem; }
+        .blog-card.is-feature .blog-title { font-size:1.3rem; -webkit-line-clamp:4; }
+        .blog-card.is-feature .blog-meta { margin-top:.4rem; }
+    }
+    @media (min-width:1024px) {
+        .blog-card.is-feature { grid-column:span 2; grid-row:span 2; }
+        .blog-card.is-feature .blog-cover { flex:1 1 auto; aspect-ratio:auto; min-height:16rem; }
+        .blog-card.is-feature .blog-body { flex:none; padding:1.1rem 1.3rem 1.25rem; }
+        .blog-card.is-feature .blog-title { font-size:1.4rem; }
+        .blog-card.is-feature .blog-excerpt { font-size:.86rem; }
+        .blog-card.is-feature .blog-meta { margin-top:.2rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-        .blog-card { transition:none; }
+        .blog-card, .blog-title { transition:none; }
+        .blog-card:hover { transform:none; }
+        .blog-cover .bc-img { transition:opacity .3s ease; transform:none !important; scale:none !important; }
         .blog-cover:has(img)::before { animation:none; background:rgb(255 255 255 / .25); }
     }
-    .blog-cover-fallback { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:2.4rem; }
-    .blog-body { padding:.85rem 1rem 1rem; display:flex; flex-direction:column; gap:.35rem; }
-    .blog-title { font-family:var(--font-heading); font-weight:700; color:var(--color-gray-900); line-height:1.25; }
-    .blog-excerpt { font-size:.83rem; color:var(--color-gray-500); line-height:1.4; }
-    .blog-meta { margin-top:.4rem; font-size:.72rem; color:var(--color-gray-400); display:flex; gap:.6rem; flex-wrap:wrap; }
-    /* The article's category, the public blog's own word for it. */
-    .blog-cat-tag { font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--color-brand-700); }
-    html.dark .blog-cat-tag { color:var(--color-brand-300, #a3d284); }
-
-    /* Inside a page that already has a gutter — Home — the bands stay within
-       it rather than reaching past both edges. */
-    .blog-grid-inset .blog-card { margin-left: 0; margin-right: 0;
-        border-radius: 1rem; border-left: 1px solid var(--color-gray-100);
-        border-right: 1px solid var(--color-gray-100); }
 </style>
 @endonce

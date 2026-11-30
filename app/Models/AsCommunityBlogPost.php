@@ -32,6 +32,12 @@ class AsCommunityBlogPost extends BaseModel
         return $q->where('isPublished', 1);
     }
 
+    /** Minutes to read it, at about 200 words a minute (the article page and the blog's cards). */
+    public function readMinutes(): int
+    {
+        return max(1, (int) ceil(str_word_count(strip_tags((string) $this->body)) / 200));
+    }
+
     /**
      * Every cover this story wears, as [url, motherUrl] pairs, first first.
      *
