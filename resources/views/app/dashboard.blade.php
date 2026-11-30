@@ -92,8 +92,19 @@
         background-image: linear-gradient(118deg, #f2f8ec, #e2f0d2 22%, #cfe6b6 46%, #e8f4dc 66%, #dceecb 84%, #f2f8ec);
         background-size: 260% 100%;
         animation: gradSweep 14s ease-in-out infinite alternate;
-        border: 1px solid #cfe0b8; }
+        border: 0; border-radius: 1.35rem; }
     @media (prefers-reduced-motion: reduce) { .dash-hero { animation: none; } }
+    /* The same quiet frame the groups of icons wear (2026-11-30, the owner: "put that as well in the hero
+       container"): a thin border of soft colours drifting slowly, drawn on a masked layer above the card. */
+    .dash-hero::after { content: ''; position: absolute; inset: 0; z-index: 4; border-radius: inherit; padding: 1.5px; pointer-events: none;
+        background: linear-gradient(115deg, #cfe3b8, #f0dc9c, #d6e8cd, #f0dc9c, #cfe3b8); background-size: 250% 250%;
+        animation: dashFrameFlow 22s ease-in-out infinite alternate; opacity: .95;
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+    @keyframes dashFrameFlow { to { background-position: 300% 50%; } }
+    html.dark .dash-hero::after { opacity: .3; }
+    @media (prefers-reduced-motion: reduce) { .dash-hero::after { animation: none; } }
+    html.sm-still .dash-hero::after { animation: none; }
     /* Held until the forecast has answered.
        Only the greeting is held — the card keeps its place in the layout, so
        nothing below it moves when it arrives. It is uncovered either way: a
