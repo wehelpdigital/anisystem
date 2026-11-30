@@ -42,7 +42,8 @@
         animation:rdIn .5s var(--rd-ease) both; }
     @keyframes rdIn { from { opacity:0; transform:translateY(10px); } }
     @media (min-width:1024px) {
-        .rd { margin-left:0; margin-right:0; border-radius:1.25rem; border:1px solid var(--color-gray-200); overflow:hidden; }
+        .rd { margin-left:0; margin-right:0; border-radius:1.25rem; border:1px solid var(--color-gray-200); }
+        .rd-cover { border-radius:calc(1.25rem - 1px) calc(1.25rem - 1px) 0 0; }
         html.dark .rd { border-color:#2b3a1c; }
     }
 
@@ -70,7 +71,9 @@
     html.dark .rd-cat { color:#bfe19a; background:rgb(61 104 35 / .25); border-color:#3f5626; }
     .rd-title { margin-top:.8rem; font-family:var(--font-heading); font-weight:800; letter-spacing:-.015em; line-height:1.16;
         font-size:clamp(1.6rem, 4.6vw, 2.25rem); color:var(--color-gray-900); text-wrap:balance; }
-    .rd-dek { margin-top:.75rem; font-size:clamp(1rem, 2.2vw, 1.12rem); line-height:1.6; color:var(--color-gray-600); text-wrap:pretty; }
+    .rd-dek { margin-top:.85rem; padding-left:.95rem; border-left:3px solid var(--color-brand-200); font-size:clamp(.98rem, 2.2vw, 1.1rem); line-height:1.6;
+        color:var(--color-gray-600); text-wrap:pretty; }
+    html.dark .rd-dek { border-left-color:#3f5626; }
     .rd-meta { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.1rem; margin-top:1.15rem; padding:.9rem 0 1.1rem;
         border-top:1px solid var(--color-gray-100); font-size:.8rem; font-weight:700; color:var(--color-gray-500); }
     html.dark .rd-meta { border-top-color:rgb(255 255 255 / .08); }
@@ -127,10 +130,22 @@
     .rd-body h3 { margin:1.8rem 0 .6rem; font-family:var(--font-heading); font-weight:800; font-size:1.17rem; line-height:1.3; color:var(--color-gray-900);
         scroll-margin-top:calc(var(--app-head, 64px) + 1rem); }
     .rd-body h4 { margin:1.4rem 0 .45rem; font-family:var(--font-heading); font-weight:800; font-size:1.02rem; color:var(--color-gray-900); }
-    .rd-body ul, .rd-body ol { margin:0 0 1.15rem; padding-left:1.35rem; }
-    .rd-body li { margin:.35rem 0; padding-left:.2rem; }
-    .rd-body ul > li::marker { color:var(--color-brand-500, #6b9f3d); font-size:1.1em; }
-    .rd-body ol > li::marker { color:var(--color-brand-700); font-weight:800; }
+    /* Lists (2026-12-01): the app's reset had taken every bullet and every number away, so a list of steps read as
+       loose lines. Drawn again: a small green dot for a list, a numbered round for steps. A list that writes its own
+       numbers ("1. Choose a variety") keeps them and gets no second one (.is-own, set by the script). */
+    .rd-body ul, .rd-body ol { margin:0 0 1.15rem; padding-left:0; list-style:none; }
+    .rd-body li { position:relative; margin:.5rem 0; padding-left:1.55rem; }
+    .rd-body ul > li::before { content:''; position:absolute; left:.3rem; top:.66em; width:.44rem; height:.44rem; border-radius:999px;
+        background:var(--color-brand-500, #6b9f3d); box-shadow:0 0 0 3px var(--color-brand-100); }
+    .rd-body ol { counter-reset:rdOl; }
+    .rd-body ol > li { counter-increment:rdOl; padding-left:2.2rem; }
+    .rd-body ol > li::before { content:counter(rdOl); position:absolute; left:0; top:.17em; width:1.55rem; height:1.55rem; border-radius:999px;
+        display:grid; place-items:center; font-size:.78rem; font-weight:800; line-height:1; color:var(--color-brand-800, #2d5016); background:var(--color-brand-100); }
+    .rd-body ol.is-own > li { padding-left:.15rem; }
+    .rd-body ol.is-own > li::before { display:none; }
+    .rd-body li > ul, .rd-body li > ol { margin:.4rem 0 .2rem; }
+    html.dark .rd-body ul > li::before { box-shadow:0 0 0 3px rgb(107 159 61 / .25); }
+    html.dark .rd-body ol > li::before { color:#cfe6b8; background:rgb(61 104 35 / .35); }
     .rd-body blockquote { position:relative; margin:1.6rem 0; padding:1rem 1.2rem 1rem 3rem; border-radius:1rem; font-size:1.06em; font-style:italic;
         color:var(--color-gray-700); background:var(--color-gray-50); }
     .rd-body blockquote::before { content:'\201C'; position:absolute; left:.8rem; top:.2rem; font-family:Georgia, serif; font-size:3rem; line-height:1;
@@ -244,7 +259,53 @@
     html.dark .rd-talk-n { color:#bfe19a; background:rgb(61 104 35 / .25); }
     .rd-compose { padding:.85rem; border-radius:1.1rem; }
 
+    /* On a narrow phone Share is a round button, so the facts keep to one line. */
+    @media (max-width:479.98px) {
+        .rd-meta .rd-share { width:2.3rem; padding:0; justify-content:center; }
+        .rd-meta .rd-share-l { display:none; }
+    }
+
+    /* ---- the side card: sharing and the way around, on a desk only ---- */
+    .rd-side-card { display:none; }
+    .rd-side-h { font-family:var(--font-heading); font-size:.92rem; font-weight:800; color:var(--color-gray-900); }
+    .rd-side-card p { font-size:.78rem; line-height:1.5; color:var(--color-gray-500); }
+    .rd-side-card .rd-share { margin-left:0; justify-content:center; }
+    .rd-side-card .rd-end-cat { justify-content:center; }
+    .rd-side-all { display:inline-flex; align-items:center; justify-content:center; gap:.35rem; padding:.2rem; font-size:.78rem; font-weight:800;
+        color:var(--color-gray-500); text-decoration:none; transition:color .28s var(--rd-ease); }
+    .rd-side-all:hover { color:var(--color-brand-700); }
+    .rd-side-all svg { width:.9rem; height:.9rem; transition:transform .28s var(--rd-ease); }
+    .rd-side-all:hover svg { transform:translateX(-2px); }
+
+    /* ---- A WIDE SCREEN with no rail beside the page (the Community is closed): the article takes the whole width,
+       a wider cover across its top, the headline over the full sheet, and the words in a reading column with the
+       sections list and the side card standing beside them as you scroll. ---- */
+    @media (min-width:1024px) { .plaza-shell.is-solo { grid-template-columns:minmax(0, 1fr); } }
+    @media (min-width:1100px) {
+        /* A fixed height, not a ratio with a ceiling: the ceiling would narrow the picture and leave a strip beside it. */
+        .is-solo .rd-cover { aspect-ratio:auto; max-height:none; height:clamp(16rem, 30vw, 26rem); }
+        .is-solo .rd-head-in { max-width:none; padding:2.3rem 2.75rem 0; }
+        .is-solo .rd-title { max-width:50rem; font-size:2.55rem; }
+        .is-solo .rd-dek { max-width:46rem; }
+        .is-solo .rd-meta { margin-top:1.4rem; }
+        .is-solo .rd-main { display:grid; grid-template-columns:minmax(0, 1fr) 17rem; column-gap:3.25rem; padding:0 2.75rem; }
+        .is-solo .rd-side { grid-column:2; grid-row:1 / span 2; align-self:start; position:sticky; top:calc(var(--app-head, 64px) + 1.25rem);
+            display:flex; flex-direction:column; gap:.9rem; padding:1.4rem 0 2rem; }
+        .is-solo .rd-body { grid-column:1; grid-row:1; max-width:44rem; margin:0; padding:1.4rem 0 1.8rem; }
+        .is-solo .rd-end { grid-column:1; grid-row:2; max-width:44rem; margin:0; padding:0 0 2.3rem; }
+        .is-solo .rd-toc { max-width:none; margin:0; padding:0; }
+        .is-solo .rd-toc summary { pointer-events:none; }
+        .is-solo .rd-toc-chev { display:none; }
+        .is-solo .rd-toc ol { max-height:calc(100vh - var(--app-head, 64px) - 19rem); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+        .is-solo .rd-side-card { display:flex; flex-direction:column; gap:.55rem; padding:1rem; border-radius:1rem;
+            background:linear-gradient(160deg, var(--color-brand-50), var(--color-white) 70%); border:1px solid var(--color-brand-100); }
+        html.dark .is-solo .rd-side-card { background:rgb(61 104 35 / .12); border-color:#2f4420; }
+        .is-solo #blogComments { max-width:48rem; }
+        .is-solo .rd-next .blog-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
+        .rd-side-all, .rd-side-all svg { transition:none; }
         .rd, .rd-toc details[open] ol, .rd-body .rd-qa[open] > div { animation:none; }
         .rd-cover img { transform:none; transition:opacity .3s ease; }
         .rd-cover:not(:has(img.is-loaded))::before { animation:none; background:rgb(255 255 255 / .25); }
@@ -258,8 +319,10 @@
 @section('content')
 <div class="rd-progress" aria-hidden="true"><i id="rdBar"></i></div>
 
-{{-- Two columns on a wide screen: the article, and the rail (the wall, your chats, the rooms). --}}
-<div class="plaza-shell">
+{{-- Two columns on a wide screen: the article, and the rail (the wall, your chats, the rooms). While the Community is
+     closed there is no rail, and the article takes the whole width (.is-solo). --}}
+@php $rdRail = \App\Support\WorkerContext::canUseCommunity() && \App\Support\Community::open(); @endphp
+<div class="plaza-shell{{ $rdRail ? '' : ' is-solo' }}">
 <div class="plaza-center">
 
 <article class="rd" id="rdArticle">
@@ -286,15 +349,20 @@
                     <span><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3M5 11h14M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>{{ $post->publishedAt->format('F j, Y') }}</span>
                 @endif
                 <span><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>{{ $minutes }} min read</span>
-                <span><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12C3.8 7.9 7.6 5 12 5s8.2 2.9 9.5 7c-1.3 4.1-5.1 7-9.5 7s-8.2-2.9-9.5-7z"/></svg>{{ number_format($post->viewCount) }} {{ \Illuminate\Support\Str::plural('read', $post->viewCount) }}</span>
-                <button type="button" class="rd-share" data-rd-share>
+                {{-- How many have read it, once that says something (a "1 read" under a new article said nothing good). --}}
+                @if ((int) $post->viewCount >= 20)
+                    <span><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12C3.8 7.9 7.6 5 12 5s8.2 2.9 9.5 7c-1.3 4.1-5.1 7-9.5 7s-8.2-2.9-9.5-7z"/></svg>{{ number_format($post->viewCount) }} reads</span>
+                @endif
+                <button type="button" class="rd-share" data-rd-share aria-label="Share this article">
                     <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.7 10.7l6.6-3.4m-6.6 6l6.6 3.4M21 5a3 3 0 11-6 0 3 3 0 016 0zM9 12a3 3 0 11-6 0 3 3 0 016 0zm12 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    Share
+                    <span class="rd-share-l">Share</span>
                 </button>
             </div>
         </div>
     </header>
 
+    <div class="rd-main">
+    <aside class="rd-side">
     {{-- Filled by the script below from the article's own sections (three or more). --}}
     <nav class="rd-toc" id="rdToc" aria-label="In this article" hidden>
         <details class="rd-toc-box">
@@ -306,6 +374,23 @@
             <ol id="rdTocList"></ol>
         </details>
     </nav>
+    {{-- On a desk only: sharing and the way around, standing beside the words. --}}
+    <div class="rd-side-card">
+        <span class="rd-side-h">Share this article</span>
+        <p>{{ $publicUrl ? 'The link opens the same article on anee.io, so a farmer without an account can read it too.' : 'Send it to a farmer who needs it.' }}</p>
+        <button type="button" class="rd-share" data-rd-share>
+            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.7 10.7l6.6-3.4m-6.6 6l6.6 3.4M21 5a3 3 0 11-6 0 3 3 0 016 0zM9 12a3 3 0 11-6 0 3 3 0 016 0zm12 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Share
+        </button>
+        @if ($post->category)
+            <a href="{{ $catUrl }}" class="rd-end-cat">More in {{ $post->category }}</a>
+        @endif
+        <a href="{{ route('community.blog') }}" class="rd-side-all">
+            <svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+            All articles
+        </a>
+    </div>
+    </aside>
 
     {{-- An article is written by staff in a builder, not by a member in a
          comment box, so it goes through the wider list — the one that lets a
@@ -329,10 +414,11 @@
             @endif
         </div>
     </footer>
+    </div>{{-- /.rd-main --}}
 </article>
 
 @if ($next->count())
-    <section aria-labelledby="rdNextH">
+    <section class="rd-next" aria-labelledby="rdNextH">
         <div class="rd-sec-head">
             <h2 id="rdNextH">{{ $post->category ? 'More in ' . $post->category : 'Read next' }}</h2>
             <a href="{{ $catUrl }}">See all</a>
@@ -391,12 +477,12 @@
 </section>
 
 </div>{{-- /plaza-center --}}
-<aside class="plaza-side plaza-side-right">
-    {{-- The rail is the reader's own chats and feed, which belong to their own account. --}}
-    @if (\App\Support\WorkerContext::canUseCommunity() && \App\Support\Community::open())
+@if ($rdRail)
+    <aside class="plaza-side plaza-side-right">
+        {{-- The rail is the reader's own chats and feed, which belong to their own account. --}}
         @include('community.partials.plaza-rail', ['rail' => ['posts', 'chats', 'discussions']])
-    @endif
-</aside>
+    </aside>
+@endif
 </div>{{-- /plaza-shell --}}
 @endsection
 
@@ -453,6 +539,12 @@
             }
             el = next;
         }
+    });
+
+    // A numbered list that writes its own numbers ("1. Choose a variety") keeps them, with no second number drawn.
+    body.querySelectorAll('ol').forEach((ol) => {
+        const items = [...ol.children].filter((li) => li.tagName === 'LI');
+        if (items.length && items.every((li) => /^\s*\d+[.)]\s/.test(li.textContent))) ol.classList.add('is-own');
     });
 
     // A table of three columns or more becomes a card per row on a phone.
