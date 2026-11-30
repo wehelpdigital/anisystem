@@ -124,6 +124,14 @@
         .qa-tile .qa-ico.is-face { padding: 0; overflow: visible; background: #fdf3c4; }
         .qa-tile .qa-ico.is-face img.qa-face { width: 100% !important; height: 100% !important; border-radius: inherit; object-fit: cover; }
         button.qa-tile { font: inherit; }
+        .qa-cd { display: block; animation: qaSpin 5s linear infinite; animation-play-state: paused; filter: drop-shadow(0 3px 4px rgb(15 23 42 / .18)); }
+        .qa-panel.is-grid .qa-tile .qa-ico svg.qa-cd { width: 2.55rem; height: 2.55rem; }
+        @media (max-width: 559.98px) { .qa-panel.is-grid .qa-tile .qa-ico svg.qa-cd { width: 3.1rem; height: 3.1rem; } }
+        .qa-tile .qa-ico.is-cd { background: #f1effb; }
+        html.dark .qa-tile .qa-ico.is-cd { background: #221d33; }
+        .qa-tile.is-playing .qa-cd { animation-play-state: running; }
+        @keyframes qaSpin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .qa-cd { animation: none; } }
         .qa-tile { display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left;
             padding: .7rem .8rem; border-radius: .9rem; cursor: pointer; text-decoration: none;
             background: var(--color-white); border: 1px solid var(--color-gray-200);
@@ -359,6 +367,8 @@
                 ];
                 $qFirst = array_key_first(array_filter($qStage));
                 $qFhLocked = \App\Support\FieldPack::lockedHere();
+                // Shorter names on the tiles (2026-11-30, the owner); the tools keep their full names inside.
+                $qShortName = ['weeds' => 'Weed Helper', 'nutrients' => 'Nutrient Deficiency', 'compat' => 'Spray Compatibility'];
             @endphp
             {{-- Today (2026-11-30, the owner): the day's work, Anee, the farm news and the Technician's Blog, each an
                  icon that opens its window, with a number on the corner for work waiting or news not read yet. The
@@ -391,7 +401,7 @@
                @if ($qWtpLocked) data-tier-lock="{{ $qWtpRung }}" data-lock-say="The When to Plant analysis comes with {{ $qWtpWith }}. Anee reads your town's climate and the El Niño or La Niña outlook to find your safest time to plant." @endif>
                 <span class="qa-ico"><img src="{{ asset('images/appointment.png') }}" alt="" style="width:1.4rem;height:1.4rem;object-fit:contain"></span>
                 <span class="qa-txt {{ $qWtpLocked ? 'tl-dim' : '' }}">
-                    <b>When to Plant Analysis{!! $qMine(0) !!}</b>
+                    <b>When to Plant{!! $qMine(0) !!}</b>
                     <i>Find the best time to plant your crop, based on your location, past weather, climate and the forecast.</i>
                 </span>
                 @if ($qWtpLocked)
@@ -406,7 +416,7 @@
                @if ($qWtpLocked) data-tier-lock="{{ $qWtpRung }}" data-lock-say="The What to Plant analysis comes with {{ $qWtpWith }}. Anee looks at your location, the season's forecast and your soil to suggest the best crop." @endif>
                 <span class="qa-ico"><img src="{{ asset('images/plant.png') }}" alt="" style="width:1.4rem;height:1.4rem;object-fit:contain"></span>
                 <span class="qa-txt {{ $qWtpLocked ? 'tl-dim' : '' }}">
-                    <b>What to Plant Analysis{!! $qMine(1) !!}</b>
+                    <b>What to Plant{!! $qMine(1) !!}</b>
                     <i>Find the best crop to plant in your area, based on climate, the forecast, past weather, season, soil and water supply.</i>
                 </span>
                 @if ($qWtpLocked)
@@ -443,7 +453,7 @@
                @if ($qFhLocked) data-field-pack @endif>
                 <span class="qa-ico"><img src="{{ asset('images/icons/' . $fhIcon . '.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
                 <span class="qa-txt {{ $qFhLocked ? 'tl-dim' : '' }}">
-                    <b>{{ $fhName }}</b>
+                    <b>{{ $qShortName[$fhKey] ?? $fhName }}</b>
                     <i>{{ $fhLead }}.</i>
                 </span>
                 @if ($qFhLocked)
@@ -461,7 +471,7 @@
                @if ($qWtpLocked) data-tier-lock="{{ $qWtpRung }}" data-lock-say="The Crop Protocol Analysis comes with {{ $qWtpWith }}. Anee writes your season stage by stage: which fertilizer and when, the sprays to have ready, the water, and the pests and weeds to watch." @endif>
                 <span class="qa-ico"><img src="{{ asset('images/icons/checklist.png') }}" alt="" style="width:1.4rem;height:1.4rem;object-fit:contain"></span>
                 <span class="qa-txt {{ $qWtpLocked ? 'tl-dim' : '' }}">
-                    <b>Crop Protocol Analysis{!! $qMine(3) !!}</b>
+                    <b>Crop Protocol{!! $qMine(3) !!}</b>
                     <i>Get a recommended protocol for your crop variety, stage by stage, based on your location, weather, soil, climate and water supply.</i>
                 </span>
                 @if ($qWtpLocked)
@@ -547,7 +557,7 @@
            @if ($qSeedcalcLocked) data-tier-lock="{{ $qSeedcalcRung }}" data-lock-say="The Seed Count and Distance Calculator comes with {{ \App\Support\Tier::withPlan($qSeedcalcRung) }}. Buy the right amount of seed for the stand you want." @endif>
             <span class="qa-ico"><img src="{{ asset('images/icons/seed-count.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
             <span class="qa-txt {{ $qSeedcalcLocked ? 'tl-dim' : '' }}">
-                <b>Seed Count and Distance Calculator</b>
+                <b>Seed Spacing Calculator</b>
                 <i>Play with the distance between rows and plants, and see the seeds you need, the plants that will stand and the harvest they can carry. Or start from your seeds and see the spacing.</i>
             </span>
             @if ($qSeedcalcLocked)
@@ -660,7 +670,7 @@
                @if ($qFhLocked) data-field-pack @endif>
                 <span class="qa-ico"><img src="{{ asset('images/icons/' . $fhIcon . '.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
                 <span class="qa-txt {{ $qFhLocked ? 'tl-dim' : '' }}">
-                    <b>{{ $fhName }}</b>
+                    <b>{{ $qShortName[$fhKey] ?? $fhName }}</b>
                     <i>{{ $fhLead }}.</i>
                 </span>
                 @if ($qFhLocked)

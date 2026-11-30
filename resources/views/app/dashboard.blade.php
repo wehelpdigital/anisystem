@@ -1067,16 +1067,21 @@
                 'icon' => '<img src="' . e(asset('images/newspaper.png')) . '" alt="" style="width:1.6rem;height:1.6rem;object-fit:contain">', 'sheet' => 'dashNewsSheet', 'feed' => 'news'];
         }
         if (! empty($latestBlog) && $latestBlog->isNotEmpty()) {
-            $dashTodayTiles[] = ['id' => 'dashBlogBtn', 'name' => "Technician's Blog", 'line' => 'Guides and answers from the anee.io technicians.',
+            $dashTodayTiles[] = ['id' => 'dashBlogBtn', 'name' => 'Blog', 'line' => "Guides and answers from the anee.io technicians, the Technician's Blog.",
                 'icon' => '<img src="' . e(asset('images/blog.png')) . '" alt="" style="width:1.6rem;height:1.6rem;object-fit:contain">', 'sheet' => 'dashBlogSheet', 'feed' => 'blog'];
         }
         $dashHowTile = ['id' => 'dashHowBtn', 'name' => 'How It Works', 'line' => 'See how Anee helps at every step, from the first plan to the last sack.',
             'icon' => '<img src="' . e(asset('images/gardener.png')) . '" alt="" style="width:1.6rem;height:1.6rem;object-fit:contain">', 'press' => 'hwcOpen'];
-        // The album sits with the odds and ends in Misc.
-        $dashMiscTiles = array_merge([$dashHowTile], \App\Support\Region::ph() ? [
-            ['id' => 'dashAlbumBtn', 'name' => 'Bayani ng Lupa', 'line' => 'The anee.io album: seven songs for the heroes of the land. Free to play.',
-                'icon' => '<img src="' . e(asset(\App\Support\BayaniAlbum::COVER) . '-480.webp') . '" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">', 'face' => true, 'sheet' => 'dashAlbumSheet'],
-        ] : []);
+        // The album, Bayani ng Lupa, in Today as a CD called Music Album (2026-11-30, the owner); the CD turns while it plays.
+        if (\App\Support\Region::ph()) {
+            $dashTodayTiles[] = ['id' => 'dashAlbumBtn', 'name' => 'Music Album', 'line' => 'Bayani ng Lupa, the anee.io album: seven songs for the heroes of the land. Free to play.',
+                'icon' => '<svg class="qa-cd" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="qaCdSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset=".28" stop-color="#a5b4fc"/><stop offset=".48" stop-color="#f9a8d4"/><stop offset=".68" stop-color="#86efac"/><stop offset=".86" stop-color="#fcd34d"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient></defs>'
+                    . '<circle cx="24" cy="24" r="21" fill="url(#qaCdSheen)" stroke="#9ca3af" stroke-width="1"/><circle cx="24" cy="24" r="15" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/>'
+                    . '<path d="M10.5 16.5a15 15 0 0 1 8.5-7.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".85"/>'
+                    . '<circle cx="24" cy="24" r="7.5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1"/><circle cx="24" cy="24" r="2.8" fill="#6b7280"/></svg>',
+                'sheet' => 'dashAlbumSheet', 'cd' => true];
+        }
+        $dashMiscTiles = [$dashHowTile];
     @endphp
     @include('partials.global-tools', ['qaToday' => $dashTodayTiles, 'qaMisc' => $dashMiscTiles])
 
@@ -2535,6 +2540,14 @@
     document.getElementById('dashNewsSheet')?.addEventListener('sheet:open', () => read('news'));
     document.getElementById('dashBlogSheet')?.addEventListener('sheet:open', () => read('blog'));
     document.getElementById('dashTipSheet')?.addEventListener('sheet:open', () => read('tip'));
+    // The Music Album's CD turns while the album plays.
+    (() => {
+        const album = document.getElementById('dashAlbum'), tile = document.getElementById('dashAlbumBtn');
+        if (!album || !tile) return;
+        const paint = () => tile.classList.toggle('is-playing', album.classList.contains('is-playing'));
+        new MutationObserver(paint).observe(album, { attributes: true, attributeFilter: ['class'] });
+        paint();
+    })();
 })();
 </script>
 @endpush
