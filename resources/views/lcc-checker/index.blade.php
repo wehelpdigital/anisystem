@@ -28,7 +28,7 @@
      half below the critical panel) is LccCheckerController::decide(). --}}
 @push('head')
 <style>
-    .lc-wrap { max-width: 46rem; margin: 0 auto; padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+    .lc-wrap { max-width: 46rem; margin: 0 auto; padding-bottom: env(safe-area-inset-bottom); }
     .lc-wrap [hidden], .lc-view[hidden], .lc-sheet [hidden] { display: none !important; }
     html.lc-lock, html.lc-lock body { overflow: hidden; }
 

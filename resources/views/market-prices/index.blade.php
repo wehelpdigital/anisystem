@@ -21,7 +21,7 @@
 @push('head')
 <style>
     .mp-wrap { --mp-e: cubic-bezier(.22,1,.36,1); --mp-a: #2a78d6; --mp-f: #eb6834; --mp-up: #2a78d6; --mp-dn: #e34948; --mp-grid: #e1e0d9; --mp-axis: #898781;
-        --mp-ink: #0b0b0b; --mp-ink2: #52514e; --mp-surface: #fcfcfb; max-width: 72rem; margin: 0 auto; padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+        --mp-ink: #0b0b0b; --mp-ink2: #52514e; --mp-surface: #fcfcfb; max-width: 72rem; margin: 0 auto; padding-bottom: env(safe-area-inset-bottom); }
     html.dark .mp-wrap { --mp-a: #3987e5; --mp-f: #d95926; --mp-up: #3987e5; --mp-dn: #e66767; --mp-grid: #2c2c2a; --mp-ink: #f0efec; --mp-ink2: #c3c2b7; --mp-surface: #151b12; }
     .mp-wrap [hidden] { display: none !important; }
 

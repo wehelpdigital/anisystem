@@ -806,8 +806,10 @@
     </main>
 
     {{-- Footer: legal links + breathing room at the bottom of every page.
-         Extra bottom padding on phones clears the fixed tab bar. --}}
-    <footer class="mt-6 md:mt-10 border-t border-gray-100 footer-safe">
+         Extra bottom padding on phones clears the fixed tab bar. No margin of its own above it (2026-12-01, the owner:
+         "remove the spacing on the bottom after the last item"): the page's own bottom padding is the space, the same
+         as at its top. --}}
+    <footer class="border-t border-gray-100 footer-safe">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
             <p class="text-xs text-gray-400">© {{ date('Y') }} anee.io. All rights reserved.</p>
             <nav class="flex flex-wrap items-center justify-center text-xs" style="column-gap:1.75rem;row-gap:.5rem;" aria-label="Legal">

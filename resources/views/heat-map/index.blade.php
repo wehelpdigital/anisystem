@@ -23,7 +23,7 @@
      tilts with the vector map. Numbers: App\Support\HeatForecast; the guide: App\Support\HeatGuide. --}}
 @push('head')
 <style>
-    .hm-wrap { --hm-e: cubic-bezier(.22,1,.36,1); max-width: 72rem; margin: 0 auto; padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+    .hm-wrap { --hm-e: cubic-bezier(.22,1,.36,1); max-width: 72rem; margin: 0 auto; padding-bottom: env(safe-area-inset-bottom); }
     .hm-wrap [hidden] { display: none !important; }
     .hm-in { animation: hmIn .3s ease .1s both; }
     @keyframes hmIn { from { opacity: 0; } }

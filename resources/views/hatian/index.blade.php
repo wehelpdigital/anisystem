@@ -22,7 +22,7 @@
      Every choice is a tag that opens a sheet; nothing turns by itself. --}}
 @push('head')
 <style>
-    .ht-wrap { --ht-e: cubic-bezier(.22,1,.36,1); --ht-m: #1d6fd1; --ht-h: #d9902a; --ht-o: #3d7a23; max-width: 68rem; margin: 0 auto; padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+    .ht-wrap { --ht-e: cubic-bezier(.22,1,.36,1); --ht-m: #1d6fd1; --ht-h: #d9902a; --ht-o: #3d7a23; max-width: 68rem; margin: 0 auto; padding-bottom: env(safe-area-inset-bottom); }
     .ht-wrap [hidden] { display: none !important; }
 
     /* ---- the hero: two piles of sacks and the scale between them ---- */

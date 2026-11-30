@@ -997,9 +997,13 @@
             @endforeach
         </div>
 
-        <div class="mt-6">
-            {{ $schedules->links() }}
-        </div>
+        {{-- Only when there are pages: an empty one left its 1.5rem under the last season (2026-12-01, the owner:
+             "remove the spacing on the bottom after the last item in the schedules page"). --}}
+        @if ($schedules->hasPages())
+            <div class="mt-6">
+                {{ $schedules->links() }}
+            </div>
+        @endif
     @endif
     </div>{{-- /#scheduleResults --}}
 

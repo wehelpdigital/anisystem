@@ -17,7 +17,7 @@
      Every choice is a tag that opens a sheet; nothing turns by itself. --}}
 @push('head')
 <style>
-    .bb-wrap { --bb-e: cubic-bezier(.22,1,.36,1); max-width: 68rem; margin: 0 auto; padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+    .bb-wrap { --bb-e: cubic-bezier(.22,1,.36,1); max-width: 68rem; margin: 0 auto; padding-bottom: env(safe-area-inset-bottom); }
     .bb-wrap [hidden] { display: none !important; }
 
     /* ---- the hero: the sun over a sack, and the two roads ---- */

@@ -15,7 +15,7 @@
      The guides are App\Support\HowToPlant's. --}}
 @push('head')
 <style>
-    .htp { --e: cubic-bezier(.22,1,.36,1); max-width: 62rem; margin: 0 auto; padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+    .htp { --e: cubic-bezier(.22,1,.36,1); max-width: 62rem; margin: 0 auto; padding-bottom: env(safe-area-inset-bottom); }
     .htp [hidden] { display: none !important; }
 
     /* ---- the top: a field being planted, and the crop to pick ---- */

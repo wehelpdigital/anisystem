@@ -7,6 +7,9 @@
 
 @push('head')
 <style>
+    /* The tab not shown is the page's last child, so the one shown kept the gap meant to sit above it, a strip of
+       nothing under the last row (2026-12-01, the owner: "remove the spacing on the bottom after the last item"). */
+    .cr-page > :has(+ .hidden:last-child) { margin-block-end: 0; }
     /* TWO TABS, one page. Links, so the tab is in the URL and survives a
        reload and a pagination link. */
     .acct-tabs { display: flex; gap: .35rem; margin-bottom: 1.1rem;
@@ -91,7 +94,7 @@
     $photoCost = $settings ? (int) ceil($settings->creditsPerImage) : 0;
 @endphp
 
-<div class="max-w-4xl mx-auto space-y-5">
+<div class="max-w-4xl mx-auto space-y-5 cr-page">
 
     {{-- THE BALANCE --}}
     <div class="cr-hero">
