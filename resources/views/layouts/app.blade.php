@@ -284,9 +284,12 @@
                     {{-- Desktop nav --}}
                     {{-- lg, not md: six links plus the logo leave a 768px
                          tablet's page title twelve pixels wide. --}}
+                    {{-- The numbers on the menus (2026-11-30, the owner): the tasks due today and not done yet on
+                         Schedules, and the news and articles this phone has not read on Blog (App\Support\MenuBadges). --}}
+                    @php $__menuDue = auth()->check() ? \App\Support\MenuBadges::tasksDueToday() : 0; @endphp
                     <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold">
                         <a href="{{ route('app.dashboard') }}" class="px-3 py-2 rounded-lg {{ request()->routeIs('app.dashboard') ? 'bg-brand-50 text-brand-700' : 'text-gray-600 hover:bg-gray-100' }}">Dashboard</a>
-                        <a href="{{ route('sm.index') }}" class="px-3 py-2 rounded-lg {{ request()->routeIs('sm.*') ? 'bg-brand-50 text-brand-700' : 'text-gray-600 hover:bg-gray-100' }}">Schedules</a>
+                        <a href="{{ route('sm.index') }}" class="px-3 py-2 rounded-lg {{ request()->routeIs('sm.*') ? 'bg-brand-50 text-brand-700' : 'text-gray-600 hover:bg-gray-100' }}">Schedules @if ($__menuDue)<span class="nav-badge" title="{{ $__menuDue }} {{ $__menuDue === 1 ? 'task' : 'tasks' }} due today">{{ $__menuDue > 99 ? '99+' : $__menuDue }}</span>@endif</a>
                         {{-- Shown inside somebody's farm too (2026-10-15, the
                              owner): there a tap opens the notice that the
                              Community lives in the worker's own account, with
@@ -296,7 +299,7 @@
                         @else
                             {{-- The Community is closed for now (App\Support\Community, 2026-11-24): the Tech Blog it carried
                                  gets its own link, and the Group (Level Up Farmers on Facebook) takes the Community's place. --}}
-                            <a href="{{ route('community.blog') }}" class="px-3 py-2 rounded-lg {{ request()->routeIs('community.blog', 'community.blog.*') ? 'bg-brand-50 text-brand-700' : 'text-gray-600 hover:bg-gray-100' }}">Blog</a>
+                            <a href="{{ route('community.blog') }}" class="px-3 py-2 rounded-lg {{ request()->routeIs('community.blog', 'community.blog.*') ? 'bg-brand-50 text-brand-700' : 'text-gray-600 hover:bg-gray-100' }}">Blog<span class="nav-badge" data-menu-blog hidden></span></a>
                             <a href="{{ route('group.index') }}" class="px-3 py-2 rounded-lg {{ request()->routeIs('group.*') ? 'bg-brand-50 text-brand-700' : 'text-gray-600 hover:bg-gray-100' }}">Group</a>
                         @endif
                         {{-- Tutorials left this row: the How-to-use module is
@@ -836,6 +839,7 @@
         <a href="{{ route('sm.index') }}" data-nav-loader class="tabbar-item {{ request()->routeIs('sm.*') ? 'is-active' : '' }}">
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3v3m8-3v3M4 8h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1zm4 8h2m4 0h2m-8 4h2m4 0h2"/></svg>
             <span>Schedules</span>
+            @if ($__menuDue ?? 0)<span class="tab-badge" aria-label="{{ $__menuDue }} due today">{{ $__menuDue > 99 ? '99+' : $__menuDue }}</span>@endif
         </a>
         {{-- The Technician's Blog has its own seat (2026-10-23, the owner: the Shop leaves
              the bar, Blog takes its place before Community). The Shop is a card on Home
@@ -844,6 +848,7 @@
         <a href="{{ route('community.blog') }}" data-nav-loader class="tabbar-item {{ $__onBlog ? 'is-active' : '' }}">
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h13v13a2 2 0 002 2H6a2 2 0 01-2-2V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 9h3v9a2 2 0 01-2 2M8 9h5M8 13h5M8 17h3"/></svg>
             <span>Blog</span>
+            <span class="tab-badge" data-menu-blog hidden></span>
         </a>
         @if (\App\Support\Community::open())
             <a href="{{ route('community.index') }}" data-nav-loader class="tabbar-item {{ request()->routeIs('community.*') && ! $__onBlog ? 'is-active' : '' }}">
@@ -859,6 +864,52 @@
             </a>
         @endif
     </nav>
+
+    {{-- The menus' numbers: their look, and Blog's count of what this phone has not read (the dashboard's What's New
+         and Technician's Blog icons share the same marks, so reading on either side clears both). --}}
+    <style>
+        .tabbar-item { position: relative; }
+        .tab-badge { position: absolute; top: .2rem; left: calc(50% + .45rem); min-width: 1.1rem; height: 1.1rem; padding: 0 .28rem; border-radius: 999px;
+            display: inline-grid; place-items: center; font-size: .62rem; font-weight: 800; line-height: 1; color: #fff; background: #e11d48;
+            box-shadow: 0 0 0 2px var(--color-white, #fff); animation: menuBadgeIn .45s cubic-bezier(.22,1,.36,1) both;
+            transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .3s ease; }
+        .nav-badge { display: inline-grid; place-items: center; min-width: 1.15rem; height: 1.15rem; margin-left: .35rem; padding: 0 .3rem; border-radius: 999px;
+            vertical-align: .08em; font-size: .66rem; font-weight: 800; line-height: 1; color: #fff; background: #e11d48;
+            animation: menuBadgeIn .45s cubic-bezier(.22,1,.36,1) both; transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .3s ease; }
+        .tab-badge[hidden], .nav-badge[hidden] { display: none; }
+        .tab-badge.is-gone, .nav-badge.is-gone { transform: scale(0); opacity: 0; }
+        html.dark .tab-badge { box-shadow: 0 0 0 2px #0f140c; }
+        @keyframes menuBadgeIn { from { transform: scale(0); opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) { .tab-badge, .nav-badge { animation: none; transition: none; } }
+    </style>
+    @auth
+    <script>
+    (() => {
+        const UID = @json((int) auth()->id());
+        const F = @json(\App\Support\MenuBadges::feedTimes());
+        const key = (k) => 'dashSeen:' + UID + ':' + k;
+        const now = () => Math.floor(Date.now() / 1000);
+        const seen = (k) => { try { return parseInt(localStorage.getItem(key(k)) || '0', 10) || 0; } catch (_) { return 0; } };
+        // The blog's own page has been seen: the news and the articles count as read.
+        if (@json(request()->routeIs('community.blog'))) {
+            try { localStorage.setItem(key('news'), String(now())); localStorage.setItem(key('blog'), String(now())); } catch (_) {}
+        }
+        const count = () => ['news', 'blog'].reduce((n, k) => {
+            const since = seen(k) || now() - 7 * 86400;
+            return n + (F[k] || []).filter((t) => t > since).length;
+        }, 0);
+        const paint = () => {
+            const n = count();
+            document.querySelectorAll('[data-menu-blog]').forEach((b) => {
+                if (n > 0) { b.textContent = n > 9 ? '9+' : String(n); b.classList.remove('is-gone'); b.hidden = false; }
+                else if (!b.hidden) { b.classList.add('is-gone'); setTimeout(() => { b.hidden = true; }, 320); }
+            });
+        };
+        paint();
+        window.addEventListener('anee:feeds-read', paint);
+    })();
+    </script>
+    @endauth
 
     {{-- Navigation veil: the app answers a tap on a place-to-go immediately,
          even when the next page is still being cooked. Opt-in via

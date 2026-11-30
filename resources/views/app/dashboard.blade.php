@@ -989,28 +989,6 @@
                 <a href="{{ route('purchase.plans') }}" class="btn btn-primary btn-sm">Upgrade your plan</a>
             @endif
         </div>
-        {{-- The day in three facts, right under the sentence (2026-11-30, the owner: "move the schedules running,
-             task due today, and your plan below the text ... do not make it 3 column boxes, make it look better"):
-             one row of chips that wraps on a phone. The tasks chip opens the day's work; the plan is not a worker's. --}}
-        @php
-            $dsPlan = $isSuperAdmin ? 'Admin' : ($isActive ? trim(preg_replace('/\s*\(assigned\)\s*$/i', '', (string) $subscription->planName)) : ($isLibre ? config('tiers.libre.name', 'Libre') : 'None'));
-        @endphp
-        <div class="dash-facts">
-            <a href="{{ route('sm.index') }}" class="dash-fact">
-                <span class="dash-fact-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
-                <b>{{ number_format($scheduleCount) }}</b><span>{{ $scheduleCount === 1 ? 'schedule running' : 'schedules running' }}</span>
-            </a>
-            <button type="button" class="dash-fact{{ $dueToday ? ' is-due' : '' }}" data-sheet-open="dashTodaySheet">
-                <span class="dash-fact-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2.5 2.5L16 9"/><rect x="3.5" y="3.5" width="17" height="17" rx="4"/></svg></span>
-                <b>{{ number_format($dueToday) }}</b><span>{{ $dueToday === 1 ? 'task due today' : 'tasks due today' }}</span>
-            </button>
-            @unless (\App\Support\WorkerContext::inWorkerContext())
-                <a href="{{ route('account.subscription') }}" class="dash-fact is-plan">
-                    <span class="dash-fact-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.6l2.5 5.1 5.6.8-4 4 .9 5.6L12 16.5l-5 2.6.9-5.6-4-4 5.6-.8z"/></svg></span>
-                    <b>{{ $dsPlan }}</b><span>plan</span>
-                </a>
-            @endunless
-        </div>
     </div>
 
     {{-- ===================== Two columns from here =====================
@@ -1027,15 +1005,6 @@
     {{-- A running Anee Auto season gone quiet asks the farmer back first (2026-10-28). --}}
     @include('auto.partials.idle-notice')
 
-    {{-- The AI technician's one thing worth knowing today. It sat at the
-         bottom of the schedules page, where a page of seasons is what people
-         scroll past it to reach; here it is read on the way in. --}}
-    @include('sm.partials.tip-of-day', [
-        'tip' => $tip ?? null,
-        'aiHref' => (($canUseAi ?? false) && $latestSchedules->isNotEmpty())
-            ? route('sm.ai', ['id' => $latestSchedules->first()->id, 'from' => 'dashboard'])
-            : null,
-    ])
 
             @if ($openTickets->isNotEmpty())
                 <section class="card">
@@ -1081,6 +1050,11 @@
             ['id' => 'dashAneeBtn', 'name' => $aneeName, 'line' => 'Meet ' . $aneeName . ', your smart farm technician.', 'face' => true,
                 'icon' => '<img class="qa-face" src="' . e($aiSettings->faceUrl()) . '" alt="">', 'sheet' => 'dashAneeSheet'],
         ];
+        // The tip: a number on it until it is opened today.
+        if (! empty($tip)) {
+            array_splice($dashTodayTiles, 1, 0, [['id' => 'dashTipBtn', 'name' => 'Tip of the Day', 'line' => "Anee's one thing worth knowing today, for your crops.",
+                'icon' => '<img src="' . e(asset('images/idea.png')) . '" alt="" style="width:1.6rem;height:1.6rem;object-fit:contain">', 'sheet' => 'dashTipSheet', 'feed' => 'tip']]);
+        }
         if (! \App\Support\WorkerContext::inWorkerContext()) {
             $dashTodayTiles[] = ['id' => 'dashAutoBtn', 'name' => 'Anee Auto', 'line' => 'Anee plans your whole season, and you just follow.', 'face' => true,
                 'icon' => '<img class="qa-face" src="' . e(\App\Support\AneeEmoji::url('salute')) . '" alt="">', 'sheet' => 'dashAutoSheet'];
@@ -1093,13 +1067,13 @@
             $dashTodayTiles[] = ['id' => 'dashBlogBtn', 'name' => "Technician's Blog", 'line' => 'Guides and answers from the anee.io technicians.',
                 'icon' => '<img src="' . e(asset('images/blog.png')) . '" alt="" style="width:1.6rem;height:1.6rem;object-fit:contain">', 'sheet' => 'dashBlogSheet', 'feed' => 'blog'];
         }
-        $dashTodayTiles[] = ['id' => 'dashHowBtn', 'name' => 'How It Works', 'line' => 'See how Anee helps at every step, from the first plan to the last sack.',
-            'icon' => '<img src="' . e(asset('images/idea.png')) . '" alt="" style="width:1.6rem;height:1.6rem;object-fit:contain">', 'press' => 'hwcOpen'];
+        $dashHowTile = ['id' => 'dashHowBtn', 'name' => 'How It Works', 'line' => 'See how Anee helps at every step, from the first plan to the last sack.',
+            'icon' => '<img src="' . e(asset('images/gardener.png')) . '" alt="" style="width:1.6rem;height:1.6rem;object-fit:contain">', 'press' => 'hwcOpen'];
         // The album sits with the odds and ends in Misc.
-        $dashMiscTiles = \App\Support\Region::ph() ? [
+        $dashMiscTiles = array_merge([$dashHowTile], \App\Support\Region::ph() ? [
             ['id' => 'dashAlbumBtn', 'name' => 'Bayani ng Lupa', 'line' => 'The anee.io album: seven songs for the heroes of the land. Free to play.',
                 'icon' => '<img src="' . e(asset(\App\Support\BayaniAlbum::COVER) . '-480.webp') . '" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">', 'face' => true, 'sheet' => 'dashAlbumSheet'],
-        ] : [];
+        ] : []);
     @endphp
     @include('partials.global-tools', ['qaToday' => $dashTodayTiles, 'qaMisc' => $dashMiscTiles])
 
@@ -1109,6 +1083,25 @@
          icon presses it. Anee Auto's card and the album wait in windows their icons open (a .sheet may sit anywhere;
          opening it lifts it to the body). --}}
     <div hidden>@include('app.partials.how-card')</div>
+
+    {{-- The tip of the day, in its window (2026-11-30, the owner: "make the tip of the day icon as well"). --}}
+    @if (! empty($tip))
+        <div class="sheet hidden" id="dashTipSheet" style="--sheet-width:40rem">
+            <div class="sheet-handle"></div>
+            <div class="sheet-header">
+                <h3 class="sheet-title">Tip of the Day</h3>
+                <button type="button" data-sheet-close class="btn-ghost p-2 rounded-full" aria-label="Close">✕</button>
+            </div>
+            <div class="sheet-body">
+                @include('sm.partials.tip-of-day', [
+                    'tip' => $tip ?? null,
+                    'aiHref' => (($canUseAi ?? false) && $latestSchedules->isNotEmpty())
+                        ? route('sm.ai', ['id' => $latestSchedules->first()->id, 'from' => 'dashboard'])
+                        : null,
+                ])
+            </div>
+        </div>
+    @endif
 
     @unless (\App\Support\WorkerContext::inWorkerContext())
         <div class="sheet hidden" id="dashAutoSheet" style="--sheet-width:40rem">
@@ -2511,10 +2504,15 @@
         try { document.getElementById('dashAneeVid')?.pause(); } catch (_) {}
     });
     const UID = @json((int) $user->id);
-    const FEEDS = @json([
-        'news' => collect($newsList ?? [])->map(fn ($p) => optional($p->publishedAt)->timestamp)->filter()->values(),
-        'blog' => collect($latestBlog ?? [])->map(fn ($p) => optional($p->publishedAt)->timestamp)->filter()->values(),
-    ]);
+    @php
+        $dashFeeds = [
+            'news' => collect($newsList ?? [])->map(fn ($p) => optional($p->publishedAt)->timestamp)->filter()->values()->all(),
+            'blog' => collect($latestBlog ?? [])->map(fn ($p) => optional($p->publishedAt)->timestamp)->filter()->values()->all(),
+            // The tip: one a day, so it reads as new until it is opened today.
+            'tip' => [\Illuminate\Support\Carbon::today('Asia/Manila')->timestamp + 1],
+        ];
+    @endphp
+    const FEEDS = @json($dashFeeds);
     const keyOf = (k) => 'dashSeen:' + UID + ':' + k;
     const now = () => Math.floor(Date.now() / 1000);
     document.querySelectorAll('[data-feed-badge]').forEach((b) => {
@@ -2529,9 +2527,11 @@
         try { localStorage.setItem(keyOf(k), String(now())); } catch (_) {}
         const b = document.querySelector('[data-feed-badge="' + k + '"]');
         if (b && !b.hidden) { b.classList.add('is-gone'); setTimeout(() => { b.hidden = true; }, 320); }
+        window.dispatchEvent(new Event('anee:feeds-read'));
     };
     document.getElementById('dashNewsSheet')?.addEventListener('sheet:open', () => read('news'));
     document.getElementById('dashBlogSheet')?.addEventListener('sheet:open', () => read('blog'));
+    document.getElementById('dashTipSheet')?.addEventListener('sheet:open', () => read('tip'));
 })();
 </script>
 @endpush
