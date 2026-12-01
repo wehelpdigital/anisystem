@@ -641,6 +641,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/checkout/{id}/proof', [App\Http\Controllers\CheckoutController::class, 'proof'])->whereNumber('id')->name('checkout.proof');
     Route::post('/checkout/{id}/cancel', [App\Http\Controllers\CheckoutController::class, 'cancel'])->whereNumber('id')->name('checkout.cancel');
     Route::get('/checkout/{id}/status', [App\Http\Controllers\CheckoutController::class, 'status'])->whereNumber('id')->name('checkout.status');
+    // PayPal paid on the spot (2026-12-02): the buttons open PayPal's order, then the approved one is captured.
+    Route::post('/checkout/{id}/paypal/open', [App\Http\Controllers\CheckoutController::class, 'paypalOpen'])->whereNumber('id')->middleware('throttle:20,1')->name('checkout.paypal.open');
+    Route::post('/checkout/{id}/paypal/capture', [App\Http\Controllers\CheckoutController::class, 'paypalCapture'])->whereNumber('id')->middleware('throttle:20,1')->name('checkout.paypal.capture');
     Route::get('/purchase', [App\Http\Controllers\PurchaseController::class, 'plans'])->name('purchase.plans');
     Route::get('/purchase/thank-you/{subscription}', [App\Http\Controllers\PurchaseController::class, 'thankYou'])->name('purchase.thankyou');
     Route::get('/purchase/{planKey}', [App\Http\Controllers\PurchaseController::class, 'payment'])->name('purchase.payment');
@@ -892,6 +895,10 @@ Route::post('/mother-api/orders/{id}/{action}', [App\Http\Controllers\MotherOrde
     ->whereNumber('id')->where('action', 'approve|reject|revoke|recheck')
     ->withoutMiddleware([Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
     ->name('mother.orders.act');
+// After the mother app saves the PayPal settings it asks whether anee.io can open the secret and PayPal accepts it.
+Route::post('/mother-api/paypal/check', [App\Http\Controllers\MotherOrdersController::class, 'paypalCheck'])
+    ->withoutMiddleware([Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
+    ->middleware('throttle:10,1')->name('mother.paypal.check');
 
 // The way back from looking through a client's eyes. Auth only: the signed-in
 // user is the CLIENT right now, and the session key is the credential.

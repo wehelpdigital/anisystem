@@ -87,6 +87,21 @@
     .co-how li { display: flex; gap: .65rem; align-items: flex-start; font-size: .9rem; color: #374151; line-height: 1.5; }
     .co-how li::before { counter-increment: h; content: counter(h); flex: none; width: 1.45rem; height: 1.45rem; border-radius: 999px; display: grid; place-items: center;
         background: #eef6e6; color: #2d5016; font-size: .78rem; font-weight: 900; margin-top: .05rem; }
+    /* PayPal paid on the spot: its buttons, a soft wait while its script loads, a retry if it does not. */
+    .co-pp { position: relative; margin-top: 1rem; min-height: 7.4rem; }
+    .co-pp-wait { display: grid; gap: .7rem; }
+    .co-pp-wait[hidden] { display: none; }
+    .co-pp-wait i { display: block; height: 3rem; border-radius: 999px; background: linear-gradient(100deg, #eef2ea 30%, #f8faf5 50%, #eef2ea 70%); background-size: 220% 100%; animation: coShim 1.2s linear infinite; }
+    @keyframes coShim { from { background-position: 220% 0; } to { background-position: -220% 0; } }
+    .co-pp-fail { display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: 1rem; border-radius: 1rem; text-align: center; font-size: .88rem; color: #7a4b00; background: #fff7e6; border: 1px solid #f6d58e; animation: coIn .26s cubic-bezier(.22,1,.36,1); }
+    .co-pp-fail[hidden] { display: none; }
+    /* PayPal's frames are light pages: in dark mode a frame of another colour scheme gets a white backdrop, so the
+       box says light too and the buttons sit straight on the card. */
+    #coPaypal { color-scheme: light; animation: coIn .3s cubic-bezier(.22,1,.36,1); }
+    html.dark .co-pp-wait i { background: linear-gradient(100deg, #1b2616 30%, #26331f 50%, #1b2616 70%); background-size: 220% 100%; }
+    html.dark .co-pp-fail { background: #241d10; border-color: #5c4a24; color: #f5c77a; }
+    html.dark .co-hint { background: #1b2616; color: #cfe3b9; }
+    @media (prefers-reduced-motion: reduce) { .co-pp-wait i, .co-pp-fail, #coPaypal { animation: none; } }
     /* The proof */
     .co-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; padding: .3rem; border-radius: 1rem; background: #f1f5ec; margin-top: 1rem; }
     .co-seg button { padding: .6rem .3rem; border-radius: .75rem; font-size: .84rem; font-weight: 800; color: #4b5563; transition: background .28s cubic-bezier(.22,1,.36,1), color .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1); }
@@ -179,7 +194,9 @@
     <section class="co-step" data-step="1">
         <div class="card p-5 mt-4">
             <h2 class="co-h">How will you pay?</h2>
-            <p class="co-sub">{{ $isPh ? 'No card payments yet. Pay from any bank or wallet app, then send us the receipt.' : 'Pay by PayPal, then send us the receipt.' }}</p>
+            <p class="co-sub">{{ $paypalOnline
+                ? ($isPh ? 'Pay from any bank or wallet app, or with PayPal or a debit or credit card.' : 'Pay with PayPal or a debit or credit card.')
+                : ($isPh ? 'No card payments yet. Pay from any bank or wallet app, then send us the receipt.' : 'Pay by PayPal, then send us the receipt.') }}</p>
             <div class="co-methods" role="radiogroup" aria-label="How you will pay">
                 @foreach ($methods as $key => $m)
                     <button type="button" class="co-method" role="radio" aria-checked="false" data-method="{{ $key }}" @disabled(! $m['ready'])>
@@ -190,6 +207,10 @@
                             <small>
                                 @if (! $m['ready'])
                                     Not available yet. Please use {{ $isPh ? 'the QR code' : 'another way' }} for now.
+                                @elseif (! empty($m['online']))
+                                    {{-- PayPal paid on the spot (2026-12-02): no receipt, nobody checking by hand. --}}
+                                    Your PayPal account, or a debit or credit card. {{ $isPlan ? 'Your plan starts' : ($isAddon ? 'They open' : 'Your credits land') }} the moment it goes through.
+                                    @if (($fees[$key] ?? 0) > 0) Plus a {{ $money($fees[$key]) }} processing fee. @endif
                                 @elseif ($key === 'gcash')
                                     Scan it with any bank or wallet app.
                                     @if ($aiPlan) Anee checks it in about a minute, so your plan starts right away. @else A person checks it, usually within {{ $pay['reviewHours'] }} hours. @endif
@@ -205,7 +226,7 @@
             </div>
             <div class="co-lines">
                 <div><span>{{ $isPlan ? 'Plan' : ($isAddon ? 'Field helpers, 1 month' : 'Credits') }}</span><span>{{ $money($showPrice) }}</span></div>
-                <div id="coFeeLine" hidden><span>Processing fee</span><span>{{ $money($gcashFee) }}</span></div>
+                <div id="coFeeLine" hidden><span>Processing fee</span><span id="coFeeAmt">{{ $money($gcashFee) }}</span></div>
                 <div class="tot"><span>You pay</span><span id="coTotal">{{ $money($showPrice) }}</span></div>
             </div>
             <div class="co-actions">
@@ -220,10 +241,10 @@
             <h2 class="co-h" id="coPayTitle">Send your payment</h2>
             <div class="co-amount">
                 <p class="n" id="coPayAmount"></p>
-                <button type="button" class="co-copy mt-2" data-copy-from="coPayAmountRaw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>Copy amount</button>
+                <button type="button" class="co-copy mt-2" data-copy-from="coPayAmountRaw" data-manual><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>Copy amount</button>
                 <span id="coPayAmountRaw" hidden></span>
             </div>
-            <div class="co-warn" role="note">
+            <div class="co-warn" role="note" data-manual>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
                 <span><b>Send exactly this amount.</b> Wrong payments are not refunded. Check the amount and the name twice before you send.</span>
             </div>
@@ -266,7 +287,25 @@
                 </ol>
             </div>
 
-            {{-- PayPal --}}
+            {{-- PayPal paid on the spot (2026-12-02): PayPal's own buttons, a PayPal account or a card in PayPal's
+                 window. The money is checked by PaypalCheckout when PayPal hands it over; nothing is typed here. --}}
+            @if ($paypalOnline)
+            <div data-pay="paypal" hidden>
+                <p class="co-sub text-center mt-1">Pay with your PayPal account, or with a debit or credit card. You do not need a PayPal account to pay by card.</p>
+                <div class="co-pp">
+                    <div class="co-pp-wait" id="coPpWait" aria-hidden="true"><i></i><i></i></div>
+                    <div id="coPaypal"></div>
+                    <div class="co-pp-fail" id="coPpFail" hidden>
+                        <span>PayPal did not load. Check your connection, then try again.</span>
+                        <button type="button" class="co-copy" id="coPpRetry">Try again</button>
+                    </div>
+                </div>
+                <div class="co-hint">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V8a4 4 0 018 0v3"/></svg>
+                    <span>You pay in PayPal's own window. Your card number goes to PayPal and never to anee.io. {{ $isPlan ? 'Your plan starts' : ($isAddon ? 'They open' : 'Your credits land') }} as soon as PayPal confirms the payment.</span>
+                </div>
+            </div>
+            @else
             <div data-pay="paypal" hidden>
                 <div class="co-acct">
                     @if (filled($paypal['email'] ?? null))<div class="co-acct-row"><div class="min-w-0"><small>PayPal</small><b>{{ $paypal['email'] }}</b></div>
@@ -278,10 +317,11 @@
                     <li><span>Keep the receipt or the confirmation email. That is what we check.</span></li>
                 </ol>
             </div>
+            @endif
 
-            <p class="co-sub mt-4">Your order number is <b id="coPayNumber"></b>. You can type it as the message.</p>
+            <p class="co-sub mt-4" data-manual>Your order number is <b id="coPayNumber"></b>. You can type it as the message.</p>
             <div class="co-actions">
-                <button type="button" class="btn btn-primary btn-lg" data-go="3">I have sent it</button>
+                <button type="button" class="btn btn-primary btn-lg" data-go="3" data-manual>I have sent it</button>
                 <button type="button" class="btn btn-white" id="coChange">Change how I pay</button>
             </div>
         </div>
@@ -351,7 +391,8 @@
     const IS_ADDON = @json($isAddon);
     const AI_PLAN = @json($aiPlan);
     const PRICE = {{ $showPrice }};
-    const FEE = { gcash: {{ $gcashFee }} };
+    const FEE = @json($fees);
+    const PAYPAL_SDK = @json($paypalSdk);
     const REVIEW_HOURS = {{ (int) $pay['reviewHours'] }};
     const START_URL = @json(route('checkout.start'));
     const LINKS = {
@@ -386,8 +427,9 @@
     function pick(m) {
         method = m;
         $$('.co-method').forEach((b) => { const on = b.dataset.method === m; b.classList.toggle('is-picked', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
-        const fee = FEE[m] || 0;
+        const fee = +FEE[m] || 0;
         $('#coFeeLine').hidden = !fee;
+        $('#coFeeAmt').textContent = money(fee);
         $('#coTotal').textContent = money(PRICE + fee);
         $('#coStart').disabled = false;
     }
@@ -420,7 +462,11 @@
         $('#coPayAmountRaw').textContent = order.total.toFixed(2);
         $$('[data-total-text]').forEach((e) => { e.textContent = order.totalText; });
         $('#coPayNumber').textContent = order.number;
-        $('#coPayTitle').textContent = 'Send ' + order.totalText + ' by ' + order.methodLabel;
+        // Paid on the spot through PayPal: its buttons instead of an account to send to and a receipt to send back.
+        const online = !!order.online;
+        $$('[data-manual]').forEach((e) => { e.hidden = online; });
+        $('#coPayTitle').textContent = online ? 'Pay with PayPal or a card' : 'Send ' + order.totalText + ' by ' + order.methodLabel;
+        if (online) mountPaypal();
         // The proof step speaks the method's language. The QR's receipt may
         // come from any bank or wallet app, so its reference has no one shape.
         const qr = order.method === 'gcash';
@@ -429,6 +475,78 @@
             ? 'A screenshot of the receipt is fastest: Anee checks it in about a minute.'
             : 'A person checks it, usually within ' + REVIEW_HOURS + ' hours.');
     }
+    // ---- 2b. PayPal paid on the spot
+    // PayPal's script is fetched only when this step shows, once. Its buttons open PayPal's order for ours, and on
+    // approval our server takes the money and approves; the page only reports what the server says.
+    let ppScript = null;
+    function loadPaypal() {
+        if (window.paypal?.Buttons) return Promise.resolve(window.paypal);
+        if (ppScript) return ppScript;
+        ppScript = new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = PAYPAL_SDK;
+            s.async = true;
+            s.onload = () => (window.paypal?.Buttons ? resolve(window.paypal) : reject(new Error('PayPal did not load')));
+            s.onerror = () => { ppScript = null; s.remove(); reject(new Error('PayPal did not load')); };
+            document.head.appendChild(s);
+        });
+        return ppScript;
+    }
+    let ppDrawn = false;
+    async function mountPaypal() {
+        const box = $('#coPaypal');
+        if (!box || !PAYPAL_SDK || ppDrawn) return;
+        $('#coPpFail').hidden = true;
+        $('#coPpWait').hidden = false;
+        try {
+            const paypal = await loadPaypal();
+            box.innerHTML = '';
+            await paypal.Buttons({
+                style: { layout: 'vertical', shape: 'pill', color: 'gold', label: 'pay', height: 48 },
+                createOrder: async () => {
+                    try {
+                        const res = await window.api(order.urls.paypalOpen, { method: 'POST' });
+                        return res.data.paypalId;
+                    } catch (e) {
+                        window.toast?.(e.message, 'error');
+                        throw e;
+                    }
+                },
+                onApprove: async (data, actions) => {
+                    window.aneeWait?.show({ title: 'Confirming your payment', lines: ['PayPal is sending the payment…', 'Matching the amount…', IS_PLAN ? 'Turning on your plan…' : 'Adding it to your account…'],
+                        sub: 'This takes a few seconds.', stay: 'Please keep this page open. If you leave, your payment is safe and we finish it for you.' });
+                    try {
+                        const res = await window.api(order.urls.paypalCapture, { method: 'POST', body: { paypalId: data.orderID, funding: data.paymentSource || '' } });
+                        if (res.restart) {
+                            window.aneeWait?.fail?.();
+                            window.toast?.('That card was declined. Try another card or your PayPal account.', 'error');
+                            return actions.restart();
+                        }
+                        order = res.data;
+                        if (window.aneeWait) {
+                            await window.aneeWait.done(order.status === 'approved'
+                                ? { title: 'Payment confirmed', line: IS_PLAN ? 'Your plan is ready.' : 'It is in your account.' }
+                                : { title: 'Payment received', line: 'A person will check it.' });
+                        }
+                        paintOutcome();
+                        show(4);
+                    } catch (e) {
+                        window.aneeWait?.fail?.();
+                        window.toast?.(e.message, 'error');
+                    }
+                },
+                onCancel: () => window.toast?.('You closed PayPal. Nothing was taken. You can try again.', 'info'),
+                onError: () => window.toast?.('PayPal ran into a problem. Nothing was taken. Please try again.', 'error'),
+            }).render(box);
+            ppDrawn = true;
+            $('#coPpWait').hidden = true;
+        } catch (e) {
+            $('#coPpWait').hidden = true;
+            $('#coPpFail').hidden = false;
+        }
+    }
+    $('#coPpRetry')?.addEventListener('click', mountPaypal);
+
     $('#coChange').addEventListener('click', async () => {
         if (order?.status === 'awaiting') {
             try { await window.api(order.urls.cancel, { method: 'POST' }); } catch (e) { /* the next start lets it go anyway */ }
@@ -556,7 +674,7 @@
     function paintOutcome() {
         const o = order;
         const box = $('#coOut');
-        const base = [['Order', o.number], ['For', o.itemName], ['Paid', o.totalText + ' by ' + o.methodLabel]];
+        const base = [['Order', o.number], ['For', o.itemName], ['Paid', o.totalText + ' by ' + (o.online && o.paidWith === 'card' ? 'card, through PayPal' : o.methodLabel)]];
         let html;
         if (o.status === 'approved') {
             const plan = o.kind === 'plan', addon = o.kind === 'addon';
@@ -573,8 +691,8 @@
                 <div class="co-actions"><a class="btn btn-primary btn-lg" href="${plan ? LINKS.farm : LINKS.credits}">${plan ? 'Open my farm' : 'See my credits'}</a></div>`;
         } else if (o.status === 'review') {
             html = `<div class="co-badge wait">${ICON.wait}</div>
-                <h2>We are checking your payment</h2>
-                <p>A person checks it, usually within {{ $pay['reviewHours'] }} hours. We will email and notify you once it is approved. It turns on by itself.</p>
+                <h2>${o.online ? 'PayPal is finishing your payment' : 'We are checking your payment'}</h2>
+                <p>${o.online ? 'PayPal holds some payments for a short check. ' : ''}A person checks it, usually within {{ $pay['reviewHours'] }} hours. We will email and notify you once it is approved. It turns on by itself.</p>
                 ${facts(base.concat([['Sent', o.submittedAt]]))}
                 <div class="co-actions"><a class="btn btn-white btn-lg" href="${o.kind === 'plan' ? LINKS.plans : (o.kind === 'addon' ? LINKS.farm : LINKS.credits)}">Done</a></div>`;
             startPoll();

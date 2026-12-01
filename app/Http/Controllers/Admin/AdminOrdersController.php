@@ -77,7 +77,7 @@ class AdminOrdersController extends Controller
             'effect' => $o->effect,
             'timeline' => array_values(array_filter([
                 ['at' => $this->at($o->created_at), 'say' => 'Order opened, paying by ' . $o->staffMethodLabel()],
-                $o->submittedAt ? ['at' => $this->at($o->submittedAt), 'say' => 'Proof sent (' . ($o->proofKind === 'ref' ? 'reference number' : $o->proofKind) . ')'] : null,
+                $o->submittedAt ? ['at' => $this->at($o->submittedAt), 'say' => $o->proofKind === 'paypal' ? 'Paid through PayPal (capture ' . $o->refNumber . ')' : 'Proof sent (' . ($o->proofKind === 'ref' ? 'reference number' : $o->proofKind) . ')'] : null,
                 $o->aiCheckedAt ? ['at' => $this->at($o->aiCheckedAt), 'say' => 'Anee read the receipt: ' . ($o->aiStatus ?? '')] : null,
                 $o->approvedAt ? ['at' => $this->at($o->approvedAt), 'say' => 'Approved by ' . $this->who($o->decidedBy)] : null,
                 $o->rejectedAt ? ['at' => $this->at($o->rejectedAt), 'say' => 'Rejected by ' . $this->who($o->decidedBy) . ($o->rejectReason ? ': ' . $o->rejectReason : '')] : null,
@@ -175,6 +175,9 @@ class AdminOrdersController extends Controller
     {
         if ($by === 'ai') {
             return 'Anee (automatic)';
+        }
+        if ($by === 'paypal') {
+            return 'PayPal (paid on the spot)';
         }
         if (str_starts_with((string) $by, 'admin:')) {
             $u = User::find((int) substr($by, 6));

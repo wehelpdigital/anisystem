@@ -45,4 +45,26 @@ class MotherOrdersController extends Controller
 
         return response()->json(['success' => true, 'status' => $o->fresh()->status]);
     }
+
+    /**
+     * The mother app just saved the PayPal settings (2026-12-02): can this app open the sealed secret, and does
+     * PayPal accept the account? Asked from here so the answer is the one buyers will meet.
+     */
+    public function paypalCheck(Request $request)
+    {
+        $token = (string) config('mother.media_token');
+        if ($token === '' || ! hash_equals($token, (string) $request->header('X-Anee-Token'))) {
+            return response()->json(['success' => false, 'message' => 'Not allowed.'], 403);
+        }
+        $test =app(\App\Services\PaypalApi::class)->test();
+
+        return response()->json([
+            'success' => true,
+            'ok' => $test['ok'],
+            'mode' => $test['mode'],
+            'enabled' => \App\Support\PaypalPay::settings()['enabled'],
+            'live' => \App\Support\PaypalPay::active(),
+            'message' => $test['message'],
+        ]);
+    }
 }

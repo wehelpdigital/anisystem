@@ -121,24 +121,39 @@ class ManualPay
      * The labels are the buyer's words: the 'gcash' key stays (orders,
      * settings and the mother app read it) but its label never says GCash.
      *
-     * @return array<string, array{label:string, ready:bool}>
+     * PayPal paid on the spot (PaypalPay, 2026-12-02) joins them once the
+     * mother app switches it on: 'online' => true, a PayPal account or a card
+     * in PayPal's own window, approved the moment the money is in. Abroad it
+     * takes the place of the PayPal paid by hand.
+     *
+     * @return array<string, array{label:string, ready:bool, online:bool}>
      */
     public static function methods(): array
     {
+        $online = PaypalPay::active() ? ['label' => 'PayPal or card', 'ready' => true, 'online' => true] : null;
         if (Region::ph()) {
-            return [
-                'gcash' => ['label' => 'QR code', 'ready' => true],
-                'bank' => ['label' => 'Bank transfer', 'ready' => self::bankReady()],
-            ];
+            return array_filter([
+                'gcash' => ['label' => 'QR code', 'ready' => true, 'online' => false],
+                'paypal' => $online,
+                'bank' => ['label' => 'Bank transfer', 'ready' => self::bankReady(), 'online' => false],
+            ]);
+        }
+        if ($online) {
+            return ['paypal' => $online];
         }
         $pp = Region::paypal();
 
-        return ['paypal' => ['label' => 'PayPal', 'ready' => filled($pp['email'] ?? null) || filled($pp['link'] ?? null)]];
+        return ['paypal' => ['label' => 'PayPal', 'ready' => filled($pp['email'] ?? null) || filled($pp['link'] ?? null), 'online' => false]];
     }
 
-    public static function fee(string $method): float
+    /** What a way of paying adds to this price: the QR's fixed fee, or PayPal's (a share and a fixed amount). */
+    public static function fee(string $method, float $price = 0): float
     {
-        return $method === 'gcash' ? (float) self::settings()['gcashFee'] : 0.0;
+        return match (true) {
+            $method === 'gcash' => (float) self::settings()['gcashFee'],
+            $method === 'paypal' && PaypalPay::active() => PaypalPay::fee($price),
+            default => 0.0,
+        };
     }
 
     /**

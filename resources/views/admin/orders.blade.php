@@ -56,7 +56,7 @@
     .od-proof .pdf { display: flex; align-items: center; gap: .7rem; padding: .9rem; }
     .od-verdict { display: block; padding: .7rem .85rem; border-radius: .9rem; font-size: .88rem; line-height: 1.45; }
     .od-verdict.pass { background: #e6f4da; color: #24521a; } .od-verdict.fail { background: #fde8e8; color: #8c1d18; }
-    .od-verdict.unsure, .od-verdict.error { background: #fff4d6; color: #6b4600; } .od-verdict.skipped { background: #f1f5f9; color: #475569; }
+    .od-verdict.unsure, .od-verdict.error { background: #fff4d6; color: #6b4600; } .od-verdict.skipped { background: #f1f5f9; color: #475569; } .od-verdict.paypal { background: #e8f0fe; color: #1e3a8a; }
     .od-checks { margin-top: .5rem; display: grid; gap: .35rem; }
     .od-check { display: flex; gap: .55rem; align-items: flex-start; font-size: .84rem; line-height: 1.4; }
     .od-check i { flex: none; width: 1.25rem; height: 1.25rem; border-radius: 999px; display: grid; place-items: center; font-style: normal; font-size: .72rem; font-weight: 900; margin-top: .05rem; }
@@ -109,7 +109,7 @@
     let q = '';
     let current = null;
     const peso = (o, n) => (o.currency === 'PHP' ? '₱' : '$') + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const aiWord = { pass: 'AI: passed', fail: 'AI: failed', unsure: 'AI: unsure', error: 'AI: could not read', skipped: 'AI: nothing to read' };
+    const aiWord = { pass: 'AI: passed', fail: 'AI: failed', unsure: 'AI: unsure', error: 'AI: could not read', skipped: 'AI: nothing to read', paypal: 'Paid through PayPal' };
 
     const row = (o) => `
         <div class="or-row" data-order="${o.id}">

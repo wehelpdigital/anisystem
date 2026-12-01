@@ -73,7 +73,7 @@ class OrderService
             throw new RuntimeException('Your payment for a plan is still being reviewed. You can buy again once it is decided.');
         }
 
-        $fee = ManualPay::fee($method);
+        $fee = ManualPay::fee($method, (float) $item['price']);
         $total = round($item['price'] + $fee, 2);
 
         return DB::transaction(function () use ($user, $item, $method, $fee, $total) {

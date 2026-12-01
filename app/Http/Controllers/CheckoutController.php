@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\AsOrder;
 use App\Services\OrderService;
+use App\Services\PaypalCheckout;
 use App\Support\ManualPay;
+use App\Support\PaypalPay;
 use App\Support\Region;
 use Illuminate\Http\Request;
 use RuntimeException;
@@ -48,18 +50,56 @@ class CheckoutController extends Controller
             $item = ManualPay::item($order->itemKey) ?? $item;
         }
 
+        $methods = ManualPay::methods();
+        $price = $order ? (float) $order->price : (float) ($item['price'] ?? 0);
+
         return view('checkout.index', [
             'user' => $user,
             'item' => $item,
             'order' => $order,
             'orderJson' => $order ? $this->payload($order) : null,
-            'methods' => ManualPay::methods(),
+            'methods' => $methods,
             'pay' => ManualPay::settings(),
             'qrUrl' => ManualPay::qrUrl(),
             'paypal' => Region::paypal(),
+            // PayPal paid on the spot (2026-12-02): its buttons' script and its fee for this price.
+            'paypalOnline' => ! empty($methods['paypal']['online']),
+            'paypalSdk' => ! empty($methods['paypal']['online']) ? PaypalPay::sdkUrl($order?->currency ?? ($item['currency'] ?? 'PHP')) : null,
+            'fees' => array_map(fn ($k) => ManualPay::fee($k, $price), array_combine(array_keys($methods), array_keys($methods))),
             'isPh' => Region::ph(),
             'current' => $user->planTier(),
         ]);
+    }
+
+    /** The PayPal buttons were pressed: PayPal opens an order for ours, and its id goes back to the buttons. */
+    public function paypalOpen(Request $request, int $id)
+    {
+        $order = AsOrder::where('id', $id)->where('userId', $request->user()->id)->firstOrFail();
+        try {
+            $paypalId = app(PaypalCheckout::class)->open($order);
+        } catch (RuntimeException $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 409);
+        }
+
+        return response()->json(['success' => true, 'data' => ['paypalId' => $paypalId]]);
+    }
+
+    /** The buyer approved it in PayPal's window: take the money and, when PayPal says it is in, approve. */
+    public function paypalCapture(Request $request, int $id)
+    {
+        $order = AsOrder::where('id', $id)->where('userId', $request->user()->id)->firstOrFail();
+        $data = $request->validate([
+            'paypalId' => ['required', 'string', 'max:64'],
+            'funding' => ['nullable', 'string', 'max:20'],
+        ]);
+        @set_time_limit(90);
+        try {
+            $done = app(PaypalCheckout::class)->capture($order, $data['paypalId'], $data['funding'] ?? null);
+        } catch (RuntimeException $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 409);
+        }
+
+        return response()->json(['success' => true, 'restart' => ! empty($done['restart']), 'data' => $this->payload($done['order'])]);
     }
 
     /** The buyer chose how to pay: open the order. */
@@ -176,6 +216,9 @@ class CheckoutController extends Controller
             'credits' => (int) $o->credits,
             'decidedByAi' => $o->decidedBy === 'ai',
             'aiStatus' => $o->aiStatus,
+            // Paid on the spot through PayPal: the buttons, not a receipt. What it was paid with, once it is.
+            'online' => $o->method === 'paypal' && ($o->proofKind === 'paypal' || ($o->status === AsOrder::AWAITING && PaypalPay::active())),
+            'paidWith' => $o->proofKind === 'paypal' ? (((array) $o->aiReport)['paypal']['funding'] ?? null) : null,
             'startsAt' => ! empty($effect['startsAt']) ? \Carbon\Carbon::parse($effect['startsAt'])->format('M j, Y') : null,
             'expiresAt' => ! empty($effect['expiresAt']) ? \Carbon\Carbon::parse($effect['expiresAt'])->format('M j, Y') : null,
             'queued' => (bool) ($effect['queued'] ?? false),
@@ -187,6 +230,8 @@ class CheckoutController extends Controller
                 'cancel' => route('checkout.cancel', ['id' => $o->id]),
                 'status' => route('checkout.status', ['id' => $o->id]),
                 'self' => route('checkout', ['order' => $o->orderNumber]),
+                'paypalOpen' => route('checkout.paypal.open', ['id' => $o->id]),
+                'paypalCapture' => route('checkout.paypal.capture', ['id' => $o->id]),
             ],
         ];
     }
