@@ -134,6 +134,8 @@ class RegisterController extends Controller
         // The pages they read on the way here, now theirs (the admin panel's client sheet shows them).
         \App\Support\VisitorJourney::claim($user, $request, 'email');
         WelcomeController::keep((int) $user->id, $request);
+        // The team hears of every new account (2026-12-01), after this page has answered.
+        \App\Support\SignupAlert::later($user, $request, 'email');
 
         $request->session()->put('signup.email', $user->email);
         // One page view long: the inbox page reports the signup to the ads.

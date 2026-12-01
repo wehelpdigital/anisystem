@@ -34,6 +34,10 @@ return [
     // point the mailer at a group that does not exist.
     'mail_group' => 'AniSystem',
 
+    // Where the "someone new signed up" note goes when the settings shelf has no alerts.signupTo (App\Support\
+    // SignupAlert). Comma separated. Kept out of the repo: the shelf holds the live address.
+    'signup_alert_to' => env('SIGNUP_ALERT_TO', ''),
+
     /*
     | Shared secret for the AI provider key. btc-check writes the key encrypted
     | with this secret and anee.io reads it back, so it must be the identical

@@ -710,6 +710,39 @@ class AniSystemEmailTemplateSeeder extends Seeder
                     ['face' => 'smile', 'eyebrow' => 'Support · {{ticketNumber}}', 'preheader' => '{{adminName}} answered “{{ticketSubject}}”.']
                 ),
             ],
+
+            /* ------------------------------------------------------------
+             | For the team
+             * ---------------------------------------------------------- */
+
+            /* Someone new signed up (2026-12-01, the owner: "send me an email notification ... when someone new
+             * registers to the app"). App\Support\SignupAlert sends it once per new account, from the email form
+             * or Google, to the address on the settings shelf (alerts.signupTo). Every tag is filled and made safe
+             * by the sender. Switch the template off and the notes stop. */
+            'team_new_signup' => [
+                'name' => 'Team — someone new signed up',
+                'subject' => 'New sign up: {{memberName}}, with {{signupWay}}',
+                'tags' => '{{memberName}}, {{memberEmail}}, {{memberPhone}}, {{occupation}}, {{signupWay}}, {{confirmState}}, {{planPicked}}, '
+                    . '{{guidePage}}, {{cameFrom}}, {{firstPage}}, {{beforeSignup}}, {{device}}, {{signedAt}}, {{todayCount}}, {{monthCount}}, '
+                    . '{{membersCount}}, {{clientUrl}}, {{siteName}}',
+                'body' => S::wrap(
+                    '<p>Someone new just signed up for anee.io with {{signupWay}}.</p>'
+                    . S::facts(['Name' => '{{memberName}}', 'Email' => '{{memberEmail}}', 'Mobile' => '{{memberPhone}}',
+                        'Who they are' => '{{occupation}}', 'Email confirmed' => '{{confirmState}}', 'Plan picked' => '{{planPicked}}',
+                        'Signed up' => '{{signedAt}}'])
+                    . S::label('How they found us')
+                    . S::facts(['Came from' => '{{cameFrom}}', 'First page' => '{{firstPage}}', 'Wanted to read' => '{{guidePage}}',
+                        'Before signing up' => '{{beforeSignup}}', 'Device' => '{{device}}'])
+                    . S::stats(['Today' => '{{todayCount}}', 'This month' => '{{monthCount}}', 'Members' => '{{membersCount}}'])
+                    . S::button('Open their client sheet', '{{clientUrl}}', false)
+                    . S::note('Today and This month count every sign up; Members counts confirmed accounts only. '
+                        . 'An email sign up that is still waiting gets up to three reminders to confirm.'),
+                    'Someone new signed up',
+                    ['face' => 'cheer', 'eyebrow' => 'New sign up', 'preheader' => '{{memberName}} signed up with {{signupWay}}, {{signedAt}}.',
+                     'why' => 'You are getting this because this address gets the anee.io team alerts. '
+                        . 'To stop them, switch this template off in the mother app: Mail Settings, Templates.']
+                ),
+            ],
         ];
     }
 

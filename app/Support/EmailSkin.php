@@ -363,6 +363,30 @@ HTML;
         return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 2px;">' . $rows . '</table>';
     }
 
+    /**
+     * A row of numbers, each over its label ("3 today, 41 this month"): for a
+     * team note that counts. Values are HTML (a tag, usually).
+     *
+     * @param  array<string, string>  $items  label => number
+     */
+    public static function stats(array $items): string
+    {
+        $w = (int) floor(100 / max(1, count($items)));
+        $cells = '';
+        $i = 0;
+        foreach ($items as $label => $value) {
+            $cells .= ($i++ ? '<td width="8" style="width:8px;font-size:0;line-height:0;">&nbsp;</td>' : '')
+                . '<td class="ae-panel" width="' . $w . '%" align="center" valign="top" bgcolor="#f3f8ec" '
+                . 'style="width:' . $w . '%;background:#f3f8ec;border:1px solid #d6e6c2;border-radius:14px;padding:14px 6px 12px;">'
+                . '<div class="ae-ink" style="font-size:28px;line-height:1.1;font-weight:800;color:#2B3A1C;">' . $value . '</div>'
+                . '<div class="ae-muted" style="margin-top:5px;font-size:11px;line-height:1.3;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5f6b55;">' . e($label) . '</div>'
+                . '</td>';
+        }
+
+        return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:18px 0;border-collapse:separate;"><tr>'
+            . $cells . '</tr></table>';
+    }
+
     /** A small uppercase label over a section. */
     public static function label(string $text): string
     {
