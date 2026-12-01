@@ -304,7 +304,85 @@
         .is-solo .rd-next .blog-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); }
     }
 
+    /* ---- ON A PHONE (2026-12-02, the owner: "when reading a technician blog item or article can you make it look
+       better for mobile as well"). ---- */
+    /* Each part of a long article says which part it is, above its heading (set by the script with the list). */
+    .rd-body h2[data-part] { padding-top:0; }
+    .rd-body h2[data-part]::before { content:attr(data-part); position:static; display:block; width:fit-content; height:auto; margin-bottom:.55rem;
+        padding:.22rem .6rem; border-radius:999px; font-family:var(--font-sans); font-size:.66rem; font-weight:800; line-height:1.3;
+        letter-spacing:.08em; text-transform:uppercase; color:var(--color-brand-700); background:var(--color-brand-50); border:1px solid var(--color-brand-100); }
+    html.dark .rd-body h2[data-part]::before { color:#bfe19a; background:rgb(61 104 35 / .22); border-color:#3f5626; }
+    /* A news story's source and its link: one quiet card, the newsroom and date beside a calm button, instead of a
+       bold line over a solid green pill nine times down the page. */
+    .rd-body p.rd-src { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem .9rem; margin:1.15rem 0 1.35rem; padding:.75rem .8rem .75rem .95rem;
+        border-radius:1rem; background:var(--color-gray-50); border:1px solid var(--color-gray-100); line-height:1.35; }
+    .rd-body p.rd-src br { display:none; }
+    .rd-body p.rd-src > strong, .rd-body p.rd-src > b { flex:1 1 12rem; min-width:0; display:flex; align-items:center; gap:.5rem;
+        font-size:.82rem; font-weight:700; color:var(--color-gray-600); }
+    .rd-body p.rd-src > strong::before, .rd-body p.rd-src > b::before { content:''; flex:none; width:1.9rem; height:1.9rem; border-radius:.6rem;
+        background:var(--color-brand-600) center / 1rem no-repeat;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h13v13a2 2 0 002 2H6a2 2 0 01-2-2z'/%3E%3Cpath d='M17 9h3v9a2 2 0 01-2 2M8 9h5M8 13h5M8 17h3'/%3E%3C/svg%3E"); }
+    .rd-body p.rd-src .a-btn { margin:0; padding:.55rem 1rem; font-size:.84rem; color:var(--color-brand-700) !important; background:var(--color-white);
+        border:1.5px solid var(--color-brand-200); transition:transform .28s var(--rd-ease), border-color .28s var(--rd-ease); }
+    .rd-body p.rd-src .a-btn:hover { border-color:var(--color-brand-500, #6b9f3d); }
+    html.dark .rd-body p.rd-src { background:rgb(255 255 255 / .03); border-color:rgb(255 255 255 / .07); }
+    html.dark .rd-body p.rd-src > strong, html.dark .rd-body p.rd-src > b { color:#cdd8c0; }
+    html.dark .rd-body p.rd-src .a-btn { color:#bfe19a !important; background:#151b12; border-color:#2f4420; }
+
+    /* The part being read, as a small bar over the tab bar: it names the part and opens the list. A phone and a
+       tablet only; a desk has the list beside the words. */
+    .rd-dock { position:fixed; left:50%; z-index:29; bottom:calc(3.5rem + env(safe-area-inset-bottom, 0px) + .7rem);
+        display:flex; align-items:center; gap:.6rem; width:min(24rem, calc(100% - 2rem)); padding:.45rem .55rem .45rem .45rem; border-radius:999px;
+        text-align:left; color:var(--color-gray-800); background:rgb(255 255 255 / .94); border:1px solid var(--color-gray-200);
+        box-shadow:0 16px 34px -18px rgb(16 24 8 / .55); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+        opacity:0; visibility:hidden; transform:translate(-50%, 1.2rem);
+        transition:opacity .32s var(--rd-ease), transform .38s var(--rd-ease), visibility 0s linear .38s; }
+    .rd-dock.is-on { opacity:1; visibility:visible; transform:translate(-50%, 0); transition:opacity .32s var(--rd-ease), transform .38s var(--rd-ease), visibility 0s; }
+    .rd-dock-ico { flex:none; display:grid; place-items:center; width:2.2rem; height:2.2rem; border-radius:999px; color:#fff; background:var(--color-brand-600); }
+    .rd-dock-ico svg { width:1.05rem; height:1.05rem; }
+    .rd-dock-txt { min-width:0; flex:1 1 auto; display:grid; line-height:1.25; }
+    .rd-dock-txt small { font-size:.62rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--color-brand-700); }
+    .rd-dock-txt b { font-size:.82rem; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .rd-dock-txt b.is-swap { animation:rdSwap .35s var(--rd-ease); }
+    @keyframes rdSwap { from { opacity:0; transform:translateY(4px); } }
+    .rd-dock-up { flex:none; width:1.1rem; height:1.1rem; margin-right:.25rem; color:var(--color-gray-400); }
+    html.dark .rd-dock { color:#e3ecd8; background:rgb(18 26 14 / .94); border-color:#2b3a1c; box-shadow:0 16px 34px -18px rgb(0 0 0 / .8); }
+    html.dark .rd-dock-txt small { color:#bfe19a; }
+    @media (min-width:1024px) { .rd-dock { display:none; } }
+    /* The list in its window: the same numbered rounds as "In this article". */
+    .rd-sheet-list { list-style:none; margin:0; padding:0 0 .5rem; counter-reset:rdToc; }
+    .rd-sheet-list li { counter-increment:rdToc; }
+    .rd-sheet-list a { display:flex; align-items:center; gap:.7rem; padding:.7rem .6rem; border-radius:.85rem; font-size:.92rem; font-weight:700; line-height:1.35;
+        color:var(--color-gray-700); text-decoration:none; transition:background-color .28s var(--rd-ease), color .28s var(--rd-ease); }
+    .rd-sheet-list a::before { content:counter(rdToc); flex:none; display:grid; place-items:center; width:1.7rem; height:1.7rem; border-radius:999px;
+        font-size:.74rem; font-weight:800; color:var(--color-brand-700); background:var(--color-brand-100); transition:background-color .28s var(--rd-ease), color .28s var(--rd-ease); }
+    .rd-sheet-list a.is-here { color:var(--color-brand-800); background:var(--color-brand-50); }
+    .rd-sheet-list a.is-here::before { color:#fff; background:var(--color-brand-600); }
+    html.dark .rd-sheet-list a { color:#cdd8c0; }
+    html.dark .rd-sheet-list a.is-here { color:#e3ecd8; background:rgb(61 104 35 / .22); }
+
+    @media (max-width:639.98px) {
+        /* The cover a little taller, and the head a sheet that rises over its foot. */
+        .rd-cover { aspect-ratio:16/10; }
+        .rd-cover + .rd-head-in { position:relative; margin-top:-1.4rem; padding-top:1.3rem; border-radius:1.5rem 1.5rem 0 0; background:var(--color-white); }
+        .rd-title { font-size:1.62rem; line-height:1.18; }
+        .rd-dek { font-size:1rem; }
+        .rd-body { font-size:1.03rem; line-height:1.72; }
+        .rd-body h2 { margin-top:2.6rem; }
+        .rd-body h3 { font-size:1.12rem; }
+        .rd-body .a-note { padding:.95rem 1rem .95rem 1.15rem; }
+        /* The source card: the newsroom on its line, the button the width of the card under it. */
+        .rd-body p.rd-src { padding:.8rem; }
+        .rd-body p.rd-src .a-btn { flex:1 1 100%; justify-content:center; min-height:2.6rem; }
+        /* The end: "More in" and Share, each the width of the page, so neither is a stray pill. */
+        .rd-end-in > .rd-end-cat, .rd-end-in > .rd-share { flex:1 1 100%; justify-content:center; min-height:2.75rem; }
+        .rd-end-note { text-align:center; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
+        .rd-dock, .rd-dock.is-on { transition:none; }
+        .rd-dock-txt b.is-swap { animation:none; }
+        .rd-body p.rd-src .a-btn, .rd-sheet-list a, .rd-sheet-list a::before { transition:none; }
         .rd-side-all, .rd-side-all svg { transition:none; }
         .rd, .rd-toc details[open] ol, .rd-body .rd-qa[open] > div { animation:none; }
         .rd-cover img { transform:none; transition:opacity .3s ease; }
@@ -318,6 +396,22 @@
 
 @section('content')
 <div class="rd-progress" aria-hidden="true"><i id="rdBar"></i></div>
+
+{{-- The part being read, over the tab bar on a phone: it names the part and opens the list of parts. Filled and
+     shown by the script when the article has three parts or more. --}}
+<button type="button" class="rd-dock" id="rdDock" data-sheet-open="rdTocSheet" aria-label="Parts of this article" hidden>
+    <span class="rd-dock-ico" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+    <span class="rd-dock-txt"><small id="rdDockN">In this article</small><b id="rdDockT"></b></span>
+    <svg class="rd-dock-up" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
+</button>
+<div class="sheet hidden" id="rdTocSheet" style="--sheet-width:32rem">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+        <h3 class="sheet-title">In this article</h3>
+        <button type="button" data-sheet-close class="btn-ghost p-2 rounded-full" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-body"><ol class="rd-sheet-list" id="rdSheetList"></ol></div>
+</div>
 
 {{-- Two columns on a wide screen: the article, and the rail (the wall, your chats, the rooms). While the Community is
      closed there is no rail, and the article takes the whole width (.is-solo). --}}
@@ -502,13 +596,20 @@
     // How far through the article: a thin bar under the app bar.
     const bar = document.getElementById('rdBar');
     let ticking = false;
+    let onScroll = null;   // the parts list hangs its own work here
     const paintBar = () => {
         ticking = false;
         const r = article.getBoundingClientRect();
         const total = r.height - window.innerHeight * 0.6;
         const done = Math.min(1, Math.max(0, -r.top / Math.max(1, total)));
         if (bar) bar.style.transform = 'scaleX(' + done.toFixed(4) + ')';
+        if (onScroll) onScroll();
     };
+
+    // A news story's source line and its "Read the full report" button become one quiet card (2026-12-02).
+    body.querySelectorAll('p').forEach((p) => {
+        if (p.querySelector(':scope > a.a-btn.a-out') && p.querySelector(':scope > strong:first-child, :scope > b:first-child')) p.classList.add('rd-src');
+    });
     window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paintBar); } }, { passive: true });
     window.addEventListener('resize', paintBar);
     paintBar();
@@ -584,18 +685,56 @@
         toc.hidden = false;
         // Open on a desk, folded on a phone (the words come first there).
         if (window.matchMedia('(min-width: 1024px)').matches) toc.querySelector('details').open = true;
-        // The part being read is marked in the list.
-        if ('IntersectionObserver' in window) {
-            const links = [...list.querySelectorAll('a')];
-            const io = new IntersectionObserver((entries) => {
-                entries.forEach((en) => {
-                    if (!en.isIntersecting) return;
-                    const i = heads.indexOf(en.target);
-                    links.forEach((l, j) => l.classList.toggle('is-here', j === i));
-                });
-            }, { rootMargin: '-15% 0px -70% 0px' });
-            heads.forEach((h) => io.observe(h));
-        }
+
+        // Each part says which part it is, over its heading.
+        heads.forEach((h, i) => { h.dataset.part = 'Part ' + (i + 1) + ' of ' + heads.length; });
+
+        // The same list in a window, for the bar over the tab bar on a phone. A tap closes the window, then glides.
+        const sheetList = document.getElementById('rdSheetList');
+        heads.forEach((h) => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#' + h.id;
+            a.textContent = h.textContent.trim();
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.closeSheet?.('rdTocSheet');
+                setTimeout(() => {
+                    h.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+                    try { history.replaceState(null, '', '#' + h.id); } catch (_) {}
+                }, 280);
+            });
+            li.appendChild(a);
+            sheetList.appendChild(li);
+        });
+
+        // The part being read: the last heading above a third of the screen. Marked in both lists and named on the
+        // bar, which shows once the list at the top has gone by and hides again where the article ends.
+        const links = [...list.querySelectorAll('a')];
+        const sheetLinks = [...sheetList.querySelectorAll('a')];
+        const dock = document.getElementById('rdDock');
+        const dockN = document.getElementById('rdDockN');
+        const dockT = document.getElementById('rdDockT');
+        const end = article.querySelector('.rd-end');
+        dock.hidden = false;
+        let cur = -2;
+        onScroll = () => {
+            const line = window.innerHeight * 0.33;
+            let i = -1;
+            heads.forEach((h, j) => { if (h.getBoundingClientRect().top < line) i = j; });
+            if (i !== cur) {
+                cur = i;
+                links.forEach((l, j) => l.classList.toggle('is-here', j === i));
+                sheetLinks.forEach((l, j) => l.classList.toggle('is-here', j === i));
+                dockN.textContent = i < 0 ? 'In this article' : 'Part ' + (i + 1) + ' of ' + heads.length;
+                dockT.textContent = i < 0 ? heads.length + ' parts' : heads[i].textContent.trim();
+                dockT.classList.remove('is-swap'); void dockT.offsetWidth; dockT.classList.add('is-swap');
+            }
+            const past = toc.getBoundingClientRect().bottom < 0;
+            const atEnd = end ? end.getBoundingClientRect().top < window.innerHeight * 0.92 : false;
+            dock.classList.toggle('is-on', past && !atEnd);
+        };
+        paintBar();
     }
 
     // Share: the phone's own share sheet, else the link copied.
