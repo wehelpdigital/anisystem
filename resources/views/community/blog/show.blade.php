@@ -152,9 +152,17 @@
         font-style:normal; color:var(--color-brand-400, #86b556); }
     .rd-body blockquote cite { display:block; margin-top:.5rem; font-size:.84rem; font-style:normal; font-weight:700; color:var(--color-gray-500); }
     html.dark .rd-body blockquote { background:rgb(255 255 255 / .04); }
-    .rd-body hr { border:0; height:auto; margin:2rem 0; text-align:center; }
-    .rd-body hr::after { content:'\2022  \2022  \2022'; white-space:pre; letter-spacing:.4em; color:var(--color-gray-300); font-size:1rem; }
-    .rd-body .a-fig { margin:1.6rem 0; }
+    /* Between two stories: one hairline with the same room above and below it (2026-12-02, the owner: "the spacing
+       and the dividers are weird"). The three floating dots are gone, and none is drawn where a part starts. */
+    .rd-body hr { border:0; height:1px; margin:2rem 0; background:var(--color-gray-200); }
+    html.dark .rd-body hr { background:rgb(255 255 255 / .09); }
+    .rd-body hr + h3, .rd-body hr + h2, .rd-body hr + p { margin-top:0; }
+    /* A heading straight after another sits close under it; a picture straight after a title too. */
+    .rd-body h2 + h3 { margin-top:1.1rem; }
+    .rd-body h3 + .a-fig, .rd-body h2 + .a-fig { margin-top:.85rem; }
+    .rd-body > :first-child { margin-top:0; }
+    .rd-body > :last-child { margin-bottom:0; }
+    .rd-body .a-fig { margin:1.3rem 0; }
     .rd-body .a-fig img, .rd-body > img { width:100%; height:auto; display:block; border-radius:1rem; box-shadow:0 14px 30px -22px rgb(0 0 0 / .6); }
     .rd-body .a-cap { margin-top:.5rem; text-align:center; font-size:.82rem; line-height:1.45; color:var(--color-gray-500); }
     .rd-body .a-gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(9rem, 1fr)); gap:.5rem; margin:1.4rem 0; }
@@ -163,7 +171,7 @@
     .rd-body .a-embed iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 
     /* A note the writer wants read: a card with an accent down its side. */
-    .rd-body .a-note { position:relative; margin:1.5rem 0; padding:1rem 1.1rem 1rem 1.25rem; border-radius:1rem; font-size:.97em; line-height:1.65;
+    .rd-body .a-note { position:relative; margin:1.3rem 0; padding:1rem 1.1rem 1rem 1.25rem; border-radius:1rem; font-size:.97em; line-height:1.65;
         background:var(--color-brand-50); border:1px solid var(--color-brand-100); }
     .rd-body .a-note::before { content:''; position:absolute; left:0; top:.9rem; bottom:.9rem; width:4px; border-radius:0 4px 4px 0; background:var(--color-brand-500, #6b9f3d); }
     .rd-body .a-note > b:first-child { display:block; margin-bottom:.3rem; font-family:var(--font-heading); font-size:1.02em; color:var(--color-gray-900); }
@@ -314,7 +322,7 @@
     html.dark .rd-body h2[data-part]::before { color:#bfe19a; background:rgb(61 104 35 / .22); border-color:#3f5626; }
     /* A news story's source and its link: one quiet card, the newsroom and date beside a calm button, instead of a
        bold line over a solid green pill nine times down the page. */
-    .rd-body p.rd-src { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem .9rem; margin:1.15rem 0 1.35rem; padding:.75rem .8rem .75rem .95rem;
+    .rd-body p.rd-src { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem .9rem; margin:1rem 0 1.3rem; padding:.75rem .8rem .75rem .95rem;
         border-radius:1rem; background:var(--color-gray-50); border:1px solid var(--color-gray-100); line-height:1.35; }
     .rd-body p.rd-src br { display:none; }
     .rd-body p.rd-src > strong, .rd-body p.rd-src > b { flex:1 1 12rem; min-width:0; display:flex; align-items:center; gap:.5rem;
@@ -328,6 +336,19 @@
     html.dark .rd-body p.rd-src { background:rgb(255 255 255 / .03); border-color:rgb(255 255 255 / .07); }
     html.dark .rd-body p.rd-src > strong, html.dark .rd-body p.rd-src > b { color:#cdd8c0; }
     html.dark .rd-body p.rd-src .a-btn { color:#bfe19a !important; background:#151b12; border-color:#2f4420; }
+    /* The sources at the foot: under a line, smaller and grey, numbered in small grey rounds. */
+    .rd-body p.rd-sources-h { margin:2.2rem 0 .6rem; padding-top:1.6rem; border-top:1px solid var(--color-gray-200);
+        font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; }
+    .rd-body p.rd-sources-h b, .rd-body p.rd-sources-h strong { color:var(--color-gray-500); font-weight:800; }
+    .rd-body .rd-sources { font-size:.82rem; line-height:1.5; }
+    .rd-body .rd-sources > li { margin:.4rem 0; padding-left:1.75rem; }
+    .rd-body ol.rd-sources > li::before { top:.08em; width:1.25rem; height:1.25rem; font-size:.64rem; color:var(--color-gray-500); background:var(--color-gray-100); }
+    .rd-body .rd-sources a:not(.a-btn) { color:var(--color-gray-600); font-weight:600; text-decoration-color:var(--color-gray-300); text-decoration-thickness:1px; }
+    .rd-body .rd-sources a:not(.a-btn):hover { color:var(--color-brand-700); text-decoration-color:var(--color-brand-400, #86b556); }
+    html.dark .rd-body p.rd-sources-h { border-top-color:rgb(255 255 255 / .09); }
+    html.dark .rd-body p.rd-sources-h b, html.dark .rd-body p.rd-sources-h strong { color:#93a684; }
+    html.dark .rd-body ol.rd-sources > li::before { color:#a8bd93; background:rgb(255 255 255 / .06); }
+    html.dark .rd-body .rd-sources a:not(.a-btn) { color:#b7c9a3; text-decoration-color:rgb(255 255 255 / .2); }
 
     /* The part being read, as a small bar over the tab bar: it names the part and opens the list. A phone and a
        tablet only; a desk has the list beside the words. */
@@ -610,9 +631,31 @@
     body.querySelectorAll('p').forEach((p) => {
         if (p.querySelector(':scope > a.a-btn.a-out') && p.querySelector(':scope > strong:first-child, :scope > b:first-child')) p.classList.add('rd-src');
     });
+    // One divider between stories, none where a new part starts (its heading starts it) or at the very end.
+    body.querySelectorAll('hr').forEach((hr) => {
+        const n = hr.nextElementSibling;
+        if (!n || n.tagName === 'H2' || n.tagName === 'HR') hr.remove();
+    });
+    // The sources at the foot: a quiet, smaller list under a line, not twelve green numbered rounds.
+    body.querySelectorAll('p').forEach((p) => {
+        const b = p.firstElementChild;
+        if (!b || p.children.length !== 1 || !/^(B|STRONG)$/.test(b.tagName) || p.textContent.trim() !== b.textContent.trim()) return;
+        if (!/^(sources?|mga pinagkunan|pinagkunan|references?)$/i.test(b.textContent.trim())) return;
+        const list = p.nextElementSibling;
+        if (!list || !/^(OL|UL)$/.test(list.tagName)) return;
+        p.classList.add('rd-sources-h');
+        list.classList.add('rd-sources');
+    });
     window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paintBar); } }, { passive: true });
     window.addEventListener('resize', paintBar);
     paintBar();
+
+    // A line that is only a bold label ("Sources", "Read next") starts the closing matter, not an answer.
+    const isLabel = (el) => el.tagName === 'P' && el.children.length === 1 && /^(B|STRONG)$/.test(el.firstElementChild.tagName)
+        && el.textContent.trim() === el.firstElementChild.textContent.trim();
+    // Where an answer stops: the next heading, a divider, a note (the "Read next" box) or a label line. The last
+    // question used to swallow the article's "Read next" box and its sources (2026-12-02).
+    const endsAnswer = (el) => /^H[234]$/.test(el.tagName) || el.tagName === 'HR' || el.classList.contains('a-note') || isLabel(el);
 
     // Questions under a questions section open on a tap: each h4 and the words after it.
     body.querySelectorAll('h2').forEach((h2) => {
@@ -628,7 +671,7 @@
                 sum.appendChild(document.createElement('i'));
                 const ans = document.createElement('div');
                 let a = el.nextElementSibling;
-                while (a && !/^H[234]$/.test(a.tagName)) {
+                while (a && !endsAnswer(a)) {
                     const n = a.nextElementSibling;
                     ans.appendChild(a);
                     a = n;
