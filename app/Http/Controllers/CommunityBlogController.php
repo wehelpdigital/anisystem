@@ -80,6 +80,8 @@ class CommunityBlogController extends Controller
                 'count' => $posts->count(),
                 'total' => $posts->total(),
                 'hasMore' => $posts->hasMorePages(),
+                // The list grows as the reader scrolls (2026-12-02): the page to ask for next, or null at the end.
+                'nextPage' => $posts->hasMorePages() ? $posts->currentPage() + 1 : null,
                 'q' => $q,
                 'cat' => $cat,
             ]]);

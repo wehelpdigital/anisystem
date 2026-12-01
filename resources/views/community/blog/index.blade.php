@@ -132,6 +132,42 @@
     .blog-grid.is-fresh > .blog-card:nth-child(5) { animation-delay:.16s; }
     .blog-grid.is-fresh > .blog-card:nth-child(n+6) { animation-delay:.2s; }
     @keyframes blogRise { from { opacity:0; transform:translateY(10px); } }
+    /* Cards that arrive while scrolling rise one after another (the delay is set on each by the script). */
+    .blog-grid > .blog-card.is-new { animation:blogRise .45s cubic-bezier(.22,1,.36,1) backwards; }
+
+    /* The strip under the cards: empty while waiting, a spinner, a retry, or the end. */
+    .blog-more { display:flex; justify-content:center; min-height:1px; margin-top:1.25rem; text-align:center; }
+    .blog-more[data-state="none"], .blog-more[data-state="idle"] { margin-top:0; }
+    .blog-more > * { display:none; }
+    .blog-more[data-state="loading"] .blog-more-load,
+    .blog-more[data-state="error"] .blog-more-retry,
+    .blog-more[data-state="end"] .blog-more-end { display:inline-flex; animation:blogMoreIn .35s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes blogMoreIn { from { opacity:0; transform:translateY(6px); } }
+    .blog-more-load { align-items:center; gap:.6rem; padding:.55rem 1rem; border-radius:999px; font-size:.8rem; font-weight:700;
+        color:var(--color-gray-500); background:var(--color-white); border:1px solid var(--color-gray-200); }
+    .blog-more-spin { width:1.05rem; height:1.05rem; border-radius:999px; border:2.4px solid var(--color-brand-100);
+        border-top-color:var(--color-brand-600); animation:blogSpin .8s linear infinite; }
+    @keyframes blogSpin { to { transform:rotate(360deg); } }
+    .blog-more-retry { align-items:center; min-height:2.5rem; padding:.5rem 1.1rem; border-radius:999px; font-size:.82rem; font-weight:800; cursor:pointer;
+        color:#b45309; background:#fff8ec; border:1px solid #f3dcae; transition:transform .28s cubic-bezier(.22,1,.36,1); }
+    .blog-more-retry:active { transform:scale(.97); }
+    .blog-more-end { flex-direction:column; align-items:center; gap:.6rem; font-size:.8rem; font-weight:600; color:var(--color-gray-500); }
+    .blog-more-top { display:inline-flex; align-items:center; gap:.4rem; min-height:2.4rem; padding:.45rem 1rem; border-radius:999px; font-size:.8rem; font-weight:800;
+        cursor:pointer; color:var(--color-brand-700); background:var(--color-brand-50); border:1px solid var(--color-brand-100);
+        transition:background-color .28s cubic-bezier(.22,1,.36,1), transform .28s cubic-bezier(.22,1,.36,1); }
+    .blog-more-top:hover { background:var(--color-brand-100); }
+    .blog-more-top:active { transform:scale(.97); }
+    .blog-more-top svg { width:.95rem; height:.95rem; }
+    html.dark .blog-more-load { color:#a8bd93; background:#151b12; border-color:#2b3a1c; }
+    html.dark .blog-more-spin { border-color:#2f4420; border-top-color:#86b556; }
+    html.dark .blog-more-retry { color:#f5c77a; background:#241d10; border-color:#5c4a24; }
+    html.dark .blog-more-end { color:#93a684; }
+    html.dark .blog-more-top { color:#bfe19a; background:rgb(61 104 35 / .25); border-color:#3f5626; }
+    @media (prefers-reduced-motion: reduce) {
+        .blog-grid > .blog-card.is-new, .blog-more > * { animation:none !important; }
+        .blog-more-spin { animation-duration:2.4s; }
+        .blog-more-retry, .blog-more-top { transition:none; }
+    }
     @media (prefers-reduced-motion: reduce) {
         .blog-hero, .blog-hero::after, .blog-bar { animation:none; }
         .blog-cat, .blog-cat small, .blog-grid, .blog-find, .blog-cats, .blog-cats-more, .blog-cats-more svg { transition:none; }
@@ -149,7 +185,7 @@
     if (!grid || !findEl) return;
     const note = document.getElementById('blogFindNote');
     const none = document.getElementById('blogNone');
-    const pager = document.getElementById('blogPager');
+    const moreEl = document.getElementById('blogMore');
     const chip = document.getElementById('blogFilterChip');
     const cats = document.getElementById('blogCats');
     const hint = document.getElementById('blogBarHint');
@@ -157,6 +193,23 @@
     let query = findEl.value.trim();
     let cat = cats?.querySelector('.blog-cat.is-on')?.dataset.cat || '';
     let asked = 0;
+    // The list grows as the reader scrolls: the next page to ask for (null at the end), and how many came so far.
+    let nextPage = parseInt(moreEl?.dataset.next || '', 10) || null;
+    let pagesIn = 1;
+    let busy = false;
+    let total = @json($posts->total());
+    const rowsUrl = (page) => URL_BASE + '?rows=1' + (page > 1 ? '&page=' + page : '')
+        + (query ? '&q=' + encodeURIComponent(query) : '') + (cat ? '&cat=' + encodeURIComponent(cat) : '');
+    function setMore(state) {
+        if (!moreEl) return;
+        if (state === 'end') {
+            const end = document.getElementById('blogMoreEnd');
+            if (end) end.textContent = query || cat
+                ? 'That is all ' + total + ' ' + (total === 1 ? 'article' : 'articles') + ' here.'
+                : 'That is every article, all ' + total + ' of them.';
+        }
+        moreEl.dataset.state = state;
+    }
 
     function say(count, total) {
         if (note) {
@@ -188,7 +241,7 @@
         } catch (_) { /* an address bar that will not be written is not a failure */ }
         grid.classList.add('is-loading');
         try {
-            const res = await fetch(URL_BASE + '?rows=1' + (query ? '&q=' + encodeURIComponent(query) : '') + (cat ? '&cat=' + encodeURIComponent(cat) : ''), {
+            const res = await fetch(rowsUrl(1), {
                 headers: { Accept: 'application/json' }, credentials: 'same-origin',
             });
             if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -201,15 +254,92 @@
             window.blogCovers?.();   // the fresh cards bring fresh sliders
             const count = grid.children.length;
             if (none) none.hidden = count > 0;
-            // The pages of this answer, not of the one before it.
-            if (pager) { pager.innerHTML = d.pager || ''; pager.hidden = !d.pager; }
-            if (hint) hint.textContent = (d.total || 0) + ' ' + ((d.total || 0) === 1 ? 'article' : 'articles');
-            say(count, d.total || 0);
+            // The scroll starts over with this answer: its own next page, its own end.
+            total = d.total || 0;
+            nextPage = d.nextPage || null;
+            pagesIn = 1;
+            setMore(nextPage ? 'idle' : 'none');
+            if (hint) hint.textContent = total + ' ' + (total === 1 ? 'article' : 'articles');
+            say(count, total);
         } catch (_) {
             window.toast?.('Could not load the articles just now.', 'error');
         } finally {
-            if (mine === asked) grid.classList.remove('is-loading');
+            if (mine === asked) { grid.classList.remove('is-loading'); requestAnimationFrame(nearEnd); }
         }
+    }
+
+    // The next twelve, added under the ones already there. A search or a topic tapped meanwhile wins: what this
+    // brings back is dropped if the list has been asked for again since.
+    function loadMore() {
+        if (busy) return busy;            // one at a time; a second ask waits on the first
+        if (!nextPage || !moreEl) return Promise.resolve();
+        busy = bringMore().finally(() => { busy = false; requestAnimationFrame(nearEnd); });
+        return busy;
+    }
+    async function bringMore() {
+        const mine = asked;
+        setMore('loading');
+        try {
+            const res = await fetch(rowsUrl(nextPage), { headers: { Accept: 'application/json' }, credentials: 'same-origin' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const d = (await res.json()).data || {};
+            if (mine !== asked) return;
+            const tpl = document.createElement('template');
+            tpl.innerHTML = d.html || '';
+            const cards = [...tpl.content.children];
+            cards.forEach((c, i) => { c.classList.add('is-new'); c.style.animationDelay = (Math.min(i, 6) * 0.05) + 's'; });
+            grid.append(...cards);
+            window.blogCovers?.();   // the new cards' cover sliders
+            pagesIn++;
+            total = d.total || total;
+            nextPage = d.nextPage || null;
+            setMore(nextPage ? 'idle' : (pagesIn > 1 ? 'end' : 'none'));
+        } catch (_) {
+            if (mine === asked) setMore('error');
+        }
+    }
+    // Ask early, a screen or so before the end, so the reader rarely sees the spinner. Checked again after each
+    // answer, because a tall screen can still be showing the strip when the new cards are in.
+    function nearEnd() {
+        if (!moreEl || moreEl.dataset.state !== 'idle' || !nextPage) return;
+        if (moreEl.getBoundingClientRect().top < window.innerHeight + 700) loadMore();
+    }
+    if (moreEl) {
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver((entries) => { if (entries.some((en) => en.isIntersecting)) nearEnd(); },
+                { rootMargin: '0px 0px 700px 0px' }).observe(moreEl);
+        } else {
+            window.addEventListener('scroll', nearEnd, { passive: true });
+        }
+        document.getElementById('blogMoreRetry')?.addEventListener('click', () => { setMore('idle'); loadMore(); });
+        document.getElementById('blogMoreTop')?.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        });
+        // An old link to ?page=3 shows that page and scrolls on from it; the address drops the number, so a reload
+        // starts at the newest.
+        try {
+            const url = new window.URL(window.location.href);
+            if (url.searchParams.has('page')) { url.searchParams.delete('page'); history.replaceState(null, '', url); }
+        } catch (_) {}
+
+        // Back from an article to the same place: opening one remembers how far down the list was, and coming back
+        // within half an hour (same search, same topic) brings those cards back and scrolls to the spot.
+        const KEEP = 'blogListAt';
+        grid.addEventListener('click', (e) => {
+            if (!e.target.closest('a.blog-card') || e.defaultPrevented) return;
+            try { sessionStorage.setItem(KEEP, JSON.stringify({ q: query, cat, pages: pagesIn, y: Math.round(window.scrollY), t: Date.now() })); } catch (_) {}
+        });
+        (async () => {
+            let s = null;
+            try { s = JSON.parse(sessionStorage.getItem(KEEP) || 'null'); sessionStorage.removeItem(KEEP); } catch (_) {}
+            if (!s || Date.now() - (s.t || 0) > 30 * 60 * 1000 || (s.q || '') !== query || (s.cat || '') !== cat) return;
+            const want = Math.min(10, parseInt(s.pages, 10) || 1);
+            for (let guard = 0; pagesIn < want && nextPage && guard < 12; guard++) {
+                await loadMore();
+                if (moreEl.dataset.state === 'error') break;
+            }
+            if (s.y > 0) window.scrollTo(0, s.y);
+        })();
     }
     function search(q) { query = q; load(); }
 
@@ -429,7 +559,25 @@
         <p class="text-sm text-gray-500 mt-1">No article matches that title, text or author.</p>
     </div>
 
-    <div class="mt-6" id="blogPager" @if (! $posts->hasPages()) hidden @endif>{{ $posts->links('community.partials.blog-pagination') }}</div>
+    {{-- No page numbers (2026-12-02, the owner: "instead of manual pagination can you have a scroll dynamic
+         pagination"): the next twelve arrive as the reader nears the end of the list. One strip under the cards says
+         what is happening: nothing while it waits, a spinner while it brings more, a retry if that failed, and a
+         line at the very end. --}}
+    @php $blogMoreState = $posts->hasMorePages() ? 'idle' : ($posts->currentPage() > 1 ? 'end' : 'none'); @endphp
+    <div class="blog-more" id="blogMore" data-state="{{ $blogMoreState }}"
+         data-next="{{ $posts->hasMorePages() ? $posts->currentPage() + 1 : '' }}" aria-live="polite">
+        <span class="blog-more-load"><i class="blog-more-spin" aria-hidden="true"></i>Loading more articles</span>
+        <button type="button" class="blog-more-retry" id="blogMoreRetry">Could not load more. Tap to try again</button>
+        <span class="blog-more-end">
+            <span id="blogMoreEnd">That is every article.</span>
+            <button type="button" class="blog-more-top" id="blogMoreTop">
+                <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
+                Back to the top
+            </button>
+        </span>
+    </div>
+    {{-- Without scripts the numbered pages still work. --}}
+    <noscript><div class="mt-6">{{ $posts->links('community.partials.blog-pagination') }}</div></noscript>
 @endif
 </div>{{-- /plaza-center --}}
 @if ($blogRail)
