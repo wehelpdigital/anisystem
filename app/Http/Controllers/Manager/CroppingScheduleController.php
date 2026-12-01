@@ -615,7 +615,24 @@ class CroppingScheduleController extends Controller
         $albumCount = \App\Models\AsGalleryAlbum::where('croppingScheduleId', $schedule->id)
             ->where('deleteStatus', 1)->count();
 
-        return view('sm.hub', compact('schedule', 'documentationCount', 'postHarvestCount', 'notesCount', 'mediaCount', 'tip', 'albumCount'));
+        // The numbers on the icons' corners (2026-12-01, the owner: "small notification number if needed on the corner
+        // of the icons"): only what needs this person. Today's tasks not ticked done (the menus' rule, for this season),
+        // and the team's messages from the last 30 days this person has not seen yet.
+        $dueToday = (int) rescue(fn () => $schedule->activities()
+            ->where('as_schedule_activities.isHidden', 0)
+            ->where(fn ($q) => $q->whereNull('as_schedule_activities.isDone')->orWhere('as_schedule_activities.isDone', 0))
+            ->whereDate('as_schedule_activities.targetDate', now('Asia/Manila')->toDateString())
+            ->count(), 0, false);
+        $meId = (int) \Illuminate\Support\Facades\Auth::id();
+        $chatUnread = (int) rescue(fn () => \App\Models\ScheduleChatMessage::active()
+            ->where('scheduleId', $schedule->id)
+            ->where('userId', '!=', $meId)
+            ->where('created_at', '>=', now()->subDays(30))
+            ->whereNotExists(fn ($q) => $q->selectRaw('1')->from('as_schedule_message_reads as r')
+                ->whereColumn('r.messageId', 'as_schedule_messages.id')->where('r.userId', $meId))
+            ->count(), 0, false);
+
+        return view('sm.hub', compact('schedule', 'documentationCount', 'postHarvestCount', 'notesCount', 'mediaCount', 'tip', 'albumCount', 'dueToday', 'chatUnread'));
     }
 
     /** Reports landing for a schedule — labor and post-harvest figures. */

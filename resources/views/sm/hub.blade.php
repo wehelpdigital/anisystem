@@ -15,10 +15,9 @@
         'archived' => 'bg-gray-800 text-white',
     ];
 
-    // Module launcher cards: [label, moduleKey, count|null, svg path].
-    // Each tile opens the Activities single-page shell with that module already
-    // loaded (?module=key), so the module shows with the hamburger nav rather
-    // than as its own standalone page.
+    // The tiles below open the Activities single-page shell with their module
+    // already loaded (?module=key), so the module shows with the hamburger nav
+    // rather than as its own standalone page.
     // The doors a worker without the note right does not get offered — the
     // owner named this list. Defined up here because the Quick buttons render
     // long before the module grid does.
@@ -52,71 +51,6 @@
         'ai' => $may('ai'),
         // Tags ride the board's forms, so the door follows the board.
         'tags' => $may('activities'),
-    ];
-    // Modules whose icon is a drawn picture rather than a stroked glyph.
-    // One line here (plus the file in public/images) swaps a tile's face.
-    $modulePics = [
-        'settings' => 'gear.png',
-        'lots' => 'treasure-map.png',
-        'workers' => 'tractor.png',
-        'inventory' => 'sack.png',
-        'documentation' => 'document.png',
-        'post-harvest' => 'pencil.png',
-        'tags' => 'label.png',
-        'notes' => 'sticky-note.png',
-        'weather' => 'weather.png',
-        'growth' => 'plant.png',
-        'gallery' => 'gallery.png',
-        'maps' => 'location-marker.png',
-        'draw' => 'writting.png',
-    ];
-    $moduleCards = [
-        ['Settings', 'settings', null,
-            'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065zM15 12a3 3 0 11-6 0 3 3 0 016 0z'],
-        ['Lots', 'lots', (int) $schedule->lots_count,
-            'M9 20l-5-2V6l5 2m0 12l6-2m-6 2V8m6 10l5 2V8l-5-2m0 12V6M9 8l6-2'],
-        ['Workers', 'workers', (int) $schedule->workers_count,
-            'M17 20h5v-1a4 4 0 00-4-4h-1M9 11a4 4 0 100-8 4 4 0 000 8zm8 0a3 3 0 100-6M2 20v-1a5 5 0 015-5h4a5 5 0 015 5v1H2z'],
-        ['Inventory', 'inventory', null,
-            'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'],
-        ['Documentation', 'documentation', (int) $documentationCount,
-            'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z'],
-        ['Observations', 'post-harvest', (int) $postHarvestCount,
-            'M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z'],
-        // A luggage tag: the words a farmer ties to the season's things.
-        ['Tags', 'tags', null,
-            'M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-5 5a2 2 0 01-2.828 0l-7-7A2 2 0 013 11V5a2 2 0 012-2h2z'],
-        // Pencil-over-page, not the document glyph: Documentation two rows up
-        // wears that one, and two tiles with the same icon read as one.
-        ['Notes', 'notes', (int) $notesCount,
-            'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z'],
-        // Folded map, not a pin: the module is for drawing the ground, and a
-        // pin reads as "where am I" rather than "plan the field".
-        ['Weather', 'weather', null,
-            'M3 15a4 4 0 004 4h9a5 5 0 10-.9-9.95A5.5 5.5 0 006.5 8 4.5 4.5 0 003 15z'],
-        // What the crop is doing today, which is the question the day counts
-        // were always standing in for.
-        ['Growth Stages', 'growth', null,
-            'M12 21c0-4 1-7 4-9M12 21c0-5-2-8-6-9m6 9V8m0 0c0-2.5 1.5-4 4-4 0 2.5-1.5 4-4 4zm0 0C12 5.5 10.5 4 6.5 4c0 2.5 1.5 4 5.5 4z'],
-        // Every picture and video the season produced, plus the albums a
-        // grower puts together on purpose. It was two modules and nobody
-        // could remember which one a photo had gone into.
-        ['Gallery', 'gallery', (int) $mediaCount,
-            'M4 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM8 14l2.5-3 2 2.5L15 10l3 4'],
-        // Maps and Draw left the season on 2026-09-30 for Global and Quick
-        // Tools, and with them the only door a worker had: the owner grants
-        // both per season, so a worker given them saw nothing here
-        // (2026-11-05). The tiles open those pages for THIS season: its maps
-        // and drawings, and what is made there is filed in it (see $tileHref).
-        ['Maps', 'maps', null,
-            'M9 20l-5-2V6l5 2m0 12l6-2m-6 2V8m6 10l5 2V8l-5-2m0 12V6M9 8l6-2'],
-        ['Draw', 'draw', null,
-            'M15.232 5.232l3.536 3.536M9 13l6.232-6.232a2.5 2.5 0 113.536 3.536L12.536 16.536 8 18l1-4.464z'],
-        // "Chat Anee": on this shelf the tile beside it is a drawing
-        // pad and the one above it is a map, and "AI" named the machinery
-        // rather than the person you talk to. The person is Anee.
-        ['Chat Anee', 'ai', null,
-            'M12 3v2m0 0a7 7 0 017 7v3a3 3 0 01-3 3H8a3 3 0 01-3-3v-3a7 7 0 017-7zM9 12h.01M15 12h.01M9.5 17h5'],
     ];
     // The module names carry no Taglish tag (2026-10-20, the owner): a tile's name says itself.
     $dayTl = ['DAS' => 'das', 'DAT' => 'dat', 'DAP' => 'dap', 'DOS' => 'dos', 'AGE' => 'tree-age'];
@@ -248,7 +182,7 @@
            like a hole. The colour is a band across the top instead, and the
            card itself is the same surface as every other card on the page, so
            text and buttons keep the contrast they were designed with. */
-        .sched-head { position: relative; border-radius: 1.1rem; overflow: hidden;
+        .sched-head { position: relative; border-radius: 1.35rem; overflow: hidden;
             background: var(--color-white, #fff);
             border: 1px solid var(--color-gray-200, #e5e7eb);
             box-shadow: 0 12px 32px -26px rgb(15 23 42 / .5); }
@@ -334,320 +268,193 @@
         @media (prefers-reduced-motion: reduce) { .sched-pen { transition: none; } }
     </style>
 
-    @include('sm.partials.tip-of-day', ['tip' => $tip ?? null, 'aiHref' => route('sm.ai', ['id' => $schedule->id])])
-
-    {{-- Featured: Activities (2/3) + Quick Capture (1/3) as matched CTA tiles --}}
-    <style>
-        /* The two doors off the hub, in the page's own language: a white card
-           with a tinted icon badge and a colour that belongs to it, rather
-           than two slabs of flat paint that fought the cards around them. */
-        .cta-tile { position: relative; overflow: hidden; cursor: pointer; text-decoration: none;
-            background: var(--color-white); border: 1px solid var(--color-gray-200); color: var(--color-gray-900);
-            transition: transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1),
-                border-color .28s cubic-bezier(.22,1,.36,1); }
-        .cta-tile::before { content: ''; position: absolute; inset: 0 auto 0 0; width: .3rem;
-            /* A quiet glint sliding along each door's own accent — the shared
-               gradSweep tide, vertical this time. */
-            background: linear-gradient(180deg,
-                var(--cta-accent, #6b9f3d),
-                color-mix(in srgb, var(--cta-accent, #6b9f3d) 62%, #fff) 50%,
-                var(--cta-accent, #6b9f3d));
-            background-size: 100% 220%;
-            animation: gradSweep 10s ease-in-out infinite alternate; }
-        @media (prefers-reduced-motion: reduce) { .cta-tile::before { animation: none; } }
-        .cta-tile:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -20px rgb(0 0 0 / .5); }
-        .cta-tile:active { transform: translateY(0); }
-        .cta-tile .cta-chip { color: #fff; background: var(--cta-accent, #6b9f3d);
-            transition: transform .28s cubic-bezier(.22,1,.36,1); }
-        .cta-tile:hover .cta-chip { transform: scale(1.06); }
-        .cta-tile .cta-sub { color: var(--color-gray-500); }
-        .cta-tile .cta-arrow { color: var(--cta-accent, #6b9f3d); opacity: .75; flex-shrink: 0;
-            transition: transform .28s cubic-bezier(.22,1,.36,1); }
-        .cta-tile:hover .cta-arrow { transform: translateX(4px); }
-
-        /* Activities — the season's own green. */
-        .act-cta { --cta-accent: #4a7c2a; }
-        .act-cta:hover { border-color: #cfe3b8; }
-        /* Quick Capture — amber, the colour it wears everywhere else. */
-        .qc-cta { --cta-accent: #d97706; }
-        .qc-cta:hover { border-color: #f0dcae; }
-        /* Quick Record — the red it wears on the schedule list. */
-        .qr-cta { --cta-accent: #b91c1c; }
-        .qr-cta:hover { border-color: #f3c4c4; }
-
-        html.dark .cta-tile { background: #151b12; border-color: #2b3a1c; color: #e8efe1; }
-        html.dark .cta-tile .cta-sub { color: #9fb08e; }
-        html.dark .act-cta { --cta-accent: #6b9f3d; }
-        html.dark .qc-cta { --cta-accent: #e0912e; }
-        html.dark .qr-cta { --cta-accent: #e06a6a; }
-        @media (prefers-reduced-motion: reduce) {
-            .cta-tile, .cta-tile .cta-chip, .cta-tile .cta-arrow { transition: none; }
-        }
-
-        @media (max-width: 767px) {
-            /* Phones read the hub as a list of places to go, and a column
-               tile spends most of its height on air under a big icon: eleven
-               of them ran past 1,400px, so Reports and the danger zone were a
-               long thumb-drag away. Each tile becomes a row — icon, name,
-               count — which halves the grid without dropping anything.
-               `display: contents` dissolves the icon/badge wrapper so all
-               three become items of that row; the markup is untouched. */
-            .hub-grid { gap: .5rem; }
-            .hub-grid > * > div {
-                flex-direction: row; align-items: center;
-                gap: .6rem; padding: .7rem .75rem;
-            }
-            /* The wrapper, not the icon — both carry `flex`, and dissolving
-               the icon would un-centre the glyph inside it. */
-            .hub-grid > * > div > .justify-between { display: contents; }
-            .hub-grid > * > div > span {
-                order: 1; flex: 1 1 auto; min-width: 0; line-height: 1.15;
-                font-size: .84rem;
-                white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            }
-            .hub-grid .badge { order: 2; margin-left: auto; flex-shrink: 0; }
-            .hub-grid .hub-name { display: flex; align-items: center; overflow: visible; }
-            .hub-grid .hub-name-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-            /* A grey badge is a zero — it says nothing the tile does not, and
-               on a phone it was costing the name its last 30px: "Documentation"
-               came out clipped mid-word. Counts that exist still show. */
-            .hub-grid .badge-gray { display: none; }
-            .hub-grid .w-11 { width: 2.3rem; height: 2.3rem; border-radius: .65rem; }
-            .hub-grid .w-11 svg { width: 1.2rem; height: 1.2rem; }
-
-            /* Both doors are the same row on a phone — icon, name, arrow. */
-            .cta-tile { padding: .85rem .95rem; gap: .75rem; }
-            .cta-tile .cta-chip { width: 2.6rem; height: 2.6rem; }
-            .cta-tile .cta-chip svg { width: 1.5rem; height: 1.5rem; }
-            .cta-tile .cta-title { font-size: 1rem; }
-        }
-    </style>
-
-    {{-- Four columns, not three: Activities keeps half the row and the two
-         quick doors take a quarter each. Both of them are the same act — you
-         are standing in front of something and want it kept — so they belong
-         side by side rather than one of them being somewhere else. --}}
-    {{-- One column for a worker rather than four: the two quick doors beside
-         Activities are not drawn for them, and a half-width card floating
-         against 550px of nothing reads as a card that failed to load rather
-         than one that is on its own. Done by collapsing the row instead of
-         widening the card, because col-span-4 is not a class this build's CSS
-         carries and the card would silently fall back to a single column. --}}
-    @php
-        $quickDoors = ($may('camera') ? 1 : 0) + ($may('video') ? 1 : 0);
-        // Written out, not composed: Tailwind reads this file to decide what
-        // to emit, so a class name assembled at runtime is a class that does
-        // not exist. Two columns on a tablet, four when there is room.
-        $actSpan = match ($quickDoors) {
-            2 => 'sm:col-span-2 xl:col-span-2',
-            1 => 'sm:col-span-2 xl:col-span-3',
-            default => '',
-        };
-    @endphp
-    <div class="grid grid-cols-1 {{ $quickDoors ? 'sm:grid-cols-2 xl:grid-cols-4' : '' }} gap-3 mb-4">
-        {{-- Activities (2/4) --}}
-        <a href="{{ route('sm.activities', ['id' => $schedule->id]) }}" data-nav-loader
-            class="cta-tile act-cta {{ $actSpan }} rounded-2xl p-5 flex items-center gap-4">
-            <span class="cta-chip w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
-                <img src="{{ asset('images/thunder.png') }}" alt="" style="width:1.75rem;height:1.75rem;object-fit:contain">
-            </span>
-            <span class="min-w-0 grow">
-                <span class="flex items-center gap-2 flex-wrap">
-                    <span class="cta-title text-lg font-bold leading-tight">Activities</span>
-                    <span class="badge badge-yellow">{{ $schedule->activities_count }}</span>
-                </span>
-                <span class="cta-sub block text-sm leading-snug mt-0.5">Your day by day plan, goals and milestones.</span>
-            </span>
-            <svg class="cta-arrow w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </a>
-
-        {{-- Quick Capture (1/4) — the same shape as its neighbours, so the
-             three read as three doors rather than three kinds of thing. --}}
-        @if ($may('camera'))
-        <button type="button" id="quickCaptureBtn"
-            class="cta-tile qc-cta rounded-2xl p-5 flex items-center gap-4 text-left">
-            <span class="cta-chip w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
-                <img src="{{ asset('images/camera.png') }}" alt="" style="width:1.75rem;height:1.75rem;object-fit:contain">
-            </span>
-            <span class="min-w-0 grow">
-                <span class="cta-title block text-lg font-bold leading-tight">Quick Capture</span>
-                <span class="cta-sub block text-sm leading-snug mt-0.5">Take a photo and save it fast.</span>
-            </span>
-            <svg class="cta-arrow w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </button>
-        @endif
-
-        {{-- Quick Record (1/4). Some of what a field does is only legible
-             moving — a pump that sounds wrong, water finding a path — and
-             the Hub is where somebody standing in that field arrives. --}}
-        @php
-            /* The tier's wall on video, judged by the schedule OWNER's plan
-               (a worker rides it). Locked, the tile stays and sells: the
-               tap opens the upgrade sheet. */
-            $hubVidLocked = ! \App\Support\Tier::scheduleCan($schedule, 'videoRecording');
-            $hubVidRung = \App\Support\Tier::scheduleUnlocksAt($schedule, 'videoRecording');
-        @endphp
-        @if ($may('video'))
-        <button type="button" id="quickRecordBtn"
-            class="cta-tile qr-cta rounded-2xl p-5 flex items-center gap-4 text-left"
-            @if ($hubVidLocked) data-tier-lock="{{ $hubVidRung }}" data-lock-say="{{ \App\Support\Tier::say($hubVidRung, 'Video recording comes with {plan}. Photos and voice notes work on every plan.') }}" @endif>
-            <span class="cta-chip w-12 h-12 rounded-xl flex items-center justify-center shrink-0 {{ $hubVidLocked ? 'tl-dim' : '' }}">
-                <img src="{{ asset('images/video-camera-b.png') }}" alt="" style="width:1.75rem;height:1.75rem;object-fit:contain">
-            </span>
-            <span class="min-w-0 grow {{ $hubVidLocked ? 'tl-dim' : '' }}">
-                <span class="cta-title block text-lg font-bold leading-tight">Quick Record</span>
-                <span class="cta-sub block text-sm leading-snug mt-0.5">Record a short video.</span>
-            </span>
-            @if ($hubVidLocked)
-                <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
-            @else
-                <svg class="cta-arrow w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-            @endif
-        </button>
-        @endif
-
-        {{-- Quick Voice — for the walk when both hands are busy and the
-             observation is a sentence, not a picture. It asks the VOICE
-             switch, not the camcorder's: it sat inside the video tile's
-             block, so a farm that lent somebody the microphone and not the
-             camera saw nothing, and one that lent the camera got a recorder
-             it had never granted. --}}
-        @if ($may('voice'))
-        <button type="button" id="quickVoiceBtn"
-            class="cta-tile qr-cta rounded-2xl p-5 flex items-center gap-4 text-left">
-            <span class="cta-chip w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
-                <img src="{{ asset('images/voice-recorder.png') }}" alt="" style="width:1.75rem;height:1.75rem;object-fit:contain">
-            </span>
-            <span class="min-w-0 grow">
-                <span class="cta-title block text-lg font-bold leading-tight">Quick Voice</span>
-                <span class="cta-sub block text-sm leading-snug mt-0.5">Speak and it saves as a note.</span>
-            </span>
-            <svg class="cta-arrow w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </button>
-        @endif
-    </div>
-
-    {{-- Collab Room, Share and Reports live as square tiles in the grid below. --}}
+    {{-- The season's doors as the dashboard's icons (2026-12-01, the owner: "do that as well in the cropping schedule
+         where icons like activities should be simplified as well. that whole page to look better with small
+         notification number if needed on the corner of the icons"). Four framed groups of icon tiles, in the
+         dashboard's look (partials/qa-grid-css): Today, Capture, The field, Manage. Activities and the quick doors were
+         wide cards and the tip a dark panel; each is an icon now, the tip opening in its window. A red number on an
+         icon's corner is only what needs this person (today's tasks not done, team messages not seen, the tip until it
+         is opened today); how many of a thing there are is the quiet line under the name. Worker doors, tier locks and
+         the quick doors' ids are as they were. --}}
+    @include('partials.qa-grid-css')
     @if (\App\Support\ScheduleTeam::hasTeam($schedule))
         @include('sm.partials.collab-enter-modal', ['schedule' => $schedule])
     @endif
+    @php
+        $hubImg = fn (string $file) => '<img src="' . e(asset('images/' . $file)) . '" alt="">';
+        $hubLockSvg = '<span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>';
+        $hubCount = fn (int $n, string $one, ?string $many = null) => $n > 0 ? $n . ' ' . ($n === 1 ? $one : ($many ?? \Illuminate\Support\Str::plural($one))) : '';
+        $hubModule = fn (string $key) => route('sm.activities', ['id' => $schedule->id, 'module' => $key]);
+        // A season tile locked by the owner's plan: it stays, and opens the upgrade sheet.
+        $hubLock = function (string $key, string $say) use ($schedule) {
+            if (\App\Support\Tier::scheduleCan($schedule, $key)) {
+                return null;
+            }
+            $rung = \App\Support\Tier::scheduleUnlocksAt($schedule, $key);
 
-    {{-- Module grid + the team/share/report actions, all as matched square tiles. --}}
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 stagger-children hub-grid">
-        @foreach ($moduleCards as [$label, $moduleKey, $count, $iconPath])
-            @continue(array_key_exists($moduleKey, $doorOpen) && ! $doorOpen[$moduleKey])
-            {{-- Workers and the Inventory are the Solo Farmer plan's: on a free
-                 plan the tile stays, locked, and opens the upgrade sheet. --}}
-            @php
-                $tileLocked = in_array($moduleKey, ['workers', 'inventory', 'maps'], true) && ! \App\Support\Tier::scheduleCan($schedule, $moduleKey);
-                $tileRung = $tileLocked ? \App\Support\Tier::scheduleUnlocksAt($schedule, $moduleKey) : '';
-                // Maps and Draw are pages of their own, not panes of the
-                // Activities shell: opened with ?season they show this
-                // season's maps and drawings and file new ones in it.
-                $tileHref = match ($moduleKey) {
-                    'maps' => route('maps.page', ['season' => $schedule->id]),
-                    'draw' => route('draw.page', ['season' => $schedule->id]),
-                    default => route('sm.activities', ['id' => $schedule->id, 'module' => $moduleKey]),
-                };
-                $tileSay = match ($moduleKey) {
-                    'workers' => 'Workers come with {plan}. Track your crew, their days and their pay.',
-                    'maps' => 'Maps come with {plan}. Draw your fields, measure them and pin your lots.',
-                    default => 'Inventory comes with {plan}. Track your stock and what each activity uses.',
-                };
-            @endphp
-            <a href="{{ $tileHref }}" @unless ($tileLocked) data-nav-loader @endunless class="card card-hover block"
-               @if ($tileLocked) data-tier-lock="{{ $tileRung }}" data-lock-say="{{ \App\Support\Tier::say($tileRung, $tileSay) }}" @endif>
-                <div class="p-4 flex flex-col gap-3">
-                    <div class="flex items-start justify-between">
-                        <div class="w-11 h-11 rounded-xl bg-brand-50 flex items-center justify-center {{ $tileLocked ? 'tl-dim' : '' }}">
-                            @if ($moduleKey === 'ai')
-                                <img src="{{ \App\Models\AiSetting::current()->faceUrl() }}" alt="" class="w-7 h-7 rounded-full object-cover">
-                            @elseif (isset($modulePics[$moduleKey]))
-                                <img src="{{ asset('images/' . $modulePics[$moduleKey]) }}" alt="" class="w-6 h-6 object-contain">
-                            @else
-                                <svg class="w-6 h-6 text-brand-700" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $iconPath }}"/></svg>
-                            @endif
-                        </div>
-                        @if ($tileLocked)
-                            <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
-                        @elseif ($count !== null)
-                            <span class="badge {{ $count > 0 ? 'badge-green' : 'badge-gray' }}">{{ $count }}</span>
-                        @endif
-                    </div>
-                    <span class="font-bold text-gray-900 text-sm hub-name {{ $tileLocked ? 'tl-dim' : '' }}"><span class="hub-name-t">{{ $label }}</span></span>
-                </div>
-            </a>
-        @endforeach
+            return ['rung' => $rung, 'say' => \App\Support\Tier::say($rung, $say)];
+        };
+        // Video is the owner's plan's (a worker rides it): locked, the tile stays and sells.
+        $hubVidLocked = ! \App\Support\Tier::scheduleCan($schedule, 'videoRecording');
+        $hubVidRung = \App\Support\Tier::scheduleUnlocksAt($schedule, 'videoRecording');
+        $collabLocked = $hubLock('collab', 'The Collab Room comes with {plan}. It has team chat, a whiteboard and calls.');
 
-        {{-- Collab Room — right after AI Technician. When the tier lacks it
-             the tile shows anyway, locked, so the door advertises the Farm
-             Owner plan; with the tier it keeps its old has-a-team rule. --}}
-        @php
-            $collabLocked = ! \App\Support\Tier::scheduleCan($schedule, 'collab');
-            $collabRung = \App\Support\Tier::scheduleUnlocksAt($schedule, 'collab');
-        @endphp
-        @if ($collabLocked)
-            <a href="{{ route('sm.collab', ['id' => $schedule->id]) }}" class="card card-hover block"
-               data-tier-lock="{{ $collabRung }}" data-lock-say="{{ \App\Support\Tier::say($collabRung, 'The Collab Room comes with {plan}. It has team chat, a whiteboard and calls.') }}">
-                <div class="p-4 flex flex-col gap-3">
-                    <div class="flex items-start justify-between">
-                        <div class="w-11 h-11 rounded-xl bg-brand-50 flex items-center justify-center tl-dim">
-                            <img src="{{ asset('images/united.png') }}" alt="" class="w-6 h-6 object-contain">
-                        </div>
-                        <span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
-                    </div>
-                    <span class="font-bold text-gray-900 text-sm hub-name tl-dim"><span class="hub-name-t">Collab Room</span></span>
+        // [id, name, line, icon html, href | button | sheet, badge | feed, count line, lock, extra attributes, face]
+        $hubGroups = [
+            ['today', 'Today', 'Your work for today, and Anee beside you.',
+             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="4.2" fill="currentColor" fill-opacity=".28"/><path d="M11 4.5v1.6M11 19.9v1.6M2.5 13h1.6M17.9 13h1.6M5 7l1.1 1.1M15.9 17.9 17 19M5 19l1.1-1.1"/><path d="M18.5 3.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" fill="currentColor"/></svg>',
+             array_filter([
+                ['name' => 'Activities', 'line' => 'Your day by day plan, goals and milestones.', 'icon' => $hubImg('icons/checklist.png'),
+                 'href' => route('sm.activities', ['id' => $schedule->id]), 'badge' => (int) ($dueToday ?? 0),
+                 'count' => $hubCount((int) $schedule->activities_count, 'task')],
+                $tip ? ['name' => 'Tip of the Day', 'line' => "Anee's one thing worth knowing today, for this season.", 'icon' => $hubImg('idea.png'),
+                 'sheet' => 'hubTipSheet', 'feed' => 'hubtip'] : null,
+                $doorOpen['ai'] ? ['name' => 'Chat Anee', 'line' => 'Ask Anee about this season, even with a photo.', 'face' => true,
+                 'icon' => '<img class="qa-face" src="' . e(\App\Models\AiSetting::current()->faceUrl()) . '" alt="">', 'href' => $hubModule('ai')] : null,
+                $collabLocked ? ['name' => 'Collab Room', 'line' => 'Team chat, a whiteboard and calls.', 'icon' => $hubImg('united.png'),
+                 'href' => route('sm.collab', ['id' => $schedule->id]), 'lock' => $collabLocked]
+                 : (\App\Support\ScheduleTeam::hasTeam($schedule) ? ['name' => 'Collab Room', 'line' => 'Team chat, a whiteboard and calls with your team.', 'icon' => $hubImg('united.png'),
+                 'href' => route('sm.collab', ['id' => $schedule->id]), 'badge' => (int) ($chatUnread ?? 0), 'attrs' => 'data-collab-open', 'noLoader' => true] : null),
+             ])],
+            ['harvest', 'Capture', 'Keep what you see in the field.',
+             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3" fill="currentColor" fill-opacity=".2"/><path d="M8.5 7l1.4-2.2c.2-.3.5-.5.9-.5h2.4c.4 0 .7.2.9.5L15.5 7"/><circle cx="12" cy="13.3" r="3.4"/></svg>',
+             array_filter([
+                $may('camera') ? ['name' => 'Quick Capture', 'line' => 'Take a photo and save it fast.', 'icon' => $hubImg('camera.png'), 'button' => 'quickCaptureBtn'] : null,
+                $may('video') ? ['name' => 'Quick Record', 'line' => 'Record a short video.', 'icon' => $hubImg('video-camera-b.png'), 'button' => 'quickRecordBtn',
+                 'lock' => $hubVidLocked ? ['rung' => $hubVidRung, 'say' => \App\Support\Tier::say($hubVidRung, 'Video recording comes with {plan}. Photos and voice notes work on every plan.')] : null] : null,
+                $may('voice') ? ['name' => 'Quick Voice', 'line' => 'Speak and it saves as a note.', 'icon' => $hubImg('voice-recorder.png'), 'button' => 'quickVoiceBtn'] : null,
+                $doorOpen['notes'] ? ['name' => 'Notes', 'line' => 'What you noticed, in words.', 'icon' => $hubImg('sticky-note.png'),
+                 'href' => $hubModule('notes'), 'count' => $hubCount((int) $notesCount, 'note')] : null,
+                ['name' => 'Gallery', 'line' => 'Every photo, video and drawing of this season.', 'icon' => $hubImg('gallery.png'),
+                 'href' => $hubModule('gallery'), 'count' => $hubCount((int) $mediaCount, 'item')],
+                $doorOpen['post-harvest'] ? ['name' => 'Observations', 'line' => 'What the season gave: yields, quality and more.', 'icon' => $hubImg('pencil.png'),
+                 'href' => $hubModule('post-harvest'), 'count' => $hubCount((int) $postHarvestCount, 'record')] : null,
+             ])],
+            ['grow', 'The field', 'Your lots, and how the crop is doing.',
+             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-4 1-7 4-9M12 21c0-5-2-8-6-9m6 9V9"/><path d="M12 9c0-2.6 1.6-4.3 4.3-4.3 0 2.6-1.6 4.3-4.3 4.3zM12 9C12 6.4 10.4 4.7 7.7 4.7c0 2.6 1.6 4.3 4.3 4.3z" fill="currentColor" fill-opacity=".3"/></svg>',
+             array_filter([
+                ['name' => 'Lots', 'line' => 'The fields in this season, each with its own crop and day count.', 'icon' => $hubImg('treasure-map.png'),
+                 'href' => $hubModule('lots'), 'count' => $hubCount((int) $schedule->lots_count, 'lot')],
+                ['name' => 'Growth Stages', 'line' => 'What the crop is doing today, lot by lot.', 'icon' => $hubImg('plant.png'), 'href' => $hubModule('growth')],
+                ['name' => 'Weather', 'line' => 'The forecast for your lots.', 'icon' => $hubImg('weather.png'), 'href' => $hubModule('weather')],
+                $doorOpen['maps'] ? ['name' => 'Maps', 'line' => "This season's maps of your fields.", 'icon' => $hubImg('location-marker.png'),
+                 'href' => route('maps.page', ['season' => $schedule->id]), 'lock' => $hubLock('maps', 'Maps come with {plan}. Draw your fields, measure them and pin your lots.')] : null,
+                $doorOpen['draw'] ? ['name' => 'Draw', 'line' => "This season's drawings and field sketches.", 'icon' => $hubImg('writting.png'),
+                 'href' => route('draw.page', ['season' => $schedule->id])] : null,
+             ])],
+            ['plan', 'Manage', 'People, supplies and the season\'s records.',
+             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16.5" rx="2.6" fill="currentColor" fill-opacity=".2"/><path d="M9 4.5V3.6c0-.6.5-1.1 1.1-1.1h3.8c.6 0 1.1.5 1.1 1.1v.9"/><path d="M8.6 11.2l1.5 1.5 2.7-2.9M8.6 16.3h6.8"/></svg>',
+             array_filter([
+                $doorOpen['workers'] ? ['name' => 'Workers', 'line' => 'Your crew on this season: their days and their pay.', 'icon' => $hubImg('tractor.png'),
+                 'href' => $hubModule('workers'), 'count' => $hubCount((int) $schedule->workers_count, 'worker'),
+                 'lock' => $hubLock('workers', 'Workers come with {plan}. Track your crew, their days and their pay.')] : null,
+                $doorOpen['inventory'] ? ['name' => 'Inventory', 'line' => 'Your stock, and what each activity uses.', 'icon' => $hubImg('sack.png'),
+                 'href' => $hubModule('inventory'), 'lock' => $hubLock('inventory', 'Inventory comes with {plan}. Track your stock and what each activity uses.')] : null,
+                $doorOpen['documentation'] ? ['name' => 'Documentation', 'line' => 'The rules and records this season is kept by.', 'icon' => $hubImg('document.png'),
+                 'href' => $hubModule('documentation'), 'count' => $hubCount((int) $documentationCount, 'entry', 'entries')] : null,
+                $may('reports') ? ['name' => 'Reports', 'line' => 'Costs, labor, profit and the season in numbers.', 'icon' => $hubImg('pie-chart.png'),
+                 'href' => route('sm.reports', ['id' => $schedule->id])] : null,
+                $doorOpen['tags'] ? ['name' => 'Tags', 'line' => 'The words you tie to this season\'s things.', 'icon' => $hubImg('label.png'), 'href' => $hubModule('tags')] : null,
+                ['name' => 'Settings', 'line' => 'How this season counts its days, and more.', 'icon' => $hubImg('gear.png'), 'href' => $hubModule('settings')],
+             ])],
+        ];
+    @endphp
+    <style>
+        /* The season's groups: the dashboard's frames and tiles, two groups to a row on a wide screen. */
+        .hub-tools { margin-bottom: 1.5rem; }
+        .hub-tools .qa-group { cursor: default; }
+        .hub-tools .qa-tile .qa-ico { background: var(--gb); }
+        .hub-tools .qa-tile .qa-ico img:not(.qa-face) { object-fit: contain; }
+        .hub-tools .qa-tile .qa-ico.is-face { background: #fdf3c4; }
+        html.dark .hub-tools .qa-tile .qa-ico:not(.is-face) { background: rgb(255 255 255 / .06); }
+        /* How many there are: a quiet line under the name, never a red number. */
+        .hub-tools .qa-txt small { display: block; margin-top: .1rem; font-size: .66rem; font-weight: 600; line-height: 1.2; color: var(--color-gray-500); }
+        html.dark .hub-tools .qa-txt small { color: #93a684; }
+        @media (min-width: 1024px) {
+            .hub-tools .qa-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+            .hub-tools.qa-panel.is-grid .qa-sub-in { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+    </style>
+    <div class="qa-panel is-grid is-flat hub-tools" id="hubTools">
+        <div class="qa-stack">
+        @foreach ($hubGroups as [$gKey, $gName, $gLine, $gIcon, $gTiles])
+            @continue(empty($gTiles))
+            <div class="qa-sub" data-sub="{{ $gKey }}">
+                <div class="qa-group{{ $loop->first ? ' is-first' : '' }}">
+                    <span class="qa-group-dot" aria-hidden="true">{!! $gIcon !!}</span>
+                    <b>{{ $gName }}</b>
+                    <i>{{ $gLine }}</i>
                 </div>
-            </a>
-        @elseif (\App\Support\ScheduleTeam::hasTeam($schedule))
-            {{-- No data-nav-loader: data-collab-open intercepts this click to
-                 ask about the team first, so the tap does not always leave. --}}
-            <a href="{{ route('sm.collab', ['id' => $schedule->id]) }}" data-collab-open class="card card-hover block">
-                <div class="p-4 flex flex-col gap-3">
-                    <div class="w-11 h-11 rounded-xl bg-brand-50 flex items-center justify-center">
-                        <img src="{{ asset('images/united.png') }}" alt="" class="w-6 h-6 object-contain">
-                    </div>
-                    <span class="font-bold text-gray-900 text-sm hub-name"><span class="hub-name-t">Collab Room</span></span>
-                </div>
-            </a>
-        @endif
-
-        {{-- Reports --}}
-        @if ($may('reports'))
-        <a href="{{ route('sm.reports', ['id' => $schedule->id]) }}" data-nav-loader class="card card-hover block">
-            <div class="p-4 flex flex-col gap-3">
-                <div class="w-11 h-11 rounded-xl bg-brand-50 flex items-center justify-center">
-                    <img src="{{ asset('images/pie-chart.png') }}" alt="" class="w-6 h-6 object-contain">
-                </div>
-                <span class="font-bold text-gray-900 text-sm hub-name"><span class="hub-name-t">Reports</span></span>
+                <div class="qa-sub-fold"><div class="qa-sub-in">
+                @foreach ($gTiles as $t)
+                    @php
+                        $tLock = $t['lock'] ?? null;
+                        $tTag = isset($t['href']) ? 'a' : 'button';
+                        $tBadge = (int) ($t['badge'] ?? 0);
+                    @endphp
+                    <{{ $tTag }} @if ($tTag === 'a') href="{{ $t['href'] }}" @if (! $tLock && empty($t['noLoader'])) data-nav-loader @endif @else type="button" @endif
+                        @if (! empty($t['button'])) id="{{ $t['button'] }}" @endif
+                        @if (! empty($t['sheet'])) data-sheet-open="{{ $t['sheet'] }}" @endif
+                        class="qa-tile" title="{{ $t['line'] }}" aria-description="{{ $t['line'] }}"
+                        @if ($tLock) data-tier-lock="{{ $tLock['rung'] }}" data-lock-say="{{ $tLock['say'] }}" @endif
+                        {!! $t['attrs'] ?? '' !!}>
+                        <span class="qa-ico{{ ! empty($t['face']) ? ' is-face' : '' }}{{ $tLock ? ' tl-dim' : '' }}">{!! $t['icon'] !!}@if (! empty($t['feed']))<span class="qa-badge" data-feed-badge="{{ $t['feed'] }}" hidden></span>@elseif ($tBadge > 0 && ! $tLock)<span class="qa-badge" title="{{ $tBadge }} waiting">{{ $tBadge > 99 ? '99+' : $tBadge }}</span>@endif</span>
+                        <span class="qa-txt{{ $tLock ? ' tl-dim' : '' }}">
+                            <b>{{ $t['name'] }}</b>
+                            <i>{{ $t['line'] }}</i>
+                            @if (! empty($t['count']))<small>{{ $t['count'] }}</small>@endif
+                        </span>
+                        @if ($tLock){!! $hubLockSvg !!}@endif
+                    </{{ $tTag }}>
+                @endforeach
+                </div></div>
             </div>
-        </a>
-        @endif
+        @endforeach
+        </div>
     </div>
+
+    {{-- The tip of the day, in its window. --}}
+    @if ($tip)
+        <div class="sheet hidden" id="hubTipSheet" style="--sheet-width:40rem">
+            <div class="sheet-handle"></div>
+            <div class="sheet-header">
+                <h3 class="sheet-title">Tip of the Day</h3>
+                <button type="button" data-sheet-close class="btn-ghost p-2 rounded-full" aria-label="Close">✕</button>
+            </div>
+            <div class="sheet-body">
+                @include('sm.partials.tip-of-day', ['tip' => $tip, 'aiHref' => $doorOpen['ai'] ? route('sm.ai', ['id' => $schedule->id]) : null])
+            </div>
+        </div>
+    @endif
 
     {{-- Danger zone. Ending a season belongs to whoever owns it: sm.destroy
          has always refused a worker, so the card was a red button that could
          only ever answer no. --}}
     @if (! $isWorker)
     <style>
-        /* A red band over the one card that can end a season: the same slow
-           gradSweep tide as the green lines above, wearing warning colours. */
-        .danger-head { position: relative; overflow: hidden; }
-        .danger-head::before { content: ''; position: absolute; inset: 0 0 auto 0; height: .25rem;
-            background: linear-gradient(90deg, #b91c1c, #f87171 55%, #b91c1c);
-            background-size: 220% 100%;
-            animation: gradSweep 10s ease-in-out infinite alternate; }
-        @media (prefers-reduced-motion: reduce) { .danger-head::before { animation: none; } }
+        /* The one card that can end a season (2026-12-01): a quiet row under the groups, in their rounded frame, the
+           words on the left and a small red button on the right; on a phone the button goes under the words. */
+        .danger-row { display: flex; align-items: center; gap: .9rem 1.2rem; flex-wrap: wrap; padding: .95rem 1.1rem;
+            border-radius: 1.35rem; background: var(--color-white, #fff); border: 1.5px solid #f6d5d5;
+            box-shadow: 0 14px 30px -28px rgb(20 33 12 / .35); }
+        .danger-row-txt { flex: 1 1 18rem; min-width: 0; }
+        .danger-row h3 { font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #b91c1c; }
+        .danger-row p { margin-top: .2rem; font-size: .78rem; line-height: 1.45; color: var(--color-gray-500, #6b7280); }
+        .danger-row .btn { min-height: 2.2rem; padding: .35rem .9rem; font-size: .8rem; border-radius: .7rem; }
+        .danger-row .btn svg { width: 1rem; height: 1rem; }
+        html.dark .danger-row { background: #121a0e; border-color: rgb(185 28 28 / .35); box-shadow: none; }
+        html.dark .danger-row h3 { color: #f87171; }
+        html.dark .danger-row p { color: #93a684; }
     </style>
-    <div class="card border-red-100 danger-head">
-        <div class="card-body">
-            <h3 class="font-bold text-red-700 mb-1">Danger zone</h3>
-            <p class="text-sm text-gray-500 mb-4">Delete this season and everything in it. It waits in the Trash for 30 days, so you can still restore it.</p>
-            <button type="button" id="deleteScheduleBtn" class="btn btn-danger-outline">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6"/></svg>
-                Delete season
-            </button>
+    <div class="danger-row">
+        <div class="danger-row-txt">
+            <h3>Danger zone</h3>
+            <p>Delete this season and everything in it. It waits in the Trash for 30 days, so you can still restore it.</p>
         </div>
+        <button type="button" id="deleteScheduleBtn" class="btn btn-danger-outline">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6"/></svg>
+            Delete season
+        </button>
     </div>
     @endif
 
@@ -681,6 +488,21 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+    /* The tip's number: it reads as new until it is opened today, on this phone, for this season. */
+    (() => {
+        const b = document.querySelector('[data-feed-badge="hubtip"]');
+        if (!b) return;
+        const KEY = 'hubSeen:' + @json((int) auth()->id()) + ':' + @json((int) $schedule->id) + ':tip';
+        const TODAY = @json(\Illuminate\Support\Carbon::today('Asia/Manila')->timestamp);
+        let seen = 0;
+        try { seen = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (_) {}
+        if (seen <= TODAY) { b.textContent = '1'; b.hidden = false; }
+        document.getElementById('hubTipSheet')?.addEventListener('sheet:open', () => {
+            try { localStorage.setItem(KEY, String(Math.floor(Date.now() / 1000))); } catch (_) {}
+            if (!b.hidden) { b.classList.add('is-gone'); setTimeout(() => { b.hidden = true; }, 320); }
+        });
+    })();
+
     document.getElementById('deleteScheduleBtn')?.addEventListener('click', async () => {
         const ok = await confirmAction({
             title: 'Delete this season?',
