@@ -17,7 +17,7 @@ class AsAskQuestion extends BaseModel
     protected $table = 'as_ask_questions';
 
     protected $fillable = [
-        'token', 'name', 'question', 'topic', 'lang', 'isAgri', 'reply', 'detectedCrop', 'matchedPageId',
+        'token', 'name', 'question', 'followUps', 'topic', 'lang', 'isAgri', 'reply', 'detectedCrop', 'matchedPageId',
         'farmSize', 'farmUnit', 'crop', 'cropLabel', 'country', 'province', 'town', 'email', 'status',
         'answerStatus', 'answerPhase', 'answerTry', 'answerStartedAt', 'answerBeatAt', 'answerError',
         'pageId', 'crmLeadId', 'listedAt', 'emailedAt', 'openedAt', 'ip', 'userAgent', 'source', 'deleteStatus',
@@ -25,6 +25,7 @@ class AsAskQuestion extends BaseModel
 
     protected $casts = [
         'isAgri' => 'boolean',
+        'followUps' => 'array',
         'farmSize' => 'float',
         'answerStartedAt' => 'datetime',
         'answerBeatAt' => 'datetime',
@@ -50,5 +51,33 @@ class AsAskQuestion extends BaseModel
     public function placeWords(): string
     {
         return trim(implode(', ', array_filter([trim((string) $this->town), trim((string) $this->province)])), ', ');
+    }
+
+    /**
+     * What the farmer told Anee when she asked before answering (2026-12-02): each question she asked with the
+     * answer picked or typed. Skipped ones are left out.
+     *
+     * @return list<array{q: string, a: string}>
+     */
+    public function details(): array
+    {
+        $out = [];
+        foreach ((array) (($this->followUps ?? [])['answers'] ?? []) as $x) {
+            $q = trim((string) ($x['q'] ?? ''));
+            $a = trim((string) ($x['a'] ?? ''));
+            if ($q !== '' && $a !== '') {
+                $out[] = ['q' => $q, 'a' => $a];
+            }
+        }
+
+        return $out;
+    }
+
+    /** Whether the follow-up column is there yet (a deploy that has not run its migration: no follow-ups). */
+    public static function keepsFollowUps(): bool
+    {
+        static $has = null;
+
+        return $has ??= (bool) rescue(fn () => \Illuminate\Support\Facades\Schema::hasColumn('as_ask_questions', 'followUps'), false, false);
     }
 }

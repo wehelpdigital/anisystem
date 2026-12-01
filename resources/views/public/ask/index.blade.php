@@ -124,6 +124,36 @@
     .ak-chips button:hover { background: #eef6e5; transform: translateY(-1px); }
     .ak-note { margin-top: .9rem; text-align: center; font-size: .8rem; color: #6b7280; }
 
+    /* Her quick questions before the answer (2026-12-02, the owner: a thin question got a guessed answer). One at a
+       time in a card under her reply: the question, answers to tap, a line for their own words, and the way back. */
+    .ak-fu { margin-top: .9rem; padding: 1.05rem 1.1rem 1rem; border-radius: 1.2rem; background: #fff; border: 1px solid #e3ecd8;
+        box-shadow: 0 10px 26px -20px rgb(20 40 10 / .45); text-align: left; animation: akIn .32s cubic-bezier(.22,1,.36,1) both; }
+    .ak-fu[hidden] { display: none; }
+    .ak-fu-top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+    .ak-fu-top small { font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #5f8a3c; }
+    .ak-fu-dots { display: inline-flex; align-items: center; gap: .3rem; }
+    .ak-fu-dots i { width: .45rem; height: .45rem; border-radius: 999px; background: #dbe8cc; transition: width .3s cubic-bezier(.22,1,.36,1), background .3s cubic-bezier(.22,1,.36,1); }
+    .ak-fu-dots i.is-on { width: 1.3rem; background: #4a7c2a; }
+    .ak-fu-dots i.is-done { background: #8fb86a; }
+    .ak-fu-q { margin-top: .6rem; font-family: var(--font-heading); font-weight: 800; font-size: 1.08rem; line-height: 1.35; color: #14210c; animation: akFuIn .34s cubic-bezier(.22,1,.36,1) both; }
+    .ak-fu-opts { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; animation: akFuIn .34s cubic-bezier(.22,1,.36,1) .05s both; }
+    .ak-fu-opts button { min-height: 2.5rem; padding: .5rem .95rem; border-radius: 999px; border: 1.5px solid #dbe8cc; background: #fff; font-size: .9rem; font-weight: 700; color: #2d5016;
+        transition: background .28s cubic-bezier(.22,1,.36,1), border-color .28s cubic-bezier(.22,1,.36,1), color .28s cubic-bezier(.22,1,.36,1), transform .28s cubic-bezier(.22,1,.36,1); }
+    .ak-fu-opts button:hover { background: #eef6e5; border-color: #a8cc7e; transform: translateY(-1px); }
+    .ak-fu-opts button.is-picked { background: #4a7c2a; border-color: #4a7c2a; color: #fff; }
+    .ak-fu-own { display: flex; gap: .45rem; margin-top: .7rem; animation: akFuIn .34s cubic-bezier(.22,1,.36,1) .1s both; }
+    .ak-fu-own input { flex: 1; min-width: 0; border: 1px solid #d6dfcb; border-radius: .85rem; padding: .6rem .8rem; font-size: .95rem; color: #14210c; background: #fbfdf8;
+        transition: border-color .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1); }
+    .ak-fu-own input:focus { outline: none; border-color: #6b9f3d; box-shadow: 0 0 0 3px rgb(107 159 61 / .18); }
+    .ak-fu-own button { flex: none; padding: .55rem 1rem; border-radius: .85rem; background: #4a7c2a; color: #fff; font-size: .88rem; font-weight: 800;
+        transition: background .28s cubic-bezier(.22,1,.36,1); }
+    .ak-fu-own button:hover { background: #3d6823; }
+    .ak-fu-foot { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .85rem; }
+    .ak-fu-foot button { padding: .3rem .1rem; font-size: .82rem; font-weight: 700; color: #6b7280; transition: color .28s cubic-bezier(.22,1,.36,1); }
+    .ak-fu-foot button:hover { color: #3d6823; }
+    @keyframes akFuIn { from { opacity: 0; transform: translateX(12px); } }
+    @media (prefers-reduced-motion: reduce) { .ak-fu, .ak-fu-q, .ak-fu-opts, .ak-fu-own { animation: none; } .ak-fu-dots i, .ak-fu-opts button { transition: none; } }
+
     /* What Anee says back, under the bar. */
     .ak-said { display: flex; gap: .8rem; align-items: flex-start; margin-top: 1.2rem; padding: 1rem 1.1rem; border-radius: 1.2rem; background: #fff;
         border: 1px solid #e3ecd8; box-shadow: 0 10px 26px -20px rgb(20 40 10 / .45); text-align: left; animation: akIn .32s cubic-bezier(.22,1,.36,1) both; }
@@ -363,6 +393,8 @@
                 </form>
                 {{-- What Anee says back sits right under the bar. --}}
                 <div id="akSaid"></div>
+                {{-- Her quick questions before the answer, one at a time (2026-12-02): drawn by the script. --}}
+                <div class="ak-fu" id="akFu" hidden aria-live="polite"></div>
                 <div class="ak-chips" id="akChips">
                     <small>Try asking</small>
                     <button type="button">Why are my rice leaves turning yellow?</button>
@@ -488,7 +520,7 @@
 <script>
 (() => {
     const SITE_KEY = @json($siteKey);
-    const URLS = { farm: @json(route('ask.farm')), ask: @json(route('ask.question')), state: @json(url('/ask-anee/question')), send: @json(route('ask.send')) };
+    const URLS = { farm: @json(route('ask.farm')), ask: @json(route('ask.question')), state: @json(url('/ask-anee/question')), details: @json(route('ask.details')), send: @json(route('ask.send')) };
     const CROPS = @json($crops);
     const AVATAR = @json(asset('images/anee/avatar-160.jpg'));
     const LOGIN = @json(route('login'));
@@ -638,7 +670,19 @@
             say(d.reply, !d.agri);
             window.aneeTrack?.('ask_anee_question', { about_farming: d.agri ? 'yes' : 'no' });
             if (d.agri) {
-                await new Promise((r) => setTimeout(r, 1600));
+                // A question too thin for a clear answer: her quick questions first, then the answer is written for
+                // exactly what the farmer told her (2026-12-02).
+                if (Array.isArray(d.followUps) && d.followUps.length) {
+                    await new Promise((r) => setTimeout(r, 650));
+                    const answers = await followUps(d.followUps);
+                    const given = answers.some((x) => x.a);
+                    try { await window.api(URLS.details, { method: 'POST', body: { token, answers } }); } catch (_) { /* she answers with what she has */ }
+                    window.aneeTrack?.('ask_anee_details', { answered: answers.filter((x) => x.a).length });
+                    say(esc(given ? 'Thank you! That is what I needed to answer for your farm.' : 'All right, I will answer with what you gave me.'));
+                    await new Promise((r) => setTimeout(r, 1100));
+                } else {
+                    await new Promise((r) => setTimeout(r, 1600));
+                }
                 await prepare();
                 const sent = (await post(URLS.send, { token }, 'ask_send')).data || {};
                 window.aneeTrack?.('ask_anee_answer_sent');
@@ -655,6 +699,58 @@
             busy = false; ask.classList.remove('is-busy'); grow();
         }
     });
+
+    /* Her quick questions, one at a time. A tap answers and moves on; their own words go in the line under the
+       choices (empty and Next skips that one); Back goes to the one before; "Skip the rest" answers with what was
+       given. Resolves with one { a } per question, '' for a skipped one. */
+    const fu = $('akFu');
+    function followUps(list) {
+        return new Promise((resolve) => {
+            const answers = list.map(() => ({ a: '' }));
+            let i = 0;
+            $('akChips').hidden = true;
+            const draw = () => {
+                const f = list[i];
+                const choices = Array.isArray(f.choices) ? f.choices : [];
+                const own = answers[i].a && !choices.includes(answers[i].a) ? answers[i].a : '';
+                const last = i === list.length - 1;
+                fu.innerHTML = `<div class="ak-fu-top"><small>Quick question ${i + 1} of ${list.length}</small>`
+                    + `<span class="ak-fu-dots" aria-hidden="true">${list.map((_, j) => `<i class="${j === i ? 'is-on' : (j < i ? 'is-done' : '')}"></i>`).join('')}</span></div>`
+                    + `<p class="ak-fu-q" tabindex="-1">${esc(f.q)}</p>`
+                    + (choices.length ? `<div class="ak-fu-opts">${choices.map((c) => `<button type="button" data-a="${esc(c)}" class="${answers[i].a === c ? 'is-picked' : ''}">${esc(c)}</button>`).join('')}</div>` : '')
+                    + `<form class="ak-fu-own"><input type="text" maxlength="200" value="${esc(own)}" placeholder="${choices.length ? 'Or type your own answer' : 'Type your answer'}" aria-label="Your own answer"><button type="submit">${last ? 'Done' : 'Next'}</button></form>`
+                    + `<div class="ak-fu-foot">${i > 0 ? '<button type="button" data-back>Back</button>' : '<span></span>'}<button type="button" data-skip>${last ? 'Skip this one' : 'Skip the rest'}</button></div>`;
+                if (window.matchMedia('(hover: hover)').matches) fu.querySelector('.ak-fu-q').focus({ preventScroll: true });
+                const r = fu.getBoundingClientRect();
+                if (r.bottom > innerHeight - 16) fu.scrollIntoView({ block: 'center', behavior: reduce() ? 'auto' : 'smooth' });
+            };
+            const finish = () => {
+                fu.onclick = null; fu.onsubmit = null;
+                fu.hidden = true; fu.innerHTML = '';
+                resolve(answers);
+            };
+            const next = (a) => {
+                answers[i].a = String(a || '').trim().slice(0, 200);
+                if (i < list.length - 1) { i++; draw(); } else { finish(); }
+            };
+            fu.onclick = (e) => {
+                const b = e.target.closest('button');
+                if (!b || b.type === 'submit') return;
+                if (b.hasAttribute('data-a')) {
+                    fu.querySelectorAll('[data-a]').forEach((x) => x.classList.toggle('is-picked', x === b));
+                    setTimeout(() => next(b.dataset.a), 260);   // the pick is seen before the next question slides in
+                } else if (b.hasAttribute('data-back')) {
+                    i = Math.max(0, i - 1); draw();
+                } else if (b.hasAttribute('data-skip')) {
+                    finish();
+                }
+            };
+            // An empty line keeps a choice picked before (after Back), else skips this one.
+            fu.onsubmit = (e) => { e.preventDefault(); next(fu.querySelector('input').value.trim() || fu.querySelector('[data-a].is-picked')?.dataset.a || ''); };
+            fu.hidden = false;
+            draw();
+        });
+    }
 
     /* The wait: the answer itself is written when the emailed link is opened. */
     async function prepare() {
@@ -714,6 +810,7 @@
         $('akFarmErr').hidden = true;
         token = null; email = '';
         box.value = ''; said.innerHTML = ''; grow();
+        fu.onclick = null; fu.onsubmit = null; fu.hidden = true; fu.innerHTML = ''; $('akChips').hidden = false;
         $('akSentTo').textContent = ''; $('akSentQ').textContent = '';
         show('akFarm');
     }

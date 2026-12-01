@@ -188,6 +188,7 @@ class AskAneeController extends Controller
             RateLimiter::hit($key, $decay);
         }
 
+        $keeps = AsAskQuestion::keepsFollowUps();
         $q->update([
             'question' => trim(preg_replace('/\s+/u', ' ', strip_tags($data['question']))),
             'status' => 'asked',
@@ -195,12 +196,12 @@ class AskAneeController extends Controller
             'reply' => null,
             'matchedPageId' => null,
             'answerError' => null,
-        ]);
+        ] + ($keeps ? ['followUps' => null] : []));
 
         /* Anee reads it off the request's clock: her first word can take
          * twenty seconds, and the edge in front of anee.io gives a request
          * about that long. The page asks after her answer (state). */
-        $read = function () use ($q) {
+        $read = function () use ($q, $keeps) {
             $c = $this->anee->classify($q->question, [
                 'name' => Str::before((string) $q->name, ' '),
                 'farm' => trim($q->farmWords() . ' of ' . Str::before((string) $q->cropLabel, ' (') . ($q->placeWords() ? ' in ' . $q->placeWords() : '')),
@@ -213,7 +214,9 @@ class AskAneeController extends Controller
                 'detectedCrop' => $c['crop'],
                 'matchedPageId' => $c['match'],
                 'status' => $c['agri'] ? 'ready' : 'declined',
-            ] : ['status' => 'failed', 'answerError' => Str::limit((string) $c['error'], 480, '')]);
+                // Her quick questions before the answer, when the question is too thin for a clear one (2026-12-02).
+            ] + ($keeps ? ['followUps' => $c['followUps'] ? ['asked' => $c['followUps'], 'answers' => null] : null] : [])
+                : ['status' => 'failed', 'answerError' => Str::limit((string) $c['error'], 480, '')]);
         };
         if (function_exists('fastcgi_finish_request')) {
             ignore_user_abort(true);
@@ -251,7 +254,37 @@ class AskAneeController extends Controller
             'token' => $q->token,
             'agri' => (bool) $q->isAgri,
             'reply' => $this->said((string) $q->reply),
+            'followUps' => $q->isAgri && AsAskQuestion::keepsFollowUps() ? array_values((array) (($q->followUps ?? [])['asked'] ?? [])) : [],
         ]);
+    }
+
+    /**
+     * Step 3, when Anee asked first (2026-12-02): what the farmer answered to her quick questions. Kept for the
+     * writer; a skipped one stays empty. Answers make the question this farm's own, so a page that answers the
+     * question in general no longer stands in for it.
+     */
+    public function details(Request $request)
+    {
+        $data = $request->validate([
+            'token' => 'required|string|size:40',
+            'answers' => 'array|max:4',
+            'answers.*.a' => 'nullable|string|max:200',
+        ]);
+        $q = $this->byToken($data['token']);
+        if (! $q || ! $q->isAgri || $q->status !== 'ready' || ! AsAskQuestion::keepsFollowUps()) {
+            return $this->json(false, 'That question has expired. Please ask it again.', [], 410);
+        }
+        // The questions are hers, as kept; only the answers come from the page, matched by position.
+        $asked = array_values((array) (($q->followUps ?? [])['asked'] ?? []));
+        $answers = [];
+        foreach ($asked as $i => $f) {
+            $a = trim(preg_replace('/\s+/u', ' ', strip_tags((string) ($data['answers'][$i]['a'] ?? ''))));
+            $answers[] = ['q' => (string) ($f['q'] ?? ''), 'a' => Str::limit($a, 200, '')];
+        }
+        $given = collect($answers)->contains(fn ($x) => $x['a'] !== '');
+        $q->update(['followUps' => ['asked' => $asked, 'answers' => $answers]] + ($given ? ['matchedPageId' => null] : []));
+
+        return $this->json(true, 'Thank you.', ['given' => $given]);
     }
 
     /** Step 4: the answer email, after the wait. The question joins the lead. */
