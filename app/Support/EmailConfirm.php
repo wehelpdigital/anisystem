@@ -58,6 +58,15 @@ final class EmailConfirm
             ->where('deleteStatus', 1)->exists();
     }
 
+    /** A fresh confirmation link for this account: signed, good for 3 days (the emails say so). */
+    public static function link(User $user): string
+    {
+        return URL::temporarySignedRoute('verify.email', now()->addDays(3), [
+            'id' => $user->id,
+            'hash' => sha1(mb_strtolower($user->email)),
+        ]);
+    }
+
     /**
      * The confirmation link, mailed. One a minute per account at most (the same rest the inbox page shows); true when
      * one went out now.
@@ -67,10 +76,7 @@ final class EmailConfirm
         if (! $force && ! Cache::add('verify-resend:' . $user->id, 1, 60)) {
             return false;
         }
-        $link = URL::temporarySignedRoute('verify.email', now()->addDays(3), [
-            'id' => $user->id,
-            'hash' => sha1(mb_strtolower($user->email)),
-        ]);
+        $link = self::link($user);
         $mail = app(MailService::class);
 
         /* The words live in the mother app's email editor (email_verification)

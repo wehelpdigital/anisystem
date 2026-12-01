@@ -165,6 +165,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $schedule->command('auto:remind')->dailyAt('09:30')->timezone('Asia/Manila')->withoutOverlapping(30)->runInBackground();
         // Global Lots (2026-10-16): the bell asks to check a lot whose answers are six months old.
         $schedule->command('lots:remind')->dailyAt('08:30')->timezone('Asia/Manila')->withoutOverlapping(30)->runInBackground();
+        // Up to three "confirm your email" reminders (2026-12-01): hourly, so each lands near the hour its
+        // person signed up; the class itself keeps to 7 in the morning until 9 at night, Manila.
+        $schedule->command('verify:remind')->hourlyAt(25)->withoutOverlapping(30)->runInBackground();
         // The newsletter (2026-10-17): lists kept in step, timed emails at their
         // hour, and the day's campaigns once, after the send time (6:00 in the
         // morning, Philippine time, the owner) and the morning's news roundup

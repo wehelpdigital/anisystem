@@ -306,6 +306,63 @@ HTML;
         return '<p class="ae-muted" style="margin:18px 0 16px;font-size:13.5px;line-height:1.55;color:#5f6b55;">' . $html . '</p>';
     }
 
+    /**
+     * Which of a short run of emails this is ("Paalala 2 ng 3"): the label,
+     * then one bar per email, the ones before in leaf green, this one gold,
+     * the ones still to come pale. Tables only, so Outlook draws it too.
+     */
+    public static function steps(int $n, int $of, string $label): string
+    {
+        $bars = '';
+        for ($i = 1; $i <= $of; $i++) {
+            $c = $i < $n ? self::LEAF : ($i === $n ? self::GOLD : '#d9e3cc');
+            $bars .= ($i > 1 ? '<td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>' : '')
+                . '<td width="34" height="6" bgcolor="' . $c . '" style="width:34px;height:6px;font-size:0;line-height:6px;background:' . $c . ';border-radius:999px;">&nbsp;</td>';
+        }
+
+        return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px;"><tr>'
+            . '<td class="ae-muted" valign="middle" style="padding:0 12px 0 0;font-size:11.5px;line-height:1.4;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#5f6b55;">' . e($label) . '</td>'
+            . '<td valign="middle"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>' . $bars . '</tr></table></td>'
+            . '</tr></table>';
+    }
+
+    /**
+     * A big number with its unit beside the line it belongs to ("3 araw /
+     * na lang gagana ang link"): for the one fact an email must not lose.
+     */
+    public static function countdown(string $big, string $unit, string $lineHtml): string
+    {
+        return '<table role="presentation" class="ae-panel ae-panel-gold" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fdf6dc" '
+            . 'style="background:#fdf6dc;border:1px solid #efd98a;border-radius:14px;border-collapse:separate;margin:18px 0;"><tr>'
+            . '<td width="86" align="center" valign="middle" style="width:86px;padding:16px 4px 16px 14px;">'
+            . '<div class="ae-ink" style="font-size:44px;line-height:1;font-weight:800;color:#2B3A1C;">' . e($big) . '</div>'
+            . '<div class="ae-muted" style="margin-top:4px;font-size:11.5px;line-height:1.3;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f6b55;">' . e($unit) . '</div>'
+            . '</td>'
+            . '<td valign="middle" style="padding:16px 18px 16px 10px;font-size:15px;line-height:1.55;">' . $lineHtml . '</td>'
+            . '</tr></table>';
+    }
+
+    /**
+     * A list with a round mark before each line: a green tick for what is
+     * waiting, a lock for what stays shut. Items are HTML.
+     *
+     * @param  array<int, string>  $items
+     */
+    public static function ticks(array $items, string $mark = 'tick'): string
+    {
+        [$sym, $bg, $fg] = $mark === 'lock' ? ['&#128274;', '#fdf6dc', '#2B3A1C'] : ['&#10003;', '#e4f0d4', '#3d6b22'];
+        $rows = '';
+        foreach ($items as $i => $html) {
+            $rows .= '<tr>'
+                . '<td width="30" valign="top" style="width:30px;padding:' . ($i ? '10px' : '2px') . ' 10px 0 0;">'
+                . '<div style="width:22px;height:22px;line-height:22px;border-radius:999px;background:' . $bg . ';color:' . $fg . ';text-align:center;font-size:12px;font-weight:800;">' . $sym . '</div></td>'
+                . '<td valign="top" style="padding:' . ($i ? '10px' : '2px') . ' 0 0;font-size:15px;line-height:1.55;">' . $html . '</td>'
+                . '</tr>';
+        }
+
+        return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 2px;">' . $rows . '</table>';
+    }
+
     /** A small uppercase label over a section. */
     public static function label(string $text): string
     {
