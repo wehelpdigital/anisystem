@@ -88,20 +88,37 @@
     .co-how li::before { counter-increment: h; content: counter(h); flex: none; width: 1.45rem; height: 1.45rem; border-radius: 999px; display: grid; place-items: center;
         background: #eef6e6; color: #2d5016; font-size: .78rem; font-weight: 900; margin-top: .05rem; }
     /* PayPal paid on the spot: its buttons, a soft wait while its script loads, a retry if it does not. */
-    .co-pp { position: relative; margin-top: 1rem; min-height: 7.4rem; }
-    .co-pp-wait { display: grid; gap: .7rem; }
+    /* The tray: the checkout's own soft panel, the buttons in our large button's shape on it. */
+    .co-pp { position: relative; margin-top: 1rem; padding: .9rem; border-radius: 1.25rem; background: #f7faf3; border: 1px solid #e5ebdf; }
+    .co-pp-btn:empty { display: none; }
+    .co-pp-btn { animation: coIn .3s cubic-bezier(.22,1,.36,1); }
+    .co-pp-or { display: flex; align-items: center; gap: .7rem; margin: .75rem .2rem; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #8a9a7c; }
+    .co-pp-or::before, .co-pp-or::after { content: ''; flex: 1; height: 1px; background: #dfe7d6; }
+    .co-pp-or[hidden], .co-pp-cards[hidden] { display: none; }
+    .co-pp-cards { display: flex; align-items: center; justify-content: center; gap: .45rem; margin-top: .6rem; font-size: .76rem; font-weight: 600; color: #6b7280; text-align: center; }
+    .co-pp-cards svg { width: 1.05rem; height: 1.05rem; flex: none; color: #4a7c2a; }
+    .co-pp-wait { display: grid; gap: .75rem; }
     .co-pp-wait[hidden] { display: none; }
-    .co-pp-wait i { display: block; height: 3rem; border-radius: 999px; background: linear-gradient(100deg, #eef2ea 30%, #f8faf5 50%, #eef2ea 70%); background-size: 220% 100%; animation: coShim 1.2s linear infinite; }
+    .co-pp-wait i { display: block; height: 52px; border-radius: 16px; background: linear-gradient(100deg, #e9eee3 30%, #f6f9f2 50%, #e9eee3 70%); background-size: 220% 100%; animation: coShim 1.2s linear infinite; }
+    .co-pp-wait i.is-gold { background: linear-gradient(100deg, #f9e7a6 30%, #fdf3cf 50%, #f9e7a6 70%); background-size: 220% 100%; }
+    .co-pp-wait b { display: flex; align-items: center; gap: .7rem; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #b4c2a6; }
+    .co-pp-wait b::before, .co-pp-wait b::after { content: ''; flex: 1; height: 1px; background: #e5ebdf; }
     @keyframes coShim { from { background-position: 220% 0; } to { background-position: -220% 0; } }
+    html.dark .co-pp { background: #172112; border-color: #2c3b24; }
+    html.dark .co-pp-or { color: #8fa37c; }
+    html.dark .co-pp-or::before, html.dark .co-pp-or::after, html.dark .co-pp-wait b::before, html.dark .co-pp-wait b::after { background: #2c3b24; }
+    html.dark .co-pp-cards { color: #a8bd93; }
+    html.dark .co-pp-cards svg { color: #86b556; }
+    html.dark .co-pp-wait i.is-gold { background: linear-gradient(100deg, #4a3f12 30%, #5c4f1a 50%, #4a3f12 70%); background-size: 220% 100%; }
     .co-pp-fail { display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: 1rem; border-radius: 1rem; text-align: center; font-size: .88rem; color: #7a4b00; background: #fff7e6; border: 1px solid #f6d58e; animation: coIn .26s cubic-bezier(.22,1,.36,1); }
     .co-pp-fail[hidden] { display: none; }
     /* PayPal's frames are light pages: in dark mode a frame of another colour scheme gets a white backdrop, so the
        box says light too and the buttons sit straight on the card. */
     #coPaypal { color-scheme: light; animation: coIn .3s cubic-bezier(.22,1,.36,1); }
-    html.dark .co-pp-wait i { background: linear-gradient(100deg, #1b2616 30%, #26331f 50%, #1b2616 70%); background-size: 220% 100%; }
+    html.dark .co-pp-wait i:not(.is-gold) { background: linear-gradient(100deg, #1f2b19 30%, #2a3922 50%, #1f2b19 70%); background-size: 220% 100%; }
     html.dark .co-pp-fail { background: #241d10; border-color: #5c4a24; color: #f5c77a; }
     html.dark .co-hint { background: #1b2616; color: #cfe3b9; }
-    @media (prefers-reduced-motion: reduce) { .co-pp-wait i, .co-pp-fail, #coPaypal { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .co-pp-wait i, .co-pp-fail, #coPaypal, .co-pp-btn { animation: none; } }
     /* The proof */
     .co-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; padding: .3rem; border-radius: 1rem; background: #f1f5ec; margin-top: 1rem; }
     .co-seg button { padding: .6rem .3rem; border-radius: .75rem; font-size: .84rem; font-weight: 800; color: #4b5563; transition: background .28s cubic-bezier(.22,1,.36,1), color .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1); }
@@ -201,7 +218,7 @@
                 @foreach ($methods as $key => $m)
                     <button type="button" class="co-method" role="radio" aria-checked="false" data-method="{{ $key }}" @disabled(! $m['ready'])>
                         {{-- The 'gcash' key is the QR: a QR Ph code any bank or wallet app pays. A buyer never reads which wallet it is (the owner, 2026-10-17). --}}
-                        <span class="logo {{ $key }}" aria-hidden="true">@if ($key === 'gcash')<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path stroke-linecap="round" d="M14 14h3v3M21 14v.01M14 21h.01M17.5 21H21v-3.5"/></svg>@else{{ ['bank' => '🏦', 'paypal' => 'P'][$key] ?? '₱' }}@endif</span>
+                        <span class="logo {{ $key }}" aria-hidden="true">@if ($key === 'gcash')<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path stroke-linecap="round" d="M14 14h3v3M21 14v.01M14 21h.01M17.5 21H21v-3.5"/></svg>@elseif ($key === 'paypal' && ! empty($m['online']))<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path stroke-linecap="round" d="M2.5 10h19M6.5 15h4"/></svg>@else{{ ['bank' => '🏦', 'paypal' => 'P'][$key] ?? '₱' }}@endif</span>
                         <span class="min-w-0">
                             <b>{{ $m['label'] }}</b>
                             <small>
@@ -291,10 +308,20 @@
                  window. The money is checked by PaypalCheckout when PayPal hands it over; nothing is typed here. --}}
             @if ($paypalOnline)
             <div data-pay="paypal" hidden>
-                <p class="co-sub text-center mt-1">Pay with your PayPal account, or with a debit or credit card. You do not need a PayPal account to pay by card.</p>
-                <div class="co-pp">
-                    <div class="co-pp-wait" id="coPpWait" aria-hidden="true"><i></i><i></i></div>
-                    <div id="coPaypal"></div>
+                <p class="co-sub text-center mt-1">Pay with your PayPal account, or with a debit or credit card.</p>
+                {{-- PayPal's two buttons drawn apart in our shape (2026-12-02, the owner: "make sure ... the button ...
+                     still looks great and follows the theme feel"): our large button's height and corners, the
+                     PayPal one gold like our yellow calls to action, the card one quiet like our white buttons (dark
+                     at night), with our own "or" between them, on a soft tray. --}}
+                <div class="co-pp" id="coPaypal">
+                    <div class="co-pp-wait" id="coPpWait" aria-hidden="true"><i class="is-gold"></i><b><span>or</span></b><i></i></div>
+                    <div class="co-pp-btn" id="coPpPaypal"></div>
+                    <div class="co-pp-or" id="coPpOr" hidden><span>or pay by card</span></div>
+                    <div class="co-pp-btn" id="coPpCard"></div>
+                    <p class="co-pp-cards" id="coPpCards" hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path stroke-linecap="round" d="M2.5 10h19M6.5 15h4"/></svg>
+                        No PayPal account needed for a card
+                    </p>
                     <div class="co-pp-fail" id="coPpFail" hidden>
                         <span>PayPal did not load. Check your connection, then try again.</span>
                         <button type="button" class="co-copy" id="coPpRetry">Try again</button>
@@ -500,9 +527,9 @@
         $('#coPpWait').hidden = false;
         try {
             const paypal = await loadPaypal();
-            box.innerHTML = '';
-            await paypal.Buttons({
-                style: { layout: 'vertical', shape: 'pill', color: 'gold', label: 'pay', height: 48 },
+            ['#coPpPaypal', '#coPpCard'].forEach((s) => { $(s).innerHTML = ''; });
+            // The same handlers for both buttons; only their look differs.
+            const handlers = {
                 createOrder: async () => {
                     try {
                         const res = await window.api(order.urls.paypalOpen, { method: 'POST' });
@@ -537,7 +564,22 @@
                 },
                 onCancel: () => window.toast?.('You closed PayPal. Nothing was taken. You can try again.', 'info'),
                 onError: () => window.toast?.('PayPal ran into a problem. Nothing was taken. Please try again.', 'error'),
-            }).render(box);
+            };
+            // Our large button's shape: 52px tall, 16px corners, the full width of the tray. PayPal's in its gold (our
+            // calls to action are yellow); the card one white like our quiet buttons, black at night.
+            const shape = { height: 52, borderRadius: 16, disableMaxWidth: true };
+            const night = document.documentElement.classList.contains('dark');
+            const payBtn = paypal.Buttons({ ...handlers, fundingSource: paypal.FUNDING.PAYPAL, style: { ...shape, color: 'gold', label: 'pay' } });
+            const cardBtn = paypal.Buttons({ ...handlers, fundingSource: paypal.FUNDING.CARD, style: { ...shape, color: night ? 'black' : 'white' } });
+            const drawn = [];
+            if (payBtn.isEligible()) drawn.push(payBtn.render('#coPpPaypal'));
+            // The card button only where PayPal offers it to this buyer; the "or" and the card line go with it.
+            const card = cardBtn.isEligible();
+            if (card) drawn.push(cardBtn.render('#coPpCard'));
+            if (!drawn.length) throw new Error('PayPal offers no way to pay here');
+            await Promise.all(drawn);
+            $('#coPpOr').hidden = !(card && payBtn.isEligible());
+            $('#coPpCards').hidden = !card;
             ppDrawn = true;
             $('#coPpWait').hidden = true;
         } catch (e) {
