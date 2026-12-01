@@ -15,12 +15,13 @@ namespace App\Support;
  * a line said once under its heading.
  *
  * 2026-10-18 (the owner: "update the pricing table comparison"): a row for
- * every module the dashboard's Global and Quick Tools open, grouped the way
- * a farmer meets them: the season, what Anee does, the field helpers and
- * calculators, the weather, the team, the records, the reports, the
- * community and news. No add-on any more: the field helpers come with
- * Libre + Anee and up (fieldHelpers), as do Satellite Weather (skyWeather)
- * and the NPK Plus calculator (npkPlus).
+ * every module the dashboard's Global and Quick Tools open. No add-on any
+ * more: the field helpers come with Libre + Anee and up (fieldHelpers), as do
+ * Satellite Weather (skyWeather) and the NPK Plus calculator (npkPlus).
+ *
+ * 2026-12-02: grouped by the season's stages, as the dashboard's icons are
+ * (Planning, Growing and crop care, Harvest and selling, Misc), no longer by
+ * who does the work ("Anee does it for you", "field helpers").
  */
 class PlanCompare
 {
@@ -41,7 +42,11 @@ class PlanCompare
         $ph = Region::ph();
         $open = Community::open();
 
-        return [
+        // The tools are grouped the way the dashboard groups them (2026-12-02, the owner: "update plans and prices and
+        // compare plans now that we fixed how the features are organized instead of categorizing like anee does it
+        // for you"): the season itself, every day, then Planning, Growing and crop care, Harvest and selling, the team
+        // and Misc, the same names and the same tools in each as the dashboard's icon groups.
+        $groups = [
             ['Seasons and fields', 'M12 21v-9m0 0C12 7 8 5 4 5c0 4 3 7 8 7zm0 0c0-4 3-7 8-7 0 4-4 7-8 7z', [
                 ['Active seasons', 'Seasons running at the same time', $count('schedulesActive')],
                 ['Archived seasons', 'Finished seasons you keep to look back on', $count('schedulesArchived')],
@@ -49,45 +54,52 @@ class PlanCompare
                 ['Global Lots', 'Each field once: its place, size, soil and water, read by every analysis', $all(), 'global-lots'],
                 ['Activities board, notes, tags', 'The whole season day by day', $all()],
                 ['Growth stages', 'Where every lot stands on any date', $all(), 'growth-stage'],
-                ['Protocol Builder', 'Write the season before day zero and make a season from it', $all(), 'protocol-builder'],
-                ['Farm maps', 'Draw, measure and pin your fields', fn (array $t) => empty($t['maps']) ? false : ($t['mapsTotal'] === null ? 'Unlimited' : (string) $t['mapsTotal']), 'maps'],
-                ['Drawings and photo capture', null, $all(), 'draw'],
+                ['Realign by Anee', 'The true growth stage of a lot, read from a photo', $gate('ai')],
             ]],
-            ['Anee does it for you', 'M11 3.5l1.7 4.4 4.4 1.7-4.4 1.7L11 15.7l-1.7-4.4-4.4-1.7 4.4-1.7L11 3.5zM18 14l.9 2.3 2.3.9-2.3.9L18 20.4l-.9-2.3-2.3-.9 2.3-.9L18 14z', [
-                ['Chat with Anee', 'Ask anything, send a photo', $gate('ai'), 'anee'],
-                ['Planting analyses', 'When to Plant, What to Plant, Variety Ranking, Crop Protocol', $gate('aiAnalyses'), 'anee-does-it'],
-                ['Satellite Analysis', 'Your field read from space: greenness, weak spots, radar through clouds', $gate('aiAnalyses'), 'satellite-analysis'],
-                ['Land Prep Planner', 'Every step of getting your lots ready, dated back from planting', $gate('aiAnalyses'), 'land-prep-planner'],
-                ['Anee Auto', 'Anee plans the whole season and keeps it on track', $gate('aiAnalyses'), 'anee-auto'],
-                ['Anee reviews your protocol', 'Problems, strengths and weak spots before you commit', $gate('aiAnalyses'), 'anee-review'],
-                ['Realign by Anee', 'The true growth stage of a lot', $gate('ai')],
+            ['Every day', 'M12 4v1.5M12 18.5V20M4 12h1.5M18.5 12H20M6.3 6.3l1.1 1.1M16.6 16.6l1.1 1.1M6.3 17.7l1.1-1.1M16.6 7.4l1.1-1.1M15.5 12a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0z', array_values(array_filter([
+                ['Chat with Anee', 'Ask anything about your farm, even with a photo', $gate('ai'), 'anee'],
                 // What a paid month brings (ManualPay grants creditsMonthly for
                 // every month bought); a plan with Anee but none buys packs.
                 ['AI credits included', 'Added for every month you pay for', fn (array $t) => empty($t['ai']) ? false
                     : (! empty($t['creditsMonthly']) ? $t['creditsMonthly'] . ' a month' : 'Buy packs'), 'credits'],
-            ], 'Anee works on AI credits, and every chat and analysis shows its price before it runs. She reads twenty years of your area\'s weather, and what she looks up about a variety or a product is kept, so the next look is quicker. Solo Farmer and Farm Owner add credits for every month you pay for, and any plan with Anee can buy more packs inside the app.'],
-            ['Field helpers and calculators', 'M14.5 5.2a4.2 4.2 0 00-5.3 5.3L4 15.7 7.3 19l5.2-5.2a4.2 4.2 0 005.3-5.3l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z', [
-                ['Pest Finder and Disease Finder', 'From the damage or the signs you see to what to spray', $gate('fieldHelpers'), 'pest-finder'],
-                ['Weed Control Helper', 'What works at your crop\'s age, group by group', $gate('fieldHelpers'), 'weed-control-helper'],
-                ['Nutrient Deficiency Finder', 'From the leaves you see to the missing nutrient', $gate('fieldHelpers'), 'nutrient-deficiency-finder'],
-                ['Variety Finder', 'Every registered variety, with days to harvest, yield and resistance', $gate('fieldHelpers'), 'variety-finder'],
-                ['Compatibility Checker', 'Which sprays and fertilizers go on together, the mixing order and the strength. Over 7,000 products ' . ($ph ? 'sold in the Philippines' : 'in the book'), $gate('fieldHelpers'), 'compatibility-checker'],
-                ['NPK Plus Calculator', 'Every nutrient in your fertilizer plan, against what your crop needs', $gate('npkPlus'), 'npk-plus'],
-                ['Coverage Planner', 'How long every fertilizer and spray on the plan keeps working, against what each stage needs', $gate('fieldHelpers'), 'range-effect'],
-                // The chart is read on every plan; Anee reading photos of the leaves needs her.
-                ['LCC Checker', 'Rice: is it time for nitrogen, and how much urea', fn (array $t) => ! empty($t['aiAnalyses']) ? 'Chart and photos' : 'Your own chart', 'lcc-checker'],
-                ['Benta o Bilad Calculator', 'Sell the palay wet or dry it first: which leaves you more money', $gate('bentaBilad'), 'benta-o-bilad'],
-                ['Hatian Calculator', 'The harvest shared fairly with your farm manager, in sacks or in money', $gate('hatian'), 'hatian'],
-                ['Market Price Forecast', 'Your crop\'s price this year and next, and the best months to sell', $gate('marketPrices'), 'market-forecast'],
-                ['Seed Count and Distance Calculator', 'The seeds for your spacing, or the spacing for your seeds, with the stand and the yield', $gate('seedCount'), 'seed-count-distance'],
-                ['How to Plant', 'How traditional farmers plant every crop, step by step, into your Protocol Builder', $gate('howToPlant'), 'how-to-plant'],
-            ], 'The calculators and finders use no credits. Anee reading a plan, a photo or a product the book does not know uses a few.'],
-            ['Weather', 'M3 15a4 4 0 004 4h9a5 5 0 10-.9-9.95A5.5 5.5 0 006.5 8 4.5 4.5 0 003 15z', [
-                ['Forecast', null, fn (array $t) => $t['weatherDays'] === null ? 'Full forecast' : 'Today and tomorrow', 'forecast'],
+                ['Weather forecast', null, fn (array $t) => $t['weatherDays'] === null ? 'Full forecast' : 'Today and tomorrow', 'forecast'],
                 ['Weather right now', 'Shown on your dashboard', $gate('weatherNow')],
+                $ph ? ['Latest in Agriculture', 'The farm news every few days, with what it means for your farm in Taglish and English', $all()] : null,
+                // Not sold while its doors are shut (AutoLock::DOORS, 2026-11-30).
+                AutoLock::doorsShown() ? ['Anee Auto', 'Anee plans the whole season and keeps it on track', $gate('aiAnalyses'), 'anee-auto'] : null,
+            ])), 'Anee works on AI credits, and every chat and analysis shows its price before it runs. Solo Farmer and Farm Owner add credits for every month you pay for, and any plan with Anee can buy more packs inside the app.'],
+            ['Planning', 'M9 4.5H7a2 2 0 00-2 2V19a2 2 0 002 2h10a2 2 0 002-2V6.5a2 2 0 00-2-2h-2M9 4.5V3.6c0-.6.5-1.1 1.1-1.1h3.8c.6 0 1.1.5 1.1 1.1v.9M9 4.5h6M8.6 11.2l1.5 1.5 2.7-2.9M8.6 16.3h6.8', [
+                ['When to Plant', 'Your safest planting window, from twenty years of your town\'s weather and the El Niño or La Niña outlook', $gate('aiAnalyses'), 'when-to-plant'],
+                ['What to Plant', 'The crops that fit your lot, your season and your market', $gate('aiAnalyses'), 'what-to-plant'],
+                ['Variety Ranking', 'The varieties ranked for your place and season', $gate('aiAnalyses'), 'variety-ranking'],
+                ['Variety Finder', 'Every registered variety, with days to harvest, yield and resistance', $gate('fieldHelpers'), 'variety-finder'],
+                ['Crop Protocol', 'Your whole season from Anee: fertilizer, sprays and water, lot by lot', $gate('aiAnalyses'), 'crop-protocol'],
+                ['Protocol Builder', 'Write the season before day zero and make a season from it', $all(), 'protocol-builder'],
+                ['Anee reviews your protocol', 'Problems, strengths and weak spots before you commit', $gate('aiAnalyses'), 'anee-review'],
+                ['Coverage Planner', 'How long every fertilizer and spray on the plan keeps working, against what each stage needs', $gate('fieldHelpers'), 'range-effect'],
+                ['NPK Plus Calculator', 'Every nutrient in your fertilizer plan, against what your crop needs', $gate('npkPlus'), 'npk-plus'],
+                ['Market Price Forecast', 'Your crop\'s price this year and next, and the best months to sell', $gate('marketPrices'), 'market-forecast'],
+                ['Land Prep Planner', 'Every step of getting your lots ready, dated back from planting', $gate('aiAnalyses'), 'land-prep-planner'],
+                ['Seed Spacing Calculator', 'The seeds for your spacing, or the spacing for your seeds, with the stand and the yield', $gate('seedCount'), 'seed-count-distance'],
+                ['How to Plant', 'How traditional farmers plant every crop, step by step, into your Protocol Builder', $gate('howToPlant'), 'how-to-plant'],
+            ], 'Decide what, when and how to plant. The calculators use no credits, and Anee\'s analyses show their price before they run.'],
+            ['Growing and crop care', 'M12 20v-8M12 12c0-4 2.8-6.6 7-6.6 0 4.1-2.8 6.6-7 6.6zM12 14.2c0-3.1-2.3-5.2-5.6-5.2 0 3.2 2.3 5.2 5.6 5.2zM5 20.5h14', [
+                ['Satellite Analysis', 'Your field read from space: greenness, weak spots, radar through clouds', $gate('aiAnalyses'), 'satellite-analysis'],
                 ['Satellite Weather', 'Clouds, rain radar and typhoon paths over your farm. Included, no pass to buy', $gate('skyWeather'), 'satellite-weather'],
                 ['Heat Map Forecast', "The week's heat over your lot, the best days and hours for the work, and the year month by month", $gate('heatMap'), 'heat-map-forecast'],
-            ]],
+                // The chart is read on every plan; Anee reading photos of the leaves needs her.
+                ['LCC Checker', 'Rice: is it time for nitrogen, and how much urea', fn (array $t) => ! empty($t['aiAnalyses']) ? 'Chart and photos' : 'Your own chart', 'lcc-checker'],
+                ['Weed Control Helper', 'What works at your crop\'s age, group by group', $gate('fieldHelpers'), 'weed-control-helper'],
+                ['Pest Finder and Disease Finder', 'From the damage or the signs you see to what to spray', $gate('fieldHelpers'), 'pest-finder'],
+                ['Nutrient Deficiency Finder', 'From the leaves you see to the missing nutrient', $gate('fieldHelpers'), 'nutrient-deficiency-finder'],
+                ['Compatibility Checker', 'Which sprays and fertilizers go on together, the mixing order and the strength. Over 7,000 products ' . ($ph ? 'sold in the Philippines' : 'in the book'), $gate('fieldHelpers'), 'compatibility-checker'],
+            ], 'Keep your crop healthy until harvest.'],
+            ['Harvest and selling', 'M12 21.5V8M12 8c-1.7-.8-2.4-2.4-2-4.2 1.7.6 2.5 2.2 2 4.2zM12 8c1.7-.8 2.4-2.4 2-4.2-1.7.6-2.5 2.2-2 4.2zM12 12.5c-2-.6-3.1-2.2-2.9-4.2 2 .5 3.1 2.1 2.9 4.2zM12 12.5c2-.6 3.1-2.2 2.9-4.2-2 .5-3.1 2.1-2.9 4.2zM12 17c-2.2-.5-3.4-2.1-3.3-4.2 2.2.4 3.4 2 3.3 4.2zM12 17c2.2-.5 3.4-2.1 3.3-4.2-2.2.4-3.4 2-3.3 4.2z', [
+                ['Benta o Bilad Calculator', 'Sell the palay wet or dry it first: which leaves you more money', $gate('bentaBilad'), 'benta-o-bilad'],
+                ['Hatian Calculator', 'The harvest shared fairly with your farm manager, in sacks or in money', $gate('hatian'), 'hatian'],
+                ['Labor report and observations', null, $all(), 'labor-report'],
+                ['Compare Reports and every other report', 'Expenses, profit, the Anee Season Report, Analyze So Far and View as Protocol', $gate('reportsAll'), 'compare-reports'],
+            ], 'Sell well and share the harvest fairly.'],
             ['Workers and team', 'M17 20h5v-1a4 4 0 00-4-4h-1M9 11a4 4 0 100-8 4 4 0 000 8zm8 0a3 3 0 100-6M2 20v-1a5 5 0 015-5h4a5 5 0 015 5v1H2z', [
                 ['Workers and payroll', 'Rates, attendance and labor cost on every task', $gate('workers'), 'workers'],
                 ['Global Workers', 'Your crew once, put on any season or land prep plan', $gate('workers')],
@@ -96,25 +108,22 @@ class PlanCompare
                 ['Collab Room', 'Team chat, whiteboard and calls', $gate('collab'), 'mod-collab-room'],
                 ['Logs diary', 'Every change and who made it', $gate('auditLogs')],
             ]],
-            ['Records and media', 'M4 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM8 14l2.5-3 2 2.5L15 10l3 4', [
+            ['Misc', 'M6 4h3a2 2 0 012 2v3a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2zM15 4h3a2 2 0 012 2v3a2 2 0 01-2 2h-3a2 2 0 01-2-2V6a2 2 0 012-2zM6 13h3a2 2 0 012 2v3a2 2 0 01-2 2H6a2 2 0 01-2-2v-3a2 2 0 012-2zM15 13h3a2 2 0 012 2v3a2 2 0 01-2 2h-3a2 2 0 01-2-2v-3a2 2 0 012-2z', [
                 ['Global Notes and Gallery', 'Every note, photo and drawing from every season', $all(), 'global-notes'],
+                ['Farm maps', 'Draw, measure and pin your fields', fn (array $t) => empty($t['maps']) ? false : ($t['mapsTotal'] === null ? 'Unlimited' : (string) $t['mapsTotal']), 'maps'],
+                ['Drawings and photo capture', null, $all(), 'draw'],
                 ['Contact List', 'Workers, buyers, traders and suppliers', $all(), 'contact-list'],
                 ['Voice notes', null, $gate('voiceFarm'), 'quick-voice'],
                 ['Video recording', null, $gate('videoRecording'), 'quick-record'],
                 ['Document uploads', null, $gate('docUploads'), 'mod-documentation'],
+                ['The Stash', 'Partners\' magazines and guides, read in the app', $all()],
                 ['Offline mode', 'Keep working where there is no signal', $gate('offline')],
                 ['Storage', null, fn (array $t) => $t['storageGb'] . ' GB' . ($paid($t) ? ', expandable' : '')],
-            ]],
-            ['Reports', 'M4 19h16M7 16v-4m5 4V8m5 8v-6', [
-                ['Labor report and observations', null, $all(), 'labor-report'],
-                ['Expenses, profit and every other report', 'Anee Season Report, Analyze So Far, View as Protocol and Compare Reports included', $gate('reportsAll'), 'compare-reports'],
-            ]],
-            // While the Community is closed (App\Support\Community) its rows are out of the table: a plan does not sell rooms
-            // nobody can open. The news and The Stash stay.
-            [$open ? 'Community and news' : 'News and reading', 'M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-1.4-.6M15 4H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l4-4h4a2 2 0 002-2V6a2 2 0 00-2-2z', array_values(array_filter([
+            ], 'Your farm records, quick notes and more.'],
+            // While the Community is closed (App\Support\Community) its rows are out of the table: a plan does not sell
+            // rooms nobody can open.
+            ['Community', 'M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-1.4-.6M15 4H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l4-4h4a2 2 0 002-2V6a2 2 0 00-2-2z', array_values(array_filter([
                 $open ? ['Community feed', 'Post and read with photos', $all()] : null,
-                $ph ? ['Latest in Agriculture', 'The farm news every few days, with what it means for your farm in Taglish and English', $all()] : null,
-                ['The Stash', 'Partners\' magazines and guides, read in the app', $all()],
                 $open ? ['Video and voice posts', null, $gate('communityVideo')] : null,
                 $open ? ['Discussion rooms to join', null, fn (array $t) => $t['discussionJoin'] === null ? 'Unlimited' : (string) $t['discussionJoin']] : null,
                 $open ? ['Private rooms', 'Password and approval rooms', $gate('discussionPrivateJoin')] : null,
@@ -126,5 +135,8 @@ class PlanCompare
                 ['Ads in the app', 'They keep Libre free', fn (array $t) => $adFree($t) ? 'None' : 'A few'],
             ]],
         ];
+
+        // A group with nothing to show (the Community while it is closed) is left out.
+        return array_values(array_filter($groups, fn ($g) => ! empty($g[2])));
     }
 }

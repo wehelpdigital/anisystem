@@ -8,7 +8,7 @@
 @include('public.partials.site-css')
 
 @section('title', 'Pricing Comparison: Every anee.io Plan Side by Side')
-@section('meta_description', 'Compare anee.io plans side by side: seasons, lots, Anee, the field helpers, NPK Plus, Satellite Weather, workers, reports and storage. Libre is free.')
+@section('meta_description', 'Compare anee.io plans side by side, stage by stage: planning, growing and crop care, harvest and selling, Anee, workers, reports and storage. Libre is free.')
 
 @push('head')
     <link rel="canonical" href="{{ route('pricing.compare') }}">

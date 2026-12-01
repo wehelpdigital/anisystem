@@ -76,22 +76,24 @@ return [
         'ai'                => false,   // Anee is the ₱100 step up: Libre + Anee
         'aiAnalyses'        => false,
 
+        // By the season's stages, as the dashboard groups its tools (2026-12-02, the owner: "update plans and prices
+        // ... now that we fixed how the features are organized").
         'features' => [
             '1 active season (+1 archived)',
-            'Activities, notes, tags, growth stages',
-            'Global Lots, contacts, drawings and photos',
-            'Protocol Builder, and the LCC Checker with your own chart',
-            'Weather today and tomorrow',
-            'Observations, labor report',
+            'Activities, notes, tags and growth stages',
+            'Planning: the Protocol Builder',
+            'Growing: the weather today and tomorrow, and the LCC Checker with your own chart',
+            'Harvest and selling: Benta o Bilad, the Hatian Calculator, observations and the labor report',
+            'Global Lots, contacts, drawings, photos and voice notes',
             'Community, the farm news and offline mode',
             '1 GB storage',
             'Shows a few ads',
         ],
         'excludes' => [
-            'Anee: AI chat, analyses and credits (Libre + Anee)',
-            'The field helpers, the Compatibility Checker and the Range Effect calendar (Libre + Anee)',
-            'Satellite Weather, the Heat Map Forecast, NPK Plus and Maps (Libre + Anee)',
-            'Market Price Forecast, Seed Count and Distance, How to Plant (Libre + Anee)',
+            'Anee: AI chat and credits (Libre + Anee)',
+            'Planning: When and What to Plant, Variety Ranking, Crop Protocol, Land Prep, NPK Plus, Market Price, Seed Spacing, How to Plant (Libre + Anee)',
+            'Growing: Satellite Analysis and Weather, the Heat Map, the weed, pest, disease and nutrient finders (Libre + Anee)',
+            'Maps (Libre + Anee)',
             'Workers and inventory (Solo Farmer)',
             'Video recording, worker logins, Collab Room',
             'Full weather, all reports, document uploads',
@@ -149,25 +151,23 @@ return [
         'ai'                => true,
         'aiAnalyses'        => true,
 
+        // Anee Auto is left out while its doors are shut (AutoLock::DOORS, 2026-11-30).
         'features' => [
             'Everything in Libre',
             'Anee AI chat: ask anything, show a photo',
-            'All AI analyses: What to Plant, When to Plant, Variety Ranking, Crop Protocol, Satellite Analysis',
-            'Land Prep Planner, Anee Auto and Realign by Anee',
-            'Field helpers: the pest, disease, weed, nutrient and variety finders and the Compatibility Checker',
-            'The Range Effect calendar: how long every fertilizer and spray keeps working',
-            'Satellite Weather, the Heat Map Forecast and the NPK Plus calculator',
+            'Planning: When to Plant, What to Plant, Variety Ranking, the Variety Finder, Crop Protocol, the Coverage Planner, NPK Plus, the Market Price Forecast, the Land Prep Planner, the Seed Spacing Calculator and How to Plant',
+            'Growing and crop care: Satellite Analysis, Satellite Weather, the Heat Map Forecast, the LCC Checker with photos, the weed, pest, disease and nutrient finders and the Compatibility Checker',
+            'Realign by Anee: the true growth stage of a lot',
             'Maps: draw and measure up to 3 fields',
-            'The Market Price Forecast, the Seed Count and Distance Calculator and How to Plant',
             'Buy AI credit packs whenever you need more',
             'No ads',
         ],
         'sheet' => [
             'Your Libre plan exactly as it is',
             'Anee AI chat: ask anything, show a photo',
-            'Every AI analysis, the Land Prep Planner and Anee Auto',
-            'The field helpers, Satellite Weather, the Heat Map, NPK Plus and Maps',
-            'The Market Price Forecast, Seed Count and How to Plant',
+            'Planning: When and What to Plant, Crop Protocol, Land Prep, NPK Plus, Market Price, Seed Spacing',
+            'Growing: Satellite Analysis and Weather, the Heat Map, the weed, pest, disease and nutrient finders',
+            'Maps for 3 fields, and Realign by Anee',
             'Buy AI credit packs whenever you need more, and no ads',
         ],
         'excludes' => [
@@ -225,11 +225,11 @@ return [
 
         'features' => [
             'Everything in Libre + Anee',
-            '3 active seasons (+5 archived)',
-            'Up to 5 lots per season',
-            'Full weather, unlimited maps, video and voice recording',
-            'All reports, with Compare Reports and the Anee Season Report',
+            '3 active seasons (+5 archived), up to 5 lots each',
+            'Growing: the full weather forecast and the weather right now',
+            'Harvest and selling: every report, with Compare Reports and the Anee Season Report',
             'Workers (without logins), Global Workers and inventory',
+            'Unlimited maps, video and voice recording, document uploads',
             'Full community access',
             '30 AI credits each renewal, and you can buy more',
             '6 GB storage (you can add more)',
@@ -238,9 +238,9 @@ return [
         'sheet' => [
             'Everything in Libre + Anee',
             '3 active seasons, 5 lots each',
+            'The full weather, and every report with Compare Reports',
             'Workers (without logins) and inventory',
-            'Full weather, all reports, unlimited maps',
-            'Video and voice, documents, no ads',
+            'Unlimited maps, video and voice, documents, no ads',
             '30 AI credits every renewal, 6 GB storage',
         ],
         'excludes' => [
