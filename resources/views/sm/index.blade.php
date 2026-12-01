@@ -294,214 +294,153 @@
             .se-chev, .se-card.is-folding .se-fold-wrap { transition: none; }
         }
 
-        /* ---- season cards: each schedule is a shelfful of ground, so the
-           card leads with a field-toned cover, the crops growing on it, and
-           where the season stands — before any chrome. ---- */
-        .se-card { overflow: hidden; }
-        /* One level row — crops, name and status share a line, vertically
-           centred, instead of the pill floating a corner higher than the
-           name it describes. */
-        .se-cover { position: relative; height: 4.6rem; display: flex; align-items: center;
-            gap: .6rem; padding: .55rem .8rem; }
-        /* Soft, desaturated tints — the status is the weather over the field.
-           The cover breathes on the shared gradSweep tide: slow enough that a
-           shelf of seasons shimmers like ground, not like adverts.
-           !important because every status (and its night twin, at higher
-           specificity) paints via the `background` shorthand, which quietly
-           resets background-size to auto. */
-        /* Earth, not weather.
-         *
-         * The three status tints were three different colours doing the job
-         * the dot and the word beside them already do, and a shelf of them
-         * read as a paint chart. One ground for every season — tilled soil,
-         * light enough to keep dark type on it — and the status stays where
-         * it was said: in the dot and in the word.
-         *
-         * Each cover drifts on its own clock (--sw-t) from its own point in
-         * the cycle (--sw-d, a negative delay, so it starts mid-sweep). A
-         * shelf where every gradient slid the same way at the same moment
-         * read as one animation playing on six cards. */
-        .se-cover { background-size: 220% 100% !important;
-            animation: gradSweep var(--sw-t, 13s) ease-in-out infinite alternate;
-            animation-delay: var(--sw-d, 0s); }
-        @media (prefers-reduced-motion: reduce) { .se-cover { animation: none; } }
-        .se-cover-active, .se-cover-setup, .se-cover-generated,
-        .se-cover-completed, .se-cover-draft, .se-cover-archived {
-            background: linear-gradient(120deg, #f4e9dc, #dfc9ac 42%, #cbb08c 68%, #ecdfcd); }
-        /* A faint horizon line so the tint reads as ground, not just paint. */
-        .se-cover::after { content: ''; position: absolute; inset: auto 0 0 0; height: 1.4rem;
-            background: linear-gradient(180deg, transparent, rgb(0 0 0 / .05)); pointer-events: none; }
-        .se-crops { font-size: 1.7rem; line-height: 1; letter-spacing: .1em; position: relative; z-index: 1;
-            flex-shrink: 0; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .12)); }
-        /* The schedule's name IS the banner: it stands on the cover beside
-           the crops, and the body below is all season-reading. */
-        .se-title { position: relative; z-index: 1; min-width: 0; flex: 1 1 auto;
-            font-weight: 800; font-size: 1rem; line-height: 1.25; color: var(--color-gray-900);
-            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-            text-shadow: 0 1px 0 rgb(255 255 255 / .5); }
-        html.dark .se-title { color: #e8efe1; text-shadow: none; }
-        .se-status { position: relative; z-index: 1; margin-left: auto; flex-shrink: 0;
-            /* The chevron sits after this, so the gap between them is the
-               cover's own gap rather than a nudge. */
-            display: inline-flex; align-items: center;
-            gap: .35rem; padding: .28rem .6rem; border-radius: 999px; background: rgb(255 255 255 / .85);
-            font-size: .68rem; font-weight: 700; color: var(--color-gray-700); text-transform: capitalize;
-            backdrop-filter: blur(2px); }
-        .se-dot { width: .5rem; height: .5rem; border-radius: 999px; background: #9ca3af; }
-        .se-dot-active { background: #4a7c2a; box-shadow: 0 0 0 3px rgb(74 124 42 / .18); }
-        .se-dot-setup { background: #d97706; }
-        .se-dot-generated { background: #6366f1; }
-        .se-dot-completed { background: #2563eb; }
-        .se-dot-archived { background: #374151; }
-        /* The same ground after dark: turned earth rather than five colours
-           of night. The status still speaks in the dot and the word. */
-        html.dark .se-cover-active, html.dark .se-cover-setup,
-        html.dark .se-cover-generated, html.dark .se-cover-completed,
-        html.dark .se-cover-draft, html.dark .se-cover-archived {
-            background: linear-gradient(120deg, #2a2018, #3a2c1e 42%, #4a3826 68%, #2f241a); }
-        html.dark .se-status { background: rgb(0 0 0 / .45); color: #d5dfc9; }
+        /* ---- season cards (2026-12-01, the owner: "each container of the cropping schedule can you make it look
+           good or better"): the dashboard's dress. A white card in a quiet frame that drifts slowly round, the crop
+           on a pale plate beside the season's name and dates, where each lot stands in a soft panel, the three
+           counts as small tiles, and Open at the foot, level across a row. ---- */
+        .se-card { position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+            border-radius: 1.35rem; background: var(--color-white); box-shadow: 0 14px 30px -26px rgb(20 33 12 / .4);
+            --g1: #c6e2b0; --g2: #ebf4dc; --g3: #c4e3da; --gb: #edf6e5; --gi: #3d7a2a;
+            transition: transform .32s cubic-bezier(.22,1,.36,1), box-shadow .32s cubic-bezier(.22,1,.36,1); }
+        .se-card.is-closed { --g1: #c8d2f2; --g2: #e6eefb; --g3: #d2e6d8; --gb: #edf1fc; --gi: #4c65e0; }
+        .se-card.is-archived { --g1: #dcdfe4; --g2: #f1f3f5; --g3: #d8dde3; --gb: #f1f3f5; --gi: #4b5563; }
+        /* The frame: a 1.5px masked gradient, each card on its own clock and starting point. */
+        .se-card::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1.5px; pointer-events: none;
+            background: linear-gradient(115deg, var(--g1), var(--g2), var(--g3), var(--g2), var(--g1)); background-size: 250% 250%;
+            animation: seFrameFlow calc(var(--sw-t, 13s) * 1.8) ease-in-out infinite alternate; animation-delay: var(--sw-d, 0s);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+        @keyframes seFrameFlow { to { background-position: 300% 50%; } }
+        @media (hover: hover) { .se-card:hover { transform: translateY(-2px); box-shadow: 0 22px 36px -28px rgb(20 33 12 / .5); } }
+        html.dark .se-card { background: #121a0e; box-shadow: none; }
+        html.dark .se-card::before { opacity: .3; }
+        @media (prefers-reduced-motion: reduce) { .se-card::before { animation: none; } .se-card { transition: none; } .se-card:hover { transform: none; } }
+        html.sm-still .se-card::before { animation: none; }
 
-        .se-desc { font-size: .8rem; color: var(--color-gray-500);
+        /* The head: the crop's plate, the name with its dates under it, the two tools, the fold arrow. It is the
+           fold handle too. */
+        .se-cover { position: relative; display: flex; align-items: center; gap: .7rem; padding: .95rem .7rem .55rem .95rem; }
+        .se-crops { position: relative; flex: none; width: 2.75rem; height: 2.75rem; border-radius: .9rem; display: grid; place-items: center;
+            font-size: 1.45rem; line-height: 1; background: var(--gb); }
+        .se-crops-more { position: absolute; right: -.35rem; bottom: -.3rem; min-width: 1.15rem; height: 1.15rem; padding: 0 .25rem; border-radius: 999px;
+            display: grid; place-items: center; font-size: .6rem; font-weight: 800; color: var(--gi); background: var(--color-white);
+            box-shadow: 0 0 0 1.5px var(--gb), 0 3px 6px -3px rgb(20 33 12 / .35); }
+        html.dark .se-crops { background: #1f2a17; }
+        html.dark .se-crops-more { background: #121a0e; color: #cfe3b9; box-shadow: 0 0 0 1.5px #1f2a17; }
+        .se-head { min-width: 0; flex: 1 1 auto; display: grid; gap: .15rem; }
+        /* Two lines before it gives up: a season's name is what anybody scans this shelf for. */
+        .se-title { min-width: 0; font-weight: 800; font-size: 1rem; line-height: 1.25; color: var(--color-gray-900); overflow-wrap: anywhere;
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        /* On the cover, so they sit on a tinted ground rather than on white:
-           the ink is the cover's own dark green, held back until a thumb or a
-           pointer comes near. z-index because the cover paints a gradient
-           over itself and these have to be above it to be clickable. */
-        .se-tools { position: relative; z-index: 1; flex: none; margin-left: auto;
-            display: inline-flex; align-items: center; gap: .1rem; }
-        .se-tool { width: 1.9rem; height: 1.9rem; flex: none;
-            display: inline-flex; align-items: center; justify-content: center;
-            border-radius: .5rem; color: rgb(61 104 35 / .5);
-            transition: background .28s cubic-bezier(.22,1,.36,1), color .28s cubic-bezier(.22,1,.36,1); }
-        .se-tool svg { width: 1rem; height: 1rem; }
-        .se-tool:hover { background: rgb(255 255 255 / .55); color: #2f5219; }
-        .se-tool.is-danger:hover { background: rgb(255 255 255 / .7); color: #dc2626; }
-        html.dark .se-tool { color: rgb(213 223 201 / .55); }
-        html.dark .se-tool:hover { background: rgb(0 0 0 / .3); color: #e8efe1; }
-        html.dark .se-tool.is-danger:hover { color: #fca5a5; }
+        .se-sub { display: flex; align-items: center; gap: .4rem; min-width: 0; font-size: .7rem; font-weight: 600; color: var(--color-gray-500); }
+        .se-sub > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .se-state { flex: none; padding: .1rem .45rem; border-radius: 999px; font-size: .6rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+            color: var(--gi); background: var(--gb); }
+        html.dark .se-title { color: #e8efe1; }
+        html.dark .se-sub { color: #93a684; }
+        html.dark .se-state { color: #d9e7c8; background: #1f2a17; }
+        .se-tools { flex: none; display: inline-flex; align-items: center; gap: .1rem; }
+        .se-tool { width: 2rem; height: 2rem; flex: none; display: inline-grid; place-items: center; border-radius: 999px; color: var(--color-gray-400);
+            transition: background-color .28s cubic-bezier(.22,1,.36,1), color .28s cubic-bezier(.22,1,.36,1); }
+        .se-tool svg { width: .95rem; height: .95rem; }
+        .se-tool:hover { background: var(--gb); color: var(--gi); }
+        .se-tool.is-danger:hover { background: #fdecec; color: #dc2626; }
+        html.dark .se-tool { color: #7f9270; }
+        html.dark .se-tool:hover { background: rgb(255 255 255 / .06); color: #e8efe1; }
+        html.dark .se-tool.is-danger:hover { background: rgb(220 38 38 / .15); color: #fca5a5; }
         @media (prefers-reduced-motion: reduce) { .se-tool { transition: none; } }
-        /* The status WORD is the first thing to give up its space when the
-           row runs out. The two tools and the chevron are hit targets and
-           cannot shrink, and the season's name is what anybody is scanning
-           for — so on a phone the pill keeps its coloured dot, which is the
-           whole of the signal, and drops the five letters that repeat it.
-           That is about seventy pixels back to the title. */
-        @media (max-width: 480px) {
-            .se-status { font-size: 0; gap: 0; padding: .3rem; }
-            .se-status .se-dot { width: .5rem; height: .5rem; }
-        }
-        /* Where the crop stands today — the one line a farmer opens this
-           page for, so it reads before the counts do. */
-        /* One lot at a time, slid rather than stacked: a season with five
-           lots would otherwise push the card's own buttons off the screen.
-           A native scroller, so a thumb swipes it and a keyboard can too. */
-        .se-reads { margin-top: .6rem; }
-        /* overscroll-behavior-x: none is the whole fix for the bounce. A
-           scroll container drags elastically past its own ends by default,
-           and inside a card that reads as the card stretching and springing
-           back rather than as a strip reaching its last lot. `contain` is not
-           enough — that only stops the pull reaching the page behind it. */
-        .se-reads-rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
-            overscroll-behavior-x: none; scroll-behavior: smooth;
+        .se-chev { color: var(--color-gray-400); }
+        .se-cover:hover .se-chev { color: var(--gi); }
+        html.dark .se-chev { color: #93a684; }
+
+        /* The body: Open sits at the foot, so a row of cards has its buttons on one line. */
+        .se-card .se-fold-wrap { flex: 1 1 auto; display: flex; flex-direction: column; }
+        .se-body { flex: 1 1 auto; display: flex; flex-direction: column; padding: .35rem .95rem .95rem; }
+        .se-desc { margin-bottom: .1rem; font-size: .78rem; line-height: 1.45; color: var(--color-gray-500);
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        html.dark .se-desc { color: #93a684; }
+
+        /* Where each lot stands, in a soft panel. One lot at a time, slid rather than stacked: a season with five
+           lots would otherwise push the card's own buttons off the screen. A native scroller, so a thumb swipes it
+           and a keyboard can too. */
+        .se-panel { margin-top: .5rem; padding: .75rem .85rem .7rem; border-radius: 1rem; background: #f7faf2; border: 1px solid #e6efda; }
+        html.dark .se-panel { background: rgb(255 255 255 / .035); border-color: #26331b; }
+        .se-card.is-closed .se-panel { background: #f6f8fd; border-color: #e2e8f8; }
+        html.dark .se-card.is-closed .se-panel { background: rgb(255 255 255 / .035); border-color: #26331b; }
+        /* overscroll-behavior-x: none stops the card seeming to stretch past its last lot; snap-stop moves one lot a flick. */
+        .se-reads-rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: none; scroll-behavior: smooth;
             align-items: stretch; scrollbar-width: none; -ms-overflow-style: none; }
         .se-reads-rail::-webkit-scrollbar { display: none; }
-        /* scroll-snap-stop: always so a hard flick moves one lot, not four —
-           skipping past the lot you were reaching for is its own kind of
-           bounce. */
-        .se-reads-rail > .se-slide { flex: 0 0 100%; scroll-snap-align: start;
-            scroll-snap-stop: always; min-width: 0; }
-        .se-reads-rail .se-read { margin-top: 0; }
+        .se-reads-rail > .se-slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; min-width: 0; }
+        .se-read { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+        .se-read-day { font-size: 1.2rem; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; color: #3d6823; white-space: nowrap; }
+        .se-read-stage { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: .16rem .55rem; border-radius: 999px;
+            font-size: .68rem; font-weight: 800; color: #3d6823; background: var(--color-white); border: 1px solid #dbe8cb; }
+        .se-read-lot { margin-top: .3rem; font-size: .72rem; font-weight: 600; color: var(--color-gray-500);
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        html.dark .se-read-day { color: #a5c97e; }
+        html.dark .se-read-stage { color: #cfe3b9; background: rgb(255 255 255 / .05); border-color: #2b3a1c; }
+        html.dark .se-read-lot { color: #93a684; }
         /* One bar per lot: they are at different points in different crops. */
-        .se-lotbar { height: .3rem; border-radius: 999px; background: var(--color-gray-100);
-            overflow: hidden; margin-top: .35rem; }
-        .se-lotbar span { display: block; height: 100%; border-radius: 999px;
-            background: linear-gradient(90deg, #8fbf5e, #4a7c2a);
-            /* The day-count fills share the gradSweep tide (layout). */
-            background-size: 220% 100%;
-            animation: gradSweep 9s ease-in-out infinite alternate; }
-        @media (prefers-reduced-motion: reduce) { .se-lotbar span { animation: none; } }
+        .se-lotbar, .se-prog { height: .42rem; border-radius: 999px; background: #e6eedb; overflow: hidden; margin-top: .55rem; }
+        .se-lotbar span, .se-prog span { display: block; height: 100%; border-radius: 999px;
+            background: linear-gradient(90deg, #8fbf5e, #4a7c2a); background-size: 220% 100%;
+            animation: gradSweep 9s ease-in-out infinite alternate; transition: width .28s cubic-bezier(.22,1,.36,1); }
+        @media (prefers-reduced-motion: reduce) { .se-lotbar span, .se-prog span { animation: none; transition: none; } }
         /* Past its harvest day: the bar full and red, the words saying by how much (2026-10-28). Harvested: full and gold. */
         .se-lotbar.is-late span { background: linear-gradient(90deg, #f08a7e, #c2453d); animation: none; }
         .se-lotbar.is-done span { background: linear-gradient(90deg, #f5c518, #e0a94a); animation: none; }
+        .se-card.is-closed .se-prog span { background: linear-gradient(90deg, #93c5fd, #2563eb); background-size: 220% 100%; }
+        html.dark .se-lotbar, html.dark .se-prog { background: rgb(255 255 255 / .08); }
+        .se-lotfoot, .se-progline { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem;
+            margin-top: .35rem; font-size: .68rem; font-weight: 600; color: var(--color-gray-500); }
+        .se-lotfoot span, .se-progline span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .se-lotfoot b, .se-progline b { flex: none; font-weight: 800; color: var(--color-gray-700); }
         .se-lotfoot.is-late, .se-lotfoot.is-late b { color: #c2453d; font-weight: 800; }
+        html.dark .se-lotfoot, html.dark .se-progline { color: #93a684; }
+        html.dark .se-lotfoot b, html.dark .se-progline b { color: #cdd8c0; }
         html.dark .se-lotfoot.is-late, html.dark .se-lotfoot.is-late b { color: #f19b93; }
-        .se-lotfoot { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem;
-            margin-top: .2rem; font-size: .66rem; color: var(--color-gray-400); }
-        .se-lotfoot span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .se-lotfoot b { color: var(--color-gray-600); font-weight: 700; flex: none; }
-        html.dark .se-lotbar { background: rgb(255 255 255 / .08); }
-        html.dark .se-lotfoot b { color: #cdd8c0; }
-        .se-reads-foot { display: flex; align-items: center; gap: .3rem; margin-top: .35rem; }
-        /* Bigger hit area than they look: a dot is .3rem of paint inside a
-           thumb's worth of padding, so tapping one is not a test of aim. */
+        .se-reads-foot { display: flex; align-items: center; gap: .3rem; margin-top: .3rem; margin-bottom: -.3rem; }
+        /* Bigger hit area than they look: a dot is .3rem of paint inside a thumb's worth of padding. */
         .se-rdots { display: inline-flex; align-items: center; gap: .1rem; }
-        .se-rdots i { width: .3rem; height: .3rem; border-radius: 999px; background: var(--color-gray-300);
+        .se-rdots i { width: .3rem; height: .3rem; border-radius: 999px; background: #cfdcc0;
             box-sizing: content-box; padding: .38rem .14rem; background-clip: content-box; cursor: pointer;
-            transition: background .28s cubic-bezier(.22,1,.36,1),
-                width .28s cubic-bezier(.22,1,.36,1), height .28s cubic-bezier(.22,1,.36,1); }
-        .se-rdots i:hover { background: var(--color-gray-400); background-clip: content-box; }
-        /* The chosen one grows, it does not stretch. Widening alone turned it
-           into a lozenge sitting in a line of circles. */
-        .se-rdots i.is-on { background: #4a7c2a; background-clip: content-box;
-            width: .46rem; height: .46rem; padding: .3rem .14rem; }
-        .se-rcount { margin-left: auto; font-size: .62rem; font-weight: 700; color: var(--color-gray-400); }
+            transition: background .28s cubic-bezier(.22,1,.36,1), width .28s cubic-bezier(.22,1,.36,1), height .28s cubic-bezier(.22,1,.36,1); }
+        .se-rdots i:hover { background: #a9c38c; background-clip: content-box; }
+        .se-rdots i.is-on { background: #4a7c2a; background-clip: content-box; width: .46rem; height: .46rem; padding: .3rem .14rem; }
+        .se-rcount { margin-left: auto; font-size: .64rem; font-weight: 700; color: var(--color-gray-400); }
         html.dark .se-rdots i { background: #3f4a37; background-clip: content-box; }
         html.dark .se-rdots i.is-on { background: #86b556; background-clip: content-box; }
         @media (prefers-reduced-motion: reduce) { .se-rdots i { transition: none; } }
+        /* A season with no lot counting yet says so plainly, in the same panel. */
+        .se-panel.is-quiet { display: flex; align-items: center; gap: .6rem; font-size: .76rem; font-weight: 600; line-height: 1.4; color: var(--color-gray-500); }
+        .se-panel.is-quiet svg { width: 1.1rem; height: 1.1rem; flex: none; color: var(--gi); }
+        html.dark .se-panel.is-quiet { color: #93a684; }
 
-        .se-read { display: flex; align-items: baseline; gap: .4rem; margin-top: .6rem;
-            font-size: .8rem; font-weight: 700; color: #3d6823; }
-        .se-read-day { font-size: .95rem; font-weight: 800; white-space: nowrap; }
-        .se-read-stage { font-weight: 700; color: var(--color-gray-700); min-width: 0; }
-        .se-read-lot { font-weight: 600; color: var(--color-gray-400); font-size: .72rem; min-width: 0; }
-        .se-read.is-quiet { color: var(--color-gray-400); font-weight: 600; }
-        html.dark .se-read { color: #a5c97e; }
-        html.dark .se-read-stage { color: #cdd8c0; }
+        /* The three counts, as small tiles. */
+        .se-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; margin-top: .65rem; }
+        .se-stats > span { display: grid; justify-items: center; gap: .05rem; padding: .45rem .3rem .4rem; border-radius: .85rem;
+            background: #fbfcf9; border: 1px solid var(--color-gray-100); }
+        .se-stats b { font-size: .95rem; font-weight: 800; line-height: 1.15; color: var(--color-gray-800); }
+        .se-stats i { font-style: normal; font-size: .64rem; font-weight: 600; color: var(--color-gray-500); }
+        html.dark .se-stats > span { background: #18220f; border-color: #26331b; }
+        html.dark .se-stats b { color: #e3ecd8; }
+        html.dark .se-stats i { color: #93a684; }
 
-        .se-prog { height: .35rem; border-radius: 999px; background: var(--color-gray-100);
-            overflow: hidden; margin-top: .55rem; }
-        .se-prog span { display: block; height: 100%; border-radius: 999px;
-            background: linear-gradient(90deg, #8fbf5e, #4a7c2a);
-            /* Same tide as the lot bars; the size gives it room to drift. */
-            background-size: 220% 100%;
-            animation: gradSweep 9s ease-in-out infinite alternate;
-            transition: width .28s cubic-bezier(.22,1,.36,1); }
-        .se-cover-completed ~ .card-body .se-prog span { background: linear-gradient(90deg, #93c5fd, #2563eb); background-size: 220% 100%; }
-        .se-progline { display: flex; justify-content: space-between; align-items: baseline;
-            margin-top: .3rem; font-size: .68rem; color: var(--color-gray-400); }
-        .se-progline b { color: var(--color-gray-600); font-weight: 700; }
-        html.dark .se-prog { background: rgb(255 255 255 / .08); }
-        html.dark .se-progline b { color: #cdd8c0; }
-        @media (prefers-reduced-motion: reduce) { .se-prog span { transition: none; animation: none; } }
-
-        .se-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem;
-            margin-top: auto; padding-top: .7rem; font-size: .72rem; font-weight: 500;
-            color: var(--color-gray-500); }
-        .se-meta svg { width: .95rem; height: .95rem; }
-        /* When the season was planted in the app — a quiet tag on its own
-           line under the counts. */
-        .se-when-tag { flex-basis: 100%; align-self: flex-start; }
-        .se-when-tag span { display: inline-flex; align-items: center; gap: .3rem; padding: .22rem .55rem;
-            border-radius: 999px; background: var(--color-gray-50); border: 1px solid var(--color-gray-200);
-            font-size: .66rem; font-weight: 600; color: var(--color-gray-500); }
-        html.dark .se-when-tag span { background: rgb(255 255 255 / .05); border-color: #2b3a1c; color: #a8bd93; }
+        .sch-acts { margin-top: auto; padding-top: .8rem; }
+        .sch-acts .btn { min-height: 2.75rem; border-radius: .95rem; }
 
         @media (max-width: 767px) {
-            /* A phone shows one card at a time; every row of chrome inside it
-               is a row of the next card pushed off screen. */
-            .se-card .card-body { padding: .8rem .9rem; }
-            .se-cover { height: 3.6rem; }
-            .se-crops { font-size: 1.45rem; }
-            .se-title { font-size: .9rem; }
-            .se-desc { font-size: .78rem; }
-            .se-meta { gap: .3rem .8rem; }
-            /* Open is what you came for: it takes the width, and the two
-               destructive-ish actions shrink to icons beside it rather than
-               competing for the same emphasis. */
-            .sch-acts .btn:first-child { flex: 1 1 auto; }
-            .sch-acts .btn-ghost { padding-left: .55rem !important; padding-right: .55rem !important; }
-            .sch-quick .btn { justify-content: center; }
+            .se-cover { padding: .85rem .55rem .5rem .85rem; gap: .6rem; }
+            .se-crops { width: 2.5rem; height: 2.5rem; font-size: 1.3rem; border-radius: .8rem; }
+            .se-title { font-size: .95rem; }
+            .se-body { padding: .3rem .85rem .85rem; }
+            .se-tool { width: 1.85rem; height: 1.85rem; }
         }
+        /* Folded, the head keeps even room above and below its name. */
+        .se-cover { transition: padding .28s cubic-bezier(.22,1,.36,1); }
+        .se-card.is-folded .se-cover { padding-bottom: .95rem; }
+        @media (max-width: 767px) { .se-card.is-folded .se-cover { padding-bottom: .85rem; } }
+        @media (prefers-reduced-motion: reduce) { .se-cover { transition: none; } }
     </style>
 @endpush
 
@@ -822,30 +761,28 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 stagger-children" id="schedulesGrid">
             @foreach ($schedules as $s)
                 @php $card = $cards[$s->id] ?? ['icons' => [], 'reading' => null, 'progress' => null, 'window' => null]; @endphp
-                <div class="card card-hover flex flex-col se-card" data-schedule-card="{{ $s->id }}">
-                    {{-- The cover IS the status: a field-toned wash, the crops
-                         growing on it, and the season's state as weather over
-                         it — readable from across the grid. It is also the
-                         handle: tapping it folds the card away, so a farm with
-                         twenty seasons can be a list of twenty names again. --}}
-                    <div class="se-cover se-cover-{{ $s->status }}" data-se-fold role="button" tabindex="0"
-                         {{-- Its own clock and its own starting point, from its
-                              own id: the same tide, out of step. --}}
-                         style="--sw-t:{{ 10 + ($s->id % 7) }}s;--sw-d:-{{ $s->id % 11 }}s"
+                @php
+                    $seState = $s->status === \App\Models\AsCroppingSchedule::STATUS_COMPLETED ? 'closed'
+                        : ($s->status === \App\Models\AsCroppingSchedule::STATUS_ARCHIVED ? 'archived' : null);
+                    $seIcons = $card['icons'] ?: ['🌱'];
+                @endphp
+                <div class="se-card{{ $seState ? ' is-' . $seState : '' }}" data-schedule-card="{{ $s->id }}"
+                     {{-- Its own clock and its own starting point, from its own id: the same drift, out of step. --}}
+                     style="--sw-t:{{ 10 + ($s->id % 7) }}s;--sw-d:-{{ $s->id % 11 }}s">
+                    {{-- The head is the handle: tapping it folds the card away, so a farm with twenty seasons can be a
+                         list of twenty names again. --}}
+                    <div class="se-cover" data-se-fold role="button" tabindex="0"
                          aria-expanded="true" aria-label="Show or hide {{ $s->title }}">
-                        <span class="se-crops" aria-hidden="true">{{ count($card['icons']) ? implode('', $card['icons']) : '🌱' }}</span>
-                        <h2 class="se-title" title="{{ $s->title }}">{{ $s->title }}</h2>
-                        {{-- Duplicate and Delete, level with the name they
-                             act on. They were at the foot of the card taking
-                             a third of Open's row, then at the top of the
-                             body floating in white space on a season with no
-                             description. Here they are anchored to something:
-                             the line that says which season this is.
-
-                             The cover is the fold handle, so both of these
-                             stop the click getting to it — a tap meant for
-                             Duplicate that folds the card away instead is
-                             the kind of thing you only forgive once. --}}
+                        <span class="se-crops" aria-hidden="true">{{ $seIcons[0] }}@if (count($seIcons) > 1)<span class="se-crops-more">+{{ count($seIcons) - 1 }}</span>@endif</span>
+                        <span class="se-head">
+                            <h2 class="se-title" title="{{ $s->title }}">{{ $s->title }}</h2>
+                            <span class="se-sub">
+                                @if ($seState)<b class="se-state">{{ $seState === 'closed' ? 'Closed' : 'Archived' }}</b>@endif
+                                <span>{{ $card['window'] ?: 'Created ' . $s->created_at->format('M j, Y') }}</span>
+                            </span>
+                        </span>
+                        {{-- Duplicate and Delete, level with the name they act on. The head is the fold handle, so both
+                             stop the click getting to it. --}}
                         <span class="se-tools">
                             {{-- A copy is a new season, and making seasons is the owner's (sm.duplicate, 2026-10-22). --}}
                             @if (! \App\Support\WorkerContext::activeGrant())
@@ -854,8 +791,6 @@
                                     title="Make a copy of this season" aria-label="Duplicate {{ $s->title }}">
                                     <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                 </button>
-                            @endif
-                            @if (! \App\Support\WorkerContext::activeGrant())
                                 <button type="button" class="se-tool is-danger"
                                     data-delete-schedule="{{ $s->id }}" data-title="{{ $s->title }}"
                                     title="Delete this season" aria-label="Delete {{ $s->title }}">
@@ -863,53 +798,33 @@
                                 </button>
                             @endif
                         </span>
-                        {{-- The status chip is gone. Its WORD was the first
-                             thing to give up its space when the row ran out,
-                             so on a phone all that was left was an orange dot
-                             with nothing to say it meant "setting up" — a mark
-                             beside a delete button that nobody could read. The
-                             state is on the card itself, where there is room
-                             to spell it. --}}
                         <span class="se-chev" aria-hidden="true">
                             <svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                         </span>
                     </div>
-                    {{-- Wrapped so the fold can animate: a grid row going
-                         1fr → 0fr closes to nothing without anyone having to
-                         measure the contents first. --}}
+                    {{-- Wrapped so the fold can animate: a grid row going 1fr to 0fr closes to nothing without anyone
+                         having to measure the contents first. --}}
                     <div class="se-fold-wrap">
-                    <div class="card-body flex flex-col grow se-body">
-                        {{-- The line about the season, and the two things you
-                             rarely do to it.
-
-                             Duplicate and Delete used to sit beside Open at
-                             the foot of the card, taking a third of the width
-                             from the one button anybody came to press. Up
-                             here they are out of the way of the thumb and
-                             still in plain sight — the far side of the first
-                             line, which is where a card's own controls go
-                             everywhere else in this app. --}}
+                    <div class="se-body">
                         @if ($s->description)
                             <p class="se-desc">{{ \Illuminate\Support\Str::limit($s->description, 100) }}</p>
                         @endif
 
-                        {{-- Where each lot stands today — same arithmetic as
-                             Growth Stages, so the two pages never disagree.
-                             A season has more than one lot, so the strip
-                             slides: swipe it, or use the arrows. --}}
+                        {{-- Where each lot stands today, same arithmetic as Growth Stages, so the two pages never
+                             disagree. A season has more than one lot, so the strip slides: swipe it, or tap a dot. --}}
                         @php $reads = $card['readings'] ?? []; @endphp
                         @if (count($reads))
-                            <div class="se-reads{{ count($reads) > 1 ? ' has-many' : '' }}">
+                            <div class="se-panel se-reads{{ count($reads) > 1 ? ' has-many' : '' }}">
                                 <div class="se-reads-rail" data-reads>
                                     @foreach ($reads as $r)
                                         <div class="se-slide">
                                             <div class="se-read">
                                                 <span class="se-read-day">{{ \App\Support\LotCalendar::says($r) }}</span>
                                                 @if ($r['stage'])
-                                                    <span class="se-read-stage truncate">· {{ $r['stage'] }}</span>
+                                                    <span class="se-read-stage">{{ $r['stage'] }}</span>
                                                 @endif
-                                                <span class="se-read-lot truncate">{{ $r['icon'] }} {{ $r['lot'] }}</span>
                                             </div>
+                                            <div class="se-read-lot">{{ $r['icon'] }} {{ $r['lot'] }}</div>
                                             @if ($r['through'] !== null)
                                                 @php $lateBy = $r['late'] ?? null; @endphp
                                                 <div class="se-lotbar{{ $lateBy ? ' is-late' : (! empty($r['harvested']) ? ' is-done' : '') }}"><span style="width: {{ $r['through'] }}%"></span></div>
@@ -928,11 +843,7 @@
                                     @endforeach
                                 </div>
                                 @if (count($reads) > 1)
-                                    {{-- Dots only. The strip is swiped, and a
-                                         pair of arrows beside the dots was two
-                                         controls for one gesture — the dots
-                                         already say where you are and how many
-                                         there are, and they take a tap too. --}}
+                                    {{-- Dots only: they say where you are and how many there are, and they take a tap. --}}
                                     <div class="se-reads-foot">
                                         <span class="se-rdots">
                                             @foreach ($reads as $i => $r)
@@ -943,45 +854,27 @@
                                     </div>
                                 @endif
                             </div>
+                        @elseif ($card['progress'] !== null)
+                            {{-- No lot counting, but the season has dates: how far through them it is. --}}
+                            <div class="se-panel">
+                                <div class="se-progline"><span>Through the season</span><b>{{ $card['progress'] }}%</b></div>
+                                <div class="se-prog"><span style="width: {{ $card['progress'] }}%"></span></div>
+                            </div>
                         @else
-                            <div class="se-read is-quiet">Not counting yet. The season starts at day zero.</div>
+                            <div class="se-panel is-quiet">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-4 1-7 4-9M12 21c0-5-2-8-6-9m6 9V9"/><path d="M12 9c0-2.6 1.6-4.3 4.3-4.3 0 2.6-1.6 4.3-4.3 4.3zM12 9C12 6.4 10.4 4.7 7.7 4.7c0 2.6 1.6 4.3 4.3 4.3z" fill="currentColor" fill-opacity=".25"/></svg>
+                                <span>Not counting yet. The season starts at day zero.</span>
+                            </div>
                         @endif
 
-                        {{-- The season's own span, shown only when no lot has a
-                             reading of its own to show instead. --}}
-                        @if ($card['progress'] !== null && ! count($reads))
-                            <div class="se-prog"><span style="width: {{ $card['progress'] }}%"></span></div>
-                            <div class="se-progline"><span>{{ $card['window'] }}</span><b>{{ $card['progress'] }}%</b></div>
-                        @elseif ($card['window'])
-                            <div class="se-progline"><span>{{ $card['window'] }}</span></div>
-                        @endif
-
-                        <div class="se-meta">
-                            <span class="inline-flex items-center gap-1" title="Lots">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5-2V6l5 2m0 12l6-2m-6 2V8m6 10l5 2V8l-5-2m0 12V6M9 8l6-2"/></svg>
-                                {{ $s->lots_count }} {{ \Illuminate\Support\Str::plural('lot', $s->lots_count) }}
-                            </span>
-                            <span class="inline-flex items-center gap-1" title="Workers">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-1a4 4 0 00-4-4h-1M9 11a4 4 0 100-8 4 4 0 000 8zm8 0a3 3 0 100-6M2 20v-1a5 5 0 015-5h4a5 5 0 015 5v1H2z"/></svg>
-                                {{ $s->workers_count }} {{ \Illuminate\Support\Str::plural('worker', $s->workers_count) }}
-                            </span>
-                            <span class="inline-flex items-center gap-1" title="Activities">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>
-                                {{ $s->activities_count }} {{ \Illuminate\Support\Str::plural('activity', $s->activities_count) }}
-                            </span>
-                            <span class="se-when-tag"><span>
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                Created {{ $s->created_at->format('M j, Y') }}
-                            </span></span>
+                        <div class="se-stats">
+                            <span title="Lots"><b>{{ $s->lots_count }}</b><i>{{ \Illuminate\Support\Str::plural('lot', $s->lots_count) }}</i></span>
+                            <span title="Workers"><b>{{ $s->workers_count }}</b><i>{{ \Illuminate\Support\Str::plural('worker', $s->workers_count) }}</i></span>
+                            <span title="Activities"><b>{{ $s->activities_count }}</b><i>{{ \Illuminate\Support\Str::plural('activity', $s->activities_count) }}</i></span>
                         </div>
 
-                        {{-- One button, the width of the card. It is the
-                             only thing on this card anybody presses on
-                             purpose, and it was sharing a row with two icons
-                             that get pressed once a season. --}}
-                        <div class="mt-3 sch-acts">
-                            {{-- Its own clock and starting point, from its own
-                                 id, so a shelf of these never sweeps as one. --}}
+                        {{-- One button, the width of the card, at its foot. --}}
+                        <div class="sch-acts">
                             @php $seAuto = (int) ($s->aneeAuto ?? 0) === 1 ? \App\Models\AsAutoSeason::where('croppingScheduleId', $s->id)->where('deleteStatus', 1)->value('id') : null; @endphp
                             @if ($seAuto)
                                 <a href="{{ route('auto.show', $seAuto) }}" class="btn btn-primary w-full sweep-fill sweep-green"

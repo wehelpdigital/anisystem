@@ -344,8 +344,6 @@
 <div class="plaza-center">
 @include('partials.ad-slot', ['placement' => 'community'])
 
-@include('partials.back-to-site')
-
 <header class="blog-hero">
     <div class="blog-hero-in">
         <span class="blog-hero-mark" aria-hidden="true">

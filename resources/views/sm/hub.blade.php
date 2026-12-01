@@ -298,6 +298,7 @@
         $hubVidLocked = ! \App\Support\Tier::scheduleCan($schedule, 'videoRecording');
         $hubVidRung = \App\Support\Tier::scheduleUnlocksAt($schedule, 'videoRecording');
         $collabLocked = $hubLock('collab', 'The Collab Room comes with {plan}. It has team chat, a whiteboard and calls.');
+        $hubTipKey = 'hubSeen:' . (int) auth()->id() . ':' . (int) $schedule->id . ':tip';
 
         // [id, name, line, icon html, href | button | sheet, badge | feed, count line, lock, extra attributes, face]
         $hubGroups = [
@@ -362,7 +363,11 @@
     <style>
         /* The season's groups: the dashboard's frames and tiles, two groups to a row on a wide screen. */
         .hub-tools { margin-bottom: 1.5rem; }
-        .hub-tools .qa-group { cursor: default; }
+        /* A folded group keeps its red numbers in view: their sum, beside the group's name. */
+        .hub-tools .hub-group-num { display: none; min-width: 1.25rem; height: 1.25rem; padding: 0 .32rem; border-radius: 999px;
+            place-items: center; font-size: .68rem; font-weight: 800; line-height: 1; color: #fff; background: #e11d48; }
+        .hub-tools .qa-sub.is-folded .hub-group-num:not(:empty) { display: inline-grid; animation: qaBadgeIn .45s cubic-bezier(.22,1,.36,1) both; }
+        @media (prefers-reduced-motion: reduce) { .hub-tools .hub-group-num { animation: none !important; } }
         .hub-tools .qa-tile .qa-ico { background: var(--gb); }
         .hub-tools .qa-tile .qa-ico img:not(.qa-face) { object-fit: contain; }
         .hub-tools .qa-tile .qa-ico.is-face { background: #fdf3c4; }
@@ -380,12 +385,14 @@
         @foreach ($hubGroups as [$gKey, $gName, $gLine, $gIcon, $gTiles])
             @continue(empty($gTiles))
             <div class="qa-sub" data-sub="{{ $gKey }}">
-                <div class="qa-group{{ $loop->first ? ' is-first' : '' }}">
+                <button type="button" class="qa-group{{ $loop->first ? ' is-first' : '' }}" aria-expanded="true" aria-controls="hubFold-{{ $gKey }}">
                     <span class="qa-group-dot" aria-hidden="true">{!! $gIcon !!}</span>
                     <b>{{ $gName }}</b>
+                    <span class="hub-group-num"></span>
+                    <svg class="qa-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
                     <i>{{ $gLine }}</i>
-                </div>
-                <div class="qa-sub-fold"><div class="qa-sub-in">
+                </button>
+                <div class="qa-sub-fold" id="hubFold-{{ $gKey }}"><div class="qa-sub-in">
                 @foreach ($gTiles as $t)
                     @php
                         $tLock = $t['lock'] ?? null;
@@ -412,6 +419,45 @@
         @endforeach
         </div>
     </div>
+    {{-- Run here, before the first frame: the tip's number, then each group open or folded as this person left it
+         (2026-12-01, the owner: "make the today, capture, the field, and manage expandable contractable"). One memory
+         per person for every season. A folded group carries the sum of its red numbers beside its name. --}}
+    <script>
+    (() => {
+        const panel = document.getElementById('hubTools');
+        if (!panel) return;
+        const tip = panel.querySelector('[data-feed-badge="hubtip"]');
+        if (tip) {
+            let seen = 0;
+            try { seen = parseInt(localStorage.getItem(@json($hubTipKey)) || '0', 10) || 0; } catch (_) {}
+            if (seen <= @json(\Illuminate\Support\Carbon::today('Asia/Manila')->timestamp)) { tip.textContent = '1'; tip.hidden = false; }
+        }
+        const KEY = 'hubFold:' + @json((int) auth()->id()) + ':';
+        const waiting = (sub) => [...sub.querySelectorAll('.qa-sub-in .qa-badge')]
+            .filter((b) => !b.hidden && !b.classList.contains('is-gone'))
+            .reduce((n, b) => n + (parseInt(b.textContent, 10) || 0), 0);
+        panel.querySelectorAll('.qa-sub').forEach((sub) => {
+            const btn = sub.querySelector('.qa-group');
+            const num = sub.querySelector('.hub-group-num');
+            if (!btn) return;
+            const set = (f) => {
+                sub.classList.toggle('is-folded', f);
+                btn.setAttribute('aria-expanded', f ? 'false' : 'true');
+                const n = f ? waiting(sub) : 0;
+                num.textContent = n ? (n > 99 ? '99+' : String(n)) : '';
+                num.title = n ? n + ' waiting inside' : '';
+            };
+            let f = false;
+            try { f = localStorage.getItem(KEY + sub.dataset.sub) === '1'; } catch (_) {}
+            set(f);
+            btn.addEventListener('click', () => {
+                const nf = !sub.classList.contains('is-folded');
+                set(nf);
+                try { localStorage.setItem(KEY + sub.dataset.sub, nf ? '1' : '0'); } catch (_) {}
+            });
+        });
+    })();
+    </script>
 
     {{-- The tip of the day, in its window. --}}
     @if ($tip)
@@ -488,17 +534,13 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    /* The tip's number: it reads as new until it is opened today, on this phone, for this season. */
+    /* The tip's number reads as new until it is opened today, on this phone, for this season (shown under the
+       groups, before the first frame); opening the tip takes it away. */
     (() => {
         const b = document.querySelector('[data-feed-badge="hubtip"]');
         if (!b) return;
-        const KEY = 'hubSeen:' + @json((int) auth()->id()) + ':' + @json((int) $schedule->id) + ':tip';
-        const TODAY = @json(\Illuminate\Support\Carbon::today('Asia/Manila')->timestamp);
-        let seen = 0;
-        try { seen = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (_) {}
-        if (seen <= TODAY) { b.textContent = '1'; b.hidden = false; }
         document.getElementById('hubTipSheet')?.addEventListener('sheet:open', () => {
-            try { localStorage.setItem(KEY, String(Math.floor(Date.now() / 1000))); } catch (_) {}
+            try { localStorage.setItem(@json($hubTipKey), String(Math.floor(Date.now() / 1000))); } catch (_) {}
             if (!b.hidden) { b.classList.add('is-gone'); setTimeout(() => { b.hidden = true; }, 320); }
         });
     })();

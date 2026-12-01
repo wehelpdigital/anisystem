@@ -1,6 +1,7 @@
 {{-- The way back to the public website for somebody signed in, above a page's head card (2026-12-01, the owner:
      "above the hero image maybe have a button that says to go back to the website so that logged in users can easily
-     go back to the public site"). On the dashboard and the blog. --}}
+     go back to the public site"). On the dashboard only (the owner, 2026-12-01: "the back to the website should only
+     be in the dashboard"). --}}
 @once
 <style>
     .back-site-row { display:flex; margin:0 0 .6rem; }
