@@ -168,7 +168,7 @@
                 <ul>
                     @foreach ((array) ($b['items'] ?? []) as $it)
                         @if (trim((string) ($it['url'] ?? '')) !== '')
-                            <li><a href="{{ preg_match('#^https?://#', $it['url']) ? $it['url'] : url($it['url']) }}"><svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>{{ $it['label'] ?? $it['url'] }}</a></li>
+                            <li><a href="{{ preg_match('#^https?://#', $it['url']) ? $it['url'] : $S::ownUrl($it['url']) }}"><svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>{{ $it['label'] ?? $it['url'] }}</a></li>
                         @endif
                     @endforeach
                 </ul>

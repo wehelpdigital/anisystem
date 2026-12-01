@@ -17,6 +17,12 @@ use Symfony\Component\HttpFoundation\Response;
  * every link and the canonical on it were built under /index.php too, so one
  * such address led a crawler to all the others. Any address that starts with
  * /index.php is sent, for good, to the same path without it.
+ *
+ * The same goes for two more spellings of one page (2026-12-01, Search
+ * Console "Crawled, currently not indexed"): /pests/ and //pests answered 200
+ * with the /pests page. A path that ends in a slash, or holds two slashes in a
+ * row, is sent to the plain path. Only the path is touched, never the query
+ * (?read=/crop-varieties/x keeps its slashes).
  */
 class DropWww
 {
@@ -28,10 +34,13 @@ class DropWww
         $host = strtolower((string) $request->getHost());
         $uri = (string) $request->getRequestUri();
         $bare = str_starts_with($host, 'www.') ? substr($host, 4) : $host;
-        $clean = preg_replace('#^/index\.php(?=/|\?|$)#i', '', $uri);
-        if ($clean === '' || str_starts_with($clean, '?')) {
-            $clean = '/' . $clean;
-        }
+        $cut = strpos($uri, '?');
+        $path = $cut === false ? $uri : substr($uri, 0, $cut);
+        $query = $cut === false ? '' : substr($uri, $cut);
+        $path = preg_replace('#^/index\.php(?=/|$)#i', '', $path);
+        $path = preg_replace('#/{2,}#', '/', $path);
+        $path = rtrim($path, '/');
+        $clean = ($path === '' ? '/' : $path) . $query;
         if ($bare !== $host || $clean !== $uri) {
             return redirect()->to($request->getScheme() . '://' . $bare . $clean, 301);
         }

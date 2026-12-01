@@ -582,8 +582,25 @@ class SitePages
                 return $m[1];   // nothing but our own paths and real web addresses
             }
 
-            return '<a href="' . e(str_starts_with($url, '/') ? url($url) : $url) . '">' . $m[1] . '</a>';
+            return '<a href="' . e(str_starts_with($url, '/') ? self::ownUrl($url) : $url) . '">' . $m[1] . '</a>';
         }, $s);
+    }
+
+    /**
+     * One of our own paths as a full address, with a page that moved (MOVED)
+     * linked at its new address. Stored words keep the old one: a roundup's
+     * "Read next" still named /blog/palay-price-today-2026-10-23 after the
+     * 2026-11-18 renames, so readers and crawlers went through a redirect
+     * (2026-12-01 crawl: seven such links).
+     */
+    public static function ownUrl(string $path): string
+    {
+        if (preg_match('#^/([a-z0-9-]+)/([a-z0-9-]+)/?([?\#].*)?$#i', $path, $m)
+            && ($to = self::movedTo(strtolower($m[1]), strtolower($m[2])))) {
+            return $to . ($m[3] ?? '');
+        }
+
+        return url($path);
     }
 
     /** The same line with the markup taken back out. */
