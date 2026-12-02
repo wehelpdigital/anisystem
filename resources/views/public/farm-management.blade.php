@@ -40,7 +40,10 @@
         . 'run the work and the inputs on schedule, manage your people fairly, count every peso per lot, guard the crop against weather and pests, and sell at the right time and price. '
         . 'Farms that keep these six jobs in one system manage far better than farms that keep them in memory, notebooks and group chats. '
         . 'anee.io is the farm management system made for this in the Philippines: it dates every task from each lot\'s planting day, keeps the costs, workers, stock and harvest, '
-        . 'reads the weather and typhoons for each lot, and comes with Anee, a smart farm technician who answers in Tagalog, Bisaya, Ilocano or English. It is free to start.';
+        . 'reads the weather and typhoons for each lot, and comes with Anee, a smart farm technician who answers in Tagalog, Bisaya, Ilocano or English. '
+        . 'Its farm tools make each job easier: When to Plant and Variety Ranking for the plan, the NPK Plus fertilizer calculator for feeding, '
+        . 'the pest, disease and weed finders and Satellite Analysis for guarding the crop, and the Market Price Forecast for selling. '
+        . 'It is free to start, and Anee with every tool is ' . \App\Support\AneePitch::price() . ' a month.';
 
     // The six jobs of farm management: the good practice, and how anee.io carries it.
     $jobs = [
@@ -144,18 +147,7 @@
                     'about' => [['@type' => 'Thing', 'name' => 'Farm management in the Philippines'], ['@id' => url('/') . '#app']],
                     'mentions' => ['@id' => url('/') . '#app'],
                 ],
-                [
-                    '@type' => 'SoftwareApplication',
-                    '@id' => url('/') . '#app',
-                    'name' => 'anee.io',
-                    'url' => url('/'),
-                    'description' => 'anee.io is a farm management system made for Philippine farms: season planning by day count, daily tasks, inventory, workers and payroll, costs and profit per lot, harvest and sales records, weather and typhoon tracking, and Anee, a smart farm technician who answers in Tagalog, Bisaya, Ilocano or English.',
-                    'applicationCategory' => 'BusinessApplication',
-                    'applicationSubCategory' => 'Farm management software',
-                    'operatingSystem' => 'Android, iOS, Windows, macOS (in the browser)',
-                    'countriesSupported' => 'PH',
-                    'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'PHP', 'name' => 'Libre', 'url' => route('pricing')],
-                ],
+                \App\Support\AneePitch::appSchema(),
                 [
                     '@type' => 'BreadcrumbList',
                     'itemListElement' => [
@@ -266,6 +258,8 @@
             </ol>
         </div>
     </section>
+
+    @include('public.partials.yield-tools', ['ytKick' => 'Tools for every job', 'ytTitle' => 'Good Management, <em>Made Easier</em>', 'ytLede' => 'Each of the six jobs has a tool in anee.io that does the hard part for you, made for Philippine crops, weather and products.'])
 
     {{-- ================= A FARM MANAGEMENT PLAN ================= --}}
     <section class="hp-sec bf-steps-sec on-dark">

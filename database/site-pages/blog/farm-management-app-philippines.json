@@ -16,7 +16,7 @@
     "profit report",
     "team logins"
   ],
-  "excerpt": "The best farm management app in the Philippines runs the whole farm, not only the calendar: workers and pay, the shed of inputs, money in and out, and a team that can log in. It should also work on any phone, answer your questions in Tagalog and keep going with patchy signal. Built for Filipino farmers, anee.io covers all of this, from a free plan up to PHP 600 a month for a full team. Choose the app you will open every day, because records only help if you keep them.",
+  "excerpt": "The best farm management app in the Philippines runs the whole farm, not only the calendar: workers and pay, the shed of inputs, money in and out, and a team that can log in. It should also work on any phone, answer your questions in Tagalog and keep going with patchy signal. Built for Filipino farmers, anee.io covers all of this, and it starts free. Choose the app you will open every day, because records only help if you keep them.",
   "heroImage": {
     "src": "/images/site/photos/farmer-hijab.jpg",
     "alt": "Smiling farmer looking at her phone in the middle of a green rice field",
@@ -39,7 +39,7 @@
         "Look for an app that covers the plan, the workers, the inputs and the money in one place.",
         "Your team should see only what you allow, and every change should leave a trace.",
         "It must work on ordinary phones, offline in the field, and in Filipino languages.",
-        "anee.io starts free. Solo Farmer at PHP 200 a month adds workers and inventory, and Farm Owner at PHP 600 adds team logins."
+        "anee.io starts free. Libre plus Anee at PHP 100 a month adds Anee and every farm tool, and Solo Farmer at PHP 200 adds workers and inventory."
       ]
     },
     {
@@ -184,7 +184,7 @@
         [
           "Farm with a manager and team",
           "Farm Owner",
-          "PHP 600 a month or PHP 6,480 a year",
+          "See the pricing page",
           "No cap on lots, worker logins, Collab Room, 100 AI credits each renewal"
         ]
       ]

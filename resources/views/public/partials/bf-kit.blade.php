@@ -173,7 +173,9 @@
     /* ---- plans ---- */
     .bf-plans { display: grid; gap: 1rem; margin-top: 2.75rem; }
     @media (min-width: 640px) { .bf-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 1100px) { .bf-plans { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    /* One column per plan, however many a page shows (three since 2026-12-02: the team plan lives on the pricing page). */
+    @media (min-width: 1100px) { .bf-plans { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+    .bf-plans-more { margin-top: 1.25rem; text-align: center; }
     .bf-plan { position: relative; padding: 1.35rem 1.25rem 1.25rem; border-radius: 1.3rem; background: #fff; border: 1px solid #e5eedc; transition: transform .28s var(--hp-ease), box-shadow .28s var(--hp-ease); }
     .bf-plan:hover { transform: translateY(-3px); box-shadow: 0 26px 46px -34px rgb(20 33 12 / .55); }
     .bf-plan.is-top { border: 2px solid var(--hp-sun); box-shadow: 0 30px 60px -40px rgb(245 197 24 / .9); }

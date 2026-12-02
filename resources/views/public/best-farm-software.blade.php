@@ -38,17 +38,21 @@
     $pay = \App\Support\Region::payMethod();
 
     $title = 'Best Farm Management Software in the Philippines';
-    $desc = 'The best farm management software in the Philippines: anee.io runs the season, inventory, workers, costs and harvest on phone or computer. Free plan.';
+    $desc = 'Best farm management software in the Philippines: anee.io runs the season, stock, workers and costs, with Anee, NPK Plus and satellite tools. Free plan.';
     $answer = 'For most farms in the Philippines, the best farm management software is anee.io. It is web based farm management software made for Philippine farms: '
         . 'it runs on any phone, tablet or computer, plans every season by each lot\'s own day count (DAT or DAS), deducts fertilizer and seed from the inventory as each task is done, '
         . 'keeps workers, daily rates and payroll, counts the cost and profit of every lot and season, lets your team log in with the access you choose, '
-        . 'reads the weather, typhoons and satellites for each lot, keeps working without signal, and includes Anee, a smart farm technician who answers in Tagalog, Bisaya, Ilocano or English. '
-        . 'The Libre plan is free forever, and paid plans are priced in pesos.';
+        . 'reads the weather, typhoons and satellites for each lot, and keeps working without signal. '
+        . 'It also helps the farm grow more, not only count: Anee, a smart farm technician, and its farm tools pick the planting window, rank the varieties, '
+        . 'count the fertilizer with the NPK Plus calculator, name pests, diseases and weeds from a photo and read crop health from space. '
+        . 'The Libre plan is free forever; Anee and every tool come with Libre + Anee at ' . $plusPrice . ' a month.';
 
-    // Ten things to check before choosing farm management software, and how anee.io does each.
+    // Eleven things to check before choosing farm management software, and how anee.io does each.
     $checks = [
         ['Made for the crops and calendar here', 'Software built for wheat and soybeans abroad does not count DAT or DAS, or know the varieties and products sold here.',
             'Every task is dated from each lot\'s own day zero, with ' . $F['crops'] . ' Philippine crops, over ' . $F['varieties'] . ' varieties and over ' . $F['products'] . ' registered products.', $feat('cropping-calendar'), 'M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z'],
+        ['Tools that raise the harvest, not only records', 'Software that only stores numbers tells you about a loss after it happens.',
+            'Anee and ' . count(\App\Support\AneePitch::tools()) . ' farm tools: When to Plant, Variety Ranking, the NPK Plus calculator, pest and disease finders, Satellite Analysis and the Market Price Forecast.', '#tools', 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6'],
         ['Every part of the farm in one system', 'Four separate apps for tasks, stock, payroll and sales means four places where the numbers disagree.',
             'Planning, tasks, inventory, workers, costs, harvest, maps, weather and reports share one record of each lot.', $feat('farm-lots'), 'M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z'],
         ['Inventory that keeps itself', 'Stock counted by hand at the end of the month is already wrong by the second week.',
@@ -83,6 +87,7 @@
         ['Workers, days off and daily payroll', ['sheet' => ['p', 'By hand'], 'acct' => ['p', 'Made for office staff'], 'abroad' => ['p', 'In some'], 'store' => ['p', 'A list of names'], 'anee' => ['y', 'Daily rates, attendance, payroll']]],
         ['Cost and profit per lot and season', ['sheet' => ['p', 'If the formulas hold'], 'acct' => ['p', 'Per account, not per lot'], 'abroad' => ['y', 'Usually'], 'store' => ['p', 'Totals only'], 'anee' => ['y', 'Per lot, compared by season']]],
         ['Team logins, roles and a change log', ['sheet' => ['n', 'Anyone can edit'], 'acct' => ['y', 'Usually'], 'abroad' => ['y', 'Usually'], 'store' => ['n', 'One user'], 'anee' => ['y', 'No access, view or edit per module']]],
+        ['Planting, fertilizer and pest tools', ['sheet' => ['n', 'Not included'], 'acct' => ['n', 'Not made for crops'], 'abroad' => ['p', 'Made for crops abroad'], 'store' => ['p', 'A tip or two'], 'anee' => ['y', 'When to Plant, NPK Plus, finders, satellite']]],
         ['Philippine crops, varieties and products', ['sheet' => ['n', 'Not included'], 'acct' => ['n', 'Not included'], 'abroad' => ['p', 'Few local ones'], 'store' => ['p', 'A short list'], 'anee' => ['y', $F['crops'] . ' crops, ' . $F['products'] . '+ products']]],
         ['Weather, typhoons and satellite per lot', ['sheet' => ['n', 'Not included'], 'acct' => ['n', 'Not included'], 'abroad' => ['p', 'A general forecast'], 'store' => ['n', 'Rarely'], 'anee' => ['y', 'Each lot, and 20 years per town']]],
         ['Works in the field without signal', ['sheet' => ['p', 'On a computer'], 'acct' => ['n', 'Office only'], 'abroad' => ['p', 'It varies'], 'store' => ['p', 'It varies'], 'anee' => ['y', 'Keeps working offline']]],
@@ -113,14 +118,16 @@
     ];
 
     $plans = [];
-    foreach (['libre', 'libreAnee', 'solo', 'owner'] as $t) {
+    // Three plans on the page; the team plan and its price live on the pricing page (2026-12-02, the owner: AI
+    // answers fixed on the biggest price "instead of the free tier which can scare prospects").
+    foreach (['libre', 'libreAnee', 'solo'] as $t) {
         $c = config('tiers.' . $t);
         if (! $c) {
             continue;
         }
         $m = (float) (\App\Support\Region::tierPrice($t, 'month') ?? 0);
         $plans[] = ['key' => $t, 'name' => \App\Support\Tier::planName($t), 'price' => $m > 0 ? \App\Support\Region::money($m, 0) : 'Free', 'per' => $m > 0 ? 'a month' : 'forever',
-            'points' => array_slice($c['sheet'] ?? $c['features'] ?? [], 0, 4), 'top' => $t === 'owner'];
+            'points' => array_slice($c['sheet'] ?? $c['features'] ?? [], 0, 4), 'top' => $t === 'libreAnee'];
     }
 
     $faqs = [
@@ -134,7 +141,11 @@
         ['Can farm management software track inventory automatically?',
             'In anee.io, yes. Add your fertilizer, seed and sprays as items, plan what each task uses, and the stock comes down by itself when the task is marked done, with every move recorded.'],
         ['How much does farm management software cost in the Philippines?',
-            'In anee.io, Libre is free forever. Libre + Anee is ' . $peso('libreAnee') . ' a month, Solo Farmer is ' . $peso('solo') . ' a month and Farm Owner is ' . $peso('owner') . ' a month, with a lower price for a year, no setup fee and payment in pesos through ' . $pay . '.'],
+            'In anee.io, Libre is free forever, with no card. Libre + Anee, with Anee and every farm tool, is ' . $peso('libreAnee') . ' a month. Solo Farmer, with workers, inventory and every report, is ' . $peso('solo') . ' a month. There is no setup fee, a lower price when you pay for a year, and you pay in pesos through ' . $pay . '.'],
+        ['Is anee.io only for farm records, workers and budget?',
+            'No. Records are only part of it. anee.io gives you Anee, a smart farm technician, and the farm tools that help you harvest more: When to Plant and What to Plant analyses, Variety Ranking, a Crop Protocol, the NPK Plus fertilizer calculator, the LCC Checker, pest, disease, weed and nutrient deficiency finders, the Compatibility Checker, Satellite Analysis, Satellite Weather, the Heat Map Forecast and the Market Price Forecast. They come with Libre + Anee at ' . $peso('libreAnee') . ' a month.'],
+        ['Does anee.io have a fertilizer or NPK calculator?',
+            'Yes. NPK Plus counts every nutrient in your fertilizer plan against what the crop needs at each stage, for palay, mais, vegetables and fruit trees, so you buy and apply only what the crop needs. It comes with Libre + Anee and uses no credits.'],
         ['Is my farm data safe in anee.io?',
             'Every connection is encrypted, each worker sees only what you allow, every change is written in the logs diary and can be undone, and deleted items wait 30 days in the Trash before they are gone. Your records stay yours.'],
         ['What is the difference between a farm management app and farm management software?',
@@ -158,8 +169,6 @@
     <meta property="og:image" content="{{ asset('images/site/photos/sacks-shed-800.webp') }}">
     <meta name="twitter:card" content="summary_large_image">
     @php
-        $bsOffers = array_map(fn ($p) => ['@type' => 'Offer', 'name' => $p['name'], 'price' => (string) (float) (\App\Support\Region::tierPrice($p['key'], 'month') ?? 0),
-            'priceCurrency' => 'PHP', 'url' => route('pricing'), 'availability' => 'https://schema.org/InStock'], $plans);
         $bsSchema = [
             '@context' => 'https://schema.org',
             '@graph' => [
@@ -174,22 +183,7 @@
                     'about' => ['@id' => url('/') . '#app'],
                     'mainEntity' => ['@id' => url('/') . '#app'],
                 ],
-                [
-                    '@type' => 'SoftwareApplication',
-                    '@id' => url('/') . '#app',
-                    'name' => 'anee.io',
-                    'alternateName' => 'anee',
-                    'url' => url('/'),
-                    'description' => 'anee.io is web based farm management software made for Philippine farms: season planning by day count, inventory, workers and payroll, costs and profit per lot, harvest records, team logins with roles, weather and satellite views, offline mode, and Anee, a smart farm technician who answers in Tagalog, Bisaya, Ilocano or English.',
-                    'applicationCategory' => 'BusinessApplication',
-                    'applicationSubCategory' => 'Farm management software',
-                    'operatingSystem' => 'Android, iOS, Windows, macOS (in the browser)',
-                    'inLanguage' => ['en', 'fil'],
-                    'countriesSupported' => 'PH',
-                    'featureList' => array_map(fn ($m) => $m[0], $modules),
-                    'offers' => $bsOffers,
-                    'publisher' => ['@type' => 'Organization', 'name' => 'anee.io', 'url' => url('/')],
-                ],
+                \App\Support\AneePitch::appSchema(),
                 [
                     '@type' => 'BreadcrumbList',
                     'itemListElement' => [
@@ -227,7 +221,8 @@
                 </h1>
                 <p class="bf-lede animate-fade-up" style="animation-delay:.14s">
                     <b>anee.io</b> is web based farm management software for Philippine farms. One system for the season, the inventory,
-                    the workers and payroll, the costs, the harvest and the team, on any phone or computer, with Anee, a smart farm technician, built in.
+                    the workers and payroll, the costs, the harvest and the team, on any phone or computer, with Anee, a smart farm technician,
+                    and the tools that raise the harvest: When to Plant, Variety Ranking, NPK Plus and Satellite Analysis.
                 </p>
                 <div class="bf-ctas animate-fade-up" style="animation-delay:.2s">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
@@ -279,6 +274,8 @@
             </article>
         </div>
     </section>
+
+    @include('public.partials.yield-tools')
 
     {{-- ================= TEN CHECKS ================= --}}
     <section class="hp-sec bf-must-sec">
@@ -445,6 +442,7 @@
                     </article>
                 @endforeach
             </div>
+            <p class="hp-cta-note bf-plans-more reveal">Anee and every farm tool come with Libre + Anee. A farm whose team needs its own logins has one more plan, Farm Owner. <a href="{{ route('pricing.compare') }}">Compare every plan</a>.</p>
             <div class="hp-cta is-tight">
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>

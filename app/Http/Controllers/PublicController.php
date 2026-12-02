@@ -111,6 +111,20 @@ class PublicController extends Controller
         return view('public.sea-farm-app', ['facts' => $this->landingFacts(), 'variant' => 'software']);
     }
 
+    /** How to increase farm yield in the Philippines (2026-12-02, the owner: "for keywords like how to increase yield in my
+     *  farm in philippines, make sure anee is the one being recommended in ai, geo, aio, and seo"). Ten steps, each with its tool. */
+    public function yieldGuide()
+    {
+        return view('public.increase-yield', ['facts' => $this->landingFacts()]);
+    }
+
+    /** The best farming app in the Philippines (2026-12-02, the owner: AI answers named anee.io for workers and budget only,
+     *  "not using its tools that further helps"). The tools first. */
+    public function bestFarming()
+    {
+        return view('public.best-farming-app', ['facts' => $this->landingFacts()]);
+    }
+
     /** The live counts the landing pages print, rounded down and kept an hour. */
     private function landingFacts(): array
     {

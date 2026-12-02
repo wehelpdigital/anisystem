@@ -5,8 +5,17 @@
 
 @section('title', 'Smart Farm Management App for ' . \App\Support\Region::t('farmersOfTitle'))
 @section('meta_description', \App\Support\Region::ph()
-    ? 'The smart farm app for Filipino farmers: plan pagtatanim ng palay and mais by day count, track every peso and worker, see your field from space, and ask Anee.'
+    ? 'The smart farm app for Filipino farmers: the best week for pagtatanim ng palay and mais, NPK Plus for fertilizer, pests from a photo and Anee. Free to start.'
     : 'The smart farm app for farmers: plan every season by day count, track every dollar and worker, see your field from space, and ask Anee, your smart farm technician.')
+
+{{-- What anee.io is, for search engines and AI assistants (2026-12-02): the tools first, the price free first
+     (App\Support\AneePitch). The landing pages share the same node (@id home#app). --}}
+@push('head')
+    @php
+        $hpApp = ['@context' => 'https://schema.org'] + \App\Support\AneePitch::appSchema();
+    @endphp
+    <script type="application/ld+json">{!! json_encode($hpApp, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+@endpush
 
 {{-- THE HOMEPAGE (rebuilt 2026-10-05). One argument, told in order:
      the promise (hero), the proof (facts), why plans must bend, what is

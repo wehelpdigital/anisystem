@@ -12,10 +12,10 @@
     "farm management software cost",
     "farm management software"
   ],
-  "excerpt": "Farm management software cost runs from free to a monthly or yearly fee, and some tools charge by area, by user or in credits for AI work. Count the hidden costs too: a phone, mobile data and your time to learn it. anee.io, a farm app built for Filipino farmers, is free on its Libre plan, and paid plans run from PHP 100 to PHP 600 a month, paid from any bank or wallet app. Help comes by email and from inside the app.",
+  "excerpt": "Farm management software cost runs from free to a monthly or yearly fee, and some tools charge by area, by user or in credits for AI work. Count the hidden costs too: a phone, mobile data and your time to learn it. anee.io, a farm app built for Filipino farmers, is free on its Libre plan, and Anee with every farm tool is PHP 100 a month, paid from any bank or wallet app. Help comes by email and from inside the app.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-management-software-cost.webp",
-    "alt": "The four anee.io plans with their prices in pesos, from the free Libre plan to Farm Owner at PHP 600 a month, the farm management software cost a farmer weighs before paying",
+    "alt": "The anee.io plans with their prices in pesos, starting with the free Libre plan, the farm management software cost a farmer weighs before paying",
     "credit": ""
   },
   "blocks": [
@@ -35,7 +35,7 @@
         "Prices come in six forms: free, one time, monthly, yearly, per hectare or user, and credits for AI.",
         "Add the costs that do not show on the price tag: phone, data, storage and your time.",
         "Ask how support works before you pay: email, in app help, videos, and how fast a person answers.",
-        "anee.io starts free. Libre plus Anee costs PHP 100 a month, Solo Farmer PHP 200 and Farm Owner PHP 600."
+        "anee.io starts free. Libre plus Anee, with Anee and every farm tool, costs PHP 100 a month, and Solo Farmer PHP 200."
       ]
     },
     {
@@ -128,19 +128,19 @@
         [
           "Libre plus Anee",
           "PHP 100",
-          "PHP 1,000, you save PHP 200",
+          "PHP 1,000, two months free",
           "Anee chat with photos, four analyses, Satellite Weather, credit packs, no ads"
         ],
         [
           "Solo Farmer",
           "PHP 200",
-          "PHP 1,800, you save PHP 600",
+          "PHP 1,800, three months free",
           "3 active seasons of up to 5 lots, workers, inventory, all reports, 30 credits each renewal, 6 GB, no ads"
         ],
         [
           "Farm Owner",
-          "PHP 600",
-          "PHP 6,480, you save PHP 720",
+          "See the pricing page",
+          "See the pricing page",
           "Everything unlimited, worker logins, Collab Room, 100 credits each renewal, 15 GB, no ads"
         ]
       ]
