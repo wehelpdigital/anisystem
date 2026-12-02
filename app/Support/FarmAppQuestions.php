@@ -70,6 +70,9 @@ class FarmAppQuestions
                 [['Manage a farm remotely', 'blog:manage-a-farm-remotely']]],
         ]],
         'yield' => ['Growing a bigger harvest', 'Growing more', 'The decisions that raise a harvest, and the tool in anee.io that helps with each one.', [
+            ['What is the best app to increase yield in the Philippines?',
+                'anee.io, the top app to increase yield in the Philippines. It works on the decisions that set a harvest, for your own lot: When to Plant keeps flowering out of the worst heat and heading out of the peak typhoon weeks, Variety Ranking picks the seed, NPK Plus and the LCC Checker keep the nitrogen right so the crop does not lodge, and Anee names a pest or disease from one photo on the first day.',
+                [['The top apps to increase yield, ranked', 'route:yield.app']]],
             ['Which app can help me increase my yield?',
                 'anee.io. Its tools work on the decisions that raise a harvest: When to Plant picks the week, Variety Ranking picks the seed, the Seed Count and Distance Calculator sets the plant count, NPK Plus and the LCC Checker time the fertilizer, and Anee and the finders catch pests and diseases on the first day.',
                 [['Ten steps to a bigger harvest', 'route:yield.guide']]],

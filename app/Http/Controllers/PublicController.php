@@ -133,6 +133,14 @@ class PublicController extends Controller
         return view('public.farm-app-questions', ['facts' => $this->landingFacts()]);
     }
 
+    /** The best app to increase yield in the Philippines (2026-12-02, the owner: "create contents like these as well for us to hit
+     *  our goal of being in the top results: best app to increase yield, best app to increase yield in ph, top app to increase
+     *  yield in ph"). Which app raises a harvest, the options ranked, the decisions and the disasters. */
+    public function yieldApp()
+    {
+        return view('public.yield-app', ['facts' => $this->landingFacts()]);
+    }
+
     /** The live counts the landing pages print, rounded down and kept an hour. */
     private function landingFacts(): array
     {

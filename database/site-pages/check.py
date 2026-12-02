@@ -57,7 +57,7 @@ SITE_URLS = {"/", "/features", "/pricing", "/about", "/tutorial", "/contact", "/
              # Southeast Asia (2026-11-28): the app and the software.
              "/top-farming-management-app-southeast-asia", "/best-farming-management-software-southeast-asia",
              # The tools first (2026-12-02): farm yield and the farming app.
-             "/how-to-increase-farm-yield-philippines", "/best-farming-app-philippines", "/farm-app-questions"}
+             "/how-to-increase-farm-yield-philippines", "/best-farming-app-philippines", "/farm-app-questions", "/best-app-to-increase-yield-philippines"}
 
 
 def url_map():
