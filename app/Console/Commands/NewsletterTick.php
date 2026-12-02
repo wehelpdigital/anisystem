@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\AsSiteSetting;
 use App\Support\Newsletter\Audience;
+use App\Support\Newsletter\Funnel;
 use App\Support\Newsletter\NewsEmail;
 use App\Support\Newsletter\Planner;
 use App\Support\Newsletter\SpamCheck;
@@ -52,6 +53,8 @@ class NewsletterTick extends Command
 
             return "{$p['list']}: {$p['gone']} gone, {$p['newly']} new" . ($p['error'] ? " ({$p['error']})" : '');
         });
+        // The nurture funnel (2026-12-03): the new subscribers walk in, and whoever's next email is due gets it.
+        $this->step('funnel', fn () => json_encode(Funnel::run()));
         $this->step('timed', fn () => json_encode(Planner::runTimed()));
         $this->step('daily', function () {
             $r = Planner::runDaily();

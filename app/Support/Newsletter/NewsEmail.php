@@ -43,6 +43,16 @@ final class NewsEmail
     }
 
     /**
+     * Whether the farm news is emailed at all (2026-12-03, the owner: "we still wanna do the process of creating
+     * the latest news in the blog. however, we don't wanna send it as an email"). Off by default: the roundups
+     * keep writing their pages, and every funnel email shows the newest one in its card (NewsGlimpse) instead.
+     */
+    public static function emailing(): bool
+    {
+        return AsSiteSetting::yes('newsletter.news_emails', false);
+    }
+
+    /**
      * The news email of today's send, brought up to date first: every roundup page of the last week that no
      * news email holds yet is gathered into the email of its send (forPage). Returns the email whose day is
      * today, or null (a day between the sends has none).
@@ -50,7 +60,7 @@ final class NewsEmail
     public static function ensure(?Carbon $now = null): ?AsNlEmail
     {
         $now ??= Carbon::now('Asia/Manila');
-        if (! Schema::hasTable('as_site_pages') || ! Schema::hasTable('as_nl_emails')) {
+        if (! self::emailing() || ! Schema::hasTable('as_site_pages') || ! Schema::hasTable('as_nl_emails')) {
             return null;
         }
         $held = self::heldPages();
@@ -73,7 +83,7 @@ final class NewsEmail
      */
     public static function forPage(int $pageId): ?AsNlEmail
     {
-        if (! Schema::hasTable('as_nl_emails')) {
+        if (! self::emailing() || ! Schema::hasTable('as_nl_emails')) {
             return null;
         }
         $page = DB::table('as_site_pages')->where('id', $pageId)->where('kind', 'roundup')->where('deleteStatus', 1)->first();

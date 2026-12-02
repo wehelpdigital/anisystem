@@ -9,6 +9,7 @@ use App\Services\ResendMailer;
 use App\Support\MediaStore;
 use App\Support\Newsletter\Audience;
 use App\Support\Newsletter\Demo;
+use App\Support\Newsletter\Funnel;
 use App\Support\Newsletter\NewsEmail;
 use App\Support\Newsletter\NlSettings;
 use App\Support\Newsletter\Planner;
@@ -104,6 +105,8 @@ class NewsletterController extends Controller
                 $m === 'POST' && $path === 'demo' => $this->ok(['made' => Demo::run($who)], 'Samples added to the drafts.'),
                 $m === 'POST' && $path === 'news-now' => $this->newsNow(),
                 $m === 'POST' && $path === 'upload' => $this->upload($request),
+                // The nurture funnel (2026-12-03): its charts, its steps, its people.
+                str_starts_with($path, 'funnel') => $this->funnel($request, $m, $path, $who, $whoEmail),
                 default => $this->fail('No such thing here.', 404),
             };
         } catch (\RuntimeException $e) {
@@ -132,7 +135,8 @@ class NewsletterController extends Controller
         $tick = AsSiteSetting::get('newsletter.tick');
 
         return $this->ok([
-            'settings' => array_diff_key(NlSettings::all(), ['theme' => 1]) + ['newsAuto' => NewsEmail::auto()],
+            'settings' => array_diff_key(NlSettings::all(), ['theme' => 1]) + ['newsAuto' => NewsEmail::auto(), 'newsEmails' => NewsEmail::emailing()],
+            'funnel' => Funnel::ready() ? ['enabled' => Funnel::on(), 'steps' => Funnel::steps(true)->count()] : null,
             'theme' => Theme::get(),
             'themeDefaults' => Theme::DEFAULTS,
             'fonts' => array_map(fn ($f) => $f[0], Theme::FONTS),
@@ -525,10 +529,13 @@ class NewsletterController extends Controller
         if (array_key_exists('newsAuto', $in)) {
             AsSiteSetting::put('newsletter.news_auto', $in['newsAuto'] ? '1' : '0');
         }
+        if (array_key_exists('newsEmails', $in)) {
+            AsSiteSetting::put('newsletter.news_emails', $in['newsEmails'] ? '1' : '0');
+        }
         $now = NlSettings::enabled();
         $say = $now === $before ? 'Settings saved.' : ($now ? 'Sending is ON: the next daily send makes real campaigns.' : 'Sending is OFF: the days are planned and shown, nothing goes.');
 
-        return $this->ok(['settings' => array_diff_key(NlSettings::all(), ['theme' => 1]) + ['newsAuto' => NewsEmail::auto()]], $say);
+        return $this->ok(['settings' => array_diff_key(NlSettings::all(), ['theme' => 1]) + ['newsAuto' => NewsEmail::auto(), 'newsEmails' => NewsEmail::emailing()]], $say);
     }
 
     private function sync()
@@ -547,6 +554,57 @@ class NewsletterController extends Controller
         }
 
         return $this->ok(['added' => $r['added'], 'found' => $r['found']], $r['added'] ? $r['added'] . ' templates added to the regular line.' : 'Every template is already here.');
+    }
+
+    /**
+     * The nurture funnel's door (2026-12-03): the charts and the people (GET), the steps and the switch (POST).
+     * The mother app reaches it through its generic proxy, so nothing there changes for a new endpoint.
+     */
+    private function funnel(Request $request, string $m, string $path, string $who, string $whoEmail)
+    {
+        if (! Funnel::ready()) {
+            return $this->fail('The funnel tables are not on this database yet (the migration runs on deploy).', 503);
+        }
+        $id = preg_match('~/(\d+)~', $path, $x) ? (int) $x[1] : 0;
+
+        return match (true) {
+            $m === 'GET' && $path === 'funnel' => $this->ok(Funnel::dashboard()),
+            $m === 'GET' && $path === 'funnel/people' => $this->ok(Funnel::people(trim((string) $request->query('q', '')), (string) $request->query('status', ''),
+                (int) $request->query('step', 0), max(1, (int) $request->query('page', 1)))),
+            $m === 'GET' && (bool) preg_match('~^funnel/person/\d+$~', $path) => $this->ok(Funnel::person($id)),
+            $m === 'GET' && (bool) preg_match('~^funnel/step/\d+/people$~', $path) => $this->ok(Funnel::stepPeople($id, (string) $request->query('filter', ''))),
+            $m === 'POST' && $path === 'funnel/settings' => $this->ok(['dashboard' => Funnel::dashboard()], Funnel::saveSettings((array) $request->input('settings', []))),
+            $m === 'POST' && $path === 'funnel/step' => $this->ok(['step' => Funnel::addStep((int) $request->input('emailId'), $request->filled('day') ? (int) $request->input('day') : null, $who)], 'Step added.'),
+            $m === 'POST' && (bool) preg_match('~^funnel/step/\d+$~', $path) => (function () use ($request, $id, $who) {
+                Funnel::updateStep($id, (array) $request->input('step', []), $who);
+
+                return $this->ok([], 'Step saved.');
+            })(),
+            $m === 'POST' && (bool) preg_match('~^funnel/step/\d+/delete$~', $path) => (function () use ($id, $who) {
+                Funnel::removeStep($id, $who);
+
+                return $this->ok([], 'Step removed. People waiting for it get the next one.');
+            })(),
+            $m === 'POST' && (bool) preg_match('~^funnel/step/\d+/preview$~', $path) => $this->ok(['html' => Funnel::preview($id, $request->filled('emailId') ? (int) $request->input('emailId') : null,
+                $request->has('withNews') ? $request->boolean('withNews') : null)]),
+            $m === 'POST' && (bool) preg_match('~^funnel/step/\d+/test$~', $path) => (function () use ($request, $id, $who, $whoEmail) {
+                $to = trim((string) $request->input('to', '')) ?: (NlSettings::testTo() ?: $whoEmail);
+                if (! filter_var($to, FILTER_VALIDATE_EMAIL)) {
+                    throw new \RuntimeException('Type the address the test should go to.');
+                }
+                $first = trim((string) strtok(trim(preg_replace('~^mother:\s*~', '', $who) ?? ''), ' ')) ?: 'Juan';
+                Funnel::test($id, $to, $first);
+
+                return $this->ok(['to' => $to], 'Test sent to ' . $to . ', with the news card as a subscriber sees it.');
+            })(),
+            $m === 'POST' && $path === 'funnel/enroll-existing' => (function () {
+                $n = Funnel::enrollExisting();
+
+                return $this->ok(['added' => $n, 'dashboard' => Funnel::dashboard()], $n ? $n . ' people put in the funnel. They start at day 0 today.' : 'Everyone on the lists is in the funnel already.');
+            })(),
+            $m === 'POST' && $path === 'funnel/run' => $this->ok(['run' => Funnel::run(40), 'dashboard' => Funnel::dashboard()], 'Checked: whoever was due got their email.'),
+            default => $this->fail('No such thing here.', 404),
+        };
     }
 
     private function newsNow()

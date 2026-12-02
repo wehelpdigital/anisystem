@@ -255,7 +255,8 @@ class NewsRoundup
             }
         }
         SitePages::forgetCaches();
-        // Every roundup is also the day's news email, second in the newsletter's line (2026-10-16, the owner).
+        // A roundup was also the day's news email (2026-10-16); since 2026-12-03 the news is not emailed
+        // (NewsEmail::emailing is off, forPage gives null) and each funnel email shows it in its card instead.
         $email = null;
         try {
             $email = NewsEmail::forPage((int) $page->id);

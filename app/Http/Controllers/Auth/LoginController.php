@@ -96,6 +96,13 @@ class LoginController extends Controller
             return redirect()->route('account.choose');
         }
 
+        // The one exception (2026-12-03, the owner): the "Latest in Agriculture" card of a funnel email
+        // opens its article inside the app, asking for a login first; that login lands on the article.
+        $back = (string) $request->session()->pull('nl.return', '');
+        if ($back !== '' && preg_match('~^/app/community/blog(/\d+)?$~', $back)) {
+            return redirect($back);
+        }
+
         // Always the dashboard — never the deep link that bounced them here.
         // A login is an arrival, and the owner wants every arrival to start
         // at the same front door.

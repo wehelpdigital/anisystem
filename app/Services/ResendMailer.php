@@ -33,9 +33,11 @@ class ResendMailer
     /**
      * Send one message.
      *
+     * @param  array{from?: string, replyTo?: string, headers?: array<string, string>}  $opts  a sender of its own
+     *         (the funnel's "Anee of anee.io"), a reply address, extra headers (List-Unsubscribe)
      * @return string|null Resend's id for the message, or null if it did not go.
      */
-    public function send(string $toEmail, string $toName, string $subject, string $html): ?string
+    public function send(string $toEmail, string $toName, string $subject, string $html, array $opts = []): ?string
     {
         $this->lastError = null;
         $key = (string) config('services.resend.key');
@@ -65,6 +67,15 @@ class ResendMailer
             // that looks for one) gets the words and every link spelled out.
             'text' => \App\Support\EmailSkin::toText($html),
         ];
+        if (! empty($opts['from'])) {
+            $payload['from'] = (string) $opts['from'];
+        }
+        if (! empty($opts['replyTo'])) {
+            $payload['reply_to'] = (string) $opts['replyTo'];
+        }
+        if (! empty($opts['headers']) && is_array($opts['headers'])) {
+            $payload['headers'] = $opts['headers'];
+        }
 
         try {
             if (class_exists(\Resend::class)) {

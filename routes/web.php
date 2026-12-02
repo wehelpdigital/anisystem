@@ -902,6 +902,15 @@ Route::get('/mother-api/keywords', [App\Http\Controllers\MotherWriterController:
 // The newsletter module as the mother app shows it: its server calls here with the shared token.
 Route::match(['get', 'post'], '/mother-api/newsletter/{path}', [App\Http\Controllers\NewsletterController::class, 'mother'])
     ->where('path', '.*')->withoutMiddleware([Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])->name('mother.newsletter');
+
+// The nurture funnel's emails (2026-12-03): the open pixel, the counted links, the unsubscribe page
+// (and the inbox's one click unsubscribe, which posts without a CSRF token), the email in the browser.
+Route::get('/nl/o/{token}.gif', [App\Http\Controllers\NlTrackController::class, 'open'])->where('token', '[A-Za-z0-9]{32}')->name('nl.open');
+Route::get('/nl/c/{token}/{n}', [App\Http\Controllers\NlTrackController::class, 'click'])->where(['token' => '[A-Za-z0-9]{32}', 'n' => '\d{1,3}'])->name('nl.click');
+Route::get('/nl/u/{token}', [App\Http\Controllers\NlTrackController::class, 'unsubscribePage'])->where('token', '[A-Za-z0-9]{32}')->name('nl.unsubscribe');
+Route::post('/nl/u/{token}', [App\Http\Controllers\NlTrackController::class, 'unsubscribe'])->where('token', '[A-Za-z0-9]{32}')
+    ->withoutMiddleware([Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])->name('nl.unsubscribe.post');
+Route::get('/nl/v/{token}', [App\Http\Controllers\NlTrackController::class, 'web'])->where('token', '[A-Za-z0-9]{32}')->name('nl.web');
 Route::post('/mother-api/orders/{id}/{action}', [App\Http\Controllers\MotherOrdersController::class, 'act'])
     ->whereNumber('id')->where('action', 'approve|reject|revoke|recheck')
     ->withoutMiddleware([Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])

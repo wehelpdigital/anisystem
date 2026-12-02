@@ -41,6 +41,9 @@ final class Renderer
     /** What a test or a preview shows for each merge field (MergeTags), over the samples. */
     private array $sample = [];
 
+    /** A personal send's own footer links (the funnel's unsubscribe and web view), over the mode's. */
+    private array $foot = [];
+
     private function __construct(array $theme, string $mode, string $utm)
     {
         $this->t = $theme;
@@ -58,6 +61,9 @@ final class Renderer
     {
         $r = new self($theme ?? Theme::get(), $mode, $utm);
         $r->sample = $sample;
+        if (isset($email['footLinks']['unsub'], $email['footLinks']['web'])) {
+            $r->foot = ['unsub' => (string) $email['footLinks']['unsub'], 'web' => (string) $email['footLinks']['web']];
+        }
         // Only the builder's preview picks: a sent email follows the reader's inbox.
         $r->scheme = $mode === 'preview' && in_array($scheme, ['light', 'dark'], true) ? $scheme : 'auto';
 
@@ -201,6 +207,8 @@ final class Renderer
         $head = $this->head($c);
         $hero = $this->hero($c);
         $foot = $this->footer();
+        // Rows after the card, before the footer: the funnel's "Latest in Agriculture" card (NewsGlimpse).
+        $after = (string) ($email['after'] ?? '');
         $mark = EmailSkin::asset('images/logo-mark.png');
         $r = (int) $t['radius'];
         $title = e($this->mode === 'live' ? ($email['subject'] ?? 'anee.io') : MergeTags::fillText((string) ($email['subject'] ?? 'anee.io'), $this->sample));
@@ -276,6 +284,7 @@ img{-ms-interpolation-mode:bicubic;border:0;outline:none;text-decoration:none;}
       </td></tr>
     </table>
   </td></tr>
+{$after}
 {$foot}
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
@@ -341,7 +350,7 @@ HTML;
                 $social[] = '<a href="' . e($this->link($t[$k])) . '" ' . $a . '>' . $label . '</a>';
             }
         }
-        [$unsub, $web] = match ($this->mode) {
+        [$unsub, $web] = $this->foot ? [e($this->foot['unsub']), e($this->foot['web'])] : match ($this->mode) {
             'live' => ['*|UNSUBSCRIBE_URL|*', '*|BROWSER_VIEW|*'],
             default => ['https://anee.io', 'https://anee.io'],
         };
@@ -592,7 +601,7 @@ HTML;
     private function link(string $url): string
     {
         $url = trim($url);
-        if ($url === '' || $this->mode !== 'live' || $this->utm === '' || str_starts_with($url, '*|')) {
+        if ($url === '' || ! in_array($this->mode, ['live', 'personal'], true) || $this->utm === '' || str_starts_with($url, '*|')) {
             return $url;
         }
         $host = strtolower((string) parse_url($url, PHP_URL_HOST));

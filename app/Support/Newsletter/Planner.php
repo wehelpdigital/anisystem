@@ -98,8 +98,13 @@ final class Planner
         $emails ??= AsNlEmail::active()->whereIn('status', AsNlEmail::LIVE)->get();
 
         $rest = ! NlSettings::isSendDay($day);
+        // The regular sequence walks in the nurture funnel now (Funnel, 2026-12-03): each person gets it on
+        // their own clock, so the broadcast no longer deals it out to everyone. What still goes to everyone:
+        // a high priority announcement, an email bound to its day (a holiday greeting), and the news only if
+        // news emails are switched back on.
+        $funnel = Funnel::ready();
 
-        return $emails->filter(function (AsNlEmail $e) use ($d, $rest) {
+        return $emails->filter(function (AsNlEmail $e) use ($d, $rest, $funnel) {
             if ($e->isTimed() || ! in_array($e->status, AsNlEmail::LIVE, true)) {
                 return false;
             }
@@ -112,6 +117,9 @@ final class Planner
             }
             if ($e->sendOn) {
                 return $e->sendOn->toDateString() === $d;
+            }
+            if ($funnel && $e->priority === 'regular') {
+                return false;
             }
             if ($e->kind === 'acumba' && ! $e->acumbaTemplateId) {
                 return false;
@@ -328,10 +336,13 @@ final class Planner
             return ['status' => 'waiting', 'reason' => 'Before the send time (' . $send->format('g:i A') . ').'];
         }
         // A day between the send days goes quiet, unless an email is bound to it (a holiday greeting).
+        if (! $force && Funnel::ready() && self::line($now)->isEmpty()) {
+            return ['status' => 'rest', 'reason' => 'Nothing for everyone today: the sequence goes person by person in the nurture funnel.'];
+        }
         if (! $force && ! NlSettings::isSendDay($now) && self::line($now)->isEmpty()) {
             return ['status' => 'rest', 'reason' => 'Not a send day. The next one is ' . NlSettings::nextSendDay($now, true)->format('l, M j') . '.'];
         }
-        if (! $force && NlSettings::isSendDay($now) && ! self::newsSettled($now)) {
+        if (! $force && NlSettings::isSendDay($now) && ! Funnel::on() && NewsEmail::emailing() && ! self::newsSettled($now)) {
             return ['status' => 'waiting', 'reason' => 'Waiting for this morning\'s farm news.'];
         }
 

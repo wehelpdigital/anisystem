@@ -23,7 +23,8 @@
        sidebar sat above the full screen builder and covered its top bar. */
     let portal = null;
     let openLayers = 0;
-    const S = { boot: null, tab: 'high', scope: 'line', q: '', rows: [], loading: false, seq: 0 };
+    const S = { boot: null, tab: 'high', scope: 'line', q: '', rows: [], loading: false, seq: 0, mode: 'funnel' };
+    try { S.mode = localStorage.getItem('nlk.mode') === 'emails' ? 'emails' : 'funnel'; } catch (e) { /* private window */ }
 
     /* ================================================================ utils */
 
@@ -147,7 +148,7 @@
     const PRI = {
         high: { name: 'High priority', short: 'High', line: 'Goes on the next daily send, first' },
         news: { name: 'Today\'s news', short: 'News', line: 'The farm news, only on its own day' },
-        regular: { name: 'Regular', short: 'Regular', line: 'One a day, in the order you set' },
+        regular: { name: 'Regular', short: 'Regular', line: 'The library the funnel sends from' },
     };
     const STATUS = { draft: 'Draft', queued: 'In line', partial: 'Partly sent', sent: 'Sent', expired: 'Expired' };
     const SPAM_WORDS = { good: 'Looks good', fair: 'Worth a look', poor: 'Likely spam' };
@@ -186,7 +187,7 @@
     function shell() {
         return '' +
             '<div class="nlk-top">' +
-            '  <div class="nlk-brand"><span class="nlk-brand-ic">' + ic('mail') + '</span><div><b>Newsletter</b><small>One email a day, by priority and by group</small></div></div>' +
+            '  <div class="nlk-brand"><span class="nlk-brand-ic">' + ic('mail') + '</span><div><b>Newsletter</b><small>The nurture funnel every new subscriber walks, and the email library</small></div></div>' +
             '  <span class="nlk-state" data-state></span>' +
             '  <div class="nlk-top-acts">' +
             '    <button type="button" class="nlk-btn" data-open="theme" title="The design every email wears">' + ic('palette') + '<span>Design</span></button>' +
@@ -195,6 +196,9 @@
             '    <button type="button" class="nlk-btn is-icon" data-open="settings" title="Settings">' + ic('gear') + '</button>' +
             '  </div>' +
             '</div>' +
+            '<div class="nlk-modes" role="tablist"><span class="nlk-modes-thumb"></span><button type="button" role="tab" data-mode="funnel">' + ic('people') + '<b>Nurture funnel</b><small>Steps, people, opens and clicks</small></button><button type="button" role="tab" data-mode="emails">' + ic('mail') + '<b>Email library</b><small>Every email, the daily broadcast</small></button></div>' +
+            '<div class="nlf" data-funnel></div>' +
+            '<div data-emails-view>' +
             '<section class="nlk-today" data-today><div class="nlk-skel" style="height:220px;border-radius:0"></div></section>' +
             '<nav class="nlk-tabs" role="tablist">' +
             '  <span class="nlk-tab-thumb"></span>' +
@@ -207,7 +211,8 @@
             '  <button type="button" class="nlk-btn is-icon" data-more title="More">' + ic('dots') + '</button>' +
             '</div>' +
             '<p class="nlk-hint" data-hint></p>' +
-            '<div class="nlk-list" data-list></div>';
+            '<div class="nlk-list" data-list></div>' +
+            '</div>';
     }
 
     function wireShell() {
@@ -222,7 +227,29 @@
         $('[data-more]').addEventListener('click', (e) => moreMenu(e.currentTarget));
         $$('[data-open]').forEach((b) => b.addEventListener('click', () => ({ theme: openTheme, people: openPeople, history: openHistory, settings: openSettings })[b.dataset.open]()));
         placeThumb();
-        window.addEventListener('resize', debounce(placeThumb, 100));
+        window.addEventListener('resize', debounce(() => { placeThumb(); placeModeThumb(); }, 100));
+        $$('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+        setMode(S.mode, true);
+    }
+
+    function setMode(m, first) {
+        S.mode = m === 'emails' ? 'emails' : 'funnel';
+        try { localStorage.setItem('nlk.mode', S.mode); } catch (e) { /* private window */ }
+        $('[data-funnel]').classList.toggle('nlk-hide', S.mode !== 'funnel');
+        $('[data-emails-view]').classList.toggle('nlk-hide', S.mode !== 'emails');
+        placeModeThumb();
+        if (S.mode === 'funnel' && !first) loadFunnel(!!F.data);
+        if (S.mode === 'emails') placeThumb();
+    }
+
+    function placeModeThumb() {
+        const bs = $$('[data-mode]');
+        const on = bs.find((b) => b.dataset.mode === S.mode) || bs[0];
+        bs.forEach((b) => b.classList.toggle('is-on', b === on));
+        const th = $('.nlk-modes-thumb');
+        if (!on || !th) return;
+        th.style.width = on.offsetWidth + 'px';
+        th.style.transform = 'translateX(' + (on.offsetLeft - 5) + 'px)';
     }
 
     function setTab(p) {
@@ -250,6 +277,7 @@
             paintTop();
             paintToday();
             if (withList) loadList();
+            if (withList && S.mode === 'funnel') loadFunnel(false);
         } catch (e) {
             $('[data-today]').innerHTML = '<div class="nlk-errline" style="margin:12px">' + h(e.message) + '</div>';
         }
@@ -259,9 +287,10 @@
         const b = S.boot;
         const st = $('[data-state]');
         const on = b.settings.enabled;
-        st.className = 'nlk-state ' + (on ? 'is-on' : 'is-off');
-        st.innerHTML = '<i></i>' + (on ? 'Sending is on' : 'Sending is off');
-        st.title = on ? 'The scheduler makes real campaigns at the daily send.' : 'Each day is planned and shown, nothing is sent. Turn it on in Settings.';
+        const fon = !!(b.funnel && b.funnel.enabled);
+        st.className = 'nlk-state ' + (fon || on ? 'is-on' : 'is-off');
+        st.innerHTML = '<i></i>' + (fon ? 'Funnel on · broadcast: holidays only' : (on ? 'Sending is on' : 'Sending is off'));
+        st.title = fon ? 'Every new subscriber gets the funnel\'s emails; the daily broadcast sends only the emails bound to a day.' : (on ? 'The scheduler makes real campaigns at the daily send.' : 'Each day is planned and shown, nothing is sent. Turn it on in Settings.');
         ['high', 'news', 'regular'].forEach((p) => { const n = $('[data-n="' + p + '"]'); if (n) n.textContent = b.tabs[p] ? b.tabs[p].queued : 0; });
     }
 
@@ -313,8 +342,10 @@
         const list = $('[data-list]');
         list.innerHTML = '<div class="nlk-skel"></div><div class="nlk-skel"></div><div class="nlk-skel"></div>';
         const hint = $('[data-hint]');
-        hint.textContent = S.scope === 'done' ? 'What already went, newest first.'
-            : (S.q ? 'Showing what matches. Clear the search to drag the order.' : PRI[S.tab].line + '. Drag the grip to change the order; a draft keeps its place but is skipped.');
+        if (S.tab === 'news' && S.boot && S.boot.settings && !S.boot.settings.newsEmails && S.scope !== 'done') {
+            hint.textContent = 'The farm news is not emailed any more: the roundups go to the blog, and every funnel email shows the newest one in its news card. Turn news emails back on in the funnel\'s settings.';
+        } else hint.textContent = S.scope === 'done' ? 'What already went, newest first.'
+            : (S.q ? 'Showing what matches. Clear the search to drag the order.' : S.tab === 'regular' && S.boot && S.boot.funnel ? 'The regular emails are the library: the nurture funnel sends them person by person (its Steps say which day each goes). They are no longer broadcast to everyone; one bound to a date, like a holiday greeting, still goes to everyone on that date.' : PRI[S.tab].line + '. Drag the grip to change the order; a draft keeps its place but is skipped.');
         try {
             const r = await call('emails?priority=' + S.tab + '&scope=' + S.scope + '&q=' + encodeURIComponent(S.q));
             if (my !== S.seq) return;
@@ -723,7 +754,7 @@
         return { kicker: '', headline: '', face: 'happy', hero: { src: '', alt: '', link: '' }, blocks: [Object.assign({ id: uid(), type: 'text' }, BLOCKS.text.make())] };
     }
 
-    async function openBuilder(id, priority) {
+    async function openBuilder(id, priority, opts) {
         let email;
         if (id) {
             try { email = (await call('email/' + id)).data.email; } catch (e) { toast(e.message, true); return; }
@@ -731,10 +762,11 @@
             const today = S.boot ? S.boot.today : '';
             email = { id: null, priority: priority || 'regular', kind: 'builder', title: '', subject: '', preheader: '', audience: ['all'], sendOn: null, sendAt: null, newsDate: priority === 'news' ? today : null, status: 'draft', note: '', content: newContent() };
         }
-        Builder(email);
+        Builder(email, opts || {});
     }
 
-    function Builder(email) {
+    function Builder(email, opts) {
+        opts = opts || {};
         const E = clone(email);
         if (!E.content || !Array.isArray(E.content.blocks)) E.content = newContent();
         E.content.hero = E.content.hero || { src: '', alt: '', link: '' };
@@ -1208,6 +1240,7 @@
                 if (!silent) toast(r.message);
                 refresh(false);
                 if (S.tab === E.priority || !silent) loadList();
+                if (opts.onSaved) { try { opts.onSaved(fresh); } catch (x) { /* the caller's own trouble */ } }
                 return true;
             });
             return !!ok;
@@ -1463,6 +1496,510 @@
         L._esc = close;
     }
 
+
+    /* ====================================================== the nurture funnel */
+    /* 2026-12-03, the owner: "all new subscribers will undergo a general nurture
+       funnel which will be edited and updated in the mother app ... graphics
+       showing how many per email step and who are the users who got the email,
+       open rate". One view: the switch, the numbers, thirty days of sends, how
+       far people get, every step with its own counts, the people and what
+       happened to each. Steps are emails of the library; a new one is made in
+       the same builder. */
+
+    const F = { data: null, q: '', show: 'all', open: {}, people: { q: '', status: '', page: 1 }, timer: null, seq: 0 };
+    const nf = (n) => (n == null ? '–' : Number(n).toLocaleString('en-US'));
+    const pct = (a, b) => (b ? Math.round((1000 * a) / b) / 10 : null);
+    const pctWords = (v) => (v == null ? '–' : (v % 1 === 0 ? v.toFixed(0) : v.toFixed(1)) + '%');
+    const STAGE_OF = [
+        [0, 6, 'Week 1', 'days 0 to 6'], [7, 29, 'Weeks 2 to 4', 'days 7 to 29'], [30, 59, 'Month 2', 'days 30 to 59'],
+        [60, 89, 'Month 3', 'days 60 to 89'], [90, 179, 'Months 4 to 6', 'days 90 to 179'], [180, 269, 'Months 7 to 9', 'days 180 to 269'],
+        [270, 99999, 'Months 10 and after', 'day 270 on'],
+    ];
+    const P_STATUS = { active: ['is-ok', 'In the funnel'], done: ['is-gold', 'Finished'], unsubscribed: ['is-bad', 'Unsubscribed'], stopped: ['is-bad', 'Stopped'] };
+    function ago(s) {
+        if (!s) return '';
+        const t = new Date(String(s).replace(' ', 'T') + '+08:00').getTime();
+        const d = Math.round((Date.now() - t) / 1000);
+        if (d < 60) return 'just now';
+        if (d < 3600) return Math.round(d / 60) + 'm ago';
+        if (d < 86400) return Math.round(d / 3600) + 'h ago';
+        return Math.round(d / 86400) + 'd ago';
+    }
+    function until(s) {
+        if (!s) return '';
+        const t = new Date(String(s).replace(' ', 'T') + '+08:00').getTime();
+        const d = Math.round((t - Date.now()) / 1000);
+        if (d <= 60) return 'due now';
+        if (d < 3600) return 'in ' + Math.round(d / 60) + 'm';
+        if (d < 86400) return 'in ' + Math.round(d / 3600) + 'h';
+        return 'in ' + Math.round(d / 86400) + 'd';
+    }
+    const initials = (s) => String(s || '?').replace(/@.*/, '').split(/[\s._-]+/).filter(Boolean).slice(0, 2).map((x) => x[0].toUpperCase()).join('') || '?';
+
+    async function loadFunnel(quiet) {
+        const box = $('[data-funnel]');
+        if (!box) return;
+        const my = ++F.seq;
+        if (!quiet && !F.data) box.innerHTML = '<div class="nlk-skel" style="height:150px"></div><div class="nlf-row"><div class="nlk-skel" style="height:260px"></div><div class="nlk-skel" style="height:260px"></div></div><div class="nlk-skel" style="height:420px"></div>';
+        try {
+            const r = await call('funnel');
+            if (my !== F.seq) return;
+            F.data = r.data;
+            paintFunnel(!quiet);
+        } catch (e) {
+            if (my === F.seq) box.innerHTML = '<div class="nlk-errline" style="margin:12px 0">' + h(e.message) + '</div>';
+        }
+        clearTimeout(F.timer);
+        F.timer = setTimeout(() => { if (S.mode === 'funnel' && document.visibilityState === 'visible' && !openLayers) loadFunnel(true); else F.timer = setTimeout(() => loadFunnel(true), 60000); }, 60000);
+    }
+
+    function spark(series, key, color) {
+        const v = series.map((x) => x[key] || 0);
+        const max = Math.max(1, ...v);
+        const pts = v.map((y, i) => (i * (100 / Math.max(1, v.length - 1))).toFixed(2) + ',' + (30 - (y / max) * 26 - 2).toFixed(2)).join(' ');
+        return '<svg class="nlf-spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,30 ' + pts + ' 100,30" fill="' + color + '" fill-opacity=".14" stroke="none"/><polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+    }
+
+    function ring(v, color) {
+        const deg = Math.max(0, Math.min(100, v || 0)) * 3.6;
+        return '<span class="nlf-ring" style="--deg:' + deg + 'deg;--c:' + color + '"><i></i></span>';
+    }
+
+    function paintFunnel(animate) {
+        const d = F.data;
+        const k = d.kpi;
+        const st = d.settings;
+        const series = d.series || [];
+        const box = $('[data-funnel]');
+        const on = st.enabled;
+        const stepsOn = d.steps.filter((s) => s.active && !s.missing).length;
+        const lastDay = d.steps.reduce((m, s) => Math.max(m, s.day), 0);
+
+        const kpis = [
+            ['people', 'In the funnel now', nf(k.active), (k.dueToday ? nf(k.dueToday) + ' due today' : 'Nobody due today'), spark(series, 'joined', '#5b8def'), 'joined'],
+            ['send', 'Emails sent', nf(k.sent), (k.failed ? nf(k.failed) + ' failed' : 'None failed'), spark(series, 'sent', '#87B84C'), ''],
+            ['eye', 'Open rate', pctWords(k.openRate), nf(k.opened) + ' opened', ring(k.openRate, '#3d6b22'), ''],
+            ['link', 'Click rate', pctWords(k.clickRate), nf(k.clicked) + ' clicked', ring(k.clickRate, '#E8BE1C'), ''],
+            ['close', 'Unsubscribed', nf(k.unsubscribed), pctWords(k.unsubRate) + ' of sends', ring(k.unsubRate, '#b42318'), ''],
+            ['shield', 'Finished every step', nf(k.done), nf(k.enrolled) + ' ever in', ring(pct(k.done, k.enrolled), '#2B3A1C'), ''],
+        ].map((x, i) => '<div class="nlf-kpi nlk-rise" style="animation-delay:' + i * 40 + 'ms"><div class="nlf-kpi-top"><span class="nlf-kpi-ic">' + ic(x[0]) + '</span><span class="nlf-kpi-label">' + h(x[1]) + '</span></div><div class="nlf-kpi-mid"><b class="nlf-count" data-count="' + h(String(x[2]).replace(/[^0-9.]/g, '')) + '" data-suffix="' + (String(x[2]).includes('%') ? '%' : '') + '">' + h(x[2]) + '</b>' + x[4] + '</div><small>' + h(x[3]) + '</small></div>').join('');
+
+        box.innerHTML =
+            '<section class="nlf-hero ' + (on ? 'is-on' : 'is-off') + '">' +
+            '  <div class="nlf-hero-l">' +
+            '    <span class="nlf-state"><i></i>' + (on ? 'The funnel is sending' : 'The funnel is off') + '</span>' +
+            '    <h2>Every new subscriber walks the same ' + nf(stepsOn) + ' steps, on their own clock.</h2>' +
+            '    <p>Day 0 the moment they join, then each step on its day at ' + h(timeWords(st.sendTime)) + ', one email a day at most, never at night. Every email ends with the newest <b>Latest in Agriculture</b> story, linked into the app.' + (on ? '' : ' Switch it on to start; nothing goes until then.') + (st.startedAt ? ' Counting new subscribers since ' + h(dayWords(st.startedAt, true)) + '.' : '') + '</p>' +
+            '    <div class="nlf-hero-tags"><span>' + ic('cal') + 'Day 0 to day ' + nf(lastDay) + '</span><span>' + ic('people') + ({ everyone: 'Everyone who subscribes', members: 'Members only', leads: 'Visitors without an account' })[st.who] + '</span><span>' + ic('news') + 'News is ' + (st.newsEmails ? 'also emailed' : 'not emailed, it rides in each email') + '</span></div>' +
+            '  </div>' +
+            '  <div class="nlf-hero-r">' +
+            '    <button type="button" class="nlf-power' + (on ? ' is-on' : '') + '" data-fpower title="Switch the funnel on or off"><span class="nlf-power-knob"></span><b>' + (on ? 'ON' : 'OFF') + '</b></button>' +
+            '    <div class="nlf-hero-acts"><button type="button" class="nlk-btn is-sm" data-fset>' + ic('gear') + '<span>Funnel settings</span></button>' +
+            (d.outside ? '<button type="button" class="nlk-btn is-sm" data-fexisting title="People already on the lists are not in the funnel">' + ic('plus') + '<span>Add the ' + nf(d.outside) + ' already subscribed</span></button>' : '') +
+            (on ? '<button type="button" class="nlk-btn is-sm is-ghost" data-frun title="Send whatever is due now, instead of waiting for the next ten minute pass">' + ic('bolt') + '<span>Send what is due</span></button>' : '') + '</div>' +
+            '  </div>' +
+            '</section>' +
+            '<div class="nlf-kpis">' + kpis + '</div>' +
+            '<div class="nlf-row">' +
+            '  <section class="nlf-card"><div class="nlf-card-head"><div><b>The last 30 days</b><small>Every day\'s emails, how many were opened and clicked, and the new people</small></div><div class="nlf-legend"><span><i style="background:#cfe3b4"></i>Sent</span><span><i style="background:#3d6b22"></i>Opened</span><span><i style="background:#E8BE1C;border-radius:50%"></i>Clicked</span><span><i style="background:#5b8def;height:3px"></i>Joined</span></div></div><div class="nlf-chart" data-fchart></div></section>' +
+            '  <section class="nlf-card"><div class="nlf-card-head"><div><b>How far people get</b><small>Out of everyone who ever walked in</small></div></div><div class="nlf-stages" data-fstages></div></section>' +
+            '</div>' +
+            '<div class="nlf-row nlf-row-wide">' +
+            '  <section class="nlf-card nlf-steps-card"><div class="nlf-card-head"><div><b>The steps</b><small>' + nf(d.steps.length) + ' emails, ' + nf(stepsOn) + ' switched on. Tap one for who got it, its preview and its settings.</small></div>' +
+            '    <div class="nlf-steps-acts"><label class="nlk-search">' + ic('search') + '<input type="search" placeholder="Find a step" data-fq value="' + h(F.q) + '"></label>' +
+            '    <div class="nlk-seg" data-fshow><button type="button" data-v="all"' + (F.show === 'all' ? ' class="is-on"' : '') + '>All</button><button type="button" data-v="sent"' + (F.show === 'sent' ? ' class="is-on"' : '') + '>Sent</button><button type="button" data-v="off"' + (F.show === 'off' ? ' class="is-on"' : '') + '>Off</button></div>' +
+            '    <button type="button" class="nlk-btn is-gold is-sm" data-fadd>' + ic('plus') + '<span>Add a step</span></button></div></div>' +
+            '    <div class="nlf-steps" data-fsteps></div></section>' +
+            '  <aside class="nlf-side">' +
+            '    <section class="nlf-card"><div class="nlf-card-head"><div><b>Live</b><small>What just happened</small></div><span class="nlf-live"><i></i>Updates every minute</span></div><div class="nlf-feed" data-ffeed></div></section>' +
+            '    <section class="nlf-card nlf-newscard"><div class="nlf-card-head"><div><b>The news card</b><small>At the bottom of every email, the newest roundup at send time</small></div></div><div data-fnews></div></section>' +
+            '  </aside>' +
+            '</div>' +
+            '<section class="nlf-card" data-fpeople-card><div class="nlf-card-head"><div><b>The people</b><small>Everyone in the funnel, where they are, and what they did</small></div>' +
+            '  <div class="nlf-steps-acts"><label class="nlk-search">' + ic('search') + '<input type="search" placeholder="Find a person" data-fpq value="' + h(F.people.q) + '"></label>' +
+            '  <div class="nlk-seg" data-fps>' + [['', 'All'], ['active', 'In'], ['done', 'Finished'], ['unsubscribed', 'Left'], ['stopped', 'Stopped']].map((x) => '<button type="button" data-v="' + x[0] + '"' + (F.people.status === x[0] ? ' class="is-on"' : '') + '>' + x[1] + '</button>').join('') + '</div></div></div>' +
+            '  <div data-fpeople><div class="nlk-skel"></div></div></section>';
+
+        paintChart(series, animate);
+        paintStages(d.stages, animate);
+        paintSteps(animate);
+        paintFeed(d.activity || []);
+        paintNews(d.news);
+        loadPeople();
+        if (animate) countUp(box);
+
+        $('[data-fpower]', box).addEventListener('click', (e) => togglePower(e.currentTarget));
+        $('[data-fset]', box).addEventListener('click', openFunnelSettings);
+        const ex = $('[data-fexisting]', box);
+        if (ex) ex.addEventListener('click', (e) => enrollExisting(e.currentTarget));
+        const run = $('[data-frun]', box);
+        if (run) run.addEventListener('click', (e) => busy(e.currentTarget, async () => { const r = await call('funnel/run', { body: {} }); toast(r.message + ' ' + (r.data.run.sent || 0) + ' sent.'); F.data = r.data.dashboard; paintFunnel(false); }));
+        $('[data-fq]', box).addEventListener('input', debounce((e) => { F.q = e.target.value.trim().toLowerCase(); paintSteps(false); }, 200));
+        $$('[data-fshow] button', box).forEach((b) => b.addEventListener('click', () => { F.show = b.dataset.v; $$('[data-fshow] button', box).forEach((x) => x.classList.toggle('is-on', x === b)); paintSteps(false); }));
+        $('[data-fadd]', box).addEventListener('click', () => openStepPicker(null));
+        $('[data-fpq]', box).addEventListener('input', debounce((e) => { F.people.q = e.target.value.trim(); F.people.page = 1; loadPeople(); }, 300));
+        $$('[data-fps] button', box).forEach((b) => b.addEventListener('click', () => { F.people.status = b.dataset.v; F.people.page = 1; $$('[data-fps] button', box).forEach((x) => x.classList.toggle('is-on', x === b)); loadPeople(); }));
+    }
+
+    function countUp(box) {
+        $$('.nlf-count', box).forEach((b) => {
+            const end = parseFloat(b.dataset.count);
+            if (!isFinite(end) || end <= 0) return;
+            const suf = b.dataset.suffix || '';
+            const dec = String(b.dataset.count).includes('.') ? 1 : 0;
+            const t0 = performance.now();
+            const step = (now) => {
+                const p = Math.min(1, (now - t0) / 900);
+                const v = end * (1 - Math.pow(1 - p, 3));
+                b.textContent = (dec ? v.toFixed(1) : Math.round(v).toLocaleString('en-US')) + suf;
+                if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        });
+    }
+
+    function paintChart(series, animate) {
+        const box = $('[data-fchart]');
+        const max = Math.max(1, ...series.map((x) => Math.max(x.sent, x.opened, x.joined)));
+        const any = series.some((x) => x.sent || x.joined);
+        const cols = series.map((x, i) => {
+            const hs = (x.sent / max) * 100, ho = (Math.min(x.opened, x.sent || x.opened) / max) * 100, hj = (x.joined / max) * 100;
+            const d = parseDay(x.date);
+            const lab = d && (i % 5 === 0 || i === series.length - 1) ? MONTHS[d.getMonth()] + ' ' + d.getDate() : '';
+            return '<div class="nlf-col" data-tip="' + h(dayWords(x.date) + ' · ' + x.sent + ' sent · ' + x.opened + ' opened · ' + x.clicked + ' clicked · ' + x.joined + ' joined') + '">' +
+                '<div class="nlf-bars"><span class="nlf-b-sent" style="--h:' + hs + '%"></span><span class="nlf-b-open" style="--h:' + ho + '%"></span>' +
+                (x.clicked ? '<span class="nlf-b-click" style="--h:' + (Math.min(x.clicked, x.sent || x.clicked) / max) * 100 + '%"></span>' : '') +
+                (x.joined ? '<span class="nlf-b-join" style="--h:' + hj + '%"></span>' : '') + '</div><small>' + lab + '</small></div>';
+        }).join('');
+        box.innerHTML = '<div class="nlf-yax"><span>' + nf(max) + '</span><span>' + nf(Math.round(max / 2)) + '</span><span>0</span></div><div class="nlf-cols' + (animate ? ' is-growing' : '') + '">' + cols + '</div>' +
+            (any ? '' : '<div class="nlf-chart-empty">' + ic('send') + '<b>No emails yet</b><span>The first sends show up here the day the funnel is on.</span></div>') + '<div class="nlf-tip" data-ftip></div>';
+        if (animate) requestAnimationFrame(() => requestAnimationFrame(() => { const c = $('.nlf-cols', box); if (c) c.classList.remove('is-growing'); }));
+        const tip = $('[data-ftip]', box);
+        $$('.nlf-col', box).forEach((c) => {
+            c.addEventListener('mouseenter', () => { tip.textContent = c.dataset.tip; tip.classList.add('is-on'); });
+            c.addEventListener('mousemove', (e) => { const r = box.getBoundingClientRect(); tip.style.left = Math.min(r.width - tip.offsetWidth - 4, Math.max(4, e.clientX - r.left - tip.offsetWidth / 2)) + 'px'; tip.style.top = (e.clientY - r.top - 44) + 'px'; });
+            c.addEventListener('mouseleave', () => tip.classList.remove('is-on'));
+        });
+    }
+
+    function paintStages(stages, animate) {
+        const box = $('[data-fstages]');
+        const top = Math.max(1, stages[0] ? stages[0].n : 1);
+        box.innerHTML = stages.map((s, i) => {
+            const w = (s.n / top) * 100;
+            const prev = i ? stages[i - 1].n : null;
+            const drop = prev ? Math.round(100 - (100 * s.n) / Math.max(1, prev)) : null;
+            return '<div class="nlf-stage" style="--w:' + (animate ? 0 : w) + '%" data-w="' + w + '"><div class="nlf-stage-bar"><span></span></div><div class="nlf-stage-words"><b>' + h(s.label) + '</b><span>' + nf(s.n) + (i ? ' · ' + pctWords(pct(s.n, top)) : '') + '</span></div>' + (drop && drop > 0 && i > 0 ? '<em title="Fewer than the line above">' + drop + '% fewer</em>' : '') + '</div>';
+        }).join('') + (stages[0] && stages[0].n ? '' : '<p class="nlf-muted">Nobody is in the funnel yet. New subscribers walk in by themselves once it is on, and you can add the people already on the lists.</p>');
+        if (animate) requestAnimationFrame(() => requestAnimationFrame(() => $$('.nlf-stage', box).forEach((x, i) => setTimeout(() => x.style.setProperty('--w', x.dataset.w + '%'), i * 70))));
+    }
+
+    function paintSteps(animate) {
+        const box = $('[data-fsteps]');
+        const d = F.data;
+        let rows = d.steps;
+        if (F.q) rows = rows.filter((s) => (s.title + ' ' + s.subject + ' day ' + s.day).toLowerCase().includes(F.q));
+        if (F.show === 'sent') rows = rows.filter((s) => s.sent > 0);
+        if (F.show === 'off') rows = rows.filter((s) => !s.active || s.missing);
+        if (!rows.length) { box.innerHTML = '<div class="nlk-empty"><b>No steps here</b>' + (d.steps.length ? 'Nothing matches. Clear the search.' : 'Add the first email: the welcome that goes on day 0.') + '</div>'; return; }
+        const maxSent = Math.max(1, ...rows.map((s) => s.sent));
+        const groups = STAGE_OF.map((g) => ({ g, rows: rows.filter((s) => s.day >= g[0] && s.day <= g[1]) })).filter((x) => x.rows.length);
+        const searching = !!F.q || F.show !== 'all';
+        box.innerHTML = groups.map(({ g, rows: rs }, gi) => {
+            const key = g[2];
+            const open = searching || F.open[key] != null ? (searching || F.open[key]) : gi < 2;
+            const sent = rs.reduce((a, s) => a + s.sent, 0), opened = rs.reduce((a, s) => a + s.opened, 0), waiting = rs.reduce((a, s) => a + s.waiting, 0);
+            return '<div class="nlf-group' + (open ? ' is-open' : '') + '" data-group="' + h(key) + '">' +
+                '<button type="button" class="nlf-group-head" data-gtoggle><span class="nlf-chev">' + ic('down') + '</span><b>' + h(g[2]) + '</b><small>' + h(g[3]) + ' · ' + rs.length + (rs.length === 1 ? ' step' : ' steps') + '</small><span class="nlk-grow"></span>' +
+                (waiting ? '<span class="nlk-pill st-partial">' + nf(waiting) + ' waiting</span>' : '') + (sent ? '<span class="nlk-pill st-queued">' + nf(sent) + ' sent · ' + pctWords(pct(opened, sent)) + ' opened</span>' : '') + '</button>' +
+                '<div class="nlf-group-body">' + rs.map((s) => stepRow(s, maxSent)).join('') + '</div></div>';
+        }).join('');
+        $$('[data-gtoggle]', box).forEach((b) => b.addEventListener('click', () => { const g = b.closest('.nlf-group'); const on = !g.classList.contains('is-open'); g.classList.toggle('is-open', on); F.open[g.dataset.group] = on; }));
+        $$('[data-step]', box).forEach((r) => r.addEventListener('click', (e) => { if (e.target.closest('[data-stop]')) return; openStep(+r.dataset.step); }));
+        $$('[data-act-toggle]', box).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); quickToggle(+b.dataset.actToggle, b.dataset.field, b); }));
+    }
+
+    function stepRow(s, maxSent) {
+        const w = (s.sent / maxSent) * 100;
+        const or = pct(s.opened, s.sent), cr = pct(s.clicked, s.sent);
+        return '<div class="nlf-step' + (s.active && !s.missing ? '' : ' is-off') + '" data-step="' + s.id + '" role="button" tabindex="0">' +
+            '<span class="nlf-day"><small>Day</small><b>' + s.day + '</b></span>' +
+            '<div class="nlf-step-main"><b title="' + h(s.title) + '">' + h(s.title) + '</b><small title="' + h(s.subject) + '">' + (s.missing ? '<span class="nlk-bad">Its email was removed from the library</span>' : h(s.subject || 'No subject yet')) + '</small>' +
+            '<div class="nlf-meter" title="' + nf(s.sent) + ' sent, ' + nf(s.opened) + ' opened, ' + nf(s.clicked) + ' clicked"><span class="nlf-m-sent" style="width:' + w + '%"><span class="nlf-m-open" style="width:' + (s.sent ? (100 * s.opened) / s.sent : 0) + '%"></span><span class="nlf-m-click" style="width:' + (s.sent ? (100 * s.clicked) / s.sent : 0) + '%"></span></span></div></div>' +
+            '<div class="nlf-step-nums"><span><b>' + nf(s.sent) + '</b><small>sent</small></span><span><b>' + pctWords(or) + '</b><small>opened</small></span><span><b>' + pctWords(cr) + '</b><small>clicked</small></span>' +
+            '<span class="' + (s.waiting ? 'is-wait' : '') + '"><b>' + nf(s.waiting) + '</b><small>' + (s.waiting && s.soonest ? h(until(s.soonest)) : 'waiting') + '</small></span></div>' +
+            '<div class="nlf-step-acts" data-stop><button type="button" class="nlf-chip' + (s.withNews ? ' is-on' : '') + '" data-act-toggle="' + s.id + '" data-field="withNews" title="The Latest in Agriculture card at the bottom">' + ic('news') + '</button>' +
+            '<button type="button" class="nlk-switch' + (s.active ? ' is-on' : '') + '" data-act-toggle="' + s.id + '" data-field="active" title="' + (s.active ? 'On: people get it' : 'Off: skipped') + '"></button></div>' +
+            '</div>';
+    }
+
+    async function quickToggle(id, field, btn) {
+        const s = F.data.steps.find((x) => x.id === id);
+        if (!s) return;
+        const v = !s[field];
+        btn.classList.toggle('is-on', v);
+        try {
+            await call('funnel/step/' + id, { body: { step: { [field]: v } } });
+            s[field] = v;
+            toast(field === 'active' ? (v ? 'Step on: people get it on day ' + s.day + '.' : 'Step off: people skip it.') : (v ? 'The news card is back on this step.' : 'No news card on this step.'));
+            const row = btn.closest('.nlf-step');
+            if (row && field === 'active') row.classList.toggle('is-off', !v);
+        } catch (e) { btn.classList.toggle('is-on', !v); toast(e.message, true); }
+    }
+
+    function paintFeed(ev) {
+        const box = $('[data-ffeed]');
+        const KIND = { sent: ['send', 'got', 'is-sent'], opened: ['eye', 'opened', 'is-open'], clicked: ['link', 'clicked a link in', 'is-click'], left: ['close', 'unsubscribed after', 'is-left'], failed: ['close', 'did not get', 'is-fail'] };
+        box.innerHTML = ev.length ? ev.map((x) => {
+            const k = KIND[x.kind] || KIND.sent;
+            return '<button type="button" class="nlf-ev ' + k[2] + '"' + (x.personId ? ' data-person="' + x.personId + '"' : '') + '><span class="nlf-ev-ic">' + ic(k[0]) + '</span><span class="nlf-ev-w"><b>' + h(x.person) + '</b> ' + k[1] + ' <em>' + h(x.subject || '') + '</em>' + (x.day != null ? ' <span class="nlf-ev-day">day ' + x.day + '</span>' : '') + '</span><small>' + h(ago(x.at)) + '</small></button>';
+        }).join('') : '<div class="nlk-empty"><b>Quiet so far</b>Sends, opens and clicks appear here as they happen.</div>';
+        $$('[data-person]', box).forEach((b) => b.addEventListener('click', () => openPerson(+b.dataset.person)));
+    }
+
+    function paintNews(n) {
+        const box = $('[data-fnews]');
+        if (!n) { box.innerHTML = '<div class="nlk-empty"><b>No farm news page yet</b>The card shows the newest roundup once one is written.</div>'; return; }
+        box.innerHTML = '<a class="nlf-news" href="' + h(n.url) + '" target="_blank" rel="noopener">' + (n.picture ? '<img src="' + h(n.picture) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') +
+            '<div><small>' + ic('news') + ' Latest in Agriculture · ' + h(n.date) + '</small><b>' + h(n.title) + '</b>' + (n.stories || []).map((s, i) => '<span>' + (i + 1) + '. ' + h(s.title) + '</span>').join('') +
+            '<em>' + (n.inApp ? 'Opens the article in the app (login first)' : 'Opens the app\'s blog (login first)') + '</em></div></a>';
+    }
+
+    async function loadPeople() {
+        const box = $('[data-fpeople]');
+        if (!box) return;
+        try {
+            const p = F.people;
+            const r = await call('funnel/people?q=' + encodeURIComponent(p.q) + '&status=' + p.status + '&page=' + p.page);
+            const d = r.data;
+            if (!d.rows.length) { box.innerHTML = '<div class="nlk-empty"><b>Nobody here' + (p.q || p.status ? ' with that' : ' yet') + '</b>' + (p.q || p.status ? 'Clear the search or the filter.' : 'New subscribers appear the moment they walk in.') + '</div>'; return; }
+            box.innerHTML = '<div class="nlf-table"><div class="nlf-tr nlf-th"><span>Person</span><span>Joined</span><span>Where they are</span><span>Next email</span><span>Opened</span><span>Status</span></div>' +
+                d.rows.map((x) => {
+                    const stt = P_STATUS[x.status] || ['', x.status];
+                    return '<button type="button" class="nlf-tr" data-person="' + x.id + '"><span class="nlf-who"><i class="nlf-av">' + h(initials(x.name || x.email)) + '</i><span><b>' + h(x.name || x.email) + '</b><small>' + h(x.email) + (x.member ? '' : ' · not a member') + '</small></span></span>' +
+                        '<span><b>' + h(dayWords(x.joinedAt)) + '</b><small>day ' + x.daysIn + ' of theirs</small></span>' +
+                        '<span><b>' + (x.lastDay >= 0 ? 'Got day ' + x.lastDay : 'Not yet') + '</b><small>' + nf(x.sent) + ' emails</small></span>' +
+                        '<span>' + (x.next ? '<b>Day ' + x.next.day + ' · ' + h(until(x.nextAt)) + '</b><small title="' + h(x.next.title) + '">' + h(x.next.title) + '</small>' : '<small>None</small>') + '</span>' +
+                        '<span><b>' + nf(x.opened) + ' / ' + nf(x.sent) + '</b><small>' + nf(x.clicked) + ' clicked</small></span>' +
+                        '<span><span class="nlf-st ' + stt[0] + '">' + h(stt[1]) + '</span>' + (x.note ? '<small class="nlk-bad" title="' + h(x.note) + '">' + h(x.note) + '</small>' : '') + '</span></button>';
+                }).join('') + '</div>' +
+                (d.pages > 1 ? '<div class="nlf-pager"><button type="button" class="nlk-btn is-sm" data-pp' + (d.page <= 1 ? ' disabled' : '') + '>Newer</button><small>Page ' + d.page + ' of ' + d.pages + ' · ' + nf(d.total) + ' people</small><button type="button" class="nlk-btn is-sm" data-pn' + (d.page >= d.pages ? ' disabled' : '') + '>Older</button></div>' : '<small class="nlf-muted">' + nf(d.total) + (d.total === 1 ? ' person' : ' people') + '</small>');
+            $$('[data-person]', box).forEach((b) => b.addEventListener('click', () => openPerson(+b.dataset.person)));
+            const pp = $('[data-pp]', box), pn = $('[data-pn]', box);
+            if (pp) pp.addEventListener('click', () => { F.people.page--; loadPeople(); });
+            if (pn) pn.addEventListener('click', () => { F.people.page++; loadPeople(); });
+        } catch (e) { box.innerHTML = '<div class="nlk-errline">' + h(e.message) + '</div>'; }
+    }
+
+    async function togglePower(btn) {
+        const on = !F.data.settings.enabled;
+        if (on) {
+            const steps = F.data.steps.filter((s) => s.active && !s.missing).length;
+            if (!(await confirmBox('Switch the funnel on?', 'From now on, everyone who subscribes walks in and gets day 0 right away, then each of the ' + steps + ' steps on its day. The daily broadcast steps aside and sends only the emails bound to a day (the holiday greetings). The people already on the lists are added only if you choose to.', 'Switch it on'))) return;
+        } else if (!(await confirmBox('Switch the funnel off?', 'Nobody gets a funnel email while it is off. Each person keeps their place and continues when it is back on. The daily broadcast goes back to its line.', 'Switch it off', true))) return;
+        await busy(btn, async () => {
+            const r = await call('funnel/settings', { body: { settings: { enabled: on } } });
+            toast(r.message);
+            F.data = r.data.dashboard;
+            paintFunnel(false);
+            refresh(false);
+        });
+    }
+
+    async function enrollExisting(btn) {
+        const n = F.data.outside;
+        if (!(await confirmBox('Add the people already subscribed?', n + ' people are on the lists but not in the funnel. They start at day 0 today' + (F.data.settings.enabled ? ' and get the welcome email within the next ten minutes.' : '; nothing goes until the funnel is on.'), 'Add ' + n + ' people'))) return;
+        await busy(btn, async () => { const r = await call('funnel/enroll-existing', { body: {} }); toast(r.message); F.data = r.data.dashboard; paintFunnel(false); });
+    }
+
+    function openFunnelSettings() {
+        const st = Object.assign({}, F.data.settings);
+        const L = sheet('Funnel settings',
+            '<div class="nlk-box"><h4>When the emails go</h4><label class="nlk-field"><span>Send time (Philippine time)</span><input type="time" class="nlk-in" data-v="sendTime" value="' + h(st.sendTime) + '"></label>' +
+            '<small>Day 0 goes the moment someone joins (in the day, never at night). Every other step goes at this time on its day, one email a day at most. A step missed while the funnel was off goes the next morning, still one a day.</small></div>' +
+            '<div class="nlk-box"><h4>Who walks in</h4><div class="nlf-radios" data-who>' +
+            [['everyone', 'Everyone who subscribes', 'Members who confirmed their email, and visitors who asked Anee on the site'], ['members', 'Members only', 'Only people with an anee.io account'], ['leads', 'Visitors without an account', 'Only people who asked Anee on the public site']]
+                .map((x) => '<button type="button" class="nlf-radio' + (st.who === x[0] ? ' is-on' : '') + '" data-v="' + x[0] + '"><i></i><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></button>').join('') + '</div></div>' +
+            '<div class="nlk-box"><h4>The farm news</h4><div class="nlk-line"><div class="nlk-grow"><b>Also email the farm news by itself</b><br><small>Off, as asked: the roundups keep going to the blog, and each funnel email carries the newest one in its card.</small></div><button type="button" class="nlk-switch' + (st.newsEmails ? ' is-on' : '') + '" data-news></button></div></div>' +
+            '<div class="nlk-box"><h4>Who it is from</h4><div style="font-size:14px">' + h(st.fromName) + ' &lt;' + h(st.fromEmail) + '&gt;</div><small>Change it in the newsletter\'s Settings. Each person\'s email goes by itself through anee.io\'s mail service, with their own unsubscribe link.</small></div>',
+            '<button type="button" class="nlk-btn" data-x2>Close</button><button type="button" class="nlk-btn is-gold" data-save>Save</button>');
+        $('[data-x2]', L).addEventListener('click', () => L._close());
+        $$('[data-who] .nlf-radio', L).forEach((b) => b.addEventListener('click', () => { st.who = b.dataset.v; $$('[data-who] .nlf-radio', L).forEach((x) => x.classList.toggle('is-on', x === b)); }));
+        $('[data-news]', L).addEventListener('click', (e) => { e.currentTarget.classList.toggle('is-on'); st.newsEmails = e.currentTarget.classList.contains('is-on'); });
+        const save = () => busy($('[data-save]', L), async () => {
+            st.sendTime = $('[data-v="sendTime"]', L).value || st.sendTime;
+            const r = await call('funnel/settings', { body: { settings: { sendTime: st.sendTime, who: st.who } } });
+            if (st.newsEmails !== F.data.settings.newsEmails) await call('settings', { body: { settings: { newsEmails: st.newsEmails } } });
+            toast(r.message);
+            L._close();
+            loadFunnel(true);
+            refresh(false);
+        });
+        L._save = save;
+        $('[data-save]', L).addEventListener('click', save);
+    }
+
+    /* --------------------------------------------------------- one step */
+
+    async function openStep(id) {
+        const s = F.data.steps.find((x) => x.id === id);
+        if (!s) return;
+        const L = layer('nlf-drawer-layer', '<div class="nlf-drawer" role="dialog" aria-modal="true">' +
+            '<div class="nlf-drawer-head"><span class="nlf-day is-big"><small>Day</small><b>' + s.day + '</b></span><div class="nlk-grow"><b>' + h(s.title) + '</b><small>' + h(s.subject) + '</small></div><button type="button" class="nlk-btn is-icon is-ghost" data-x title="Close">' + ic('close') + '</button></div>' +
+            '<div class="nlf-drawer-body">' +
+            '  <div class="nlf-mini-kpis">' + [['Sent', nf(s.sent)], ['Opened', pctWords(pct(s.opened, s.sent)) + ' · ' + nf(s.opened)], ['Clicked', pctWords(pct(s.clicked, s.sent)) + ' · ' + nf(s.clicked)], ['Left after it', nf(s.unsub)], ['Waiting for it', nf(s.waiting)], ['Failed', nf(s.failed)]].map((x) => '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>').join('') + '</div>' +
+            '  <div class="nlk-box"><h4>This step</h4><div class="nlf-step-form">' +
+            '    <label class="nlk-field"><span>Day after joining</span><input type="number" min="0" max="3650" class="nlk-in" data-day value="' + s.day + '"></label>' +
+            '    <label class="nlk-field"><span>Switched on</span><span class="nlk-line" style="min-height:40px"><button type="button" class="nlk-switch' + (s.active ? ' is-on' : '') + '" data-on></button><small>' + (s.active ? 'People get it' : 'Skipped') + '</small></span></label>' +
+            '    <label class="nlk-field"><span>News card</span><span class="nlk-line" style="min-height:40px"><button type="button" class="nlk-switch' + (s.withNews ? ' is-on' : '') + '" data-news></button><small>Latest in Agriculture at the bottom</small></span></label>' +
+            '  </div><div class="nlk-line" style="flex-wrap:wrap;gap:6px;margin-top:10px">' +
+            '    <button type="button" class="nlk-btn is-sm" data-prev>' + ic('eye') + '<span>Preview with the news card</span></button>' +
+            '    <button type="button" class="nlk-btn is-sm" data-edit>' + ic('text') + '<span>Edit the email</span></button>' +
+            '    <button type="button" class="nlk-btn is-sm" data-swap>' + ic('move') + '<span>Use another email</span></button>' +
+            '    <button type="button" class="nlk-btn is-sm" data-test>' + ic('send') + '<span>Send me a test</span></button>' +
+            '    <button type="button" class="nlk-btn is-sm is-ghost is-danger" data-del>' + ic('trash') + '<span>Remove the step</span></button></div>' +
+            '  <small class="nlf-muted" style="display:block;margin-top:8px">The email lives in the library: editing it changes this step for everyone who has not got it yet.</small></div>' +
+            '  <div class="nlk-box"><div class="nlk-line"><h4 class="nlk-grow">Who got it</h4><div class="nlk-seg" data-rf>' + [['', 'All'], ['opened', 'Opened'], ['clicked', 'Clicked'], ['unopened', 'Not opened'], ['failed', 'Failed']].map((x, i) => '<button type="button" data-v="' + x[0] + '"' + (i ? '' : ' class="is-on"') + '>' + x[1] + '</button>').join('') + '</div></div><div data-rows><div class="nlk-skel"></div></div></div>' +
+            '  <div class="nlk-box" data-waitbox><h4>Waiting for it</h4><div data-wait></div></div>' +
+            '</div><div class="nlf-drawer-foot"><button type="button" class="nlk-btn" data-x2>Close</button><button type="button" class="nlk-btn is-gold" data-save>Save the step</button></div></div>');
+        const close = () => L._close();
+        $('[data-x]', L).addEventListener('click', close);
+        $('[data-x2]', L).addEventListener('click', close);
+        L.addEventListener('click', (e) => { if (e.target === L) close(); });
+        L._esc = close;
+        const st = { active: s.active, withNews: s.withNews };
+        $('[data-on]', L).addEventListener('click', (e) => { st.active = !st.active; e.currentTarget.classList.toggle('is-on', st.active); e.currentTarget.nextElementSibling.textContent = st.active ? 'People get it' : 'Skipped'; });
+        $('[data-news]', L).addEventListener('click', (e) => { st.withNews = !st.withNews; e.currentTarget.classList.toggle('is-on', st.withNews); });
+        $('[data-save]', L).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+            const r = await call('funnel/step/' + id, { body: { step: { day: Number($('[data-day]', L).value || 0), active: st.active, withNews: st.withNews } } });
+            toast(r.message);
+            close();
+            loadFunnel(true);
+        }));
+        $('[data-prev]', L).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+            const r = await call('funnel/step/' + id + '/preview', { body: { withNews: st.withNews } });
+            previewSheet('Day ' + s.day + ' · ' + s.title, r.data.html);
+        }));
+        $('[data-edit]', L).addEventListener('click', () => { close(); openBuilder(s.emailId, null, { onSaved: () => loadFunnel(true) }); });
+        $('[data-swap]', L).addEventListener('click', () => { close(); openStepPicker(s); });
+        $('[data-test]', L).addEventListener('click', async () => {
+            const to = await askText('Send a test of this step', 'Send it to', (S.boot.settings && S.boot.settings.testTo) || C.userEmail || '', 'you@example.com');
+            if (!to) return;
+            try { const r = await call('funnel/step/' + id + '/test', { body: { to } }); toast(r.message); } catch (e) { toast(e.message, true); }
+        });
+        $('[data-del]', L).addEventListener('click', async () => {
+            if (!(await confirmBox('Remove this step?', 'Day ' + s.day + ', "' + s.title + '", leaves the funnel. People waiting for it get the next step instead. The email stays in the library.', 'Remove', true))) return;
+            try { const r = await call('funnel/step/' + id + '/delete', { body: {} }); toast(r.message); close(); loadFunnel(true); } catch (e) { toast(e.message, true); }
+        });
+        let filter = '';
+        const load = async () => {
+            try {
+                const r = await call('funnel/step/' + id + '/people?filter=' + filter);
+                const d = r.data;
+                $('[data-rows]', L).innerHTML = d.rows.length ? '<div class="nlf-table is-compact"><div class="nlf-tr nlf-th"><span>Person</span><span>Sent</span><span>Opened</span><span>Clicked</span></div>' + d.rows.map((x) =>
+                    '<button type="button" class="nlf-tr" data-person="' + (x.personId || '') + '"><span class="nlf-who"><i class="nlf-av">' + h(initials(x.name || x.email)) + '</i><span><b>' + h(x.name || x.email) + '</b><small>' + h(x.email) + (x.left ? ' · <span class="nlk-bad">unsubscribed</span>' : '') + '</small></span></span>' +
+                    '<span>' + (x.status === 'failed' ? '<span class="nlk-bad" title="' + h(x.error || '') + '">Failed</span>' : '<small>' + h(x.sentAt ? dayWords(x.sentAt) + ' ' + timeWords(x.sentAt.slice(11)) : '') + '</small>') + '</span>' +
+                    '<span>' + (x.openedAt ? '<span class="nlf-st is-ok">' + ic('eye') + (x.opens > 1 ? x.opens + 'x' : 'Yes') + '</span>' : '<small>Not yet</small>') + '</span>' +
+                    '<span>' + (x.clickedAt ? '<span class="nlf-st is-gold">' + ic('link') + (x.clicks > 1 ? x.clicks + 'x' : 'Yes') + '</span>' : '<small>No</small>') + '</span></button>').join('') + '</div>' + (d.total > d.rows.length ? '<small class="nlf-muted">Showing the newest ' + d.rows.length + ' of ' + nf(d.total) + '.</small>' : '')
+                    : '<div class="nlk-empty"><b>' + (filter ? 'Nobody in this filter' : 'Nobody got it yet') + '</b>' + (filter ? 'Pick another filter.' : 'People get it on day ' + s.day + ' of their own funnel.') + '</div>';
+                $$('[data-person]', $('[data-rows]', L)).forEach((b) => b.addEventListener('click', () => { if (+b.dataset.person) openPerson(+b.dataset.person); }));
+                $('[data-wait]', L).innerHTML = d.waiting.length ? d.waiting.map((w) => '<button type="button" class="nlf-wait" data-person="' + w.personId + '"><i class="nlf-av">' + h(initials(w.name || w.email)) + '</i><span><b>' + h(w.name || w.email) + '</b><small>' + h(dayWords(w.at) + ' ' + timeWords(w.at.slice(11))) + ' · ' + h(until(w.at)) + '</small></span></button>').join('') : '<small class="nlf-muted">Nobody is waiting for this step right now.</small>';
+                $$('[data-person]', $('[data-wait]', L)).forEach((b) => b.addEventListener('click', () => openPerson(+b.dataset.person)));
+            } catch (e) { toast(e.message, true); }
+        };
+        $$('[data-rf] button', L).forEach((b) => b.addEventListener('click', () => { filter = b.dataset.v; $$('[data-rf] button', L).forEach((x) => x.classList.toggle('is-on', x === b)); load(); }));
+        load();
+    }
+
+    function previewSheet(title, html) {
+        const L = layer('nlf-drawer-layer', '<div class="nlf-drawer is-wide" role="dialog" aria-modal="true"><div class="nlf-drawer-head"><div class="nlk-grow"><b>' + h(title) + '</b><small>As a subscriber sees it, with the news card at the bottom</small></div><div class="nlk-seg" data-pw><button type="button" data-v="desk" class="is-on">' + ic('desk') + '</button><button type="button" data-v="phone">' + ic('phone') + '</button></div><button type="button" class="nlk-btn is-icon is-ghost" data-x title="Close">' + ic('close') + '</button></div><div class="nlf-preview"><iframe title="Preview" data-frame></iframe></div></div>');
+        const f = $('[data-frame]', L);
+        f.srcdoc = html;
+        $$('[data-pw] button', L).forEach((b) => b.addEventListener('click', () => { $$('[data-pw] button', L).forEach((x) => x.classList.toggle('is-on', x === b)); f.classList.toggle('is-phone', b.dataset.v === 'phone'); }));
+        const close = () => L._close();
+        $('[data-x]', L).addEventListener('click', close);
+        L.addEventListener('click', (e) => { if (e.target === L) close(); });
+        L._esc = close;
+    }
+
+    /* ------------------------------------------- pick an email for a step */
+
+    function openStepPicker(step) {
+        const lastDay = F.data.steps.reduce((m, s) => Math.max(m, s.day), -1);
+        const L = sheet(step ? 'Use another email for day ' + step.day : 'Add a step',
+            (step ? '' : '<div class="nlk-box"><div class="nlf-step-form"><label class="nlk-field"><span>Day after joining</span><input type="number" min="0" max="3650" class="nlk-in" data-day value="' + (lastDay + 1) + '"></label><div class="nlk-field"><span>Or a new one</span><button type="button" class="nlk-btn is-gold" data-new>' + ic('plus') + '<span>Write a new email</span></button></div></div><small>Pick one of the library\'s emails below, or write a new one in the builder: it joins the funnel when you save it.</small></div>') +
+            '<div class="nlk-line"><label class="nlk-search nlk-grow">' + ic('search') + '<input type="search" placeholder="Find an email in the library" data-q></label><div class="nlk-seg" data-pr><button type="button" data-v="regular" class="is-on">Regular</button><button type="button" data-v="high">High</button></div></div>' +
+            '<div class="nlf-picks" data-picks><div class="nlk-skel"></div><div class="nlk-skel"></div></div>');
+        let pr = 'regular';
+        const used = new Set(F.data.steps.map((s) => s.emailId));
+        const add = async (emailId, btn) => busy(btn, async () => {
+            if (step) {
+                await call('funnel/step/' + step.id, { body: { step: { emailId } } });
+                toast('Day ' + step.day + ' now sends that email.');
+            } else {
+                const day = Number(($('[data-day]', L) || {}).value || lastDay + 1);
+                await call('funnel/step', { body: { emailId, day } });
+                toast('Added on day ' + day + '.');
+            }
+            L._close();
+            loadFunnel(true);
+        });
+        const load = async () => {
+            try {
+                const q = encodeURIComponent($('[data-q]', L).value.trim());
+                const [a, b] = await Promise.all([call('emails?priority=' + pr + '&scope=line&q=' + q), call('emails?priority=' + pr + '&scope=done&q=' + q)]);
+                const rows = a.data.rows.concat(b.data.rows).filter((e) => e.kind === 'builder');
+                $('[data-picks]', L).innerHTML = rows.length ? rows.slice(0, 120).map((e) => '<div class="nlf-pick' + (used.has(e.id) ? ' is-used' : '') + '"><div class="nlk-grow"><b>' + h(e.title) + '</b><small>' + h(e.subject || '') + '</small>' + (used.has(e.id) ? '<small class="nlf-used">Already a step</small>' : '') + '</div><button type="button" class="nlk-btn is-sm" data-pv="' + e.id + '" title="Preview">' + ic('eye') + '</button><button type="button" class="nlk-btn is-sm is-dark" data-use="' + e.id + '">Use it</button></div>').join('')
+                    : '<div class="nlk-empty"><b>Nothing matches</b>Try other words, or write a new email.</div>';
+                $$('[data-use]', L).forEach((b) => b.addEventListener('click', () => add(+b.dataset.use, b)));
+                $$('[data-pv]', L).forEach((b) => b.addEventListener('click', () => busy(b, async () => {
+                    const r = await call('funnel/step/' + (step ? step.id : 0) + '/preview', { body: { emailId: +b.dataset.pv, withNews: true } });
+                    previewSheet('Preview', r.data.html);
+                })));
+            } catch (e) { toast(e.message, true); }
+        };
+        $('[data-q]', L).addEventListener('input', debounce(load, 300));
+        $$('[data-pr] button', L).forEach((b) => b.addEventListener('click', () => { pr = b.dataset.v; $$('[data-pr] button', L).forEach((x) => x.classList.toggle('is-on', x === b)); load(); }));
+        const nw = $('[data-new]', L);
+        if (nw) nw.addEventListener('click', () => {
+            const day = Number($('[data-day]', L).value || lastDay + 1);
+            L._close();
+            let added = false;
+            openBuilder(null, 'regular', {
+                onSaved: async (email) => {
+                    if (added || !email || !email.id) return;
+                    added = true;
+                    try { await call('funnel/step', { body: { emailId: email.id, day } }); toast('Saved and added to the funnel on day ' + day + '.'); loadFunnel(true); } catch (e) { toast(e.message, true); }
+                },
+            });
+        });
+        load();
+    }
+
+    /* ----------------------------------------------------- one person */
+
+    async function openPerson(id) {
+        const L = layer('nlf-drawer-layer', '<div class="nlf-drawer" role="dialog" aria-modal="true"><div class="nlf-drawer-head" data-ph><div class="nlk-grow"><div class="nlk-skel" style="height:40px;width:60%"></div></div><button type="button" class="nlk-btn is-icon is-ghost" data-x title="Close">' + ic('close') + '</button></div><div class="nlf-drawer-body" data-pb><div class="nlk-skel"></div><div class="nlk-skel"></div></div></div>');
+        const close = () => L._close();
+        L.addEventListener('click', (e) => { if (e.target === L || e.target.closest('[data-x]')) close(); });
+        L._esc = close;
+        try {
+            const d = (await call('funnel/person/' + id)).data;
+            const p = d.person;
+            const stt = P_STATUS[p.status] || ['', p.status];
+            $('[data-ph]', L).innerHTML = '<i class="nlf-av is-big">' + h(initials(p.name || p.email)) + '</i><div class="nlk-grow"><b>' + h(p.name || p.email) + '</b><small>' + h(p.email) + (p.member ? ' · member' : ' · not a member') + ' · joined ' + h(dayWords(p.joinedAt, true)) + (p.source === 'existing' ? ' (added by hand)' : '') + '</small></div><span class="nlf-st ' + stt[0] + '">' + h(stt[1]) + '</span><button type="button" class="nlk-btn is-icon is-ghost" data-x title="Close">' + ic('close') + '</button>';
+            const tl = d.sends.map((s) => '<div class="nlf-tl ' + (s.status === 'failed' ? 'is-fail' : s.clickedAt ? 'is-click' : s.openedAt ? 'is-open' : '') + '"><span class="nlf-tl-dot"></span><div><div class="nlk-line"><span class="nlf-day is-sm"><small>Day</small><b>' + (s.day == null ? '?' : s.day) + '</b></span><b class="nlk-grow">' + h(s.subject || '') + '</b></div>' +
+                '<small>' + (s.status === 'failed' ? '<span class="nlk-bad">Did not go: ' + h(s.error || '') + '</span>' : s.status === 'test' ? 'A test' : 'Sent ' + h(dayWords(s.sentAt) + ' ' + timeWords((s.sentAt || '').slice(11)))) +
+                (s.openedAt ? ' · opened ' + h(dayWords(s.openedAt) + ' ' + timeWords(s.openedAt.slice(11))) + (s.opens > 1 ? ' (' + s.opens + ' times)' : '') : (s.status === 'sent' ? ' · not opened yet' : '')) +
+                (s.clickedAt ? ' · clicked ' + s.clicks + (s.clicks === 1 ? ' time' : ' times') : '') + (s.unsubscribedAt ? ' · <span class="nlk-bad">unsubscribed here</span>' : '') + '</small>' +
+                (s.links && s.links.length ? '<div class="nlf-links">' + s.links.map((l) => '<a href="' + h(l.url) + '" target="_blank" rel="noopener" title="' + h(l.url) + '">' + ic('link') + h(l.url.replace(/^https?:\/\//, '').slice(0, 60)) + '</a>').join('') + '</div>' : '') + '</div></div>').join('');
+            const coming = d.coming.map((c) => '<div class="nlf-tl is-next"><span class="nlf-tl-dot"></span><div><div class="nlk-line"><span class="nlf-day is-sm"><small>Day</small><b>' + c.day + '</b></span><b class="nlk-grow">' + h(c.title) + '</b></div><small>Due ' + h(dayWords(c.at) + ' ' + timeWords(c.at.slice(11))) + ' · ' + h(until(c.at)) + '</small></div></div>').join('');
+            $('[data-pb]', L).innerHTML = '<div class="nlf-mini-kpis">' + [['Emails', nf(p.sent)], ['Opened', nf(p.opened) + ' · ' + pctWords(pct(p.opened, p.sent))], ['Clicked', nf(p.clicked) + ' · ' + pctWords(pct(p.clicked, p.sent))]].map((x) => '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>').join('') + '</div>' +
+                (p.note ? '<div class="nlk-errline">' + h(p.note) + '</div>' : '') +
+                '<div class="nlk-box"><h4>Their funnel</h4><div class="nlf-timeline">' + (tl || '<small class="nlf-muted">No email yet.</small>') + (coming ? '<div class="nlf-tl-sep">Coming next</div>' + coming : '') + '</div></div>';
+        } catch (e) { $('[data-pb]', L).innerHTML = '<div class="nlk-errline">' + h(e.message) + '</div>'; }
+    }
+
     /* ============================================================== sheets */
 
     function sheet(title, body, foot) {
@@ -1479,7 +2016,7 @@
         const L = sheet('Settings',
             '<div class="nlk-box"><div class="nlk-line"><div class="nlk-grow"><b style="font-size:15px">Sending</b><br><small class="nlk-hint" style="margin:0">' + (st.enabled ? 'On: the scheduler makes real Acumbamail campaigns at the daily send.' : 'Off: every day is planned and shown, nothing goes to anyone.') + '</small></div><button type="button" class="nlk-switch is-big' + (st.enabled ? ' is-on' : '') + '" data-en></button></div></div>' +
             '<div class="nlk-box"><h4>The daily send</h4><div class="nlk-row2"><label class="nlk-field"><span>Time (Philippine time)</span><input type="time" class="nlk-in" data-s="sendTime" value="' + h(st.sendTime) + '"></label>' +
-            '<label class="nlk-field"><span>Today\'s news email</span><span class="nlk-line" style="min-height:40px"><button type="button" class="nlk-switch' + (st.newsAuto ? ' is-on' : '') + '" data-news></button><small>Joins the line by itself</small></span></label></div>' +
+            '<label class="nlk-field"><span>Email the farm news</span><span class="nlk-line" style="min-height:40px"><button type="button" class="nlk-switch' + (st.newsEmails ? ' is-on' : '') + '" data-news></button><small>Off: it rides in each funnel email</small></span></label></div>' +
             '<div class="nlk-field" style="margin-top:10px"><span>Send days</span><div class="nlk-line" style="flex-wrap:wrap;gap:6px" data-days>' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d, i) => '<button type="button" class="nlk-btn' + ((st.sendDays || []).includes(i + 1) ? ' is-gold' : '') + '" style="min-width:52px;padding:6px 10px" data-day="' + (i + 1) + '" aria-pressed="' + ((st.sendDays || []).includes(i + 1) ? 'true' : 'false') + '">' + d + '</button>').join('') + '</div></div>' +
             '<small>Only on these days. The farm news of the days between is gathered into the next send, and an email bound to a day (a holiday greeting) still goes on its day. The send waits for the morning\'s farm news (written at 5:00 AM).</small></div>' +
             '<div class="nlk-box"><h4>Who it is from</h4><div class="nlk-row2"><label class="nlk-field"><span>Name</span><input class="nlk-in" data-s="fromName" value="' + h(st.fromName) + '"></label>' +
@@ -1500,7 +2037,7 @@
             en.classList.toggle('is-on', on);
             st.enabled = on;
         });
-        $('[data-news]', L).addEventListener('click', (e) => { e.currentTarget.classList.toggle('is-on'); st.newsAuto = e.currentTarget.classList.contains('is-on'); });
+        $('[data-news]', L).addEventListener('click', (e) => { e.currentTarget.classList.toggle('is-on'); st.newsEmails = e.currentTarget.classList.contains('is-on'); });
         $$('[data-day]', L).forEach((b) => b.addEventListener('click', () => {
             const d = Number(b.dataset.day), on = !b.classList.contains('is-gold');
             const days = new Set(st.sendDays || []);
