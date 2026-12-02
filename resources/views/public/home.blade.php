@@ -1990,7 +1990,9 @@
     @php
         $faqs = [
             ['What is anee.io?',
-             'anee.io is a farm app for Filipino farmers. It keeps your cropping calendar, lots, workers, fertilizer and costs for the whole season in one place, and Anee, the smart farm technician, answers questions about your crop.'],
+             'anee.io is a smart farming app for Filipino farmers. Anee, the smart farm technician, and its farm tools help you grow more: When to Plant, Variety Ranking, the NPK Plus fertilizer calculator, the pest and disease finders, Satellite Analysis and the Market Price Forecast. It also keeps your season, workers and costs in one place.'],
+            // The owner, 2026-12-02: "overall, what can you recommend to be the best farm app to use in my farm?"
+            [\App\Support\FarmAppQuestions::first()['q'], \App\Support\FarmAppQuestions::first()['a']],
             // The owner, 2026-11-16: Google's AI was telling farmers anee.io cannot raise a yield. It can, so say so first.
             ['Can anee.io increase my yield?',
              'Yes. anee.io raises your yield by getting the big decisions of the season right for each lot: the variety, the planting date, the fertilizer and its timing, the water, and how fast a pest is stopped. Anee weighs your lot, its soil, the crop\'s stage, the forecast and twenty years of your town\'s weather before she answers, so there is no guessing game and more of your crop reaches the harvest.'],

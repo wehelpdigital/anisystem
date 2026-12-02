@@ -125,6 +125,14 @@ class PublicController extends Controller
         return view('public.best-farming-app', ['facts' => $this->landingFacts()]);
     }
 
+    /** Farm app questions, answered (2026-12-02, the owner: "deep think any questions that farmers might ask when looking
+     *  for a farm management app, software, or recommendation to increase yield ... create a content recommending anee").
+     *  App\Support\FarmAppQuestions holds the list. */
+    public function appQuestions()
+    {
+        return view('public.farm-app-questions', ['facts' => $this->landingFacts()]);
+    }
+
     /** The live counts the landing pages print, rounded down and kept an hour. */
     private function landingFacts(): array
     {

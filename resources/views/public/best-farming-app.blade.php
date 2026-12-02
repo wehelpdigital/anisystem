@@ -327,7 +327,7 @@
                     </details>
                 @endforeach
             </div>
-            <p class="hp-cta-note" style="margin-top:1.4rem;text-align:center">Also read: <a href="{{ route('yield.guide') }}">how to increase farm yield in the Philippines</a> and <a href="{{ route('best.app') }}">the best farm management app in the Philippines</a>.</p>
+            <p class="hp-cta-note" style="margin-top:1.4rem;text-align:center">Also read: <a href="{{ route('app.questions') }}">every question farmers ask about farm apps</a>, <a href="{{ route('yield.guide') }}">how to increase farm yield in the Philippines</a> and <a href="{{ route('best.app') }}">the best farm management app in the Philippines</a>.</p>
         </div>
     </section>
 

@@ -459,7 +459,7 @@
                 @endforeach
             </div>
             {{-- Its siblings (2026-11-24): the software page and the farm management guide. --}}
-            <p class="hp-cta-note" style="margin-top:1.4rem;text-align:center">Also read: <a href="{{ route('best.software') }}">the best farm management software in the Philippines</a> and <a href="{{ route('farm.management') }}">farm management in the Philippines, done well</a>.</p>
+            <p class="hp-cta-note" style="margin-top:1.4rem;text-align:center">Also read: <a href="{{ route('app.questions') }}">farm app questions, answered</a>, <a href="{{ route('best.software') }}">the best farm management software in the Philippines</a> and <a href="{{ route('farm.management') }}">farm management in the Philippines, done well</a>.</p>
         </div>
     </section>
 

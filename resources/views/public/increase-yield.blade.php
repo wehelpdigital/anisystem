@@ -284,7 +284,7 @@
                     </details>
                 @endforeach
             </div>
-            <p class="hp-cta-note" style="margin-top:1.4rem;text-align:center">Also read: <a href="{{ route('best.farming') }}">the best farming app in the Philippines</a> and <a href="{{ $blog('can-anee-io-increase-my-yield') }}">can anee.io increase my yield</a>.</p>
+            <p class="hp-cta-note" style="margin-top:1.4rem;text-align:center">Also read: <a href="{{ route('app.questions') }}">farm app questions, answered</a>, <a href="{{ route('best.farming') }}">the best farming app in the Philippines</a> and <a href="{{ $blog('can-anee-io-increase-my-yield') }}">can anee.io increase my yield</a>.</p>
         </div>
     </section>
 

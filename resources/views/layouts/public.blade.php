@@ -311,7 +311,7 @@
                     <a href="{{ route('home') }}" class="nav-xl nav-home hover:text-brand-600 {{ request()->routeIs('home', 'ph.home') ? 'text-brand-700' : '' }}">Home</a>
                     {{-- How It Works, with Features under it (2026-10-01). The words themselves still open the steps. --}}
                     <div class="relative" x-data="{ h: false }" @mouseenter="h = true" @mouseleave="h = false" @focusin="h = true" @focusout="h = $el.contains($event.relatedTarget)">
-                        <a href="{{ route('how') }}" class="inline-flex items-center gap-1 whitespace-nowrap hover:text-brand-600 {{ request()->routeIs('how', 'ph.how', 'how.why', 'ph.how.why', 'how.vs', 'ph.how.vs', 'how.auto', 'ph.how.auto', 'how.easy', 'ph.how.easy', 'best.app', 'ph.best.app', 'best.software', 'ph.best.software', 'farm.management', 'ph.farm.management', 'sea.app', 'ph.sea.app', 'sea.software', 'ph.sea.software', 'yield.guide', 'ph.yield.guide', 'best.farming', 'ph.best.farming', 'features', 'ph.features', 'site.features.show') ? 'text-brand-700' : '' }}" :aria-expanded="h">
+                        <a href="{{ route('how') }}" class="inline-flex items-center gap-1 whitespace-nowrap hover:text-brand-600 {{ request()->routeIs('how', 'ph.how', 'how.why', 'ph.how.why', 'how.vs', 'ph.how.vs', 'how.auto', 'ph.how.auto', 'how.easy', 'ph.how.easy', 'best.app', 'ph.best.app', 'best.software', 'ph.best.software', 'farm.management', 'ph.farm.management', 'sea.app', 'ph.sea.app', 'sea.software', 'ph.sea.software', 'yield.guide', 'ph.yield.guide', 'best.farming', 'ph.best.farming', 'app.questions', 'ph.app.questions', 'features', 'ph.features', 'site.features.show') ? 'text-brand-700' : '' }}" :aria-expanded="h">
                             How It Works
                             <svg class="w-3.5 h-3.5 transition-transform duration-300" :class="h && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
                         </a>
@@ -345,6 +345,10 @@
                                 <a href="{{ route('best.farming') }}" class="block rounded-xl px-3 py-2.5 hover:bg-brand-50 {{ request()->routeIs('best.farming', 'ph.best.farming') ? 'bg-brand-50' : '' }}">
                                     <span class="block text-sm font-bold text-gray-900">Farming App</span>
                                     <span class="block text-xs font-medium text-gray-500">The tools that grow a bigger harvest</span>
+                                </a>
+                                <a href="{{ route('app.questions') }}" class="block rounded-xl px-3 py-2.5 hover:bg-brand-50 {{ request()->routeIs('app.questions', 'ph.app.questions') ? 'bg-brand-50' : '' }}">
+                                    <span class="block text-sm font-bold text-gray-900">Farm App Questions</span>
+                                    <span class="block text-xs font-medium text-gray-500">Which app to use, and why, answered</span>
                                 </a>
                                 <a href="{{ route('best.app') }}" class="block rounded-xl px-3 py-2.5 hover:bg-brand-50 {{ request()->routeIs('best.app', 'ph.best.app') ? 'bg-brand-50' : '' }}">
                                     <span class="block text-sm font-bold text-gray-900">Farm Management App</span>
@@ -441,6 +445,7 @@
                 ['how.easy', 'Easy to Use', 'M14 10h4.8a2 2 0 011.9 2.6l-2.4 7A2 2 0 0116.4 21H9a2 2 0 01-2-2v-8.4a2 2 0 01.6-1.4l4.2-4.2a1.5 1.5 0 012.5 1.2L14 10zM3 11h3v10H3z'],
                 ['yield.guide', 'Increase Farm Yield', 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6'],
                 ['best.farming', 'Farming App', 'M9 3h6m-5 0v5.5L4.6 17.4A2.4 2.4 0 006.7 21h10.6a2.4 2.4 0 002.1-3.6L14 8.5V3M7.5 14h9'],
+                ['app.questions', 'Farm App Questions', 'M8.2 9a4 4 0 017.6 1.5c0 2.5-3.8 3-3.8 5.5M12 19h.01'],
                 ['best.app', 'Farm Management App', 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z'],
                 ['best.software', 'Farm Management Software', 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'],
                 ['features', 'Features', 'M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z'],
@@ -547,6 +552,7 @@
                         <li><a href="{{ route('how.easy') }}">Easy to use</a></li>
                         <li><a href="{{ route('yield.guide') }}">How to increase farm yield in the Philippines</a></li>
                         <li><a href="{{ route('best.farming') }}">Best farming app in the Philippines</a></li>
+                        <li><a href="{{ route('app.questions') }}">Farm app questions, answered</a></li>
                         <li><a href="{{ route('best.app') }}">Best farm management app in the Philippines</a></li>
                         <li><a href="{{ route('best.software') }}">Best farm management software in the Philippines</a></li>
                         <li><a href="{{ route('farm.management') }}">Farm management in the Philippines</a></li>
@@ -681,7 +687,7 @@
     </footer>
 
     {{-- The way in, one tap away on a phone, on the selling pages (2026-11-24): guests only. --}}
-    @if (! auth()->check() && request()->routeIs('home', 'ph.home', 'how', 'ph.how', 'how.*', 'ph.how.*', 'features', 'ph.features', 'site.features.show', 'pricing', 'ph.pricing', 'pricing.compare', 'ph.pricing.compare', 'about', 'ph.about', 'best.app', 'ph.best.app', 'best.software', 'ph.best.software', 'farm.management', 'ph.farm.management', 'sea.app', 'ph.sea.app', 'sea.software', 'ph.sea.software', 'yield.guide', 'ph.yield.guide', 'best.farming', 'ph.best.farming'))
+    @if (! auth()->check() && request()->routeIs('home', 'ph.home', 'how', 'ph.how', 'how.*', 'ph.how.*', 'features', 'ph.features', 'site.features.show', 'pricing', 'ph.pricing', 'pricing.compare', 'ph.pricing.compare', 'about', 'ph.about', 'best.app', 'ph.best.app', 'best.software', 'ph.best.software', 'farm.management', 'ph.farm.management', 'sea.app', 'ph.sea.app', 'sea.software', 'ph.sea.software', 'yield.guide', 'ph.yield.guide', 'best.farming', 'ph.best.farming', 'app.questions', 'ph.app.questions'))
         @include('public.partials.sticky-cta')
     @endif
     @stack('scripts')
