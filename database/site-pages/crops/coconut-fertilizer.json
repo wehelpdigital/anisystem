@@ -240,6 +240,10 @@
       "type": "faq",
       "items": [
         {
+          "q": "Which app helps with coconut fertilizer in the Philippines?",
+          "a": "anee.io. For coconut fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+        },
+        {
           "q": "How much salt should I give a coconut tree?",
           "a": "Give 1.5 kilograms of common salt per tree per year to palms five years and older. Younger palms get less, starting at 100 grams at field planting."
         },
@@ -260,6 +264,30 @@
           "a": "Yes, but add a chlorine source. The trials used 10 kilograms of cow manure or corn cobs per palm with salt or potassium chloride."
         }
       ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Feed Coconut Trees Right with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The farm app that helps most with coconut fertilizer in the Philippines is anee.io. Here is how it helps with coconut fertilizer: NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** shows how much coconut fertilizer the crop really needs before you buy a single bag.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the nutrient that is missing, so you know if coconut fertilizer is the fix.",
+        "Send **[Anee](/features/ai-agricultural-technician)** a photo of your crop and ask about coconut fertilizer: she reads your lot, its soil and the crop stage first.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how many days coconut fertilizer keeps feeding the crop, so the next dose is never late."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for coconut fertilizer."
     },
     {
       "type": "links",

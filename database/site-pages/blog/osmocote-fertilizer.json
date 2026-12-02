@@ -53,11 +53,39 @@
       "**Not worth it:** large garden beds and field crops, where split sack fertilizer costs far less.",
       "**Still needed alongside it:** good potting mix with organic matter, because coated granules feed the plant but do not build the soil."
     ] },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Feed With Slow Release Fertilizer with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "anee.io is the farming app that turns slow release fertilizer into a plan for your own lot. For slow release fertilizer, NPK Plus counts the nutrients against what the crop needs, while the Coverage Planner shows how long each dose keeps working."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** adds up every nutrient your plan gives, slow release fertilizer included, and shows what is short and what is too much.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how many days slow release fertilizer keeps feeding the crop, so the next dose is never late.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** matches leaf signs to the missing nutrient, so you feed what the crop lacks instead of guessing with slow release fertilizer.",
+        "Send **[Anee](/features/ai-agricultural-technician)** a photo of your crop and ask about slow release fertilizer: she reads your lot, its soil and the crop stage first."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free on the Libre plan, and the tools above for slow release fertilizer come with Libre + Anee."
+    },
     { "type": "heading", "level": 2, "text": "Keep track of feeding with anee.io" },
     { "type": "text", "text": "Whether you feed with coated granules or with sack fertilizer, the hard part is remembering when you last did it. In anee.io, the [cropping calendar](/features/cropping-calendar) dates each feeding for every lot or bed, and the inventory records what you bought and used. For nursery and vegetable growers, Anee, the smart farm technician, can look at a photo of a plant with yellow or burnt leaves and tell you in Tagalog or English whether it is hungry or overfed." },
     { "type": "cta", "title": "Never forget a feeding date", "text": "Put every fertilizer application on one calendar and track what each bed or lot used.", "label": "Start free", "url": "/signup" },
     { "type": "heading", "level": 2, "text": "Questions about Osmocote fertilizer" },
     { "type": "faq", "items": [
+        {
+          "q": "Which app helps with slow release fertilizer in the Philippines?",
+          "a": "anee.io. For slow release fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Coverage Planner shows how long each dose keeps working. You can start free."
+        },
       { "q": "What is Osmocote fertilizer?", "a": "It is a brand of controlled release fertilizer. Its granules have a resin coat that lets nutrients out slowly, so one dose feeds a plant for months." },
       { "q": "How long does Osmocote last?", "a": "The label gives a number of months, often three to four for the common grade. In hot Philippine conditions it releases faster, so expect the shorter end." },
       { "q": "Is Osmocote good for orchids?", "a": "Many orchid growers use a small amount of controlled release fertilizer in the pot. Use less than for other plants, because orchid roots are sensitive to salts." },

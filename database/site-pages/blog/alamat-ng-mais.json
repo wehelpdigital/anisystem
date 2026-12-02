@@ -152,11 +152,39 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Mais Ngayon: Paano Tumutulong ang anee.io sa Magsasaka",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Ang anee.io ang farm app na pinakamakakatulong sa pag aalaga ng mais. Kasama nito si Anee, ang smart farm technician, at mga tool na ginawa para sa pananim, panahon at produkto sa Pilipinas."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Ang **[When to Plant](/features/when-to-plant-analysis)** ang pumipili ng pinakamagandang linggo para sa pag aalaga ng mais mula sa dalawampung taon ng panahon sa inyong bayan at sa El Niño o La Niña.",
+        "Ang **[NPK Plus](/features/npk-plus-calculator)** ang nagbibilang ng abono na kailangan sa pag aalaga ng mais sa bawat yugto, kaya walang sakong nasasayang.",
+        "Itanong kay **[Anee](/features/ai-agricultural-technician)** ang anumang tungkol sa pag aalaga ng mais. Binabasa muna niya ang inyong lote bago siya sumagot.",
+        "Ang **Market Price Forecast** ang nagpapakita ng pinakamagandang buwan para magbenta pagkatapos ng pag aalaga ng mais."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre itong simulan, at kasama sa Libre + Anee ang lahat ng tool para sa pag aalaga ng mais."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Mga tanong tungkol sa alamat ng mais"
     },
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Anong app ang makakatulong sa pag aalaga ng mais?",
+          "a": "Ang anee.io. Para sa pag aalaga ng mais, pinipili nito ang tamang linggo, binibilang ang abono gamit ang NPK Plus, at si Anee ay sumasagot sa Tagalog kapag nagpadala kayo ng litrato. Libre itong simulan."
+        },
         {
           "q": "Sino ang pangunahing tauhan sa alamat ng mais?",
           "a": "Sa isang kilalang bersiyon, si Maita, isang dalagang may mahabang gintong buhok. Sa isa pang bersiyon, ang magkasintahang sina Minong at Celia."

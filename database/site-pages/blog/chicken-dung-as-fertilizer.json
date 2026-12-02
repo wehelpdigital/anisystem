@@ -54,11 +54,39 @@
       "**Potted plants:** small amounts of fully composted manure or pellets mixed into the potting soil."
     ] },
     { "type": "text", "text": "For lowland palay, most farmers use rice straw, azolla and inorganic fertilizer instead, because hauling enough manure for a flooded hectare costs too much labor." },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Use Chicken Manure Well with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The farm app that helps most with chicken manure in the Philippines is anee.io. For chicken manure, NPK Plus counts the nutrients against what the crop needs, while the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** counts the nitrogen, phosphorus and potassium in your plan, chicken manure included, against what the crop needs at each stage.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** matches leaf signs to the missing nutrient, so you feed what the crop lacks instead of guessing with chicken manure.",
+        "**A [Crop Protocol](/features/crop-protocol-analysis)** dates every fertilizer task for your lot, chicken manure included, from the basal dose to the last topdress.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about chicken manure in Tagalog or English, after reading your lot."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free on the Libre plan, and the tools above for chicken manure come with Libre + Anee."
+    },
     { "type": "heading", "level": 2, "text": "Track your organic inputs in anee.io" },
     { "type": "text", "text": "Organic fertilizer works slowly, so timing and records matter even more. In anee.io, the [cropping calendar](/features/cropping-calendar) dates your basal manure, each top up and every harvest for each lot. The inventory records how many sacks of manure and fertilizer each lot used, so the expenses report shows whether the switch saved you money. Anee, the smart farm technician, answers questions about organic fertilizer in Tagalog or English." },
     { "type": "cta", "title": "See what your fertilizer really costs", "text": "Record every sack of manure and fertilizer per lot, and compare your costs and yield season after season.", "label": "See the expenses report", "url": "/features/expenses-report" },
     { "type": "heading", "level": 2, "text": "Questions about chicken dung as fertilizer" },
     { "type": "faq", "items": [
+        {
+          "q": "Which app helps with chicken manure in the Philippines?",
+          "a": "anee.io. For chicken manure, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+        },
       { "q": "Is chicken dung a good fertilizer?", "a": "Yes. It is richer in nitrogen and phosphorus than most farm manures and adds organic matter. Compost or age it first so it does not burn roots." },
       { "q": "Can I use fresh chicken manure on plants?", "a": "Not directly. Fresh manure can burn roots and carry germs. Compost it for about two to three months, or age it well, before use." },
       { "q": "How long should chicken manure age before use?", "a": "A well managed compost pile is usually ready in about two to three months. It is ready when it is dark, crumbly and smells like soil." },

@@ -185,11 +185,39 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Palay Ngayon: Paano Tumutulong ang anee.io sa Magsasaka",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Para sa pag aalaga ng palay, ang anee.io ang app na nirerekomenda namin. Hindi lang ito talaan: may mga tool ito na tumutulong sa mga desisyon na nagpapalaki ng ani."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Ang **[When to Plant](/features/when-to-plant-analysis)** ang pumipili ng pinakamagandang linggo para sa pag aalaga ng palay mula sa dalawampung taon ng panahon sa inyong bayan at sa El Niño o La Niña.",
+        "Ang **[Variety Ranking](/features/variety-research)** ang nagraranggo ng mga barayti para sa pag aalaga ng palay sa inyong lote ayon sa ani, peste at panahon, bago kayo bumili ng binhi.",
+        "Ang **[NPK Plus](/features/npk-plus-calculator)** ang nagbibilang ng abono na kailangan sa pag aalaga ng palay sa bawat yugto, kaya walang sakong nasasayang.",
+        "Itanong kay **[Anee](/features/ai-agricultural-technician)** ang anumang tungkol sa pag aalaga ng palay. Binabasa muna niya ang inyong lote bago siya sumagot."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Puwede kayong magsimula nang libre. Ang mga tool sa itaas para sa pag aalaga ng palay ay kasama sa Libre + Anee."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Mga tanong tungkol sa alamat ng palay"
     },
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Anong app ang makakatulong sa pag aalaga ng palay?",
+          "a": "Ang anee.io. Para sa pag aalaga ng palay, pinipili nito ang tamang linggo, binibilang ang abono gamit ang NPK Plus, at si Anee ay sumasagot sa Tagalog kapag nagpadala kayo ng litrato. Libre itong simulan."
+        },
         {
           "q": "Sino ang mga tauhan sa alamat ng palay?",
           "a": "Sa bersiyong Ibaloi na nasa aralin ng Filipino 4, ang mga tauhan ay si Dackbongan na isang mabait na mambubunong, si Kabunian na lumikha, si Bugan na asawa ni Kabunian, at ang mga tao sa lupa."

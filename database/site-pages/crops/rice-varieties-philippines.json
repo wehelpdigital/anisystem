@@ -236,11 +236,40 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Choose the Right Rice Variety with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The app that helps you choose rice varieties for your own lot is anee.io. Here is how it helps with rice varieties: Variety Ranking ranks the varieties for your lot, and the Variety Finder looks up any registered variety."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Variety Ranking](/features/variety-research)** puts rice varieties in order for your lot, with the reason for each place.",
+        "**The Variety Finder** lets you look up any of the registered rice varieties and their traits before you buy.",
+        "**[When to Plant](/features/when-to-plant-analysis)** gives the best weeks to plant the rice varieties you chose, from twenty years of your town's weather.",
+        "**The Seed Count and Distance Calculator** turns your lot size into the seed to buy for the rice varieties you chose, and the spacing to plant.",
+        "Ask **[Anee](/features/ai-agricultural-technician)** which rice varieties suit your lot. She weighs your soil, water and weather before she answers."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free, then add Anee and these tools for rice varieties with Libre + Anee when you are ready."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Questions about rice varieties in the Philippines"
     },
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me choose rice varieties?",
+          "a": "anee.io. For rice varieties, Variety Ranking ranks the varieties for your lot, and the Variety Finder looks up any registered variety. You can start free."
+        },
         {
           "q": "What is the best rice variety in the Philippines?",
           "a": "There is no single best one. Pick a variety that suits your environment and season, answers your local problem, did well in two seasons of local trials and sells well. In Central Luzon, for example, NSIC Rc 222 is the usual pick for both seasons."

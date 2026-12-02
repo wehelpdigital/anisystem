@@ -55,11 +55,39 @@
     { "type": "heading", "level": 2, "text": "Weeds and grass in Tagalog" },
     { "type": "text", "text": "Fertilizer and weeds go together, because weeds steal the abono you put down. In Tagalog, both weeds and grass are called **damo**. Farmers name each weed by its own local name too, like bayakibok for barnyard grass, mutha for purple nutsedge and makahiya for the sensitive plant. Our guide on [common weeds in the Philippines](/weeds/common-weeds-philippines) lists them with photos." },
     { "type": "callout", "tone": "tip", "title": "Say it the way you know it", "text": "You do not need perfect English to get good fertilizer advice. Ask in Tagalog, Taglish or English, using the words you already use in the field." },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Ask About Abono in Your Own Words with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "anee.io is the farming app that turns abono and pataba into a plan for your own lot. Here is how it helps with abono and pataba: Anee answers in Tagalog or English after reading your lot, and NPK Plus counts the nutrients against what the crop needs."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about abono and pataba in Tagalog or English, after reading your lot.",
+        "**[NPK Plus](/features/npk-plus-calculator)** adds up every nutrient your plan gives, abono and pataba included, and shows what is short and what is too much.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the nutrient that is missing, so you know if abono and pataba is the fix.",
+        "**The [LCC Checker](/features/lcc-checker)** tells you when palay is hungry for nitrogen, so abono and pataba lands in the week it pays."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for abono and pataba."
+    },
     { "type": "heading", "level": 2, "text": "Ask Anee in Tagalog" },
     { "type": "text", "text": "Anee, the smart farm technician in anee.io, answers in Tagalog or English, the way you ask. Ask \"Kailan ako mag aabono?\" and Anee reads your lot's planting day, crop stage and weather before answering. The [cropping calendar](/features/cropping-calendar) then puts each fertilizer application on its date. Read more about our [Tagalog farm app](/blog/tagalog-farm-app)." },
     { "type": "cta", "title": "Ask about fertilizer in Tagalog", "text": "Anee answers your fertilizer questions in Tagalog or English, using your own lots, stages and weather.", "label": "Meet Anee", "url": "/features/ai-agricultural-technician" },
     { "type": "heading", "level": 2, "text": "Questions about fertilizer in Tagalog" },
     { "type": "faq", "items": [
+        {
+          "q": "Which app helps with abono and pataba in the Philippines?",
+          "a": "anee.io. For abono and pataba, Anee answers in Tagalog or English after reading your lot, and NPK Plus counts the nutrients against what the crop needs. You can start free."
+        },
       { "q": "What is fertilizer in Tagalog?", "a": "Abono is the everyday word. Pataba is also used, often for natural fertilizer like manure and compost." },
       { "q": "What is organic fertilizer in Tagalog?", "a": "Organikong abono, or simply pataba. It covers compost, manure and vermicast." },
       { "q": "How do you say apply fertilizer in Tagalog?", "a": "Mag abono, or maglagay ng abono. Paglalagay ng abono means the act of applying fertilizer." },

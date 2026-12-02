@@ -196,6 +196,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Feed Your Palay Right with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "For fertilizer for rice, the app we recommend to Filipino farmers is anee.io. Here is how it helps with fertilizer for rice: NPK Plus counts the nutrients against what the crop needs, and the LCC Checker says when palay needs nitrogen."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** shows how much fertilizer for rice the crop really needs before you buy a single bag.",
+        "**The [LCC Checker](/features/lcc-checker)** reads the leaf color of your palay and says when it needs nitrogen, so fertilizer for rice never comes early or late.",
+        "**A [Crop Protocol](/features/crop-protocol-analysis)** dates every fertilizer task for your lot, fertilizer for rice included, from the basal dose to the last topdress.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about fertilizer for rice in Tagalog or English, after reading your lot."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for fertilizer for rice."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Plan the whole season in anee.io"
     },
     {
@@ -217,6 +241,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with fertilizer for rice in the Philippines?",
+          "a": "anee.io. For fertilizer for rice, NPK Plus counts the nutrients against what the crop needs, and the LCC Checker says when palay needs nitrogen. You can start free."
+        },
         {
           "q": "What is the best fertilizer for rice?",
           "a": "There is no single best fertilizer for rice. The usual plans use 14 14 14 or 16 20 0 at basal and urea for top dressing. Muriate of potash goes on near panicle initiation. Adjust the amounts with a soil test, MOET or the Rice Crop Manager. Read more in our [best fertilizer for palay](/blog/best-fertilizer-for-palay) guide."

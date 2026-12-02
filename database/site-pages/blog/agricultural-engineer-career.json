@@ -163,6 +163,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "anee.io Tools for Engineers and Technicians",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Engineers and technicians who advise farmers can use anee.io to read a lot before they visit it. For farm advice, Satellite Analysis reads crop health from space, while NPK Plus counts the nutrients against what the crop needs."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Satellite Analysis](/features/satellite-analysis)** lets you read the health of a farmer's lot from space before you visit.",
+        "**[NPK Plus](/features/npk-plus-calculator)** checks a fertilizer plan against what the crop takes up, a quick way to show a farmer the numbers.",
+        "**[When to Plant](/features/when-to-plant-analysis)** gives the planting window for a lot from twenty years of its town's weather.",
+        "**[Anee](/features/ai-agricultural-technician)** answers in Tagalog or English, so a farmer can keep asking between your visits."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free, then add Anee and these tools for farm advice with Libre + Anee when you are ready."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How anee.io's smart farm technician supports field teams"
     },
     {
@@ -190,6 +214,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps agricultural engineers and technicians advise farmers?",
+          "a": "anee.io. For farm advice, Satellite Analysis reads crop health from space, and NPK Plus counts the nutrients against what the crop needs. You can start free."
+        },
         {
           "q": "What course do I take to become an agricultural engineer?",
           "a": "Take a Bachelor of Science in Agricultural and Biosystems Engineering. Graduates of the older BS Agricultural Engineering may also qualify for the board exam under the terms of RA 10915."

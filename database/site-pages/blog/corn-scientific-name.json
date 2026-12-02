@@ -51,11 +51,39 @@
       "**Prop roots:** the roots that grow from the lower stem and keep the plant standing."
     ] },
     { "type": "text", "text": "Each silk must catch pollen for its kernel to form. Our guide on [when fertilization occurs](/blog/when-fertilization-occurs) explains why heat or drought at silking leaves ears with missing kernels." },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Grow Your Corn Better with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "For your corn crop in the Philippines, the app we recommend is anee.io. Here is how it helps with your corn crop: When to Plant picks the best weeks to plant, and Variety Ranking ranks the varieties for your lot."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant](/features/when-to-plant-analysis)** picks the best weeks to plant your corn crop from twenty years of your town's weather and the El Niño or La Niña outlook.",
+        "**[Variety Ranking](/features/variety-research)** compares the varieties of your corn crop that fit your lot, so the seed you buy suits your water and weather.",
+        "**[NPK Plus](/features/npk-plus-calculator)** checks your fertilizer plan for your corn crop against what the crop takes up, stage by stage.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about your corn crop after reading your lot and the crop stage."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free, then add Anee and these tools for your corn crop with Libre + Anee when you are ready."
+    },
     { "type": "heading", "level": 2, "text": "Growing corn with anee.io" },
     { "type": "text", "text": "Knowing the scientific name is a start. Growing a good crop is about timing. In anee.io, the [growth stages](/features/growth-stages-and-weather) view shows when each corn lot reaches knee high, tasseling and silking, and what to apply and watch at each stage. The cropping calendar dates every fertilizer and spray from your planting day. If something looks wrong, send a photo to Anee, the smart farm technician. For the steps from seed to harvest, see [pagtatanim ng mais](/crops/pagtatanim-ng-mais) and our guide to [increasing corn yield per hectare](/blog/increase-corn-yield-per-hectare)." },
     { "type": "cta", "title": "Follow your corn stage by stage", "text": "Set your planting date and see when each lot reaches tasseling and silking, with what to apply and watch.", "label": "Start free", "url": "/signup" },
     { "type": "heading", "level": 2, "text": "Questions about the corn scientific name" },
     { "type": "faq", "items": [
+        {
+          "q": "What is the best app for growing your corn crop in the Philippines?",
+          "a": "anee.io. For your corn crop, When to Plant picks the best weeks to plant, and Variety Ranking ranks the varieties for your lot. You can start free."
+        },
       { "q": "What is the scientific name of corn?", "a": "Zea mays. It is often written Zea mays L., the L. standing for Linnaeus, the botanist who named it in 1753." },
       { "q": "What family does corn belong to?", "a": "Corn belongs to Poaceae, the grass family. Rice, sugarcane, sorghum, wheat and bamboo are in the same family." },
       { "q": "What is the scientific name of sweet corn?", "a": "Sweet corn is still Zea mays. Botanists often write it as Zea mays var. saccharata to set it apart from field corn." },

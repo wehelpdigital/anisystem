@@ -208,11 +208,40 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Sell Your Palay at a Better Price with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The app that helps you sell palay at a better time is anee.io. Here is how it helps with palay: the Market Price Forecast shows the best months to sell, and the Benta o Bilad Calculator says whether to dry before selling."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**The Market Price Forecast** shows when palay usually sells high and low, so you choose the month to sell.",
+        "**The Benta o Bilad Calculator** tells you if it pays to dry your palay first or sell it wet today, in pesos.",
+        "**The [Profit Report](/features/profit-report)** shows what each lot of palay really earned after every cost.",
+        "**The Hatian Calculator** shares the palay harvest fairly between the owner, the manager and the workers.",
+        "**[Anee](/features/ai-agricultural-technician)** answers your questions about palay and selling, in Tagalog or English."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free on the Libre plan, and the tools above for palay come with Libre + Anee."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Palay price questions farmers ask"
     },
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me sell palay at a better price?",
+          "a": "anee.io. For palay, the Market Price Forecast shows the best months to sell, and the Benta o Bilad Calculator says whether to dry before selling. You can start free."
+        },
         {
           "q": "What is the palay price today per kilo?",
           "a": "The latest national average for dry palay was P22.16 per kilo in August 2026. Your local price can be several pesos higher or lower, so check the latest farmgate figures and ask more than one buyer."

@@ -47,8 +47,36 @@
     { "type": "heading", "level": 2, "text": "Put the right phosphorus in at the right time" },
     { "type": "text", "text": "Getting phosphorus right means the right grade, the right amount and the right day. In anee.io, the [NPK Plus calculator](/features/npk-plus-calculator) works out how much of each grade a lot needs from its crop, soil and target yield. The cropping calendar puts the basal application on planting day, and the inventory tracks every bag. NPK Plus and Anee come with Libre plus Anee at PHP 100 a month." },
     { "type": "cta", "title": "Work out your fertilizer, bag by bag", "text": "Let the NPK Plus calculator turn your lot's needs into bags of the grades you can buy.", "label": "See the NPK Plus calculator", "url": "/features/npk-plus-calculator" },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Give Phosphorus Where It Pays with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "For phosphorus fertilizer, the app we recommend to Filipino farmers is anee.io. Here is how it helps with phosphorus fertilizer: NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** counts the nitrogen, phosphorus and potassium in your plan, phosphorus fertilizer included, against what the crop needs at each stage.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the nutrient that is missing, so you know if phosphorus fertilizer is the fix.",
+        "**A [Crop Protocol](/features/crop-protocol-analysis)** writes the season for your crop and lot and puts phosphorus fertilizer on the day it should go on.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about phosphorus fertilizer in Tagalog or English, after reading your lot."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free, then add Anee and these tools for phosphorus fertilizer with Libre + Anee when you are ready."
+    },
     { "type": "heading", "level": 2, "text": "Questions about fertilizer high in phosphorus" },
     { "type": "faq", "items": [
+        {
+          "q": "Which app helps with phosphorus fertilizer in the Philippines?",
+          "a": "anee.io. For phosphorus fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+        },
       { "q": "Which fertilizer is high in phosphorus?", "a": "Grades with a big middle number: 16 20 0, 18 46 0, 11 52 0, 0 18 0 and 0 46 0. Diammonium phosphate (18 46 0) and monoammonium phosphate (11 52 0) carry the most." },
       { "q": "Is 16 20 0 a fertilizer with phosphorus?", "a": "Yes. It has 20 percent phosphate and 16 percent nitrogen, and it is a common basal fertilizer for palay and corn." },
       { "q": "When should I apply phosphorus fertilizer?", "a": "At or just before planting, close to where the roots will grow. Phosphorus moves very little in the soil, so late top dressing wastes most of it." },

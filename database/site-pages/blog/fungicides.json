@@ -205,6 +205,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Use Fungicides Wisely with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The app that helps Filipino farmers use fungicides well is anee.io. Here is how it helps with fungicides: the Pest and Disease Finders match the problem to registered products, and Anee answers in Tagalog or English after reading your lot."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the problem and list only products registered for it on your crop, so fungicides go only where their labels fit.",
+        "Send **[Anee](/features/ai-agricultural-technician)** a photo first. She names the pest or disease, so you buy fungicides only when they are the right products.",
+        "**The Compatibility Checker** tells you if fungicides can share a tank with your other sprays and foliar fertilizer.",
+        "**[Satellite Weather](/features/satellite-weather)** warns you when rain is coming to your lot, so fungicides are not washed off."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free, then add Anee and these tools for fungicides with Libre + Anee when you are ready."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Time your fungicide with anee.io"
     },
     {
@@ -226,6 +250,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me use fungicides the right way?",
+          "a": "anee.io. For fungicides, the Pest and Disease Finders match the problem to registered products, and Anee answers in Tagalog or English after reading your lot. You can start free."
+        },
         {
           "q": "What is the difference between contact and systemic fungicide?",
           "a": "A contact fungicide stays on the leaf surface and must be there before spores land. A systemic fungicide enters the plant, resists rain better and can stop an infection in its early days."

@@ -267,11 +267,40 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Paano Makakatulong ang anee.io sa Pagtatanim ng Palay",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Para sa pagtatanim ng palay, ang anee.io ang app na nirerekomenda namin. Hindi lang ito talaan: may mga tool ito na tumutulong sa mga desisyon na nagpapalaki ng ani."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Ang **[When to Plant](/features/when-to-plant-analysis)** ang pumipili ng pinakamagandang linggo para sa pagtatanim ng palay mula sa dalawampung taon ng panahon sa inyong bayan at sa El Niño o La Niña.",
+        "Inihahambing ng **[Variety Ranking](/features/variety-research)** ang mga barayting bagay sa inyong lote para sa pagtatanim ng palay, kasama ang dahilan ng bawat puwesto.",
+        "Ang **[NPK Plus](/features/npk-plus-calculator)** ang nagbibilang ng abono na kailangan sa pagtatanim ng palay sa bawat yugto, kaya walang sakong nasasayang.",
+        "Magpadala ng litrato kay **[Anee](/features/ai-agricultural-technician)** at sasabihin niya kung anong peste, sakit o kulang na sustansya ito, para sa pagtatanim ng palay, sa Tagalog o English.",
+        "Ipinapakita ng **[Satellite Analysis](/features/satellite-analysis)** kung aling bahagi ng lote ang nahihirapan, kita mula sa kalawakan, para sa pagtatanim ng palay."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Puwede kayong magsimula nang libre. Ang mga tool sa itaas para sa pagtatanim ng palay ay kasama sa Libre + Anee."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Mga tanong tungkol sa pagtatanim ng palay"
     },
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Anong app ang makakatulong sa pagtatanim ng palay?",
+          "a": "Ang anee.io, ang farm app para sa magsasakang Pilipino. Sa pagtatanim ng palay, tinutulungan kayo ng NPK Plus sa abono at ni Anee, ang smart farm technician, sa peste at sakit. Libre itong simulan."
+        },
         {
           "q": "Paano magtanim ng palay?",
           "a": "Sundin ang mga hakbang sa gabay na ito: ihanda ang binhi at ang punlaan, ihanda ang bukid, maglipat tanim habang bata pa ang punla, mag abono at magdamo sa tamang araw, at anihin kapag ginto na ang butil. Para sa tradisyonal na paraan, kasama ang araw ng bawat hakbang, basahin ang [how to plant rice the traditional way](/how-to-plant/rice)."

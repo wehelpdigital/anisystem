@@ -173,6 +173,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Buy Only the Fertilizer You Need with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "For the fertilizer you buy, the app we recommend to Filipino farmers is anee.io. Here is how it helps with the fertilizer you buy: NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** adds up every nutrient your plan gives, the fertilizer you buy included, and shows what is short and what is too much.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the nutrient that is missing, so you know if the fertilizer you buy is the fix.",
+        "**A [Crop Protocol](/features/crop-protocol-analysis)** dates every fertilizer task for your lot, the fertilizer you buy included, from the basal dose to the last topdress.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about the fertilizer you buy in Tagalog or English, after reading your lot."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for the fertilizer you buy."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Track every bag in anee.io"
     },
     {
@@ -194,6 +218,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with the fertilizer you buy in the Philippines?",
+          "a": "anee.io. For the fertilizer you buy, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+        },
         {
           "q": "How do I know a fertilizer dealer is licensed?",
           "a": "Ask to see the FPA license, or look up the store name on the FPA list of licensed handlers on fpa.da.gov.ph."

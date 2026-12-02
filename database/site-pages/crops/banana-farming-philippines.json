@@ -228,6 +228,10 @@
       "type": "faq",
       "items": [
         {
+          "q": "What is the best app for growing bananas in the Philippines?",
+          "a": "anee.io. For bananas, NPK Plus counts the nutrients against what the crop needs, and Anee answers in Tagalog or English after reading your lot. You can start free."
+        },
+        {
           "q": "How far apart should I plant lakatan?",
           "a": "Plant them 2.0 by 2.5 meters apart, about 2,000 mats per hectare, or a wider 3 by 3 meters, about 1,111 mats per hectare."
         },
@@ -244,6 +248,30 @@
           "a": "Yes. Bananas grow well under coconuts one to three years old or 25 years and older. Space lakatan at 3 by 3 meters and saba at 5 by 5 meters."
         }
       ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Grow Better Bananas with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "For bananas in the Philippines, the app we recommend is anee.io. Here is how it helps with bananas: NPK Plus counts the nutrients against what the crop needs, and Anee answers in Tagalog or English after reading your lot."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** counts the fertilizer for bananas at each stage, so no bag is wasted.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about bananas after reading your lot and the crop stage.",
+        "**[Satellite Analysis](/features/satellite-analysis)** watches bananas from space and points to the parts of the lot that are struggling.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the pests and diseases of bananas and the products registered for each."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free, then add Anee and these tools for bananas with Libre + Anee when you are ready."
     },
     {
       "type": "links",

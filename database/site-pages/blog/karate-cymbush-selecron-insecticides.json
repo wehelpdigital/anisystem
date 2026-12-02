@@ -174,11 +174,39 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Use Insecticides Wisely with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Before you buy insecticides like Karate, Cymbush and Selecron, let anee.io tell you what you are fighting. For insecticides like Karate, Cymbush and Selecron, the Pest and Disease Finders match the problem to registered products, while Anee answers in Tagalog or English after reading your lot."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the problem and list only products registered for it on your crop, so insecticides like Karate, Cymbush and Selecron go only where their labels fit.",
+        "Send **[Anee](/features/ai-agricultural-technician)** a photo first. She names the pest or disease, so you buy insecticides like Karate, Cymbush and Selecron only when they are the right products.",
+        "**The Compatibility Checker** tells you if insecticides like Karate, Cymbush and Selecron can share a tank with your other sprays and foliar fertilizer.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** counts the days insecticides like Karate, Cymbush and Selecron keep protecting the crop, so every gap is covered and none is doubled."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for insecticides like Karate, Cymbush and Selecron."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Questions farmers ask"
     },
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me use insecticides like Karate, Cymbush and Selecron the right way?",
+          "a": "anee.io. For insecticides like Karate, Cymbush and Selecron, the Pest and Disease Finders match the problem to registered products, and Anee answers in Tagalog or English after reading your lot. You can start free."
+        },
         {
           "q": "What is Karate insecticide used for?",
           "a": "Karate 2.5 EC is lambda cyhalothrin. In the Philippines it lists rice pests such as green leafhopper, armyworm, rice bug, leaffolder and black bug, plus pests of corn, vegetables, mango and other crops."

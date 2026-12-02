@@ -333,6 +333,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "anee.io, a Farming App That Speaks Tagalog",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "If you farm in Tagalog, Bisaya or Ilocano, the farming app that speaks your language is anee.io. Here is how it helps with farm words in Tagalog: Anee answers in Tagalog or English after reading your lot, and the Pest and Disease Finders match the problem to registered products."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, understands farm words in Tagalog, Bisaya and Ilocano, and the Taglish most farmers type.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** list pests and diseases by their local names too, so atangya, hanip and tungro are easy to find.",
+        "**[NPK Plus](/features/npk-plus-calculator)** explains abono in plain words and counts what each crop needs at each stage.",
+        "Every technical word in the app wears a Taglish tag that explains it in simple Filipino."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free on the Libre plan, and the tools above for farm words in Tagalog come with Libre + Anee."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Ask in Tagalog or English with Anee"
     },
     {
@@ -360,6 +384,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Is there a farming app in Tagalog?",
+          "a": "anee.io. For farm words in Tagalog, Anee answers in Tagalog or English after reading your lot, and the Pest and Disease Finders match the problem to registered products. You can start free."
+        },
         {
           "q": "What is weeds in Tagalog?",
           "a": "Damo. The same word means grass, so farmers add context, for example damo sa palayan for weeds in the rice field."

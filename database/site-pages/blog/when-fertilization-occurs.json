@@ -48,8 +48,36 @@
     { "type": "heading", "level": 2, "text": "Know when each lot will flower" },
     { "type": "text", "text": "The surest way to protect flowering is to know when it will happen. In anee.io, the [growth stages](/features/growth-stages-and-weather) view shows the date each lot reaches flowering, counted from its own planting day, beside the week's weather forecast for that lot. So you see a heat wave or a dry spell coming before it lands on your flowering crop. The [When to Plant Analysis](/features/when-to-plant-analysis) also helps pick a planting date that keeps flowering out of the riskiest weeks." },
     { "type": "cta", "title": "See your flowering date before it arrives", "text": "Set your planting date and anee.io shows when each lot flowers, with the weather beside it.", "label": "See growth stages and weather", "url": "/features/growth-stages-and-weather" },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Time Every Fertilizer Dose with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "For fertilizer timing, the app we recommend to Filipino farmers is anee.io. Here is how it helps with fertilizer timing: NPK Plus counts the nutrients against what the crop needs, and a Crop Protocol dates every dose for your lot."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** counts the nitrogen, phosphorus and potassium in your plan, fertilizer timing included, against what the crop needs at each stage.",
+        "**A [Crop Protocol](/features/crop-protocol-analysis)** writes the season for your crop and lot and puts fertilizer timing on the day it should go on.",
+        "**The [LCC Checker](/features/lcc-checker)** reads the leaf color of your palay and says when it needs nitrogen, so fertilizer timing never comes early or late.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about fertilizer timing in Tagalog or English, after reading your lot."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free on the Libre plan, and the tools above for fertilizer timing come with Libre + Anee."
+    },
     { "type": "heading", "level": 2, "text": "Questions about when fertilization occurs" },
     { "type": "faq", "items": [
+        {
+          "q": "Which app helps with fertilizer timing in the Philippines?",
+          "a": "anee.io. For fertilizer timing, NPK Plus counts the nutrients against what the crop needs, and a Crop Protocol dates every dose for your lot. You can start free."
+        },
       { "q": "When does fertilization occur in plants?", "a": "Shortly after pollination, usually within hours to about a day, once the pollen tube reaches the ovule and delivers the sperm cells." },
       { "q": "What is the difference between pollination and fertilization?", "a": "Pollination moves pollen to the stigma. Fertilization happens after, when the sperm from the pollen joins the egg inside the ovule." },
       { "q": "What time of day does rice flower?", "a": "Mostly in the morning, roughly between 8 and 11 o'clock, with each spikelet open for only an hour or two." },

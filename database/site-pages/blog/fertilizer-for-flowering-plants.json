@@ -65,8 +65,36 @@
     { "type": "heading", "level": 2, "text": "Flowering crops on the farm" },
     { "type": "text", "text": "The same rule holds in the field. Ampalaya, tomato, eggplant and mango all need potassium and phosphorus as they flower and set fruit. That is why most crop guides move from nitrogen to potash around flowering. Our guide on [fertilizer for fruit trees](/blog/fertilizer-for-fruit-trees) shows this for mango and other orchard crops.\n\nIn anee.io, the [growth stages](/features/growth-stages-and-weather) view shows each lot's stage on any date, including the day flowering begins. So you see when to switch the feed before the buds appear. If a crop is not flowering well, send a photo to Anee, the smart farm technician, and ask in Tagalog or English what the plant lacks." },
     { "type": "cta", "title": "Know when your crop starts to flower", "text": "Set your planting date in anee.io and see the flowering stage of every lot, with what to apply and what to watch for.", "label": "Start free", "url": "/signup" },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Feed Flowering Plants Right with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "anee.io is the farming app that turns fertilizer for flowering plants into a plan for your own lot. For fertilizer for flowering plants, NPK Plus counts the nutrients against what the crop needs, while the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** adds up every nutrient your plan gives, fertilizer for flowering plants included, and shows what is short and what is too much.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the nutrient that is missing, so you know if fertilizer for flowering plants is the fix.",
+        "**The Compatibility Checker** says if fertilizer for flowering plants can go in the same tank as your foliar feed or spray.",
+        "Send **[Anee](/features/ai-agricultural-technician)** a photo of your crop and ask about fertilizer for flowering plants: she reads your lot, its soil and the crop stage first."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free on the Libre plan, and the tools above for fertilizer for flowering plants come with Libre + Anee."
+    },
     { "type": "heading", "level": 2, "text": "Questions about fertilizer for flowering plants" },
     { "type": "faq", "items": [
+        {
+          "q": "Which app helps with fertilizer for flowering plants in the Philippines?",
+          "a": "anee.io. For fertilizer for flowering plants, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+        },
       { "q": "What is the best fertilizer for flowering plants?", "a": "A balanced fertilizer such as 14 14 14 while the plant grows, then a grade with more phosphorus and potassium than nitrogen a few weeks before it blooms. Compost or vermicast under both keeps the soil healthy." },
       { "q": "Is 14 14 14 good for flowering plants?", "a": "Yes, as an everyday feed while the plant is growing. For heavier blooming, add some potash or switch to a higher phosphorus grade before the buds form." },
       { "q": "Can I use urea on flowering plants?", "a": "Only a little, and only when the plant is pale and growing slowly. Urea is almost all nitrogen, so regular use gives you leaves and fewer flowers." },

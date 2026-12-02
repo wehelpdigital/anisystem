@@ -167,11 +167,39 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Choose Rice Insecticides Wisely with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Before you buy rice insecticides like Alika, Virtako and Chess, let anee.io tell you what you are fighting. For rice insecticides like Alika, Virtako and Chess, the Pest and Disease Finders match the problem to registered products, while Anee answers in Tagalog or English after reading your lot."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the problem and list only products registered for it on your crop, so rice insecticides like Alika, Virtako and Chess go only where their labels fit.",
+        "Send **[Anee](/features/ai-agricultural-technician)** a photo first. She names the pest or disease, so you buy rice insecticides like Alika, Virtako and Chess only when they are the right products.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how many days rice insecticides like Alika, Virtako and Chess keep working, so you do not spray again too soon.",
+        "**[Satellite Weather](/features/satellite-weather)** shows the rain and the storms near your farm, so you put on rice insecticides like Alika, Virtako and Chess on a dry morning."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for rice insecticides like Alika, Virtako and Chess."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Questions farmers ask"
     },
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me use rice insecticides like Alika, Virtako and Chess the right way?",
+          "a": "anee.io. For rice insecticides like Alika, Virtako and Chess, the Pest and Disease Finders match the problem to registered products, and Anee answers in Tagalog or English after reading your lot. You can start free."
+        },
         {
           "q": "Is Alika insecticide good for rice bug?",
           "a": "Rice bug is one of the three rice pests named for Alika on the FPA list, along with stem borer and leafhopper. Check the expiry date of its registration first. Scout first. Direct control makes sense only when you count more than 10 rice bugs in 20 hills."

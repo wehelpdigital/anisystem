@@ -191,6 +191,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Do the Fertilizer Math Faster with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The farm app that helps most with fertilizer calculation in the Philippines is anee.io. For fertilizer calculation, NPK Plus counts the nutrients against what the crop needs, while the LCC Checker says when palay needs nitrogen."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** shows how much fertilizer calculation the crop really needs before you buy a single bag.",
+        "**The [LCC Checker](/features/lcc-checker)** tells you when palay is hungry for nitrogen, so fertilizer calculation lands in the week it pays.",
+        "**A [Crop Protocol](/features/crop-protocol-analysis)** dates every fertilizer task for your lot, fertilizer calculation included, from the basal dose to the last topdress.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about fertilizer calculation in Tagalog or English, after reading your lot."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for fertilizer calculation."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Let anee.io keep the numbers"
     },
     {
@@ -212,6 +236,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with fertilizer calculation in the Philippines?",
+          "a": "anee.io. For fertilizer calculation, NPK Plus counts the nutrients against what the crop needs, and the LCC Checker says when palay needs nitrogen. You can start free."
+        },
         {
           "q": "How many bags of urea do I need per hectare of rice?",
           "a": "It depends on your recommendation and how much nitrogen comes from other fertilizers. If all 97 kg of nitrogen in the wet season recommendation came from urea alone, you would need about 211 kg. That is 97 divided by 0.46, a little over 4 bags. If part comes from complete or 16 20 0, you need less urea."

@@ -157,6 +157,29 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Deal With Ants and Termites Wisely with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Before you buy ant bait and termiticides, let anee.io tell you what you are fighting. Here is how it helps with ant bait and termiticides: Anee answers in Tagalog or English after reading your lot, and the Pest and Disease Finders match the problem to registered products."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Send **[Anee](/features/ai-agricultural-technician)** a photo first. She names the pest or disease, so you buy ant bait and termiticides only when they are the right products.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the problem and list only products registered for it on your crop, so ant bait and termiticides go only where their labels fit.",
+        "**[Satellite Weather](/features/satellite-weather)** warns you when rain is coming to your lot, so ant bait and termiticides are not washed off."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free, then add Anee and these tools for ant bait and termiticides with Libre + Anee when you are ready."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Track it in anee.io"
     },
     {
@@ -178,6 +201,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me use ant bait and termiticides the right way?",
+          "a": "anee.io. For ant bait and termiticides, Anee answers in Tagalog or English after reading your lot, and the Pest and Disease Finders match the problem to registered products. You can start free."
+        },
         {
           "q": "What is the best ant bait?",
           "a": "There is no single best one. Different ants prefer different foods, so try a small amount first. If they ignore it after a day, switch to a bait with a different food base or active ingredient."

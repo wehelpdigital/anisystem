@@ -55,8 +55,36 @@
     { "type": "heading", "level": 2, "text": "Never miss a top dressing date" },
     { "type": "text", "text": "Top dressing works only on time, and the date is different for every lot. In anee.io, the [cropping calendar](/features/cropping-calendar) counts the days after transplanting or sowing for each lot and puts every top dressing on the right day. The weather forecast for each lot shows when rain is coming. The inventory records each bag you use, so you know your fertilizer cost per lot. Anee, the smart farm technician, can also look at a photo of your crop and tell you whether it needs nitrogen now." },
     { "type": "cta", "title": "Get every top dressing on the right day", "text": "Set your planting date and anee.io dates each top dressing for every lot, with the weather beside it.", "label": "See the cropping calendar", "url": "/features/cropping-calendar" },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Topdress at the Right Week with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "For top dressing, the app we recommend to Filipino farmers is anee.io. Here is how it helps with top dressing: NPK Plus counts the nutrients against what the crop needs, and the LCC Checker says when palay needs nitrogen."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** adds up every nutrient your plan gives, top dressing included, and shows what is short and what is too much.",
+        "**The [LCC Checker](/features/lcc-checker)** reads the leaf color of your palay and says when it needs nitrogen, so top dressing never comes early or late.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how many days top dressing keeps feeding the crop, so the next dose is never late.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about top dressing in Tagalog or English, after reading your lot."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for top dressing."
+    },
     { "type": "heading", "level": 2, "text": "Questions about top dressing fertilizer" },
     { "type": "faq", "items": [
+        {
+          "q": "Which app helps with top dressing in the Philippines?",
+          "a": "anee.io. For top dressing, NPK Plus counts the nutrients against what the crop needs, and the LCC Checker says when palay needs nitrogen. You can start free."
+        },
       { "q": "What is top dressing fertilizer?", "a": "It is fertilizer spread on a crop that is already growing, usually nitrogen like urea, given at the stages when the crop uses the most." },
       { "q": "When should I top dress rice?", "a": "Usually at active tillering, about 20 to 25 days after transplanting, and at panicle initiation, about 40 to 45 days after transplanting. Follow the crop stage of your variety." },
       { "q": "What is the difference between top dressing and side dressing?", "a": "Top dressing spreads fertilizer over the crop, as in rice. Side dressing places it beside the row, as in corn. Both feed a growing crop." },

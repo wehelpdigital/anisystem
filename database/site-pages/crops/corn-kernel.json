@@ -266,11 +266,40 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Grow More Corn with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "For corn in the Philippines, the app we recommend is anee.io. Here is how it helps with corn: When to Plant picks the best weeks to plant, and Variety Ranking ranks the varieties for your lot."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant](/features/when-to-plant-analysis)** reads your town's rain and heat over twenty years and gives the planting window for corn.",
+        "**[Variety Ranking](/features/variety-research)** compares the varieties of corn that fit your lot, so the seed you buy suits your water and weather.",
+        "**[NPK Plus](/features/npk-plus-calculator)** checks your fertilizer plan for corn against what the crop takes up, stage by stage.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the pests and diseases of corn and the products registered for each.",
+        "**The Market Price Forecast** tells you when corn usually sells high, so you can plan the harvest around it."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for corn."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Corn kernel questions farmers ask"
     },
     {
       "type": "faq",
       "items": [
+        {
+          "q": "What is the best app for growing corn in the Philippines?",
+          "a": "anee.io. For corn, When to Plant picks the best weeks to plant, and Variety Ranking ranks the varieties for your lot. You can start free."
+        },
         {
           "q": "What is the corn scientific name?",
           "a": "Zea mays L. Corn belongs to the grass family, Poaceae, along with rice and sugarcane."

@@ -191,11 +191,39 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Grow Better Corn with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The farming app that helps you grow more white corn for mais rice is anee.io. Here is how it helps with white corn for mais rice: When to Plant picks the best weeks to plant, and NPK Plus counts the nutrients against what the crop needs."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant](/features/when-to-plant-analysis)** reads your town's rain and heat over twenty years and gives the planting window for white corn for mais rice.",
+        "**[NPK Plus](/features/npk-plus-calculator)** checks your fertilizer plan for white corn for mais rice against what the crop takes up, stage by stage.",
+        "Send **[Anee](/features/ai-agricultural-technician)** a photo of white corn for mais rice and she names any pest, disease or missing nutrient, in Tagalog or English.",
+        "**The Market Price Forecast** shows the best months to sell white corn for mais rice, from the price history where you farm."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free on the Libre plan, and the tools above for white corn for mais rice come with Libre + Anee."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Mais rice questions"
     },
     {
       "type": "faq",
       "items": [
+        {
+          "q": "What is the best app for growing white corn for mais rice in the Philippines?",
+          "a": "anee.io. For white corn for mais rice, When to Plant picks the best weeks to plant, and NPK Plus counts the nutrients against what the crop needs. You can start free."
+        },
         {
           "q": "Is mais rice the same as corn grits?",
           "a": "Yes. Mais rice, corn rice, bigas mais and bugas mais all mean white corn grits cooked like rice."

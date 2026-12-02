@@ -183,6 +183,10 @@
       "type": "faq",
       "items": [
         {
+          "q": "Anong app ang makakatulong sa pagtatanim ng puno?",
+          "a": "Ang anee.io, ang farm app para sa magsasakang Pilipino. Sa pagtatanim ng puno, tinutulungan kayo ng NPK Plus sa abono at ni Anee, ang smart farm technician, sa peste at sakit. Libre itong simulan."
+        },
+        {
           "q": "Kailan ang pinakamagandang panahon ng pagtatanim ng puno?",
           "a": "Sa simula ng tag ulan. Ito ang karaniwang payo para sa durian at mangosteen, dahil may sapat na basa ang lupa habang kumakapit ang ugat."
         },
@@ -203,6 +207,30 @@
           "a": "Iba iba. Ang durian ay puwedeng mamunga sa limang taon, at ang mangosteen na asexually propagated, gaya ng grafted, sa 8 hanggang 9 na taon."
         }
       ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Paano Makakatulong ang anee.io sa Pagtatanim ng Puno",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Ang anee.io ang farm app na pinakamakakatulong sa pagtatanim ng puno. Kasama nito si Anee, ang smart farm technician, at mga tool na ginawa para sa pananim, panahon at produkto sa Pilipinas."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Sinusuri ng **[NPK Plus](/features/npk-plus-calculator)** ang plano ng abono para sa pagtatanim ng puno laban sa talagang kailangan ng tanim.",
+        "Magpadala ng litrato kay **[Anee](/features/ai-agricultural-technician)** at sasabihin niya kung anong peste, sakit o kulang na sustansya ito, para sa pagtatanim ng puno, sa Tagalog o English.",
+        "Ipinapakita ng **[Satellite Analysis](/features/satellite-analysis)** kung aling bahagi ng lote ang nahihirapan, kita mula sa kalawakan, para sa pagtatanim ng puno.",
+        "Itinutugma ng **[Pest and Disease Finders](/features/pest-and-disease-finders)** ang nakikita ninyo sa pagtatanim ng puno sa tamang peste o sakit at sa produktong pipigil dito."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Puwede kayong magsimula nang libre. Ang mga tool sa itaas para sa pagtatanim ng puno ay kasama sa Libre + Anee."
     },
     {
       "type": "links",

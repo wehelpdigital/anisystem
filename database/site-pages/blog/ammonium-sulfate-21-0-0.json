@@ -140,6 +140,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Use Ammonium Sulfate Right with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "For ammonium sulfate, the app we recommend to Filipino farmers is anee.io. Here is how it helps with ammonium sulfate: NPK Plus counts the nutrients against what the crop needs, and the LCC Checker says when palay needs nitrogen."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** counts the nitrogen, phosphorus and potassium in your plan, ammonium sulfate included, against what the crop needs at each stage.",
+        "**The [LCC Checker](/features/lcc-checker)** tells you when palay is hungry for nitrogen, so ammonium sulfate lands in the week it pays.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the nutrient that is missing, so you know if ammonium sulfate is the fix.",
+        "Send **[Anee](/features/ai-agricultural-technician)** a photo of your crop and ask about ammonium sulfate: she reads your lot, its soil and the crop stage first."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free on the Libre plan, and the tools above for ammonium sulfate come with Libre + Anee."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Keep your nitrogen plan straight in anee.io"
     },
     {
@@ -161,6 +185,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with ammonium sulfate in the Philippines?",
+          "a": "anee.io. For ammonium sulfate, NPK Plus counts the nutrients against what the crop needs, and the LCC Checker says when palay needs nitrogen. You can start free."
+        },
         {
           "q": "Is ammosul the same as 21 0 0?",
           "a": "Yes. Ammosul is the common name for ammonium sulfate, grade 21 0 0: 21 percent nitrogen and no phosphate or potash, with about 24 percent sulfur."

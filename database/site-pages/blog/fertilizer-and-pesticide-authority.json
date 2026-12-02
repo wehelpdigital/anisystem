@@ -195,6 +195,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Use Only Registered Products with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Before you buy registered fertilizers and pesticides, let anee.io tell you what you are fighting. Here is how it helps with registered fertilizers and pesticides: the Pest and Disease Finders match the problem to registered products, and Anee answers in Tagalog or English after reading your lot."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** show which registered products work on the pest or disease you found, before you spend on registered fertilizers and pesticides.",
+        "**[Anee](/features/ai-agricultural-technician)** names the problem from one photo and says what to do first, in Tagalog or English, so you never spray registered fertilizers and pesticides by guesswork.",
+        "**The Compatibility Checker** says what can be mixed with registered fertilizers and pesticides in one tank, and what cannot.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** counts the days registered fertilizers and pesticides keep protecting the crop, so every gap is covered and none is doubled."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free, then add Anee and these tools for registered fertilizers and pesticides with Libre + Anee when you are ready."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Keep your own records in anee.io"
     },
     {
@@ -216,6 +240,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me use registered fertilizers and pesticides the right way?",
+          "a": "anee.io. For registered fertilizers and pesticides, the Pest and Disease Finders match the problem to registered products, and Anee answers in Tagalog or English after reading your lot. You can start free."
+        },
         {
           "q": "What does FPA stand for?",
           "a": "FPA stands for the Fertilizer and Pesticide Authority, the agency attached to the Department of Agriculture that registers fertilizers and pesticides and licenses the businesses that handle them."

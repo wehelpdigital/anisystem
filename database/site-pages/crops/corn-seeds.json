@@ -163,11 +163,40 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Choose the Right Corn Seed with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The app that helps you choose corn varieties for your own lot is anee.io. Here is how it helps with corn varieties: Variety Ranking ranks the varieties for your lot, and the Variety Finder looks up any registered variety."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Variety Ranking](/features/variety-research)** puts corn varieties in order for your lot, with the reason for each place.",
+        "**The Variety Finder** shows the traits of each of the registered corn varieties, so you can compare them side by side.",
+        "**The Seed Count and Distance Calculator** says how much seed of the corn varieties you chose to buy and how far apart to plant.",
+        "**[When to Plant](/features/when-to-plant-analysis)** gives the best weeks to plant the corn varieties you chose, from twenty years of your town's weather.",
+        "**[Anee](/features/ai-agricultural-technician)** answers your questions about corn varieties in Tagalog or English, and reads your lot before she does."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free on the Libre plan, and the tools above for corn varieties come with Libre + Anee."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Corn seeds FAQ"
     },
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me choose corn varieties?",
+          "a": "anee.io. For corn varieties, Variety Ranking ranks the varieties for your lot, and the Variety Finder looks up any registered variety. You can start free."
+        },
         {
           "q": "How many kilos of corn seeds do I need per hectare?",
           "a": "The usual rate is 22 to 24 kg of hybrid seed or about 20 kg of OPV seed per hectare. Also check the seed bag, because companies set spacing for their own hybrids."

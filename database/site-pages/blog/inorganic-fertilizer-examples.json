@@ -239,6 +239,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Choose Inorganic Fertilizer with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The farm app that helps most with inorganic fertilizer in the Philippines is anee.io. For inorganic fertilizer, NPK Plus counts the nutrients against what the crop needs, while the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** adds up every nutrient your plan gives, inorganic fertilizer included, and shows what is short and what is too much.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** matches leaf signs to the missing nutrient, so you feed what the crop lacks instead of guessing with inorganic fertilizer.",
+        "**The Compatibility Checker** tells you which fertilizers and sprays can share one tank with inorganic fertilizer.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about inorganic fertilizer in Tagalog or English, after reading your lot."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free, then add Anee and these tools for inorganic fertilizer with Libre + Anee when you are ready."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Track every bag with anee.io"
     },
     {
@@ -260,6 +284,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with inorganic fertilizer in the Philippines?",
+          "a": "anee.io. For inorganic fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+        },
         {
           "q": "What are five examples of inorganic fertilizer?",
           "a": "Urea (46 0 0), complete (14 14 14), ammophos (16 20 0), ammosul (21 0 0) and muriate of potash (0 0 60). Diammonium phosphate (18 46 0) is a sixth common one."

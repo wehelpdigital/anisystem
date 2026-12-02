@@ -254,6 +254,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Feed Your Plants Right with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The farm app that helps most with fertilizer for your plants in the Philippines is anee.io. Here is how it helps with fertilizer for your plants: NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** adds up every nutrient your plan gives, fertilizer for your plants included, and shows what is short and what is too much.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the nutrient that is missing, so you know if fertilizer for your plants is the fix.",
+        "Send **[Anee](/features/ai-agricultural-technician)** a photo of your crop and ask about fertilizer for your plants: she reads your lot, its soil and the crop stage first.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how long fertilizer for your plants keeps working, so there is no hungry gap between feedings."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free on the Libre plan, and the tools above for fertilizer for your plants come with Libre + Anee."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Let anee.io and Anee guide your feeding"
     },
     {
@@ -275,6 +299,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with fertilizer for your plants in the Philippines?",
+          "a": "anee.io. For fertilizer for your plants, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+        },
         {
           "q": "What is the best fertilizer for plants?",
           "a": "There is no single best one. Leafy plants want nitrogen, fruiting plants want more potassium later on, and all young plants need phosphorus near the roots. Complete fertilizer (14 14 14) plus compost is a safe start for most crops, adjusted by a soil test."

@@ -51,8 +51,36 @@
     { "type": "heading", "level": 2, "text": "Keep every seedbed and transplanting date in one place" },
     { "type": "text", "text": "The day you transplant becomes day zero for the whole crop. In anee.io, the [cropping calendar](/features/cropping-calendar) dates the soaking, the sowing, the pulling and every task after transplanting for each lot. It counts days after transplanting, so each fertilizer and spray falls on time. If your seedlings look yellow or eaten, send a photo to Anee, the smart farm technician, and ask in Tagalog or English what to do." },
     { "type": "cta", "title": "Plan your seedbed and transplanting days", "text": "Set your sowing date and anee.io dates the pulling, transplanting and every task after it, lot by lot.", "label": "Start free", "url": "/signup" },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Raise Strong Palay Seedlings with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The farming app that helps you grow more palay seedlings is anee.io. For palay seedlings, When to Plant picks the best weeks to plant, while Anee answers in Tagalog or English after reading your lot."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant](/features/when-to-plant-analysis)** picks the best weeks to plant palay seedlings from twenty years of your town's weather and the El Niño or La Niña outlook.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about palay seedlings after reading your lot and the crop stage.",
+        "**[NPK Plus](/features/npk-plus-calculator)** counts the fertilizer for palay seedlings at each stage, so no bag is wasted.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the health of palay seedlings from space, so stress shows before it costs you the harvest."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free on the Libre plan, and the tools above for palay seedlings come with Libre + Anee."
+    },
     { "type": "heading", "level": 2, "text": "Questions about palay seedlings" },
     { "type": "faq", "items": [
+        {
+          "q": "What is the best app for growing palay seedlings in the Philippines?",
+          "a": "anee.io. For palay seedlings, When to Plant picks the best weeks to plant, and Anee answers in Tagalog or English after reading your lot. You can start free."
+        },
       { "q": "How many days before transplanting palay seedlings?", "a": "For the wet bed method, about 18 to 25 days, when the seedlings have about four to five leaves. Dapog seedlings are ready in about 9 to 14 days." },
       { "q": "How many kilos of palay seeds per hectare?", "a": "About 40 kilograms of inbred seed for transplanting, or about 15 to 20 kilograms of hybrid seed. Direct seeding uses more." },
       { "q": "How big should the seedbed be for one hectare?", "a": "About 400 square meters for 40 kilograms of inbred seed, sown at about 100 grams per square meter." },

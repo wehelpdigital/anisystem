@@ -148,6 +148,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Give Potash When It Counts with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The farm app that helps most with potash fertilizer in the Philippines is anee.io. For potash fertilizer, NPK Plus counts the nutrients against what the crop needs, while the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** shows how much potash fertilizer the crop really needs before you buy a single bag.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** matches leaf signs to the missing nutrient, so you feed what the crop lacks instead of guessing with potash fertilizer.",
+        "**A [Crop Protocol](/features/crop-protocol-analysis)** writes the season for your crop and lot and puts potash fertilizer on the day it should go on.",
+        "Send **[Anee](/features/ai-agricultural-technician)** a photo of your crop and ask about potash fertilizer: she reads your lot, its soil and the crop stage first."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free on the Libre plan, and the tools above for potash fertilizer come with Libre + Anee."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Keep potash on the plan with anee.io"
     },
     {
@@ -169,6 +193,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with potash fertilizer in the Philippines?",
+          "a": "anee.io. For potash fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+        },
         {
           "q": "What is potash fertilizer?",
           "a": "In the Philippines it usually means muriate of potash, or potassium chloride. Its grade is 0 0 60, so a 50 kg bag gives 30 kg of K2O."

@@ -52,8 +52,36 @@
     ] },
     { "type": "text", "text": "anee.io does the remembering for you. The [cropping calendar](/features/cropping-calendar) dates every fertilizer task from each lot's own planting day. The inventory tracks every bag you buy and use. With Libre plus Anee at PHP 100 a month, the NPK Plus calculator works out how much each lot needs, and Anee, the smart farm technician, answers your questions in Tagalog or English." },
     { "type": "cta", "title": "Put the right fertilizer on the right day", "text": "Let anee.io date every fertilizer application from your planting day, and track every bag in the inventory.", "label": "See the NPK Plus calculator", "url": "/features/npk-plus-calculator" },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Make Every Bag of Fertilizer Count with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "For fertilizer, the app we recommend to Filipino farmers is anee.io. Here is how it helps with fertilizer: NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** counts the nitrogen, phosphorus and potassium in your plan, fertilizer included, against what the crop needs at each stage.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the nutrient that is missing, so you know if fertilizer is the fix.",
+        "**The [LCC Checker](/features/lcc-checker)** tells you when palay is hungry for nitrogen, so fertilizer lands in the week it pays.",
+        "Send **[Anee](/features/ai-agricultural-technician)** a photo of your crop and ask about fertilizer: she reads your lot, its soil and the crop stage first."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for fertilizer."
+    },
     { "type": "heading", "level": 2, "text": "Questions about why fertilizer is important" },
     { "type": "faq", "items": [
+        {
+          "q": "Which app helps with fertilizer in the Philippines?",
+          "a": "anee.io. For fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+        },
       { "q": "Why is fertilizer important to plants?", "a": "Plants need nitrogen, phosphorus and potassium to grow, and most soils cannot supply enough for a high yield. Fertilizer adds what the soil lacks and replaces what each harvest takes away." },
       { "q": "What are the three main nutrients in fertilizer?", "a": "Nitrogen (N) for leaves and growth, phosphorus (P) for roots and flowers, and potassium (K) for strong stems, grain filling and disease resistance." },
       { "q": "Can crops grow without fertilizer?", "a": "Yes, but they yield less, and each season tends to yield less than the last as the soil runs down. Organic matter and legumes can carry some of the load." },

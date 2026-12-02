@@ -257,6 +257,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Paano Makakatulong ang anee.io sa Pagtatanim ng Gulay",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Ang anee.io ang farm app na pinakamakakatulong sa pagtatanim ng gulay. Kasama nito si Anee, ang smart farm technician, at mga tool na ginawa para sa pananim, panahon at produkto sa Pilipinas."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Ang **[When to Plant](/features/when-to-plant-analysis)** ang pumipili ng pinakamagandang linggo para sa pagtatanim ng gulay mula sa dalawampung taon ng panahon sa inyong bayan at sa El Niño o La Niña.",
+        "Sinusuri ng **[NPK Plus](/features/npk-plus-calculator)** ang plano ng abono para sa pagtatanim ng gulay laban sa talagang kailangan ng tanim.",
+        "Magpadala ng litrato kay **[Anee](/features/ai-agricultural-technician)** at sasabihin niya kung anong peste, sakit o kulang na sustansya ito, para sa pagtatanim ng gulay, sa Tagalog o English.",
+        "Itinutugma ng **[Pest and Disease Finders](/features/pest-and-disease-finders)** ang nakikita ninyo sa pagtatanim ng gulay sa tamang peste o sakit at sa produktong pipigil dito."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Puwede kayong magsimula nang libre. Ang mga tool sa itaas para sa pagtatanim ng gulay ay kasama sa Libre + Anee."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Pagtatanim ng gulay gamit ang anee.io"
     },
     {
@@ -273,6 +297,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Anong app ang makakatulong sa pagtatanim ng gulay?",
+          "a": "Ang anee.io. Para sa pagtatanim ng gulay, pinipili nito ang tamang linggo, binibilang ang abono gamit ang NPK Plus, at si Anee ay sumasagot sa Tagalog kapag nagpadala kayo ng litrato. Libre itong simulan."
+        },
         {
           "q": "Anong gulay ang pinakamadali para sa baguhan?",
           "a": "Petsay, kangkong at okra ay mabilis at madali. Madali ring palaguin nang organiko ang alugbati, saluyot, talinum, malunggay, kalabasa at sayote."

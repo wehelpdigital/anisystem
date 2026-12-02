@@ -244,6 +244,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Use Urea Fertilizer Right with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "For urea fertilizer, the app we recommend to Filipino farmers is anee.io. Here is how it helps with urea fertilizer: NPK Plus counts the nutrients against what the crop needs, and the LCC Checker says when palay needs nitrogen."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** shows how much urea fertilizer the crop really needs before you buy a single bag.",
+        "**The [LCC Checker](/features/lcc-checker)** reads the leaf color of your palay and says when it needs nitrogen, so urea fertilizer never comes early or late.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how long urea fertilizer keeps working, so there is no hungry gap between feedings.",
+        "Send **[Anee](/features/ai-agricultural-technician)** a photo of your crop and ask about urea fertilizer: she reads your lot, its soil and the crop stage first."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free, then add Anee and these tools for urea fertilizer with Libre + Anee when you are ready."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Plan every urea fertilizer dose in anee.io"
     },
     {
@@ -265,6 +289,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with urea fertilizer in the Philippines?",
+          "a": "anee.io. For urea fertilizer, NPK Plus counts the nutrients against what the crop needs, and the LCC Checker says when palay needs nitrogen. You can start free."
+        },
         {
           "q": "What is the difference between urea and 46 0 0?",
           "a": "There is none. Urea is the fertilizer and 46 0 0 is its grade. That means 46 percent nitrogen, no phosphate and no potash."

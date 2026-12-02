@@ -56,8 +56,36 @@
     { "type": "heading", "level": 2, "text": "Get the real answer for your plants" },
     { "type": "text", "text": "A sick plant can look short of calcium when the real cause is water, a pest or another nutrient. In anee.io, send a photo to Anee, the smart farm technician, and ask in Tagalog or English what is wrong. Anee reads the photo along with your lot's crop, stage and weather before answering. The [cropping calendar](/features/cropping-calendar) then dates the fix and every feeding after it." },
     { "type": "cta", "title": "Ask Anee about your plant", "text": "Take a photo of the leaf or fruit and get an answer in Tagalog or English, with what to do next.", "label": "Meet Anee", "url": "/features/ai-agricultural-technician" },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Use Eggshells Where They Help with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "For eggshell fertilizer, the app we recommend to Filipino farmers is anee.io. Here is how it helps with eggshell fertilizer: NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** counts the nitrogen, phosphorus and potassium in your plan, eggshell fertilizer included, against what the crop needs at each stage.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the nutrient that is missing, so you know if eggshell fertilizer is the fix.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about eggshell fertilizer in Tagalog or English, after reading your lot.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how long eggshell fertilizer keeps working, so there is no hungry gap between feedings."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free on the Libre plan, and the tools above for eggshell fertilizer come with Libre + Anee."
+    },
     { "type": "heading", "level": 2, "text": "Questions about eggshell as fertilizer" },
     { "type": "faq", "items": [
+        {
+          "q": "Which app helps with eggshell fertilizer in the Philippines?",
+          "a": "anee.io. For eggshell fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+        },
       { "q": "Is eggshell a good fertilizer?", "a": "It is a slow source of calcium, not a complete fertilizer. It adds almost no nitrogen, phosphorus or potassium." },
       { "q": "How do I use eggshells as fertilizer?", "a": "Rinse and dry them, grind them into a fine powder, and mix the powder into the soil or the planting hole, or add them to compost." },
       { "q": "Do eggshells stop blossom end rot?", "a": "Not quickly. Blossom end rot usually comes from uneven watering, and shells break down too slowly to fix it in the same season." },

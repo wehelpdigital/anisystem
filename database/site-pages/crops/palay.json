@@ -257,11 +257,40 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Grow More Palay with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The farming app that helps you grow more palay is anee.io. For palay, When to Plant picks the best weeks to plant, while Variety Ranking ranks the varieties for your lot."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant](/features/when-to-plant-analysis)** picks the best weeks to plant palay from twenty years of your town's weather and the El Niño or La Niña outlook.",
+        "**[Variety Ranking](/features/variety-research)** ranks the varieties of palay for your lot by yield, pests and weather before you buy seed.",
+        "**[NPK Plus](/features/npk-plus-calculator)** counts the fertilizer for palay at each stage, so no bag is wasted.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about palay after reading your lot and the crop stage.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the health of palay from space, so stress shows before it costs you the harvest."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free, then add Anee and these tools for palay with Libre + Anee when you are ready."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Palay questions farmers ask"
     },
     {
       "type": "faq",
       "items": [
+        {
+          "q": "What is the best app for growing palay in the Philippines?",
+          "a": "anee.io. For palay, When to Plant picks the best weeks to plant, and Variety Ranking ranks the varieties for your lot. You can start free."
+        },
         {
           "q": "What is palay in English?",
           "a": "Palay in English is paddy, rough rice or unhusked rice. Bigas is milled rice and kanin is cooked rice."

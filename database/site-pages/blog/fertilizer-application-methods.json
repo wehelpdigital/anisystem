@@ -253,6 +253,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Apply Fertilizer at the Right Time with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "anee.io is the farming app that turns each fertilizer application into a plan for your own lot. For each fertilizer application, NPK Plus counts the nutrients against what the crop needs, while a Crop Protocol dates every dose for your lot."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** shows how much each fertilizer application the crop really needs before you buy a single bag.",
+        "**A [Crop Protocol](/features/crop-protocol-analysis)** writes the season for your crop and lot and puts each fertilizer application on the day it should go on.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how long each fertilizer application keeps working, so there is no hungry gap between feedings.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about each fertilizer application in Tagalog or English, after reading your lot."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free on the Libre plan, and the tools above for each fertilizer application come with Libre + Anee."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Schedule every fertilizer application with anee.io"
     },
     {
@@ -274,6 +298,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with each fertilizer application in the Philippines?",
+          "a": "anee.io. For each fertilizer application, NPK Plus counts the nutrients against what the crop needs, and a Crop Protocol dates every dose for your lot. You can start free."
+        },
         {
           "q": "What is the best method of fertilizer application for rice?",
           "a": "Most palay gets its phosphorus and potash early, worked in or broadcast, and its nitrogen as split top dressings with the paddy water held in. Urea deep placement is another option for transplanted rice. The best choice depends on your labor, tools and water control."

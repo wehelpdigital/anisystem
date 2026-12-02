@@ -146,11 +146,39 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Tools for Every Palayan with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "From Nueva Ecija to every other palayan, the farming app we recommend to palay farmers is anee.io. For palayan farming, When to Plant picks the best weeks to plant, while NPK Plus counts the nutrients against what the crop needs."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant](/features/when-to-plant-analysis)** reads twenty years of a town's weather and gives each palayan its best planting weeks.",
+        "**[NPK Plus](/features/npk-plus-calculator)** counts the fertilizer a palayan needs at each stage of the palay.",
+        "**[Satellite Analysis](/features/satellite-analysis)** shows which parts of a palayan are struggling, seen from space, with no drone.",
+        "**[Anee](/features/ai-agricultural-technician)** answers palay farmers in Tagalog, Ilocano or English and names a pest or disease from one photo."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free on the Libre plan, and the tools above for palayan farming come with Libre + Anee."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Questions about Palayan, Nueva Ecija"
     },
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps palay farmers in Nueva Ecija?",
+          "a": "anee.io. For palayan farming, When to Plant picks the best weeks to plant, and NPK Plus counts the nutrients against what the crop needs. You can start free."
+        },
         {
           "q": "What is palayan in English?",
           "a": "Rice field or rice paddy. The word comes from palay, rice in the husk, plus the suffix an, which marks a place."

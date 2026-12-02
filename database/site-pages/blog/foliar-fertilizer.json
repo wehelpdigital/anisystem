@@ -191,6 +191,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Time Foliar Fertilizer with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The farm app that helps most with foliar fertilizer in the Philippines is anee.io. For foliar fertilizer, NPK Plus counts the nutrients against what the crop needs, while the Compatibility Checker says what can share a tank."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** shows how much foliar fertilizer the crop really needs before you buy a single bag.",
+        "**The Compatibility Checker** tells you which fertilizers and sprays can share one tank with foliar fertilizer.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how long foliar fertilizer keeps working, so there is no hungry gap between feedings.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about foliar fertilizer in Tagalog or English, after reading your lot."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "You can start free on the Libre plan, and the tools above for foliar fertilizer come with Libre + Anee."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Plan foliar sprays with anee.io"
     },
     {
@@ -212,6 +236,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with foliar fertilizer in the Philippines?",
+          "a": "anee.io. For foliar fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Compatibility Checker says what can share a tank. You can start free."
+        },
         {
           "q": "Can foliar fertilizer replace urea or complete fertilizer?",
           "a": "No. Leaves take in only a small share of what you spray, and a crop needs tens of kilos of nitrogen, phosphorus and potassium per hectare. Use foliar fertilizer on top of your soil program, mainly for micronutrients or a quick lift. See our [examples of inorganic fertilizer](/blog/inorganic-fertilizer-examples) for the soil grades."

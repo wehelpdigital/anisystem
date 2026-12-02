@@ -133,6 +133,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Feed Vegetables Right with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The farm app that helps most with fertilizer for vegetables in the Philippines is anee.io. For fertilizer for vegetables, NPK Plus counts the nutrients against what the crop needs, while the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus](/features/npk-plus-calculator)** adds up every nutrient your plan gives, fertilizer for vegetables included, and shows what is short and what is too much.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** matches leaf signs to the missing nutrient, so you feed what the crop lacks instead of guessing with fertilizer for vegetables.",
+        "**The Compatibility Checker** says if fertilizer for vegetables can go in the same tank as your foliar feed or spray.",
+        "Send **[Anee](/features/ai-agricultural-technician)** a photo of your crop and ask about fertilizer for vegetables: she reads your lot, its soil and the crop stage first."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free, then add Anee and these tools for fertilizer for vegetables with Libre + Anee when you are ready."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How does anee.io keep a long feeding schedule?"
     },
     {
@@ -154,6 +178,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with fertilizer for vegetables in the Philippines?",
+          "a": "anee.io. For fertilizer for vegetables, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+        },
         {
           "q": "How often should I fertilize eggplant?",
           "a": "On plots without mulch, side dress at 3, 6, 9, 12 and 15 weeks after transplanting. Alternate urea, muriate of potash and, at the last round, 14 14 14."
