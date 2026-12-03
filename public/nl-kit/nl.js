@@ -1499,27 +1499,41 @@
 
     /* ====================================================== the nurture funnel */
     /* 2026-12-03, the owner: "all new subscribers will undergo a general nurture
-       funnel which will be edited and updated in the mother app ... graphics
-       showing how many per email step and who are the users who got the email,
-       open rate". One view: the switch, the numbers, thirty days of sends, how
-       far people get, every step with its own counts, the people and what
-       happened to each. Steps are emails of the library; a new one is made in
-       the same builder. */
+       funnel ... graphics showing how many per email step and who are the users
+       who got the email, open rate", then "like keap or infusion where you can
+       create drag drop with arrows and connect them". The view: the switch and
+       the numbers on top, then the flow builder (blocks dragged from the bar,
+       arrows drawn from a block's dot to another block, a panel for the block
+       you tap, saved as a draft as you go, live only when published), then the
+       thirty days, how far people get, the live feed and the people. */
 
-    const F = { data: null, q: '', show: 'all', open: {}, people: { q: '', status: '', page: 1 }, timer: null, seq: 0 };
+    Object.assign(I, {
+        split: '<circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="12" r="2.2"/><path d="M8 6.5c4 1 3 5.5 7.8 5.5M8 17.5c4-1 3-5.5 7.8-5.5"/>',
+        flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+        stop: '<circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1"/>',
+        play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/>',
+        zin: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8 11h6M11 8v6"/>',
+        zout: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8 11h6"/>',
+        fit: '<path d="M4 9V5a1 1 0 011-1h4M15 4h4a1 1 0 011 1v4M20 15v4a1 1 0 01-1 1h-4M9 20H5a1 1 0 01-1-1v-4"/>',
+        expand: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+        shrink: '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
+        undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/>',
+        redo: '<path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/>',
+        tree: '<rect x="3" y="9" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 12h3M12 6v12M12 6h3M12 18h3"/>',
+        dup: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2h3"/>',
+        warn: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/>',
+    });
+
+    const F = { data: null, open: {}, people: { q: '', status: '', page: 1 }, timer: null, seq: 0 };
     const nf = (n) => (n == null ? '–' : Number(n).toLocaleString('en-US'));
     const pct = (a, b) => (b ? Math.round((1000 * a) / b) / 10 : null);
     const pctWords = (v) => (v == null ? '–' : (v % 1 === 0 ? v.toFixed(0) : v.toFixed(1)) + '%');
-    const STAGE_OF = [
-        [0, 6, 'Week 1', 'days 0 to 6'], [7, 29, 'Weeks 2 to 4', 'days 7 to 29'], [30, 59, 'Month 2', 'days 30 to 59'],
-        [60, 89, 'Month 3', 'days 60 to 89'], [90, 179, 'Months 4 to 6', 'days 90 to 179'], [180, 269, 'Months 7 to 9', 'days 180 to 269'],
-        [270, 99999, 'Months 10 and after', 'day 270 on'],
-    ];
     const P_STATUS = { active: ['is-ok', 'In the funnel'], done: ['is-gold', 'Finished'], unsubscribed: ['is-bad', 'Unsubscribed'], stopped: ['is-bad', 'Stopped'] };
+    const WHO_WORDS = { everyone: 'Everyone who subscribes', members: 'Members only', leads: 'Visitors without an account' };
+    const PLAN_WORDS = { nonusers: 'Not a member', free: 'Libre', libreplus: 'Libre + Anee', solo: 'Solo Farmer', owner: 'Farm Owner' };
     function ago(s) {
         if (!s) return '';
-        const t = new Date(String(s).replace(' ', 'T') + '+08:00').getTime();
-        const d = Math.round((Date.now() - t) / 1000);
+        const d = Math.round((Date.now() - new Date(String(s).replace(' ', 'T') + '+08:00').getTime()) / 1000);
         if (d < 60) return 'just now';
         if (d < 3600) return Math.round(d / 60) + 'm ago';
         if (d < 86400) return Math.round(d / 3600) + 'h ago';
@@ -1527,8 +1541,7 @@
     }
     function until(s) {
         if (!s) return '';
-        const t = new Date(String(s).replace(' ', 'T') + '+08:00').getTime();
-        const d = Math.round((t - Date.now()) / 1000);
+        const d = Math.round((new Date(String(s).replace(' ', 'T') + '+08:00').getTime() - Date.now()) / 1000);
         if (d <= 60) return 'due now';
         if (d < 3600) return 'in ' + Math.round(d / 60) + 'm';
         if (d < 86400) return 'in ' + Math.round(d / 3600) + 'h';
@@ -1540,17 +1553,22 @@
         const box = $('[data-funnel]');
         if (!box) return;
         const my = ++F.seq;
-        if (!quiet && !F.data) box.innerHTML = '<div class="nlk-skel" style="height:150px"></div><div class="nlf-row"><div class="nlk-skel" style="height:260px"></div><div class="nlk-skel" style="height:260px"></div></div><div class="nlk-skel" style="height:420px"></div>';
+        if (!quiet && !F.data) box.innerHTML = '<div class="nlk-skel" style="height:150px"></div><div class="nlk-skel" style="height:560px"></div>';
         try {
             const r = await call('funnel');
             if (my !== F.seq) return;
+            const first = !F.data || !box.querySelector('[data-fb]');
             F.data = r.data;
-            paintFunnel(!quiet);
+            if (first || !quiet) paintFunnel(!quiet || first);
+            else refreshFunnel();
         } catch (e) {
-            if (my === F.seq) box.innerHTML = '<div class="nlk-errline" style="margin:12px 0">' + h(e.message) + '</div>';
+            if (my === F.seq && !F.data) box.innerHTML = '<div class="nlk-errline" style="margin:12px 0">' + h(e.message) + '</div>';
         }
         clearTimeout(F.timer);
-        F.timer = setTimeout(() => { if (S.mode === 'funnel' && document.visibilityState === 'visible' && !openLayers) loadFunnel(true); else F.timer = setTimeout(() => loadFunnel(true), 60000); }, 60000);
+        F.timer = setTimeout(function tick() {
+            if (S.mode === 'funnel' && document.visibilityState === 'visible' && !openLayers && !FB.busy()) loadFunnel(true);
+            else F.timer = setTimeout(tick, 30000);
+        }, 60000);
     }
 
     function spark(series, key, color) {
@@ -1559,117 +1577,110 @@
         const pts = v.map((y, i) => (i * (100 / Math.max(1, v.length - 1))).toFixed(2) + ',' + (30 - (y / max) * 26 - 2).toFixed(2)).join(' ');
         return '<svg class="nlf-spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,30 ' + pts + ' 100,30" fill="' + color + '" fill-opacity=".14" stroke="none"/><polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>';
     }
+    const ring = (v, color) => '<span class="nlf-ring" style="--deg:' + Math.max(0, Math.min(100, v || 0)) * 3.6 + 'deg;--c:' + color + '"><i></i></span>';
 
-    function ring(v, color) {
-        const deg = Math.max(0, Math.min(100, v || 0)) * 3.6;
-        return '<span class="nlf-ring" style="--deg:' + deg + 'deg;--c:' + color + '"><i></i></span>';
+    function heroHtml() {
+        const d = F.data, st = d.settings, on = st.enabled, fl = d.flow;
+        const emails = fl.draft.nodes.reduce((a, n) => a + (n.type === 'email' ? 1 : n.type === 'sequence' ? n.items.filter((i) => i.active).length : 0), 0);
+        return '<section class="nlf-hero ' + (on ? 'is-on' : 'is-off') + '">' +
+            '  <div class="nlf-hero-l"><span class="nlf-state"><i></i>' + (on ? 'The funnel is sending' : 'The funnel is off') + '</span>' +
+            '    <h2>Every new subscriber walks your flow, on their own clock.</h2>' +
+            '    <p>They enter at Start the moment they join and follow the arrows: emails, sequences, waits, and branches on what they open, click or buy. One email a day at most, never at night, each ending with the newest <b>Latest in Agriculture</b> story linked into the app.' + (on ? '' : ' Switch it on to start; nothing goes until then.') + (st.startedAt ? ' Counting new subscribers since ' + h(dayWords(st.startedAt, true)) + '.' : '') + '</p>' +
+            '    <div class="nlf-hero-tags"><span>' + ic('mail') + nf(emails) + ' emails in the flow</span><span>' + ic('people') + h(WHO_WORDS[st.who] || '') + '</span><span>' + ic('clock') + 'Sends from ' + h(timeWords(st.sendTime)) + '</span><span>' + ic('news') + (st.newsEmails ? 'News is also emailed' : 'News rides in each email') + '</span></div></div>' +
+            '  <div class="nlf-hero-r"><button type="button" class="nlf-power' + (on ? ' is-on' : '') + '" data-fpower title="Switch the funnel on or off"><span class="nlf-power-knob"></span><b>' + (on ? 'ON' : 'OFF') + '</b></button>' +
+            '    <div class="nlf-hero-acts"><button type="button" class="nlk-btn is-sm" data-fset>' + ic('gear') + '<span>Funnel settings</span></button>' +
+            (d.outside ? '<button type="button" class="nlk-btn is-sm" data-fexisting title="People already on the lists are not in the funnel">' + ic('plus') + '<span>Add the ' + nf(d.outside) + ' already subscribed</span></button>' : '') +
+            (on ? '<button type="button" class="nlk-btn is-sm is-ghost" data-frun title="Move whoever is due now, instead of waiting for the next ten minute pass">' + ic('bolt') + '<span>Send what is due</span></button>' : '') + '</div></div></section>';
+    }
+
+    function kpisHtml(animate) {
+        const k = F.data.kpi, series = F.data.series || [];
+        return [
+            ['people', 'In the funnel now', nf(k.active), (k.dueToday ? nf(k.dueToday) + ' due today' : 'Nobody due today'), spark(series, 'joined', '#5b8def')],
+            ['send', 'Emails sent', nf(k.sent), (k.failed ? nf(k.failed) + ' failed' : 'None failed'), spark(series, 'sent', '#87B84C')],
+            ['eye', 'Open rate', pctWords(k.openRate), nf(k.opened) + ' opened', ring(k.openRate, '#3d6b22')],
+            ['link', 'Click rate', pctWords(k.clickRate), nf(k.clicked) + ' clicked', ring(k.clickRate, '#E8BE1C')],
+            ['close', 'Unsubscribed', nf(k.unsubscribed), pctWords(k.unsubRate) + ' of sends', ring(k.unsubRate, '#b42318')],
+            ['shield', 'Finished the flow', nf(k.done), nf(k.enrolled) + ' ever in', ring(pct(k.done, k.enrolled), '#2B3A1C')],
+        ].map((x, i) => '<div class="nlf-kpi' + (animate ? ' nlk-rise' : '') + '" style="animation-delay:' + i * 40 + 'ms"><div class="nlf-kpi-top"><span class="nlf-kpi-ic">' + ic(x[0]) + '</span><span class="nlf-kpi-label">' + h(x[1]) + '</span></div><div class="nlf-kpi-mid"><b class="nlf-count" data-count="' + h(String(x[2]).replace(/[^0-9.]/g, '')) + '" data-suffix="' + (String(x[2]).includes('%') ? '%' : '') + '">' + h(x[2]) + '</b>' + x[4] + '</div><small>' + h(x[3]) + '</small></div>').join('');
     }
 
     function paintFunnel(animate) {
-        const d = F.data;
-        const k = d.kpi;
-        const st = d.settings;
-        const series = d.series || [];
         const box = $('[data-funnel]');
-        const on = st.enabled;
-        const stepsOn = d.steps.filter((s) => s.active && !s.missing).length;
-        const lastDay = d.steps.reduce((m, s) => Math.max(m, s.day), 0);
-
-        const kpis = [
-            ['people', 'In the funnel now', nf(k.active), (k.dueToday ? nf(k.dueToday) + ' due today' : 'Nobody due today'), spark(series, 'joined', '#5b8def'), 'joined'],
-            ['send', 'Emails sent', nf(k.sent), (k.failed ? nf(k.failed) + ' failed' : 'None failed'), spark(series, 'sent', '#87B84C'), ''],
-            ['eye', 'Open rate', pctWords(k.openRate), nf(k.opened) + ' opened', ring(k.openRate, '#3d6b22'), ''],
-            ['link', 'Click rate', pctWords(k.clickRate), nf(k.clicked) + ' clicked', ring(k.clickRate, '#E8BE1C'), ''],
-            ['close', 'Unsubscribed', nf(k.unsubscribed), pctWords(k.unsubRate) + ' of sends', ring(k.unsubRate, '#b42318'), ''],
-            ['shield', 'Finished every step', nf(k.done), nf(k.enrolled) + ' ever in', ring(pct(k.done, k.enrolled), '#2B3A1C'), ''],
-        ].map((x, i) => '<div class="nlf-kpi nlk-rise" style="animation-delay:' + i * 40 + 'ms"><div class="nlf-kpi-top"><span class="nlf-kpi-ic">' + ic(x[0]) + '</span><span class="nlf-kpi-label">' + h(x[1]) + '</span></div><div class="nlf-kpi-mid"><b class="nlf-count" data-count="' + h(String(x[2]).replace(/[^0-9.]/g, '')) + '" data-suffix="' + (String(x[2]).includes('%') ? '%' : '') + '">' + h(x[2]) + '</b>' + x[4] + '</div><small>' + h(x[3]) + '</small></div>').join('');
-
-        box.innerHTML =
-            '<section class="nlf-hero ' + (on ? 'is-on' : 'is-off') + '">' +
-            '  <div class="nlf-hero-l">' +
-            '    <span class="nlf-state"><i></i>' + (on ? 'The funnel is sending' : 'The funnel is off') + '</span>' +
-            '    <h2>Every new subscriber walks the same ' + nf(stepsOn) + ' steps, on their own clock.</h2>' +
-            '    <p>Day 0 the moment they join, then each step on its day at ' + h(timeWords(st.sendTime)) + ', one email a day at most, never at night. Every email ends with the newest <b>Latest in Agriculture</b> story, linked into the app.' + (on ? '' : ' Switch it on to start; nothing goes until then.') + (st.startedAt ? ' Counting new subscribers since ' + h(dayWords(st.startedAt, true)) + '.' : '') + '</p>' +
-            '    <div class="nlf-hero-tags"><span>' + ic('cal') + 'Day 0 to day ' + nf(lastDay) + '</span><span>' + ic('people') + ({ everyone: 'Everyone who subscribes', members: 'Members only', leads: 'Visitors without an account' })[st.who] + '</span><span>' + ic('news') + 'News is ' + (st.newsEmails ? 'also emailed' : 'not emailed, it rides in each email') + '</span></div>' +
-            '  </div>' +
-            '  <div class="nlf-hero-r">' +
-            '    <button type="button" class="nlf-power' + (on ? ' is-on' : '') + '" data-fpower title="Switch the funnel on or off"><span class="nlf-power-knob"></span><b>' + (on ? 'ON' : 'OFF') + '</b></button>' +
-            '    <div class="nlf-hero-acts"><button type="button" class="nlk-btn is-sm" data-fset>' + ic('gear') + '<span>Funnel settings</span></button>' +
-            (d.outside ? '<button type="button" class="nlk-btn is-sm" data-fexisting title="People already on the lists are not in the funnel">' + ic('plus') + '<span>Add the ' + nf(d.outside) + ' already subscribed</span></button>' : '') +
-            (on ? '<button type="button" class="nlk-btn is-sm is-ghost" data-frun title="Send whatever is due now, instead of waiting for the next ten minute pass">' + ic('bolt') + '<span>Send what is due</span></button>' : '') + '</div>' +
-            '  </div>' +
-            '</section>' +
-            '<div class="nlf-kpis">' + kpis + '</div>' +
+        box.innerHTML = heroHtml() +
+            '<div class="nlf-kpis" data-fkpis>' + kpisHtml(animate) + '</div>' +
+            '<section class="nlf-card nlfb-card"><div class="nlf-card-head"><div><b>The flow</b><small>Drag blocks from the bar onto the board, then draw an arrow from a block\'s dot to the block that comes next. Tap a block to set it up and see who is there. Changes save as a draft and go live when you publish.</small></div></div><div class="nlfb" data-fb></div></section>' +
             '<div class="nlf-row">' +
             '  <section class="nlf-card"><div class="nlf-card-head"><div><b>The last 30 days</b><small>Every day\'s emails, how many were opened and clicked, and the new people</small></div><div class="nlf-legend"><span><i style="background:#cfe3b4"></i>Sent</span><span><i style="background:#3d6b22"></i>Opened</span><span><i style="background:#E8BE1C;border-radius:50%"></i>Clicked</span><span><i style="background:#5b8def;height:3px"></i>Joined</span></div></div><div class="nlf-chart" data-fchart></div></section>' +
             '  <section class="nlf-card"><div class="nlf-card-head"><div><b>How far people get</b><small>Out of everyone who ever walked in</small></div></div><div class="nlf-stages" data-fstages></div></section>' +
             '</div>' +
             '<div class="nlf-row nlf-row-wide">' +
-            '  <section class="nlf-card nlf-steps-card"><div class="nlf-card-head"><div><b>The steps</b><small>' + nf(d.steps.length) + ' emails, ' + nf(stepsOn) + ' switched on. Tap one for who got it, its preview and its settings.</small></div>' +
-            '    <div class="nlf-steps-acts"><label class="nlk-search">' + ic('search') + '<input type="search" placeholder="Find a step" data-fq value="' + h(F.q) + '"></label>' +
-            '    <div class="nlk-seg" data-fshow><button type="button" data-v="all"' + (F.show === 'all' ? ' class="is-on"' : '') + '>All</button><button type="button" data-v="sent"' + (F.show === 'sent' ? ' class="is-on"' : '') + '>Sent</button><button type="button" data-v="off"' + (F.show === 'off' ? ' class="is-on"' : '') + '>Off</button></div>' +
-            '    <button type="button" class="nlk-btn is-gold is-sm" data-fadd>' + ic('plus') + '<span>Add a step</span></button></div></div>' +
-            '    <div class="nlf-steps" data-fsteps></div></section>' +
+            '  <section class="nlf-card"><div class="nlf-card-head"><div><b>The people</b><small>Everyone in the funnel, where they stand, and what they did</small></div>' +
+            '    <div class="nlf-steps-acts"><label class="nlk-search">' + ic('search') + '<input type="search" placeholder="Find a person" data-fpq value="' + h(F.people.q) + '"></label>' +
+            '    <div class="nlk-seg" data-fps>' + [['', 'All'], ['active', 'In'], ['done', 'Finished'], ['unsubscribed', 'Left'], ['stopped', 'Stopped']].map((x) => '<button type="button" data-v="' + x[0] + '"' + (F.people.status === x[0] ? ' class="is-on"' : '') + '>' + x[1] + '</button>').join('') + '</div></div></div>' +
+            '    <div data-fpeople><div class="nlk-skel"></div></div></section>' +
             '  <aside class="nlf-side">' +
-            '    <section class="nlf-card"><div class="nlf-card-head"><div><b>Live</b><small>What just happened</small></div><span class="nlf-live"><i></i>Updates every minute</span></div><div class="nlf-feed" data-ffeed></div></section>' +
-            '    <section class="nlf-card nlf-newscard"><div class="nlf-card-head"><div><b>The news card</b><small>At the bottom of every email, the newest roundup at send time</small></div></div><div data-fnews></div></section>' +
-            '  </aside>' +
-            '</div>' +
-            '<section class="nlf-card" data-fpeople-card><div class="nlf-card-head"><div><b>The people</b><small>Everyone in the funnel, where they are, and what they did</small></div>' +
-            '  <div class="nlf-steps-acts"><label class="nlk-search">' + ic('search') + '<input type="search" placeholder="Find a person" data-fpq value="' + h(F.people.q) + '"></label>' +
-            '  <div class="nlk-seg" data-fps>' + [['', 'All'], ['active', 'In'], ['done', 'Finished'], ['unsubscribed', 'Left'], ['stopped', 'Stopped']].map((x) => '<button type="button" data-v="' + x[0] + '"' + (F.people.status === x[0] ? ' class="is-on"' : '') + '>' + x[1] + '</button>').join('') + '</div></div></div>' +
-            '  <div data-fpeople><div class="nlk-skel"></div></div></section>';
+            '    <section class="nlf-card"><div class="nlf-card-head"><div><b>Live</b><small>What just happened</small></div><span class="nlf-live"><i></i>Every minute</span></div><div class="nlf-feed" data-ffeed></div></section>' +
+            '    <section class="nlf-card"><div class="nlf-card-head"><div><b>The news card</b><small>At the bottom of every email, the newest roundup at send time</small></div></div><div data-fnews></div></section>' +
+            '  </aside></div>';
 
-        paintChart(series, animate);
-        paintStages(d.stages, animate);
-        paintSteps(animate);
-        paintFeed(d.activity || []);
-        paintNews(d.news);
+        mountFlow($('[data-fb]', box), F.data.flow, animate);
+        paintChart(F.data.series || [], animate);
+        paintStages(F.data.stages, animate);
+        paintFeed(F.data.activity || []);
+        paintNews(F.data.news);
         loadPeople();
-        if (animate) countUp(box);
+        if (animate) countUp($('[data-fkpis]', box));
+        wireHero(box);
+        $('[data-fpq]', box).addEventListener('input', debounce((e) => { F.people.q = e.target.value.trim(); F.people.page = 1; loadPeople(); }, 300));
+        $$('[data-fps] button', box).forEach((b) => b.addEventListener('click', () => { F.people.status = b.dataset.v; F.people.page = 1; $$('[data-fps] button', box).forEach((x) => x.classList.toggle('is-on', x === b)); loadPeople(); }));
+    }
 
+    /** The minute's refresh: numbers, charts, feed and the counts on the blocks; the board and its panel stay as they are. */
+    function refreshFunnel() {
+        const box = $('[data-funnel]');
+        const hero = $('.nlf-hero', box);
+        if (hero) { hero.outerHTML = heroHtml(); wireHero(box); }
+        $('[data-fkpis]', box).innerHTML = kpisHtml(false);
+        paintChart(F.data.series || [], false);
+        paintStages(F.data.stages, false);
+        paintFeed(F.data.activity || []);
+        FB.stats = F.data.flow.stats || FB.stats;
+        if (!FB.busy()) FB.renderAll(false);
+        if (!$('[data-fpq]', box).matches(':focus')) loadPeople();
+    }
+
+    function wireHero(box) {
         $('[data-fpower]', box).addEventListener('click', (e) => togglePower(e.currentTarget));
         $('[data-fset]', box).addEventListener('click', openFunnelSettings);
         const ex = $('[data-fexisting]', box);
         if (ex) ex.addEventListener('click', (e) => enrollExisting(e.currentTarget));
         const run = $('[data-frun]', box);
-        if (run) run.addEventListener('click', (e) => busy(e.currentTarget, async () => { const r = await call('funnel/run', { body: {} }); toast(r.message + ' ' + (r.data.run.sent || 0) + ' sent.'); F.data = r.data.dashboard; paintFunnel(false); }));
-        $('[data-fq]', box).addEventListener('input', debounce((e) => { F.q = e.target.value.trim().toLowerCase(); paintSteps(false); }, 200));
-        $$('[data-fshow] button', box).forEach((b) => b.addEventListener('click', () => { F.show = b.dataset.v; $$('[data-fshow] button', box).forEach((x) => x.classList.toggle('is-on', x === b)); paintSteps(false); }));
-        $('[data-fadd]', box).addEventListener('click', () => openStepPicker(null));
-        $('[data-fpq]', box).addEventListener('input', debounce((e) => { F.people.q = e.target.value.trim(); F.people.page = 1; loadPeople(); }, 300));
-        $$('[data-fps] button', box).forEach((b) => b.addEventListener('click', () => { F.people.status = b.dataset.v; F.people.page = 1; $$('[data-fps] button', box).forEach((x) => x.classList.toggle('is-on', x === b)); loadPeople(); }));
+        if (run) run.addEventListener('click', (e) => busy(e.currentTarget, async () => { const r = await call('funnel/run', { body: {} }); toast(r.message + ' ' + (r.data.run.sent || 0) + ' sent.'); F.data = r.data.dashboard; refreshFunnel(); }));
     }
 
     function countUp(box) {
         $$('.nlf-count', box).forEach((b) => {
             const end = parseFloat(b.dataset.count);
             if (!isFinite(end) || end <= 0) return;
-            const suf = b.dataset.suffix || '';
-            const dec = String(b.dataset.count).includes('.') ? 1 : 0;
-            const t0 = performance.now();
-            const step = (now) => {
-                const p = Math.min(1, (now - t0) / 900);
-                const v = end * (1 - Math.pow(1 - p, 3));
-                b.textContent = (dec ? v.toFixed(1) : Math.round(v).toLocaleString('en-US')) + suf;
-                if (p < 1) requestAnimationFrame(step);
-            };
+            const suf = b.dataset.suffix || '', dec = String(b.dataset.count).includes('.') ? 1 : 0, t0 = performance.now();
+            const step = (now) => { const p = Math.min(1, (now - t0) / 900), v = end * (1 - Math.pow(1 - p, 3)); b.textContent = (dec ? v.toFixed(1) : Math.round(v).toLocaleString('en-US')) + suf; if (p < 1) requestAnimationFrame(step); };
             requestAnimationFrame(step);
         });
     }
 
     function paintChart(series, animate) {
         const box = $('[data-fchart]');
+        if (!box) return;
         const max = Math.max(1, ...series.map((x) => Math.max(x.sent, x.opened, x.joined)));
         const any = series.some((x) => x.sent || x.joined);
         const cols = series.map((x, i) => {
-            const hs = (x.sent / max) * 100, ho = (Math.min(x.opened, x.sent || x.opened) / max) * 100, hj = (x.joined / max) * 100;
             const d = parseDay(x.date);
             const lab = d && (i % 5 === 0 || i === series.length - 1) ? MONTHS[d.getMonth()] + ' ' + d.getDate() : '';
             return '<div class="nlf-col" data-tip="' + h(dayWords(x.date) + ' · ' + x.sent + ' sent · ' + x.opened + ' opened · ' + x.clicked + ' clicked · ' + x.joined + ' joined') + '">' +
-                '<div class="nlf-bars"><span class="nlf-b-sent" style="--h:' + hs + '%"></span><span class="nlf-b-open" style="--h:' + ho + '%"></span>' +
+                '<div class="nlf-bars"><span class="nlf-b-sent" style="--h:' + (x.sent / max) * 100 + '%"></span><span class="nlf-b-open" style="--h:' + (Math.min(x.opened, x.sent || x.opened) / max) * 100 + '%"></span>' +
                 (x.clicked ? '<span class="nlf-b-click" style="--h:' + (Math.min(x.clicked, x.sent || x.clicked) / max) * 100 + '%"></span>' : '') +
-                (x.joined ? '<span class="nlf-b-join" style="--h:' + hj + '%"></span>' : '') + '</div><small>' + lab + '</small></div>';
+                (x.joined ? '<span class="nlf-b-join" style="--h:' + (x.joined / max) * 100 + '%"></span>' : '') + '</div><small>' + lab + '</small></div>';
         }).join('');
         box.innerHTML = '<div class="nlf-yax"><span>' + nf(max) + '</span><span>' + nf(Math.round(max / 2)) + '</span><span>0</span></div><div class="nlf-cols' + (animate ? ' is-growing' : '') + '">' + cols + '</div>' +
             (any ? '' : '<div class="nlf-chart-empty">' + ic('send') + '<b>No emails yet</b><span>The first sends show up here the day the funnel is on.</span></div>') + '<div class="nlf-tip" data-ftip></div>';
@@ -1684,106 +1695,56 @@
 
     function paintStages(stages, animate) {
         const box = $('[data-fstages]');
+        if (!box) return;
         const top = Math.max(1, stages[0] ? stages[0].n : 1);
         box.innerHTML = stages.map((s, i) => {
-            const w = (s.n / top) * 100;
-            const prev = i ? stages[i - 1].n : null;
+            const w = (s.n / top) * 100, prev = i ? stages[i - 1].n : null;
             const drop = prev ? Math.round(100 - (100 * s.n) / Math.max(1, prev)) : null;
-            return '<div class="nlf-stage" style="--w:' + (animate ? 0 : w) + '%" data-w="' + w + '"><div class="nlf-stage-bar"><span></span></div><div class="nlf-stage-words"><b>' + h(s.label) + '</b><span>' + nf(s.n) + (i ? ' · ' + pctWords(pct(s.n, top)) : '') + '</span></div>' + (drop && drop > 0 && i > 0 ? '<em title="Fewer than the line above">' + drop + '% fewer</em>' : '') + '</div>';
+            return '<div class="nlf-stage" style="--w:' + (animate ? 0 : w) + '%" data-w="' + w + '"><div class="nlf-stage-bar"><span></span></div><div class="nlf-stage-words"><b>' + h(s.label) + '</b><span>' + nf(s.n) + (i ? ' · ' + pctWords(pct(s.n, top)) : '') + '</span></div>' + (drop && drop > 0 && i > 0 ? '<em>' + drop + '% fewer</em>' : '') + '</div>';
         }).join('') + (stages[0] && stages[0].n ? '' : '<p class="nlf-muted">Nobody is in the funnel yet. New subscribers walk in by themselves once it is on, and you can add the people already on the lists.</p>');
         if (animate) requestAnimationFrame(() => requestAnimationFrame(() => $$('.nlf-stage', box).forEach((x, i) => setTimeout(() => x.style.setProperty('--w', x.dataset.w + '%'), i * 70))));
     }
 
-    function paintSteps(animate) {
-        const box = $('[data-fsteps]');
-        const d = F.data;
-        let rows = d.steps;
-        if (F.q) rows = rows.filter((s) => (s.title + ' ' + s.subject + ' day ' + s.day).toLowerCase().includes(F.q));
-        if (F.show === 'sent') rows = rows.filter((s) => s.sent > 0);
-        if (F.show === 'off') rows = rows.filter((s) => !s.active || s.missing);
-        if (!rows.length) { box.innerHTML = '<div class="nlk-empty"><b>No steps here</b>' + (d.steps.length ? 'Nothing matches. Clear the search.' : 'Add the first email: the welcome that goes on day 0.') + '</div>'; return; }
-        const maxSent = Math.max(1, ...rows.map((s) => s.sent));
-        const groups = STAGE_OF.map((g) => ({ g, rows: rows.filter((s) => s.day >= g[0] && s.day <= g[1]) })).filter((x) => x.rows.length);
-        const searching = !!F.q || F.show !== 'all';
-        box.innerHTML = groups.map(({ g, rows: rs }, gi) => {
-            const key = g[2];
-            const open = searching || F.open[key] != null ? (searching || F.open[key]) : gi < 2;
-            const sent = rs.reduce((a, s) => a + s.sent, 0), opened = rs.reduce((a, s) => a + s.opened, 0), waiting = rs.reduce((a, s) => a + s.waiting, 0);
-            return '<div class="nlf-group' + (open ? ' is-open' : '') + '" data-group="' + h(key) + '">' +
-                '<button type="button" class="nlf-group-head" data-gtoggle><span class="nlf-chev">' + ic('down') + '</span><b>' + h(g[2]) + '</b><small>' + h(g[3]) + ' · ' + rs.length + (rs.length === 1 ? ' step' : ' steps') + '</small><span class="nlk-grow"></span>' +
-                (waiting ? '<span class="nlk-pill st-partial">' + nf(waiting) + ' waiting</span>' : '') + (sent ? '<span class="nlk-pill st-queued">' + nf(sent) + ' sent · ' + pctWords(pct(opened, sent)) + ' opened</span>' : '') + '</button>' +
-                '<div class="nlf-group-body">' + rs.map((s) => stepRow(s, maxSent)).join('') + '</div></div>';
-        }).join('');
-        $$('[data-gtoggle]', box).forEach((b) => b.addEventListener('click', () => { const g = b.closest('.nlf-group'); const on = !g.classList.contains('is-open'); g.classList.toggle('is-open', on); F.open[g.dataset.group] = on; }));
-        $$('[data-step]', box).forEach((r) => r.addEventListener('click', (e) => { if (e.target.closest('[data-stop]')) return; openStep(+r.dataset.step); }));
-        $$('[data-act-toggle]', box).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); quickToggle(+b.dataset.actToggle, b.dataset.field, b); }));
-    }
-
-    function stepRow(s, maxSent) {
-        const w = (s.sent / maxSent) * 100;
-        const or = pct(s.opened, s.sent), cr = pct(s.clicked, s.sent);
-        return '<div class="nlf-step' + (s.active && !s.missing ? '' : ' is-off') + '" data-step="' + s.id + '" role="button" tabindex="0">' +
-            '<span class="nlf-day"><small>Day</small><b>' + s.day + '</b></span>' +
-            '<div class="nlf-step-main"><b title="' + h(s.title) + '">' + h(s.title) + '</b><small title="' + h(s.subject) + '">' + (s.missing ? '<span class="nlk-bad">Its email was removed from the library</span>' : h(s.subject || 'No subject yet')) + '</small>' +
-            '<div class="nlf-meter" title="' + nf(s.sent) + ' sent, ' + nf(s.opened) + ' opened, ' + nf(s.clicked) + ' clicked"><span class="nlf-m-sent" style="width:' + w + '%"><span class="nlf-m-open" style="width:' + (s.sent ? (100 * s.opened) / s.sent : 0) + '%"></span><span class="nlf-m-click" style="width:' + (s.sent ? (100 * s.clicked) / s.sent : 0) + '%"></span></span></div></div>' +
-            '<div class="nlf-step-nums"><span><b>' + nf(s.sent) + '</b><small>sent</small></span><span><b>' + pctWords(or) + '</b><small>opened</small></span><span><b>' + pctWords(cr) + '</b><small>clicked</small></span>' +
-            '<span class="' + (s.waiting ? 'is-wait' : '') + '"><b>' + nf(s.waiting) + '</b><small>' + (s.waiting && s.soonest ? h(until(s.soonest)) : 'waiting') + '</small></span></div>' +
-            '<div class="nlf-step-acts" data-stop><button type="button" class="nlf-chip' + (s.withNews ? ' is-on' : '') + '" data-act-toggle="' + s.id + '" data-field="withNews" title="The Latest in Agriculture card at the bottom">' + ic('news') + '</button>' +
-            '<button type="button" class="nlk-switch' + (s.active ? ' is-on' : '') + '" data-act-toggle="' + s.id + '" data-field="active" title="' + (s.active ? 'On: people get it' : 'Off: skipped') + '"></button></div>' +
-            '</div>';
-    }
-
-    async function quickToggle(id, field, btn) {
-        const s = F.data.steps.find((x) => x.id === id);
-        if (!s) return;
-        const v = !s[field];
-        btn.classList.toggle('is-on', v);
-        try {
-            await call('funnel/step/' + id, { body: { step: { [field]: v } } });
-            s[field] = v;
-            toast(field === 'active' ? (v ? 'Step on: people get it on day ' + s.day + '.' : 'Step off: people skip it.') : (v ? 'The news card is back on this step.' : 'No news card on this step.'));
-            const row = btn.closest('.nlf-step');
-            if (row && field === 'active') row.classList.toggle('is-off', !v);
-        } catch (e) { btn.classList.toggle('is-on', !v); toast(e.message, true); }
-    }
-
     function paintFeed(ev) {
         const box = $('[data-ffeed]');
+        if (!box) return;
         const KIND = { sent: ['send', 'got', 'is-sent'], opened: ['eye', 'opened', 'is-open'], clicked: ['link', 'clicked a link in', 'is-click'], left: ['close', 'unsubscribed after', 'is-left'], failed: ['close', 'did not get', 'is-fail'] };
         box.innerHTML = ev.length ? ev.map((x) => {
             const k = KIND[x.kind] || KIND.sent;
-            return '<button type="button" class="nlf-ev ' + k[2] + '"' + (x.personId ? ' data-person="' + x.personId + '"' : '') + '><span class="nlf-ev-ic">' + ic(k[0]) + '</span><span class="nlf-ev-w"><b>' + h(x.person) + '</b> ' + k[1] + ' <em>' + h(x.subject || '') + '</em>' + (x.day != null ? ' <span class="nlf-ev-day">day ' + x.day + '</span>' : '') + '</span><small>' + h(ago(x.at)) + '</small></button>';
+            const blk = x.nodeId ? FB.label(x.nodeId) : '';
+            return '<button type="button" class="nlf-ev ' + k[2] + '"' + (x.personId ? ' data-person="' + x.personId + '"' : '') + '><span class="nlf-ev-ic">' + ic(k[0]) + '</span><span class="nlf-ev-w"><b>' + h(x.person) + '</b> ' + k[1] + ' <em>' + h(x.subject || '') + '</em>' + (blk ? ' <span class="nlf-ev-day">' + h(blk) + '</span>' : '') + '</span><small>' + h(ago(x.at)) + '</small></button>';
         }).join('') : '<div class="nlk-empty"><b>Quiet so far</b>Sends, opens and clicks appear here as they happen.</div>';
         $$('[data-person]', box).forEach((b) => b.addEventListener('click', () => openPerson(+b.dataset.person)));
     }
 
     function paintNews(n) {
         const box = $('[data-fnews]');
+        if (!box) return;
         if (!n) { box.innerHTML = '<div class="nlk-empty"><b>No farm news page yet</b>The card shows the newest roundup once one is written.</div>'; return; }
         box.innerHTML = '<a class="nlf-news" href="' + h(n.url) + '" target="_blank" rel="noopener">' + (n.picture ? '<img src="' + h(n.picture) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') +
             '<div><small>' + ic('news') + ' Latest in Agriculture · ' + h(n.date) + '</small><b>' + h(n.title) + '</b>' + (n.stories || []).map((s, i) => '<span>' + (i + 1) + '. ' + h(s.title) + '</span>').join('') +
             '<em>' + (n.inApp ? 'Opens the article in the app (login first)' : 'Opens the app\'s blog (login first)') + '</em></div></a>';
     }
 
-    async function loadPeople() {
-        const box = $('[data-fpeople]');
+    async function loadPeople(nodeId, into) {
+        const box = into || $('[data-fpeople]');
         if (!box) return;
         try {
             const p = F.people;
-            const r = await call('funnel/people?q=' + encodeURIComponent(p.q) + '&status=' + p.status + '&page=' + p.page);
+            const r = await call('funnel/people?q=' + encodeURIComponent(into ? '' : p.q) + '&status=' + (into ? '' : p.status) + '&page=' + (into ? 1 : p.page) + (nodeId ? '&node=' + encodeURIComponent(nodeId) : ''));
             const d = r.data;
             if (!d.rows.length) { box.innerHTML = '<div class="nlk-empty"><b>Nobody here' + (p.q || p.status ? ' with that' : ' yet') + '</b>' + (p.q || p.status ? 'Clear the search or the filter.' : 'New subscribers appear the moment they walk in.') + '</div>'; return; }
-            box.innerHTML = '<div class="nlf-table"><div class="nlf-tr nlf-th"><span>Person</span><span>Joined</span><span>Where they are</span><span>Next email</span><span>Opened</span><span>Status</span></div>' +
+            box.innerHTML = '<div class="nlf-table"><div class="nlf-tr nlf-th"><span>Person</span><span>Joined</span><span>Where they are</span><span>Next</span><span>Opened</span><span>Status</span></div>' +
                 d.rows.map((x) => {
                     const stt = P_STATUS[x.status] || ['', x.status];
                     return '<button type="button" class="nlf-tr" data-person="' + x.id + '"><span class="nlf-who"><i class="nlf-av">' + h(initials(x.name || x.email)) + '</i><span><b>' + h(x.name || x.email) + '</b><small>' + h(x.email) + (x.member ? '' : ' · not a member') + '</small></span></span>' +
                         '<span><b>' + h(dayWords(x.joinedAt)) + '</b><small>day ' + x.daysIn + ' of theirs</small></span>' +
-                        '<span><b>' + (x.lastDay >= 0 ? 'Got day ' + x.lastDay : 'Not yet') + '</b><small>' + nf(x.sent) + ' emails</small></span>' +
-                        '<span>' + (x.next ? '<b>Day ' + x.next.day + ' · ' + h(until(x.nextAt)) + '</b><small title="' + h(x.next.title) + '">' + h(x.next.title) + '</small>' : '<small>None</small>') + '</span>' +
+                        '<span><b>' + h(x.where || (x.status === 'done' ? 'Finished' : '–')) + '</b><small>' + nf(x.sent) + ' emails</small></span>' +
+                        '<span>' + (x.status === 'active' && x.nextAt ? '<b>' + h(until(x.nextAt)) + '</b><small>' + h(dayWords(x.nextAt) + ' ' + timeWords(x.nextAt.slice(11))) + '</small>' : '<small>None</small>') + '</span>' +
                         '<span><b>' + nf(x.opened) + ' / ' + nf(x.sent) + '</b><small>' + nf(x.clicked) + ' clicked</small></span>' +
                         '<span><span class="nlf-st ' + stt[0] + '">' + h(stt[1]) + '</span>' + (x.note ? '<small class="nlk-bad" title="' + h(x.note) + '">' + h(x.note) + '</small>' : '') + '</span></button>';
                 }).join('') + '</div>' +
-                (d.pages > 1 ? '<div class="nlf-pager"><button type="button" class="nlk-btn is-sm" data-pp' + (d.page <= 1 ? ' disabled' : '') + '>Newer</button><small>Page ' + d.page + ' of ' + d.pages + ' · ' + nf(d.total) + ' people</small><button type="button" class="nlk-btn is-sm" data-pn' + (d.page >= d.pages ? ' disabled' : '') + '>Older</button></div>' : '<small class="nlf-muted">' + nf(d.total) + (d.total === 1 ? ' person' : ' people') + '</small>');
+                (!into && d.pages > 1 ? '<div class="nlf-pager"><button type="button" class="nlk-btn is-sm" data-pp' + (d.page <= 1 ? ' disabled' : '') + '>Newer</button><small>Page ' + d.page + ' of ' + d.pages + ' · ' + nf(d.total) + ' people</small><button type="button" class="nlk-btn is-sm" data-pn' + (d.page >= d.pages ? ' disabled' : '') + '>Older</button></div>' : '<small class="nlf-muted">' + nf(d.total) + (d.total === 1 ? ' person' : ' people') + '</small>');
             $$('[data-person]', box).forEach((b) => b.addEventListener('click', () => openPerson(+b.dataset.person)));
             const pp = $('[data-pp]', box), pn = $('[data-pn]', box);
             if (pp) pp.addEventListener('click', () => { F.people.page--; loadPeople(); });
@@ -1794,125 +1755,51 @@
     async function togglePower(btn) {
         const on = !F.data.settings.enabled;
         if (on) {
-            const steps = F.data.steps.filter((s) => s.active && !s.missing).length;
-            if (!(await confirmBox('Switch the funnel on?', 'From now on, everyone who subscribes walks in and gets day 0 right away, then each of the ' + steps + ' steps on its day. The daily broadcast steps aside and sends only the emails bound to a day (the holiday greetings). The people already on the lists are added only if you choose to.', 'Switch it on'))) return;
-        } else if (!(await confirmBox('Switch the funnel off?', 'Nobody gets a funnel email while it is off. Each person keeps their place and continues when it is back on. The daily broadcast goes back to its line.', 'Switch it off', true))) return;
+            if (FB.dirty && !(await confirmBox('The flow has changes that are not published', 'People walk the live flow, not your draft. Switch on anyway? You can publish the draft any time.', 'Switch on anyway'))) return;
+            if (!(await confirmBox('Switch the funnel on?', 'From now on, everyone who subscribes enters at the Start block and follows the live flow. The daily broadcast keeps only announcements and holiday greetings. The people already on the lists are added only if you choose to.', 'Switch it on'))) return;
+        } else if (!(await confirmBox('Switch the funnel off?', 'Nobody gets a funnel email while it is off. Each person keeps their place and continues when it is back on.', 'Switch it off', true))) return;
         await busy(btn, async () => {
             const r = await call('funnel/settings', { body: { settings: { enabled: on } } });
             toast(r.message);
             F.data = r.data.dashboard;
-            paintFunnel(false);
+            refreshFunnel();
             refresh(false);
         });
     }
 
     async function enrollExisting(btn) {
         const n = F.data.outside;
-        if (!(await confirmBox('Add the people already subscribed?', n + ' people are on the lists but not in the funnel. They start at day 0 today' + (F.data.settings.enabled ? ' and get the welcome email within the next ten minutes.' : '; nothing goes until the funnel is on.'), 'Add ' + n + ' people'))) return;
-        await busy(btn, async () => { const r = await call('funnel/enroll-existing', { body: {} }); toast(r.message); F.data = r.data.dashboard; paintFunnel(false); });
+        if (!(await confirmBox('Add the people already subscribed?', n + ' people are on the lists but not in the funnel. They enter at the Start block today' + (F.data.settings.enabled ? ' and the first email goes within the next ten minutes (in the day).' : '; nothing goes until the funnel is on.'), 'Add ' + n + ' people'))) return;
+        await busy(btn, async () => { const r = await call('funnel/enroll-existing', { body: {} }); toast(r.message); F.data = r.data.dashboard; refreshFunnel(); });
     }
 
     function openFunnelSettings() {
         const st = Object.assign({}, F.data.settings);
         const L = sheet('Funnel settings',
             '<div class="nlk-box"><h4>When the emails go</h4><label class="nlk-field"><span>Send time (Philippine time)</span><input type="time" class="nlk-in" data-v="sendTime" value="' + h(st.sendTime) + '"></label>' +
-            '<small>Day 0 goes the moment someone joins (in the day, never at night). Every other step goes at this time on its day, one email a day at most. A step missed while the funnel was off goes the next morning, still one a day.</small></div>' +
-            '<div class="nlk-box"><h4>Who walks in</h4><div class="nlf-radios" data-who>' +
-            [['everyone', 'Everyone who subscribes', 'Members who confirmed their email, and visitors who asked Anee on the site'], ['members', 'Members only', 'Only people with an anee.io account'], ['leads', 'Visitors without an account', 'Only people who asked Anee on the public site']]
-                .map((x) => '<button type="button" class="nlf-radio' + (st.who === x[0] ? ' is-on' : '') + '" data-v="' + x[0] + '"><i></i><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></button>').join('') + '</div></div>' +
+            '<small>An email block sends the moment someone reaches it, in the day. A sequence\'s emails and a wait in days go at this time. One email a day at most, never after 9 PM.</small></div>' +
+            '<div class="nlk-box"><h4>Who walks in</h4><div style="font-size:14px"><b>' + h(WHO_WORDS[st.who] || '') + '</b></div><small>Set it on the Start block of the flow.</small></div>' +
             '<div class="nlk-box"><h4>The farm news</h4><div class="nlk-line"><div class="nlk-grow"><b>Also email the farm news by itself</b><br><small>Off, as asked: the roundups keep going to the blog, and each funnel email carries the newest one in its card.</small></div><button type="button" class="nlk-switch' + (st.newsEmails ? ' is-on' : '') + '" data-news></button></div></div>' +
             '<div class="nlk-box"><h4>Who it is from</h4><div style="font-size:14px">' + h(st.fromName) + ' &lt;' + h(st.fromEmail) + '&gt;</div><small>Change it in the newsletter\'s Settings. Each person\'s email goes by itself through anee.io\'s mail service, with their own unsubscribe link.</small></div>',
             '<button type="button" class="nlk-btn" data-x2>Close</button><button type="button" class="nlk-btn is-gold" data-save>Save</button>');
         $('[data-x2]', L).addEventListener('click', () => L._close());
-        $$('[data-who] .nlf-radio', L).forEach((b) => b.addEventListener('click', () => { st.who = b.dataset.v; $$('[data-who] .nlf-radio', L).forEach((x) => x.classList.toggle('is-on', x === b)); }));
         $('[data-news]', L).addEventListener('click', (e) => { e.currentTarget.classList.toggle('is-on'); st.newsEmails = e.currentTarget.classList.contains('is-on'); });
         const save = () => busy($('[data-save]', L), async () => {
             st.sendTime = $('[data-v="sendTime"]', L).value || st.sendTime;
-            const r = await call('funnel/settings', { body: { settings: { sendTime: st.sendTime, who: st.who } } });
+            const r = await call('funnel/settings', { body: { settings: { sendTime: st.sendTime } } });
             if (st.newsEmails !== F.data.settings.newsEmails) await call('settings', { body: { settings: { newsEmails: st.newsEmails } } });
             toast(r.message);
             L._close();
-            loadFunnel(true);
+            F.data = r.data.dashboard;
+            refreshFunnel();
             refresh(false);
         });
         L._save = save;
         $('[data-save]', L).addEventListener('click', save);
     }
 
-    /* --------------------------------------------------------- one step */
-
-    async function openStep(id) {
-        const s = F.data.steps.find((x) => x.id === id);
-        if (!s) return;
-        const L = layer('nlf-drawer-layer', '<div class="nlf-drawer" role="dialog" aria-modal="true">' +
-            '<div class="nlf-drawer-head"><span class="nlf-day is-big"><small>Day</small><b>' + s.day + '</b></span><div class="nlk-grow"><b>' + h(s.title) + '</b><small>' + h(s.subject) + '</small></div><button type="button" class="nlk-btn is-icon is-ghost" data-x title="Close">' + ic('close') + '</button></div>' +
-            '<div class="nlf-drawer-body">' +
-            '  <div class="nlf-mini-kpis">' + [['Sent', nf(s.sent)], ['Opened', pctWords(pct(s.opened, s.sent)) + ' · ' + nf(s.opened)], ['Clicked', pctWords(pct(s.clicked, s.sent)) + ' · ' + nf(s.clicked)], ['Left after it', nf(s.unsub)], ['Waiting for it', nf(s.waiting)], ['Failed', nf(s.failed)]].map((x) => '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>').join('') + '</div>' +
-            '  <div class="nlk-box"><h4>This step</h4><div class="nlf-step-form">' +
-            '    <label class="nlk-field"><span>Day after joining</span><input type="number" min="0" max="3650" class="nlk-in" data-day value="' + s.day + '"></label>' +
-            '    <label class="nlk-field"><span>Switched on</span><span class="nlk-line" style="min-height:40px"><button type="button" class="nlk-switch' + (s.active ? ' is-on' : '') + '" data-on></button><small>' + (s.active ? 'People get it' : 'Skipped') + '</small></span></label>' +
-            '    <label class="nlk-field"><span>News card</span><span class="nlk-line" style="min-height:40px"><button type="button" class="nlk-switch' + (s.withNews ? ' is-on' : '') + '" data-news></button><small>Latest in Agriculture at the bottom</small></span></label>' +
-            '  </div><div class="nlk-line" style="flex-wrap:wrap;gap:6px;margin-top:10px">' +
-            '    <button type="button" class="nlk-btn is-sm" data-prev>' + ic('eye') + '<span>Preview with the news card</span></button>' +
-            '    <button type="button" class="nlk-btn is-sm" data-edit>' + ic('text') + '<span>Edit the email</span></button>' +
-            '    <button type="button" class="nlk-btn is-sm" data-swap>' + ic('move') + '<span>Use another email</span></button>' +
-            '    <button type="button" class="nlk-btn is-sm" data-test>' + ic('send') + '<span>Send me a test</span></button>' +
-            '    <button type="button" class="nlk-btn is-sm is-ghost is-danger" data-del>' + ic('trash') + '<span>Remove the step</span></button></div>' +
-            '  <small class="nlf-muted" style="display:block;margin-top:8px">The email lives in the library: editing it changes this step for everyone who has not got it yet.</small></div>' +
-            '  <div class="nlk-box"><div class="nlk-line"><h4 class="nlk-grow">Who got it</h4><div class="nlk-seg" data-rf>' + [['', 'All'], ['opened', 'Opened'], ['clicked', 'Clicked'], ['unopened', 'Not opened'], ['failed', 'Failed']].map((x, i) => '<button type="button" data-v="' + x[0] + '"' + (i ? '' : ' class="is-on"') + '>' + x[1] + '</button>').join('') + '</div></div><div data-rows><div class="nlk-skel"></div></div></div>' +
-            '  <div class="nlk-box" data-waitbox><h4>Waiting for it</h4><div data-wait></div></div>' +
-            '</div><div class="nlf-drawer-foot"><button type="button" class="nlk-btn" data-x2>Close</button><button type="button" class="nlk-btn is-gold" data-save>Save the step</button></div></div>');
-        const close = () => L._close();
-        $('[data-x]', L).addEventListener('click', close);
-        $('[data-x2]', L).addEventListener('click', close);
-        L.addEventListener('click', (e) => { if (e.target === L) close(); });
-        L._esc = close;
-        const st = { active: s.active, withNews: s.withNews };
-        $('[data-on]', L).addEventListener('click', (e) => { st.active = !st.active; e.currentTarget.classList.toggle('is-on', st.active); e.currentTarget.nextElementSibling.textContent = st.active ? 'People get it' : 'Skipped'; });
-        $('[data-news]', L).addEventListener('click', (e) => { st.withNews = !st.withNews; e.currentTarget.classList.toggle('is-on', st.withNews); });
-        $('[data-save]', L).addEventListener('click', (e) => busy(e.currentTarget, async () => {
-            const r = await call('funnel/step/' + id, { body: { step: { day: Number($('[data-day]', L).value || 0), active: st.active, withNews: st.withNews } } });
-            toast(r.message);
-            close();
-            loadFunnel(true);
-        }));
-        $('[data-prev]', L).addEventListener('click', (e) => busy(e.currentTarget, async () => {
-            const r = await call('funnel/step/' + id + '/preview', { body: { withNews: st.withNews } });
-            previewSheet('Day ' + s.day + ' · ' + s.title, r.data.html);
-        }));
-        $('[data-edit]', L).addEventListener('click', () => { close(); openBuilder(s.emailId, null, { onSaved: () => loadFunnel(true) }); });
-        $('[data-swap]', L).addEventListener('click', () => { close(); openStepPicker(s); });
-        $('[data-test]', L).addEventListener('click', async () => {
-            const to = await askText('Send a test of this step', 'Send it to', (S.boot.settings && S.boot.settings.testTo) || C.userEmail || '', 'you@example.com');
-            if (!to) return;
-            try { const r = await call('funnel/step/' + id + '/test', { body: { to } }); toast(r.message); } catch (e) { toast(e.message, true); }
-        });
-        $('[data-del]', L).addEventListener('click', async () => {
-            if (!(await confirmBox('Remove this step?', 'Day ' + s.day + ', "' + s.title + '", leaves the funnel. People waiting for it get the next step instead. The email stays in the library.', 'Remove', true))) return;
-            try { const r = await call('funnel/step/' + id + '/delete', { body: {} }); toast(r.message); close(); loadFunnel(true); } catch (e) { toast(e.message, true); }
-        });
-        let filter = '';
-        const load = async () => {
-            try {
-                const r = await call('funnel/step/' + id + '/people?filter=' + filter);
-                const d = r.data;
-                $('[data-rows]', L).innerHTML = d.rows.length ? '<div class="nlf-table is-compact"><div class="nlf-tr nlf-th"><span>Person</span><span>Sent</span><span>Opened</span><span>Clicked</span></div>' + d.rows.map((x) =>
-                    '<button type="button" class="nlf-tr" data-person="' + (x.personId || '') + '"><span class="nlf-who"><i class="nlf-av">' + h(initials(x.name || x.email)) + '</i><span><b>' + h(x.name || x.email) + '</b><small>' + h(x.email) + (x.left ? ' · <span class="nlk-bad">unsubscribed</span>' : '') + '</small></span></span>' +
-                    '<span>' + (x.status === 'failed' ? '<span class="nlk-bad" title="' + h(x.error || '') + '">Failed</span>' : '<small>' + h(x.sentAt ? dayWords(x.sentAt) + ' ' + timeWords(x.sentAt.slice(11)) : '') + '</small>') + '</span>' +
-                    '<span>' + (x.openedAt ? '<span class="nlf-st is-ok">' + ic('eye') + (x.opens > 1 ? x.opens + 'x' : 'Yes') + '</span>' : '<small>Not yet</small>') + '</span>' +
-                    '<span>' + (x.clickedAt ? '<span class="nlf-st is-gold">' + ic('link') + (x.clicks > 1 ? x.clicks + 'x' : 'Yes') + '</span>' : '<small>No</small>') + '</span></button>').join('') + '</div>' + (d.total > d.rows.length ? '<small class="nlf-muted">Showing the newest ' + d.rows.length + ' of ' + nf(d.total) + '.</small>' : '')
-                    : '<div class="nlk-empty"><b>' + (filter ? 'Nobody in this filter' : 'Nobody got it yet') + '</b>' + (filter ? 'Pick another filter.' : 'People get it on day ' + s.day + ' of their own funnel.') + '</div>';
-                $$('[data-person]', $('[data-rows]', L)).forEach((b) => b.addEventListener('click', () => { if (+b.dataset.person) openPerson(+b.dataset.person); }));
-                $('[data-wait]', L).innerHTML = d.waiting.length ? d.waiting.map((w) => '<button type="button" class="nlf-wait" data-person="' + w.personId + '"><i class="nlf-av">' + h(initials(w.name || w.email)) + '</i><span><b>' + h(w.name || w.email) + '</b><small>' + h(dayWords(w.at) + ' ' + timeWords(w.at.slice(11))) + ' · ' + h(until(w.at)) + '</small></span></button>').join('') : '<small class="nlf-muted">Nobody is waiting for this step right now.</small>';
-                $$('[data-person]', $('[data-wait]', L)).forEach((b) => b.addEventListener('click', () => openPerson(+b.dataset.person)));
-            } catch (e) { toast(e.message, true); }
-        };
-        $$('[data-rf] button', L).forEach((b) => b.addEventListener('click', () => { filter = b.dataset.v; $$('[data-rf] button', L).forEach((x) => x.classList.toggle('is-on', x === b)); load(); }));
-        load();
-    }
-
     function previewSheet(title, html) {
-        const L = layer('nlf-drawer-layer', '<div class="nlf-drawer is-wide" role="dialog" aria-modal="true"><div class="nlf-drawer-head"><div class="nlk-grow"><b>' + h(title) + '</b><small>As a subscriber sees it, with the news card at the bottom</small></div><div class="nlk-seg" data-pw><button type="button" data-v="desk" class="is-on">' + ic('desk') + '</button><button type="button" data-v="phone">' + ic('phone') + '</button></div><button type="button" class="nlk-btn is-icon is-ghost" data-x title="Close">' + ic('close') + '</button></div><div class="nlf-preview"><iframe title="Preview" data-frame></iframe></div></div>');
+        const L = layer('nlf-drawer-layer', '<div class="nlf-drawer is-wide" role="dialog" aria-modal="true"><div class="nlf-drawer-head"><div class="nlk-grow"><b>' + h(title) + '</b><small>As a subscriber sees it</small></div><div class="nlk-seg" data-pw><button type="button" data-v="desk" class="is-on">' + ic('desk') + '</button><button type="button" data-v="phone">' + ic('phone') + '</button></div><button type="button" class="nlk-btn is-icon is-ghost" data-x title="Close">' + ic('close') + '</button></div><div class="nlf-preview"><iframe title="Preview" data-frame></iframe></div></div>');
         const f = $('[data-frame]', L);
         f.srcdoc = html;
         $$('[data-pw] button', L).forEach((b) => b.addEventListener('click', () => { $$('[data-pw] button', L).forEach((x) => x.classList.toggle('is-on', x === b)); f.classList.toggle('is-phone', b.dataset.v === 'phone'); }));
@@ -1922,58 +1809,744 @@
         L._esc = close;
     }
 
-    /* ------------------------------------------- pick an email for a step */
+    async function previewEmail(emailId, withNews, title) {
+        try { const r = await call('funnel/preview', { body: { emailId, withNews } }); previewSheet(title || 'Preview', r.data.html); } catch (e) { toast(e.message, true); }
+    }
 
-    function openStepPicker(step) {
-        const lastDay = F.data.steps.reduce((m, s) => Math.max(m, s.day), -1);
-        const L = sheet(step ? 'Use another email for day ' + step.day : 'Add a step',
-            (step ? '' : '<div class="nlk-box"><div class="nlf-step-form"><label class="nlk-field"><span>Day after joining</span><input type="number" min="0" max="3650" class="nlk-in" data-day value="' + (lastDay + 1) + '"></label><div class="nlk-field"><span>Or a new one</span><button type="button" class="nlk-btn is-gold" data-new>' + ic('plus') + '<span>Write a new email</span></button></div></div><small>Pick one of the library\'s emails below, or write a new one in the builder: it joins the funnel when you save it.</small></div>') +
+    async function testEmail(emailId, withNews) {
+        const to = await askText('Send a test', 'Send it to', (S.boot.settings && S.boot.settings.testTo) || C.userEmail || '', 'you@example.com');
+        if (!to) return;
+        try { const r = await call('funnel/test', { body: { emailId, withNews, to } }); toast(r.message); } catch (e) { toast(e.message, true); }
+    }
+
+    /** The library: pick an email (or write a new one) for a block. */
+    function pickEmail(title, onPick) {
+        const L = sheet(title,
             '<div class="nlk-line"><label class="nlk-search nlk-grow">' + ic('search') + '<input type="search" placeholder="Find an email in the library" data-q></label><div class="nlk-seg" data-pr><button type="button" data-v="regular" class="is-on">Regular</button><button type="button" data-v="high">High</button></div></div>' +
+            '<button type="button" class="nlk-btn is-gold" data-new style="justify-self:start">' + ic('plus') + '<span>Write a new email</span></button>' +
             '<div class="nlf-picks" data-picks><div class="nlk-skel"></div><div class="nlk-skel"></div></div>');
         let pr = 'regular';
-        const used = new Set(F.data.steps.map((s) => s.emailId));
-        const add = async (emailId, btn) => busy(btn, async () => {
-            if (step) {
-                await call('funnel/step/' + step.id, { body: { step: { emailId } } });
-                toast('Day ' + step.day + ' now sends that email.');
-            } else {
-                const day = Number(($('[data-day]', L) || {}).value || lastDay + 1);
-                await call('funnel/step', { body: { emailId, day } });
-                toast('Added on day ' + day + '.');
-            }
-            L._close();
-            loadFunnel(true);
-        });
+        const used = FB.usedEmails();
         const load = async () => {
             try {
                 const q = encodeURIComponent($('[data-q]', L).value.trim());
                 const [a, b] = await Promise.all([call('emails?priority=' + pr + '&scope=line&q=' + q), call('emails?priority=' + pr + '&scope=done&q=' + q)]);
                 const rows = a.data.rows.concat(b.data.rows).filter((e) => e.kind === 'builder');
-                $('[data-picks]', L).innerHTML = rows.length ? rows.slice(0, 120).map((e) => '<div class="nlf-pick' + (used.has(e.id) ? ' is-used' : '') + '"><div class="nlk-grow"><b>' + h(e.title) + '</b><small>' + h(e.subject || '') + '</small>' + (used.has(e.id) ? '<small class="nlf-used">Already a step</small>' : '') + '</div><button type="button" class="nlk-btn is-sm" data-pv="' + e.id + '" title="Preview">' + ic('eye') + '</button><button type="button" class="nlk-btn is-sm is-dark" data-use="' + e.id + '">Use it</button></div>').join('')
+                $('[data-picks]', L).innerHTML = rows.length ? rows.slice(0, 150).map((e) => '<div class="nlf-pick' + (used.has(e.id) ? ' is-used' : '') + '"><div class="nlk-grow"><b>' + h(e.title) + '</b><small>' + h(e.subject || '') + '</small>' + (used.has(e.id) ? '<small class="nlf-used">Already in the flow</small>' : '') + '</div><button type="button" class="nlk-btn is-sm" data-pv="' + e.id + '" title="Preview">' + ic('eye') + '</button><button type="button" class="nlk-btn is-sm is-dark" data-use="' + e.id + '">Use it</button></div>').join('')
                     : '<div class="nlk-empty"><b>Nothing matches</b>Try other words, or write a new email.</div>';
-                $$('[data-use]', L).forEach((b) => b.addEventListener('click', () => add(+b.dataset.use, b)));
-                $$('[data-pv]', L).forEach((b) => b.addEventListener('click', () => busy(b, async () => {
-                    const r = await call('funnel/step/' + (step ? step.id : 0) + '/preview', { body: { emailId: +b.dataset.pv, withNews: true } });
-                    previewSheet('Preview', r.data.html);
-                })));
+                $$('[data-use]', L).forEach((b) => b.addEventListener('click', () => { const e = rows.find((x) => x.id === +b.dataset.use); L._close(); onPick({ id: e.id, title: e.title, subject: e.subject }); }));
+                $$('[data-pv]', L).forEach((b) => b.addEventListener('click', () => { const e = rows.find((x) => x.id === +b.dataset.pv); previewEmail(e.id, true, e.title); }));
             } catch (e) { toast(e.message, true); }
         };
         $('[data-q]', L).addEventListener('input', debounce(load, 300));
         $$('[data-pr] button', L).forEach((b) => b.addEventListener('click', () => { pr = b.dataset.v; $$('[data-pr] button', L).forEach((x) => x.classList.toggle('is-on', x === b)); load(); }));
-        const nw = $('[data-new]', L);
-        if (nw) nw.addEventListener('click', () => {
-            const day = Number($('[data-day]', L).value || lastDay + 1);
+        $('[data-new]', L).addEventListener('click', () => {
             L._close();
-            let added = false;
-            openBuilder(null, 'regular', {
-                onSaved: async (email) => {
-                    if (added || !email || !email.id) return;
-                    added = true;
-                    try { await call('funnel/step', { body: { emailId: email.id, day } }); toast('Saved and added to the funnel on day ' + day + '.'); loadFunnel(true); } catch (e) { toast(e.message, true); }
-                },
-            });
+            let done = false;
+            openBuilder(null, 'regular', { onSaved: (email) => { if (done || !email || !email.id) return; done = true; onPick({ id: email.id, title: email.title, subject: email.subject }); } });
         });
         load();
+    }
+
+    /* ======================================================== the flow builder */
+
+    const NT = {
+        start: { name: 'Start', ic: 'play', c: '#3d6b22', line: 'Where new subscribers enter' },
+        email: { name: 'Email', ic: 'mail', c: '#1d63c9', line: 'One email, when they reach it' },
+        sequence: { name: 'Sequence', ic: 'list', c: '#7c3aed', line: 'Several emails, each on its day' },
+        wait: { name: 'Wait', ic: 'clock', c: '#b7791f', line: 'Hold them for days or hours' },
+        condition: { name: 'If / else', ic: 'split', c: '#0891b2', line: 'Yes or no: opened, clicked, plan' },
+        goal: { name: 'Wait until', ic: 'flag', c: '#c2410c', line: 'Until they click, join or pay' },
+        end: { name: 'End', ic: 'stop', c: '#64748b', line: 'They leave the funnel' },
+    };
+    const PORTS = { condition: ['yes', 'no'], goal: ['yes', 'no'], end: [] };
+    const portsOf = (t) => PORTS[t] || ['out'];
+    const PORT_WORDS = { condition: { yes: 'Yes', no: 'No' }, goal: { yes: 'Did it', no: 'Timed out' } };
+    const NODE_W = 236;
+
+    const FB = {
+        g: null, stats: { nodes: {}, items: {}, edges: {} }, emails: {}, checks: {}, goals: {}, problems: { blocking: [], warnings: [] },
+        dirty: false, version: 0, publishedAt: null, publishedBy: null,
+        sel: null, selEdge: null, view: null, undo: [], redo: [], saveT: null, saving: false, el: null, drag: null, full: false,
+        busy() { return !!(this.drag || this.saving || this.saveT || (this.el && this.el.querySelector('.nlfb-panel :focus'))); },
+        node(id) { return this.g ? this.g.nodes.find((n) => n.id === id) : null; },
+        label(id) { const n = this.node(id); return n ? nodeWords(n)[0] : ''; },
+        usedEmails() { const s = new Set(); (this.g ? this.g.nodes : []).forEach((n) => { if (n.type === 'email' && n.emailId) s.add(n.emailId); (n.items || []).forEach((i) => s.add(i.emailId)); }); return s; },
+        renderAll() {},
+    };
+
+    function nodeWords(n) {
+        const em = (id) => FB.emails[id];
+        switch (n.type) {
+            case 'start': return ['When someone subscribes', WHO_WORDS[n.who] || ''];
+            case 'email': { const e = em(n.emailId); return [e ? e.title : 'Pick an email', e ? (e.gone ? 'Removed from the library' : e.subject) : 'Tap to choose one from the library']; }
+            case 'sequence': { const on = (n.items || []).filter((i) => i.active); const last = on.length ? on[on.length - 1].day : 0; return [n.title || 'Sequence', on.length ? on.length + (on.length === 1 ? ' email' : ' emails') + ' over ' + (last + 1) + (last === 0 ? ' day' : ' days') : 'No emails yet: tap to add']; }
+            case 'wait': return [n.amount === 0 ? 'No wait' : 'Wait ' + n.amount + ' ' + (n.unit === 'hours' ? (n.amount === 1 ? 'hour' : 'hours') : (n.amount === 1 ? 'day' : 'days')), n.unit === 'days' && n.amount > 0 ? 'then at ' + timeWords((F.data && F.data.settings.sendTime) || '06:00') : ''];
+            case 'condition': return [(n.title || 'If ' + (FB.checks[n.check] || '').replace(/^./, (c) => c.toLowerCase())), n.check === 'plan' ? (n.plans || []).map((p) => PLAN_WORDS[p]).join(', ') || 'No plan ticked' : ''];
+            case 'goal': return [n.title || 'Until they ' + (FB.goals[n.check] || '').replace(/^./, (c) => c.toLowerCase()), 'Up to ' + n.days + (n.days === 1 ? ' day' : ' days') + (n.check === 'plan' ? ' · ' + (n.plans || []).map((p) => PLAN_WORDS[p]).join(', ') : '')];
+            case 'end': return ['They leave the funnel', ''];
+        }
+        return [n.type, ''];
+    }
+
+    function mountFlow(el, flow, animate) {
+        const keepView = FB.view;
+        FB.el = el;
+        FB.g = clone(flow.draft);
+        FB.stats = flow.stats || FB.stats;
+        FB.emails = Object.assign({}, FB.emails, flow.emails || {});
+        FB.checks = flow.checks || {};
+        FB.goals = flow.goals || {};
+        FB.problems = flow.problems || FB.problems;
+        FB.dirty = !!flow.dirty;
+        FB.version = flow.version;
+        FB.publishedAt = flow.publishedAt;
+        FB.publishedBy = flow.publishedBy;
+        if (FB.sel && !FB.node(FB.sel)) FB.sel = null;
+        FB.selEdge = null;
+        el.classList.toggle('is-full', FB.full);
+        el.innerHTML =
+            '<div class="nlfb-bar">' +
+            '  <div class="nlfb-palette" data-fbpal>' + ['email', 'sequence', 'wait', 'condition', 'goal', 'end'].map((t) => '<button type="button" class="nlfb-pal" data-add="' + t + '" style="--c:' + NT[t].c + '" title="' + h(NT[t].line) + ': drag it onto the board, or tap to add"><span>' + ic(NT[t].ic) + '</span><b>' + h(NT[t].name) + '</b></button>').join('') + '</div>' +
+            '  <div class="nlfb-tools">' +
+            '    <button type="button" class="nlk-btn is-icon is-sm is-ghost" data-fbt="undo" title="Undo (Ctrl+Z)">' + ic('undo') + '</button><button type="button" class="nlk-btn is-icon is-sm is-ghost" data-fbt="redo" title="Redo (Ctrl+Y)">' + ic('redo') + '</button><i class="nlfb-sep"></i>' +
+            '    <button type="button" class="nlk-btn is-icon is-sm is-ghost" data-fbt="zout" title="Zoom out">' + ic('zout') + '</button><b class="nlfb-zoom" data-fbzoom>100%</b><button type="button" class="nlk-btn is-icon is-sm is-ghost" data-fbt="zin" title="Zoom in">' + ic('zin') + '</button>' +
+            '    <button type="button" class="nlk-btn is-icon is-sm is-ghost" data-fbt="fit" title="Fit the whole flow">' + ic('fit') + '</button><button type="button" class="nlk-btn is-icon is-sm is-ghost" data-fbt="arrange" title="Tidy up: lay the blocks out left to right">' + ic('tree') + '</button>' +
+            '    <button type="button" class="nlk-btn is-icon is-sm is-ghost" data-fbt="full" title="Full screen">' + ic(FB.full ? 'shrink' : 'expand') + '</button>' +
+            '  </div>' +
+            '  <div class="nlfb-pub"><span class="nlfb-status" data-fbstatus></span><button type="button" class="nlk-btn is-sm is-ghost" data-fbt="discard" title="Throw away the changes and go back to the live flow">Discard</button><button type="button" class="nlk-btn is-sm" data-fbt="publish">' + ic('send') + '<span>Publish</span></button></div>' +
+            '</div>' +
+            '<div class="nlfb-main">' +
+            '  <div class="nlfb-view" data-fbview tabindex="0" aria-label="The flow board">' +
+            '    <div class="nlfb-world" data-fbworld>' +
+            '      <svg class="nlfb-edges" width="1" height="1" aria-hidden="true"><defs>' +
+            '        <marker id="nlfbArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="nlfb-head"/></marker>' +
+            '        <marker id="nlfbArrowOn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="nlfb-head is-on"/></marker>' +
+            '      </defs><g data-fbe></g><path class="nlfb-tmp" data-fbtmp d=""/></svg>' +
+            '      <div data-fbnodes></div><div data-fblabels></div>' +
+            '    </div>' +
+            '    <div class="nlfb-probs" data-fbprobs></div>' +
+            '    <div class="nlfb-help' + (helpSeen() ? ' is-gone' : '') + '" data-fbhelp><b>How it works</b><span>Drag a block from the bar onto the board.</span><span>Draw an arrow from a block\'s dot (right side) to the next block. Let go on empty space to add a block there.</span><span>Tap a block to set it up. Tap an arrow to remove it.</span><span>Scroll to zoom, drag the empty space to move.</span></div>' +
+            '  </div>' +
+            '  <aside class="nlfb-panel" data-fbpanel></aside>' +
+            '</div>';
+
+        const view = $('[data-fbview]', el);
+        FB.view = keepView || null;
+        FB.renderAll = renderAll;
+        renderAll(animate);
+        if (!FB.view) requestAnimationFrame(() => fitView());
+        else applyView();
+        paintStatus();
+        paintPanel();
+        wireBoard(view);
+        wireBar(el);
+    }
+
+    function helpSeen() { try { return localStorage.getItem('nlfb.help') === 'seen'; } catch (e) { return false; } }
+    function hideHelp() { const hp = FB.el && FB.el.querySelector('[data-fbhelp]'); if (hp) hp.classList.add('is-gone'); try { localStorage.setItem('nlfb.help', 'seen'); } catch (e) { /* private window */ } }
+
+    function applyView() {
+        const v = FB.view;
+        const w = $('[data-fbworld]', FB.el);
+        if (!v || !w) return;
+        w.style.transform = 'translate(' + v.x + 'px,' + v.y + 'px) scale(' + v.z + ')';
+        const view = $('[data-fbview]', FB.el);
+        view.style.backgroundSize = (22 * v.z) + 'px ' + (22 * v.z) + 'px';
+        view.style.backgroundPosition = v.x + 'px ' + v.y + 'px';
+        const z = $('[data-fbzoom]', FB.el);
+        if (z) z.textContent = Math.round(v.z * 100) + '%';
+    }
+
+    function fitView() {
+        const view = $('[data-fbview]', FB.el);
+        if (!view || !FB.g.nodes.length) { FB.view = { x: 40, y: 40, z: 1 }; applyView(); return; }
+        let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+        FB.g.nodes.forEach((n) => {
+            const el = view.querySelector('[data-node="' + n.id + '"]');
+            const hgt = el ? el.offsetHeight : 120;
+            x1 = Math.min(x1, n.x); y1 = Math.min(y1, n.y); x2 = Math.max(x2, n.x + NODE_W); y2 = Math.max(y2, n.y + hgt);
+        });
+        const vw = view.clientWidth, vh = view.clientHeight;
+        const z = Math.max(0.3, Math.min(1.05, (vw - 100) / (x2 - x1), (vh - 100) / (y2 - y1)));
+        FB.view = { x: (vw - (x2 - x1) * z) / 2 - x1 * z, y: (vh - (y2 - y1) * z) / 2 - y1 * z, z };
+        applyView();
+    }
+
+    function zoomAt(sx, sy, factor) {
+        const v = FB.view;
+        const z = Math.max(0.25, Math.min(1.8, v.z * factor));
+        const wx = (sx - v.x) / v.z, wy = (sy - v.y) / v.z;
+        FB.view = { x: sx - wx * z, y: sy - wy * z, z };
+        applyView();
+    }
+
+    function statLine(n) {
+        if (n.type !== 'email' && n.type !== 'sequence') return '';
+        const st = (FB.stats.nodes || {})[n.id] || {};
+        const sent = st.sent || 0;
+        return '<span><b>' + nf(sent) + '</b>sent</span><span><b>' + pctWords(pct(st.opened || 0, sent)) + '</b>opened</span><span><b>' + pctWords(pct(st.clicked || 0, sent)) + '</b>clicked</span>';
+    }
+
+    function nodeHtml(n, animate, i) {
+        const t = NT[n.type], st = (FB.stats.nodes || {})[n.id] || {};
+        const [title, sub] = nodeWords(n);
+        const ports = portsOf(n.type);
+        const warn = (n.type === 'email' && !n.emailId) || (n.type === 'email' && FB.emails[n.emailId] && FB.emails[n.emailId].gone) || ((n.type === 'condition' || n.type === 'goal') && n.check === 'plan' && !(n.plans || []).length);
+        return '<div class="fbn t-' + n.type + (FB.sel === n.id ? ' is-sel' : '') + (warn ? ' is-warn' : '') + (animate ? ' is-in' : '') + '" data-node="' + n.id + '" style="left:' + n.x + 'px;top:' + n.y + 'px;--c:' + t.c + ';animation-delay:' + (i || 0) * 35 + 'ms">' +
+            (n.type !== 'start' ? '<span class="fbn-in" title="Arrows come in here"></span>' : '') +
+            '<div class="fbn-head"><span class="fbn-ic">' + ic(t.ic) + '</span><b>' + h(t.name) + '</b>' + (warn ? '<span class="fbn-warn" title="Needs setting up">' + ic('warn') + '</span>' : '') + (st.here ? '<span class="fbn-here" title="People standing here right now">' + ic('people') + nf(st.here) + '</span>' : '') + '</div>' +
+            '<div class="fbn-body"><b>' + h(title) + '</b>' + (sub ? '<small>' + h(sub) + '</small>' : '') + '</div>' +
+            (statLine(n) ? '<div class="fbn-stats">' + statLine(n) + '</div>' : '') +
+            ports.map((p) => '<span class="fbn-out p-' + p + '" data-port="' + p + '" title="Drag from here to the next block"><i></i>' + (ports.length > 1 ? '<em>' + h(PORT_WORDS[n.type][p]) + '</em>' : '') + '</span>').join('') +
+            '</div>';
+    }
+
+    function renderAll(animate) {
+        if (!FB.el) return;
+        $('[data-fbnodes]', FB.el).innerHTML = FB.g.nodes.map((n, i) => nodeHtml(n, animate, i)).join('');
+        renderEdges();
+    }
+
+    function renderNode(id) {
+        const n = FB.node(id);
+        const old = FB.el.querySelector('[data-node="' + id + '"]');
+        if (!n || !old) { renderAll(false); return; }
+        const t = document.createElement('template');
+        t.innerHTML = nodeHtml(n, false, 0);
+        old.replaceWith(t.content.firstElementChild);
+        renderEdges();
+    }
+
+    function portPoint(id, port) {
+        const n = FB.node(id), el = FB.el.querySelector('[data-node="' + id + '"]');
+        const p = el && el.querySelector(port === 'in' ? '.fbn-in' : '[data-port="' + port + '"]');
+        if (!n) return { x: 0, y: 0 };
+        if (!p) return { x: n.x + (port === 'in' ? 0 : NODE_W), y: n.y + 40 };
+        return { x: n.x + p.offsetLeft + p.offsetWidth / 2, y: n.y + p.offsetTop + p.offsetHeight / 2 };
+    }
+
+    function curve(a, b) {
+        const back = b.x < a.x + 30;
+        const dx = back ? 110 + Math.min(220, Math.abs(b.x - a.x) * 0.18 + Math.abs(b.y - a.y) * 0.25) : Math.max(50, Math.abs(b.x - a.x) * 0.5);
+        const c1 = { x: a.x + dx, y: a.y }, c2 = { x: b.x - dx, y: b.y };
+        const mid = { x: (a.x + 3 * c1.x + 3 * c2.x + b.x) / 8, y: (a.y + 3 * c1.y + 3 * c2.y + b.y) / 8 };
+        return { d: 'M' + a.x + ',' + a.y + ' C' + c1.x + ',' + c1.y + ' ' + c2.x + ',' + c2.y + ' ' + b.x + ',' + b.y, mid };
+    }
+
+    function renderEdges() {
+        const g = $('[data-fbe]', FB.el), labels = $('[data-fblabels]', FB.el);
+        if (!g) return;
+        let svg = '', lab = '';
+        FB.g.edges.forEach((e) => {
+            if (!FB.node(e.from) || !FB.node(e.to)) return;
+            const a = portPoint(e.from, e.port), b = portPoint(e.to, 'in');
+            b.x -= 2;
+            const c = curve(a, b);
+            const n = (FB.stats.edges || {})[e.from + ':' + e.port] || 0;
+            const sel = FB.selEdge === e.id;
+            svg += '<g class="fbe-g p-' + e.port + (sel ? ' is-sel' : '') + (n ? ' is-flow' : '') + '" data-edge="' + e.id + '"><path class="fbe-hit" d="' + c.d + '"/><path class="fbe" d="' + c.d + '" marker-end="url(#' + (sel ? 'nlfbArrowOn' : 'nlfbArrow') + ')"/></g>';
+            if (n || sel) lab += '<div class="fbe-label' + (sel ? ' is-sel' : '') + '" style="left:' + c.mid.x + 'px;top:' + c.mid.y + 'px" data-elabel="' + e.id + '">' + (n ? '<span title="People who went this way">' + ic('people') + nf(n) + '</span>' : '') + (sel ? '<button type="button" data-edel="' + e.id + '" title="Remove this arrow">' + ic('close') + '</button>' : '') + '</div>';
+        });
+        g.innerHTML = svg;
+        labels.innerHTML = lab;
+        $$('[data-edel]', labels).forEach((b) => b.addEventListener('pointerdown', (ev) => { ev.stopPropagation(); }));
+        $$('[data-edel]', labels).forEach((b) => b.addEventListener('click', (ev) => { ev.stopPropagation(); removeEdge(b.dataset.edel); }));
+    }
+
+    /* ----------------------------------------------------------- changes */
+
+    function snapshot() { FB.undo.push(JSON.stringify(FB.g)); if (FB.undo.length > 80) FB.undo.shift(); FB.redo = []; }
+    function changed(renderId) {
+        if (renderId === true) renderAll(false); else if (renderId) renderNode(renderId);
+        scheduleSave();
+        paintStatus(true);
+    }
+    function scheduleSave() {
+        clearTimeout(FB.saveT);
+        FB.saveT = setTimeout(saveDraft, 800);
+    }
+    async function saveDraft() {
+        FB.saveT = null;
+        if (FB.saving) { scheduleSave(); return; }
+        FB.saving = true;
+        paintStatus(true);
+        try {
+            const r = await call('funnel/flow', { body: { graph: FB.g } });
+            FB.problems = r.data.problems;
+            FB.dirty = r.data.dirty;
+            // The server may have tidied ids or dropped an arrow it does not allow: keep its copy for those.
+            const keepSel = FB.sel;
+            if (JSON.stringify(r.data.draft.edges) !== JSON.stringify(FB.g.edges) || r.data.draft.nodes.length !== FB.g.nodes.length) { FB.g = r.data.draft; FB.sel = FB.node(keepSel) ? keepSel : null; renderAll(false); paintPanel(); }
+        } catch (e) { toast(e.message, true); }
+        FB.saving = false;
+        paintStatus(false);
+    }
+
+    function paintStatus(saving) {
+        const s = $('[data-fbstatus]', FB.el);
+        if (!s) return;
+        const pb = $('[data-fbt="publish"]', FB.el), dc = $('[data-fbt="discard"]', FB.el);
+        const p = FB.problems || { blocking: [], warnings: [] };
+        if (saving || FB.saving || FB.saveT) s.innerHTML = '<span class="is-saving"><i></i>Saving the draft</span>';
+        else if (FB.dirty) s.innerHTML = '<span class="is-dirty"><i></i>Draft: not live yet</span>';
+        else s.innerHTML = '<span class="is-live"><i></i>' + (FB.version ? 'Live · version ' + FB.version + (FB.publishedAt ? ' · ' + h(dayWords(FB.publishedAt)) : '') : 'Never published') + '</span>';
+        pb.classList.toggle('is-gold', FB.dirty);
+        pb.disabled = !FB.dirty || !!p.blocking.length;
+        pb.title = p.blocking.length ? 'Fix first: ' + p.blocking[0] : (FB.dirty ? 'Make this draft the live flow' : 'Nothing new to publish');
+        dc.classList.toggle('nlk-hide', !FB.dirty);
+        const box = $('[data-fbprobs]', FB.el);
+        const all = p.blocking.map((x) => ['is-bad', x]).concat(p.warnings.map((x) => ['', x]));
+        box.innerHTML = all.length ? '<details' + (p.blocking.length ? ' open' : '') + '><summary>' + ic('warn') + (p.blocking.length ? p.blocking.length + ' to fix' : '') + (p.blocking.length && p.warnings.length ? ' · ' : '') + (p.warnings.length ? p.warnings.length + (p.warnings.length === 1 ? ' note' : ' notes') : '') + '</summary><ul>' + all.map((x) => '<li class="' + x[0] + '">' + h(x[1]) + '</li>').join('') + '</ul></details>' : '';
+    }
+
+    function addNode(type, x, y, from) {
+        snapshot();
+        const id = 'n' + uid();
+        const base = { id, type, x: Math.round(x / 10) * 10, y: Math.round(y / 10) * 10 };
+        const props = { email: { emailId: 0, withNews: true }, sequence: { title: 'New sequence', items: [] }, wait: { amount: 1, unit: 'days' }, condition: { check: 'opened_last', plans: [] }, goal: { check: 'clicked_any', plans: [], days: 7 }, end: {} }[type] || {};
+        FB.g.nodes.push(Object.assign(base, props));
+        if (from) {
+            FB.g.edges = FB.g.edges.filter((e) => !(e.from === from.id && e.port === from.port));
+            FB.g.edges.push({ id: 'e' + uid(), from: from.id, port: from.port, to: id });
+        }
+        FB.sel = id;
+        FB.selEdge = null;
+        changed(true);
+        paintPanel();
+        hideHelp();
+        return id;
+    }
+
+    function removeNode(id) {
+        const n = FB.node(id);
+        if (!n || n.type === 'start') return;
+        snapshot();
+        FB.g.nodes = FB.g.nodes.filter((x) => x.id !== id);
+        FB.g.edges = FB.g.edges.filter((e) => e.from !== id && e.to !== id);
+        if (FB.sel === id) FB.sel = null;
+        changed(true);
+        paintPanel();
+    }
+
+    function duplicateNode(id) {
+        const n = FB.node(id);
+        if (!n || n.type === 'start') return;
+        snapshot();
+        const c = clone(n);
+        c.id = 'n' + uid();
+        c.x += 40; c.y += 60;
+        if (c.items) c.items = c.items.map((i) => Object.assign({}, i, { id: 'i' + uid() }));
+        FB.g.nodes.push(c);
+        FB.sel = c.id;
+        changed(true);
+        paintPanel();
+    }
+
+    function addEdge(from, port, to) {
+        if (from === to) return;
+        const t = FB.node(to);
+        if (!t || t.type === 'start') return;
+        snapshot();
+        FB.g.edges = FB.g.edges.filter((e) => !(e.from === from && e.port === port));
+        FB.g.edges.push({ id: 'e' + uid(), from, port, to });
+        changed(true);
+    }
+
+    function removeEdge(id) {
+        snapshot();
+        FB.g.edges = FB.g.edges.filter((e) => e.id !== id);
+        if (FB.selEdge === id) FB.selEdge = null;
+        changed(true);
+    }
+
+    function undoRedo(redo) {
+        const from = redo ? FB.redo : FB.undo, to = redo ? FB.undo : FB.redo;
+        if (!from.length) return;
+        to.push(JSON.stringify(FB.g));
+        FB.g = JSON.parse(from.pop());
+        if (FB.sel && !FB.node(FB.sel)) FB.sel = null;
+        FB.selEdge = null;
+        changed(true);
+        paintPanel();
+    }
+
+    /** Lay the blocks out left to right, yes above no, the way people walk. */
+    function arrange() {
+        snapshot();
+        const out = {};
+        FB.g.edges.forEach((e) => { (out[e.from] = out[e.from] || []).push(e); });
+        Object.values(out).forEach((l) => l.sort((a, b) => (a.port === 'no') - (b.port === 'no')));
+        const col = {}, order = [];
+        const start = FB.g.nodes.find((n) => n.type === 'start');
+        const walk = (id, c, path) => {
+            if (path.has(id) || c > 80) return;
+            if (col[id] == null) order.push(id);
+            if (col[id] != null && col[id] >= c) return;
+            col[id] = c;
+            const p2 = new Set(path); p2.add(id);
+            (out[id] || []).forEach((e) => walk(e.to, c + 1, p2));
+        };
+        if (start) walk(start.id, 0, new Set());
+        const byCol = {};
+        order.forEach((id) => { (byCol[col[id]] = byCol[col[id]] || []).push(id); });
+        const tallest = Math.max(1, ...Object.values(byCol).map((l) => l.length));
+        Object.keys(byCol).forEach((c) => {
+            const l = byCol[c];
+            l.forEach((id, i) => { const n = FB.node(id); n.x = 40 + c * 300; n.y = 60 + (tallest - l.length) * 95 + i * 190; });
+        });
+        let k = 0;
+        const maxY = 60 + tallest * 190 + 60;
+        FB.g.nodes.forEach((n) => { if (col[n.id] == null) { n.x = 40 + (k % 6) * 300; n.y = maxY + Math.floor(k / 6) * 190; k++; } });
+        changed(true);
+        requestAnimationFrame(fitView);
+    }
+
+    /* ----------------------------------------------------------- pointer */
+
+    function worldAt(ev) {
+        const r = $('[data-fbview]', FB.el).getBoundingClientRect(), v = FB.view;
+        return { x: (ev.clientX - r.left - v.x) / v.z, y: (ev.clientY - r.top - v.y) / v.z, sx: ev.clientX - r.left, sy: ev.clientY - r.top };
+    }
+
+    function wireBoard(view) {
+        view.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const r = view.getBoundingClientRect();
+            if (e.ctrlKey || Math.abs(e.deltaY) >= Math.abs(e.deltaX)) zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016)));
+            else { FB.view.x -= e.deltaX; applyView(); }
+        }, { passive: false });
+
+        view.addEventListener('pointerdown', (e) => {
+            if (e.button !== 0) return;
+            if (e.target.closest('.fbe-label')) return;
+            const port = e.target.closest('.fbn-out');
+            const nodeEl = e.target.closest('.fbn');
+            const edge = e.target.closest('[data-edge]');
+            view.focus({ preventScroll: true });
+            closeQuick();
+            hideHelp();
+            if (port && nodeEl) { startConnect(e, nodeEl.dataset.node, port.dataset.port); return; }
+            if (nodeEl) { startDrag(e, nodeEl.dataset.node); return; }
+            if (edge) { FB.selEdge = edge.dataset.edge; FB.sel = null; renderEdges(); paintPanel(); return; }
+            startPan(e);
+        });
+
+        view.addEventListener('keydown', (e) => {
+            if (e.target.closest('input,textarea,select')) return;
+            if ((e.key === 'Delete' || e.key === 'Backspace') && (FB.sel || FB.selEdge)) { e.preventDefault(); if (FB.selEdge) removeEdge(FB.selEdge); else removeNode(FB.sel); }
+            else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undoRedo(e.shiftKey); }
+            else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); undoRedo(true); }
+            else if (e.key === 'Escape') { if (FB.sel || FB.selEdge) { FB.sel = null; FB.selEdge = null; renderAll(false); paintPanel(); } else if (FB.full) toggleFull(); }
+        });
+    }
+
+    function startPan(e) {
+        const v0 = Object.assign({}, FB.view), x0 = e.clientX, y0 = e.clientY;
+        let moved = false;
+        const view = $('[data-fbview]', FB.el);
+        view.classList.add('is-panning');
+        const move = (ev) => { const dx = ev.clientX - x0, dy = ev.clientY - y0; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; FB.view.x = v0.x + dx; FB.view.y = v0.y + dy; applyView(); };
+        const up = () => {
+            document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up);
+            view.classList.remove('is-panning');
+            if (!moved && (FB.sel || FB.selEdge)) { FB.sel = null; FB.selEdge = null; renderAll(false); paintPanel(); }
+        };
+        document.addEventListener('pointermove', move); document.addEventListener('pointerup', up);
+    }
+
+    function startDrag(e, id) {
+        const n = FB.node(id);
+        const el = FB.el.querySelector('[data-node="' + id + '"]');
+        const x0 = e.clientX, y0 = e.clientY, nx = n.x, ny = n.y;
+        const before = JSON.stringify(FB.g);
+        let moved = false, raf = 0;
+        if (FB.sel !== id) { FB.sel = id; FB.selEdge = null; $$('.fbn.is-sel', FB.el).forEach((x) => x.classList.remove('is-sel')); el.classList.add('is-sel'); renderEdges(); paintPanel(); }
+        FB.drag = { id };
+        const move = (ev) => {
+            const dx = (ev.clientX - x0) / FB.view.z, dy = (ev.clientY - y0) / FB.view.z;
+            if (!moved && Math.abs(dx) + Math.abs(dy) < 3) return;
+            if (!moved) { moved = true; el.classList.add('is-drag'); }
+            n.x = Math.round(nx + dx); n.y = Math.round(ny + dy);
+            el.style.left = n.x + 'px'; el.style.top = n.y + 'px';
+            if (!raf) raf = requestAnimationFrame(() => { raf = 0; renderEdges(); });
+        };
+        const up = () => {
+            document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up);
+            FB.drag = null;
+            el.classList.remove('is-drag');
+            if (moved) {
+                n.x = Math.round(n.x / 10) * 10; n.y = Math.round(n.y / 10) * 10;
+                el.style.left = n.x + 'px'; el.style.top = n.y + 'px';
+                FB.undo.push(before); FB.redo = [];
+                renderEdges();
+                changed(false);
+            }
+        };
+        document.addEventListener('pointermove', move); document.addEventListener('pointerup', up);
+    }
+
+    function startConnect(e, from, port) {
+        const tmp = $('[data-fbtmp]', FB.el);
+        const a = portPoint(from, port);
+        let target = null;
+        FB.drag = { connect: true };
+        FB.el.classList.add('is-connecting');
+        const move = (ev) => {
+            const w = worldAt(ev);
+            tmp.setAttribute('d', curve(a, { x: w.x, y: w.y }).d);
+            const hit = document.elementFromPoint(ev.clientX, ev.clientY);
+            const t = hit && hit.closest('.fbn');
+            const ok = t && t.dataset.node !== from && FB.node(t.dataset.node).type !== 'start' ? t : null;
+            if (ok !== target) { if (target) target.classList.remove('is-target'); target = ok; if (target) target.classList.add('is-target'); }
+        };
+        const up = (ev) => {
+            document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up);
+            FB.drag = null;
+            FB.el.classList.remove('is-connecting');
+            tmp.setAttribute('d', '');
+            if (target) { target.classList.remove('is-target'); addEdge(from, port, target.dataset.node); return; }
+            const w = worldAt(ev);
+            const view = $('[data-fbview]', FB.el).getBoundingClientRect();
+            if (ev.clientX >= view.left && ev.clientX <= view.right && ev.clientY >= view.top && ev.clientY <= view.bottom && Math.hypot(w.x - a.x, w.y - a.y) > 30) {
+                quickAdd(w, { id: from, port });
+            }
+        };
+        document.addEventListener('pointermove', move); document.addEventListener('pointerup', up);
+        move(e);
+    }
+
+    /** Let go of an arrow on empty space: pick the block that goes there, already connected. */
+    function quickAdd(w, from) {
+        closeQuick();
+        const v = FB.view;
+        const m = el('<div class="nlfb-quick" data-fbquick style="left:' + (w.x * v.z + v.x) + 'px;top:' + (w.y * v.z + v.y) + 'px"><small>Add a block here</small>' + ['email', 'sequence', 'wait', 'condition', 'goal', 'end'].map((t) => '<button type="button" data-q="' + t + '" style="--c:' + NT[t].c + '"><span>' + ic(NT[t].ic) + '</span>' + h(NT[t].name) + '</button>').join('') + '</div>');
+        $('[data-fbview]', FB.el).appendChild(m);
+        $$('[data-q]', m).forEach((b) => b.addEventListener('click', () => { closeQuick(); addNode(b.dataset.q, w.x + 6, w.y - 40, from); }));
+        m.addEventListener('pointerdown', (e) => e.stopPropagation());
+    }
+    function closeQuick() { const m = FB.el && FB.el.querySelector('[data-fbquick]'); if (m) m.remove(); }
+
+    function wireBar(root0) {
+        $$('[data-fbt]', root0).forEach((b) => b.addEventListener('click', () => {
+            const view = $('[data-fbview]', FB.el);
+            ({
+                undo: () => undoRedo(false), redo: () => undoRedo(true),
+                zin: () => zoomAt(view.clientWidth / 2, view.clientHeight / 2, 1.2), zout: () => zoomAt(view.clientWidth / 2, view.clientHeight / 2, 1 / 1.2),
+                fit: fitView, arrange, full: toggleFull, publish: () => publishFlow(b), discard: () => discardFlow(b),
+            })[b.dataset.fbt]();
+        }));
+        // The palette: drag a block onto the board, or tap it to drop it in the middle.
+        $$('[data-add]', root0).forEach((b) => b.addEventListener('pointerdown', (e) => {
+            if (e.button !== 0) return;
+            e.preventDefault();
+            const type = b.dataset.add;
+            const x0 = e.clientX, y0 = e.clientY;
+            let ghost = null;
+            const move = (ev) => {
+                if (!ghost && Math.hypot(ev.clientX - x0, ev.clientY - y0) > 5) {
+                    ghost = el('<div class="nlfb-ghost" style="--c:' + NT[type].c + '"><span>' + ic(NT[type].ic) + '</span><b>' + h(NT[type].name) + '</b></div>');
+                    portal.appendChild(ghost);
+                }
+                if (ghost) { ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; }
+            };
+            const up = (ev) => {
+                document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up);
+                const view = $('[data-fbview]', FB.el);
+                const r = view.getBoundingClientRect();
+                if (ghost) {
+                    ghost.remove();
+                    if (ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) { const w = worldAt(ev); addNode(type, w.x - NODE_W / 2, w.y - 30); }
+                } else {
+                    // A tap: in the middle of what is on screen, a little lower each time so blocks do not stack.
+                    const v = FB.view, k = FB.g.nodes.length % 5;
+                    addNode(type, (view.clientWidth / 2 - v.x) / v.z - NODE_W / 2 + k * 24, (view.clientHeight / 2 - v.y) / v.z - 50 + k * 24);
+                }
+            };
+            document.addEventListener('pointermove', move); document.addEventListener('pointerup', up);
+        }));
+    }
+
+    function toggleFull() {
+        FB.full = !FB.full;
+        FB.el.classList.toggle('is-full', FB.full);
+        document.body.style.overflow = FB.full ? 'hidden' : (openLayers ? 'hidden' : '');
+        const b = $('[data-fbt="full"]', FB.el);
+        b.innerHTML = ic(FB.full ? 'shrink' : 'expand');
+        b.title = FB.full ? 'Leave full screen (Esc)' : 'Full screen';
+        requestAnimationFrame(() => { renderEdges(); fitView(); $('[data-fbview]', FB.el).focus({ preventScroll: true }); });
+    }
+
+    async function publishFlow(btn) {
+        if (FB.saveT || FB.saving) { clearTimeout(FB.saveT); await saveDraft(); }
+        const p = FB.problems || { blocking: [], warnings: [] };
+        if (p.blocking.length) { toast('Fix first: ' + p.blocking[0], true); return; }
+        const notes = p.warnings.length ? ' Notes: ' + p.warnings.join(' ') : '';
+        if (!(await confirmBox('Publish this flow?', 'It becomes the live flow. People already in the funnel continue from where they stand; anyone on a block you removed moves on to the next block.' + notes, 'Publish'))) return;
+        await busy(btn, async () => {
+            const r = await call('funnel/flow/publish', { body: {} });
+            toast(r.message);
+            F.data = r.data.dashboard;
+            const keep = FB.sel;
+            mountFlow(FB.el, F.data.flow, false);
+            FB.sel = keep && FB.node(keep) ? keep : null;
+            renderAll(false); paintPanel();
+            refreshFunnel();
+        });
+    }
+
+    async function discardFlow(btn) {
+        if (!(await confirmBox('Throw away the changes?', 'The draft goes back to the live flow (version ' + FB.version + '). Your changes since then are lost.', 'Throw them away', true))) return;
+        clearTimeout(FB.saveT); FB.saveT = null;
+        await busy(btn, async () => {
+            const r = await call('funnel/flow/discard', { body: {} });
+            toast(r.message);
+            F.data = r.data.dashboard;
+            FB.undo = []; FB.redo = [];
+            mountFlow(FB.el, F.data.flow, false);
+        });
+    }
+
+    /* ------------------------------------------------------------ the panel */
+
+    function paintPanel() {
+        const box = $('[data-fbpanel]', FB.el);
+        if (!box) return;
+        const main = $('.nlfb-main', FB.el);
+        const n = FB.sel ? FB.node(FB.sel) : null;
+        const e = !n && FB.selEdge ? FB.g.edges.find((x) => x.id === FB.selEdge) : null;
+        main.classList.toggle('has-panel', !!(n || e));
+        if (!n && !e) { box.innerHTML = ''; return; }
+        if (e) {
+            const cnt = (FB.stats.edges || {})[e.from + ':' + e.port] || 0;
+            const fromN = FB.node(e.from), toN = FB.node(e.to);
+            box.innerHTML = '<div class="nlfb-ph"><span class="fbn-ic" style="--c:#64748b">' + ic('move') + '</span><div class="nlk-grow"><b>An arrow</b><small>' + h(nodeWords(fromN)[0]) + (portsOf(fromN.type).length > 1 ? ' (' + PORT_WORDS[fromN.type][e.port] + ')' : '') + ' → ' + h(nodeWords(toN)[0]) + '</small></div><button type="button" class="nlk-btn is-icon is-sm is-ghost" data-pclose>' + ic('close') + '</button></div>' +
+                '<div class="nlfb-pb"><div class="nlf-mini-kpis"><div><small>People who went this way</small><b>' + nf(cnt) + '</b></div></div><button type="button" class="nlk-btn is-danger" data-edel2>' + ic('trash') + '<span>Remove the arrow</span></button><small class="nlf-muted">Without it, people who take this way out leave the funnel there.</small></div>';
+            $('[data-pclose]', box).addEventListener('click', () => { FB.selEdge = null; renderEdges(); paintPanel(); });
+            $('[data-edel2]', box).addEventListener('click', () => removeEdge(e.id));
+            return;
+        }
+        const t = NT[n.type], st = (FB.stats.nodes || {})[n.id] || {};
+        const sent = st.sent || 0;
+        const stats = [['Here now', nf(st.here || 0)]];
+        if (n.type === 'email' || n.type === 'sequence') stats.push(['Sent', nf(sent)], ['Opened', pctWords(pct(st.opened || 0, sent)) + ' · ' + nf(st.opened || 0)], ['Clicked', pctWords(pct(st.clicked || 0, sent)) + ' · ' + nf(st.clicked || 0)], ['Left after', nf(st.unsub || 0)]);
+        portsOf(n.type).forEach((p) => { if (portsOf(n.type).length > 1) stats.push([PORT_WORDS[n.type][p], nf((FB.stats.edges || {})[n.id + ':' + p] || 0)]); });
+        if (n.type === 'start' || n.type === 'wait' || n.type === 'end') { const out = (FB.stats.edges || {})[n.id + ':out']; if (out != null) stats.push(['Passed through', nf(out)]); }
+        box.innerHTML = '<div class="nlfb-ph"><span class="fbn-ic" style="--c:' + t.c + '">' + ic(t.ic) + '</span><div class="nlk-grow"><b>' + h(t.name) + '</b><small>' + h(t.line) + '</small></div><button type="button" class="nlk-btn is-icon is-sm is-ghost" data-pclose title="Close">' + ic('close') + '</button></div>' +
+            '<div class="nlfb-pb">' +
+            '<div class="nlf-mini-kpis">' + stats.map((x) => '<div><small>' + h(x[0]) + '</small><b>' + h(x[1]) + '</b></div>').join('') + '</div>' +
+            '<div class="nlk-box" data-pset>' + panelFields(n) + '</div>' +
+            '<div class="nlk-box"><div class="nlk-line"><h4 class="nlk-grow">The people</h4><div class="nlk-seg" data-pwho><button type="button" data-v="here" class="is-on">Here now</button>' + (n.type === 'email' || n.type === 'sequence' ? '<button type="button" data-v="got">Got it</button><button type="button" data-v="opened">Opened</button><button type="button" data-v="clicked">Clicked</button>' : '') + '</div></div><div data-ppeople><div class="nlk-skel"></div></div></div>' +
+            (n.type !== 'start' ? '<div class="nlk-line" style="gap:6px"><button type="button" class="nlk-btn is-sm" data-pdup>' + ic('dup') + '<span>Duplicate</span></button><button type="button" class="nlk-btn is-sm is-ghost is-danger" data-pdel>' + ic('trash') + '<span>Delete the block</span></button></div>' : '') +
+            '</div>';
+        $('[data-pclose]', box).addEventListener('click', () => { FB.sel = null; renderAll(false); paintPanel(); });
+        const dup = $('[data-pdup]', box), del = $('[data-pdel]', box);
+        if (dup) dup.addEventListener('click', () => duplicateNode(n.id));
+        if (del) del.addEventListener('click', async () => { if (await confirmBox('Delete this block?', 'Its arrows go with it. People standing on it move on to the next block when you publish.', 'Delete', true)) removeNode(n.id); });
+        wireFields(n, $('[data-pset]', box));
+        let who = 'here';
+        const loadWho = async () => {
+            const pb = $('[data-ppeople]', box);
+            if (!pb) return;
+            try {
+                const r = await call('funnel/node/' + encodeURIComponent(n.id) + '/people' + (who === 'opened' || who === 'clicked' ? '?filter=' + who : ''));
+                const d = r.data;
+                const list = who === 'here' ? d.here.map((x) => ({ id: x.personId, name: x.name || x.email, sub: 'since ' + dayWords(x.since) + (x.next ? ' · next ' + until(x.next) : '') }))
+                    : d.rows.map((x) => ({ id: x.personId, name: x.name || x.email, sub: (x.status === 'failed' ? 'did not get it' : dayWords(x.sentAt || '') + (x.openedAt ? ' · opened' : '') + (x.clickedAt ? ' · clicked' : '')) + (n.type === 'sequence' ? ' · ' + (x.subject || '') : '') }));
+                pb.innerHTML = list.length ? list.slice(0, 60).map((x) => '<button type="button" class="nlf-wait" data-person="' + x.id + '"><i class="nlf-av">' + h(initials(x.name)) + '</i><span><b>' + h(x.name) + '</b><small>' + h(x.sub) + '</small></span></button>').join('') + (list.length > 60 ? '<small class="nlf-muted">And ' + nf(list.length - 60) + ' more.</small>' : '')
+                    : '<small class="nlf-muted">' + (who === 'here' ? 'Nobody is standing on this block right now.' : 'Nobody yet.') + '</small>';
+                $$('[data-person]', pb).forEach((b) => b.addEventListener('click', () => { if (+b.dataset.person) openPerson(+b.dataset.person); }));
+            } catch (x) { pb.innerHTML = '<div class="nlk-errline">' + h(x.message) + '</div>'; }
+        };
+        $$('[data-pwho] button', box).forEach((b) => b.addEventListener('click', () => { who = b.dataset.v === 'got' ? 'got' : b.dataset.v; $$('[data-pwho] button', box).forEach((x) => x.classList.toggle('is-on', x === b)); loadWho(); }));
+        loadWho();
+    }
+
+    function radioList(name, opts, cur) {
+        return '<div class="nlf-radios" data-radio="' + name + '">' + opts.map((o) => '<button type="button" class="nlf-radio' + (cur === o[0] ? ' is-on' : '') + '" data-v="' + o[0] + '"><i></i><span><b>' + h(o[1]) + '</b>' + (o[2] ? '<small>' + h(o[2]) + '</small>' : '') + '</span></button>').join('') + '</div>';
+    }
+    const planBoxes = (n) => '<div class="nlfb-plans" data-plans' + (n.check === 'plan' ? '' : ' hidden') + '>' + Object.keys(PLAN_WORDS).map((p) => '<label class="nlfb-chk"><input type="checkbox" value="' + p + '"' + ((n.plans || []).includes(p) ? ' checked' : '') + '><span>' + h(PLAN_WORDS[p]) + '</span></label>').join('') + '</div>';
+
+    function panelFields(n) {
+        const sendTime = timeWords((F.data && F.data.settings.sendTime) || '06:00');
+        switch (n.type) {
+            case 'start':
+                return '<h4>Who enters here</h4>' + radioList('who', [['everyone', 'Everyone who subscribes', 'Members who confirmed their email, and visitors who asked Anee on the site'], ['members', 'Members only', 'People with an anee.io account'], ['leads', 'Visitors without an account', 'People who asked Anee on the public site']], n.who) +
+                    '<small class="nlf-muted">They enter the moment they join, and go straight to the block this one points to.</small>';
+            case 'email': {
+                const e = FB.emails[n.emailId];
+                return '<h4>The email</h4>' + (n.emailId && e ? '<div class="nlfb-mail"><b>' + h(e.title) + '</b><small>' + h(e.gone ? 'Removed from the library: pick another' : e.subject) + '</small></div>' : '<div class="nlfb-mail is-empty"><b>No email yet</b><small>Pick one from the library, or write a new one.</small></div>') +
+                    '<div class="nlk-line" style="flex-wrap:wrap;gap:6px"><button type="button" class="nlk-btn is-sm ' + (n.emailId ? '' : 'is-gold') + '" data-pick>' + ic('mail') + '<span>' + (n.emailId ? 'Change the email' : 'Pick an email') + '</span></button>' +
+                    (n.emailId ? '<button type="button" class="nlk-btn is-sm" data-edit>' + ic('text') + '<span>Edit it</span></button><button type="button" class="nlk-btn is-sm" data-prev>' + ic('eye') + '<span>Preview</span></button><button type="button" class="nlk-btn is-sm" data-test>' + ic('send') + '<span>Test</span></button>' : '') + '</div>' +
+                    '<div class="nlk-line"><div class="nlk-grow"><b style="font-size:13.5px">News card at the bottom</b><br><small class="nlf-muted">The newest Latest in Agriculture story</small></div><button type="button" class="nlk-switch' + (n.withNews ? ' is-on' : '') + '" data-news></button></div>' +
+                    '<small class="nlf-muted">It goes the moment someone reaches this block (in the day, one email a day at most).</small>';
+            }
+            case 'sequence': {
+                const items = n.items || [];
+                const ist = FB.stats.items || {};
+                return '<label class="nlk-field"><span>Name</span><input class="nlk-in" data-title value="' + h(n.title || '') + '" placeholder="Week 1"></label>' +
+                    '<div class="nlk-line"><h4 class="nlk-grow">' + items.length + (items.length === 1 ? ' email' : ' emails') + '</h4><button type="button" class="nlk-btn is-sm is-gold" data-iadd>' + ic('plus') + '<span>Add an email</span></button></div>' +
+                    '<small class="nlf-muted">Day 0 goes when someone enters this block; day 3 goes three days later at ' + h(sendTime) + '. One email a day at most.</small>' +
+                    '<div class="nlfb-items">' + (items.length ? items.map((it, i) => {
+                        const e = FB.emails[it.emailId] || {}, s = ist[it.id] || {};
+                        return '<div class="nlfb-item' + (it.active ? '' : ' is-off') + '" data-i="' + i + '"><label class="nlfb-day"><small>Day</small><input type="number" min="0" max="3650" value="' + it.day + '" data-iday></label>' +
+                            '<button type="button" class="nlfb-item-t" data-iprev title="Preview"><b>' + h(e.title || ('Email #' + it.emailId)) + '</b><small>' + (s.sent ? nf(s.sent) + ' sent · ' + pctWords(pct(s.opened || 0, s.sent)) + ' opened' : h(e.gone ? 'Removed from the library' : e.subject || '')) + '</small></button>' +
+                            '<button type="button" class="nlf-chip' + (it.withNews ? ' is-on' : '') + '" data-inews title="News card at the bottom">' + ic('news') + '</button>' +
+                            '<button type="button" class="nlk-switch' + (it.active ? ' is-on' : '') + '" data-ion title="' + (it.active ? 'On' : 'Off: skipped') + '"></button>' +
+                            '<button type="button" class="nlk-btn is-icon is-sm is-ghost" data-idel title="Take it out">' + ic('close') + '</button></div>';
+                    }).join('') : '<div class="nlk-empty"><b>No emails yet</b>Add the first one: it goes on day 0.</div>') + '</div>';
+            }
+            case 'wait':
+                return '<h4>How long</h4><div class="nlk-line" style="gap:8px"><input type="number" class="nlk-in" style="width:96px" min="0" max="' + (n.unit === 'hours' ? 720 : 365) + '" value="' + n.amount + '" data-amount><div class="nlk-seg" data-unit><button type="button" data-v="days"' + (n.unit === 'days' ? ' class="is-on"' : '') + '>Days</button><button type="button" data-v="hours"' + (n.unit === 'hours' ? ' class="is-on"' : '') + '>Hours</button></div></div>' +
+                    '<small class="nlf-muted">' + (n.unit === 'days' ? 'Days: they move on that many days later, at ' + h(sendTime) + '.' : 'Hours: they move on that many hours after reaching this block.') + '</small>';
+            case 'condition':
+                return '<h4>The question</h4>' + radioList('check', Object.keys(FB.checks).map((k) => [k, FB.checks[k]]), n.check) + planBoxes(n) +
+                    '<small class="nlf-muted">Asked the moment someone reaches it: Yes goes out the top dot, No out the bottom one. "The last email" is the last funnel email they got.</small>';
+            case 'goal':
+                return '<h4>Wait until they</h4>' + radioList('check', Object.keys(FB.goals).map((k) => [k, FB.goals[k]]), n.check) + planBoxes(n) +
+                    '<label class="nlk-field"><span>For up to (days)</span><input type="number" class="nlk-in" style="width:110px" min="1" max="365" value="' + n.days + '" data-days></label>' +
+                    '<small class="nlf-muted">"Did it" goes out the moment it happens (a click counts after they reached this block). "Timed out" goes out at ' + h(sendTime) + ' after the last day.</small>';
+            case 'end':
+                return '<h4>The end</h4><small class="nlf-muted">People who reach this block finish the funnel. A way out with no arrow ends the funnel too.</small>';
+        }
+        return '';
+    }
+
+    function wireFields(n, box) {
+        const set = (fn, renderIt = true) => { snapshot(); fn(); changed(renderIt ? n.id : false); };
+        $$('[data-radio] .nlf-radio', box).forEach((b) => b.addEventListener('click', () => {
+            const key = b.closest('[data-radio]').dataset.radio;
+            set(() => { n[key] = b.dataset.v; });
+            $$('.nlf-radio', b.parentNode).forEach((x) => x.classList.toggle('is-on', x === b));
+            const pl = $('[data-plans]', box);
+            if (pl) pl.hidden = n.check !== 'plan';
+        }));
+        $$('[data-plans] input', box).forEach((c) => c.addEventListener('change', () => set(() => { n.plans = $$('[data-plans] input', box).filter((x) => x.checked).map((x) => x.value); })));
+        const on = (sel, ev, fn) => { const x = $(sel, box); if (x) x.addEventListener(ev, fn); };
+        on('[data-pick]', 'click', () => pickEmail(n.emailId ? 'Change the email' : 'Pick an email', (e) => { FB.emails[e.id] = { title: e.title, subject: e.subject }; set(() => { n.emailId = e.id; }); paintPanel(); }));
+        on('[data-edit]', 'click', () => openBuilder(n.emailId, null, { onSaved: (e) => { FB.emails[e.id] = { title: e.title, subject: e.subject }; renderNode(n.id); paintPanel(); } }));
+        on('[data-prev]', 'click', () => previewEmail(n.emailId, n.withNews, (FB.emails[n.emailId] || {}).title));
+        on('[data-test]', 'click', () => testEmail(n.emailId, n.withNews));
+        on('[data-news]', 'click', (e) => { set(() => { n.withNews = !n.withNews; }); e.currentTarget.classList.toggle('is-on', n.withNews); });
+        on('[data-title]', 'change', (e) => set(() => { n.title = e.target.value.trim().slice(0, 80); }));
+        on('[data-amount]', 'change', (e) => set(() => { n.amount = Math.max(0, Math.min(n.unit === 'hours' ? 720 : 365, parseInt(e.target.value, 10) || 0)); }));
+        $$('[data-unit] button', box).forEach((b) => b.addEventListener('click', () => { set(() => { n.unit = b.dataset.v; n.amount = Math.min(n.amount, n.unit === 'hours' ? 720 : 365); }); paintPanel(); }));
+        on('[data-days]', 'change', (e) => set(() => { n.days = Math.max(1, Math.min(365, parseInt(e.target.value, 10) || 1)); }));
+        // A sequence's emails.
+        on('[data-iadd]', 'click', () => pickEmail('Add an email to "' + (n.title || 'the sequence') + '"', (e) => {
+            FB.emails[e.id] = { title: e.title, subject: e.subject };
+            const last = (n.items || []).reduce((m, i) => Math.max(m, i.day), -1);
+            set(() => { n.items = (n.items || []).concat([{ id: 'i' + uid(), emailId: e.id, day: last + 1, withNews: true, active: true }]); });
+            paintPanel();
+        }));
+        $$('[data-i]', box).forEach((row) => {
+            const it = n.items[+row.dataset.i];
+            $('[data-iday]', row).addEventListener('change', (e) => { set(() => { it.day = Math.max(0, Math.min(3650, parseInt(e.target.value, 10) || 0)); n.items.sort((a, b) => a.day - b.day); }); paintPanel(); });
+            $('[data-iprev]', row).addEventListener('click', () => previewEmail(it.emailId, it.withNews, (FB.emails[it.emailId] || {}).title));
+            $('[data-inews]', row).addEventListener('click', (e) => { set(() => { it.withNews = !it.withNews; }); e.currentTarget.classList.toggle('is-on', it.withNews); });
+            $('[data-ion]', row).addEventListener('click', (e) => { set(() => { it.active = !it.active; }); e.currentTarget.classList.toggle('is-on', it.active); row.classList.toggle('is-off', !it.active); });
+            $('[data-idel]', row).addEventListener('click', () => { set(() => { n.items = n.items.filter((x) => x !== it); }); paintPanel(); });
+        });
     }
 
     /* ----------------------------------------------------- one person */
@@ -1988,15 +2561,17 @@
             const p = d.person;
             const stt = P_STATUS[p.status] || ['', p.status];
             $('[data-ph]', L).innerHTML = '<i class="nlf-av is-big">' + h(initials(p.name || p.email)) + '</i><div class="nlk-grow"><b>' + h(p.name || p.email) + '</b><small>' + h(p.email) + (p.member ? ' · member' : ' · not a member') + ' · joined ' + h(dayWords(p.joinedAt, true)) + (p.source === 'existing' ? ' (added by hand)' : '') + '</small></div><span class="nlf-st ' + stt[0] + '">' + h(stt[1]) + '</span><button type="button" class="nlk-btn is-icon is-ghost" data-x title="Close">' + ic('close') + '</button>';
-            const tl = d.sends.map((s) => '<div class="nlf-tl ' + (s.status === 'failed' ? 'is-fail' : s.clickedAt ? 'is-click' : s.openedAt ? 'is-open' : '') + '"><span class="nlf-tl-dot"></span><div><div class="nlk-line"><span class="nlf-day is-sm"><small>Day</small><b>' + (s.day == null ? '?' : s.day) + '</b></span><b class="nlk-grow">' + h(s.subject || '') + '</b></div>' +
-                '<small>' + (s.status === 'failed' ? '<span class="nlk-bad">Did not go: ' + h(s.error || '') + '</span>' : s.status === 'test' ? 'A test' : 'Sent ' + h(dayWords(s.sentAt) + ' ' + timeWords((s.sentAt || '').slice(11)))) +
-                (s.openedAt ? ' · opened ' + h(dayWords(s.openedAt) + ' ' + timeWords(s.openedAt.slice(11))) + (s.opens > 1 ? ' (' + s.opens + ' times)' : '') : (s.status === 'sent' ? ' · not opened yet' : '')) +
-                (s.clickedAt ? ' · clicked ' + s.clicks + (s.clicks === 1 ? ' time' : ' times') : '') + (s.unsubscribedAt ? ' · <span class="nlk-bad">unsubscribed here</span>' : '') + '</small>' +
-                (s.links && s.links.length ? '<div class="nlf-links">' + s.links.map((l) => '<a href="' + h(l.url) + '" target="_blank" rel="noopener" title="' + h(l.url) + '">' + ic('link') + h(l.url.replace(/^https?:\/\//, '').slice(0, 60)) + '</a>').join('') + '</div>' : '') + '</div></div>').join('');
-            const coming = d.coming.map((c) => '<div class="nlf-tl is-next"><span class="nlf-tl-dot"></span><div><div class="nlk-line"><span class="nlf-day is-sm"><small>Day</small><b>' + c.day + '</b></span><b class="nlk-grow">' + h(c.title) + '</b></div><small>Due ' + h(dayWords(c.at) + ' ' + timeWords(c.at.slice(11))) + ' · ' + h(until(c.at)) + '</small></div></div>').join('');
+            const tl = d.events.map((s) => s.kind === 'branch'
+                ? '<div class="nlf-tl is-branch"><span class="nlf-tl-dot"></span><div><b>' + h(s.block) + ': ' + (s.port === 'yes' ? 'yes' : 'no') + '</b><small>' + h(dayWords(s.at) + ' ' + timeWords(s.at.slice(11, 16))) + '</small></div></div>'
+                : '<div class="nlf-tl ' + (s.status === 'failed' ? 'is-fail' : s.clickedAt ? 'is-click' : s.openedAt ? 'is-open' : '') + '"><span class="nlf-tl-dot"></span><div><div class="nlk-line"><b class="nlk-grow">' + h(s.subject || '') + '</b>' + (s.block ? '<span class="nlf-ev-day">' + h(s.block) + '</span>' : '') + '</div>' +
+                    '<small>' + (s.status === 'failed' ? '<span class="nlk-bad">Did not go: ' + h(s.error || '') + '</span>' : 'Sent ' + h(dayWords(s.sentAt) + ' ' + timeWords((s.sentAt || '').slice(11)))) +
+                    (s.openedAt ? ' · opened ' + h(dayWords(s.openedAt) + ' ' + timeWords(s.openedAt.slice(11))) + (s.opens > 1 ? ' (' + s.opens + ' times)' : '') : (s.status === 'sent' ? ' · not opened yet' : '')) +
+                    (s.clickedAt ? ' · clicked ' + s.clicks + (s.clicks === 1 ? ' time' : ' times') : '') + (s.unsubscribedAt ? ' · <span class="nlk-bad">unsubscribed here</span>' : '') + '</small>' +
+                    (s.links && s.links.length ? '<div class="nlf-links">' + s.links.map((l) => '<a href="' + h(l.url) + '" target="_blank" rel="noopener" title="' + h(l.url) + '">' + ic('link') + h(l.url.replace(/^https?:\/\//, '').slice(0, 60)) + '</a>').join('') + '</div>' : '') + '</div></div>').join('');
+            const now = p.status === 'active' ? '<div class="nlf-tl is-next"><span class="nlf-tl-dot"></span><div><b>Now at: ' + h(p.where || 'Start') + '</b><small>' + (p.nextAt ? 'Next look ' + h(dayWords(p.nextAt) + ' ' + timeWords(p.nextAt.slice(11))) + ' · ' + h(until(p.nextAt)) : '') + '</small></div></div>' : '';
             $('[data-pb]', L).innerHTML = '<div class="nlf-mini-kpis">' + [['Emails', nf(p.sent)], ['Opened', nf(p.opened) + ' · ' + pctWords(pct(p.opened, p.sent))], ['Clicked', nf(p.clicked) + ' · ' + pctWords(pct(p.clicked, p.sent))]].map((x) => '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>').join('') + '</div>' +
                 (p.note ? '<div class="nlk-errline">' + h(p.note) + '</div>' : '') +
-                '<div class="nlk-box"><h4>Their funnel</h4><div class="nlf-timeline">' + (tl || '<small class="nlf-muted">No email yet.</small>') + (coming ? '<div class="nlf-tl-sep">Coming next</div>' + coming : '') + '</div></div>';
+                '<div class="nlk-box"><h4>Their path through the flow</h4><div class="nlf-timeline">' + (tl || '<small class="nlf-muted">No email yet.</small>') + now + '</div></div>';
         } catch (e) { $('[data-pb]', L).innerHTML = '<div class="nlk-errline">' + h(e.message) + '</div>'; }
     }
 

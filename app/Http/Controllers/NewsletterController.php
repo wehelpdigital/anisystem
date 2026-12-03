@@ -9,6 +9,7 @@ use App\Services\ResendMailer;
 use App\Support\MediaStore;
 use App\Support\Newsletter\Audience;
 use App\Support\Newsletter\Demo;
+use App\Support\Newsletter\Flow;
 use App\Support\Newsletter\Funnel;
 use App\Support\Newsletter\NewsEmail;
 use App\Support\Newsletter\NlSettings;
@@ -136,7 +137,7 @@ class NewsletterController extends Controller
 
         return $this->ok([
             'settings' => array_diff_key(NlSettings::all(), ['theme' => 1]) + ['newsAuto' => NewsEmail::auto(), 'newsEmails' => NewsEmail::emailing()],
-            'funnel' => Funnel::ready() ? ['enabled' => Funnel::on(), 'steps' => Funnel::steps(true)->count()] : null,
+            'funnel' => Funnel::ready() ? ['enabled' => Funnel::on()] : null,
             'theme' => Theme::get(),
             'themeDefaults' => Theme::DEFAULTS,
             'fonts' => array_map(fn ($f) => $f[0], Theme::FONTS),
@@ -565,44 +566,45 @@ class NewsletterController extends Controller
         if (! Funnel::ready()) {
             return $this->fail('The funnel tables are not on this database yet (the migration runs on deploy).', 503);
         }
-        $id = preg_match('~/(\d+)~', $path, $x) ? (int) $x[1] : 0;
+        $node = preg_match('~^funnel/node/([A-Za-z0-9_-]{1,40})/people$~', $path, $x) ? $x[1] : '';
+        $pid = preg_match('~^funnel/person/(\d+)$~', $path, $y) ? (int) $y[1] : 0;
+        $tester = trim((string) strtok(trim(preg_replace('~^mother:\s*~', '', $who) ?? ''), ' ')) ?: 'Juan';
 
         return match (true) {
             $m === 'GET' && $path === 'funnel' => $this->ok(Funnel::dashboard()),
             $m === 'GET' && $path === 'funnel/people' => $this->ok(Funnel::people(trim((string) $request->query('q', '')), (string) $request->query('status', ''),
-                (int) $request->query('step', 0), max(1, (int) $request->query('page', 1)))),
-            $m === 'GET' && (bool) preg_match('~^funnel/person/\d+$~', $path) => $this->ok(Funnel::person($id)),
-            $m === 'GET' && (bool) preg_match('~^funnel/step/\d+/people$~', $path) => $this->ok(Funnel::stepPeople($id, (string) $request->query('filter', ''))),
+                (string) $request->query('node', ''), max(1, (int) $request->query('page', 1)))),
+            $m === 'GET' && $pid > 0 => $this->ok(Funnel::person($pid)),
+            $m === 'GET' && $node !== '' => $this->ok(Funnel::nodePeople($node, (string) $request->query('filter', ''), (string) $request->query('item', ''))),
+            // The drawing: saved as it is edited, live only when published.
+            $m === 'POST' && $path === 'funnel/flow' => $this->ok(Flow::saveDraft((array) $request->input('graph', []), $who), 'Draft saved.'),
+            $m === 'POST' && $path === 'funnel/flow/publish' => (function () use ($who) {
+                $r = Flow::publish($who);
+                $say = 'Published as version ' . $r['version'] . '. People walk the new flow from their next step.';
+                if ($r['moved'] || $r['finished']) {
+                    $say .= ' ' . ($r['moved'] ? $r['moved'] . ' on removed blocks moved on to the next block' : '') . ($r['moved'] && $r['finished'] ? ', ' : '') . ($r['finished'] ? $r['finished'] . ' finished' : '') . '.';
+                }
+
+                return $this->ok(['publish' => $r, 'dashboard' => Funnel::dashboard()], $say);
+            })(),
+            $m === 'POST' && $path === 'funnel/flow/discard' => $this->ok(['draft' => Flow::discard(), 'dashboard' => Funnel::dashboard()], 'Changes thrown away: the draft is the live flow again.'),
             $m === 'POST' && $path === 'funnel/settings' => $this->ok(['dashboard' => Funnel::dashboard()], Funnel::saveSettings((array) $request->input('settings', []))),
-            $m === 'POST' && $path === 'funnel/step' => $this->ok(['step' => Funnel::addStep((int) $request->input('emailId'), $request->filled('day') ? (int) $request->input('day') : null, $who)], 'Step added.'),
-            $m === 'POST' && (bool) preg_match('~^funnel/step/\d+$~', $path) => (function () use ($request, $id, $who) {
-                Funnel::updateStep($id, (array) $request->input('step', []), $who);
-
-                return $this->ok([], 'Step saved.');
-            })(),
-            $m === 'POST' && (bool) preg_match('~^funnel/step/\d+/delete$~', $path) => (function () use ($id, $who) {
-                Funnel::removeStep($id, $who);
-
-                return $this->ok([], 'Step removed. People waiting for it get the next one.');
-            })(),
-            $m === 'POST' && (bool) preg_match('~^funnel/step/\d+/preview$~', $path) => $this->ok(['html' => Funnel::preview($id, $request->filled('emailId') ? (int) $request->input('emailId') : null,
-                $request->has('withNews') ? $request->boolean('withNews') : null)]),
-            $m === 'POST' && (bool) preg_match('~^funnel/step/\d+/test$~', $path) => (function () use ($request, $id, $who, $whoEmail) {
+            $m === 'POST' && $path === 'funnel/preview' => $this->ok(['html' => Funnel::preview((int) $request->input('emailId'), $request->boolean('withNews', true))]),
+            $m === 'POST' && $path === 'funnel/test' => (function () use ($request, $whoEmail, $tester) {
                 $to = trim((string) $request->input('to', '')) ?: (NlSettings::testTo() ?: $whoEmail);
                 if (! filter_var($to, FILTER_VALIDATE_EMAIL)) {
                     throw new \RuntimeException('Type the address the test should go to.');
                 }
-                $first = trim((string) strtok(trim(preg_replace('~^mother:\s*~', '', $who) ?? ''), ' ')) ?: 'Juan';
-                Funnel::test($id, $to, $first);
+                Funnel::test((int) $request->input('emailId'), $request->boolean('withNews', true), $to, $tester);
 
                 return $this->ok(['to' => $to], 'Test sent to ' . $to . ', with the news card as a subscriber sees it.');
             })(),
             $m === 'POST' && $path === 'funnel/enroll-existing' => (function () {
                 $n = Funnel::enrollExisting();
 
-                return $this->ok(['added' => $n, 'dashboard' => Funnel::dashboard()], $n ? $n . ' people put in the funnel. They start at day 0 today.' : 'Everyone on the lists is in the funnel already.');
+                return $this->ok(['added' => $n, 'dashboard' => Funnel::dashboard()], $n ? $n . ' people put in the funnel. They start at the Start block today.' : 'Everyone on the lists is in the funnel already.');
             })(),
-            $m === 'POST' && $path === 'funnel/run' => $this->ok(['run' => Funnel::run(40), 'dashboard' => Funnel::dashboard()], 'Checked: whoever was due got their email.'),
+            $m === 'POST' && $path === 'funnel/run' => $this->ok(['run' => Funnel::run(40), 'dashboard' => Funnel::dashboard()], 'Checked: whoever was due moved on.'),
             default => $this->fail('No such thing here.', 404),
         };
     }
