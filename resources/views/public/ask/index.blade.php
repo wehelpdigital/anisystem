@@ -325,7 +325,7 @@
                 <p class="ak-why">She uses these to fit the answer to your farm. Your answer is sent to your email.</p>
                 <p class="ak-limit">
                     <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path stroke-linecap="round" d="M8 3v4M16 3v4M3 10h18"/></svg>
-                    <span><b>One free question a week</b>, for farmers without an anee.io account. Already a member? <a href="{{ route('login') }}">Log in</a> and ask Anee in the app.</span>
+                    <span><b>One free question a week</b> for every farmer, members too. Want to ask Anee any time? She comes with Libre + Anee in the app. <a href="{{ route('login') }}">Log in</a></span>
                 </p>
                 <div class="ak-grid">
                     <div>
@@ -817,24 +817,23 @@
     const focusName = () => { if (window.matchMedia('(hover: hover)').matches) $('akName').focus({ preventScroll: true }); };
     $('akReset').addEventListener('click', () => { resetAll(); setTimeout(focusName, 380); });
 
-    /* ---- the refusal: a member, this email's week, or this browser's week ----
-       Said in a modal; closing it, by any way out, starts the form over. */
+    /* ---- the refusal: this email's week, or this browser's week ----
+       Said in a modal; closing it, by any way out, starts the form over. Members ask here too, one
+       question a week like everyone (2026-12-04); for them (d.member) the way on is the log in, where
+       Anee comes with Libre + Anee, never a new account. */
     const modal = $('akModal');
+    const MORE = (d) => d.member
+        ? 'Want Anee any time? Log in: she comes with Libre + Anee in the app.'
+        : 'Want Anee every day? Start with a free anee.io account.';
+    const NEXT = (d) => d.member ? ['Log in to anee.io', LOGIN] : ['Make a free account', SIGNUP];
     const WHY = {
-        member: {
-            ic: '👋', t: 'You are already a member',
-            p: (m) => `<b>${esc(m)}</b> already has an anee.io account. Log in and ask Anee inside the app, where she comes with Libre + Anee and every plan above it.`,
-            go: ['Log in to anee.io', LOGIN],
-        },
         week: {
             ic: '🗓️', t: 'You already asked Anee this week',
-            p: (m) => `Each email gets one free question a week, and <b>${esc(m)}</b> has used this week's. Want Anee every day? Start with a free anee.io account.`,
-            go: ['Make a free account', SIGNUP],
+            p: (m, d) => `Each email gets one free question a week, and <b>${esc(m)}</b> has used this week's. ${MORE(d)}`,
         },
         browser: {
             ic: '🗓️', t: 'This browser already asked this week',
-            p: () => 'One free question a week can be sent from each browser, and this one has used it. Want Anee every day? Start with a free anee.io account.',
-            go: ['Make a free account', SIGNUP],
+            p: (m, d) => `One free question a week can be sent from each browser, and this one has used it. ${MORE(d)}`,
         },
     };
     let shutTimer = null;
@@ -843,11 +842,12 @@
         const w = WHY[d.refused] || WHY.week;
         $('akModalIc').textContent = w.ic;
         $('akModalT').textContent = w.t;
-        $('akModalP').innerHTML = w.p(d.email || email);
+        $('akModalP').innerHTML = w.p(d.email || email, d);
         $('akModalWhen').hidden = !d.until;
         if (d.until) $('akModalDate').textContent = when(d.until, d.untilText);
-        $('akModalGo').textContent = w.go[0];
-        $('akModalGo').href = w.go[1];
+        const go = NEXT(d);
+        $('akModalGo').textContent = go[0];
+        $('akModalGo').href = go[1];
         clearTimeout(shutTimer);
         modal.hidden = false;
         document.documentElement.style.overflow = 'hidden';

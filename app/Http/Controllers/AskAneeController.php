@@ -38,11 +38,14 @@ use Illuminate\Support\Str;
  * person fills, and a rate limit per address; the model is only asked at
  * step 2 and on the first opening of the answer.
  *
- * Who may ask (the same day, on the owner's word): people who are not
- * members yet, one question a week. Both are judged on the email in the
- * database, at every step that could spend the question (refusal()). The
- * browser keeps its own week as well (a cookie set when the answer is sent),
- * so one person cannot spend a new address on every question.
+ * Who may ask: one question a week, judged on the email in the database at
+ * every step that could spend the question (refusal()). The browser keeps its
+ * own week as well (a cookie set when the answer is sent), so one person
+ * cannot spend a new address on every question. Members ask too, under the
+ * same week (the owner, 2026-12-04: "do not lock Try and Ask Anee for those
+ * who already registered ... the same limit, once a week ... it created a
+ * blockade on user experience"); a member is never written as a lead, since
+ * they are on the lists already as members (isMember()).
  */
 class AskAneeController extends Controller
 {
@@ -105,12 +108,13 @@ class AskAneeController extends Controller
             RateLimiter::hit($key, $decay);
         }
         $editing = ! empty($data['token']) ? $this->byToken($data['token']) : null;
+        $member = $this->isMember($email);
         if ($refused = $this->refusal($request, $email, $editing?->id)) {
             // Everyone who fills in the form joins the anee.io subscribers
             // list (the owner, 2026-10-02), even when this week's question is
             // already used. A member is on the list already, as a member, and
             // listing them again would stamp them a lead.
-            if (($refused->getData(true)['data']['refused'] ?? '') !== 'member') {
+            if (! $member) {
                 $name = (string) $data['name'];
                 app()->terminating(fn () => app(AskAneeLeads::class)->listOnly($email, $name));
             }
@@ -150,7 +154,8 @@ class AskAneeController extends Controller
             'first' => Str::before($fields['name'], ' ') ?: $fields['name'],
         ]];
         // The marketing side after the answer: the visitor waits on nothing.
-        $lead = fn () => app(AskAneeLeads::class)->captureFarm($q->fresh());
+        // A member is not a lead: no list, no CRM row.
+        $lead = fn () => $member ? null : app(AskAneeLeads::class)->captureFarm($q->fresh());
         if (function_exists('fastcgi_finish_request')) {
             response()->json($payload)->send();
             fastcgi_finish_request();
@@ -326,7 +331,7 @@ class AskAneeController extends Controller
          * through the middleware gets it sealed and attached. (Symfony's
          * send() finishes the FastCGI request before these callbacks run.) */
         app()->terminating(function () use ($q, $url) {
-            if ($now = $q->fresh()) {
+            if (($now = $q->fresh()) && ! $this->isMember((string) $now->email)) {
                 app(AskAneeLeads::class)->noteQuestion($now, $url);
             }
         });
@@ -495,24 +500,29 @@ class AskAneeController extends Controller
         return null;
     }
 
+    /** The email has a live anee.io login (the users table's collation ignores case). */
+    private function isMember(string $email): bool
+    {
+        $email = mb_strtolower(trim($email));
+
+        return $email !== '' && User::where('email', $email)->where('deleteStatus', 1)->exists();
+    }
+
     /**
      * Why this email (or this browser) may not ask now, or null.
      *
-     *   member   the email already has an anee.io login: they ask in the app
      *   week     the email was sent an answer in the last seven days
      *   browser  this browser was, under any email (the cookie's week)
      *
-     * The page shows each in a modal and starts the form over. $except is the
-     * question being asked now, which never counts against itself.
+     * Members ask like everyone else, one question a week (2026-12-04; before
+     * that a member was turned away to the app). The page shows each refusal
+     * in a modal and starts the form over; `member` tells it to offer the log
+     * in instead of a new account. $except is the question being asked now,
+     * which never counts against itself.
      */
     private function refusal(Request $request, string $email, ?int $except = null)
     {
         $email = mb_strtolower(trim($email));
-        if ($email !== '' && User::where('email', $email)->where('deleteStatus', 1)->exists()) {
-            return $this->json(false, 'This email already has an anee.io account. Log in to ask Anee.', [
-                'refused' => 'member', 'email' => $email,
-            ], 403);
-        }
         $last = $email === '' ? null : AsAskQuestion::where('email', $email)
             ->where('status', 'emailed')->where('deleteStatus', 1)
             ->where('emailedAt', '>=', now()->subDays(self::WEEK_DAYS))
@@ -538,6 +548,7 @@ class AskAneeController extends Controller
         return $this->json(false, $message, [
             'refused' => $why,
             'email' => $email,
+            'member' => $this->isMember($email),
             'until' => $until->toIso8601String(),
             'untilText' => $until->format('l, F j \a\t g:i A'),
         ], 403);
