@@ -1,0 +1,187 @@
+<?php
+
+namespace App\Support;
+
+/**
+ * The film at the top of the homepage (2026-12-06, the owner: "on top instead of the phone feature animated part, put
+ * this video ... make sure it looks good even on mobile", then "make sure the video has SEO tags in it and highly
+ * crawlable"): "anee.io, Every Tool for Your Farm", the 14:40 portrait cut.
+ *
+ * The files live in public/videos/site/ under one name: .mp4 (720x1280, faststart), .webp (the page's poster), .jpg and
+ * -16x9.jpg (the thumbnails search engines take), .vtt (the captions). Its chapters and every spoken line come from the
+ * film's own timeline (database/films/every-tool-for-your-farm.json), so the transcript on the page, the captions, the
+ * VideoObject with its key moments and the video sitemap all say exactly what the film says.
+ */
+final class HeroFilm
+{
+    private const DATA = 'films/every-tool-for-your-farm.json';
+
+    private const DIR = 'videos/site/';
+
+    private static ?array $data = null;
+
+    public static function data(): array
+    {
+        if (self::$data === null) {
+            $raw = @file_get_contents(database_path(self::DATA));
+            self::$data = is_string($raw) ? (json_decode($raw, true) ?: []) : [];
+        }
+
+        return self::$data;
+    }
+
+    public static function ready(): bool
+    {
+        $d = self::data();
+
+        return ! empty($d['key']) && is_file(public_path(self::DIR . $d['key'] . '.mp4'));
+    }
+
+    public static function name(): string
+    {
+        return (string) (self::data()['name'] ?? 'anee.io, Every Tool for Your Farm');
+    }
+
+    /** What the film shows, said the way the site says it: the tools first, then the safety, then free to start. */
+    public static function description(): string
+    {
+        return 'Every tool in anee.io, the smart farm app for Filipino farmers, in one film. Plan the season with the When to '
+            . 'Plant Analysis, the Variety Ranking Analysis, the NPK Plus Calculator and the Market Price Forecast. Watch the '
+            . 'crop with Satellite Analysis, Satellite Weather and the pest, disease and weed finders. Run every task on the '
+            . 'Cropping Schedule, sell right with the Benta o Bilad and Harvest Share calculators, and ask Anee, your smart '
+            . 'farm technician, anything about your own lot. Grow a bigger harvest and keep it safe from pests, drought, '
+            . 'floods, typhoons and lodging. Free to start.';
+    }
+
+    /** A file's public address, with its own version so a new cut is never served from an old cache. */
+    private static function file(string $suffix, bool $versioned = true): string
+    {
+        $path = self::DIR . (self::data()['key'] ?? 'anee-io-every-tool-for-your-farm') . $suffix;
+        $url = asset($path);
+
+        return $versioned ? $url . '?v=' . (@filemtime(public_path($path)) ?: 1) : $url;
+    }
+
+    public static function src(): string { return self::file('.mp4'); }
+
+    public static function poster(): string { return self::file('.webp'); }
+
+    public static function captions(): string { return self::file('.vtt'); }
+
+    /** The address search engines keep: no query string, so it stays the same from one cut to the next. */
+    public static function contentUrl(): string { return self::file('.mp4', false); }
+
+    /** @return string[] the portrait thumbnail and the wide one */
+    public static function thumbnails(): array
+    {
+        return [self::file('.jpg', false), self::file('-16x9.jpg', false)];
+    }
+
+    public static function seconds(): int
+    {
+        return (int) round((float) (self::data()['seconds'] ?? 0));
+    }
+
+    /** 880 -> PT14M40S */
+    public static function iso(?int $s = null): string
+    {
+        $s ??= self::seconds();
+        $h = intdiv($s, 3600);
+        $m = intdiv($s % 3600, 60);
+        $r = $s % 60;
+
+        return 'PT' . ($h ? $h . 'H' : '') . ($m ? $m . 'M' : '') . ($r || (! $h && ! $m) ? $r . 'S' : '');
+    }
+
+    /** 151.1 -> 2:31 */
+    public static function clock(float $s): string
+    {
+        $s = (int) floor($s);
+
+        return intdiv($s, 60) . ':' . str_pad((string) ($s % 60), 2, '0', STR_PAD_LEFT);
+    }
+
+    /**
+     * The chapters, each with where it ends and what is said in it.
+     *
+     * @return array<int, array{t: float, end: float, name: string, lines: string[]}>
+     */
+    public static function chapters(): array
+    {
+        $d = self::data();
+        $chapters = array_values($d['chapters'] ?? []);
+        $out = [];
+        foreach ($chapters as $i => $c) {
+            $out[$i] = ['t' => (float) $c['t'], 'end' => (float) ($chapters[$i + 1]['t'] ?? self::seconds()), 'name' => (string) $c['name'], 'lines' => []];
+        }
+        foreach ($d['lines'] ?? [] as $l) {
+            $i = (int) ($l['c'] ?? 0);
+            if (isset($out[$i])) {
+                $out[$i]['lines'][] = (string) $l['text'];
+            }
+        }
+
+        return $out;
+    }
+
+    /** For the tag under the film: [[seconds, chapter], ...] */
+    public static function cues(): array
+    {
+        return array_map(fn ($c) => [$c['t'], $c['name']], self::chapters());
+    }
+
+    public static function transcript(): string
+    {
+        return implode(' ', array_map(fn ($l) => (string) $l['text'], self::data()['lines'] ?? []));
+    }
+
+    /** The homepage at a moment of the film: the page starts the film there (?t=). */
+    public static function at(float $s): string
+    {
+        return rtrim(url('/'), '/') . '/?t=' . (int) floor($s) . '#film';
+    }
+
+    /** The VideoObject, with every chapter as a key moment and the whole transcript. */
+    public static function schema(): array
+    {
+        $root = rtrim(url('/'), '/');
+
+        return [
+            '@type' => 'VideoObject',
+            '@id' => $root . '/#film',
+            'name' => self::name(),
+            'description' => self::description(),
+            'thumbnailUrl' => self::thumbnails(),
+            'uploadDate' => (string) (self::data()['uploaded'] ?? now()->toAtomString()),
+            'duration' => self::iso(),
+            'contentUrl' => self::contentUrl(),
+            'url' => $root . '/#film',
+            'inLanguage' => 'en-PH',
+            'isFamilyFriendly' => true,
+            'keywords' => 'farm app Philippines, smart farm app, farm management app, increase rice yield, palay, mais, smart farm technician, precision agriculture',
+            'publisher' => ['@id' => $root . '/#org'],
+            'creator' => ['@id' => $root . '/#org'],
+            'transcript' => self::transcript(),
+            'hasPart' => array_map(fn ($c) => [
+                '@type' => 'Clip',
+                'name' => $c['name'],
+                'startOffset' => (int) floor($c['t']),
+                'endOffset' => (int) floor($c['end']),
+                'url' => self::at($c['t']),
+            ], self::chapters()),
+        ];
+    }
+
+    /** The homepage's entry in the video sitemap. */
+    public static function sitemap(): array
+    {
+        return [
+            'thumbnail' => self::thumbnails()[0],
+            'title' => self::name(),
+            'description' => self::description(),
+            'content' => self::contentUrl(),
+            'duration' => self::seconds(),
+            'published' => (string) (self::data()['uploaded'] ?? ''),
+        ];
+    }
+}

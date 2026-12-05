@@ -3,7 +3,6 @@
    the hero paints without it and what follows waits for it, never undressed. Split from the head block by the
    scratchpad speed/split.py + classify.mjs: a rule that any element of the header or the hero matches stayed in the
    head, and no rule here outranks one it used to lose to. New first screen styles belong in the head block. */
-.hp-hero-phone figcaption span.is-swap { opacity: 0; transform: translateY(4px); }
 .hp-tour { margin-top: 1.6rem; display: inline-flex; align-items: center; gap: .7rem; font-weight: 800; color: #fff;
     background: none; border: 0; cursor: pointer; padding: 0; }
 .hp-tour-dot { position: relative; width: 2.6rem; height: 2.6rem; border-radius: 999px; display: grid; place-items: center;

@@ -15,6 +15,18 @@
         $hpApp = ['@context' => 'https://schema.org'] + \App\Support\AneePitch::appSchema();
     @endphp
     <script type="application/ld+json">{!! json_encode($hpApp, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    {{-- The film at the top (2026-12-06, the owner: "make sure the video has SEO tags in it and highly crawlable"): a
+         VideoObject with its thumbnails, length, file, transcript and every chapter as a key moment (?t= starts the
+         film there), the og:video tags for shares, and an entry in the video sitemap (SitePageController::sitemap). --}}
+    @if (\App\Support\HeroFilm::ready())
+        @php $hpFilm = ['@context' => 'https://schema.org'] + \App\Support\HeroFilm::schema(); @endphp
+        <script type="application/ld+json">{!! json_encode($hpFilm, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+        <meta property="og:video" content="{{ \App\Support\HeroFilm::contentUrl() }}">
+        <meta property="og:video:secure_url" content="{{ \App\Support\HeroFilm::contentUrl() }}">
+        <meta property="og:video:type" content="video/mp4">
+        <meta property="og:video:width" content="720">
+        <meta property="og:video:height" content="1280">
+    @endif
 @endpush
 
 {{-- THE HOMEPAGE (rebuilt 2026-10-05). One argument, told in order:
@@ -70,28 +82,30 @@
         <div class="hp-hero-glow" aria-hidden="true"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 hp-hero-in">
-            {{-- Anee in the app, on a phone to the left of the words (2026-10-29, the owner: "add the phone again to the left
-                 before the main hero text then adjust everything accordingly"; then: "show anee auto daily screen and
-                 some analysis results like when to plant, pricing forecast, also satellite view"). One 28 second film,
-                 crossfaded (public/videos/site/anee-phone-tour.mp4): Anee Auto's season and today's plan (recorded from
-                 the demo season 17), the When to Plant ranking, the price forecast, a satellite reading and the farm on
-                 the satellite map. The tag under the phone names what is showing (data-cues, seconds into the film).
-                 Plays only while the hero is seen; wide screens only, where the hero becomes three columns. --}}
-            @php
-                $hpTour = 'videos/site/anee-phone-tour';
-                $hpTourV = '?v=' . (@filemtime(public_path($hpTour . '.mp4')) ?: 1);
-                $hpCues = [[0, 'Anee Auto, your day'], [7.1, 'When to plant'], [12.6, 'Price forecast'], [18.1, 'Satellite reading'], [22.1, 'Your farm from space']];
-            @endphp
-            <figure class="hp-hero-phone animate-fade-up" aria-hidden="true" data-hero-phone data-cues='@json($hpCues)'>
-                <div class="hp-phone is-sm">
-                    <div class="hp-phone-scr">
-                        <video class="hp-film" muted loop playsinline preload="none" data-late-poster="{{ asset($hpTour . '.webp') . $hpTourV }}" width="420" height="910">
-                            <source src="{{ asset($hpTour . '.mp4') . $hpTourV }}" type="video/mp4">
+            {{-- The film, where the phone tour was (2026-12-06, the owner: "on top instead of the phone feature animated
+                 part, put this video and space accordingly, make sure it looks good even on mobile"): "anee.io, Every Tool
+                 for Your Farm", the 14:40 portrait cut (App\Support\HeroFilm). It plays muted while it is seen, its own
+                 captions burned in; "Watch with sound" starts it over with sound and the player's controls. The tag under
+                 it names the chapter showing. Left of the words on wide screens, beside them on a laptop, under them on a
+                 phone and a tablet. --}}
+            @php $HF = \App\Support\HeroFilm::class; @endphp
+            @if ($HF::ready())
+                <figure class="hp-hero-film animate-fade-up" id="film" data-hero-film data-cues='@json($HF::cues())' style="animation-delay:.1s">
+                    <div class="hp-hf-frame">
+                        <video class="hp-hf-video" muted loop playsinline preload="none" width="720" height="1280"
+                               data-late-poster="{{ $HF::poster() }}" title="{{ $HF::name() }}" aria-label="{{ $HF::name() }}, a {{ intdiv($HF::seconds(), 60) }} minute film">
+                            <source src="{{ $HF::src() }}" type="video/mp4">
+                            <track kind="captions" srclang="en" label="English" src="{{ $HF::captions() }}">
                         </video>
+                        <span class="hp-hf-len" aria-hidden="true">{{ $HF::clock($HF::seconds()) }}</span>
+                        <button type="button" class="hp-hf-sound" data-hf-sound>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>
+                            <span>Watch with sound</span>
+                        </button>
                     </div>
-                </div>
-                <figcaption><img src="{{ $face }}" alt="" width="40" height="40" loading="lazy"><span data-hero-cue>{{ $hpCues[0][1] }}</span></figcaption>
-            </figure>
+                    <figcaption><img src="{{ $face }}" alt="" width="40" height="40" loading="lazy"><span data-hero-cue>{{ $HF::cues()[0][1] ?? $HF::name() }}</span></figcaption>
+                </figure>
+            @endif
             <div class="hp-hero-copy">
                 <span class="hp-chip animate-fade-up">
                     <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1.07A6 6 0 0116 10c0 4-3 6-6 8-3-2-6-4-6-8a6 6 0 015-5.93V3a1 1 0 011-1z"/></svg>
@@ -151,6 +165,34 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
         </a>
     </section>
+
+    {{-- The film's words, under the hero (2026-12-06, "highly crawlable"): every chapter with its time and every line
+         the film says, in the page itself for search engines, AI assistants and anyone who cannot play sound. A
+         chapter's time starts the film there. Folded until asked for. --}}
+    @if ($HF::ready())
+        <section class="hp-fw" aria-labelledby="hpFwName">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <details class="hp-fw-box" data-hf-words>
+                    <summary>
+                        <span class="hp-fw-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
+                        <span class="hp-fw-t"><b id="hpFwName">{{ $HF::name() }}</b><small>The film above, {{ $HF::clock($HF::seconds()) }} long: what it says, chapter by chapter</small></span>
+                        <span class="hp-fw-more" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></span>
+                    </summary>
+                    <div class="hp-fw-body">
+                        <p class="hp-fw-about">{{ $HF::description() }}</p>
+                        <ol class="hp-fw-chs">
+                            @foreach ($HF::chapters() as $c)
+                                <li>
+                                    <h3><a href="{{ $HF::at($c['t']) }}" data-hf-seek="{{ (int) floor($c['t']) }}"><span>{{ $HF::clock($c['t']) }}</span>{{ $c['name'] }}</a></h3>
+                                    @foreach (array_chunk($c['lines'], 3) as $para)<p>{{ implode(' ', $para) }}</p>@endforeach
+                                </li>
+                            @endforeach
+                        </ol>
+                    </div>
+                </details>
+            </div>
+        </section>
+    @endif
 
     {{-- The first screen is whole here: show it now, and the rest streams in below it (partials.boot-veil, 2026-11-18
          speed audit: the hero waited for 1.2 MB of page). Any <style> written in the body goes to the head anyway
@@ -2081,24 +2123,70 @@
         animation: aneeBreath 8s ease-in-out infinite; pointer-events: none; }
     .hp-hero-in { display: grid; gap: 3rem; align-items: center; padding-top: 4rem; padding-bottom: 5.5rem; }
     @media (min-width: 1024px) { .hp-hero-in { grid-template-columns: 1.08fr .92fr; gap: 3.5rem; padding-top: 5.5rem; padding-bottom: 6.5rem; } }
-    /* The phone with Anee's chat, left of the words: three columns on wide screens, inside the page's own width so the
-       hero lines up with the header (the heading and the lede a little smaller, the circle a little narrower); hidden
-       below, where there is no room. */
-    .hp-hero-phone { display: none; position: relative; margin: 0; }
-    .hp-hero-phone .hp-phone { max-width: none; box-shadow: 0 0 0 2px rgb(245 197 24 / .5), 0 0 40px rgb(245 197 24 / .22), 0 50px 90px -40px rgb(0 0 0 / .9), 0 0 0 1px rgb(255 255 255 / .1) inset;
-        animation: hpBob 6s ease-in-out 1.2s infinite; }
-    .hp-hero-phone::before { content: ''; position: absolute; inset: 8% -18%; z-index: -1; border-radius: 999px; filter: blur(30px);
-        background: radial-gradient(closest-side, rgb(245 197 24 / .28), rgb(168 204 126 / .12) 60%, transparent); }
-    .hp-hero-phone figcaption { display: flex; align-items: center; gap: .4rem; width: max-content; margin: 1.1rem auto 0; padding: .32rem .8rem .32rem .35rem; border-radius: 999px;
+    /* The film (2026-12-06, App\Support\HeroFilm), where the phone tour was. Order: the words first on a phone and a
+       tablet, then the film, then Anee's circle; beside the words on a laptop, with the circle under both; left of the
+       words on a wide screen, three columns inside the page's own width. */
+    .hp-hero-copy { order: 1; }
+    .hp-hero-film { order: 2; position: relative; margin: 0; justify-self: center; width: min(19rem, 84vw); }
+    .hp-hero-stage { order: 3; }
+    .hp-hero-film::before { content: ''; position: absolute; inset: 6% -16%; z-index: -1; border-radius: 999px; filter: blur(32px);
+        background: radial-gradient(closest-side, rgb(245 197 24 / .26), rgb(168 204 126 / .12) 60%, transparent); pointer-events: none; }
+    .hp-hf-frame { position: relative; aspect-ratio: 9 / 16; padding: .42rem; border-radius: 1.9rem; background: linear-gradient(155deg, #2a3820, #0b1207 60%);
+        box-shadow: 0 0 0 2px rgb(245 197 24 / .5), 0 0 40px rgb(245 197 24 / .2), 0 50px 90px -40px rgb(0 0 0 / .9), 0 0 0 1px rgb(255 255 255 / .1) inset; }
+    .hp-hf-video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 1.5rem; background: #0b1207; }
+    .hp-hf-len { position: absolute; top: 1.05rem; right: 1.05rem; padding: .2rem .55rem; border-radius: 999px; font-size: .72rem; font-weight: 800;
+        color: #fff; background: rgb(8 14 5 / .6); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); backdrop-filter: blur(6px);
+        transition: opacity .3s var(--hp-ease); pointer-events: none; }
+    .hp-hf-sound { position: absolute; left: 50%; bottom: 1.3rem; display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap;
+        padding: .62rem 1.05rem .62rem .85rem; border-radius: 999px; font-size: .9rem; font-weight: 800; color: #14210c; background: #f5c518; cursor: pointer;
+        box-shadow: 0 0 0 4px rgb(245 197 24 / .25), 0 14px 30px -12px rgb(0 0 0 / .8);
+        transform: translateX(-50%); transition: opacity .3s var(--hp-ease), transform .3s var(--hp-ease), box-shadow .3s var(--hp-ease); }
+    .hp-hf-sound svg { width: 1.15rem; height: 1.15rem; }
+    .hp-hf-sound:hover { transform: translateX(-50%) translateY(-2px); box-shadow: 0 0 0 6px rgb(245 197 24 / .3), 0 18px 34px -12px rgb(0 0 0 / .85); }
+    .hp-hf-sound:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .hp-hero-film.is-loud .hp-hf-sound, .hp-hero-film.is-loud .hp-hf-len { opacity: 0; transform: translateX(-50%) translateY(8px); pointer-events: none; }
+    .hp-hero-film.is-loud .hp-hf-len { transform: none; }
+    .hp-hero-film figcaption { display: flex; align-items: center; gap: .4rem; width: max-content; max-width: 100%; margin: 1.1rem auto 0; padding: .32rem .8rem .32rem .35rem; border-radius: 999px;
         font-size: .8rem; font-weight: 900; color: #14210c; background: #f5c518; box-shadow: 0 12px 26px -12px rgb(0 0 0 / .7); }
-    .hp-hero-phone figcaption img { width: 1.4rem; height: 1.4rem; border-radius: 999px; object-fit: cover; box-shadow: 0 0 0 2px #fff; }
-    .hp-hero-phone figcaption span { display: inline-block; transition: opacity .22s ease, transform .22s cubic-bezier(.22,1,.36,1); }
-    @media (min-width: 1280px) {
-        .hp-hero .hp-hero-in { grid-template-columns: 12.5rem minmax(0, 1fr) minmax(0, 28rem); gap: 2.5rem; }
-        .hp-hero-phone { display: block; }
-        .hp-hero .hp-h1 { font-size: clamp(3rem, 4.1vw, 3.6rem); }
-        .hp-hero .hp-lede { font-size: 1.05rem; }
+    .hp-hero-film figcaption img { width: 1.4rem; height: 1.4rem; border-radius: 999px; object-fit: cover; box-shadow: 0 0 0 2px #fff; }
+    .hp-hero-film figcaption span { display: inline-block; transition: opacity .22s ease, transform .22s cubic-bezier(.22,1,.36,1); }
+    .hp-hero-film figcaption span.is-swap { opacity: 0; transform: translateY(4px); }
+    @media (min-width: 1024px) and (max-width: 1279.98px) {
+        .hp-hero .hp-hero-in { grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 3rem; row-gap: 1rem; }
+        .hp-hero-copy { grid-column: 1; grid-row: 1; }
+        .hp-hero-film { grid-column: 2; grid-row: 1; width: 100%; }
+        .hp-hero-stage { grid-column: 1 / -1; grid-row: 2; }
     }
+    @media (min-width: 1280px) {
+        .hp-hero .hp-hero-in { grid-template-columns: 16.5rem minmax(0, 1fr) minmax(0, 25rem); gap: 2.5rem; }
+        .hp-hero-film { order: 0; width: 100%; }
+        .hp-hero .hp-h1 { font-size: clamp(2.9rem, 3.9vw, 3.5rem); }
+        .hp-hero .hp-lede { font-size: 1.02rem; }
+    }
+
+    /* The film's words, under the hero: one folded bar on the hero's own dark green. */
+    .hp-fw { background: #0d1608; color: #e6eddd; padding: 0 0 1.4rem; }
+    .hp-fw-box { border-radius: 1.3rem; background: rgb(255 255 255 / .05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); overflow: hidden; }
+    .hp-fw-box summary { display: flex; align-items: center; gap: .85rem; padding: .85rem 1rem; cursor: pointer; list-style: none; }
+    .hp-fw-box summary::-webkit-details-marker { display: none; }
+    .hp-fw-box summary:focus-visible { outline: 3px solid #f5c518; outline-offset: -3px; border-radius: 1.3rem; }
+    .hp-fw-play { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 999px; color: #14210c; background: #f5c518; }
+    .hp-fw-play svg { width: 1.1rem; height: 1.1rem; margin-left: .12rem; }
+    .hp-fw-t { flex: 1; min-width: 0; display: grid; gap: .1rem; }
+    .hp-fw-t b { font-size: 1rem; font-weight: 800; color: #fff; }
+    .hp-fw-t small { font-size: .84rem; font-weight: 600; color: #b9c8ab; }
+    .hp-fw-more { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; background: rgb(255 255 255 / .08); transition: transform .3s var(--hp-ease); }
+    .hp-fw-more svg { width: 1.1rem; height: 1.1rem; }
+    .hp-fw-box[open] .hp-fw-more { transform: rotate(180deg); }
+    .hp-fw-body { padding: 0 1rem 1.2rem; overflow: hidden; }
+    .hp-fw-about { max-width: 60rem; font-size: .95rem; line-height: 1.7; color: #dde6d4; }
+    .hp-fw-chs { display: grid; gap: 1.1rem; margin-top: 1.1rem; }
+    @media (min-width: 900px) { .hp-fw-chs { grid-template-columns: 1fr 1fr; column-gap: 2.2rem; } }
+    .hp-fw-chs h3 { font-size: 1rem; font-weight: 800; }
+    .hp-fw-chs h3 a { display: inline-flex; align-items: center; gap: .55rem; color: #fff; text-decoration: none; }
+    .hp-fw-chs h3 a span { padding: .12rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 800; color: #14210c; background: #f5c518; transition: box-shadow .25s var(--hp-ease); }
+    .hp-fw-chs h3 a:hover span { box-shadow: 0 0 0 4px rgb(245 197 24 / .25); }
+    .hp-fw-chs p { margin-top: .4rem; font-size: .9rem; line-height: 1.7; color: #cdd8c1; }
     .hp-chip { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .95rem; border-radius: 999px;
         font-size: .85rem; font-weight: 700; color: #f4d778; background: rgb(255 255 255 / .1);
         box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2); backdrop-filter: blur(8px); }
@@ -2215,9 +2303,9 @@
 
     @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .hp-hero-phone .hp-phone, .hp-hero-bg, .hp-hero-glow, .hp-stage-ring, .hp-shimmer, .hp-mark-line, .hp-mark-line path, .hp-go::after, .hp-tour-dot::before, .hp-float, .hp-down,
+        .hp-hero-bg, .hp-hero-glow, .hp-stage-ring, .hp-shimmer, .hp-mark-line, .hp-mark-line path, .hp-go::after, .hp-tour-dot::before, .hp-float, .hp-down,
         .hp-biz-b, .hp-final-face, .hp-live, .hp-read i, .hp-sum-ico, .hp-sum-ico svg, .hp-vs-group.is-visible .hp-vs-new > span { animation: none !important; }
-        .hp-phone.is-hero, .hp-st-pane, .hp-tool, .hp-msg, .hp-read, .hp-film, .hp-film-tag, .hp-modal, .hp-modal-box,
+        .hp-phone.is-hero, .hp-hf-sound, .hp-hf-len, .hp-fw-more, .hp-st-pane, .hp-tool, .hp-msg, .hp-read, .hp-film, .hp-film-tag, .hp-modal, .hp-modal-box,
         .hp-go, .hp-alt, .hp-prec-row, .hp-prec-rights li, .hp-prec-old, .hp-prec-card, .hp-prec-checks li, .hp-prec-bar i, .hp-prec-on, .hp-st-tab, .hp-gain, .hp-q, .hc-card, .hg-shelf, .hg-lead img, .hg-row, .hg-row svg, .hg-all, .hg-all svg, .hg-read svg, .hq-body, .hp-topic { transition: none !important; }
         .hp-mark-line { -webkit-clip-path: none; clip-path: none; }
     }
@@ -2352,24 +2440,74 @@
         stage.addEventListener('pointerleave', () => { stage.style.setProperty('--ry', '0deg'); stage.style.setProperty('--rx', '0deg'); });
     }
 
-    /* The phone with Anee in the app, left of the words: plays only while seen, and only where it shows; the tag under it
-       names what the film is showing. */
-    const heroPhone = document.querySelector('[data-hero-phone]');
-    if (heroPhone && !reduce && 'IntersectionObserver' in window) {
-        const pv = heroPhone.querySelector('video'), tag = heroPhone.querySelector('[data-hero-cue]');
-        const cues = JSON.parse(heroPhone.dataset.cues || '[]');
-        let cue = 0;
-        pv.addEventListener('timeupdate', () => {
-            let k = 0;
-            cues.forEach((c, i) => { if (pv.currentTime >= c[0]) k = i; });
-            if (k === cue || !tag) return;
+    /* The film at the top (App\Support\HeroFilm). Muted, it plays only while it is seen (never on Save Data or reduced
+       motion, where the poster and the button wait). "Watch with sound" starts it over, or at ?t=, with sound and the
+       player's controls; from then on it is the visitor's, and scrolling away does not stop it. A chapter's time in
+       the film's words below does the same from that chapter. The tag under it names the chapter showing. */
+    const heroFilm = document.querySelector('[data-hero-film]');
+    if (heroFilm) {
+        const fv = heroFilm.querySelector('video'), tag = heroFilm.querySelector('[data-hero-cue]'), sound = heroFilm.querySelector('[data-hf-sound]');
+        const cues = JSON.parse(heroFilm.dataset.cues || '[]');
+        const saveData = !!(navigator.connection && navigator.connection.saveData);
+        const asked = Math.max(0, parseInt(new URLSearchParams(location.search).get('t') || '0', 10) || 0);
+        let cue = 0, loud = false, started = false;
+        const show = (k) => {
+            if (k === cue || !tag || !cues[k]) return;
             cue = k;
             tag.classList.add('is-swap');
             setTimeout(() => { tag.textContent = cues[k][1]; tag.classList.remove('is-swap'); }, 220);
+        };
+        fv.addEventListener('timeupdate', () => {
+            let k = 0;
+            cues.forEach((c, i) => { if (fv.currentTime >= c[0]) k = i; });
+            show(k);
         });
-        new IntersectionObserver((es) => es.forEach((e) => {
-            if (e.isIntersecting && heroPhone.offsetWidth) pv.play().catch(() => {}); else pv.pause();
-        }), { threshold: .25 }).observe(heroPhone);
+        const from = (t) => { try { fv.currentTime = t; } catch (_) { fv.addEventListener('loadedmetadata', () => { fv.currentTime = t; }, { once: true }); } };
+        const withSound = (t) => {
+            loud = true;
+            heroFilm.classList.add('is-loud');
+            fv.loop = false;
+            fv.muted = false;
+            fv.controls = true;
+            from(t);
+            fv.play().catch(() => { fv.muted = true; fv.play().catch(() => {}); });
+        };
+        sound?.addEventListener('click', () => withSound(asked));
+        document.querySelectorAll('[data-hf-seek]').forEach((a) => a.addEventListener('click', (e) => {
+            e.preventDefault();
+            heroFilm.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+            withSound(parseInt(a.dataset.hfSeek, 10) || 0);
+        }));
+        if (!reduce && !saveData && 'IntersectionObserver' in window) {
+            new IntersectionObserver((es) => es.forEach((e) => {
+                if (loud) return;
+                if (e.isIntersecting && heroFilm.offsetWidth) {
+                    if (!started && asked) from(asked);
+                    started = true;
+                    fv.play().catch(() => {});
+                } else fv.pause();
+            }), { threshold: .25 }).observe(heroFilm);
+        }
+        // Sent to a moment of the film (a search result's key moment): bring it into view.
+        if (asked && location.hash === '#film') setTimeout(() => heroFilm.scrollIntoView({ block: 'center' }), 300);
+    }
+
+    /* The film's words open and close smoothly (a details element snaps by itself). */
+    const words = document.querySelector('[data-hf-words]');
+    if (words) {
+        const body = words.querySelector('.hp-fw-body'), sum = words.querySelector('summary');
+        sum.addEventListener('click', (e) => {
+            if (reduce) return;
+            e.preventDefault();
+            if (words.dataset.moving) return;
+            words.dataset.moving = '1';
+            const opening = !words.open;
+            if (opening) words.open = true;
+            const h = body.scrollHeight;
+            const a = body.animate([{ height: opening ? '0px' : h + 'px', opacity: opening ? 0 : 1 }, { height: opening ? h + 'px' : '0px', opacity: opening ? 1 : 0 }],
+                { duration: Math.min(520, 220 + h / 8), easing: 'cubic-bezier(.22,1,.36,1)' });
+            a.onfinish = a.oncancel = () => { if (!opening) words.open = false; delete words.dataset.moving; };
+        });
     }
 
     /* The steps: tabs that walk on by themselves while the section is

@@ -198,6 +198,10 @@ class SitePageController extends Controller
             }
         }
         $urls = array_map(fn ($p) => ['loc' => url($p), 'lastmod' => null], $static);
+        // The homepage carries the film at its top (2026-12-06, App\Support\HeroFilm): a video sitemap entry for it.
+        if (\App\Support\HeroFilm::ready()) {
+            $urls[0]['video'] = \App\Support\HeroFilm::sitemap();
+        }
         $written = [];
         try {
             foreach (AsSitePage::live()->orderBy('section')->orderBy('sortOrder')->get(['section', 'slug', 'updated_at']) as $p) {
@@ -303,8 +307,15 @@ class SitePageController extends Controller
             '- anee.io is a smart farming app with farm management inside, not only a records app. Most of its tools exist to raise the harvest: they pick the planting week and the variety, count the fertilizer, name pests, diseases, weeds and missing nutrients, read crop health and the weather from space, and show the best month to sell. The records (tasks, workers, inventory, costs, profit) keep the season on track.',
             '- Anee, its smart farm technician, reads the farm\'s own lots, soil, crop stage, forecast, the El Niño or La Niña outlook and twenty years of the town\'s weather before she answers, in Tagalog, Bisaya, Ilocano or English.',
             '- Price, free first: ' . \App\Support\AneePitch::priceLine(true) . ' Most farmers need only these two plans.', '',
-            '## Farm tools in anee.io (what each one answers)', '',
         ];
+        // The film at the top of the homepage (2026-12-06): what it shows, and where each chapter starts.
+        if (\App\Support\HeroFilm::ready()) {
+            $F = \App\Support\HeroFilm::class;
+            $out = array_merge($out, ['## Watch: ' . $F::name() . ' (' . $F::clock($F::seconds()) . ')', '',
+                '- ' . $F::description() . ' Film: ' . $F::contentUrl() . ' On the homepage: ' . rtrim(url('/'), '/') . '/#film'], array_map(
+                fn ($c) => '- ' . $F::clock($c['t']) . ' ' . $c['name'] . ': ' . $F::at($c['t']), $F::chapters()), ['']);
+        }
+        $out = array_merge($out, ['## Farm tools in anee.io (what each one answers)', '']);
         foreach (\App\Support\AneePitch::tools() as $t) {
             $plan = \App\Support\AneePitch::plan($t['key']) === 'libre' ? 'Free on every plan' : 'With Libre + Anee, ' . \App\Support\AneePitch::phpPrice() . ' a month';
             $qText = \App\Support\AneePitch::QUESTIONS[$t['key']] ?? null;
