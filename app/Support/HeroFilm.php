@@ -9,8 +9,9 @@ namespace App\Support;
  *
  * The files live in public/videos/site/ under one name: .mp4 (720x1280, faststart), .webp (the page's poster), .jpg and
  * -16x9.jpg (the thumbnails search engines take), .vtt (the captions). Its chapters and every spoken line come from the
- * film's own timeline (database/films/every-tool-for-your-farm.json), so the transcript on the page, the captions, the
- * VideoObject with its key moments and the video sitemap all say exactly what the film says.
+ * film's own timeline (database/films/every-tool-for-your-farm.json), so the captions, the VideoObject with its
+ * transcript and key moments, the video sitemap and llms.txt all say exactly what the film says. The transcript is not
+ * shown on the page (2026-12-06, the owner): it is the video's own data, never text hidden with CSS.
  */
 final class HeroFilm
 {
@@ -122,12 +123,6 @@ final class HeroFilm
         }
 
         return $out;
-    }
-
-    /** For the tag under the film: [[seconds, chapter], ...] */
-    public static function cues(): array
-    {
-        return array_map(fn ($c) => [$c['t'], $c['name']], self::chapters());
     }
 
     public static function transcript(): string

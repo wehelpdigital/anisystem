@@ -86,12 +86,12 @@
             {{-- The film, where the phone tour was (2026-12-06, the owner: "on top instead of the phone feature animated
                  part, put this video and space accordingly, make sure it looks good even on mobile"): "anee.io, Every Tool
                  for Your Farm", the 14:40 portrait cut (App\Support\HeroFilm). It plays muted while it is seen, its own
-                 captions burned in; "Watch with sound" starts it over with sound and the player's controls. The tag under
-                 it names the chapter showing. Left of the words on wide screens, beside them on a laptop, under them on a
-                 phone and a tablet. --}}
+                 captions burned in; "Watch with sound" starts it over with sound and the player's controls. Left of the
+                 words on wide screens, beside them on a laptop, under them on a phone and a tablet. No tag under it since
+                 2026-12-06 (the owner: "remove the reality part below the video"). --}}
             @php $HF = \App\Support\HeroFilm::class; @endphp
             @if ($HF::ready())
-                <figure class="hp-hero-film animate-fade-up" id="film" data-hero-film data-cues='@json($HF::cues())' style="animation-delay:.1s">
+                <figure class="hp-hero-film animate-fade-up" id="film" data-hero-film style="animation-delay:.1s">
                     <div class="hp-hf-frame">
                         <video class="hp-hf-video" muted loop playsinline preload="none" width="720" height="1280"
                                data-late-poster="{{ $HF::poster() }}" title="{{ $HF::name() }}" aria-label="{{ $HF::name() }}, a {{ intdiv($HF::seconds(), 60) }} minute film">
@@ -104,7 +104,6 @@
                             <span>Watch with sound</span>
                         </button>
                     </div>
-                    <figcaption><img src="{{ $face }}" alt="" width="40" height="40" loading="lazy"><span data-hero-cue>{{ $HF::cues()[0][1] ?? $HF::name() }}</span></figcaption>
                 </figure>
             @endif
             <div class="hp-hero-copy">
@@ -172,33 +171,10 @@
         </a>
     </section>
 
-    {{-- The film's words, under the hero (2026-12-06, "highly crawlable"): every chapter with its time and every line
-         the film says, in the page itself for search engines, AI assistants and anyone who cannot play sound. A
-         chapter's time starts the film there. Folded until asked for. --}}
-    @if ($HF::ready())
-        <section class="hp-fw" aria-labelledby="hpFwName">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6">
-                <details class="hp-fw-box" data-hf-words>
-                    <summary>
-                        <span class="hp-fw-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
-                        <span class="hp-fw-t"><b id="hpFwName">{{ $HF::name() }}</b><small>The film above, {{ $HF::clock($HF::seconds()) }} long: what it says, chapter by chapter</small></span>
-                        <span class="hp-fw-more" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></span>
-                    </summary>
-                    <div class="hp-fw-body">
-                        <p class="hp-fw-about">{{ $HF::description() }}</p>
-                        <ol class="hp-fw-chs">
-                            @foreach ($HF::chapters() as $c)
-                                <li>
-                                    <h3><a href="{{ $HF::at($c['t']) }}" data-hf-seek="{{ (int) floor($c['t']) }}"><span>{{ $HF::clock($c['t']) }}</span>{{ $c['name'] }}</a></h3>
-                                    @foreach (array_chunk($c['lines'], 3) as $para)<p>{{ implode(' ', $para) }}</p>@endforeach
-                                </li>
-                            @endforeach
-                        </ol>
-                    </div>
-                </details>
-            </div>
-        </section>
-    @endif
+    {{-- The film's words are not on the page (2026-12-06, the owner: "for the video transcript can we just hide it but add
+         it as a meta tag of the video"): the whole transcript and every chapter ride in the VideoObject in the head
+         (App\Support\HeroFilm::schema), the captions file on the video, and llms.txt. Never hide them with CSS: text
+         shown to crawlers and not to people is what search engines penalize. --}}
 
     {{-- The first screen is whole here: show it now, and the rest streams in below it (partials.boot-veil, 2026-11-18
          speed audit: the hero waited for 1.2 MB of page). Any <style> written in the body goes to the head anyway
@@ -2152,11 +2128,6 @@
     .hp-hf-sound:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .hp-hero-film.is-loud .hp-hf-sound, .hp-hero-film.is-loud .hp-hf-len { opacity: 0; transform: translateX(-50%) translateY(8px); pointer-events: none; }
     .hp-hero-film.is-loud .hp-hf-len { transform: none; }
-    .hp-hero-film figcaption { display: flex; align-items: center; gap: .4rem; width: max-content; max-width: 100%; margin: 1.1rem auto 0; padding: .32rem .8rem .32rem .35rem; border-radius: 999px;
-        font-size: .8rem; font-weight: 900; color: #14210c; background: #f5c518; box-shadow: 0 12px 26px -12px rgb(0 0 0 / .7); }
-    .hp-hero-film figcaption img { width: 1.4rem; height: 1.4rem; border-radius: 999px; object-fit: cover; box-shadow: 0 0 0 2px #fff; }
-    .hp-hero-film figcaption span { display: inline-block; transition: opacity .22s ease, transform .22s cubic-bezier(.22,1,.36,1); }
-    .hp-hero-film figcaption span.is-swap { opacity: 0; transform: translateY(4px); }
     @media (min-width: 1024px) and (max-width: 1279.98px) {
         .hp-hero .hp-hero-in { grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 3rem; row-gap: 1rem; }
         .hp-hero-copy { grid-column: 1; grid-row: 1; }
@@ -2175,35 +2146,12 @@
     .hp-hero.is-filmed .hp-hero-film { width: min(23rem, 90vw); }
     @media (min-width: 1024px) {
         .hp-hero.is-filmed .hp-hero-in { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(2.5rem, 5vw, 4.5rem); }
-        .hp-hero.is-filmed .hp-hero-film { order: 0; grid-column: 1; grid-row: 1; width: clamp(16rem, calc((100svh - 17rem) * .5625), 23rem); }
+        .hp-hero.is-filmed .hp-hero-film { order: 0; grid-column: 1; grid-row: 1; width: clamp(16rem, calc((100svh - 14rem) * .5625), 23.5rem); }
         .hp-hero.is-filmed .hp-hero-copy { grid-column: 2; grid-row: 1; }
         .hp-hero.is-filmed .hp-h1 { font-size: clamp(3rem, 5vw, 4.4rem); }
         .hp-hero.is-filmed .hp-lede { font-size: clamp(1.02rem, 1.4vw, 1.15rem); }
     }
 
-    /* The film's words, under the hero: one folded bar on the hero's own dark green. */
-    .hp-fw { background: #0d1608; color: #e6eddd; padding: 0 0 1.4rem; }
-    .hp-fw-box { border-radius: 1.3rem; background: rgb(255 255 255 / .05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); overflow: hidden; }
-    .hp-fw-box summary { display: flex; align-items: center; gap: .85rem; padding: .85rem 1rem; cursor: pointer; list-style: none; }
-    .hp-fw-box summary::-webkit-details-marker { display: none; }
-    .hp-fw-box summary:focus-visible { outline: 3px solid #f5c518; outline-offset: -3px; border-radius: 1.3rem; }
-    .hp-fw-play { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 999px; color: #14210c; background: #f5c518; }
-    .hp-fw-play svg { width: 1.1rem; height: 1.1rem; margin-left: .12rem; }
-    .hp-fw-t { flex: 1; min-width: 0; display: grid; gap: .1rem; }
-    .hp-fw-t b { font-size: 1rem; font-weight: 800; color: #fff; }
-    .hp-fw-t small { font-size: .84rem; font-weight: 600; color: #b9c8ab; }
-    .hp-fw-more { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; background: rgb(255 255 255 / .08); transition: transform .3s var(--hp-ease); }
-    .hp-fw-more svg { width: 1.1rem; height: 1.1rem; }
-    .hp-fw-box[open] .hp-fw-more { transform: rotate(180deg); }
-    .hp-fw-body { padding: 0 1rem 1.2rem; overflow: hidden; }
-    .hp-fw-about { max-width: 60rem; font-size: .95rem; line-height: 1.7; color: #dde6d4; }
-    .hp-fw-chs { display: grid; gap: 1.1rem; margin-top: 1.1rem; }
-    @media (min-width: 900px) { .hp-fw-chs { grid-template-columns: 1fr 1fr; column-gap: 2.2rem; } }
-    .hp-fw-chs h3 { font-size: 1rem; font-weight: 800; }
-    .hp-fw-chs h3 a { display: inline-flex; align-items: center; gap: .55rem; color: #fff; text-decoration: none; }
-    .hp-fw-chs h3 a span { padding: .12rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 800; color: #14210c; background: #f5c518; transition: box-shadow .25s var(--hp-ease); }
-    .hp-fw-chs h3 a:hover span { box-shadow: 0 0 0 4px rgb(245 197 24 / .25); }
-    .hp-fw-chs p { margin-top: .4rem; font-size: .9rem; line-height: 1.7; color: #cdd8c1; }
     .hp-chip { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .95rem; border-radius: 999px;
         font-size: .85rem; font-weight: 700; color: #f4d778; background: rgb(255 255 255 / .1);
         box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2); backdrop-filter: blur(8px); }
@@ -2322,7 +2270,7 @@
         html { scroll-behavior: auto; }
         .hp-hero-bg, .hp-hero-glow, .hp-stage-ring, .hp-shimmer, .hp-mark-line, .hp-mark-line path, .hp-go::after, .hp-tour-dot::before, .hp-float, .hp-down,
         .hp-biz-b, .hp-final-face, .hp-live, .hp-read i, .hp-sum-ico, .hp-sum-ico svg, .hp-vs-group.is-visible .hp-vs-new > span { animation: none !important; }
-        .hp-phone.is-hero, .hp-hf-sound, .hp-hf-len, .hp-fw-more, .hp-st-pane, .hp-tool, .hp-msg, .hp-read, .hp-film, .hp-film-tag, .hp-modal, .hp-modal-box,
+        .hp-phone.is-hero, .hp-hf-sound, .hp-hf-len, .hp-st-pane, .hp-tool, .hp-msg, .hp-read, .hp-film, .hp-film-tag, .hp-modal, .hp-modal-box,
         .hp-go, .hp-alt, .hp-prec-row, .hp-prec-rights li, .hp-prec-old, .hp-prec-card, .hp-prec-checks li, .hp-prec-bar i, .hp-prec-on, .hp-st-tab, .hp-gain, .hp-q, .hc-card, .hg-shelf, .hg-lead img, .hg-row, .hg-row svg, .hg-all, .hg-all svg, .hg-read svg, .hq-body, .hp-topic { transition: none !important; }
         .hp-mark-line { -webkit-clip-path: none; clip-path: none; }
     }
@@ -2458,27 +2406,15 @@
     }
 
     /* The film at the top (App\Support\HeroFilm). Muted, it plays only while it is seen (never on Save Data or reduced
-       motion, where the poster and the button wait). "Watch with sound" starts it over, or at ?t=, with sound and the
-       player's controls; from then on it is the visitor's, and scrolling away does not stop it. A chapter's time in
-       the film's words below does the same from that chapter. The tag under it names the chapter showing. */
+       motion, where the poster and the button wait). "Watch with sound" starts it over, or at ?t= (a search result's
+       key moment), with sound and the player's controls; from then on it is the visitor's, and scrolling away does not
+       stop it. */
     const heroFilm = document.querySelector('[data-hero-film]');
     if (heroFilm) {
-        const fv = heroFilm.querySelector('video'), tag = heroFilm.querySelector('[data-hero-cue]'), sound = heroFilm.querySelector('[data-hf-sound]');
-        const cues = JSON.parse(heroFilm.dataset.cues || '[]');
+        const fv = heroFilm.querySelector('video'), sound = heroFilm.querySelector('[data-hf-sound]');
         const saveData = !!(navigator.connection && navigator.connection.saveData);
         const asked = Math.max(0, parseInt(new URLSearchParams(location.search).get('t') || '0', 10) || 0);
-        let cue = 0, loud = false, started = false;
-        const show = (k) => {
-            if (k === cue || !tag || !cues[k]) return;
-            cue = k;
-            tag.classList.add('is-swap');
-            setTimeout(() => { tag.textContent = cues[k][1]; tag.classList.remove('is-swap'); }, 220);
-        };
-        fv.addEventListener('timeupdate', () => {
-            let k = 0;
-            cues.forEach((c, i) => { if (fv.currentTime >= c[0]) k = i; });
-            show(k);
-        });
+        let loud = false, started = false;
         const from = (t) => { try { fv.currentTime = t; } catch (_) { fv.addEventListener('loadedmetadata', () => { fv.currentTime = t; }, { once: true }); } };
         const withSound = (t) => {
             loud = true;
@@ -2490,11 +2426,6 @@
             fv.play().catch(() => { fv.muted = true; fv.play().catch(() => {}); });
         };
         sound?.addEventListener('click', () => withSound(asked));
-        document.querySelectorAll('[data-hf-seek]').forEach((a) => a.addEventListener('click', (e) => {
-            e.preventDefault();
-            heroFilm.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-            withSound(parseInt(a.dataset.hfSeek, 10) || 0);
-        }));
         if (!reduce && !saveData && 'IntersectionObserver' in window) {
             new IntersectionObserver((es) => es.forEach((e) => {
                 if (loud) return;
@@ -2509,75 +2440,6 @@
         if (asked && location.hash === '#film') setTimeout(() => heroFilm.scrollIntoView({ block: 'center' }), 300);
     }
 
-    /* The film's words open and close smoothly (a details element snaps by itself). */
-    const words = document.querySelector('[data-hf-words]');
-    if (words) {
-        const body = words.querySelector('.hp-fw-body'), sum = words.querySelector('summary');
-        sum.addEventListener('click', (e) => {
-            if (reduce) return;
-            e.preventDefault();
-            if (words.dataset.moving) return;
-            words.dataset.moving = '1';
-            const opening = !words.open;
-            if (opening) words.open = true;
-            const h = body.scrollHeight;
-            const a = body.animate([{ height: opening ? '0px' : h + 'px', opacity: opening ? 0 : 1 }, { height: opening ? h + 'px' : '0px', opacity: opening ? 1 : 0 }],
-                { duration: Math.min(520, 220 + h / 8), easing: 'cubic-bezier(.22,1,.36,1)' });
-            a.onfinish = a.oncancel = () => { if (!opening) words.open = false; delete words.dataset.moving; };
-        });
-    }
-
-    /* The steps: tabs that walk on by themselves while the section is
-       on screen, until the visitor picks a step or a tool. */
-    const steps = document.querySelector('[data-steps]');
-    if (steps) {
-        const tabs = [...steps.querySelectorAll('.hp-st-tab')];
-        const panes = [...steps.querySelectorAll('.hp-st-pane')];
-        const video = steps.querySelector('[data-step-film]');
-        const tag = steps.querySelector('[data-step-tag]');
-        // A tool not filmed yet (2026-10-18) shows its own card on the phone,
-        // drawn from its explanation, and the film under it rests.
-        const noFilm = steps.querySelector('[data-step-nofilm]');
-        const card = (info) => {
-            if (!noFilm) return;
-            if (!info) { noFilm.classList.remove('is-on'); return; }
-            const fill = () => {
-                noFilm.querySelector('img').src = info.querySelector('.hp-info-ico img')?.src || '';
-                noFilm.querySelector('.hp-nofilm-ico').classList.toggle('is-face', !!info.querySelector('.hp-info-ico.is-face'));
-                noFilm.querySelector('.hp-nofilm-t').textContent = info.dataset.name || '';
-                noFilm.querySelector('.hp-nofilm-s').textContent = info.dataset.short || '';
-                noFilm.querySelector('.hp-nofilm-g').innerHTML = [...info.querySelectorAll('.hp-info-g li > span:last-child')]
-                    .map((g) => '<li>' + g.innerHTML + '</li>').join('');
-                noFilm.querySelector('.hp-nofilm-plan').textContent = info.querySelector('.hp-info-plan > span')?.firstChild?.textContent || '';
-                // A tool with a screenshot shows the screen itself; the words are the fallback.
-                noFilm.classList.toggle('has-shot', !!info.dataset.shot);
-                if (info.dataset.shot) { const im = noFilm.querySelector('.hp-nofilm-shot'); im.src = info.dataset.shot; im.alt = (info.dataset.name || '') + ' on a phone'; }
-                noFilm.classList.add('is-on');
-            };
-            video.pause();
-            video.classList.add('is-swapping');
-            // Already showing one: fade the words out, change them, fade them in.
-            if (noFilm.classList.contains('is-on')) { noFilm.classList.remove('is-on'); setTimeout(fill, 220); } else fill();
-        };
-        // Long enough to read the first tool's explanation before the next step.
-        const DWELL = 12000;
-        let at = 0, timer = null, live = false, held = false;
-        const pickTool = (btn) => {
-            if (!btn) return;
-            const pane = btn.closest('.hp-st-pane');
-            pane.querySelectorAll('.hp-tool').forEach((b) => {
-                const on = b === btn;
-                b.classList.toggle('is-on', on);
-                b.setAttribute('aria-pressed', on ? 'true' : 'false');
-            });
-            pane.querySelectorAll('.hp-info').forEach((x) => x.classList.toggle('is-on', x.dataset.info === btn.dataset.tool));
-            if (btn.dataset.src) {
-                card(null);
-                swapFilm(video, tag, btn.dataset.src, btn.dataset.poster, btn.dataset.name);
-            } else {
-                card(pane.querySelector('.hp-info[data-info="' + btn.dataset.tool + '"]'));
-                if (tag) { tag.classList.add('is-swapping'); setTimeout(() => { tag.textContent = btn.dataset.name || ''; tag.classList.remove('is-swapping'); }, 260); }
-            }
         };
         const go = (i, fromUser) => {
             at = (i + tabs.length) % tabs.length;
