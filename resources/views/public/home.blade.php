@@ -73,7 +73,8 @@
 @section('content')
 
     {{-- ================= HERO ================= --}}
-    <section class="hp-hero" data-hero>
+    @php $hpStage = false; /* Anee's circle on the hero's right: hidden for now, see below */ @endphp
+    <section class="hp-hero{{ $hpStage ? '' : ' is-filmed' }}" data-hero>
         {{-- The picture Google times a phone by. It covers a tall hero, so a phone shows it far wider than the screen: 150vw. --}}
         <img src="{{ asset('images/site/photos/hero-planting-1200.webp') }}?v=2" srcset="{{ asset('images/site/photos/hero-planting-800.webp') }}?v=2 800w, {{ asset('images/site/photos/hero-planting-1200.webp') }}?v=2 1200w, {{ asset('images/site/photos/hero-planting-1600.webp') }}?v=2 1600w" sizes="(max-width: 639px) 150vw, 100vw"
              alt="{{ $R::t('farmersOfTitle') }} planting rice, one checking anee.io on his phone"
@@ -154,11 +155,16 @@
                 </ul>
             </div>
 
-            <div class="hp-hero-stage animate-fade-up" style="animation-delay:.15s" data-tilt>
-                <div class="hp-stage-ring" aria-hidden="true"></div>
-                {{-- Anee at the center (2026-10-29, the owner's choice; it replaced the phone film, which repeated the many below). --}}
-                @include('public.partials.hero-anee')
-            </div>
+            {{-- Anee's circle, hidden for now (2026-12-06, the owner: "hide for now the animation on the right side to make
+                 the phone video bigger"). Not drawn at all while hidden, so its pictures and timers cost nothing; set
+                 $hpStage (above the hero) to true to bring it back; the three column rules are still in the page's styles. --}}
+            @if ($hpStage)
+                <div class="hp-hero-stage animate-fade-up" style="animation-delay:.15s" data-tilt>
+                    <div class="hp-stage-ring" aria-hidden="true"></div>
+                    {{-- Anee at the center (2026-10-29, the owner's choice; it replaced the phone film, which repeated the many below). --}}
+                    @include('public.partials.hero-anee')
+                </div>
+            @endif
         </div>
 
         <a href="#bayani-ng-lupa" class="hp-down" aria-label="Scroll to read more">
@@ -2162,6 +2168,17 @@
         .hp-hero-film { order: 0; width: 100%; }
         .hp-hero .hp-h1 { font-size: clamp(2.9rem, 3.9vw, 3.5rem); }
         .hp-hero .hp-lede { font-size: 1.02rem; }
+    }
+    /* With Anee's circle away (2026-12-06): the film grows into the room. Two columns from a laptop up, the film on the
+       left as tall as the screen allows (it never runs past the first screen), the words beside it at full size; on a
+       phone and a tablet the film is nearly the screen's width. */
+    .hp-hero.is-filmed .hp-hero-film { width: min(23rem, 90vw); }
+    @media (min-width: 1024px) {
+        .hp-hero.is-filmed .hp-hero-in { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(2.5rem, 5vw, 4.5rem); }
+        .hp-hero.is-filmed .hp-hero-film { order: 0; grid-column: 1; grid-row: 1; width: clamp(16rem, calc((100svh - 17rem) * .5625), 23rem); }
+        .hp-hero.is-filmed .hp-hero-copy { grid-column: 2; grid-row: 1; }
+        .hp-hero.is-filmed .hp-h1 { font-size: clamp(3rem, 5vw, 4.4rem); }
+        .hp-hero.is-filmed .hp-lede { font-size: clamp(1.02rem, 1.4vw, 1.15rem); }
     }
 
     /* The film's words, under the hero: one folded bar on the hero's own dark green. */
