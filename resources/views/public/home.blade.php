@@ -2440,6 +2440,57 @@
         if (asked && location.hash === '#film') setTimeout(() => heroFilm.scrollIntoView({ block: 'center' }), 300);
     }
 
+    /* The steps: tabs that walk on by themselves while the section is
+       on screen, until the visitor picks a step or a tool. */
+    const steps = document.querySelector('[data-steps]');
+    if (steps) {
+        const tabs = [...steps.querySelectorAll('.hp-st-tab')];
+        const panes = [...steps.querySelectorAll('.hp-st-pane')];
+        const video = steps.querySelector('[data-step-film]');
+        const tag = steps.querySelector('[data-step-tag]');
+        // A tool not filmed yet (2026-10-18) shows its own card on the phone,
+        // drawn from its explanation, and the film under it rests.
+        const noFilm = steps.querySelector('[data-step-nofilm]');
+        const card = (info) => {
+            if (!noFilm) return;
+            if (!info) { noFilm.classList.remove('is-on'); return; }
+            const fill = () => {
+                noFilm.querySelector('img').src = info.querySelector('.hp-info-ico img')?.src || '';
+                noFilm.querySelector('.hp-nofilm-ico').classList.toggle('is-face', !!info.querySelector('.hp-info-ico.is-face'));
+                noFilm.querySelector('.hp-nofilm-t').textContent = info.dataset.name || '';
+                noFilm.querySelector('.hp-nofilm-s').textContent = info.dataset.short || '';
+                noFilm.querySelector('.hp-nofilm-g').innerHTML = [...info.querySelectorAll('.hp-info-g li > span:last-child')]
+                    .map((g) => '<li>' + g.innerHTML + '</li>').join('');
+                noFilm.querySelector('.hp-nofilm-plan').textContent = info.querySelector('.hp-info-plan > span')?.firstChild?.textContent || '';
+                // A tool with a screenshot shows the screen itself; the words are the fallback.
+                noFilm.classList.toggle('has-shot', !!info.dataset.shot);
+                if (info.dataset.shot) { const im = noFilm.querySelector('.hp-nofilm-shot'); im.src = info.dataset.shot; im.alt = (info.dataset.name || '') + ' on a phone'; }
+                noFilm.classList.add('is-on');
+            };
+            video.pause();
+            video.classList.add('is-swapping');
+            // Already showing one: fade the words out, change them, fade them in.
+            if (noFilm.classList.contains('is-on')) { noFilm.classList.remove('is-on'); setTimeout(fill, 220); } else fill();
+        };
+        // Long enough to read the first tool's explanation before the next step.
+        const DWELL = 12000;
+        let at = 0, timer = null, live = false, held = false;
+        const pickTool = (btn) => {
+            if (!btn) return;
+            const pane = btn.closest('.hp-st-pane');
+            pane.querySelectorAll('.hp-tool').forEach((b) => {
+                const on = b === btn;
+                b.classList.toggle('is-on', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            pane.querySelectorAll('.hp-info').forEach((x) => x.classList.toggle('is-on', x.dataset.info === btn.dataset.tool));
+            if (btn.dataset.src) {
+                card(null);
+                swapFilm(video, tag, btn.dataset.src, btn.dataset.poster, btn.dataset.name);
+            } else {
+                card(pane.querySelector('.hp-info[data-info="' + btn.dataset.tool + '"]'));
+                if (tag) { tag.classList.add('is-swapping'); setTimeout(() => { tag.textContent = btn.dataset.name || ''; tag.classList.remove('is-swapping'); }, 260); }
+            }
         };
         const go = (i, fromUser) => {
             at = (i + tabs.length) % tabs.length;
