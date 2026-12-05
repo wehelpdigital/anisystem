@@ -1558,7 +1558,10 @@ window.smQuillTouch = function smQuillTouch(quill) {
 
     /** Ask once, and never again in this browser if the answer was no. */
     window.smAskToNotify = async function smAskToNotify() {
-        if (!canNotify() || Notification.permission !== 'default') return Notification?.permission === 'granted';
+        // A browser without notifications (an iPhone's Safari tab, Facebook's in-app browser) has no Notification
+        // at all, so it must not be named there: `Notification?.x` still throws "Notification is not defined".
+        if (!canNotify()) return false;
+        if (Notification.permission !== 'default') return Notification.permission === 'granted';
         try {
             const answer = await Notification.requestPermission();
             return answer === 'granted';
