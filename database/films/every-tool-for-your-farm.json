@@ -1,8 +1,8 @@
 {
  "key": "anee-io-every-tool-for-your-farm",
  "name": "anee.io, Every Tool for Your Farm",
- "uploaded": "2026-12-04T13:52:00+08:00",
- "seconds": 880.22,
+ "uploaded": "2026-12-07T01:30:00+08:00",
+ "seconds": 183.21,
  "width": 720,
  "height": 1280,
  "chapters": [
@@ -11,31 +11,23 @@
    "name": "The reality"
   },
   {
-   "t": 151.1,
+   "t": 51.8,
    "name": "Meet anee.io"
   },
   {
-   "t": 191.6,
+   "t": 72.2,
    "name": "Planning"
   },
   {
-   "t": 315.3,
+   "t": 87.8,
    "name": "Growing and crop care"
   },
   {
-   "t": 396.8,
-   "name": "Cropping Schedule"
-  },
-  {
-   "t": 451.9,
+   "t": 103.4,
    "name": "Harvest and selling"
   },
   {
-   "t": 494.2,
-   "name": "Chat with Anee"
-  },
-  {
-   "t": 640.3,
+   "t": 114.9,
    "name": "Is it worth it?"
   }
  ],
@@ -53,801 +45,201 @@
    "text": "A bigger harvest, more income, and no more seasons lost to lodging, pests or typhoons."
   },
   {
-   "t": 9.42,
-   "d": 3.2,
-   "c": 0,
-   "text": "Stay with us, because this can change your next harvest."
-  },
-  {
-   "t": 13.82,
-   "d": 7.24,
-   "c": 0,
-   "text": "Every season, you put everything into your field: your money, your strength, and your family's hopes."
-  },
-  {
-   "t": 22.36,
-   "d": 6.9,
-   "c": 0,
-   "text": "This is anee.io, the smart farm app built to help you grow more, earn more, and lose less."
-  },
-  {
-   "t": 30.66,
+   "t": 10.3,
    "d": 3.46,
    "c": 0,
    "text": "But reality speaking, farming today is a gamble."
   },
   {
-   "t": 34.54,
+   "t": 14.18,
    "d": 4.04,
    "c": 0,
    "text": "One season, the harvest is good. The next one, good again."
   },
   {
-   "t": 39.0,
-   "d": 5.16,
+   "t": 18.64,
+   "d": 3.32,
    "c": 0,
-   "text": "Then two harvests later, a storm hits at heading, and the crop lodges."
+   "text": "Then a storm hits at heading, and the crop lodges."
   },
   {
-   "t": 44.58,
-   "d": 7.44,
+   "t": 22.38,
+   "d": 4.92,
    "c": 0,
-   "text": "Or pests take the panicles, or a typhoon floods the field, and the profit of the good seasons is gone."
+   "text": "Or a typhoon floods the field, and the profit of every good season is gone."
   },
   {
-   "t": 52.44,
-   "d": 4.74,
-   "c": 0,
-   "text": "Up and down, season after season, never sure what comes next."
-  },
-  {
-   "t": 58.58,
+   "t": 28.7,
    "d": 2.34,
    "c": 0,
    "text": "And every season costs more."
   },
   {
-   "t": 61.34,
-   "d": 1.56,
-   "c": 0,
-   "text": "Diesel keeps going up."
-  },
-  {
-   "t": 63.32,
-   "d": 4.16,
+   "t": 31.46,
+   "d": 4.22,
    "c": 0,
    "text": "A single bag of urea now costs more than ₱2,000."
   },
   {
-   "t": 67.9,
-   "d": 8.6,
+   "t": 36.1,
+   "d": 5.68,
    "c": 0,
-   "text": "And growing one hectare now costs ₱60,000 to ₱100,000, depending on your labor cost, your area, and your yield goal."
+   "text": "And one hectare now costs ₱60,000 to ₱100,000 to grow."
   },
   {
-   "t": 76.92,
-   "d": 11.1,
+   "t": 42.2,
+   "d": 8.84,
    "c": 0,
-   "text": "With inputs this high, there is no room for mistakes. What you need now is accuracy in everything: the right week, the right seed, the right amount, on the right day."
+   "text": "With inputs this high, you need accuracy in everything: the right week, the right seed, the right amount, on the right day."
   },
   {
-   "t": 89.42,
-   "d": 4.14,
-   "c": 0,
-   "text": "Look at other businesses. A store tracks every item it sells."
-  },
-  {
-   "t": 93.98,
-   "d": 2.64,
-   "c": 0,
-   "text": "A restaurant counts the cost of every plate."
-  },
-  {
-   "t": 97.04,
-   "d": 8.26,
-   "c": 0,
-   "text": "A factory measures every machine. They all invest in management apps and technology to plan, track and analyze everything."
-  },
-  {
-   "t": 105.72,
-   "d": 7.16,
-   "c": 0,
-   "text": "Your farm is a business too, often the biggest investment your family has. So why should the farmer be the one without the tools?"
-  },
-  {
-   "t": 114.28,
-   "d": 4.82,
-   "c": 0,
-   "text": "And farmers already invest. A water pump costs thousands of pesos."
-  },
-  {
-   "t": 119.52,
-   "d": 2.56,
-   "c": 0,
-   "text": "A hand tractor, hundreds of thousands."
-  },
-  {
-   "t": 122.5,
-   "d": 3.68,
-   "c": 0,
-   "text": "A harvester, even more. Each one does one job better."
-  },
-  {
-   "t": 126.6,
-   "d": 5.66,
-   "c": 0,
-   "text": "So why not invest in making the whole season better: every decision, from planting to selling?"
-  },
-  {
-   "t": 133.86,
-   "d": 3.8,
-   "c": 0,
-   "text": "At first, just like you, we faced the same problems."
-  },
-  {
-   "t": 138.08,
-   "d": 4.74,
-   "c": 0,
-   "text": "Storms that flattened the crop, and a whole season gone in one night."
-  },
-  {
-   "t": 143.24,
-   "d": 3.32,
-   "c": 0,
-   "text": "Pests that took the harvest, found too late."
-  },
-  {
-   "t": 146.98,
-   "d": 2.88,
-   "c": 0,
-   "text": "And prices that fell the week we sold."
-  },
-  {
-   "t": 151.66,
-   "d": 6.62,
-   "c": 1,
-   "text": "We solved them with the app we made for our own farms, with Anee, our smart farm technician, at its heart."
-  },
-  {
-   "t": 158.7,
-   "d": 5.28,
-   "c": 1,
-   "text": "Around her are analysis tools and calculators for every big decision of the season,"
-  },
-  {
-   "t": 164.4,
-   "d": 7.18,
-   "c": 1,
-   "text": "and one board that keeps every task, cost and harvest in one place. Now, we are sharing it with you."
-  },
-  {
-   "t": 173.08,
-   "d": 3.26,
-   "c": 1,
-   "text": "Everything in the app follows the way a season really goes."
-  },
-  {
-   "t": 176.76,
-   "d": 3.94,
-   "c": 1,
-   "text": "First, Planning: decide right, before you spend a peso."
-  },
-  {
-   "t": 181.12,
-   "d": 4.72,
-   "c": 1,
-   "text": "Second, Growing and crop care: watch the crop and act on time."
-  },
-  {
-   "t": 186.26,
-   "d": 4.52,
-   "c": 1,
-   "text": "Third, Harvest and selling: turn the harvest into the most income."
-  },
-  {
-   "t": 192.18,
-   "d": 5.04,
-   "c": 2,
-   "text": "First, planning. This is where a good harvest starts, before you spend a single peso."
-  },
-  {
-   "t": 197.64,
-   "d": 19.16,
-   "c": 2,
-   "text": "The When to Plant Analysis reads twenty years of weather in your town, the weather forecast, the El Niño and La Niña outlook, your lot's soil and water, and your crop and variety. Then it tells you the best week to plant, so storms and drought do not hit your crop when it matters most."
-  },
-  {
-   "t": 217.22,
-   "d": 8.24,
-   "c": 2,
-   "text": "The What to Plant Analysis reads your lot's soil, water and history, the season ahead, and the market, and finds the crop that fits your land."
-  },
-  {
-   "t": 225.88,
-   "d": 9.42,
-   "c": 2,
-   "text": "The Variety Ranking Analysis weighs real variety data and field results against your lot and your season, and ranks the seeds most likely to give the biggest harvest."
-  },
-  {
-   "t": 235.72,
-   "d": 8.46,
-   "c": 2,
-   "text": "The Variety Finder Analysis puts every variety side by side: days to harvest, yield, and what it resists, so you never buy the wrong seed."
-  },
-  {
-   "t": 244.6,
-   "d": 5.18,
-   "c": 2,
-   "text": "With the Protocol Builder, you write your whole season before day zero, every task on its day."
-  },
-  {
-   "t": 250.2,
-   "d": 9.42,
-   "c": 2,
-   "text": "And the Coverage Analysis reads how long each fertilizer and spray keeps working, against how critical each day is for your crop, so no stage is left unprotected."
-  },
-  {
-   "t": 261.12,
-   "d": 12.02,
-   "c": 2,
-   "text": "The NPK Plus Calculator counts every bag of fertilizer each lot needs to hit your target yield: nitrogen, phosphorus and potassium, and the micronutrients too, so nothing is wasted."
-  },
-  {
-   "t": 273.56,
-   "d": 11.64,
-   "c": 2,
-   "text": "The Market Price Forecast reads years of prices, the seasonal swings, and the imports and bans that move them. Knowing this, you plant on the right schedule, so you harvest when the price is highest."
-  },
-  {
-   "t": 285.62,
-   "d": 6.12,
-   "c": 2,
-   "text": "The Seed Spacing Calculator sets the right spacing and the seeds you need, for a full and strong stand."
-  },
-  {
-   "t": 292.16,
-   "d": 5.72,
-   "c": 2,
-   "text": "The How to Plant Library shows how farmers here plant every crop, step by step, with the days."
-  },
-  {
-   "t": 298.3,
-   "d": 10.82,
-   "c": 2,
-   "text": "With Google Maps Drawing, you plan your farm right on the map: draw the boundaries, plan how the irrigation water flows, divide your lots, and measure every area and distance."
-  },
-  {
-   "t": 309.54,
-   "d": 4.84,
-   "c": 2,
-   "text": "And with Draw, you sketch the plan of your farm, so everyone follows the same plan."
-  },
-  {
-   "t": 315.88,
-   "d": 5.22,
-   "c": 3,
-   "text": "Next, growing and crop care. This is where you protect the harvest you planned."
-  },
-  {
-   "t": 321.52,
-   "d": 9.78,
-   "c": 3,
-   "text": "Satellite Analysis reads your field from two kinds of satellites, even through clouds, and shows how each part of the lot is growing, so a weak spot is found early."
-  },
-  {
-   "t": 331.72,
-   "d": 8.12,
-   "c": 3,
-   "text": "Satellite Weather tracks the clouds, the rain and every typhoon over your farm, and reads the forecast against your lot."
-  },
-  {
-   "t": 340.26,
-   "d": 9.26,
-   "c": 3,
-   "text": "The Heat Map Forecast puts the forecast together with twenty years of heat, rain and storms, and shows the best days and hours to spray and fertilize."
-  },
-  {
-   "t": 349.94,
-   "d": 6.4,
-   "c": 3,
-   "text": "The LCC Checker tells you when the leaves really need nitrogen, for firm stems that stand against the wind."
-  },
-  {
-   "t": 356.76,
-   "d": 5.92,
-   "c": 3,
-   "text": "And Latest Agriculture News brings you the farm news that moves your prices, with what it means for your farm."
-  },
-  {
-   "t": 364.18,
-   "d": 6.72,
-   "c": 3,
-   "text": "And when something looks wrong, the Weed Helper picks weed control that fits your crop's age, without hurting the crop."
-  },
-  {
-   "t": 371.32,
-   "d": 4.38,
-   "c": 3,
-   "text": "The Pest Finder names the pest from what you see, and what really controls it."
-  },
-  {
-   "t": 376.12,
-   "d": 6.12,
-   "c": 3,
-   "text": "The Disease Finder matches the signs on your crop to the diseases that fit, so you treat the right one."
-  },
-  {
-   "t": 382.66,
-   "d": 5.96,
-   "c": 3,
-   "text": "The Nutrient Deficiency Finder reads yellow or spotted leaves, and shows which nutrient is missing."
-  },
-  {
-   "t": 389.04,
-   "d": 6.84,
-   "c": 3,
-   "text": "And the Spray Compatibility Checker shows which products mix in one tank, saving you a trip, and saving your crop from damage."
-  },
-  {
-   "t": 397.38,
-   "d": 3.56,
-   "c": 4,
-   "text": "Then there is the heart of your farm: the Cropping Schedule."
-  },
-  {
-   "t": 401.36,
-   "d": 6.8,
-   "c": 4,
-   "text": "Every task of the season sits on one board, day by day. Need to move one? Just drag and drop it to another day."
-  },
-  {
-   "t": 408.58,
-   "d": 5.46,
-   "c": 4,
-   "text": "Each lot shows its growth stage, so you know where your crop stands today, and what to watch for."
-  },
-  {
-   "t": 414.46,
-   "d": 6.76,
-   "c": 4,
-   "text": "The weather forecast for your farm sits right beside your plan, so no fertilizer is washed away by the rain."
-  },
-  {
-   "t": 421.64,
-   "d": 4.58,
-   "c": 4,
-   "text": "From the field, add a note with a photo or your voice, or even a video."
-  },
-  {
-   "t": 426.64,
-   "d": 8.92,
-   "c": 4,
-   "text": "Then send your workers tomorrow's tasks, by email or a simple link, so everyone knows the plan without a single call."
-  },
-  {
-   "t": 435.98,
-   "d": 7.62,
-   "c": 4,
-   "text": "With the Solo Farmer plan, it also manages your workers: their days, their half days, and their salaries, counted for you."
-  },
-  {
-   "t": 444.02,
-   "d": 6.98,
-   "c": 4,
-   "text": "And it tracks your expenses and your inventory, so you always know every peso spent, and what is left in your shed."
-  },
-  {
-   "t": 452.5,
-   "d": 4.74,
-   "c": 5,
-   "text": "Then, harvest and selling. This is where your hard work turns into income."
-  },
-  {
-   "t": 457.66,
-   "d": 6.96,
-   "c": 5,
-   "text": "The Benta o Bilad Calculator counts in pesos whether to sell your crop wet now, or dry it first."
-  },
-  {
-   "t": 465.04,
-   "d": 16.08,
-   "c": 5,
-   "text": "The Harvest Share Calculator counts your farm manager's share from the whole harvest, exactly as you agreed, paid in sacks or in money, with your family's home food set aside from your own share. Everyone sees the same numbers, so nobody argues."
-  },
-  {
-   "t": 481.54,
-   "d": 11.74,
-   "c": 5,
-   "text": "And the Post Harvest Analysis is where Anee studies your harvest, your tasks, your costs and your past seasons, and shows where things went wrong, what improved, and where you can grow even more next season."
-  },
-  {
-   "t": 494.78,
-   "d": 2.94,
-   "c": 6,
-   "text": "And beside you through all of it is Anee."
-  },
-  {
-   "t": 498.14,
-   "d": 7.22,
-   "c": 6,
-   "text": "With Chat with Anee, you can ask her anything, in Tagalog, Taglish or English, at any hour of the day."
-  },
-  {
-   "t": 505.78,
-   "d": 4.9,
-   "c": 6,
-   "text": "Not sure what is on your leaves? Send her a photo. She reads it, and tells you what to do first."
-  },
-  {
-   "t": 511.1,
-   "d": 8.22,
-   "c": 6,
-   "text": "And she answers for your own lot: its crop, its stage and its weather, like a smart farm technician who knows your field."
-  },
-  {
-   "t": 520.82,
-   "d": 2.84,
-   "c": 6,
-   "text": "Now compare it with hiring a farm technician."
-  },
-  {
-   "t": 524.08,
-   "d": 5.54,
-   "c": 6,
-   "text": "A technician answers after a visit, often days later. Anee answers in seconds."
-  },
-  {
-   "t": 530.04,
-   "d": 5.62,
-   "c": 6,
-   "text": "A technician comes when a visit can be set. Anee answers at any hour, any day."
-  },
-  {
-   "t": 536.08,
-   "d": 6.5,
-   "c": 6,
-   "text": "A technician can cost you thousands of pesos. Chat with Anee starts at just ₱100 a month."
-  },
-  {
-   "t": 543.0,
-   "d": 11.26,
-   "c": 6,
-   "text": "And before she answers, Anee reads your lot, its soil, its weather and its satellite data. A good technician is valuable. Anee puts that help in your pocket, every day."
-  },
-  {
-   "t": 555.86,
-   "d": 3.38,
-   "c": 6,
-   "text": "So why trust Anee over the advice you already have?"
-  },
-  {
-   "t": 559.66,
-   "d": 6.02,
-   "c": 6,
-   "text": "Your memory forgets dates and doses. Anee keeps every date, every bag, and every record."
-  },
-  {
-   "t": 566.1,
-   "d": 5.78,
-   "c": 6,
-   "text": "Your local technician serves many farms. Anee answers for your own lot, at any hour."
-  },
-  {
-   "t": 572.3,
-   "d": 8.46,
-   "c": 6,
-   "text": "Tradition was made for the old weather. Anee analyzes twenty years of your location's weather up to today, and the latest scientific forecast."
-  },
-  {
-   "t": 581.18,
-   "d": 4.96,
-   "c": 6,
-   "text": "The supply store recommends from its shelf. Anee recommends what your crop needs."
-  },
-  {
-   "t": 586.56,
-   "d": 6.84,
-   "c": 6,
-   "text": "And random answers are guesses for someone else's farm. With Anee, every answer comes from your own data."
-  },
-  {
-   "t": 594.8,
-   "d": 2.44,
-   "c": 6,
-   "text": "And coming soon: Anee Auto."
-  },
-  {
-   "t": 597.66,
-   "d": 7.48,
-   "c": 6,
-   "text": "Anee plans your whole season for you: the planting week, the best varieties, a yield goal you can afford, and every task."
-  },
-  {
-   "t": 605.56,
-   "d": 2.76,
-   "c": 6,
-   "text": "Every morning, she tells you the work for the day."
-  },
-  {
-   "t": 608.74,
-   "d": 4.68,
-   "c": 6,
-   "text": "And when rain or a typhoon is coming, she moves the work to the best day."
-  },
-  {
-   "t": 614.92,
-   "d": 4.18,
-   "c": 6,
-   "text": "Because every analysis is built on real data, not guesses."
-  },
-  {
-   "t": 619.52,
-   "d": 4.56,
-   "c": 6,
-   "text": "Your soil, your location, and twenty years of its weather history."
-  },
-  {
-   "t": 624.5,
-   "d": 3.96,
-   "c": 6,
-   "text": "The weather forecast, and the El Niño and La Niña outlook."
-  },
-  {
-   "t": 628.88,
-   "d": 2.28,
-   "c": 6,
-   "text": "Satellite data of your own field."
-  },
-  {
-   "t": 631.58,
-   "d": 7.9,
-   "c": 6,
-   "text": "Crop data, real variety data and field results, scientific research, proven farm knowledge, your own records, and more."
-  },
-  {
-   "t": 640.88,
-   "d": 4.08,
-   "c": 7,
-   "text": "Now, remember the gamble? This is how the app takes it out."
-  },
-  {
-   "t": 645.38,
-   "d": 8.8,
-   "c": 7,
-   "text": "Lodging: the nitrogen is kept right with the NPK Plus Calculator and the LCC Checker, and heading is planned away from the storm weeks."
-  },
-  {
-   "t": 654.6,
-   "d": 6.32,
-   "c": 7,
-   "text": "Pests and diseases: caught on the first day with Anee and the finders, while one action is still enough."
-  },
-  {
-   "t": 661.34,
-   "d": 6.2,
-   "c": 7,
-   "text": "Typhoons and floods: Satellite Weather shows them coming, so you drain, harvest or secure the farm in time."
-  },
-  {
-   "t": 667.96,
-   "d": 6.54,
-   "c": 7,
-   "text": "Selling low: the Market Price Forecast and the Benta o Bilad Calculator show you the better month, and the better way."
-  },
-  {
-   "t": 675.9,
-   "d": 2.92,
-   "c": 7,
-   "text": "And let us be honest about where farming is going."
-  },
-  {
-   "t": 679.24,
-   "d": 2.76,
-   "c": 7,
-   "text": "The weather is harder to predict every year."
-  },
-  {
-   "t": 682.42,
-   "d": 4.38,
-   "c": 7,
-   "text": "Inflation keeps pushing diesel, fertilizer and labor higher."
-  },
-  {
-   "t": 687.22,
-   "d": 4.28,
-   "c": 7,
-   "text": "And many soils are tired and damaged, after years of the same."
-  },
-  {
-   "t": 691.92,
-   "d": 8.52,
-   "c": 7,
-   "text": "With all of that, the only way forward is to increase your yield, and protect it. That is the reality. You cannot escape it."
-  },
-  {
-   "t": 701.84,
-   "d": 2.76,
-   "c": 7,
-   "text": "Now imagine yourself ten years from now."
-  },
-  {
-   "t": 705.02,
-   "d": 7.98,
-   "c": 7,
-   "text": "Ten years of farming the old way: good seasons, then losses, while the costs climb and the soil gets tired."
-  },
-  {
-   "t": 713.42,
-   "d": 6.94,
-   "c": 7,
-   "text": "Ten years with Anee: every decision checked against your own lot, so the losses get smaller and rarer."
-  },
-  {
-   "t": 720.78,
-   "d": 4.54,
-   "c": 7,
-   "text": "And every season builds on the last. Which farmer do you want to be?"
-  },
-  {
-   "t": 726.72,
-   "d": 2.16,
-   "c": 7,
-   "text": "So, is it worth it? Yes."
-  },
-  {
-   "t": 729.3,
-   "d": 4.32,
-   "c": 7,
-   "text": "You start free. Libre is free forever, no card needed."
-  },
-  {
-   "t": 734.04,
-   "d": 8.4,
-   "c": 7,
-   "text": "When you want more, unlock everything you need, every analysis and calculator, and Chat with Anee, starting at ₱100 a month."
-  },
-  {
-   "t": 742.86,
-   "d": 8.34,
-   "c": 7,
-   "text": "Or pay for the whole year: ₱1,000 instead of ₱1,200. You save ₱200."
-  },
-  {
-   "t": 751.62,
-   "d": 13.62,
-   "c": 7,
-   "text": "Now put that next to a hectare that carries ₱60,000 to ₱100,000 of your money. ₱100 a month is almost nothing, for a crop protected from disaster, and a bigger yield."
-  },
-  {
-   "t": 767.24,
-   "d": 2.92,
-   "c": 7,
-   "text": "With Anee, your farming becomes accurate."
-  },
-  {
-   "t": 770.58,
-   "d": 3.14,
-   "c": 7,
-   "text": "Every decision is scientific, built on real data."
-  },
-  {
-   "t": 774.14,
-   "d": 6.44,
-   "c": 7,
-   "text": "Supported by digital technology: satellites, forecasts and analysis, right on your phone."
-  },
-  {
-   "t": 781.0,
+   "t": 52.44,
    "d": 6.9,
-   "c": 7,
-   "text": "This is precision agriculture, how high yield modern farms in the United States, Canada and Europe farm today."
+   "c": 1,
+   "text": "This is anee.io, the smart farm app built to help you grow more, earn more, and lose less."
   },
   {
-   "t": 788.32,
-   "d": 5.26,
-   "c": 7,
-   "text": "The right input, in the right amount, in the right place, at the right time."
+   "t": 60.74,
+   "d": 3.48,
+   "c": 1,
+   "text": "At its heart is Anee, your smart farm technician."
   },
   {
-   "t": 794.98,
-   "d": 6.16,
-   "c": 7,
-   "text": "Think about what ₱100 buys today. One meal at the carinderia, gone by the afternoon."
+   "t": 64.64,
+   "d": 6.7,
+   "c": 1,
+   "text": "Ask her anything, in Tagalog, Taglish or English, or send her a photo. She answers for your own lot."
   },
   {
-   "t": 801.56,
-   "d": 3.46,
-   "c": 7,
-   "text": "Ten sachets of coffee, gone in a week and a half."
+   "t": 72.84,
+   "d": 3.12,
+   "c": 2,
+   "text": "First, planning, before you spend a single peso."
   },
   {
-   "t": 805.44,
-   "d": 2.76,
-   "c": 7,
-   "text": "One phone load, gone in a few days."
+   "t": 76.38,
+   "d": 10.54,
+   "c": 2,
+   "text": "The When to Plant Analysis. The What to Plant Analysis. The Variety Ranking Analysis. The NPK Plus Calculator. The Market Price Forecast."
   },
   {
-   "t": 808.62,
-   "d": 6.24,
-   "c": 7,
-   "text": "Or a whole month of every tool that protects your farm, and grows your harvest. Which one pays you back?"
+   "t": 88.42,
+   "d": 3.36,
+   "c": 3,
+   "text": "Then, growing and crop care, so you act on time."
   },
   {
-   "t": 816.26,
-   "d": 4.9,
-   "c": 7,
-   "text": "And remember: for less than ₱4 a day, you do not get one tool."
+   "t": 92.2,
+   "d": 10.32,
+   "c": 3,
+   "text": "Satellite Analysis. Satellite Weather. The Heat Map Forecast. The Pest Finder. The Disease Finder. And your whole season on the Cropping Schedule."
   },
   {
-   "t": 821.58,
+   "t": 104.02,
+   "d": 2.96,
+   "c": 4,
+   "text": "And harvest and selling, for more income."
+  },
+  {
+   "t": 107.4,
+   "d": 6.6,
+   "c": 4,
+   "text": "The Benta o Bilad Calculator. The Harvest Share Calculator. And the Post Harvest Analysis."
+  },
+  {
+   "t": 115.5,
+   "d": 3.82,
+   "c": 5,
+   "text": "And for less than ₱4 a day, you do not get one tool."
+  },
+  {
+   "t": 119.74,
    "d": 0.9,
-   "c": 7,
+   "c": 5,
    "text": "Not two."
   },
   {
-   "t": 822.9,
+   "t": 121.06,
    "d": 1.44,
-   "c": 7,
+   "c": 5,
    "text": "Not three."
   },
   {
-   "t": 824.76,
-   "d": 5.76,
-   "c": 7,
-   "text": "You get all of them: every tool you see here, with Anee beside you, in one app."
+   "t": 122.92,
+   "d": 3.22,
+   "c": 5,
+   "text": "You get all of them, with Anee, in one app."
   },
   {
-   "t": 832.52,
-   "d": 3.74,
-   "c": 7,
-   "text": "Because in the end, this is not only about numbers."
+   "t": 127.94,
+   "d": 6.6,
+   "c": 5,
+   "text": "Ten years the old way: good seasons, then big losses, while costs keep climbing."
   },
   {
-   "t": 836.68,
-   "d": 5.06,
-   "c": 7,
-   "text": "It is for your family: food on the table, and school fees paid on time."
+   "t": 134.96,
+   "d": 6.28,
+   "c": 5,
+   "text": "Ten years with Anee: smaller losses, and bigger harvests, season after season."
   },
   {
-   "t": 842.16,
-   "d": 4.38,
-   "c": 7,
-   "text": "It is for your dreams: the house you want to build, and the land you want to grow."
+   "t": 141.66,
+   "d": 1.98,
+   "c": 5,
+   "text": "Which farmer do you want to be?"
   },
   {
-   "t": 846.96,
-   "d": 6.9,
-   "c": 7,
-   "text": "And it is for you, as a farmer: a harvest you planned, protected and earned, with pride."
+   "t": 145.04,
+   "d": 2.16,
+   "c": 5,
+   "text": "So, is it worth it? Yes."
   },
   {
-   "t": 855.86,
-   "d": 3.46,
-   "c": 7,
-   "text": "Ikaw, saan aabot ang ₱100 mo?"
+   "t": 147.62,
+   "d": 4.32,
+   "c": 5,
+   "text": "You start free. Libre is free forever, no card needed."
   },
   {
-   "t": 859.74,
-   "d": 1.66,
-   "c": 7,
-   "text": "Saan aabot ang bukid mo?"
+   "t": 152.36,
+   "d": 5.52,
+   "c": 5,
+   "text": "Then unlock every planning and crop care tool, and Anee, from just ₱100 a month."
   },
   {
-   "t": 861.82,
-   "d": 3.38,
-   "c": 7,
-   "text": "Ano ang kaya mong ibigay, para maabot ang pangarap mo?"
+   "t": 158.3,
+   "d": 5.86,
+   "c": 5,
+   "text": "Next to the ₱60,000 to ₱100,000 in your field, that is almost nothing."
   },
   {
-   "t": 867.2,
-   "d": 5.32,
-   "c": 7,
-   "text": "Stop leaving your harvest to luck. Plan it, protect it, and grow it."
+   "t": 166.36,
+   "d": 1.28,
+   "c": 5,
+   "text": "Do it for your family."
   },
   {
-   "t": 872.94,
+   "t": 168.06,
+   "d": 1.0,
+   "c": 5,
+   "text": "For your dreams."
+  },
+  {
+   "t": 169.48,
+   "d": 1.62,
+   "c": 5,
+   "text": "And for you, the farmer."
+  },
+  {
+   "t": 173.1,
+   "d": 2.4,
+   "c": 5,
+   "text": "Plan it, protect it, and grow it."
+  },
+  {
+   "t": 175.92,
    "d": 4.88,
-   "c": 7,
+   "c": 5,
    "text": "Start free today at anee.io, and make your next harvest your best one."
   }
  ]

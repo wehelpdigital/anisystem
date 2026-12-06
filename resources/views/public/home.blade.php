@@ -85,7 +85,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 hp-hero-in">
             {{-- The film, where the phone tour was (2026-12-06, the owner: "on top instead of the phone feature animated
                  part, put this video and space accordingly, make sure it looks good even on mobile"): "anee.io, Every Tool
-                 for Your Farm", the 14:40 portrait cut (App\Support\HeroFilm). It plays muted while it is seen, its own
+                 for Your Farm", the 3 minute portrait cut since 2026-12-07 (App\Support\HeroFilm). It plays muted while it is seen, its own
                  captions burned in; "Watch with sound" starts it over with sound and the player's controls. Left of the
                  words on wide screens, beside them on a laptop, under them on a phone and a tablet. No tag under it since
                  2026-12-06 (the owner: "remove the reality part below the video"). --}}

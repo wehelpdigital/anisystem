@@ -5,7 +5,9 @@ namespace App\Support;
 /**
  * The film at the top of the homepage (2026-12-06, the owner: "on top instead of the phone feature animated part, put
  * this video ... make sure it looks good even on mobile", then "make sure the video has SEO tags in it and highly
- * crawlable"): "anee.io, Every Tool for Your Farm", the 14:40 portrait cut.
+ * crawlable"): "anee.io, Every Tool for Your Farm". Since 2026-12-07 the 3 minute cut (the owner: "make it really short by
+ * not describing all the features one by one ... let's make the video just 3 minutes"), film L07; the 14:40 cut (L06)
+ * stays in the films folder.
  *
  * The files live in public/videos/site/ under one name: .mp4 (720x1280, faststart), .webp (the page's poster), .jpg and
  * -16x9.jpg (the thumbnails search engines take), .vtt (the captions). Its chapters and every spoken line come from the
