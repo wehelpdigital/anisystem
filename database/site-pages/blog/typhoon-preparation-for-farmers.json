@@ -208,7 +208,8 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How can anee.io help you prepare for a typhoon?"
+      "text": "How can anee.io help you prepare for a typhoon?",
+      "id": "tools"
     },
     {
       "type": "text",
@@ -219,16 +220,16 @@
       "ordered": false,
       "items": [
         "**[Satellite Weather](/features/satellite-weather)**: every typhoon with its path, its cone, the time at every forecast point and how far it is from your field.",
-        "**Weather for your farm**: rain and heat for the coming days beside your plan, with a reminder when rain falls on a spray day.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)**: picks next season's planting week from twenty years of your town's weather and the El Nino or La Nina outlook, so the harvest comes before the worst typhoon weeks.",
+        "**[Satellite Analysis](/features/satellite-analysis)**: after the storm, reads Sentinel 1 radar, which sees through typhoon clouds, and shows the weak spots in the field. Anee does the reading, and it uses credits.",
+        "**[Realign by Anee](/features/realign-by-anee)**: when a storm sets a lot back, reads its records, notes and weather and names its real growth stage and how many days it runs behind.",
         "**Growth stages and Count the days**: each lot's stage and its day count, so you know which lot to harvest first.",
-        "**Contact List**: the harvester operator, the dryer and your buyers in one list, ready when everyone is calling.",
-        "**Notes and photos**: Quick Capture saves a photo of each lot before and after, kept with the season.",
-        "**Harvest records**: write down the yield, moisture and losses, so next season's plan starts from the truth."
+        "**Contact List, notes and harvest records**: the harvester operator, the dryer and your buyers in one list, photos of each lot before and after, and the yield and losses written down, so next season's plan starts from the truth."
       ]
     },
     {
       "type": "text",
-      "text": "anee.io also works without signal, which matters when towers go down. Your changes wait on the phone and sync once the signal returns. After the storm, Satellite Analysis can read Sentinel 1 radar, which sees through typhoon clouds, to show weak spots in the field. Satellite Analysis is done by Anee and uses credits."
+      "text": "anee.io also works without signal, which matters when towers go down. Your changes wait on the phone and sync once the signal returns. Libre is free forever, and Satellite Weather, Satellite Analysis, the When to Plant Analysis and Realign by Anee come with Libre + Anee at PHP 100 a month."
     },
     {
       "type": "cta",

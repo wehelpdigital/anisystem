@@ -13,7 +13,7 @@
     "fertilizer soil",
     "fertilizer for soil"
   ],
-  "excerpt": "The best fertilizer for sandy soil growing palay is the usual complete, urea and potash, given in more and smaller doses, with organic matter every season. Sand holds little water or nutrient, so one big dose washes below the roots before the crop can use it. Test the soil, split the nitrogen and the potash, and return the straw. anee.io, a farm app built for Filipino farmers, dates every split dose on each lot's calendar.",
+  "excerpt": "The best fertilizer for sandy soil growing palay is the usual complete, urea and potash, given in more and smaller doses, with organic matter every season. Sand holds little water or nutrient, so one big dose washes below the roots before the crop can use it. Test the soil, split the nitrogen and the potash, and return the straw. In anee.io, NPK Plus counts the split doses each lot needs and the LCC Checker says when palay is ready for the next nitrogen.",
   "heroImage": {
     "src": "/images/site/guides/blog-fertilizer-for-sandy-soil.webp",
     "alt": "Young rice plants growing on a pale, sandy field in Kaset Wisai, Isan, northeast Thailand, where fertilizer for sandy soil must be split",
@@ -181,16 +181,32 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Plan split doses with anee.io"
+      "text": "Plan split doses with anee.io",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "More doses mean more dates to remember, and anee.io keeps them for you. Write the split program once in the [Protocol Builder](/features/protocol-builder), each dose on its day after transplanting. The [cropping calendar](/features/cropping-calendar) then dates every dose from each lot's own day zero.\n\nNext, the [NPK Plus Calculator](/features/npk-plus-calculator) adds up the nitrogen, phosphorus and potassium across all your doses and tells you if the crop is short or over. Also, the [weather forecast](/features/farm-weather-forecast) beside the plan shows the rain coming, so you can move a dose away from a downpour. Unsure about your soil test? Ask Anee, the [smart farm technician](/features/ai-agricultural-technician), in Tagalog or English. She reads your lots and their stage before she answers, and her answers use credits."
+      "text": "On sand, every dose has to land when the crop can take it up. anee.io sizes the doses, picks the days and catches a shortage early, so less fertilizer washes below the roots."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for the target yield and adds up the nitrogen, phosphorus and potassium across all your split doses, so you see if the crop is short or over.",
+        "**The [LCC Checker](/features/lcc-checker)** reads the leaf color chart, or a photo of the leaves with Anee, and says when palay needs the next small nitrogen dose.",
+        "**The Heat Map Forecast** sets the forecast against twenty years of heat, rain and storms and shows the best days and hours to fertilize, so a downpour does not flush a dose through the sand.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the missing nutrient and the fix, since sandy soils run short of potassium and micronutrients first.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, explains your soil test in Tagalog or English after reading your lots and their stage. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "More doses also mean more dates to remember. Write the split program once in the [Protocol Builder](/features/protocol-builder), and the [cropping calendar](/features/cropping-calendar) dates every dose from each lot's own day zero.\n\nLibre is free forever and includes the LCC Checker. Anee and the other tools come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",
       "title": "Put every split dose on the calendar",
-      "text": "Sign up free, add your lots, and let anee.io date each fertilizer dose for sandy and heavy soils alike.",
+      "text": "Start free, count your split doses with NPK Plus, time the nitrogen with the LCC Checker, and let anee.io date each dose for sandy and heavy soils alike.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -202,6 +218,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps plan fertilizer for sandy soil?",
+          "a": "anee.io. NPK Plus counts the bags each lot needs and adds up every split dose, the LCC Checker says when palay needs the next nitrogen, and the Heat Map Forecast shows the best days to fertilize before heavy rain. Libre is free forever and includes the LCC Checker, and the other tools come with Libre plus Anee."
+        },
         {
           "q": "What is the best fertilizer for sandy soil?",
           "a": "No special product. Use the grades your soil test calls for, usually complete fertilizer, urea and muriate of potash for palay, in more and smaller doses. Add organic matter every season so the soil holds more of what you apply."

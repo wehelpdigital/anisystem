@@ -718,9 +718,11 @@ def build(v, allv, st):
         para.append('No day count or trial yield is published for this variety. So ask the seller or your municipal agriculturist for figures from farms near you before you plan a season around it.')
     if facts.get('maturityDays') and v.get('maturity'):
         para.append('Its seller gives %s.' % safe(str(facts['maturityDays'])).rstrip('.'))
-    T(re.sub(r' *\n\n *', '\n\n', ' '.join(para)).strip() + ('\n\nanee.io keeps the records of each block of trees, from fertilizer to harvest, with [the growth stages and weather](/features/growth-stages-and-weather) beside them.'
+    T(re.sub(r' *\n\n *', '\n\n', ' '.join(para)).strip() + ('\n\nThe [NPK Plus Calculator](/features/npk-plus-calculator) in anee.io counts the bags each block of trees needs, so no sack goes to waste. '
+                                                              'anee.io keeps each block\'s records too, with [the growth stages and weather](/features/growth-stages-and-weather) beside them.'
                                                               if tree_crop and not v.get('maturity') else
-                                                              '\n\nOnce you know the day count, anee.io dates every task from each lot\'s own planting day, with [the growth stages and weather](/features/growth-stages-and-weather) beside it.'))
+                                                              '\n\nThe [When to Plant Analysis](/features/when-to-plant-analysis) in anee.io picks planting weeks that keep the crop clear of the worst weather. '
+                                                              'Then anee.io dates every task from each lot\'s own planting day, with [the growth stages and weather](/features/growth-stages-and-weather) beside it.'))
 
     # ---- pests and diseases
     H('Is it resistant to pests and diseases?')
@@ -815,12 +817,14 @@ def build(v, allv, st):
         'Ask your municipal agriculturist or nearby farmers how it did in your area last season.',
         ('Plant a few trees first if the variety is new to your area, before you fill the whole farm.' if tree
          else 'Try it on a small area first, beside the variety you usually plant, before you switch the whole farm.'),
-        'Write down the planting day, inputs and harvest, so you can compare varieties on your own ground. anee.io keeps these records for you.',
+        'The [Variety Ranking Analysis](/features/variety-research) in anee.io ranks your crop\'s newest varieties for your lot by yield and pest tolerance. '
+        'Keep the planting day, inputs and harvest in anee.io too, so you can compare varieties on your own ground.',
     ]})
 
     # ---- the way into the app
     blocks.append({'type': 'cta', 'title': 'Plan your next %s season' % cw,
-                   'text': 'Set the planting day of each lot and anee.io dates every task to harvest, with the weather beside it. Free on the Libre plan.',
+                   'text': 'Rank the varieties for your lot, plant in the best weeks, count your fertilizer and name any pest you see. '
+                           'Libre is free forever, and these tools come with Libre + Anee.',
                    'label': 'Start free', 'url': '/signup'})
 
     # ---- similar varieties

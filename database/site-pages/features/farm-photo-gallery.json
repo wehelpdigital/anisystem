@@ -6,7 +6,7 @@
   "category": "Records",
   "title": "Farm Photo Gallery: Every Photo, Clip and Drawing From the Season",
   "metaTitle": "Farm Photo Gallery: Albums and Every Season in One Place",
-  "metaDescription": "A farm photo gallery that fills itself: every photo, clip, drawing and map from the season, albums you make, and one Global Gallery. Start free on anee.io.",
+  "metaDescription": "A farm photo gallery that fills itself, and Anee reads the pictures: send a photo and she names the pest, disease or deficiency. Start free on anee.io.",
   "focusKeyword": "farm photo gallery",
   "keywords": [
     "farm photo gallery",
@@ -15,7 +15,7 @@
     "palay seedlings",
     "palayan drawing"
   ],
-  "excerpt": "The farm photo gallery in anee.io fills itself. Every photo, clip, drawing and map the season makes lands there, from planting to harvest. Make albums for what you want to keep together, like the harvest or the lot that did best. The Global Gallery then shows every season at once.",
+  "excerpt": "The farm photo gallery in anee.io fills itself. Every photo, clip, drawing and map the season makes lands there, from planting to harvest. Make albums for what you want to keep together, like the harvest or the lot that did best. The Global Gallery then shows every season at once. Send any photo to Anee, your smart farm technician, and she names the pest, disease or deficiency in it.",
   "heroImage": {
     "src": "/images/site/app/how/gallery.webp",
     "alt": "The anee.io farm photo gallery on a phone, with a season's photos, drawings and maps on one shelf",
@@ -115,6 +115,29 @@
       "tone": "tip",
       "title": "Name it the day you take it",
       "text": "A photo called IMG 2041 tells you nothing next year. So give each picture a title with the lot and what it shows, like 'Lot 2, tillering, day 30'. Later, search finds it by those words. For the story behind the photo, write [farm notes](/features/notes-photos-and-voice)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Let Anee Read the Pictures",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A gallery keeps the pictures. anee.io's photo and satellite tools read them, so a photo of a sick leaf becomes a fix while there is still time to save the yield."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo of a sick plant, and Anee names the pest, disease or deficiency and what to do first, in Tagalog, Taglish or English, after reading your lot.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces the yellow or odd leaves in your photos to the missing nutrient and the fix.",
+        "**[Satellite Analysis](/features/satellite-analysis)** adds the view from above: crop health, stress and dry spots across the whole lot, read from two kinds of satellites with no drone."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, with the gallery. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply when Anee reads a photo."
     },
     {
       "type": "heading",

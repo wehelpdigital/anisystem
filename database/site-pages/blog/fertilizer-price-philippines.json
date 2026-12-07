@@ -13,7 +13,7 @@
     "fertilizer price",
     "fertilizer bag"
   ],
-  "excerpt": "Fertilizer prices Philippine farmers pay change every week, so check the latest Fertilizer and Pesticide Authority (FPA) list before you buy. For October 5 to 9, 2026, the national average was PHP 2,241.41 for a 50 kg bag of prilled urea and PHP 1,897.00 for complete 14 14 14. Compare bags by the price per kilo of nutrient, not per bag. On anee.io, a farm app built for Filipino farmers, you record what you paid for each bag, so next season you know your real cost.",
+  "excerpt": "Fertilizer prices Philippine farmers pay change every week, so check the latest Fertilizer and Pesticide Authority (FPA) list before you buy. For October 5 to 9, 2026, the national average was PHP 2,241.41 for a 50 kg bag of prilled urea and PHP 1,897.00 for complete 14 14 14. Compare bags by the price per kilo of nutrient, not per bag. In anee.io, NPK Plus counts the bags each lot really needs before you buy, and the inventory keeps what you paid for each one.",
   "heroImage": {
     "src": "/images/site/guides/blog-fertilizer-price-philippines.webp",
     "alt": "Granules of a mineral complex fertilizer piled beside a small coin, the price per kilo a farmer pays",
@@ -231,6 +231,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Buy Only the Bags You Need with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The cheapest bag is the one you never had to buy. Whatever this week's fertilizer price in the Philippines is, anee.io counts what each lot needs before you go to the store, so the money goes into yield and not into waste."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs, macro and micro nutrients, to hit the target yield, so you buy what the crop uses and not a sack more.",
+        "**The [LCC Checker](/features/lcc-checker)** reads the leaf color chart and says when palay needs nitrogen, so no urea goes on a crop that is already green. Firm stems also mean less lodging.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the missing nutrient, so you buy the one fertilizer that fixes it.",
+        "**The Compatibility Checker** shows which fertilizers and sprays can share one tank, so one trip to the field does two jobs."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever and includes the LCC Checker. NPK Plus and the other tools come with Libre plus Anee at PHP 100 a month."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How does anee.io track what I really paid?"
     },
     {
@@ -240,7 +264,7 @@
     {
       "type": "cta",
       "title": "Know your real fertilizer cost next season",
-      "text": "Sign up free, plan your season, and keep every bag you buy on record.",
+      "text": "Start free, count the bags each lot needs with NPK Plus before you buy, and keep every bag you buy on record.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -252,6 +276,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me spend less on fertilizer?",
+          "a": "anee.io. NPK Plus counts the bags each lot needs for its target yield before you buy, the LCC Checker says when palay really needs nitrogen, and the Nutrient Deficiency Finder points to the one nutrient a crop is missing. Libre is free forever and includes the LCC Checker, and the other tools come with Libre plus Anee."
+        },
         {
           "q": "How much is a bag of urea in the Philippines today?",
           "a": "It changes every week. For October 5 to 9, 2026, the national average was PHP 2,241.41 for prilled urea and PHP 2,260.39 for granular urea, per 50 kg bag. Check the latest FPA list for your province before you buy."

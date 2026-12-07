@@ -6,7 +6,7 @@
   "category": "Planning",
   "title": "Farm Lots: Each Field With Its Own Crop, Variety and Day Count",
   "metaTitle": "Farm Lots: Track Each Field's Crop, Size and Day Count",
-  "metaDescription": "Set up farm lots in anee.io: each field keeps its crop, variety, size, location and its own day zero, so lots sown a week apart stay on their own count.",
+  "metaDescription": "Farm lots in anee.io keep each field's crop, size, soil and day zero, and feed the When to Plant, Variety Ranking and NPK Plus analyses for that ground.",
   "focusKeyword": "farm lots",
   "keywords": [
     "farm lots",
@@ -14,7 +14,7 @@
     "pagtatanim ng palay",
     "pagtatanim ng mais"
   ],
-  "excerpt": "Few farms plant every field on the same day. In anee.io your farm lots are the fields of a season, each with its own crop, variety, size and location. Every lot counts from its own day zero, so a lot sown a week late keeps honest timing on the board.",
+  "excerpt": "Few farms plant every field on the same day. In anee.io your farm lots are the fields of a season, each with its own crop, variety, size and location. Every lot counts from its own day zero, so a lot sown a week late keeps honest timing on the board. Each lot's place, soil and water also feed Anee's analyses, from the When to Plant Analysis to NPK Plus.",
   "heroImage": {
     "src": "/images/site/app/how/lots.webp",
     "alt": "The Edit Lot form in anee.io, one of the farm lots, with a one hectare size, the variety NSIC Rc222 and the barangay, province and town of the field",
@@ -88,6 +88,30 @@
       "tone": "tip",
       "title": "Start from a protocol",
       "text": "Port a protocol from the [Protocol Builder](/features/protocol-builder) into a new season. You name the lots and give each its start date as you go. Every task then lands on each lot's own count."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Every Lot Feeds Anee's Analyses",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A lot is more than a name on the board. Its place, size, soil and water are what anee.io's analysis tools read, so each field gets advice for its own ground and not a province average."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** reads the lot's town, soil and water with twenty years of weather and the El Niño or La Niña outlook, then names its best planting weeks.",
+        "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for that lot by yield and by pest and weather tolerance, before you buy seed.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the bags each lot needs for its size and target yield, so no sack is wasted.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the pinned lot from two kinds of satellites and shows crop health, stress and dry spots."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, with one lot per season. These analyses come with Libre + Anee at PHP 100 a month."
     },
     {
       "type": "heading",

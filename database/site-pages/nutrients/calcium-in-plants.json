@@ -266,6 +266,30 @@
       "text": "Liming past a pH of about 7 makes iron, manganese, zinc, boron and phosphorus harder to take up. Lime to the pH the crop needs, guided by a soil test."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Supply Calcium in Plants on Time With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "For calcium, the farm app that helps Filipino growers most is anee.io. NPK Plus counts the need, the Nutrient Deficiency Finder explains blossom end rot and the Compatibility Checker guards the mix."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the calcium your lime, gypsum or calcium nitrate brings against what each lot needs for its target yield, before fruit set and not after.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces blossom end rot on tomato and tip burn on cabbage to calcium, or to the uneven watering that blocks it, so you fix the real cause.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo of a spoiled fruit or a burnt leaf edge, and Anee tells you what she sees and what to do first, in Tagalog, Taglish or English.",
+        "**Compatibility Checker** warns you before calcium nitrate goes into one tank with a sulfate or phosphate spray, a mix that can turn to sludge and waste both."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools with Libre + Anee at PHP 100 a month when you are ready. AI credits apply to Anee's photo reading."
+    },
+    {
       "type": "cta",
       "title": "Time your calcium to the fruit set",
       "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether calcium reaches the stages that need it, and where it runs out. Free to start.",
@@ -280,6 +304,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with calcium problems like blossom end rot?",
+          "a": "anee.io. Start free on Libre. Libre + Anee at PHP 100 a month adds the Nutrient Deficiency Finder for the signs, NPK Plus to count the calcium each lot needs, Anee to read a photo of the fruit and the Compatibility Checker for calcium nitrate sprays."
+        },
         {
           "q": "What causes blossom end rot?",
           "a": "A shortage of calcium in the fruit while it swells. It usually comes from uneven watering or dry soil rather than a soil without calcium."

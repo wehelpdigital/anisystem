@@ -16,7 +16,7 @@
     "fertilizer diy",
     "fertilizer ingredients"
   ],
-  "excerpt": "Neither one wins alone. In the organic vs inorganic fertilizer question, inorganic fertilizer feeds palay fast and costs the least per kilo of nitrogen. Organic fertilizer builds the soil but carries far less nutrient per sack, so the best plan combines the two. anee.io, a farm app built for Filipino farmers, puts both on one calendar and shows what each one cost.",
+  "excerpt": "Neither one wins alone. In the organic vs inorganic fertilizer question, inorganic fertilizer feeds palay fast and costs the least per kilo of nitrogen. Organic fertilizer builds the soil but carries far less nutrient per sack, so the best plan combines the two. In anee.io, NPK Plus adds up the nutrients from both kinds against what the crop needs, and the Coverage Planner shows how long each one keeps working.",
   "heroImage": {
     "src": "/images/site/guides/blog-organic-vs-inorganic-fertilizer.webp",
     "alt": "Azolla, a water fern used as organic fertilizer, covering the water of a rice paddy in Miagao, Iloilo",
@@ -203,16 +203,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Plan and price both in anee.io"
+      "text": "Plan and price both in anee.io",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Mixing the two only pays if you track both. In anee.io, the [Protocol Builder](/features/protocol-builder) puts each task on its day: the straw, the compost, the basal dose and each top dressing. The [NPK Plus Calculator](/features/npk-plus-calculator) adds up the nutrients from every fertilizer you pick, biofertilizers too, and says if the crop is short, right or over.\n\nThe [farm inventory](/features/farm-inventory-and-expenses) records each sack of urea or manure with its cost. Next season, [Compare Reports](/features/compare-reports) puts two seasons side by side."
+      "text": "Mixing the two only pays if each sack does its share. anee.io counts both kinds against what your palay needs, so the crop is fed for a full harvest and no bag is wasted."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** adds up the nutrients from every fertilizer you pick, manure and biofertilizers too, and says if the crop is short, right or over for the target yield.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how many days each fertilizer keeps working, so slow organic matter and fast urea cover every stage between them.",
+        "**The [LCC Checker](/features/lcc-checker)** says when palay needs nitrogen from the leaf color chart, so you top dress only when the organic side falls short. Firm stems also mean less lodging.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the missing nutrient, so you add the one that is short."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Then the plan keeps its dates and costs. The [Protocol Builder](/features/protocol-builder) puts each task on its day: the straw, the compost, the basal dose and each top dressing. The [farm inventory](/features/farm-inventory-and-expenses) records each sack of urea or manure with its cost, and next season [Compare Reports](/features/compare-reports) puts two seasons side by side.\n\nLibre is free forever and includes the LCC Checker. NPK Plus and the other tools come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",
       "title": "Plan straw, manure and urea on one calendar",
-      "text": "Sign up free, add your lots, and let anee.io date every fertilizer task, organic or inorganic.",
+      "text": "Start free, count both kinds of fertilizer with NPK Plus, and let anee.io date every fertilizer task, organic or inorganic.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -224,6 +239,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps balance organic and inorganic fertilizer?",
+          "a": "anee.io. NPK Plus adds up the nutrients from your manure, compost and bags against what the crop needs, the Coverage Planner shows how long each one keeps working, and the LCC Checker says when palay needs more nitrogen. Libre is free forever and includes the LCC Checker, and the other tools come with Libre plus Anee."
+        },
         {
           "q": "Does inorganic fertilizer ruin the soil?",
           "a": "Not at the right rate. Trouble comes from overuse, imbalance, or acid forming kinds like ammonium sulfate on acid soil. Pair the bags with organic matter and a soil test."

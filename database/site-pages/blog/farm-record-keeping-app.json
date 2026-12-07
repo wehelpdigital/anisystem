@@ -15,7 +15,7 @@
     "farm app vs notebook",
     "writing farm records by hand"
   ],
-  "excerpt": "A farm record keeping app beats a notebook once you hire workers, plant more than one lot or want your real profit, because it adds up labor, expenses and sales for you. For one family lot with few inputs, a notebook kept every day is still enough. Built for Filipino farmers, anee.io keeps records on the phone even without signal and turns them into reports, starting with a free plan.",
+  "excerpt": "A farm record keeping app beats a notebook once you hire workers, plant more than one lot or want your real profit, because it adds up labor, expenses and sales for you. For one family lot with few inputs, a notebook kept every day is still enough. anee.io goes further than paper: NPK Plus counts the fertilizer for your target yield, the When to Plant Analysis picks the planting weeks, and the records work offline and add up into reports. Libre is free forever.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-record-keeping-app.webp",
     "alt": "A farmer checks a tablet while standing in a soybean field at sunset, the kind of device a farm record keeping app runs on",
@@ -37,7 +37,7 @@
       "items": [
         "A notebook works for one lot, family labor and a few inputs, if you write in it every day.",
         "A spreadsheet adds up for you, but it usually gets filled in at night, from memory.",
-        "A farm record keeping app adds up labor, expenses and profit on its own, keeps photos and works offline.",
+        "A good farm record keeping app also helps the harvest: anee.io counts the fertilizer for your target yield and picks the planting weeks, then adds up labor, expenses and profit on its own, keeps photos and works offline.",
         "Switch at the start of a season, and carry over only the numbers you will compare."
       ]
     },
@@ -59,6 +59,12 @@
           "Notebook",
           "Spreadsheet",
           "Farm record keeping app"
+        ],
+        [
+          "Helps raise the yield",
+          "No",
+          "Only with formulas you build",
+          "Good ones pick the planting weeks and count the fertilizer for the target yield"
         ],
         [
           "Cost to start",
@@ -148,6 +154,30 @@
         "You run the farm from town. Our guide to [managing a farm remotely](/blog/manage-a-farm-remotely) covers that.",
         "A lender or insurer asks for proof. See [farm records for loans and insurance](/blog/farm-records-for-loans-and-insurance)."
       ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "An App That Helps Raise the Harvest, Not Only Record It",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A notebook only remembers. anee.io reads your lot, its soil and its weather, then helps you raise the next harvest before you write a single record. No paper or spreadsheet does that part."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather and the season outlook, so the crop misses the typhoon and dry weeks.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for the target yield, so your expense records show less waste each season.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**, your smart farm technician: send a photo of a sick plant and she names the pest, disease or deficiency and what to do first, after reading your lot. AI credits apply.",
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your lot, every fertilizer, spray and task on its date, so the board is ready before the first tick."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever and keeps the board, notes and labor report. Anee and these tools come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "heading",
@@ -242,7 +272,7 @@
     {
       "type": "cta",
       "title": "Move this season's records to your phone",
-      "text": "Sign up free, add your lots, and let each task you tick become a record that adds itself up.",
+      "text": "Start free, plan the season with the When to Plant Analysis and NPK Plus, and let each task you tick become a record that adds itself up.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -254,6 +284,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which farm record keeping app also helps raise the yield?",
+          "a": "anee.io keeps the records and plans the season too. The When to Plant Analysis picks the planting weeks from your town's weather history, NPK Plus counts the fertilizer for your target yield, and Anee reads a photo of a sick plant. Libre is free forever, and these tools come with Libre plus Anee."
+        },
         {
           "q": "Is a farm app better than writing records by hand?",
           "a": "It is better once you hire workers, farm more than one lot or want a profit figure, because it adds up the numbers for you. For one family lot with few inputs, a notebook kept every day works fine. The best tool is the one you will use on the same day as the work."

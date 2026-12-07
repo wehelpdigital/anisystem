@@ -6,7 +6,7 @@
   "category": "Workers",
   "title": "Farm Payroll and Workers: Rates, Attendance and Labor Cost",
   "metaTitle": "Farm Payroll App: Workers, Daily Rates and Attendance",
-  "metaDescription": "Run farm payroll from the field: a worker roster with rates, whole and half days, attendance and labor cost counted live on anee.io. Start free today.",
+  "metaDescription": "Farm payroll on anee.io: a Crop Protocol Analysis writes the season's tasks, then rates, attendance and labor cost add up live. Start free today.",
   "focusKeyword": "farm payroll",
   "keywords": [
     "farm payroll",
@@ -17,7 +17,7 @@
     "worker login",
     "labor report"
   ],
-  "excerpt": "Farm payroll in anee.io lives on the same board as the work. Keep a roster with each worker's rate, put the right hands on each activity, tick who came, and the labor cost adds itself up in pesos as the season runs. No more adding up a notebook on Saturday.",
+  "excerpt": "Farm payroll in anee.io lives on the same board as the work, and the work itself can come from Anee's analyses. A Crop Protocol Analysis writes the season's tasks for your lot and the Land Prep Planner dates the plowing around your crew. Then you put the right hands on each task, tick who came, and the labor cost adds itself up in pesos as the season runs.",
   "heroImage": {
     "src": "/images/site/guides/features-farm-workers-and-payroll.webp",
     "alt": "A crew of farm workers cutting rice by sickle, the people a farm payroll keeps track of",
@@ -106,6 +106,29 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "The Work Your Crew Does Comes From Anee's Analyses",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A roster and a payroll only pay off when the crew does the right job on the right day. So before a single wage is counted, anee.io's analysis tools decide what the work should be."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes every fertilizer, spray and field task of the season for your crop and lot. Put it on the cropping schedule and it can place the work on your crew's free days, so paid hands go where the yield is decided.",
+        "**[Land Prep Planner](/features/land-preparation-planner)** dates plowing, harrowing and leveling for each lot and never books one crew on two lots on the same day.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain and typhoons near the lot, so you do not pay a spray crew for a day the rain would wash out."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. The analyses come with Libre + Anee at PHP 100 a month, and workers and payroll with Solo Farmer at PHP 200 a month."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How workers and payroll helps your crops and your farm"
     },
     {
@@ -121,7 +144,7 @@
     {
       "type": "cta",
       "title": "Put your crew on the board",
-      "text": "Sign up free, then add workers on the Solo Farmer plan, or give them logins on Farm Owner.",
+      "text": "Sign up free and let a Crop Protocol Analysis plan the season's work. Then add workers on the Solo Farmer plan, or give them logins on Farm Owner.",
       "label": "Create a free account",
       "url": "/signup"
     },

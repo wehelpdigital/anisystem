@@ -15,7 +15,7 @@
     "traditional plow in the Philippines",
     "suyod"
   ],
-  "excerpt": "The native plow, or araro, is the traditional plow in the Philippines. It has a wooden beam and handle with a metal share at the tip, and a carabao pulls it. It cuts the soil and turns it to one side. Farmers follow it with the suyod, a toothed harrow, to break the clods and level the field. It still makes sense on small, muddy or terraced fields where a hand tractor struggles.",
+  "excerpt": "The native plow, or araro, is the traditional plow in the Philippines. It has a wooden beam and handle with a metal share at the tip, and a carabao pulls it. It cuts the soil and turns it to one side. Farmers follow it with the suyod, a toothed harrow, to break the clods and level the field. It still makes sense on small, muddy or terraced fields where a hand tractor struggles. The Land Prep Planner in anee.io dates every plowing and harrowing pass around your crew and planting day.",
   "heroImage": {
     "src": "/images/site/guides/blog-native-plow.webp",
     "alt": "A farmer working a native plow behind a water buffalo through a muddy paddy field",
@@ -143,11 +143,12 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Plan the plowing days in anee.io"
+      "text": "Plan the plowing days in anee.io",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "With an animal or a hired machine, timing decides everything. The [Land Prep Planner](/features/land-preparation-planner) in anee.io asks how many workers you have and whether you have a tractor or a hand tractor. It also asks how many days a week the crew works. Then Anee dates the plowing, each harrowing and the leveling for every lot, so each one is ready on its planting day. She also reads the forecast and the rain history of your area for that window.\n\nOnce the season starts, the [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero. Add a hired plowman or tractor as a hired service on the task, so its cost stays in the season's records. The Land Prep Planner and Anee come with Libre plus Anee at PHP 100 a month. Anee's plans and answers use credits."
+      "text": "With an animal or a hired machine, timing decides everything. The [Land Prep Planner](/features/land-preparation-planner) in anee.io asks how many workers you have and whether you have a tractor or a hand tractor. It also asks how many days a week the crew works. Then Anee dates the plowing, each harrowing and the leveling for every lot, so each one is ready on its planting day. She also reads the forecast and the rain history of your area for that window.\n\nNot sure of the planting day itself? The [When to Plant Analysis](/features/when-to-plant-analysis) picks the best weeks from twenty years of your town's weather and the El Niño or La Niña outlook, so the crop misses the typhoon and dry weeks, and the plowing is planned back from that date.\n\nOnce the season starts, the [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero. Add a hired plowman or tractor as a hired service on the task, so its cost stays in the season's records. Libre is free forever, and the Land Prep Planner, the When to Plant Analysis and Anee come with Libre plus Anee at PHP 100 a month. Anee's plans and answers use credits."
     },
     {
       "type": "cta",

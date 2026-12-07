@@ -207,7 +207,7 @@
       "ordered": false,
       "items": [
         "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** show which registered products work on the pest or disease you found, before you spend on registered fertilizers and pesticides.",
-        "**[Anee](/features/ai-agricultural-technician)** names the problem from one photo and says what to do first, in Tagalog or English, so you never spray registered fertilizers and pesticides by guesswork.",
+        "**[Anee](/features/ai-agricultural-technician)** names the problem from one photo and says what to do first, in Tagalog or English, so registered fertilizers and pesticides go only where they save the crop.",
         "**The Compatibility Checker** says what can be mixed with registered fertilizers and pesticides in one tank, and what cannot.",
         "**The [Coverage Planner](/features/residual-effect-calendar)** counts the days registered fertilizers and pesticides keep protecting the crop, so every gap is covered and none is doubled."
       ]
@@ -227,8 +227,8 @@
     },
     {
       "type": "cta",
-      "title": "Know what you bought and where it went",
-      "text": "Track fertilizer and chemicals per lot, keep label photos in your notes, and ask Anee before you spray.",
+      "title": "Spray only what the problem needs",
+      "text": "Start free. The Pest and Disease Finders and Anee name the problem and the registered products for it.",
       "label": "Create a free account",
       "url": "/signup"
     },

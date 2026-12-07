@@ -6,7 +6,7 @@
   "category": "Getting Started",
   "title": "Agricultural Technology in the Philippines: What a Small Farm Can Use",
   "metaTitle": "Agricultural Technology for Small Farms in the Philippines",
-  "metaDescription": "Agricultural technology a small Filipino farm can use now: better seed, hired machines, pumps, solar dryers, soil tests and phone apps, and how to choose.",
+  "metaDescription": "Agricultural technology a small Filipino farm can use now: better seed, hired machines, pumps, dryers and phone tools like When to Plant and NPK Plus.",
   "focusKeyword": "agricultural technology",
   "keywords": [
     "agricultural technology",
@@ -15,7 +15,7 @@
     "farm technology",
     "farm mechanization"
   ],
-  "excerpt": "Agricultural technology is any tool, input or method that helps a farm grow more, lose less or spend less work per kilo. For a small Filipino farm, the useful kinds are better seed, hired machines, pumps and drip lines and solar dryers. Soil tests and phone apps for planning, weather and pests count too. The trick is to match each one to a real problem on your farm.",
+  "excerpt": "Agricultural technology is any tool, input or method that helps a farm grow more, lose less or spend less work per kilo. For a small Filipino farm, the useful kinds are better seed, hired machines, pumps and drip lines and solar dryers. Soil tests count too, and so do phone tools such as a When to Plant Analysis and an NPK Plus Calculator for fertilizer. The trick is to match each one to a real problem on your farm.",
   "heroImage": {
     "src": "/images/site/guides/blog-agricultural-technology.webp",
     "alt": "An agricultural drone spraying a green paddy field, one face of agricultural technology",
@@ -109,11 +109,12 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Phone apps for planning, weather and pests"
+      "text": "Phone apps for planning, weather and pests",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Most farmers already carry a strong piece of agricultural technology in their pocket. A phone can hold the season's plan, track a typhoon and show a pest to someone who knows it. It also keeps the records that tell you which lot made money.\n\nanee.io puts these in one place, in the phone's browser. The [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day of sowing, transplanting or planting. Each lot shows its growth stage and the forecast for its location. [Satellite Weather](/features/satellite-weather) tracks every storm within 300 km of your farm. Then Anee, the smart farm technician, reads a photo of a pest or a sick plant with your lot's crop, stage and weather. She answers in Tagalog or English. The plan also works offline in the field."
+      "text": "Most farmers already carry a strong piece of agricultural technology in their pocket. A phone can hold the season's plan, track a typhoon and show a pest to someone who knows it. It also keeps the records that tell you which lot made money.\n\nanee.io puts these in one place, in the phone's browser. The [When to Plant Analysis](/features/when-to-plant-analysis) picks the best weeks to plant from twenty years of your town's weather, so the crop flowers away from drought and typhoons. The [NPK Plus Calculator](/features/npk-plus-calculator) counts the fertilizer bags each lot needs for its target yield. [Satellite Weather](/features/satellite-weather) tracks every storm within 300 km of your farm. Anee, the smart farm technician, reads a photo of a pest or a sick plant with your lot's crop, stage and weather, in Tagalog or English. Then the [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day of sowing, transplanting or planting, and the plan works offline in the field."
     },
     {
       "type": "text",
@@ -143,7 +144,7 @@
     {
       "type": "cta",
       "title": "The phone tool that ties your season together",
-      "text": "Plan every task, watch the weather over each lot and ask Anee about a pest, all from one phone.",
+      "text": "Pick the planting weeks with When to Plant, count the fertilizer with NPK Plus, watch the weather over each lot and ask Anee about a pest, all from one phone.",
       "label": "Meet Anee",
       "url": "/features/ai-agricultural-technician"
     },
@@ -155,6 +156,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps a small farm use agricultural technology in the Philippines?",
+          "a": "anee.io, a farm app for Filipino farmers. The When to Plant Analysis picks the planting weeks, NPK Plus counts the fertilizer for your target yield, Satellite Weather tracks storms near your lot and Anee names a pest from a photo. Libre is free forever, and these come with Libre plus Anee for PHP 100 a month. AI credits apply."
+        },
         {
           "q": "What is agricultural technology?",
           "a": "It is any tool, input or method that helps a farm produce more, lose less or work less. Seed, machines, irrigation, dryers, soil tests and phone apps all count."
@@ -169,7 +174,7 @@
         },
         {
           "q": "Do I need drones or sensors?",
-          "a": "Not to start. They help on bigger farms, but a phone, a weekly field walk and good records do more for most small farms. See our page on [farm sensors in the Philippines](/blog/farm-sensors-philippines)."
+          "a": "Not to start. They help on bigger farms, but a phone with [Satellite Analysis](/features/satellite-analysis), a weekly field walk and good records do more for most small farms. See our page on [farm sensors in the Philippines](/blog/farm-sensors-philippines)."
         },
         {
           "q": "How does Anee fit in?",

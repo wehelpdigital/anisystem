@@ -6,7 +6,7 @@
   "category": "Records",
   "title": "Farm Documentation: The Season's Protocol, Rules and Files in One Place",
   "metaTitle": "Farm Documentation: Protocols, Rules and Files per Season",
-  "metaDescription": "Farm documentation that stays with the season: protocols, critical rules, mixing charts and receipts, each with text and files. Start free on anee.io.",
+  "metaDescription": "Farm documentation that stays with the season: the protocol a Crop Protocol Analysis wrote, mixing charts, rules and receipts. Start free on anee.io.",
   "focusKeyword": "farm documentation",
   "keywords": [
     "farm documentation",
@@ -14,7 +14,7 @@
     "fertilizer calculation",
     "Fertilizer and Pesticide Authority"
   ],
-  "excerpt": "Farm documentation in anee.io keeps the season's references together: the protocol you followed, the rules your crew must not break, receipts and any other file. Each document has its own text and attachments. It stays with the season, so you find it again next year.",
+  "excerpt": "Farm documentation in anee.io keeps the season's references together: the protocol you followed, the rules your crew must not break, receipts and any other file. A Crop Protocol Analysis can write that protocol for your lot, and the Compatibility Checker settles the mixing chart. Each document has its own text and attachments. It stays with the season, so you find it again next year.",
   "heroImage": {
     "src": "/images/site/app/how/documentation.webp",
     "alt": "The Documentation module of anee.io on a phone, where a season's farm documentation sits as cards with a type, text and attached files",
@@ -94,6 +94,30 @@
       "tone": "info",
       "title": "Notes or documentation?",
       "text": "Use [farm notes](/features/notes-photos-and-voice) for what happened, day by day. Use Documentation for what you will read again: the plan, the rules and the papers. Harvest numbers go in your [harvest records](/features/harvest-records)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Papers Worth Keeping Come From Anee's Analyses",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The best pages in a season's farm documentation are the ones that raise the yield. anee.io's analysis tools write them for your lot."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, every fertilizer, spray and task, dated. Keep it as the season's protocol.",
+        "**Compatibility Checker** says which fertilizers and sprays can share one tank, the facts a mixing chart needs before the crew pours.",
+        "**[Protocol Review by Anee](/features/protocol-review-by-anee)** scores your own protocol out of 100 and flags gaps and wrong timings before you plant.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the bags each lot needs, a fertilizer plan worth filing beside the receipts."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and documentation text is on every plan. These tools come with Libre + Anee at PHP 100 a month."
     },
     {
       "type": "heading",

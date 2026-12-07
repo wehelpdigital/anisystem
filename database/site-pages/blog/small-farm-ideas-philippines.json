@@ -6,7 +6,7 @@
   "category": "Getting Started",
   "title": "Small Farm Ideas: What Can You Grow and Earn From on a Small Piece of Land?",
   "metaTitle": "Small Farm Ideas in the Philippines: What to Grow and Sell",
-  "metaDescription": "Small farm ideas for Filipino growers: fast leafy greens and vegetables you pick for weeks, with days to harvest and a way to check real profit.",
+  "metaDescription": "Small farm ideas for Filipino growers: fast greens and vegetables you pick for weeks, days to harvest, and an analysis that ranks crops for your land.",
   "focusKeyword": "small farm ideas",
   "keywords": [
     "small farm ideas",
@@ -16,7 +16,7 @@
     "pechay days to harvest",
     "urban agriculture"
   ],
-  "excerpt": "The best small farm ideas in the Philippines are crops that grow fast, sell nearby and pay you more than once: leafy greens like pechay and mustasa, and fruiting vegetables like ampalaya, okra, sitaw and talong that you pick every few days. Choose by your water, your sun and your buyers, not by a viral video. anee.io, a farm app built for Filipino farmers, helps you plan the plot by date and keep the costs and sales that show whether it truly earns.",
+  "excerpt": "The best small farm ideas in the Philippines are crops that grow fast, sell nearby and pay you more than once: leafy greens like pechay and mustasa, and fruiting vegetables like ampalaya, okra, sitaw and talong that you pick every few days. Choose by your water, your sun and your buyers, not by a viral video. anee.io, a farm app built for Filipino farmers, ranks the crops that fit your land with its What to Plant Analysis and picks the planting week with its When to Plant Analysis.",
   "heroImage": {
     "src": "/images/site/guides/blog-small-farm-ideas-philippines.webp",
     "alt": "Two beds of leafy greens grow beside a small hut and a bamboo trellis in Cabiao, Nueva Ecija, one of many small farm ideas that fit a little lot",
@@ -209,11 +209,26 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help a small farm earn more?"
+      "text": "How does anee.io help a small farm earn more?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io knows the growth stages of 85 Philippine crops, gulay included. Add your plot as a lot with its crop and planting date, and the [cropping calendar](/features/cropping-calendar) dates each task. Each lot shows what to do now and what to watch for. At harvest, the harvest records keep the kilos, the buyer and the price. On Solo Farmer, up to 5 lots each keep their own day zero, which suits batch planting, and the Profit Report shows sales against every cost.\n\nNot sure what to grow? The [What to Plant Analysis](/features/what-to-plant-analysis) has Anee weigh your climate, forecast, soil and water, then rank the crops that should do best on your land this season. It uses credits and comes with Libre + Anee and paid plans."
+      "text": "On a small plot every square meter has to pay, so anee.io, a farm app built for Filipino farmers, starts with the choices that decide the harvest."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** has Anee weigh your climate, forecast, soil and water, then rank the crops that should do best on your land this season, so you plant the one that pays.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the planting weeks from twenty years of your town's weather, so your greens and vegetables miss the worst heat and storms.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the fertilizer each plot needs for its target yield, so no sack money goes to waste on a small area.",
+        "**[Pest Finder and Disease Finder](/features/pest-and-disease-finders)** name what is eating your talong or ampalaya and list only products registered for it on that crop."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Then add your plot as a lot with its crop and planting date, and the [cropping calendar](/features/cropping-calendar) dates each task. At harvest, the harvest records keep the kilos, the buyer and the price. On Solo Farmer, up to 5 lots each keep their own day zero, which suits batch planting, and the Profit Report shows sales against every cost.\n\nLibre is free forever. These tools come with Libre + Anee at PHP 100 a month, and the What to Plant Analysis uses AI credits."
     },
     {
       "type": "cta",

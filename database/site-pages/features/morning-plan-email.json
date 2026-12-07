@@ -6,7 +6,7 @@
   "category": "Workers",
   "title": "Morning Plan Email: The Day's Farm Work in Every Inbox at 6 AM",
   "metaTitle": "Morning Plan Email: Your Crew's Farm Work at 6 AM",
-  "metaDescription": "The anee.io morning plan email sends your crew today's and tomorrow's farm work at 6 AM Philippine time, each worker only their own tasks. Nothing to send.",
+  "metaDescription": "The anee.io morning plan email sends your crew the day's work at 6 AM: tasks a Crop Protocol Analysis dated for each lot's stage. Nothing to send.",
   "focusKeyword": "morning plan email",
   "keywords": [
     "morning plan email",
@@ -14,7 +14,7 @@
     "fertilizer for rice",
     "fertilizer urea"
   ],
-  "excerpt": "The morning plan email puts the day's farm work in your team's inbox at 6 AM Philippine time, every day, on its own. Each task says if it is for today or tomorrow and which lot it is on, so the crew walks out to the field already knowing the plan.",
+  "excerpt": "The morning plan email puts the day's farm work in your team's inbox at 6 AM Philippine time, every day, on its own. The work itself can come from a Crop Protocol Analysis that dated each task for the lot's stage. Each task says if it is for today or tomorrow and which lot it is on, so the crew walks out to the field already knowing the plan.",
   "heroImage": {
     "src": "/images/site/app/how/morning.webp",
     "alt": "The Notifications settings of a season in anee.io: the daily schedule email with Email the workers, Email everyone in the team and Send me one now",
@@ -117,6 +117,29 @@
     {
       "type": "text",
       "text": "Need the crew to know about Thursday tonight? Open that day's menu on the board and tap Email this date. Pick who gets it from the season's workers and send it right away, with a short note of your own if you like."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "A 6 AM Plan Worth Following",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The email carries whatever the board holds. Fill the board with anee.io's analysis tools, and each morning's list is work that protects the yield."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes every fertilizer, spray and field task of the season for your lot, so the crew reads tasks built for the crop's stage.",
+        "**[Realign by Anee](/features/realign-by-anee)** names a lot's real growth stage when the crop runs ahead or behind, so you know which tasks to move before the next email.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain, clouds and typhoons near the lot, so a spray in tomorrow's email can move before the rain comes."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, and workers with Solo Farmer at PHP 200 a month."
     },
     {
       "type": "heading",

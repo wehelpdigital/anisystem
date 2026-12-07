@@ -6,7 +6,7 @@
   "category": "Planning",
   "title": "Farm Drawing: Sketch the Plan Your Whole Team Follows",
   "metaTitle": "Farm Drawing Pad: Sketch Field Layouts and Team Plans",
-  "metaDescription": "A farm drawing pad in anee.io: sketch the seedbed, the water flow and who works which lot, draw over a photo of your field, and keep it for any season.",
+  "metaDescription": "A farm drawing pad in anee.io: sketch the seedbed and water flow, then the Land Prep Planner dates the work and Satellite Analysis shows the dry spots.",
   "focusKeyword": "farm drawing",
   "keywords": [
     "farm drawing",
@@ -14,7 +14,7 @@
     "palayan in English",
     "maisan"
   ],
-  "excerpt": "A quick farm drawing settles what words cannot: where the seedbed goes, which way the water runs, which crew takes which lot. With the Draw pad in anee.io, you sketch it on your phone, even over a photo of the field. Then the picture stays where your team can find it.",
+  "excerpt": "A quick farm drawing settles what words cannot: where the seedbed goes, which way the water runs, which crew takes which lot. With the Draw pad in anee.io, you sketch it on your phone, even over a photo of the field. Then the picture stays where your team can find it, and the Land Prep Planner and the Seed Count and Distance Calculator put dates and spacing on the plan you drew.",
   "heroImage": {
     "src": "/images/site/app/how/draw.webp",
     "alt": "A farm drawing on the anee.io Draw pad, with two lots drawn as green boxes, a blue canal and an arrow showing where the water enters",
@@ -88,13 +88,36 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Put Dates and Numbers on the Drawing",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A farm drawing shows where things go. anee.io's analysis tools say when and how much, so the layout on your phone turns into a fuller stand and a bigger harvest."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Land Prep Planner](/features/land-preparation-planner)** dates plowing, harrowing and leveling for each lot you sketched, and never books one crew on two lots on the same day.",
+        "**Seed Count and Distance Calculator** on [how to plant](/how-to-plant) says how far apart to plant and how much seed to buy for a full stand, the spacing your rows should show.",
+        "**[Satellite Analysis](/features/satellite-analysis)** shows stress and dry spots across the lot from two kinds of satellites, so you can mark the dry strip or the low corner on your sketch."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and Draw is on it. These tools come with Libre + Anee at PHP 100 a month."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How farm drawing helps your crops and your farm"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "**Everyone sees the same plan.** A drawing of the field shows where the seedbed, the canal or the next planting goes, with no room for guessing.",
+        "**Everyone sees the same plan.** A drawing of the field shows where the seedbed, the canal or the next planting goes, so nobody plants in the wrong spot.",
         "**Fewer mistakes in the field.** Workers follow a picture more easily than a long message.",
         "**Plan changes in minutes.** Draw over a photo of the field and share it, instead of walking everyone to the spot.",
         "**Kept for every season.** Drawings stay in the gallery, so last season's layout is there to start from."

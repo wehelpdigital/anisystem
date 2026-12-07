@@ -109,21 +109,23 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How anee.io and Anee help with these agricultural problems"
+      "text": "How anee.io and Anee help with these agricultural problems",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io cannot stop a typhoon or set the price of palay. What it does is put the right task on the right day, warn you about the weather and keep the numbers honest."
+      "text": "anee.io cannot stop a typhoon or set the price of palay. What it does is help you plant in a safer window, catch pests early, stop wasting fertilizer and sell at a better time."
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "**A dated cropping calendar.** The [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero, its day of sowing, transplanting or planting. When a lot runs behind, a delay counter shows it.",
-        "**Weather per lot.** Each lot's location gets its own forecast beside the plan, so a spray day with rain coming stands out.",
-        "**Satellite Weather.** A typhoon tracker centered on your farm, with a 300 km ring, rain radar and ten days of forecast for your field's exact spot. See [Satellite Weather](/features/satellite-weather).",
         "**When to Plant.** Anee reads your town's record of storms, floods and droughts and the El Nino or La Nina outlook, then ranks the safer planting weeks for your crop. See the [When to Plant Analysis](/features/when-to-plant-analysis).",
-        "**Photo reading of pests.** Send Anee a photo of a pest or a sick plant. She reads it with the lot's crop, growth stage and weather, and answers in Tagalog or English.",
+        "**Satellite Weather.** A typhoon tracker centered on your farm, with a 300 km ring, rain radar and ten days of forecast for your field's exact spot. See [Satellite Weather](/features/satellite-weather).",
+        "**Pest and disease help.** The [Pest Finder and Disease Finder](/features/pest-and-disease-finders) name the problem and list only products registered for it. Send Anee a photo of a sick plant, and she reads it with the lot's crop, growth stage and weather, in Tagalog or English.",
+        "**NPK Plus.** The [NPK Plus Calculator](/features/npk-plus-calculator) counts every bag each lot needs for its target yield, so costly fertilizer is not wasted.",
+        "**Market Price Forecast.** It shows the best months to sell from the price history where you farm. Check today's [palay price](/blog/palay-price-philippines) too.",
+        "**A dated cropping calendar.** The [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero, with each lot's forecast beside the plan. When a lot runs behind, a delay counter shows it.",
         "**Records and reports.** Costs, labor, yield, buyers and prices stay with each lot, so the reports show what each lot cost and earned."
       ]
     },
@@ -134,7 +136,7 @@
     },
     {
       "type": "text",
-      "text": "The Libre plan is free and keeps your season, tasks and notes. Anee comes with Libre plus Anee, at PHP 100 a month or PHP 1,000 a year, together with Satellite Weather and the field helpers. Her answers and analyses use credits. The full reports, expenses and profit included, come with Solo Farmer at PHP 200 a month and with Farm Owner. You can pay from any bank or wallet app in the Philippines."
+      "text": "The Libre plan is free and keeps your season, tasks and notes. Anee comes with Libre plus Anee, at PHP 100 a month or PHP 1,000 a year, together with Satellite Weather, NPK Plus, the Market Price Forecast and the field helpers. Her answers and analyses use credits. The full reports, expenses and profit included, come with Solo Farmer at PHP 200 a month and with Farm Owner. You can pay from any bank or wallet app in the Philippines."
     },
     {
       "type": "callout",
@@ -145,7 +147,7 @@
     {
       "type": "cta",
       "title": "Face the next season with a plan",
-      "text": "Sign up free, add your lots and planting days, and see every task dated with the weather beside it.",
+      "text": "Start free, then add the When to Plant Analysis, Satellite Weather, NPK Plus and the finders with Libre + Anee.",
       "label": "Start free",
       "url": "/signup"
     },

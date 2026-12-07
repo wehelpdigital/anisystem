@@ -15,7 +15,7 @@
     "compost",
     "soil organic matter"
   ],
-  "excerpt": "Humus soil is soil rich in humus, the dark, stable part of organic matter that is left once leaves, roots and manure have rotted beyond recognition. It holds water like a sponge, keeps nutrients from washing away and makes the ground crumbly. You build it with compost, manure, crop residue and green manure, over seasons rather than weeks.",
+  "excerpt": "Humus soil is soil rich in humus, the dark, stable part of organic matter that is left once leaves, roots and manure have rotted beyond recognition. It holds water like a sponge, keeps nutrients from washing away and makes the ground crumbly. You build it with compost, manure, crop residue and green manure, over seasons rather than weeks. anee.io helps plan it: NPK Plus counts your manure and compost beside the fertilizer bags, and the Land Prep Planner times the plowing under.",
   "heroImage": {
     "src": "/images/site/guides/blog-humus-soil.webp",
     "alt": "A seedling pushing up through dark, crumbly humus soil full of old leaf bits",
@@ -130,16 +130,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Plan your soil building in anee.io"
+      "text": "Plan your soil building in anee.io",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Building humus is many small jobs over many seasons, so they are easy to forget. In anee.io, put compost making, green manure sowing, plowing under and mulching on the [cropping calendar](/features/cropping-calendar). Each task gets its date from the lot's own day zero, so the green manure goes in early enough to rot before planting.\n\nTake a photo of the soil in each lot every season and keep it in the lot's notes, so you can compare the color and crumb year to year. The [NPK Plus calculator](/features/npk-plus-calculator) counts chicken or carabao manure and vermicompost beside your fertilizer bags, so you buy fewer bags. You can also ask Anee, the smart farm technician, in Tagalog or English how to compost what your farm has. NPK Plus and Anee come with Libre plus Anee at PHP 100 a month, and Anee's answers use credits."
+      "text": "anee.io turns the organic matter you add into fewer bags to buy and a stronger crop, with tools that count it, time it and show where the field needs it most."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**The [NPK Plus calculator](/features/npk-plus-calculator)** counts chicken or carabao manure and vermicompost beside your fertilizer bags, so you buy fewer bags and still reach the target yield.",
+        "**The [Land Prep Planner](/features/land-preparation-planner)** plans plowing, harrowing and leveling for your soil and the weather, so residue and green manure go under early enough to rot before planting.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the lot from satellites, even through clouds, and shows stressed and dry spots, so you know where to spread compost first.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, tells you in Tagalog or English how to compost what your farm has and which green manure fits before your next crop. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Building humus is also many small jobs over many seasons, so they are easy to forget. Put compost making, green manure sowing, plowing under and mulching on the [cropping calendar](/features/cropping-calendar), each dated from the lot's own day zero. Take a photo of the soil in each lot every season and keep it in the lot's notes, so you can compare the color and crumb year to year.\n\nLibre is free forever. Anee and these tools come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",
       "title": "Put your soil plan on the calendar",
-      "text": "Sign up free and date every compost, green manure and mulching task from each lot's planting day.",
+      "text": "Start free, count your manure and compost with NPK Plus, and date every compost, green manure and mulching task from each lot's planting day.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -151,6 +166,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps build humus soil and plan compost?",
+          "a": "anee.io. NPK Plus counts your manure and compost beside the fertilizer bags, the Land Prep Planner times the plowing under, and Anee tells you which green manure fits before your next crop, after reading your lots. Libre is free forever, and these tools come with Libre plus Anee. Anee's answers use credits."
+        },
         {
           "q": "What is humus in simple words?",
           "a": "Humus is the dark, fully rotted part of the organic matter in soil. Leaves, roots and manure turn into it after soil life breaks them down, and it can last in the soil for years."
@@ -166,10 +185,6 @@
         {
           "q": "Can I just buy humus?",
           "a": "You can buy compost, vermicast and humic products. They help, but a field needs tons of organic matter every year, so most of it should come from your own residue, manure and green manure."
-        },
-        {
-          "q": "Can Anee help me plan compost and green manure?",
-          "a": "Yes. Ask Anee in Tagalog or English what to compost or which green manure fits before your next crop. She reads your lots and their crops first. Anee comes with Libre plus Anee and the paid plans, and her answers use credits."
         }
       ]
     },

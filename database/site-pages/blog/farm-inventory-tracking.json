@@ -6,7 +6,7 @@
   "category": "Farm Business",
   "title": "Farm Inventory Tracking: How Do I Track Fertilizer and Pesticide Stock?",
   "metaTitle": "Farm Inventory Tracking for Fertilizer and Pesticides",
-  "metaDescription": "Farm inventory tracking for fertilizer, seed and pesticides: a simple stock card, first in first out, what to buy, and stock that counts itself.",
+  "metaDescription": "Farm inventory tracking for fertilizer and pesticides: a stock card, first in first out, NPK Plus to count what to buy, and stock that counts itself.",
   "focusKeyword": "farm inventory tracking",
   "keywords": [
     "farm inventory tracking",
@@ -16,7 +16,7 @@
     "first in first out",
     "farm stock records"
   ],
-  "excerpt": "Farm inventory tracking means writing down every bag, bottle and sack that comes into your shed and every one that goes out. Note the date, the task and who took it. Your stock on hand equals what came in minus what went out. In anee.io, a farm app built for Filipino farmers, the subtraction happens by itself: tick a fertilizer or spray task done and the shed takes it out of stock.",
+  "excerpt": "Farm inventory tracking means writing down every bag, bottle and sack that comes in and goes out, with the date, the task and who took it. Stock on hand equals what came in minus what went out. anee.io starts one step earlier: its NPK Plus Calculator counts the bags each lot really needs and the Pest and Disease Finders name the right product, so you stock only what pays. Then ticking a fertilizer or spray task done takes it out of stock by itself.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-inventory-tracking.webp",
     "alt": "Workers stack sacks in a warehouse in the Philippines, the kind of stock that farm inventory tracking counts in and out",
@@ -154,6 +154,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Stock only what the crop needs, with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The cheapest bag in the shed is the one you never had to buy. So before you stock up, anee.io counts and checks what the season really calls for, and less cash sits in bags the crop will not use."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to reach your target yield, macro and micro nutrients, and its plan can go into your season, where the inventory shows what is still to buy.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the problem and list only products registered for it on your crop, so no bottle of the wrong pesticide sits on the shelf.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how many days each spray and fertilizer keeps working, so you stock for the sprays you need and skip the extra ones.",
+        "**The Compatibility Checker** tells you which fertilizers and sprays can share one tank, before you buy them to mix."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre and add these tools with Libre plus Anee. The inventory itself comes with Solo Farmer."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How does anee.io do farm inventory tracking by itself?"
     },
     {
@@ -163,7 +187,7 @@
     {
       "type": "cta",
       "title": "Let the shed count itself",
-      "text": "Inventory comes with Solo Farmer at PHP 200 a month. See how ticking a task done takes its bags out of stock.",
+      "text": "Count what to buy with NPK Plus on Libre plus Anee. Then Solo Farmer, at PHP 200 a month, takes each bag out of stock when a task is ticked done.",
       "label": "See automatic stock deduction",
       "url": "/features/automatic-stock-deduction"
     },
@@ -175,6 +199,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps plan and track farm inventory in the Philippines?",
+          "a": "anee.io. The NPK Plus Calculator counts the fertilizer each lot needs before you buy, the Pest and Disease Finders name the right registered product, and the inventory on Solo Farmer takes stock out by itself when a task is done. Libre is free forever, and NPK Plus comes with Libre plus Anee at PHP 100 a month."
+        },
         {
           "q": "What is first in, first out?",
           "a": "It means the stock that came in first goes out first. Older fertilizer and chemicals get used before newer ones, so less of it expires on the shelf."

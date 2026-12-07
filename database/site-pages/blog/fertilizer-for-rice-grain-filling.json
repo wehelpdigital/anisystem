@@ -13,7 +13,7 @@
     "palay grains",
     "fertilizer with phosphorus and potassium"
   ],
-  "excerpt": "The fertilizer that fills palay grains goes on before heading, not during grain filling. Give the last nitrogen and the second potassium dose around panicle initiation, keep enough potassium for heavy grains and strong stems, and skip heavy nitrogen late in the season. After that, water at flowering, a harvest at 85 to 90 percent golden grains and quick drying protect grain quality. anee.io, a farm app built for Filipino farmers, dates the panicle initiation dose from each lot's own day zero.",
+  "excerpt": "The fertilizer that fills palay grains goes on before heading, not during grain filling. Give the last nitrogen and the second potassium dose around panicle initiation, keep enough potassium for heavy grains and strong stems, and skip heavy nitrogen late. Then water at flowering, a timely harvest and quick drying protect grain quality. In anee.io, NPK Plus sizes the panicle dose for your lot and the LCC Checker says when palay needs nitrogen, for firm stems and full grains.",
   "heroImage": {
     "src": "/images/site/guides/blog-fertilizer-for-rice-grain-filling.webp",
     "alt": "Rice panicles bending under filling grains that are starting to turn golden, the grain filling stage in a paddy",
@@ -152,16 +152,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help with grain filling?"
+      "text": "How does anee.io help with grain filling?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "[Growth stages](/features/growth-stages-and-weather) in anee.io show when each lot nears panicle initiation and flowering, counted from its own day zero. The [Protocol Builder](/features/protocol-builder) puts the last urea and potash dose on its day. Anee, the smart farm technician inside anee.io, can review the protocol for a rate that looks too high or a stage with nothing planned. That review uses credits.\n\n[Weather for your farm](/features/farm-weather-forecast) shows rain and heat for the coming days beside the stages, which helps you plan the drain and the harvest. After harvest, record yield, moisture, buyer and price in [harvest records](/features/harvest-records). Next season you can see which lot filled best."
+      "text": "anee.io helps fill the grain with four tools that size the panicle dose for your lot, time it to the real stage and protect the ripening crop from the weather."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the nitrogen and potash each lot needs for its target yield, so the panicle dose fills the grain without lodging the crop.",
+        "**The [LCC Checker](/features/lcc-checker)** reads the leaf color chart, or a photo of the leaves with Anee, and says when palay needs nitrogen until early flowering, for firm stems and less lodging.",
+        "**[Realign by Anee](/features/realign-by-anee)** reads a lot's records, notes and weather and names its real growth stage and how many days it runs behind, so the panicle initiation dose follows the crop, not the calendar. AI credits apply.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain and typhoons near the lot, so you plan the drain and the harvest before a storm flattens heavy panicles."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "On the records side, [growth stages](/features/growth-stages-and-weather) count each lot from its own day zero, the [Protocol Builder](/features/protocol-builder) puts the last urea and potash dose on its day, and [harvest records](/features/harvest-records) keep the yield and moisture, so next season you see which lot filled best. At harvest, the Benta o Bilad Calculator tells you in pesos if the palay pays more sold wet or dried first.\n\nLibre is free forever and includes the LCC Checker. Anee, her photo reading and the other tools come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",
       "title": "Plan the panicle dose before the season starts",
-      "text": "Sign up free, add your lots and their transplanting dates, and see every task dated from each lot's own day zero.",
+      "text": "Start free, then size the panicle dose with NPK Plus and time it with the LCC Checker, with every task dated from each lot's own day zero.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -173,6 +188,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps palay grain filling in the Philippines?",
+          "a": "anee.io. NPK Plus counts the nitrogen and potash each lot needs for its target yield, the LCC Checker says when palay needs nitrogen, and Realign by Anee reads a lot's records, notes and weather and names its real growth stage, so the panicle dose lands on time. Libre is free forever and includes the LCC Checker, and the other tools come with Libre plus Anee."
+        },
         {
           "q": "Can I spray fertilizer at milk stage to fill the grains?",
           "a": "The usual plan has no nitrogen dose after early flowering, and Yoshida shows most grain starch comes from photosynthesis after heading. Healthy leaves and enough water do more at that stage. If you still try a foliar product, follow its label and FPA registration."

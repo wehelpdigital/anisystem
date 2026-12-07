@@ -158,6 +158,31 @@
       "text": "Rice straw holds most of the potassium and silicon a crop took, and much of its sulfur. Working it back into the field returns them for free. Burning it sends part up in smoke and leaves the rest to wash away."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Manage Plant Nutrients With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "For plant nutrients, the farm app we recommend to Filipino farmers is anee.io. NPK Plus counts every nutrient, the Nutrient Deficiency Finder finds the weakest link and the Compatibility Checker clears the tank."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every nutrient each lot needs for its target yield, macro and micro, so the shortest stave of the barrel gets fixed before you buy more of the long ones.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow, purple or burnt leaves to the missing nutrient, old leaves or new, and gives the fix.",
+        "**[LCC Checker](/features/lcc-checker)** says when palay needs nitrogen from the leaf color chart, so the nutrient it takes most goes on at the right week and the crop lodges less.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a leaf photo, and Anee names the deficiency, pest or disease and what to do first, in Tagalog, Taglish or English.",
+        "**Compatibility Checker** tells you which fertilizers and sprays can share one tank, so a micronutrient spray does not ruin the mix."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, with the LCC Checker. The other tools come with Libre + Anee at PHP 100 a month, and AI credits apply when Anee reads a photo."
+    },
+    {
       "type": "cta",
       "title": "See every nutrient on your crop's calendar",
       "text": "Put your fertilizers on your plan in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, which plant nutrients reach the stages that need them and where they run out. Free to start.",
@@ -172,6 +197,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps Filipino farmers manage plant nutrients?",
+          "a": "anee.io. Libre is free forever and includes the LCC Checker for nitrogen. Libre + Anee at PHP 100 a month adds NPK Plus, the Nutrient Deficiency Finder, the Compatibility Checker and Anee, who reads a leaf photo."
+        },
         {
           "q": "How many nutrients do plants need?",
           "a": "Seventeen are essential: carbon, hydrogen and oxygen from air and water, and fourteen minerals from the soil. Silicon and a few others help some crops without being essential."

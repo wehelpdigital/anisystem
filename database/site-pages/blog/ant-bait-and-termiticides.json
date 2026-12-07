@@ -6,13 +6,13 @@
   "category": "Pesticides",
   "title": "Ant Bait and Termiticides: Controlling Ants and Termites on the Farm",
   "metaTitle": "Ant Bait and Termiticides for Farms, Nurseries and Homes",
-  "metaDescription": "How an ant bait works, gel vs granular, the active ingredients inside, and how to deal with termites in coconut, fruit trees and farm buildings safely.",
+  "metaDescription": "How an ant bait works, gel vs granular, the active ingredients inside, termites in trees and sheds, and how Anee and the Pest Finder name the pest first.",
   "focusKeyword": "ant bait",
   "keywords": [
     "ant bait",
     "termiticides"
   ],
-  "excerpt": "An ant bait is food mixed with a slow acting insecticide. Worker ants carry it home and share it, so the poison reaches the queen and the brood that you never see. Termites need a different approach, with termiticides and good housekeeping around wood. This guide covers both, for the farm, the nursery and the house, and it tells you which agency regulates which product.",
+  "excerpt": "An ant bait is food mixed with a slow acting insecticide. Worker ants carry it home and share it, so the poison reaches the queen and the brood that you never see. Termites need a different approach, with termiticides and good housekeeping around wood. This guide covers both, for the farm, the nursery and the house. In anee.io, Anee names the pest the ants are guarding from a photo, and the Pest and Disease Finders list the products registered for it.",
   "heroImage": {
     "src": "/images/site/guides/blog-ant-bait-and-termiticides.webp",
     "alt": "Small ants moving among pinkish white mealybugs that cover a spiny green soursop fruit",
@@ -189,7 +189,7 @@
     {
       "type": "cta",
       "title": "Find the pest behind the ants",
-      "text": "Ask Anee about a photo in Tagalog or English, keep your baits in the inventory, and set reminders for every bait check.",
+      "text": "Ask Anee about a photo in Tagalog or English, find the registered product in the Pest and Disease Finders, then set reminders for every bait check.",
       "label": "Create a free account",
       "url": "/signup"
     },

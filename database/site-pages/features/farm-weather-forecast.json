@@ -6,7 +6,7 @@
   "category": "Weather",
   "title": "Farm Weather Forecast for Each Lot, Right Beside Your Plan",
   "metaTitle": "Farm Weather Forecast: Rain and Heat for Each Lot",
-  "metaDescription": "A farm weather forecast for each lot's town on anee.io: six days of rain chances and highs, hour by hour, and a warning when rain falls on a spray day.",
+  "metaDescription": "A farm weather forecast for each lot's town on anee.io, a warning on rainy spray days, and Satellite Weather to track typhoons near the lot. Start free.",
   "focusKeyword": "farm weather forecast",
   "keywords": [
     "farm weather forecast",
@@ -14,7 +14,7 @@
     "fungicide",
     "fertilizer application"
   ],
-  "excerpt": "The anee.io farm weather forecast follows your lots, not the nearest city. Each lot's town gets six days of highs, lows and chances of rain, hour by hour when you need it. The board also warns you when rain is forecast on a day you planned to spray.",
+  "excerpt": "The anee.io farm weather forecast follows your lots, not the nearest city. Each lot's town gets six days of highs, lows and chances of rain, hour by hour when you need it. The board also warns you when rain is forecast on a day you planned to spray. For the bigger picture, Satellite Weather tracks rain and typhoons near the lot, and the When to Plant Analysis reads twenty years of your town's weather.",
   "heroImage": {
     "src": "/images/site/app/how/weather.webp",
     "alt": "The anee.io farm weather forecast for Lot 2 in Muñoz, Central Luzon: rain showers today, a six day strip of highs, lows and rain chances, and what it means for the day's work",
@@ -97,6 +97,29 @@
     {
       "type": "text",
       "text": "On the free Libre and Libre plus Anee plans you see today and tomorrow, and the other days stay locked. Solo Farmer and Farm Owner open all six days, the hours and the weather right now."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Beyond Six Days: Anee's Weather Analyses",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A six day forecast covers this week. anee.io's weather analyses look closer at the lot and further across the season, so a typhoon or a dry spell costs you less."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Satellite Weather](/features/satellite-weather)** shows rain radar, clouds and typhoons near the lot, read against the lot, so you see the storm before it reaches the field.",
+        "**Heat Map Forecast** lays the forecast over twenty years of heat, rain and storms and marks the best days and hours to spray and fertilize.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** reads twenty years of your town's weather with the El Niño or La Niña outlook, so the crop's riskiest weeks miss the usual typhoon and dry months."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, with today and tomorrow. These analyses come with Libre + Anee at PHP 100 a month."
     },
     {
       "type": "heading",

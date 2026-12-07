@@ -420,7 +420,7 @@
                 </div>
                 <ul class="aap-skip animate-fade-up" style="animation-delay:.26s" aria-label="What you no longer have to do">
                     <li>No schedules to build</li>
-                    <li>No guessing the weather</li>
+                    <li>The weather read for every lot</li>
                     <li>No missed fertilizer days</li>
                     <li>No telling every worker</li>
                 </ul>
@@ -576,7 +576,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="hp-head reveal">
                 <p class="hp-kick">Before every decision</p>
-                <h2 class="hp-h2" id="aapReadsH">She Reads All of This, <em>So You Never Have to Guess.</em></h2>
+                <h2 class="hp-h2" id="aapReadsH">She Reads All of This, <em>So Every Plan Fits Your Field.</em></h2>
                 <p class="hp-p">A good technician walks the field and reads the sky. Anee does that for every lot, every morning, with more behind each answer than any one person could carry.</p>
             </div>
             <div class="aap-reads" data-aap-reads>
@@ -596,8 +596,8 @@
     <section class="hp-sec aap-band" aria-label="Why Anee Auto">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             @php
-                $quote = 'Farming will always be hard work. It should never have to be guesswork. You bring the land and the hands. Anee brings the planning, every single morning.';
-                $gold = ['guesswork.', 'every', 'single', 'morning.'];
+                $quote = 'Farming will always be hard work. It should pay you back with a bigger harvest. You bring the land and the hands. Anee brings the planning, every single morning.';
+                $gold = ['bigger', 'harvest.', 'every', 'single', 'morning.'];
             @endphp
             <p class="aap-quote" data-aap-quote>
                 @foreach (explode(' ', $quote) as $i => $w)<span style="--k: {{ $i }}" class="{{ in_array($w, $gold, true) && $i > 6 ? 'is-gold' : '' }}">{{ $w }}</span> @endforeach

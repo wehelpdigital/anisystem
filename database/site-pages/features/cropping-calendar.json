@@ -6,7 +6,7 @@
   "category": "Planning",
   "title": "A Cropping Calendar That Dates Every Task From Day Zero",
   "metaTitle": "Cropping Calendar App: Plan Every Farm Task by Day Count",
-  "metaDescription": "A cropping calendar for Filipino farms: land preparation to harvest, every task dated by DAS, DAT or DAP from each lot's day zero. Start free on anee.io.",
+  "metaDescription": "A cropping calendar for Filipino farms: the When to Plant Analysis picks the weeks, a Crop Protocol fills the tasks, each dated by DAS, DAT or DAP.",
   "focusKeyword": "cropping calendar",
   "keywords": [
     "cropping calendar",
@@ -17,7 +17,7 @@
     "pagtatanim ng palay",
     "fertilizer for rice"
   ],
-  "excerpt": "The anee.io cropping calendar holds your whole season on one board, from land preparation to harvest. It dates every task from each lot's own day zero, so a lot sown a week late keeps its own timing. When the weather moves your plan, you drag the task and the calendar follows.",
+  "excerpt": "The anee.io cropping calendar holds your whole season on one board, from land preparation to harvest. The When to Plant Analysis picks the best weeks to plant, and a Crop Protocol Analysis can fill the board with every fertilizer, spray and task. Each task is dated from the lot's own day zero, so a lot sown a week late keeps its own timing. When the weather moves your plan, you drag the task and the calendar follows.",
   "heroImage": {
     "src": "/images/site/app/board.png",
     "alt": "The anee.io cropping calendar on a phone, showing a week of farm activities with growth stage and labor cost chips",
@@ -121,6 +121,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Fill the Cropping Calendar With Anee's Analyses",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A calendar is only as good as the dates on it. anee.io's analysis tools put the right work on the right weeks, so the season starts on time and each dose lands at the stage that decides the yield."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** finds the best weeks to plant from twenty years of your town's weather, the forecast and the El Niño or La Niña outlook, read with your lot's soil and water. Use its week as the lot's day zero.",
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, every fertilizer, spray and task, and puts it on the board dated from that day zero.",
+        "**[Land Prep Planner](/features/land-preparation-planner)** dates plowing, harrowing and leveling back from planting day, and its plan goes on the board the same way.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain and typhoons near the lot, so you drag a spray before the storm and not after it."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever and holds the board for one season. Anee and these analyses come with Libre + Anee at PHP 100 a month, and AI credits apply."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How the cropping calendar helps your crops and your farm"
     },
     {
@@ -136,7 +160,7 @@
     {
       "type": "cta",
       "title": "Plan your next season on one board",
-      "text": "Sign up free and build your first cropping schedule. The free Libre plan includes the Activities board for one season.",
+      "text": "Sign up free and build your first cropping schedule on the Libre plan. Add Libre + Anee when you want the When to Plant Analysis and a Crop Protocol to fill it.",
       "label": "Start free",
       "url": "/signup"
     },

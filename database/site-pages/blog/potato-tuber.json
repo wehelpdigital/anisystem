@@ -121,11 +121,26 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Plan your potato season with anee.io"
+      "text": "Plan your potato season with anee.io",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "In anee.io, potato is one of the 85 crops with [growth stages](/features/growth-stages-and-weather). Each lot counts its days from its own planting day, so the hilling up, the side dressing and the vine cutting land on the right dates for every lot. Pick any date to see each lot's stage and what to watch for.\n\nLate blight spreads fast in cool, wet weather, and the forecast for each lot's location sits beside the plan. If dark, water soaked patches appear on the leaves, send Anee, the smart farm technician, a photo. She reads it with the lot's crop, its stage and the weather lately, and answers in Tagalog or English. Anee comes with Libre plus Anee at PHP 100 a month or PHP 1,000 a year, and her answers use credits."
+      "text": "anee.io, a farm app built for Filipino farmers, has tools that fit a potato crop, from the planting date to the blight check, so more tubers fill and fewer rot in the field."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** reads twenty years of your town's weather and the El Nino or La Nina outlook, then picks the planting weeks that give your potatoes the best weather.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag the lot needs to reach its target yield, potassium included, so the tubers fill and no sack is wasted.",
+        "**[Disease Finder](/features/pest-and-disease-finders)** names late blight and other problems from what you see and lists only the products registered for them on potato.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, reads a photo of dark, water soaked patches with the lot's crop, its stage and the weather lately, and answers in Tagalog or English."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "After that, each lot counts its days from its own planting day in the [growth stages](/features/growth-stages-and-weather) calendar, so the hilling up, the side dressing and the vine cutting land on the right dates. Libre is free forever. Anee and these tools come with Libre plus Anee at PHP 100 a month or PHP 1,000 a year, and her answers use credits."
     },
     {
       "type": "cta",

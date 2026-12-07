@@ -54,7 +54,7 @@ class PlanCompare
                 ['Global Lots', 'Each field once: its place, size, soil and water, read by every analysis', $all(), 'global-lots'],
                 ['Activities board, notes, tags', 'The whole season day by day', $all()],
                 ['Growth stages', 'Where every lot stands on any date', $all(), 'growth-stage'],
-                ['Realign by Anee', 'The true growth stage of a lot, read from a photo', $gate('ai')],
+                ['Realign by Anee', 'The real growth stage of a lot, read from its records and weather', $gate('ai')],
             ]],
             ['Every day', 'M12 4v1.5M12 18.5V20M4 12h1.5M18.5 12H20M6.3 6.3l1.1 1.1M16.6 16.6l1.1 1.1M6.3 17.7l1.1-1.1M16.6 7.4l1.1-1.1M15.5 12a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0z', array_values(array_filter([
                 ['Chat with Anee', 'Ask anything about your farm, even with a photo', $gate('ai'), 'anee'],

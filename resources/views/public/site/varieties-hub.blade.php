@@ -211,7 +211,7 @@
                 <div><h3>Amylose and grain</h3><p>Amylose decides how rice cooks: low is soft, intermediate is soft but not sticky, high is firm. Head rice is the share of whole grains after milling.</p></div>
             </div>
             <div class="mt-12 wk-sec-h"><h2>Plan Your Variety's Whole Season</h2>
-                <p>Once you pick a variety, anee.io dates every task from each lot's own planting day, from land preparation to harvest, and Anee, your smart farm technician, can research the varieties that suit your town.</p></div>
+                <p>Variety Ranking in anee.io ranks the rice varieties for your own lot by yield, pest and weather tolerance before you buy seed, so you plant the one most likely to pay. Once you pick one, When to Plant finds its best week, the LCC Checker and NPK Plus keep its nitrogen right against lodging, and anee.io dates every task from each lot's own planting day, from land preparation to harvest.</p></div>
             <div class="rv-links">
                 @foreach ([
                     ['/crops/rice-varieties-philippines', 'Rice varieties in the Philippines: inbred, hybrid, special'],

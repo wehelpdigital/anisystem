@@ -55,6 +55,11 @@
           "anee.io"
         ],
         [
+          "Tools that raise the yield",
+          "Good advice needs the right numbers behind it",
+          "[When to Plant Analysis](/features/when-to-plant-analysis), [NPK Plus Calculator](/features/npk-plus-calculator) and the [Pest and Disease Finders](/features/pest-and-disease-finders), and you can ask Anee about each result in Tagalog"
+        ],
+        [
           "Answers in your language",
           "You explain the problem better in Tagalog or Bisaya",
           "Anee answers in Tagalog, Bisaya, Ilocano, Taglish or English"
@@ -201,12 +206,12 @@
         [
           "Libre",
           "Free",
-          "Not included. The farm diary, growth stages and community only"
+          "Not included. The farm diary, growth stages and the LCC Checker"
         ],
         [
           "Libre + Anee",
           "PHP 100 a month or PHP 1,000 a year",
-          "Chat, photos and all four analyses. Buy credit packs when you need more"
+          "Chat, photos, the analyses, NPK Plus and the finders. Buy credit packs when you need more"
         ],
         [
           "Solo Farmer",
@@ -249,7 +254,7 @@
         },
         {
           "q": "Is Anee free?",
-          "a": "No. Anee uses credits and comes with Libre + Anee for PHP 100 a month, or with Solo Farmer and Farm Owner. The free Libre plan has the farm diary, growth stages and the community, but not Anee."
+          "a": "No. Anee uses credits and comes with Libre + Anee for PHP 100 a month, or with Solo Farmer and Farm Owner, together with the When to Plant Analysis, NPK Plus and the finders. The free Libre plan has the farm diary, growth stages and the LCC Checker, but not Anee."
         },
         {
           "q": "Where can I read farm guides in Tagalog?",

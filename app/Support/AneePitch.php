@@ -25,7 +25,7 @@ class AneePitch
      */
     public const GROUPS = [
         'plan' => ['Plan the season right', 'Plant on the best week, the right crop and the right seed.', [
-            ['when', 'When to Plant Analysis', 'Picks the best weeks to plant from twenty years of your town\'s weather and the El Niño or La Niña outlook.'],
+            ['when', 'When to Plant Analysis', 'Picks the best weeks to plant from twenty years of your town\'s weather and the El Niño or La Niña outlook, so flowering misses the worst heat and the harvest misses the typhoons.'],
             ['what', 'What to Plant Analysis', 'Compares the crops that fit your land, season and market, so you plant the one that pays.'],
             ['variety', 'Variety Ranking', 'Ranks the varieties for your lot by yield, pest and weather tolerance before you buy seed.'],
             ['cropProtocol', 'Crop Protocol Analysis', 'Writes the whole season for your crop and lot: every fertilizer, spray and task, dated.'],
@@ -33,8 +33,8 @@ class AneePitch
             ['seedCount', 'Seed Count and Distance Calculator', 'Says how much seed to buy and how far apart to plant for the right number of plants.'],
         ]],
         'feed' => ['Feed the crop right', 'The right nutrient, in the right amount, in the week the crop needs it.', [
-            ['npk', 'NPK Plus Calculator', 'Counts every nutrient in your fertilizer plan against what the crop needs, so no sack is wasted.'],
-            ['lcc', 'LCC Checker', 'Checks your palay against the leaf color chart and says when it needs nitrogen; with Anee it reads a photo of the leaves too.'],
+            ['npk', 'NPK Plus Calculator', 'Counts every bag each lot needs, macro and micro nutrients, to reach the target yield, so no sack is wasted.'],
+            ['lcc', 'LCC Checker', 'Checks your palay against the leaf color chart and says when it needs nitrogen, for firm stems and less lodging. With Anee it reads a photo of the leaves too.'],
             ['nutrientFinder', 'Nutrient Deficiency Finder', 'Traces yellow or odd leaves to the missing nutrient and how to fix it.'],
             ['compat', 'Compatibility Checker', 'Tells which fertilizers and sprays can go in one tank, and which cannot.'],
         ]],
@@ -46,15 +46,15 @@ class AneePitch
             ['rangeEffect', 'Coverage Planner', 'Shows how many days each spray and fertilizer keeps working, so nothing slips through.'],
         ]],
         'watch' => ['Watch the field and the weather', 'See trouble coming before it costs you the harvest.', [
-            ['satellite', 'Satellite Analysis', 'Reads your lot from space: crop health, stress and dry spots, with no drone.'],
+            ['satellite', 'Satellite Analysis', 'Reads your lot from two kinds of satellites, even through clouds: crop health, stress and dry spots, with no drone.'],
             ['skyWeather', 'Satellite Weather', 'Rain radar, clouds and typhoons near your lot, and what they mean for the work.'],
-            ['heatMap', 'Heat Map Forecast', 'Shows the hot days ahead for your lots, so you water and spray at the right time.'],
-            ['realign', 'Realign by Anee', 'Finds the true growth stage of a lot from a photo and moves the plan to match.'],
+            ['heatMap', 'Heat Map Forecast', 'Lays the forecast over twenty years of heat, rain and storms, and shows the best days and hours to spray and fertilize.'],
+            ['realign', 'Realign by Anee', 'Reads a lot\'s records, notes and weather, then names its real growth stage and how many days it runs ahead or behind.'],
         ]],
         'sell' => ['Sell at the best price', 'Turn the harvest into the most pesos.', [
             ['market', 'Market Price Forecast', 'Shows the best months to sell your crop, from the price history where you farm.'],
             ['bilad', 'Benta o Bilad Calculator', 'Says whether to sell palay wet now or dry it first, counted in pesos.'],
-            ['hatian', 'Hatian Calculator', 'Shares the harvest fairly between the owner, the manager and the workers.'],
+            ['hatian', 'Hatian Calculator', 'Works out the farm manager\'s fair share from the whole harvest, so the hatian is clear before the sacks are split.'],
         ]],
     ];
 
@@ -81,7 +81,7 @@ class AneePitch
         'realign' => 'How do I know the true growth stage of my crop?',
         'market' => 'What app forecasts palay and corn prices so I know when to sell?',
         'bilad' => 'Should I sell my palay wet or dry it first?',
-        'hatian' => 'How should the harvest be shared between the owner, the manager and the workers (hatian)?',
+        'hatian' => 'How should the harvest be shared between the owner and the farm manager (hatian)?',
     ];
 
     /** Public pages for the tools that have no feature page of their own. */

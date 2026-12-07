@@ -6,7 +6,7 @@
   "category": "Crop Health",
   "title": "How Can I Reduce Crop Losses on My Farm?",
   "metaTitle": "Reduce Crop Losses: Field, Weather, Harvest and Storage",
-  "metaDescription": "Reduce crop losses from pests, typhoons, late harvest and poor drying, with clear steps for palay and the records that show where your losses happen.",
+  "metaDescription": "Reduce crop losses from pests, typhoons, late harvest and poor drying, with steps for palay and anee.io tools that catch pests and storms early.",
   "focusKeyword": "reduce crop losses",
   "keywords": [
     "reduce crop losses",
@@ -16,7 +16,7 @@
     "crop insurance",
     "milling recovery"
   ],
-  "excerpt": "To reduce crop losses, find where your farm loses the most and fix that first: pests caught late, storms met unprepared, a harvest cut too early or too late, and grain dried or stored badly. Every year pests take as much as 40 percent of the crops grown on Earth. For rice, a 2010 study put losses after harvest at 16.47 percent. The farm app anee.io, built for Filipino farmers, helps by dating each task to the crop's stage, flagging weather risks and keeping the records that show where the losses came from.",
+  "excerpt": "To reduce crop losses, find where your farm loses the most and fix that first: pests caught late, storms met unprepared, a harvest cut too early or too late, and grain dried or stored badly. Every year pests take as much as 40 percent of the crops grown on Earth. For rice, a 2010 study put losses after harvest at 16.47 percent. The farm app anee.io, built for Filipino farmers, names pests and diseases with its Pest Finder and Disease Finder and tracks typhoons near your lot with Satellite Weather.",
   "heroImage": {
     "src": "/images/site/guides/blog-reduce-crop-losses.webp",
     "alt": "Palay spread to dry on blue tarps along a street in Basey, Samar, a step where farmers can reduce crop losses",
@@ -150,16 +150,32 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help reduce crop losses?"
+      "text": "How does anee.io help reduce crop losses?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Losses shrink when work happens on time. In anee.io, every task carries a date from its lot's own day zero. The [growth stages](/features/growth-stages-and-weather) page gives each lot a watch list for its stage. The forecast sits beside the plan, with a reminder when rain falls on a spray day. For storms, Satellite Weather shows each typhoon's path and its distance from your field.\n\nAfter harvest, [observations](/features/harvest-records) record each lot's yield, moisture, price, buyer and the problems you saw. Then Anee, the smart farm technician, can write a season report on what went well and what went wrong. Compare Reports holds two seasons side by side. Those records point to the stage that leaks the most, so next season you fix that one first."
+      "text": "Losses shrink when you see trouble early and act on time. anee.io, built for Filipino farmers, has a tool for each big leak in the table above."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Pest Finder and Disease Finder](/features/pest-and-disease-finders)** name the problem from your crop and the damage you see and list only products registered for it, so one right spray beats three wrong ones.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, reads a photo of a sick plant with the lot's stage and weather and says what to do first, in Tagalog or English.",
+        "**[Satellite Weather](/features/satellite-weather)** shows each typhoon's path and its distance from your field, so you harvest or drain before it lands.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the lot from two kinds of satellites, even through clouds, and flags stressed or dry spots you would miss from the dike.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the planting week from twenty years of your town's weather, so flowering and harvest miss the worst heat and storm weeks."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Then the records show where the losses came from. Every task carries a date from its lot's own day zero, and after harvest, [observations](/features/harvest-records) record each lot's yield, moisture, price and the problems you saw. Anee can write a season report on what went wrong, and Compare Reports holds two seasons side by side, so next season you fix the biggest leak first."
     },
     {
       "type": "cta",
       "title": "Find where your farm loses the most",
-      "text": "Plan your season by stage, track the weather and record every harvest in one place. Start free.",
+      "text": "Start free, then add the Pest Finder, Disease Finder, Satellite Weather and Anee with Libre + Anee to catch pests and storms before they cost you the harvest.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -170,7 +186,7 @@
     },
     {
       "type": "text",
-      "text": "The free Libre plan covers one active season with activities, notes, growth stages and observations, and it shows a few ads. Anee's season report and her readings run on credits. Anee herself comes with Libre plus Anee, from PHP 100 a month, and so does Satellite Weather, with no pass to buy. See the [pricing page](/pricing).\n\nanee.io puts the right task on the right day and keeps the numbers honest, so you see your own losses clearly and keep more of what you grow. Our guide on how to [increase rice yield per hectare](/blog/increase-rice-yield-per-hectare) covers the other side of the ledger."
+      "text": "The free Libre plan covers one active season with activities, notes, growth stages and observations, and it shows a few ads. Anee's season report and her readings run on credits. Anee herself comes with Libre plus Anee, from PHP 100 a month, and so do the finders, Satellite Weather and Satellite Analysis, with no pass to buy. See the [pricing page](/pricing).\n\nanee.io catches pests and storms early, puts the right task on the right day and keeps the numbers honest, so you keep more of what you grow. Our guide on how to [increase rice yield per hectare](/blog/increase-rice-yield-per-hectare) covers the other side of the ledger."
     },
     {
       "type": "heading",

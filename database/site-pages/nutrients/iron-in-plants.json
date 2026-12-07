@@ -254,6 +254,30 @@
       "text": "On acid, poorly drained paddies the water can free so much iron that it poisons the rice. Drain the field from time to time, keep potassium up and avoid piling on fresh organic matter right before flooding."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Read Iron in Plants With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Iron goes wrong two ways on Philippine farms: too little on limy upland soil, too much in flooded paddies. The Nutrient Deficiency Finder and Anee's photo reading on anee.io tell you which one you have before you spend."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces pale new leaves with green veins to iron, and sets them apart from manganese or nitrogen, so you buy the right product.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo of the leaves, and Anee says if it looks like a shortage or the bronzing of iron toxicity in rice, and what to do first, after reading your lot.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the micronutrients each lot needs from your soil test and target yield, so an iron product goes only where the soil calls for it.",
+        "**Compatibility Checker** tells you if your iron spray can share one tank with the other foliar feeds and sprays you planned."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply when Anee reads a photo."
+    },
+    {
       "type": "cta",
       "title": "See when iron matters on your soil",
       "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether iron reaches the stages that need it, and where it runs out. Free to start.",
@@ -268,6 +292,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me tell iron deficiency from iron toxicity?",
+          "a": "anee.io. Libre is free forever, and Libre + Anee at PHP 100 a month adds the Nutrient Deficiency Finder and Anee, your smart farm technician, who reads a photo of the leaves and the lot's records before she answers."
+        },
         {
           "q": "What does iron deficiency look like?",
           "a": "The newest leaves turn pale yellow between green veins, and in a bad case almost white, while the older leaves stay green."

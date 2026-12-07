@@ -138,16 +138,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Plan your cane season in anee.io"
+      "text": "Plan your cane season in anee.io",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Sugarcane is one of the 85 crops in anee.io. Set each block as a lot with its planting or ratoon date. Then the [cropping calendar](/features/cropping-calendar) dates gap filling, off barring, side dressing, hilling up and harvest from that day. Growth stages show where each lot stands, and the weather forecast helps you pick dry days for field work.\n\nOn the paid plans, pay your crews by the day and record LKg, prices and buyers in your reports. And if the leaves turn pale or a pest shows up, send a photo to Anee, the smart farm technician."
+      "text": "Sugarcane is one of the 85 crops in anee.io, a farm app built for Filipino farmers. Its tools help with the choices that decide tons of cane per hectare."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the planting window from twenty years of your town's weather and the El Nino or La Nina outlook.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each block needs for its target yield, so no sack is wasted.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads each block from two kinds of satellites, even through clouds, and shows stressed and dry spots without walking every row.",
+        "**[Pest Finder and Disease Finder](/features/pest-and-disease-finders)** name the problem from what you see and list only products registered for it on sugarcane."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Then set each block as a lot with its planting or ratoon date, and the [cropping calendar](/features/cropping-calendar) dates gap filling, off barring, side dressing, hilling up and harvest from that day. On Solo Farmer, pay your crews by the day and record LKg, prices and buyers in your reports. If the leaves turn pale, send a photo to Anee, the smart farm technician. Libre is free forever, and the tools above come with Libre + Anee at PHP 100 a month."
     },
     {
       "type": "cta",
-      "title": "Run your cane farm on one calendar",
-      "text": "Add your blocks as lots and set the planting date, and anee.io dates every task to harvest.",
+      "title": "Plan your cane season with the right tools",
+      "text": "Start free, then add the When to Plant Analysis, NPK Plus and Satellite Analysis with Libre + Anee for every cane block.",
       "label": "Start free",
       "url": "/signup"
     },

@@ -6,7 +6,7 @@
   "category": "Farm Apps",
   "title": "AI for Farmers: How Can It Help Filipino Farmers Earn More?",
   "metaTitle": "AI for Farmers: How It Can Help Filipino Farmers Earn More",
-  "metaDescription": "How AI for farmers can raise income in the Philippines: fewer wrong sprays, better timing, the right fertilizer and real records, plus its limits and costs.",
+  "metaDescription": "How AI for farmers raises income in the Philippines: When to Plant timing, NPK Plus fertilizer, Anee to name a pest, plus the limits and the costs.",
   "focusKeyword": "AI for farmers",
   "keywords": [
     "AI for farmers",
@@ -16,7 +16,7 @@
     "AI crop advice",
     "smart farm technician"
   ],
-  "excerpt": "AI for farmers raises income in two ways: it cuts costly mistakes, such as the wrong pesticide, the wrong fertilizer rate or a spray before rain, and it helps you time planting, feeding and harvest better. Both raise the harvest you take home, and the more it knows about your field, the better its advice gets. anee.io, a farm app built for Filipino farmers, has Anee, a smart farm technician who uses AI to read your own lots, crop stage, weather and photos before she answers in Tagalog or English.",
+  "excerpt": "AI for farmers raises income in two ways: it cuts costly mistakes, such as the wrong pesticide, the wrong fertilizer rate or a spray before rain, and it helps you time planting, feeding and harvest better. Both raise the harvest you take home. On anee.io, a farm app for Filipino farmers, the When to Plant Analysis and NPK Plus set the planting weeks and the fertilizer, and Anee, a smart farm technician, reads your lots, crop stage, weather and photos before she answers in Tagalog or English.",
   "heroImage": {
     "src": "/images/site/guides/blog-ai-for-filipino-farmers.webp",
     "alt": "A Filipino farmer checks his green rice field with a bolo in hand, the daily work that AI for farmers helps him plan",
@@ -40,7 +40,8 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How can AI for farmers raise income?"
+      "text": "How can AI for farmers raise income?",
+      "id": "tools"
     },
     {
       "type": "text",
@@ -61,7 +62,7 @@
           "Chat with Anee, plus the Pest and Disease Finders"
         ],
         [
-          "Fertilizer by guesswork",
+          "Fertilizer by habit",
           "Adds up every nutrient and checks it against what the crop needs",
           "NPK Plus Calculator and Crop Protocol Analysis"
         ],
@@ -94,7 +95,7 @@
     },
     {
       "type": "text",
-      "text": "Each of these protects money you already spend. For example, before you buy a pesticide, Anee helps you name the problem, then the active ingredient that controls it. Our guides on how to [avoid buying the wrong pesticide](/blog/avoid-buying-the-wrong-pesticide) and [lower fertilizer cost](/blog/lower-fertilizer-cost) go deeper."
+      "text": "Each of these protects money you already spend. Start with the [When to Plant Analysis](/features/when-to-plant-analysis) and the [NPK Plus Calculator](/features/npk-plus-calculator), which set the planting weeks and the fertilizer before you spend a peso. Then, before you buy a pesticide, Anee helps you name the problem, then the active ingredient that controls it. Our guides on how to [avoid buying the wrong pesticide](/blog/avoid-buying-the-wrong-pesticide) and [lower fertilizer cost](/blog/lower-fertilizer-cost) go deeper."
     },
     {
       "type": "heading",
@@ -183,7 +184,7 @@
         [
           "Libre + Anee",
           "PHP 100 a month or PHP 1,000 a year",
-          "Chat with photos, the four analyses, Realign by Anee and the NPK Plus Calculator. Buy credit packs as needed"
+          "When to Plant, Variety Ranking and the other analyses, the NPK Plus Calculator, chat with photos and Realign by Anee. Buy credit packs as needed"
         ],
         [
           "Solo Farmer",
@@ -217,12 +218,16 @@
       "type": "faq",
       "items": [
         {
+          "q": "Which AI tools help Filipino farmers raise yield?",
+          "a": "On anee.io, the [When to Plant Analysis](/features/when-to-plant-analysis) picks the planting weeks, the [Variety Ranking Analysis](/features/variety-research) the seed and [NPK Plus](/features/npk-plus-calculator) the fertilizer, and Anee names a pest or disease from a photo. Libre is free forever, and these come with Libre + Anee for PHP 100 a month. AI credits apply."
+        },
+        {
           "q": "Can AI really increase my farm income?",
           "a": "It can help, mostly by cutting costly mistakes and improving timing, but no tool can promise a number. Rice farmers who followed Rice Crop Manager advice for their own fields earned more on average than those who did not. Your result depends on how you use the advice."
         },
         {
           "q": "Is AI farm advice accurate?",
-          "a": "A general chat app is only as good as what you type into it. Anee is different: before she answers she reads your lot, its soil, your variety, its stage, the forecast and your town's weather history, so her advice is as accurate as farm advice gets and there is no guessing game. Confirm any pesticide with its label and FPA registration."
+          "a": "A general chat app is only as good as what you type into it. Anee is different: before she answers she reads your lot, its soil, your variety, its stage, the forecast and your town's weather history, so her advice fits your own field. Confirm any pesticide with its label and FPA registration."
         },
         {
           "q": "Does Anee understand Tagalog?",

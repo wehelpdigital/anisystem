@@ -133,11 +133,35 @@
       "text": "The guide is clear that furrows should be made only when cane points are ready to plant. Opened furrows lose moisture fast, so the cutting, hauling and planting crews must be on hand the same day."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Plan Sugarcane Land Preparation With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A cane field stays for years of ratoons, so the deep tillage and the planting window must be right once. On anee.io, the Land Prep Planner and the When to Plant Analysis plan both around your crew and hired machines."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Land Prep Planner](/features/land-preparation-planner)** dates deep plowing, harrowing and furrowing for each block, so a hired tractor is booked once and every block is ready on its day.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** reads twenty years of your town's weather and the El Niño or La Niña outlook inside the November to May window, so the cane roots before a dry spell.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the lime and the basal fertilizer each block needs for its target yield.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain near the lot, so heavy machines stay off a wet field and do not pack the soil you just loosened."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Schedule the passes on the calendar",
-      "text": "Land preparation days go on the cropping calendar, dated back from planting. Add a lot, set the planting date, and the plowing, subsoiling and furrowing days line up for you, with your crew and machine hire on the same board.",
-      "label": "See the cropping calendar",
-      "url": "/features/cropping-calendar"
+      "text": "The Land Prep Planner dates the plowing, harrowing and furrowing back from planting. The days go on the cropping calendar, with your crew and machine hire on the same board.",
+      "label": "See the Land Prep Planner",
+      "url": "/features/land-preparation-planner"
     },
     {
       "type": "heading",
@@ -182,6 +206,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app plans sugarcane land preparation?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the Land Prep Planner for the tillage passes and the When to Plant Analysis, with NPK Plus and Satellite Weather beside them."
+        },
         {
           "q": "How deep should I plow for sugarcane?",
           "a": "The Tarlac Mill District Office says 45 to 90 cm in deep soil, and only 15 to 20 cm, or up to the hard pan, in shallow soil."

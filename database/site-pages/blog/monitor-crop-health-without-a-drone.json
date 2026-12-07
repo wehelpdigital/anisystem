@@ -15,7 +15,7 @@
     "sticky traps",
     "satellite pictures"
   ],
-  "excerpt": "You can monitor crop health without a drone by walking each lot on a fixed schedule, checking leaves and stems at several spots, reading a leaf color chart for rice, setting simple traps and writing down what you find. Free satellite pictures can show which part of a big field to walk first. The farm app anee.io, built for Filipino farmers, keeps these checks in one season record with photos, growth stages and the weather.",
+  "excerpt": "You can monitor crop health without a drone by walking each lot on a fixed schedule, checking leaves and stems at several spots, reading a leaf color chart for rice, setting simple traps and writing down what you find. Free satellite pictures can show which part of a big field to walk first. In anee.io, Satellite Analysis points to the weak spots and the free LCC Checker reads the chart for rice.",
   "heroImage": {
     "src": "/images/site/guides/blog-monitor-crop-health-without-a-drone.webp",
     "alt": "A farmer bends over young rice plants and holds a leaf color chart against a leaf, a cheap way to monitor crop health without a drone",
@@ -190,11 +190,26 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help you check crops without a drone?"
+      "text": "How does anee.io help you check crops without a drone?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Most of the work is the record. In anee.io, Quick Capture takes a photo and Quick Voice saves what you say as a note, filed with the season. The [growth stages](/features/growth-stages-and-weather) page gives each lot a watch list for its stage, so you know what to look for before you go out.\n\nWhen you find something you cannot name, the [pest and disease finders](/features/pest-and-disease-finders) work from your crop and the damage you see. Or send Anee, the smart farm technician, a photo, and she answers with your lot, its stage and the weather in mind. Offline mode keeps notes working at the far lot, though Anee herself needs a signal."
+      "text": "anee.io gives you a drone's view and a technician's eye from one phone, so a problem is caught while it is still small and the yield is still there."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the newest satellite picture and radar of each lot, even through clouds, and points to the weak spots to walk first.",
+        "**[LCC Checker](/features/lcc-checker)**, free on Libre, turns your leaf color chart reading into a yes or no on nitrogen for rice.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** work from your crop and the damage you see, and the [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder) names a missing nutrient from the leaves.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, reads a photo with your lot, its stage and the weather in mind. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Then keep the record. Quick Capture takes a photo and Quick Voice saves what you say as a note, filed with the season. The [growth stages](/features/growth-stages-and-weather) page gives each lot a watch list for its stage, so you know what to look for before you go out. Offline mode keeps notes working at the far lot, though Anee herself needs a signal.\n\nLibre is free forever and includes the LCC Checker. Satellite Analysis, the finders and Anee come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "image",
@@ -204,8 +219,8 @@
     },
     {
       "type": "cta",
-      "title": "Keep every field check in one record",
-      "text": "Add your lots, then save photos, voice notes and counts with the season. The free Libre plan is enough to begin.",
+      "title": "Catch crop problems while they are small",
+      "text": "Start free with the LCC Checker, then add Satellite Analysis and Anee to find the weak spots on every lot.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -217,6 +232,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps monitor crop health without a drone in the Philippines?",
+          "a": "anee.io. Satellite Analysis reads each lot from satellite pictures and radar, the LCC Checker reads the leaf color chart for rice, and Anee reads a photo of a sick plant. The LCC Checker is free on Libre. The others come with Libre plus Anee at PHP 100 a month."
+        },
         {
           "q": "Is a drone worth it for a small farm?",
           "a": "For one to a few hectares, a walk through the field shows more than a picture from above. Drones help most on large areas or for spraying. If you hire a spraying drone, the FPA keeps a separate list of pesticide products registered for drone use."

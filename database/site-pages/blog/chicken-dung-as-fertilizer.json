@@ -80,7 +80,7 @@
     },
     { "type": "heading", "level": 2, "text": "Track your organic inputs in anee.io" },
     { "type": "text", "text": "Organic fertilizer works slowly, so timing and records matter even more. In anee.io, the [cropping calendar](/features/cropping-calendar) dates your basal manure, each top up and every harvest for each lot. The inventory records how many sacks of manure and fertilizer each lot used, so the expenses report shows whether the switch saved you money. Anee, the smart farm technician, answers questions about organic fertilizer in Tagalog or English." },
-    { "type": "cta", "title": "See what your fertilizer really costs", "text": "Record every sack of manure and fertilizer per lot, and compare your costs and yield season after season.", "label": "See the expenses report", "url": "/features/expenses-report" },
+    { "type": "cta", "title": "Count what the manure gives before you buy more", "text": "Add chicken dung and your other fertilizers to NPK Plus and see what each lot still needs for its target yield. Then record every sack and compare your costs and yield season after season.", "label": "See NPK Plus", "url": "/features/npk-plus-calculator" },
     { "type": "heading", "level": 2, "text": "Questions about chicken dung as fertilizer" },
     { "type": "faq", "items": [
         {

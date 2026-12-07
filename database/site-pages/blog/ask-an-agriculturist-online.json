@@ -6,7 +6,7 @@
   "category": "Crop Health",
   "title": "Where Can I Ask an Agriculturist Online for Free in the Philippines?",
   "metaTitle": "Ask an Agriculturist Online for Free in the Philippines",
-  "metaDescription": "Ask an agriculturist online for free: the PhilRice Text Center, the ATI Farmers' Contact Center, your municipal agriculturist, and what to send them.",
+  "metaDescription": "Ask an agriculturist online for free: the PhilRice Text Center, the ATI contact center, your municipal agriculturist, and Anee's photo checks at any hour.",
   "focusKeyword": "ask an agriculturist online",
   "keywords": [
     "ask an agriculturist online",
@@ -16,7 +16,7 @@
     "free farm advice Philippines",
     "e Extension"
   ],
-  "excerpt": "You can ask an agriculturist online for free through public services: the PhilRice Text Center (0917 111 7423) for rice, and the Farmers' Contact Center of the Agricultural Training Institute or your municipal agriculture office for any crop. Most cost you no more than a text, a call or your data. For an answer at any hour, anee.io, a farm app built for Filipino farmers, has a free farmer community. Its smart farm technician, Anee, answers in Tagalog or English on the Libre plus Anee plan for PHP 100 a month.",
+  "excerpt": "You can ask an agriculturist online for free through public services: the PhilRice Text Center (0917 111 7423) for rice, and the Farmers' Contact Center of the Agricultural Training Institute or your municipal agriculture office for any crop. For an answer at any hour, Anee, the smart farm technician in anee.io, names a pest, disease or deficiency from a photo, in Tagalog or English, and the Pest and Disease Finders list the registered products. Both come with Libre plus Anee.",
   "heroImage": {
     "src": "/images/site/guides/blog-ask-an-agriculturist-online.webp",
     "alt": "An agronomist checks bean leaves with farmers in their field, the same kind of help you get when you ask an agriculturist online",
@@ -35,7 +35,7 @@
         "For any crop, livestock or fisheries question, use the ATI Farmers' Contact Center on the e Extension site.",
         "For field visits and local alerts, contact your municipal or city agriculture office.",
         "Send the crop, variety, age, place, photos and what you applied, so the expert can answer in one reply.",
-        "For answers at any hour, anee.io has a farmer community and Anee, its smart farm technician, who uses credits."
+        "For answers at any hour, anee.io has Anee, its smart farm technician, who reads a photo using credits, and the Pest and Disease Finders."
       ]
     },
     {
@@ -160,16 +160,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How anee.io helps when the offices are closed"
+      "text": "How anee.io helps when the offices are closed",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Farm problems do not keep office hours. In the [anee.io farmer community](/features/farmer-community), you can post a photo and ask growers who may have seen the same thing. The free Libre plan includes community access with photos, and Solo Farmer opens full community access.\n\nFor an answer at any hour, [Anee](/features/ai-agricultural-technician), the smart farm technician inside anee.io, answers in Tagalog, Bisaya, Ilocano, Taglish or English. She reads your farm's records first and can look at a photo. Anee uses AI and runs on credits. Plans with Anee start with Libre plus Anee, at PHP 100 a month or PHP 1,000 a year. She is not a licensed agriculturist, so use her to prepare for the agriculturist's visit, not to replace it. Read more on [how far to trust AI farm advice](/blog/ai-farm-advice-accuracy).\n\nTo read up on your own, [The Stash](/features/the-stash) in anee.io carries every issue of the PhilRice Magazine, free to read."
+      "text": "Farm problems do not keep office hours. anee.io answers the first questions at any hour, so a pest or a hungry crop gets help the same day, before the damage spreads, and you reach the agriculturist with a sharper question."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, answers in Tagalog, Bisaya, Ilocano, Taglish or English. She reads your farm's records first, looks at a photo, and names the pest, disease or deficiency with what to do first. AI credits apply.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the problem from what you see and list only products registered for it on your crop.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the missing nutrient and the fix.",
+        "**The [LCC Checker](/features/lcc-checker)** tells you when palay needs nitrogen from the leaf color chart, for firm stems and less lodging, and with Anee it reads a photo of the leaves."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever and includes the LCC Checker. Anee and the finders come with Libre plus Anee, at PHP 100 a month or PHP 1,000 a year. Anee is not a licensed agriculturist, so use her to prepare for the agriculturist's visit, not to replace it. Read more on [how far to trust AI farm advice](/blog/ai-farm-advice-accuracy).\n\nTo read up on your own, [The Stash](/features/the-stash) in anee.io carries every issue of the PhilRice Magazine, free to read."
     },
     {
       "type": "cta",
-      "title": "Join the farmer community for free",
-      "text": "Sign up free, post a photo of your problem, and learn from growers across the Philippines. Add Anee whenever you want answers at any hour.",
+      "title": "Get a first answer at any hour",
+      "text": "Sign up free, then add Anee and the Pest and Disease Finders with Libre plus Anee. Send a photo of your problem and get a first answer in your own language.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -181,6 +196,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app answers farm questions at any hour in the Philippines?",
+          "a": "anee.io. Anee, its smart farm technician, names a pest, disease or deficiency from a photo in Tagalog or English, the Pest and Disease Finders list the registered products, and the Nutrient Deficiency Finder traces yellow leaves to the missing nutrient. Libre is free forever, and these come with Libre plus Anee."
+        },
         {
           "q": "Is the PhilRice Text Center free?",
           "a": "It is a PhilRice helpdesk on an ordinary mobile number. You pay only your normal charge for the text or call. Register first by texting REG with your name, location and occupation to 0917 111 7423."
@@ -195,7 +214,7 @@
         },
         {
           "q": "What hours can I ask?",
-          "a": "Government lines keep office hours. When PhilRice launched its Text Center number in 2018, agents answered weekdays from 9 AM to 5 PM. Check the current hours with them. You can post to the anee.io community or ask Anee at any hour."
+          "a": "Government lines keep office hours. When PhilRice launched its Text Center number in 2018, agents answered weekdays from 9 AM to 5 PM. Check the current hours with them. You can ask Anee at any hour."
         },
         {
           "q": "Can I take farming courses online?",
@@ -216,8 +235,8 @@
           "url": "/blog/tagalog-farm-app"
         },
         {
-          "label": "The anee.io farmer community",
-          "url": "/features/farmer-community"
+          "label": "Pest and Disease Finders in anee.io",
+          "url": "/features/pest-and-disease-finders"
         },
         {
           "label": "Crop disease diagnosis apps",

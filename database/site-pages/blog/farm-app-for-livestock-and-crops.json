@@ -6,12 +6,12 @@
   "category": "Farm Apps",
   "title": "Is There a Livestock Farm App for Mixed Crop and Poultry Farms?",
   "metaTitle": "Livestock Farm App: What a Mixed Crop and Poultry Farm Needs",
-  "metaDescription": "Looking for a livestock farm app for a mixed farm? The animal and flock records to keep, free government tools, and how anee.io fits the crop side honestly.",
+  "metaDescription": "Looking for a livestock farm app for a mixed farm? The flock records to keep, free tools, and how anee.io raises the crop side with NPK Plus and Anee.",
   "focusKeyword": "livestock farm app",
   "keywords": [
     "livestock farm app"
   ],
-  "excerpt": "A livestock farm app keeps herd and flock records: each animal or batch, breeding, vaccinations, medicines, feed and deaths. A crop app keeps the season, from land preparation to harvest. If no single app does both well for your farm, two tools work fine. Built for Filipino farmers, anee.io runs the crop side only and has no animal or flock records. So keep the animals in a livestock app, a spreadsheet or a notebook.",
+  "excerpt": "A livestock farm app keeps herd and flock records: each animal or batch, breeding, vaccinations, medicines, feed and deaths. A crop app runs the season. Built for Filipino farmers, anee.io covers the crop side only: it picks planting weeks, counts fertilizer with NPK Plus, your manure included, and names crop pests from a photo, then keeps the season's records. It has no animal or flock records, so keep the animals in a livestock app, a spreadsheet or a notebook.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-app-for-livestock-and-crops.webp",
     "alt": "A flock of ducklings foraging in a harvested rice field in Candaba, Pampanga, a mixed crop and poultry farm that needs a livestock farm app",
@@ -31,7 +31,7 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**anee.io is built for crops.** It has no animal IDs, breeding, vaccination or flock records.",
+        "**anee.io is built for crops.** Its When to Plant Analysis, NPK Plus Calculator and Anee help the crop yield more, but it has no animal IDs, breeding, vaccination or flock records.",
         "**Animal records have their own list:** identity, breeding, health treatments with withdrawal periods, feed and production.",
         "**Free government help exists**, such as the BAI app for reporting animal disease and RSBSA registration for programs like livestock insurance.",
         "**A notebook or spreadsheet** is a fair free flock record, if you fill it in every day.",
@@ -93,6 +93,11 @@
           "Feed and production",
           "Feed used, eggs, weights, deaths",
           "No"
+        ],
+        [
+          "Crop yield",
+          "Planting weeks, fertilizer count with manure, pest checks",
+          "Yes, When to Plant, NPK Plus and Anee"
         ],
         [
           "Crop season",
@@ -188,16 +193,40 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How can a mixed farm use anee.io for its crops?"
+      "text": "How can a mixed farm use anee.io for its crops?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Palayamanan Plus shows how the two sides feed each other. Straw feeds carabao, cattle and goats. Leftover palay grains feed chickens and ducks, and ducks and fish can live in the paddy. Then manure and crop residue go back to the field as organic fertilizer.\n\nanee.io handles the crop half of that loop. The [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero. [Workers and payroll](/features/farm-workers-and-payroll) count labor cost, and the inventory keeps fertilizer and seed in stock. After harvest, the records keep yield, buyer and price per lot.\n\nThe [NPK Plus Calculator](/features/npk-plus-calculator) also counts chicken and carabao manure in a crop's fertilizer plan. So the manure from your animals shows up as nutrients, not guesswork. The [Contact List](/features/farm-contact-list) keeps your buyers, suppliers and the nearest veterinarian in one phonebook.\n\nBe clear on the limits. anee.io and Anee, its smart farm technician, are built around crops and seasons. They will not track doses, due dates or feed per bird. For a sick animal, call your city or municipal agriculture or veterinary office, or report it through BAI ADIR."
+      "text": "Palayamanan Plus shows how the two sides feed each other. Straw feeds carabao, cattle and goats. Leftover palay grains feed chickens and ducks, and ducks and fish can live in the paddy. Then manure and crop residue go back to the field as organic fertilizer.\n\nanee.io handles the crop half of that loop, and it starts with the harvest. These tools help the crops your animals feed yield more."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts chicken and carabao manure in a crop's fertilizer plan, so the manure from your animals shows up as nutrients and you buy fewer bags.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather, so the palay or corn misses drought and the typhoon months.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, names a crop pest, disease or deficiency from one photo and says what to do first. AI credits apply.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the lot from space and shows stressed or dry spots before they cost you the harvest."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools with Libre plus Anee when you are ready."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Crop records, and the limits"
+    },
+    {
+      "type": "text",
+      "text": "On the records side, the [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero. [Workers and payroll](/features/farm-workers-and-payroll) count labor cost, and the inventory keeps fertilizer and seed in stock. After harvest, the records keep yield, buyer and price per lot, and the [Contact List](/features/farm-contact-list) keeps your buyers, suppliers and the nearest veterinarian in one phonebook.\n\nBe clear on the limits. anee.io and Anee, its smart farm technician, are built around crops and seasons. They will not track doses, due dates or feed per bird. For a sick animal, call your city or municipal agriculture or veterinary office, or report it through BAI ADIR."
     },
     {
       "type": "cta",
       "title": "Run the crop side of your mixed farm",
-      "text": "Sign up free for one active season with a few ads. Solo Farmer, at PHP 200 a month, adds workers, inventory and all reports.",
+      "text": "Start free on Libre. Libre plus Anee adds NPK Plus, When to Plant and Anee for a bigger harvest, and Solo Farmer, at PHP 200 a month, adds workers, inventory and all reports.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -214,8 +243,12 @@
       "type": "faq",
       "items": [
         {
+          "q": "Which app helps the crop side of a mixed farm in the Philippines?",
+          "a": "anee.io. The NPK Plus Calculator counts your animals' manure with your other fertilizers, the When to Plant Analysis picks the planting weeks, and Anee names crop pests and diseases from a photo. Libre is free forever, and these tools come with Libre plus Anee. Our guide to [organic fertilizer examples](/blog/organic-fertilizer-examples) covers more manure sources."
+        },
+        {
           "q": "Does anee.io keep livestock or poultry records?",
-          "a": "No. anee.io is built for crops, so it has no animal IDs, breeding, vaccination or flock records. Use it for your crops, workers and costs, and keep the animals in a livestock app, a spreadsheet or a notebook."
+          "a": "No. anee.io is built for crops, so it has no animal IDs, breeding, vaccination or flock records. Use it to plan and feed your crops and to keep crop workers and costs, and keep the animals in a livestock app, a spreadsheet or a notebook."
         },
         {
           "q": "Can I track feed costs in anee.io?",
@@ -232,10 +265,6 @@
         {
           "q": "Can I insure my livestock or poultry?",
           "a": "Register in the RSBSA first, which is free. The DA registry makes you eligible for programs that include livestock insurance, so ask your municipal agriculture office what covers your animals."
-        },
-        {
-          "q": "Can manure from my animals count in my fertilizer plan?",
-          "a": "Yes. The NPK Plus Calculator in anee.io, on Libre plus Anee and up, counts chicken and carabao manure with your other fertilizers. Our guide to [organic fertilizer examples](/blog/organic-fertilizer-examples) covers more sources."
         }
       ]
     },

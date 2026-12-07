@@ -121,6 +121,30 @@
       "text": "On salty ground or with salty water, chloride builds up and burns leaf tips and edges. Never use salt on crops other than coconut, and use sulfate of potash for chloride sensitive crops."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Handle Chlorine in Plants With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Chloride is rarely short, so the real job is giving coconut enough and keeping sensitive crops from too much. So on anee.io, NPK Plus counts the potash that carries it, and Anee reads a photo of the fronds."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the potash each lot needs for its target yield. Muriate of potash brings chloride with it, so you see how much your coconut gets and how much a sensitive crop would take.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo of yellowing coconut fronds or scorched leaf edges, and Anee says what she sees and what to check first, after reading your lot.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces wilting, bronzed or burnt leaves to the nutrient behind them, so a potassium shortage is not mistaken for a chloride one.",
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** compares the crops that fit a salty coastal field and its market, so a chloride sensitive crop does not go where the salt is high."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, so start there. Then NPK Plus, the finder, the analyses and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Plan your potassium and chloride by crop",
       "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether potassium, the nutrient that brings chloride with it, reaches the stages that need it, and where it runs out. Free to start.",
@@ -135,6 +159,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Is there an app that tells me how much potash and chloride my coconut gets?",
+          "a": "Yes, anee.io. Libre is free forever, and Libre + Anee at PHP 100 a month adds NPK Plus, which counts the potash each lot needs, along with Anee, who reads a photo of the fronds."
+        },
         {
           "q": "Why do farmers put salt on coconut?",
           "a": "Coconut needs more chloride than most crops. Salt supplies it cheaply, and palms given chloride carry more and heavier nuts."

@@ -6,7 +6,7 @@
   "category": "Farm Business",
   "title": "Farm Cash Flow: How Do I Prepare the Cash for Each Week of the Season?",
   "metaTitle": "Farm Cash Flow: Prepare the Cash for Each Week",
-  "metaDescription": "Plan your farm cash flow week by week: when rice season costs fall due, a fertilizer cash plan at current prices, and what to do if cash runs short.",
+  "metaDescription": "Plan your farm cash flow week by week: when rice costs fall due, how NPK Plus trims the fertilizer cash, and when the Market Price Forecast says to sell.",
   "focusKeyword": "farm cash flow",
   "keywords": [
     "farm cash flow",
@@ -16,7 +16,7 @@
     "farm loan",
     "rice season costs"
   ],
-  "excerpt": "To prepare the cash for each week of the cropping season, list every task by its date, put a peso amount on each one, and add them up week by week. That farm cash flow plan shows the heavy weeks, like land preparation, fertilizer days and harvest, before you reach them. In anee.io, a farm app built for Filipino farmers, you can see the cash to prepare for any day or any stretch of days.",
+  "excerpt": "To prepare the cash for each week of the cropping season, list every task by its date, put a peso amount on each one, and add them up week by week. That farm cash flow plan shows the heavy weeks before you reach them. anee.io makes the plan smaller and surer: the Crop Protocol Analysis dates every task, NPK Plus counts only the fertilizer each lot needs, and the Market Price Forecast shows the best months to sell. The board then shows the cash for any day.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-cash-flow.webp",
     "alt": "Philippine peso banknotes and coins spread on a table, cash prepared for farm expenses",
@@ -144,6 +144,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Need less cash and bring more in, with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A cash plan has two sides: the pesos going out and the pesos coming back. anee.io tools work on both, so the tight weeks are less tight and the harvest pays more."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, every fertilizer, spray and task dated, so each cost has its date before the season starts.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to reach your target yield, so you prepare cash only for the fertilizer the crop will use.",
+        "**The Market Price Forecast** shows the best months to sell from the price history where you farm, so you know when the money is likely to come back.",
+        "**The Benta o Bilad Calculator** tells you in pesos whether to sell the palay wet now or dry it first, free on every plan."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add the analyses with Libre plus Anee when you are ready."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How does anee.io show the cash to prepare?"
     },
     {
@@ -153,7 +177,7 @@
     {
       "type": "cta",
       "title": "Know this week's cash before the week starts",
-      "text": "Sign up free, put your season on the board, and tap any day to see the cash it needs.",
+      "text": "Sign up free. Date your season with the Crop Protocol Analysis and NPK Plus on Libre plus Anee, then tap any day to see the cash it needs.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -165,6 +189,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps plan farm cash flow in the Philippines?",
+          "a": "anee.io. The Crop Protocol Analysis dates every task, NPK Plus counts the fertilizer each lot needs, and the Market Price Forecast shows the best months to sell. The board then totals the cash to prepare for any stretch of days. Libre is free forever, and the analyses come with Libre plus Anee."
+        },
         {
           "q": "What is farm cash flow?",
           "a": "It is the timing of money coming into and going out of your farm. A farm can earn a profit for the season and still run out of cash in a heavy week, so you plan the timing as well as the total."

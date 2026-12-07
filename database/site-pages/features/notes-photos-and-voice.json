@@ -6,7 +6,7 @@
   "category": "Records",
   "title": "Farm Notes With Photos, Videos and Voice, Made in the Field",
   "metaTitle": "Farm Notes App: Photos, Videos and Voice Notes",
-  "metaDescription": "Keep farm notes the fast way: snap a photo, film a clip or just speak. Notes per season and per day, a gallery with albums, and tags. Start free on anee.io.",
+  "metaDescription": "Farm notes the fast way: snap a photo, film a clip or speak, and Anee reads them to name a pest or find a lot's real stage. Start free on anee.io.",
   "focusKeyword": "farm notes",
   "keywords": [
     "farm notes",
@@ -16,7 +16,7 @@
     "gallery",
     "contact list"
   ],
-  "excerpt": "The fastest farm notes are the ones you can make while standing in the mud. In anee.io you snap a photo, film a clip or simply speak, and it becomes a note. Later you find it again by search, by tag or in the gallery.",
+  "excerpt": "The fastest farm notes are the ones you can make while standing in the mud. In anee.io you snap a photo, film a clip or simply speak, and it becomes a note. Later you find it again by search, by tag or in the gallery. Anee reads your notes too, so a photo of a sick leaf or a note about a late lot turns into advice.",
   "heroImage": {
     "src": "/images/site/app/notes.png",
     "alt": "The anee.io farm notes list on a phone, with a voice record note, a team whiteboard, a day note and a team map note",
@@ -82,6 +82,29 @@
       "tone": "tip",
       "title": "Name the lot first",
       "text": "Say or write the lot name at the start, like 'Lot 2, may nakita akong daga'. Months later, a search for that lot finds every note about it."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Farm Notes That Anee Reads",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Your notes are not only for you. anee.io's analysis tools read them, so a voice note about yellow leaves today can save a lot's yield next week."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Realign by Anee](/features/realign-by-anee)** reads your day notes, observations and the weather to find a lot's real growth stage when it runs ahead or behind, so fertilizer goes on at the crop's true age.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send the photo from a note, and Anee names the pest, disease or deficiency and what to do first, after reading your lot.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces the yellow or odd leaves you noted to the missing nutrient and the fix."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, notes included. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply."
     },
     {
       "type": "heading",

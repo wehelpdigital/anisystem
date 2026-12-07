@@ -16,7 +16,7 @@
     "break even yield",
     "profit per season"
   ],
-  "excerpt": "Your farm is really profitable when harvest sales cover every cost and still leave money over. That includes the work and land you did not pay for in cash. Measure farm profitability each season with net returns, the net profit cost ratio, and your break even price and yield. With anee.io, a farm app built for Filipino farmers, a Profit Report does this from your season's own records.",
+  "excerpt": "Your farm is really profitable when harvest sales cover every cost and still leave money over, including the work and land you did not pay for in cash. Measure farm profitability each season with net returns, the net profit cost ratio, and your break even price and yield. anee.io helps raise those numbers: NPK Plus counts the fertilizer so no sack is wasted, the When to Plant Analysis keeps the crop out of typhoon weeks, and the Profit Report adds up the season.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-profitability.webp",
     "alt": "Farmer raking palay to dry on a concrete road beside harvested rice fields in the Philippines",
@@ -143,6 +143,31 @@
       "text": "Yield is the biggest lever, because many costs stay about the same whether you harvest 3 tons or 5. Next come labor and rent, which are among the largest costs on Philippine rice farms. Then come the price you sell at and the moisture of your palay when you sell.\n\nFor that reason, the farms that do best keep records by lot and by season. One farmer in a Bicol training said her records tell her if she failed or succeeded in a season. Good records also show that one lot always floods, or that a pakyaw crew cost more than a daily crew. Our guides on [farm record keeping](/blog/farm-record-keeping) and [palay prices](/blog/palay-price-philippines) cover those sides."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Raise Your Farm Profitability with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Yield is the biggest lever, while wasted inputs and bad weather are the biggest leaks. anee.io works on both before the season starts, so the profit is made in the field and the report only has to count it."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for the target yield, so you buy what the crop uses and not a sack more.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the planting weeks from twenty years of your town's weather and the El Niño or La Niña outlook, so a typhoon or a drought does not take the harvest.",
+        "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for your lot by yield and by pest and weather tolerance, before you spend on seed.",
+        "**[Pest and Disease Finders](/features/pest-and-disease-finders)** name the problem and list only the products registered for it on your crop, so no money goes to the wrong spray.",
+        "**The Market Price Forecast** shows the best months to sell from the price history where you farm, and the Benta o Bilad Calculator tells you in pesos if the palay pays more sold wet now or dried first."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and these tools come with Libre plus Anee at PHP 100 a month. The profit report below comes with Solo Farmer."
+    },
+    {
       "type": "image",
       "src": "/images/site/lp/report-top.webp",
       "alt": "anee.io season report showing net profit, money in, money out and the harvest of a dry season",
@@ -155,12 +180,12 @@
     },
     {
       "type": "text",
-      "text": "In anee.io, the costs collect while you work. Stock leaves the shed when you tick a task done, and wages come from the workers on each task. Services and extra expenses sit on their days. After harvest, you record yield, moisture, price and buyer in Observations.\n\nThe [profit report](/features/profit-report) then sets your harvest sales against everything you spent, so you see the real profit, not a guess. [Compare Reports](/features/compare-reports) puts two seasons side by side. Anee, the smart farm technician, can also write an Anee Season Report: a plain story of what went well and what to change. It uses credits."
+      "text": "In anee.io, the costs collect while you work. Stock leaves the shed when you tick a task done, and wages come from the workers on each task. Services and extra expenses sit on their days. After harvest, you record yield, moisture, price and buyer in Observations.\n\nThe [profit report](/features/profit-report) then sets your harvest sales against everything you spent, so you see the real profit in pesos. [Compare Reports](/features/compare-reports) puts two seasons side by side. Anee, the smart farm technician, can also write an Anee Season Report: a plain story of what went well and what to change. It uses credits."
     },
     {
       "type": "cta",
       "title": "See the real profit of your next season",
-      "text": "Sign up free, run your season in anee.io, and let the Profit Report do the math at harvest.",
+      "text": "Start free, count your fertilizer with NPK Plus, plant in the right weeks with the When to Plant Analysis, and let the Profit Report do the math at harvest.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -172,6 +197,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps raise farm profitability in the Philippines?",
+          "a": "anee.io works on the yield and the costs together. NPK Plus counts the fertilizer each lot needs for the target yield, the When to Plant Analysis keeps the crop out of typhoon and drought weeks, and the Market Price Forecast shows the best months to sell. Libre is free forever, these tools come with Libre plus Anee, and the profit report comes with Solo Farmer."
+        },
         {
           "q": "What is a good net return per hectare for rice?",
           "a": "The 2024 average was PHP 36,211 per hectare, up from PHP 26,423 in 2023. Compare your own figure with that, and with your own past seasons."

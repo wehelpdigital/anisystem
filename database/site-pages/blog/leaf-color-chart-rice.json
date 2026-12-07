@@ -16,7 +16,7 @@
     "urea top dressing",
     "nitrogen for rice"
   ],
-  "excerpt": "A leaf color chart is a plastic strip with four shades of green that tells you when palay needs nitrogen. You hold a rice leaf against it, match the color, and add urea only when most leaves read too pale. It is a cheap way to feed the crop by what it shows you, not by habit.",
+  "excerpt": "A leaf color chart is a plastic strip with four shades of green that tells you when palay needs nitrogen. You hold a rice leaf against it, match the color, and add urea only when most leaves read too pale. It is a cheap way to feed the crop by what it shows you, not by habit. The LCC Checker in anee.io brings the chart to your phone, and with Anee it reads the leaves from a photo.",
   "heroImage": {
     "src": "/images/site/guides/blog-leaf-color-chart-rice.webp",
     "alt": "A woman checking the green of rice leaves in the field, the reading a leaf color chart makes simple",
@@ -204,16 +204,17 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Let Anee read the leaves for you"
+      "text": "Let Anee read the leaves for you",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "In anee.io, the [LCC Checker](/features/lcc-checker) brings the chart to your phone. Take photos of your leaves, and Anee, the smart farm technician, reads the color and tells you how much urea to add. If you prefer the plastic chart, write the readings in a note on the lot.\n\nThe weekly reading also fits your season plan. On the [cropping calendar](/features/cropping-calendar), add a leaf check every 7 days from 14 DAT, and each lot gets its own dates from its own transplanting day. When you top dress, the [farm inventory](/features/farm-inventory-and-expenses) takes the bags of urea out of stock and adds their cost to your expenses."
+      "text": "In anee.io, the [LCC Checker](/features/lcc-checker) brings the chart to your phone. Take photos of your leaves, and Anee, the smart farm technician, reads the color and tells you how much urea to add. If you prefer the plastic chart, write the readings in a note on the lot.\n\nTwo more tools round out the nitrogen plan. The [NPK Plus Calculator](/features/npk-plus-calculator) counts every bag each lot needs for the target yield, so the urea you add by the chart stays within a season total that does not lodge the crop. If leaves stay pale after urea, the [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder) traces the color to another missing nutrient, such as sulfur or zinc. Libre is free forever and includes the LCC Checker, and the photo reading and the other tools come with Libre plus Anee.\n\nThe weekly reading also fits your season plan. On the [cropping calendar](/features/cropping-calendar), add a leaf check every 7 days from 14 DAT, and each lot gets its own dates from its own transplanting day. When you top dress, the [farm inventory](/features/farm-inventory-and-expenses) takes the bags of urea out of stock and adds their cost to your expenses."
     },
     {
       "type": "cta",
       "title": "Put a leaf check on every lot's calendar",
-      "text": "Sign up free, set each lot's transplanting date, and anee.io dates every leaf reading and urea dose for you.",
+      "text": "Start free with the LCC Checker, count the season's urea with NPK Plus, and let anee.io date every leaf reading and urea dose for each lot.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -225,6 +226,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Is there an app that reads the leaf color chart for rice?",
+          "a": "Yes. The LCC Checker in anee.io brings the chart to your phone, and with Anee it reads a photo of the leaves and says how much urea to add. NPK Plus then keeps the season total in check. Libre is free forever and includes the LCC Checker, and the photo reading and NPK Plus come with Libre plus Anee."
+        },
         {
           "q": "What does a leaf color chart reading of 4 mean?",
           "a": "It means the leaf matches panel 4, a medium dark green. In transplanted rice, 4 is the critical value. A leaf below it is short of nitrogen, while a leaf at 4 or above has enough for now."

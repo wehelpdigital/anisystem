@@ -126,11 +126,35 @@
       "text": "Organic fertilizer works well for garlic. The rate is 1 kg per square meter, or 200 bags per hectare, which is a high rate. Test the soil before planting too. Hand kits that measure soil fertility and pH are available from local DA offices.\n\nBefore planting, irrigate the field a day or two earlier if the soil is dry. Then plant the cloves. Use a spacing of 15 to 20 cm by 10 to 25 cm, with each clove pushed two thirds of its length into the soil, about 2 to 3 cm deep. A hectare needs 400 to 700 kg of seed cloves."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Plan Onion and Garlic Fields With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Onion and garlic need a fine, drained bed made fast after the rice harvest. On anee.io, the Land Prep Planner dates that work and the When to Plant Analysis picks the planting window."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Land Prep Planner](/features/land-preparation-planner)** dates the plowing or zero tillage, the bed making and the straw mulch after the rice harvest, around the crew you have.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the planting weeks from twenty years of your town's weather and the El Niño or La Niña outlook, so the bulbs grow in the cool, dry months.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the basal fertilizer and the sulfur each lot needs, the nutrient that gives onion and garlic their bite.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain near the lot, so a late shower does not leave the beds waterlogged on planting day."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Put every field task on one calendar",
-      "text": "Land preparation days go on the calendar, dated back from planting. Add your onion or garlic lot to anee.io and it dates the plowing, mulching and planting for you.",
-      "label": "See the cropping calendar",
-      "url": "/features/cropping-calendar"
+      "text": "The Land Prep Planner dates the plowing, mulching and planting for your onion or garlic lot, and the cropping calendar keeps the days.",
+      "label": "See the Land Prep Planner",
+      "url": "/features/land-preparation-planner"
     },
     {
       "type": "heading",
@@ -178,6 +202,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me prepare onion and garlic beds after rice?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the Land Prep Planner and the When to Plant Analysis, with NPK Plus and Satellite Weather beside them."
+        },
         {
           "q": "Can I plant onion or garlic right after rice?",
           "a": "Yes. Farmers in Mindoro rotate rice and onion, and Batanes farmers grow zero tillage garlic after palay. Drain the field first, because both crops need well drained soil."

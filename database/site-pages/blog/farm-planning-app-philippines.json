@@ -6,7 +6,7 @@
   "category": "Farm Apps",
   "title": "What Is the Best Farm Planning App for Small Rice Farmers in the Philippines?",
   "metaTitle": "Farm Planning App for Rice Farmers: What to Look For",
-  "metaDescription": "Choosing a farm planning app for a small palay farm? Use these 8 checks, see how anee.io meets them, what it costs in pesos, and where it falls short.",
+  "metaDescription": "Choosing a farm planning app for a palay farm? See how anee.io picks the planting weeks, counts the fertilizer and dates every task, starting free.",
   "focusKeyword": "farm planning app",
   "keywords": [
     "farm planning app",
@@ -15,7 +15,7 @@
     "Rice Crop Manager",
     "Binhing Palay app"
   ],
-  "excerpt": "The best farm planning app for a small rice farm in the Philippines dates every task from your own transplanting or sowing day. It also knows the growth stages of palay, puts the weather beside the plan, works on an ordinary phone and costs little in pesos. anee.io, a farm app built for Filipino farmers, does all of this, and its Libre plan is free. Use it together with free government tools such as the Rice Crop Manager and the Binhing Palay app, because they answer different questions.",
+  "excerpt": "The best farm planning app for a small rice farm in the Philippines plans the season before it starts, then dates every task from your own transplanting or sowing day. anee.io does both. The When to Plant Analysis picks the best weeks from twenty years of your town's weather, NPK Plus counts the bags for your target yield, and the Crop Protocol Analysis writes every task on its date. It runs on an ordinary phone, and the Libre plan is free forever.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-planning-app-philippines.webp",
     "alt": "A farmer prepares a flooded plot for rice planting, the start of the season a farm planning app dates every task from",
@@ -38,7 +38,8 @@
         "Pick an app that dates tasks by days after transplanting (DAT) or sowing (DAS) for each lot, not one fixed calendar for the whole farm.",
         "It should know palay growth stages and show the forecast beside the plan, so a top dressing or a spray does not land on the day before rain.",
         "It must run on the phone you already have, keep working where the signal is weak, and answer you in Tagalog or English.",
-        "anee.io meets these checks and starts free. Anee and every farm tool come with Libre plus Anee at PHP 100 a month, paid from any bank or wallet app."
+        "The best app also plans before the season: the planting weeks, the variety and the fertilizer bags, so the crop meets good weather and no sack is wasted.",
+        "anee.io meets these checks and starts free. Libre is free forever, and Anee with every analysis and calculator comes with Libre plus Anee at PHP 100 a month, paid from any bank or wallet app."
       ]
     },
     {
@@ -52,12 +53,22 @@
     },
     {
       "type": "table",
-      "caption": "Eight checks for a farm planning app on a small palay farm",
+      "caption": "Ten checks for a farm planning app on a small palay farm",
       "rows": [
         [
           "What to check",
           "Why it matters on a palay farm",
           "How anee.io handles it"
+        ],
+        [
+          "Best weeks to plant",
+          "A crop that flowers in a typhoon or a dry spell loses its yield",
+          "The When to Plant Analysis reads twenty years of your town's weather, the forecast and the El Niño or La Niña outlook"
+        ],
+        [
+          "Fertilizer counted for the yield",
+          "Too little abono caps the harvest, too much wastes money and lodges the crop",
+          "NPK Plus counts every bag each lot needs for the target yield"
         ],
         [
           "Tasks dated from each lot's day zero",
@@ -147,6 +158,31 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Plan the Season First with anee.io's Analyses",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A good farm planning app helps you decide before the first task, not only date the tasks after. In anee.io, Anee's analyses and calculators do that part, so the season starts on the right week, with the right seed and the right number of bags."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather and the season outlook, so the palay flowers away from typhoons and dry spells.",
+        "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for your lot by yield and by pest and weather tolerance, before you buy seed.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to reach the target yield, so the crop is fed and no sack is wasted.",
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your lot, every fertilizer, spray and task, dated from day zero.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain and typhoons near the lot, so a spray or a top dressing moves before the storm."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. Add Anee and these tools with Libre plus Anee when you are ready, and AI credits apply to her runs."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How does anee.io turn a rice plan into dates?"
     },
     {
@@ -232,7 +268,7 @@
     {
       "type": "cta",
       "title": "Plan your next palay season free",
-      "text": "Add one lot and its transplanting date, and anee.io dates the whole season for you.",
+      "text": "Start free, then let the When to Plant Analysis and NPK Plus plan your lot and anee.io date the whole season for you.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -271,7 +307,7 @@
         "Anee needs internet and uses credits. The board keeps working offline, but her answers and analyses wait for a signal.",
         "Libre covers one active season with one lot, two days of weather and a few ads.",
         "Workers, inventory and all the reports start at Solo Farmer. Worker logins and the Collab Room need Farm Owner.",
-        "It plans and keeps records, but it is not a soil laboratory. A soil test or MOET still tells you what your soil lacks."
+        "NPK Plus and the analyses read your lot's soil answers, but anee.io is not a soil laboratory. A soil test or MOET still tells you what your soil lacks."
       ]
     },
     {
@@ -282,6 +318,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Will a farm planning app raise my yield?",
+          "a": "Yes, a good one does, because it plans the season around your own lot. In anee.io the When to Plant Analysis picks the planting weeks from your town's weather history and outlook, the Variety Ranking Analysis ranks the seed for your lot, and NPK Plus counts the fertilizer for your target yield. That raises the harvest and keeps typhoon, drought and pest losses down. Libre is free forever, and these tools come with Libre plus Anee. See [can anee.io increase my yield](/blog/can-anee-io-increase-my-yield) for the details."
+        },
         {
           "q": "Is there a free farm planning app for rice farmers in the Philippines?",
           "a": "Yes. anee.io has a free Libre plan with one active season, one lot, the activities board, growth stages and two days of weather, with a few ads. Free government tools such as the Binhing Palay app and the Rice Crop Manager Advisory Service also help with varieties and fertilizer."
@@ -297,10 +337,6 @@
         {
           "q": "Do I need a computer to use it?",
           "a": "No. anee.io runs in the browser of any phone, tablet or computer, and you can add it to your home screen."
-        },
-        {
-          "q": "Will a farm planning app raise my yield?",
-          "a": "Yes, a good one does, because it takes the guessing out. Anee weighs your lot, its soil, your variety, the forecast and your town's weather history, so you know when to apply, what to use, which variety to plant and the best date to plant. That precision raises your yield from the first season and stops the losses that guessing brings. See [can anee.io increase my yield](/blog/can-anee-io-increase-my-yield) for the details."
         }
       ]
     },

@@ -9,7 +9,7 @@
   "metaDescription": "The insecticide for rice bug most Philippine labels name is lambda cyhalothrin. See what else is registered, when a spray pays, and how to time it right.",
   "focusKeyword": "insecticide for rice bug",
   "keywords": ["insecticide for rice bug", "best insecticide for atangya", "gamot sa atangya", "rice bug chemical control", "pesticide for rice bug", "lambda cyhalothrin", "insecticide para sa atangya"],
-  "excerpt": "The insecticide for rice bug that most Philippine labels name is lambda cyhalothrin, a pyrethroid. Cypermethrin, malathion, thiamethoxam and the mix of lambda cyhalothrin with thiamethoxam are registered for it on rice too. But a spray only pays when your count passes the threshold during flowering to the milky stage. Count first, spray late in the afternoon if you must, and always follow the label of an FPA registered product.",
+  "excerpt": "The insecticide for rice bug that most Philippine labels name is lambda cyhalothrin, a pyrethroid. Cypermethrin, malathion, thiamethoxam and the mix of lambda cyhalothrin with thiamethoxam are registered for it on rice too. But a spray only pays when your count passes the threshold during flowering to the milky stage. Count first, spray late in the afternoon if you must, and always follow the label of an FPA registered product. In anee.io, Anee confirms the bug from a photo first.",
   "heroImage": {
     "src": "/images/site/guides/blog-insecticide-for-rice-bug.webp",
     "alt": "A rice bug, Leptocorisa oratorius, resting on a leaf, the pest an insecticide for rice bug is aimed at",
@@ -135,11 +135,12 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How anee.io helps you spray less and save more grain"
+      "text": "How anee.io helps you spray less and save more grain",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io puts the whole decision in one place. Anee, the [smart farm technician](/features/ai-agricultural-technician), confirms from a photo that the bug is really the rice bug, so you never pay for the wrong product. The [cropping calendar](/features/cropping-calendar) shows when each lot flowers, so you scout in the right weeks.\n\nNext, the [Pest Finder](/features/pest-and-disease-finders) lists every product registered for rice bug on rice, with the popular brands marked. Then the [Range Effect calendar](/features/residual-effect-calendar) shows day by day how long a spray keeps working against insects. It lays that over how critical each stage is, so you can see whether one spray covers the milky stage. And each lot's forecast warns you when rain falls on a spray day."
+      "text": "anee.io puts the whole decision in one place. Anee, the [smart farm technician](/features/ai-agricultural-technician), confirms from a photo that the bug is really the rice bug, so you never pay for the wrong product. The [cropping calendar](/features/cropping-calendar) shows when each lot flowers, so you scout in the right weeks.\n\nNext, the [Pest Finder](/features/pest-and-disease-finders) lists every product registered for rice bug on rice, with the popular brands marked. Then the [Coverage Planner](/features/residual-effect-calendar) shows day by day how long a spray keeps working against insects. It lays that over how critical each stage is, so you can see whether one spray covers the milky stage. The Heat Map Forecast also shows the best days and hours to spray, so rain does not wash the insecticide off.\n\nLibre is free forever. Anee, the Pest Finder and the Coverage Planner come with Libre plus Anee, and Anee's photo readings use AI credits."
     },
     {
       "type": "cta",
@@ -156,6 +157,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps decide when to spray for rice bug?",
+          "a": "anee.io. Anee confirms the bug from a photo, the Pest Finder lists only the products registered for rice bug on rice, and the Coverage Planner shows if one spray covers the milky stage. Libre is free forever, and these tools come with Libre plus Anee."
+        },
         {
           "q": "What is the best insecticide for rice bug?",
           "a": "Lambda cyhalothrin is the active ingredient most Philippine labels name for rice bug on rice, and cypermethrin, malathion and thiamethoxam are registered too. The best choice is a product whose FPA registered label lists rice bug on rice, sprayed only when your count passes the threshold."

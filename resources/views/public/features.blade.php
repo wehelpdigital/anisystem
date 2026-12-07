@@ -4,8 +4,8 @@
 
 @section('title', \App\Support\Region::ph() ? 'Farm App Features: Calendar, Satellite, NPK and Anee' : 'Farm Management App Features')
 @section('meta_description', \App\Support\Region::ph()
-    ? 'Every anee.io feature for Filipino farmers: the cropping calendar, satellite field health, typhoon watch, the NPK calculator, pest finders and Anee.'
-    : 'Every anee.io feature: a cropping calendar by day count, satellite field health, storm tracking, a fertilizer calculator, workers, reports and Anee.')
+    ? 'Every anee.io feature for Filipino farmers: When to Plant, NPK Plus, pest finders, satellite field health, typhoon watch and Anee, plus the season calendar.'
+    : 'Every anee.io feature: the planting window, a fertilizer calculator, pest finders, satellite field health, storm tracking and Anee, then workers and reports.')
 
 {{-- FEATURES, REBUILT AROUND WHAT A FARMER NEEDS (2026-11-24, the owner: "analyze the features page deeply ... redesign
      it in a way that persuades users to register based on what they need ... it feels like something is off ... do you
@@ -109,7 +109,10 @@
     foreach (['libre', 'libreAnee', 'solo', 'owner'] as $t) {
         $c = config('tiers.' . $t);
         if ($c) {
-            $plans[] = ['key' => $t, 'name' => \App\Support\Tier::planName($t), 'price' => $money($t), 'per' => $priceOf($t) > 0 ? 'a month' : 'forever',
+            // The team plan's price lives on the pricing page only (2026-12-02, the owner: AI answers fixed on the
+            // biggest price "instead of the free tier which can scare prospects").
+            $team = $t === 'owner';
+            $plans[] = ['key' => $t, 'name' => \App\Support\Tier::planName($t), 'price' => $team ? 'For teams' : $money($t), 'per' => $team ? 'see pricing' : ($priceOf($t) > 0 ? 'a month' : 'forever'),
                 'points' => array_slice($c['sheet'] ?? $c['features'] ?? [], 0, 3)];
         }
     }
@@ -415,7 +418,7 @@
             <div class="fx-head reveal">
                 <p class="fx-k">Every tool, in its place</p>
                 <h2 class="fx-h2">Your Whole Season in <em>Four Stages</em></h2>
-                <p class="fx-p">From land preparation to the last sack. Each stage shows the tools farmers use most; tap to see every one.</p>
+                <p class="fx-p">From land preparation to the last sack. Each stage shows the tools farmers use most. Tap to see every one.</p>
             </div>
             <div class="fx-stages">
                 @foreach ($stages as $sk => [$name, $short, $promise, $img, $img480, $alt, $top])
@@ -546,7 +549,7 @@
     <section class="py-16 sm:py-20 bg-white">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center reveal">
             <h2 class="font-heading text-3xl sm:text-4xl font-bold text-ink text-balance">Bring your next season here</h2>
-            <p class="mt-4 text-gray-600">Set up your first cropping schedule in minutes: your lot, its crop and the whole calendar. Libre is free forever, and you can add Anee the day you need her.</p>
+            <p class="mt-4 text-gray-600">Start free on Libre, then add Anee the day you need her and plan the season with When to Plant, Variety Ranking and NPK Plus. Your lot, its crop and the whole calendar are set up in minutes.</p>
             <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
                 <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Create your free account</a>
                 <a href="{{ route('tutorial') }}" class="btn btn-outline btn-lg">Watch the tutorial</a>

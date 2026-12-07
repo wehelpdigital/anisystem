@@ -6,7 +6,7 @@
   "category": "Records",
   "title": "Today on the Board: Daily Farm Tasks You Tick as You Go",
   "metaTitle": "Daily Farm Tasks: Tick the Work Done on Your Phone",
-  "metaDescription": "See your daily farm tasks lot by lot, tick them done, mark who worked, add photos and voice notes, and drag a task to another day. Start free on anee.io.",
+  "metaDescription": "Daily farm tasks on anee.io come from a Crop Protocol Analysis, dated for each lot's stage. Tick them done, mark who worked and add photos. Start free.",
   "focusKeyword": "daily farm tasks",
   "keywords": [
     "daily farm tasks",
@@ -14,7 +14,7 @@
     "fertilizer application",
     "common weeds in the philippines"
   ],
-  "excerpt": "Your daily farm tasks sit on the anee.io board, one day card at a time. Open today and see each task on its lot. Tick it done, mark who worked, and add a photo or a voice note while you stand in the field. The board keeps the record, and your reports add themselves up from it.",
+  "excerpt": "Your daily farm tasks sit on the anee.io board, one day card at a time, and a Crop Protocol Analysis can write them for each lot. Open today and see each task on its lot. Tick it done, mark who worked, and add a photo or a voice note while you stand in the field. The board keeps the record, and your reports add themselves up from it.",
   "heroImage": {
     "src": "/images/site/app/how/board.webp",
     "alt": "A day card on the anee.io board with daily farm tasks: hand weeding on Lot 2 at DAT 25, with the growth stage and the weather for Muñoz",
@@ -114,6 +114,29 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Where Today's Tasks Come From",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The best daily farm tasks match the crop's stage and the sky. anee.io's analysis tools set that up, so the work you tick today is the work that raises the harvest."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the season for your crop and lot, every fertilizer, spray and field task dated, and lays it on the board.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the bags behind each fertilizer task, so the crew carries the right amount to the lot and no sack is wasted.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the lot from two kinds of satellites and shows stress and dry spots, so today's walk starts where the crop needs you."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, with the board for one season. These tools come with Libre + Anee at PHP 100 a month."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How the daily board helps your crops and your farm"
     },
     {
@@ -129,7 +152,7 @@
     {
       "type": "cta",
       "title": "Put today's work on one board",
-      "text": "Sign up free. The Libre plan includes the Activities board for one season, with photos and voice notes.",
+      "text": "Sign up free. Libre + Anee adds the Crop Protocol Analysis that writes the work, and the free Libre plan holds the board for one season, with photos and voice notes.",
       "label": "Start free",
       "url": "/signup"
     },

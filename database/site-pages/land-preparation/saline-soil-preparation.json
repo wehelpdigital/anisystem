@@ -94,9 +94,33 @@
       "text": "A surge leaves salt on the field. The first step is the same: flush with fresh water and drain. Test the soil before you replant. In Bicol, farmers struggling with consecutive typhoons and salty soils avoid planting when the water is salty. Do not seed or transplant into a field that still holds salt water."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Plan Saline Soil Preparation With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A salty field needs fresh water, drains and the right crop at the right time. On anee.io, the Land Prep Planner times the flushing and the What to Plant Analysis picks the crop."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Land Prep Planner](/features/land-preparation-planner)** reads the white crust or the salt you describe and puts the flushing and draining before the first plowing, so seed does not go into salty ground.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain radar and typhoons near the lot, so you leach with the rain and see a storm coming before it can push sea water in again.",
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** compares the crops that fit a salty field, your season and your market, so the land earns while the salt comes down.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the basal fertilizer each lot needs, potash included, for the yield you aim for."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply."
+    },
+    {
       "type": "cta",
       "title": "Plan around the tides and the weather",
-      "text": "Add the lot to anee.io and the [cropping calendar](/features/cropping-calendar) dates leaching, drainage and planting from your own day zero. The [weather forecast](/features/farm-weather-forecast) shows the week's rain for your lot, and Anee can help you plan the dates.",
+      "text": "The [Land Prep Planner](/features/land-preparation-planner) on anee.io dates leaching, drainage and planting back from your planting day, and [Satellite Weather](/features/satellite-weather) shows rain and typhoons near your lot. Anee, your smart farm technician, can help you plan the dates.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -133,6 +157,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me prepare a salty field?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the Land Prep Planner, which puts flushing and draining before the plowing. It also brings Satellite Weather, the What to Plant Analysis and NPK Plus."
+        },
         {
           "q": "How do I know my soil is saline?",
           "a": "Look for spotty growth, white salt crusts and leaves that turn yellowish or burned. A soil counts as saline above 4 dS/m, so a test confirms it."

@@ -177,11 +177,35 @@
       "text": "Wet season corn and low fields drown easily. A raised bed lifts the planting row above the water and puts a furrow beside it to carry the excess away. In a 2024 trial in Bangladesh, a raised bed 65 cm wide gave 13.1 tons per hectare, against 9.89 tons per hectare for the conventional method, and used 37.72 percent less irrigation water. It was one site with furrow irrigation, so treat it as a clue and not as a Philippine standard.\n\nWhatever bed you choose, keep a drainage furrow along the low side of the field, so water leaves in hours and not in days."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Plan Corn Land Preparation With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Corn needs loose, drained soil and a planting date that keeps its sensitive weeks out of a dry spell. On anee.io, the Land Prep Planner and the When to Plant Analysis plan both, and NPK Plus counts the first fertilizer."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Land Prep Planner](/features/land-preparation-planner)** dates clearing, plowing, harrowing and furrows for each lot, with drainage for the wet season, and never books your tractor or crew twice.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** finds the best weeks to plant from twenty years of your town's weather and the El Niño or La Niña outlook, so the crop's riskiest weeks miss the usual drought or typhoon.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the basal fertilizer for the furrow, and the lime when your soil test calls for it.",
+        "**Seed Count and Distance Calculator** on [how to plant](/how-to-plant) says how much seed to buy and how far apart to drop it along the furrows for a full stand."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Put land preparation on the calendar",
-      "text": "Land preparation days go on the cropping calendar, dated back from planting. Add your corn lot, set day zero and see plowing, harrowing, furrowing and the first fertilizer in one place.",
-      "label": "See the cropping calendar",
-      "url": "/features/cropping-calendar"
+      "text": "The Land Prep Planner dates plowing, harrowing and furrowing back from planting for your corn lot. Then the cropping calendar holds those days and the first fertilizer in one place.",
+      "label": "See the Land Prep Planner",
+      "url": "/features/land-preparation-planner"
     },
     {
       "type": "heading",
@@ -216,6 +240,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app plans corn land preparation and planting?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the Land Prep Planner and the When to Plant Analysis. It also brings NPK Plus for the basal dose and the Seed Count and Distance Calculator."
+        },
         {
           "q": "How deep should I plow for corn?",
           "a": "Plow 15 to 20 cm deep when the soil moisture is right. Deeper plowing is better for root development."

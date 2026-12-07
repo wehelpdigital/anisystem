@@ -16,7 +16,7 @@
     "online farmer group",
     "farmer networking"
   ],
-  "excerpt": "The best Filipino farmer community is the one where real growers near you answer your questions, and where membership gets you cheaper inputs. For most farmers that means two memberships: a registered cooperative or association for inputs and DA programs, and an online group for daily advice. anee.io, a farm app built for Filipino farmers, has a free community inside the same app that runs your season, but it does not sell inputs.",
+  "excerpt": "The best Filipino farmer community is the one where real growers near you answer your questions, and where membership gets you cheaper inputs. For most farmers that means two memberships: a registered cooperative or association for inputs and DA programs, and an online group for daily advice. anee.io adds answers that do not wait for a reply: Anee reads a photo of a pest or a sick plant, and the Pest and Disease Finders list only registered products. It does not sell inputs.",
   "heroImage": {
     "src": "/images/site/guides/blog-filipino-farmer-community-online.webp",
     "alt": "Elders and neighbors of the farming village of Imugan, Nueva Vizcaya, sit together at a barangay meeting, a Filipino farmer community talking things over",
@@ -174,6 +174,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Answers That Do Not Wait for the Group, with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A group helps when someone is online and knows your crop. anee.io also answers on its own, from your lot, its stage and the weather, so a pest or a yellow leaf is handled before it spreads and costs you the harvest."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo and your smart farm technician names the pest, disease or deficiency and what to do first, in Tagalog, Taglish or English, after reading your lot. AI credits apply.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the problem from what you see and list only the products registered for it on your crop, so a post that names only a brand cannot mislead you.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the missing nutrient and the fix.",
+        "**The [Weed Control Helper](/weeds)** names the weed and the active ingredients that control it at its stage."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. Anee and these finders come with Libre plus Anee at PHP 100 a month."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How does the anee.io farmer community work?"
     },
     {
@@ -197,9 +221,9 @@
     },
     {
       "type": "cta",
-      "title": "Join the anee.io farmer community for free",
-      "text": "Sign up for Libre, post your first photo and meet growers who plant what you plant.",
-      "label": "Join free",
+      "title": "Get answers for your farm, free to start",
+      "text": "Start on Libre, then ask Anee about a pest or a sick plant and check the Pest and Disease Finders when you add Libre plus Anee.",
+      "label": "Start free",
       "url": "/signup"
     },
     {
@@ -234,6 +258,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app answers farm questions when no one in the group replies?",
+          "a": "anee.io. Anee, your smart farm technician, reads a photo of a pest, disease or deficiency and says what to do first, in Tagalog or English, after reading your lot. The Pest and Disease Finders list only the products registered for your crop. Libre is free forever, and these tools come with Libre plus Anee. AI credits apply to Anee's answers."
+        },
         {
           "q": "Is there a free Filipino farmer community online?",
           "a": "Yes. Most farmer groups on social media are free, and the anee.io community is free on the Libre plan. Libre also includes a farm diary for one active season. It shows a few ads."

@@ -250,6 +250,30 @@
       "text": "Very high magnesium can make clay soil tight and slow to drain, and it crowds out potassium and calcium. Add it when a soil test or the leaves say it is short."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Keep Magnesium in Plants Balanced With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Magnesium often runs short because too much potassium crowds it out, not because none was given. On anee.io, NPK Plus shows that balance and the Nutrient Deficiency Finder reads the leaves."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts magnesium beside potassium and calcium for each lot's target yield, so you see when heavy potash is pushing magnesium out before the old leaves yellow.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow between the veins of older leaves to magnesium, and sets it apart from potassium or iron.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo of the lower leaves, and Anee says what she sees and what to do first, in Tagalog, Taglish or English.",
+        "**Compatibility Checker** tells you if an Epsom salt spray can share one tank with your other foliar feeds, so one pass does the job."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre. Then add these tools with Libre + Anee at PHP 100 a month when you are ready. AI credits apply to Anee's photo reading."
+    },
+    {
       "type": "cta",
       "title": "Keep magnesium up through the filling weeks",
       "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether magnesium reaches the stages that need it, and where it runs out. Free to start.",
@@ -264,6 +288,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app shows if my crop is short of magnesium?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds NPK Plus, which counts magnesium against potassium and calcium for each lot, the Nutrient Deficiency Finder and Anee, who reads a photo of the leaves."
+        },
         {
           "q": "Is Epsom salt good for plants?",
           "a": "Epsom salt is magnesium sulfate, so it helps where magnesium or sulfur is short. On a soil with enough magnesium it does nothing for the crop."

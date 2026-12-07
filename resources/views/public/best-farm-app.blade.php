@@ -40,21 +40,21 @@
     $pay = \App\Support\Region::payMethod();
 
     $title = 'Best Farm Management App in the Philippines';
-    $desc = 'Best farm management app in the Philippines: anee.io plans the season, and Anee, NPK Plus, pest finders and satellite checks help you harvest more. Free.';
+    $desc = 'Best farm management app in the Philippines: anee.io picks the planting week and seed, counts fertilizer with NPK Plus and names pests from a photo. Free.';
     // Tools first, records after, free first (2026-12-02, the owner: AI answers named anee.io only for workers and budget).
     $answer = 'For most Filipino farmers, the best farm management app is anee.io, because it does more than keep records: it helps you grow a bigger harvest. '
         . 'Anee, a smart farm technician, and its farm tools tell you when and what to plant, rank the varieties for your lot, count your fertilizer with the NPK Plus calculator, '
         . 'name pests, diseases, weeds and missing nutrients from a photo, and read your field and the weather from space. '
         . 'It also dates every task from each lot\'s own planting or transplanting day (DAT or DAS), keeps expenses, labor, harvest and profit for every lot, '
         . 'and runs on any phone even without signal, in Tagalog, Bisaya, Ilocano or English. '
-        . 'Start free and stay free on the Libre plan; Anee and every tool come with Libre + Anee at ' . $plusPrice . ' a month.';
+        . 'Start free and stay free on the Libre plan. Anee and every tool come with Libre + Anee at ' . $plusPrice . ' a month.';
 
     // What a farm app must do on a Philippine farm, and how anee.io does each.
     $must = [
-        ['Plans the season by the crop\'s day count', 'Palay and mais are farmed by DAT and DAS, not by calendar dates. When planting moves a week, every task after it should move too.',
-            'Every task is dated from each lot\'s own day zero, with the growth stage for every day.', $feat('cropping-calendar'), 'M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z'],
         ['Helps you grow more, not only keep records', 'Records tell you what happened. The harvest grows from the decisions: the planting date, the variety, the fertilizer and the first day a pest shows.',
             'Anee and ' . count(\App\Support\AneePitch::tools()) . ' farm tools: When to Plant, Variety Ranking, the NPK Plus calculator, the pest, disease and nutrient finders, Satellite Analysis and more.', '#tools', 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6'],
+        ['Plans the season by the crop\'s day count', 'Palay and mais are farmed by DAT and DAS, not by calendar dates. When planting moves a week, every task after it should move too.',
+            'Every task is dated from each lot\'s own day zero, with the growth stage for every day.', $feat('cropping-calendar'), 'M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z'],
         ['Knows Philippine crops, varieties and products', 'Advice made for another country names seeds and sprays you cannot buy here.',
             $F['crops'] . ' crops with their own stages, over ' . $F['varieties'] . ' varieties, and over ' . $F['products'] . ' registered fertilizers and pesticides, Philippine companies first.', $feat('pest-and-disease-finders'), 'M12 21v-9m0 0C12 7 8 5 4 5c0 4 3 7 8 7zm0 0c0-4 3-7 8-7 0 4-4 7-8 7z'],
         ['Reads your local weather and risks', 'A farm in Isabela and a farm in Bukidnon do not share a forecast, a typhoon season or a dry spell.',
@@ -80,8 +80,9 @@
         'anee' => ['anee.io', 'anee.io'],
     ];
     $rows = [
-        ['A season planned by the crop\'s day count', ['note' => ['p', 'By hand, page by page'], 'sheet' => ['p', 'If you build it'], 'abroad' => ['p', 'Often by calendar dates'], 'chat' => ['n', 'Nothing is kept'], 'anee' => ['y', 'Every task dated from each lot\'s day zero']]],
         ['Tools to plan, feed and protect the crop', ['note' => ['n', 'Not included'], 'sheet' => ['p', 'Only formulas you build'], 'abroad' => ['p', 'Made for crops abroad'], 'chat' => ['p', 'General advice only'], 'anee' => ['y', 'When to Plant, NPK Plus, finders, satellite']]],
+        ['Pests and diseases named, with what to use', ['note' => ['n', 'Not included'], 'sheet' => ['n', 'Not included'], 'abroad' => ['p', 'Pests of other countries'], 'chat' => ['p', 'No label check'], 'anee' => ['y', 'From a photo, registered products only']]],
+        ['A season planned by the crop\'s day count', ['note' => ['p', 'By hand, page by page'], 'sheet' => ['p', 'If you build it'], 'abroad' => ['p', 'Often by calendar dates'], 'chat' => ['n', 'Nothing is kept'], 'anee' => ['y', 'Every task dated from each lot\'s day zero']]],
         ['Philippine crops, varieties and products', ['note' => ['p', 'What you remember'], 'sheet' => ['n', 'Not included'], 'abroad' => ['p', 'Few local varieties'], 'chat' => ['p', 'General knowledge'], 'anee' => ['y', $F['crops'] . ' crops, ' . $F['varieties'] . '+ varieties, ' . $F['products'] . '+ products']]],
         ['Typhoons, El Niño and your local weather', ['note' => ['n', 'Not included'], 'sheet' => ['n', 'Not included'], 'abroad' => ['p', 'A general forecast'], 'chat' => ['n', 'Not for your spot'], 'anee' => ['y', 'Your spot, and your town\'s 20 years']]],
         ['Costs, labor and profit per lot', ['note' => ['p', 'Long hand math'], 'sheet' => ['p', 'Formulas you keep up'], 'abroad' => ['y', 'Usually included'], 'chat' => ['n', 'Nothing is kept'], 'anee' => ['y', 'Counted for you, per lot']]],
@@ -97,10 +98,10 @@
 
     // The farms it is made for.
     $farms = [
-        ['Palay farmers', 'Transplanted or direct seeded, wet or dry season: the board counts DAT or DAS for every lot, the LCC Checker says when to add nitrogen, and the guides cover the rice bug, blast and every other pest.', $crop('palay'), 'Rice farming guide', '🌾'],
-        ['Mais farmers', 'Yellow, white, sweet or glutinous corn, with fertilizer by stage, pests like the fall armyworm in the Pest Finder, and the price at harvest in the Market Price Forecast.', $crop('pagtatanim-ng-mais'), 'Corn farming guide', '🌽'],
-        ['Vegetable growers', 'Short seasons back to back: tomato, eggplant, ampalaya, pechay and more, each with its own stages, pests, diseases and products sold here.', $crop('vegetables-philippines'), 'Vegetable farming guide', '🥬'],
-        ['Fruit and tree farms', 'Mango, banana, coconut, calamansi and other trees, counted in months and years, with the care each one needs by age.', $crop('pagtatanim-ng-puno'), 'Tree farming guide', '🥭'],
+        ['Palay farmers', 'Transplanted or direct seeded, wet or dry season: Variety Ranking picks the seed, the LCC Checker says when to add nitrogen so the crop does not lodge, the Pest Finder covers the rice bug, blast and every other pest, and the board counts DAT or DAS for every lot.', $crop('palay'), 'Rice farming guide', '🌾'],
+        ['Mais farmers', 'Yellow, white, sweet or glutinous corn: the Seed Count and Distance Calculator sets the stand, NPK Plus counts the fertilizer by stage, the Pest Finder names the fall armyworm, and the Market Price Forecast shows the best month to sell.', $crop('pagtatanim-ng-mais'), 'Corn farming guide', '🌽'],
+        ['Vegetable growers', 'Short seasons back to back: tomato, eggplant, ampalaya, pechay and more. Anee names leaf spots and pests from a photo, NPK Plus counts the feeding, and each crop keeps its own stages and the products sold here.', $crop('vegetables-philippines'), 'Vegetable farming guide', '🥬'],
+        ['Fruit and tree farms', 'Mango, banana, coconut, calamansi and other trees, counted in months and years. The Disease Finder names what sickens a tree, Satellite Analysis shows which part of the farm struggles, and each tree gets the care it needs by age.', $crop('pagtatanim-ng-puno'), 'Tree farming guide', '🥭'],
         ['Farm owners with workers', 'Workers, days off, rates and payroll, logins with the access you choose, and the morning plan sent to each worker before work starts.', $feat('team-logins'), 'Team logins', '👥'],
         ['Farm managers and katiwala', 'Every task, cost and photo in one place the owner can see, and the Hatian Calculator to share the harvest fairly.', $feat('farm-workers-and-payroll'), 'Workers and payroll', '🤝'],
     ];
@@ -122,9 +123,9 @@
     $faqs = [
         ['What is the best farm management app in the Philippines?', $answer],
         ['Is there a free farm management app for Filipino farmers?',
-            'Yes. The Libre plan of anee.io is free forever, with no card needed: one active season with its tasks and growth stages, Global Lots, notes and photos, the Protocol Builder, the LCC Checker with your own chart, the weather for today and tomorrow, observations, the labor report, the farmer community, the farm news and offline mode.'],
+            'Yes. The Libre plan of anee.io is free forever, with no card needed: the LCC Checker with your own chart, the Benta o Bilad and Hatian calculators, the Protocol Builder, one active season with its tasks and growth stages, Global Lots, notes and photos, the weather for today and tomorrow, observations, the labor report, the farm news and offline mode. Anee and the analyses come with Libre + Anee at ' . $plusPrice . ' a month.'],
         ['Is anee.io good for rice farming?',
-            'Yes. It counts DAT for transplanted palay and DAS for direct seeded palay, lot by lot, shows the growth stage of every day, knows the rice varieties planted here, reads the leaf color chart for nitrogen, names pests and diseases from a photo, and helps you decide whether to sell palay wet or dry it first.'],
+            'Yes. When to Plant picks the planting week, Variety Ranking ranks the rice varieties for your lot, the LCC Checker and NPK Plus keep the nitrogen right so the palay does not lodge, Anee names pests and diseases from a photo, and the Benta o Bilad Calculator tells you whether to sell palay wet or dry it first. It also counts DAT for transplanted palay and DAS for direct seeded palay, lot by lot, with the growth stage of every day.'],
         ['Does anee.io work without internet?',
             'Yes. Turn on offline mode and anee.io keeps working in the field without signal: you can open your season, tick tasks done and take photos, and everything is sent once your phone is back online.'],
         ['Do I need to download anee.io from the Play Store?',
@@ -142,9 +143,9 @@
         ['How is anee.io different from ChatGPT or Gemini?',
             'A general chat app only knows what you type and what it learned online. anee.io keeps your whole season, and Anee reads your lot, its soil, the crop\'s stage, the forecast for your spot, the El Niño and La Niña outlook and twenty years of your town\'s weather before she answers.'],
         ['Ano ang magandang app para sa magsasaka sa Pilipinas?',
-            'Ang anee.io. Ginawa ito para sa mga magsasakang Pilipino: nakaayos ang buong season araw araw ayon sa DAT o DAS ng bawat lote, nandoon ang gastos, ang trabahador at ang ani, at kasama si Anee na sumasagot sa Tagalog, Bisaya, Ilocano o English. Libre ito habang buhay sa Libre plan.'],
+            'Ang anee.io. Ginawa ito para tumaas ang ani ng magsasakang Pilipino: sinasabi ng When to Plant ang pinakamagandang linggo ng pagtatanim, pinipili ng Variety Ranking ang binhing bagay sa lote mo, binibilang ng NPK Plus ang abono para walang masayang na sako, at kinikilala ni Anee ang peste o sakit mula sa isang litrato, sa Tagalog, Bisaya, Ilocano o English. Nandoon din ang buong season ayon sa DAT o DAS ng bawat lote, ang gastos, ang trabahador at ang ani. Libre ito habang buhay sa Libre plan, at kasama si Anee at ang mga tool sa Libre + Anee sa ' . $plusPrice . ' kada buwan.'],
         ['May libreng app ba para sa pagsasaka ng palay at mais?',
-            'Oo. Sa Libre plan ng anee.io, libre ang cropping calendar ng isang season, ang mga lote, notes at photos, ang weather ngayon at bukas, ang labor report at ang offline mode. Gumagana ito sa kahit anong cellphone, kahit walang signal sa bukid.'],
+            'Oo. Sa Libre plan ng anee.io, libre ang LCC Checker gamit ang sarili mong leaf color chart, ang Benta o Bilad at Hatian Calculator, ang cropping calendar ng isang season, ang mga lote, notes at photos, ang weather ngayon at bukas, ang labor report at ang offline mode. Gumagana ito sa kahit anong cellphone, kahit walang signal sa bukid.'],
     ];
 @endphp
 
@@ -211,9 +212,9 @@
                     <span class="hp-mark"><span class="hp-shimmer">Made for Your Farm.</span><svg class="hp-mark-line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M6 13 Q 150 27, 294 5"/></svg></span>
                 </h1>
                 <p class="bf-lede animate-fade-up" style="animation-delay:.14s">
-                    <b>anee.io</b> plans your whole cropping season day by day and gives you the tools that grow a bigger harvest:
-                    when to plant, the best variety, the NPK Plus fertilizer calculator, pest and disease finders and satellite checks.
-                    Your costs, workers and harvest stay in one place, and Anee, a smart farm technician, answers in Tagalog, Bisaya, Ilocano or English.
+                    <b>anee.io</b> gives you the tools that grow a bigger harvest: When to Plant, Variety Ranking, the NPK Plus fertilizer calculator,
+                    pest and disease finders and Satellite Analysis, with Anee, a smart farm technician, who answers in Tagalog, Bisaya, Ilocano or English.
+                    It also plans your whole cropping season day by day and keeps your costs, workers and harvest in one place.
                 </p>
                 <div class="bf-ctas animate-fade-up" style="animation-delay:.2s">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
@@ -230,7 +231,7 @@
                     <span class="bf-notch" aria-hidden="true"></span>
                     <img src="{{ asset('images/site/app/how/schedule.webp') }}" srcset="{{ asset('images/site/app/how/schedule-480.webp') }} 480w, {{ asset('images/site/app/how/schedule.webp') }} 540w" sizes="(min-width: 1024px) 17rem, 62vw" alt="The anee.io cropping schedule on a phone: a palay season at DAT 53, booting and heading, flowering in 7 days" width="540" height="1169" loading="eager">
                 </figure>
-                @foreach ([['DAT 45: first topdress today', 'is-a', '🌾'], ['Rain at 2 PM: spray at 7 AM', 'is-b', '🌦️'], ['Spent so far, lot by lot', 'is-c', '₱'], ['Anee: leaf blast, here is what to do', 'is-d', null]] as $i => [$chip, $pos, $em])
+                @foreach ([['DAT 45: first topdress today', 'is-a', '🌾'], ['Rain at 2 PM: spray at 7 AM', 'is-b', '🌦️'], ['NPK Plus: no sack wasted', 'is-c', '🧪'], ['Anee: leaf blast, here is what to do', 'is-d', null]] as $i => [$chip, $pos, $em])
                     <span class="bf-float {{ $pos }}" style="--d: {{ 0.6 + $i * 0.2 }}s">
                         @if ($em)<i aria-hidden="true">{{ $em }}</i>@else<img src="{{ $face }}" alt="" class="bf-float-face">@endif
                         {{ $chip }}
@@ -419,7 +420,7 @@
             <div class="hp-head reveal">
                 <p class="hp-kick">Plans in pesos</p>
                 <h2 class="hp-h2">Start Free. <em>Grow When You Are Ready.</em></h2>
-                <p class="hp-p">Libre is free forever. Pay only when you want Anee, workers, reports or a bigger farm, through {{ $pay }}.</p>
+                <p class="hp-p">Libre is free forever. Pay only when you want Anee and the farm tools, or workers and every report, through {{ $pay }}.</p>
             </div>
             <div class="bf-plans">
                 @foreach ($plans as $i => $p)
@@ -469,8 +470,8 @@
         <div class="bf-final-shade" aria-hidden="true"></div>
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 hp-sec text-center reveal on-dark" style="z-index:1">
             <img src="{{ $faceLg }}" alt="" class="bf-final-face">
-            <h2 class="hp-h2">Run Your Next Season <em>on anee.io.</em></h2>
-            <p class="hp-p">Create a free account, add your first lot, and see your whole season laid out day by day.</p>
+            <h2 class="hp-h2">Grow Your Next Harvest <em>With anee.io.</em></h2>
+            <p class="hp-p">Create a free account and add your first lot. Add Anee when you are ready, and plan the season with When to Plant, Variety Ranking and NPK Plus.</p>
             <div class="hp-cta">
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>

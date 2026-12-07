@@ -1013,7 +1013,7 @@
             [0, 'Plant, with basal fertilizer', 'Seeds in the furrow, complete fertilizer beside them.', 1],
             [3, 'Preemergence herbicide', 'On moist soil, before the weeds come up.', 0, '', 'Checks the forecast first'],
             [14, 'First side dress and off barring', 'Urea beside the row, soil pulled away from the plants.', 1],
-            [21, 'Scout for fall armyworm', 'Look into the whorl; spray only when needed.', 0, '', 'Checks the forecast first'],
+            [21, 'Scout for fall armyworm', 'Look into the whorl, and spray only when needed.', 0, '', 'Checks the forecast first'],
             [30, 'Second side dress and hilling up', 'Urea, then soil back against the stalks.', 1],
             [55, 'Tasseling and silking', 'Water now if the soil is dry.'],
             [100, 'Harvest window', 'When the husks are dry and the black layer shows.', 1],

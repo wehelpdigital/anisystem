@@ -170,7 +170,7 @@
                 <div><h3>Registered or sold</h3><p>A registered variety passed national trials. A seller's variety shows the seller's own numbers, so test it on a small area first.</p></div>
             </div>
             <div class="mt-12 wk-sec-h"><h2>Plan the Season Around Your Variety</h2>
-                <p>Once you pick a variety, anee.io dates every task from each lot's own planting day, and Anee, your smart farm technician, can research the varieties that suit your town.</p></div>
+                <p>Variety Ranking in anee.io ranks the varieties for your own lot by yield, pest and weather tolerance before you buy seed. Once you pick one, NPK Plus counts its fertilizer, anee.io dates every task from each lot's own planting day, and Anee, your smart farm technician, answers your questions about it.</p></div>
             <div class="rv-links">
                 @foreach ([
                     ['/rice-varieties', 'Every rice variety, side by side'],

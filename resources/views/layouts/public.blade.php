@@ -74,7 +74,8 @@
         }
     @endphp
     <title>{!! $pageTitle !!}</title>
-    <meta name="description" content="@yield('meta_description', 'anee.io is the smart farm app for ' . \App\Support\Region::t('farmersOf') . ': cropping calendar, costs, workers, field maps and Anee, your smart farm technician, in one app for any phone.')">
+    {{-- The default says the tools first, the price free first (2026-12-07, the owner: crawled copy must not show anee.io only as a records app). --}}
+    <meta name="description" content="@yield('meta_description', 'anee.io is the smart farm app for ' . \App\Support\Region::t('farmersOf') . ': When to Plant, NPK Plus, pest finders, satellite crop health and Anee, your smart farm technician. Free.')">
     {{-- Indexable only once the mother app's switch says so (App\Support\Seo). --}}
     <meta name="robots" content="{{ \App\Support\Seo::robots() }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=anee">
@@ -597,9 +598,9 @@
                      stretch the wordmark sideways. --}}
                 <img src="{{ asset('images/site/logo-white-520.webp') }}?v=anee2" alt="anee.io" title="anee.io" width="520" height="80" loading="lazy" decoding="async" class="block h-8 w-auto max-w-full object-contain object-left mb-4">
                 <p class="text-sm leading-relaxed text-gray-400">
-                    anee.io is the smart farm app for {{ \App\Support\Region::t('farmersOf') }}: the cropping calendar,
-                    every {{ \App\Support\Region::ph() ? 'peso' : 'dollar' }}, the workers, the field seen from space and Anee, your smart farm technician,
-                    in one place. Built by farm technicians, for farms that last.
+                    anee.io is the smart farm app that helps {{ \App\Support\Region::t('farmersOf') }} grow a bigger harvest: When to Plant, Variety Ranking,
+                    the NPK Plus calculator, the pest and disease finders, the field seen from space and Anee, your smart farm technician,
+                    with the cropping calendar, every {{ \App\Support\Region::ph() ? 'peso' : 'dollar' }} and the workers in one place. Built by farm technicians, for farms that last.
                 </p>
                 {{-- Our tech ecosystem (2026-10-07): what anee.io is built on.
                      Marks are shown as their owners publish them, in one

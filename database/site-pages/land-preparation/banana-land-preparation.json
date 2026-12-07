@@ -169,9 +169,33 @@
       ]
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Plan Banana Land Preparation With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A banana mat stays in one spot for years, so the land work has to be right the first time. anee.io's Land Prep Planner plans it around your crew, and the When to Plant Analysis times it to the rains."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Land Prep Planner](/features/land-preparation-planner)** dates the clearing, deep plowing and holing for each block, with holes filled ahead, so the suckers go in with the rains.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** reads twenty years of your town's weather and the El Niño or La Niña outlook to pick the planting weeks, so young plants root before the typhoon months.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the fertilizer for the planting holes and the first months, so the mat starts strong and no bag is wasted.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain radar and typhoons near the lot, so canal digging and planting are not caught by a storm."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Put every land preparation day on the calendar",
-      "text": "Add each lot to anee.io, set its planting date and the [cropping calendar](/features/cropping-calendar) dates the clearing, plowing, holing and canal digging back from planting. Hired hands and fertilizer go on the same board.",
+      "text": "The [Land Prep Planner](/features/land-preparation-planner) on anee.io dates the clearing, plowing and holing back from your planting date. The days go on your cropping calendar, with hired hands and fertilizer on the same board.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -183,6 +207,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Is there an app that plans banana land preparation?",
+          "a": "Yes, anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the Land Prep Planner, which dates the clearing, plowing and holing around your crew, the When to Plant Analysis and NPK Plus for the planting holes."
+        },
         {
           "q": "How big should the planting hole be for banana?",
           "a": "A hole 40 cm wide and 40 cm deep is common. A larger hole of 50 cm by 50 cm by 50 cm also works, with the topsoil kept separate. Ask your agriculturist if your soil is heavy or poor."

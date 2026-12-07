@@ -262,6 +262,30 @@
       "text": "Boron burns leaf edges and kills young plants at only a few times the right rate. Spread it evenly, never pile it, and follow the label to the gram."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Get Boron Right With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "To keep boron in plants between too little and too much, the app we built for Filipino farmers is anee.io. NPK Plus counts the dose, the Nutrient Deficiency Finder reads the signs and the Compatibility Checker clears the tank."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts boron with the other micronutrients each lot needs for its target yield, so you add the small amount the crop lacks and stop before the dose turns harmful.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces dying growing tips, hollow stems and flowers that drop without setting fruit to boron or to the nutrient really behind them.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo of the flowers, fruit or new leaves, and Anee says what she sees and what to do first, after reading your lot.",
+        "**Compatibility Checker** tells you if your borax or boric acid spray can share one tank with the other sprays planned for flowering, so one trip does both jobs."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply when Anee reads a photo."
+    },
+    {
       "type": "cta",
       "title": "Have boron in place before the flowers open",
       "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether boron reaches the stages that need it, and where it runs out. Free to start.",
@@ -276,6 +300,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me manage boron in the Philippines?",
+          "a": "anee.io. Libre is free forever, and Libre + Anee at PHP 100 a month adds NPK Plus to count the boron each lot needs, the Nutrient Deficiency Finder to read the signs, Anee to look at a photo and the Compatibility Checker for your flowering sprays."
+        },
         {
           "q": "When should I apply boron?",
           "a": "Before flowering, so it is there when the pollen grows. On fruit crops a light spray at the start of flowering is common."

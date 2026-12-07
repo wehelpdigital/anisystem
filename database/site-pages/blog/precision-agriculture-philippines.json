@@ -16,7 +16,7 @@
     "Rice Crop Manager",
     "NPK Plus Calculator"
   ],
-  "excerpt": "Precision agriculture means giving each field, or each part of a field, what it really needs, based on measurements instead of one rate for everything. Small farmers in the Philippines can use it now: a leaf color chart, the MOET App, a mapped field, free satellite pictures and good records are all precision tools, and none needs a drone. The farm app anee.io, built for Filipino farmers, brings several together, from mapping each lot to dating every task by that lot's own day count.",
+  "excerpt": "Precision agriculture means giving each field, or each part of a field, what it really needs, based on measurements instead of one rate for everything. Small farmers in the Philippines can use it now: a leaf color chart, the MOET App, a mapped field, free satellite pictures and good records are all precision tools, and none needs a drone. The farm app anee.io brings several together. NPK Plus counts the fertilizer for each lot, and Satellite Analysis spots weak areas.",
   "heroImage": {
     "src": "/images/site/guides/blog-precision-agriculture-philippines.webp",
     "alt": "An agricultural drone flies over a green rice field while its operator stands in the paddy, one face of precision agriculture",
@@ -162,11 +162,12 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io fit precision agriculture?"
+      "text": "How does anee.io fit precision agriculture?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io covers the measuring, the timing and the record. [Farm maps](/features/farm-maps) give the area and the length of each side of a field you trace over a satellite view. Each lot keeps its own day zero, so the [Protocol Builder](/features/protocol-builder) and the cropping calendar date every fertilizer task for that lot.\n\nThe [NPK Plus Calculator](/features/npk-plus-calculator) adds up every nutrient in the fertilizers you plan to use. It checks the total against what your crop needs and shows the yield it can feed. Satellite Analysis reads Sentinel pictures of a field you draw, and Anee, the smart farm technician, points to the weak spots. At the end, the reports show what each season cost and earned, and Compare Reports puts two seasons side by side.\n\nBe clear about the limits, though. The app has no drone or field sensor of its own, so it works from your records, your maps and satellite pictures. Anee's analyses need internet and use credits."
+      "text": "anee.io covers the measuring first, then the timing and the record. The [NPK Plus Calculator](/features/npk-plus-calculator) adds up every nutrient in the fertilizers you plan to use. It checks the total against what your crop needs for its target yield, so you spend fertilizer where it pays. The [LCC Checker](/features/lcc-checker) turns the leaf color chart into a nitrogen call for your palay. With Anee, it even reads a photo of the leaves. [Satellite Analysis](/features/satellite-analysis) reads Sentinel pictures of a field you draw, even through clouds. Then Anee, the smart farm technician, points to the stressed and dry spots.\n\nNext, [Farm maps](/features/farm-maps) give the area and the length of each side of a field you trace over a satellite view. Each lot keeps its own day zero, so the [Protocol Builder](/features/protocol-builder) and the cropping calendar date every fertilizer task for that lot. At the end, the reports show what each season cost and earned, and Compare Reports puts two seasons side by side.\n\nBe clear about the limits, though. The app has no drone or field sensor of its own, so it works from your records, your maps and satellite pictures. Anee's analyses need internet and use credits."
     },
     {
       "type": "image",

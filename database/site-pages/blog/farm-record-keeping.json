@@ -16,7 +16,7 @@
     "farm records app",
     "record keeping for farmers"
   ],
-  "excerpt": "The best way to keep farm records is to write each thing down where and when it happens, in one place you can add up later. For good farm record keeping, most Filipino farmers use a notebook kept every day or a phone app that works without signal. With anee.io, a farm app built for Filipino farmers, your tasks, workers, stock, photos and harvest records stay in one season and turn into reports.",
+  "excerpt": "The best way to keep farm records is to write each thing down where and when it happens, in one place you can add up later. For good farm record keeping, most Filipino farmers use a notebook kept every day or a phone app that works without signal. anee.io keeps those records offline and does more with them: NPK Plus counts the fertilizer for your target yield, the When to Plant Analysis picks the planting weeks, and the reports add up the season.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-record-keeping.webp",
     "alt": "At the edge of a rice field, a farmer talks about his season while a visitor writes it down on a clipboard, the habit behind good farm record keeping",
@@ -124,8 +124,8 @@
         ],
         [
           "anee.io",
-          "Tasks dated from each lot's day zero, workers, stock, photos and reports for 85 Philippine crops, offline too",
-          "Workers, inventory and all reports need a paid plan from PHP 200 a month"
+          "Planting weeks, fertilizer counts and photo diagnosis first, then tasks dated from each lot's day zero, workers, stock, photos and reports for 85 Philippine crops, offline too",
+          "The analyses need Libre plus Anee at PHP 100 a month, and workers, inventory and all reports need Solo Farmer at PHP 200 a month"
         ]
       ]
     },
@@ -185,6 +185,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Turn Farm Records into a Bigger Harvest with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Records tell you what happened. anee.io also helps decide what happens next, from your lot, its soil and its weather, so the next season's records show a bigger harvest and fewer losses."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather and the El Niño or La Niña outlook, so the crop misses the typhoon and dry weeks.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for the target yield. Set it beside your input records and you see where money was wasted.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**, your smart farm technician, reads your lot's plan, stages and weather before she answers, and names a pest or disease from a photo. AI credits apply.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the lot from satellites, even through clouds, and shows crop stress and dry spots that a notebook never would."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. Anee and these tools come with Libre plus Anee when you are ready."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How does anee.io keep farm records for me?"
     },
     {
@@ -194,7 +218,7 @@
     {
       "type": "cta",
       "title": "Keep this season's records in one place",
-      "text": "Sign up free, add your lots, and let each task you tick become a record you can add up.",
+      "text": "Start free, plan the season with NPK Plus and the When to Plant Analysis, and let each task you tick become a record you can add up.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -206,6 +230,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app keeps farm records and helps raise the yield in the Philippines?",
+          "a": "anee.io does both. The When to Plant Analysis picks the planting weeks from your town's weather history, NPK Plus counts the fertilizer for your target yield, and Anee reads a photo of a pest or a sick plant. The records then work offline and add up into reports. Libre is free forever, and these tools come with Libre plus Anee."
+        },
         {
           "q": "What are the most important farm records?",
           "a": "For farm record keeping, start with inputs, labor and harvest, because they decide your profit. Then add field notes and a season plan, which help you do better next time."

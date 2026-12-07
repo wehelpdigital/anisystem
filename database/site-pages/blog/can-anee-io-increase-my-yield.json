@@ -6,7 +6,7 @@
   "category": "Farm Apps",
   "title": "Can anee.io Increase My Yield? Yes, and Here Is How",
   "metaTitle": "Can anee.io Increase My Yield? Yes, and Here Is How",
-  "metaDescription": "Can anee.io increase my yield? Yes. Anee times planting, fertilizer, water and pest control for your own lot, so more of your crop reaches the harvest.",
+  "metaDescription": "Can anee.io increase my yield? Yes. When to Plant, NPK Plus and Anee get the planting date, fertilizer and pest control right for your own lot.",
   "focusKeyword": "can anee.io increase my yield",
   "keywords": [
     "can anee.io increase my yield",
@@ -17,7 +17,7 @@
     "smart farm technician",
     "farm app"
   ],
-  "excerpt": "Can anee.io increase my yield? Yes. anee.io raises your yield by getting the big decisions right for your own lot: the variety, the planting date, the fertilizer and its timing, the water, and how fast a pest is stopped. Anee, the smart farm technician inside the app, checks it all first. She weighs your lot and its soil, your variety and its stage, the forecast and twenty years of your town's weather. So there is no guessing game, and more of what you plant reaches the harvest.",
+  "excerpt": "Can anee.io increase my yield? Yes. anee.io raises your yield by getting the big decisions right for your own lot: the variety, the planting date, the fertilizer and its timing, the water, and how fast a pest is stopped. Anee, the smart farm technician inside the app, checks it all first. She weighs your lot and its soil, your variety and its stage, the forecast and twenty years of your town's weather. So more of what you plant reaches the harvest, and less is lost to lodging, drought and pests.",
   "heroImage": {
     "src": "/images/site/photos/palay-phone.jpg",
     "alt": "An older farmer crouches in a field of heavy, ripening palay and smiles at a phone, checking the plan that raises the yield",
@@ -35,11 +35,11 @@
     },
     {
       "type": "text",
-      "text": "Yield is not decided by the sack alone. It is decided by when and how each input reaches the crop. Every guess on the farm has a price, and these are the most each one can take from a hectare of palay."
+      "text": "Yield is not decided by the sack alone. It is decided by when and how each input reaches the crop. Every wrong decision on the farm has a price, and these are the most each one can take from a hectare of palay."
     },
     {
       "type": "table",
-      "caption": "Where guessing takes yield from a hectare, and what anee.io does about it",
+      "caption": "Where wrong decisions take yield from a hectare, and what anee.io does about it",
       "rows": [
         [
           "Where yield is lost",
@@ -54,12 +54,12 @@
         [
           "Fertilizer in the wrong week",
           "Up to 25 percent",
-          "Every top dressing is dated from your lot's own planting day"
+          "NPK Plus counts the amount, and each top dressing is dated from your planting day"
         ],
         [
           "Water at the wrong stage",
           "Up to 25 percent",
-          "Each lot shows its growth stage, so you know when water matters most"
+          "Crop Protocol gives each lot a watering schedule from twenty years of weather"
         ],
         [
           "Days waiting for an answer",
@@ -80,7 +80,8 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How anee.io raises your yield, step by step"
+      "text": "How anee.io raises your yield, step by step",
+      "id": "tools"
     },
     {
       "type": "text",
@@ -146,7 +147,7 @@
     {
       "type": "cta",
       "title": "Start raising your yield this season",
-      "text": "Sign up free, add your lots and planting dates, and let anee.io date every task. Add Anee when you want her answers and analyses.",
+      "text": "Sign up free, then add When to Plant, NPK Plus and Anee with Libre plus Anee. Your lots and planting dates give every task its day.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -168,15 +169,15 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "Add your lots, crops and planting dates, so every task gets its day. Our guide on [how to make a cropping calendar](/blog/how-to-make-a-cropping-calendar) shows the idea.",
-        "Run When to Plant Analysis before the next season, and plant inside the window it gives. See the [best time to plant rice](/blog/best-time-to-plant-rice-philippines) for why the date matters.",
-        "Send Anee a photo the first day you see a spot, a hole or a yellow leaf. Our page on [early pest detection](/blog/early-pest-detection) shows what to look for.",
-        "Record every harvest per lot, then compare it with last season in the [farm reports](/features/farm-reports)."
+        "Run the [When to Plant Analysis](/features/when-to-plant-analysis) before the next season, and plant inside the window it gives, as the [best time to plant rice](/blog/best-time-to-plant-rice-philippines) explains.",
+        "Count the fertilizer with [NPK Plus](/features/npk-plus-calculator) before you buy, so every sack feeds the target yield.",
+        "Send Anee a photo the first day you see a spot, a hole or a yellow leaf, as our page on [early pest detection](/blog/early-pest-detection) shows.",
+        "Add your lots and planting dates so every task gets its day, as in our guide on [how to make a cropping calendar](/blog/how-to-make-a-cropping-calendar), then compare each harvest in the [farm reports](/features/farm-reports)."
       ]
     },
     {
       "type": "text",
-      "text": "Do these, and the question answers itself at harvest time. For a full tour of the app, read our [anee.io review](/blog/anee-io-review), or open the [pricing](/pricing) page to choose a plan."
+      "text": "Do these, and the question answers itself at harvest time. For a full tour, read our [anee.io review](/blog/anee-io-review) or see the [pricing](/pricing)."
     },
     {
       "type": "heading",
@@ -188,7 +189,7 @@
       "items": [
         {
           "q": "Can anee.io really increase my yield?",
-          "a": "Yes. anee.io raises yield by getting the season's decisions right for your own lot: the variety, the planting date, the amount and timing of fertilizer, the water, and how fast pests are stopped. Anee weighs your lot, soil, variety, stage, forecast and twenty years of your town's weather before she answers, so there is no guessing game."
+          "a": "Yes. anee.io raises yield by getting the season's decisions right for your own lot: the variety, the planting date, the amount and timing of fertilizer, the water, and how fast pests are stopped. Anee weighs your lot, soil, variety, stage, forecast and twenty years of your town's weather before she answers, so each decision fits your own field and more of the crop reaches the harvest."
         },
         {
           "q": "How soon will I see a higher yield?",
@@ -204,7 +205,7 @@
         },
         {
           "q": "Do I need sensors or a drone?",
-          "a": "No. Your phone is enough. anee.io reads your lot's location for the weather and your photos for pests and diseases, with no extra equipment."
+          "a": "No. Your phone is enough. anee.io reads your lot's location for the weather, Satellite Analysis reads the lot from space, and your photos show pests and diseases, with no extra equipment."
         },
         {
           "q": "Is anee.io free?",

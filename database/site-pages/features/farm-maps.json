@@ -6,7 +6,7 @@
   "category": "Planning",
   "title": "Farm Map: Draw, Measure and Pin Your Fields Over a Satellite View",
   "metaTitle": "Farm Map App: Draw and Measure Your Fields",
-  "metaDescription": "Draw your farm map over satellite imagery, measure each field's area and length, drop pins and attach maps to lots and notes, from Libre + Anee up.",
+  "metaDescription": "Draw your farm map over satellite imagery and measure each field. NPK Plus counts its bags and Satellite Analysis reads its health. From Libre + Anee.",
   "focusKeyword": "farm map",
   "keywords": [
     "farm map",
@@ -16,7 +16,7 @@
     "map pins",
     "fertilizer calculation"
   ],
-  "excerpt": "A farm map in anee.io starts from a satellite view of your land. Trace each field, and the app tells you its area and the length of its sides. Drop pins on the pump or the drying area, save the map as your own, and use it in any season, on any lot.",
+  "excerpt": "A farm map in anee.io starts from a satellite view of your land. Trace each field, and the app tells you its area and the length of its sides. Drop pins on the pump or the drying area, save the map as your own, and use it in any season, on any lot. The area you trace feeds NPK Plus, and Satellite Analysis reads the health of the lot you pinned.",
   "heroImage": {
     "src": "/images/site/guides/features-farm-maps.webp",
     "alt": "Farm plots of many shapes seen from the air, the kind of land you trace on a farm map",
@@ -79,10 +79,28 @@
       "text": "Pinned lots feed the rest of the app. The weather for each lot follows its location, so a farm with lots in two barangays gets two forecasts on [growth stages and weather](/features/growth-stages-and-weather).\n\nSaved maps and drawings from the Draw pad also show up in the gallery, and each links back to the note it belongs to. Open one from a note and closing it brings you back to that note. See [notes, photos and voice](/features/notes-photos-and-voice) for how the gallery works."
     },
     {
-      "type": "callout",
-      "tone": "tip",
-      "title": "Measure before you buy",
-      "text": "Trace the lot before you order fertilizer. A lot smaller than you thought means fewer bags, and our guide to [fertilizer calculation](/blog/fertilizer-calculation) shows how to turn the area into bags."
+      "type": "heading",
+      "level": 2,
+      "text": "From the Farm Map to Anee's Analyses",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A traced field is the start, not the end. The same lot, with its true size and place, is what anee.io's analysis tools read, so the inputs fit the ground and the warnings fit the spot."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** turns the area you traced into the bags each lot needs for its target yield. A lot smaller than you thought means fewer bags, and our guide to [fertilizer calculation](/blog/fertilizer-calculation) shows the arithmetic.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the lot from two kinds of satellites, even through clouds, and shows crop health, stress and dry spots without a drone.",
+        "**[Satellite Weather](/features/satellite-weather)** puts rain radar, clouds and typhoons around the lot, so you see a storm coming toward your own field.",
+        "**Seed Count and Distance Calculator** on [how to plant](/how-to-plant) takes the area and says how much seed to buy and how far apart to plant for a full stand."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. Maps and these tools come with Libre + Anee at PHP 100 a month."
     },
     {
       "type": "table",

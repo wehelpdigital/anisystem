@@ -112,6 +112,29 @@
       "text": "Soils on certain rocks and land near mines can hold enough nickel to stunt crops. Never add nickel unless a soil or leaf test shows a shortage."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Find What Your Crop Really Lacks With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Nickel in plants is almost never the reason a crop stays small. So the money goes further on the nutrients that are. On anee.io, NPK Plus and the Nutrient Deficiency Finder find those first."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the macro and micro nutrients each lot needs for its target yield, so you fix the ones that cap the harvest before paying for a trace product.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces pale or burnt leaf tips to the nutrient behind them, which on most farms is nitrogen, potassium or zinc and not nickel.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo of the leaves, and Anee says what she sees and what to check first, after reading your lot and its fertilizer."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply when Anee reads a photo."
+    },
+    {
       "type": "cta",
       "title": "Know which nutrients your field really needs",
       "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, which nutrients reach the stages that need them, and where they run out. Free to start.",
@@ -126,6 +149,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app tells me which nutrients my crop really needs?",
+          "a": "anee.io. Libre is free forever, and Libre + Anee at PHP 100 a month adds NPK Plus, which counts the nutrients each lot needs for its target yield, the Nutrient Deficiency Finder and Anee, who reads a photo of the leaves."
+        },
         {
           "q": "Is nickel a plant nutrient?",
           "a": "Yes. It is the newest essential micronutrient, needed in traces for the enzyme that breaks down urea."

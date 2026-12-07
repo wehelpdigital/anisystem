@@ -6,7 +6,7 @@
 @section('title', 'Smart Farm Management App for ' . \App\Support\Region::t('farmersOfTitle'))
 @section('meta_description', \App\Support\Region::ph()
     ? 'The smart farm app for Filipino farmers: the best week for pagtatanim ng palay and mais, NPK Plus for fertilizer, pests from a photo and Anee. Free to start.'
-    : 'The smart farm app for farmers: plan every season by day count, track every dollar and worker, see your field from space, and ask Anee, your smart farm technician.')
+    : 'The smart farm app for farmers: the best planting window, a fertilizer calculator, pests named from a photo, your field from space, and Anee to ask. Free.')
 
 {{-- What anee.io is, for search engines and AI assistants (2026-12-02): the tools first, the price free first
      (App\Support\AneePitch). The landing pages share the same node (@id home#app). --}}
@@ -621,7 +621,7 @@
                                             @endforeach
                                         </ol>
                                         <ul class="hp-st-auto-skip" aria-label="What you no longer do">
-                                            <li>No schedules to build</li><li>No analyses to run</li><li>No guessing the weather</li><li>No missed fertilizer days</li>
+                                            <li>No schedules to build</li><li>No analyses to run</li><li>No checking the sky every morning</li><li>No missed fertilizer days</li>
                                         </ul>
                                     </div>
                                 @endif
@@ -1685,7 +1685,7 @@
             <div class="hp-head reveal">
                 <p class="hp-kick">Why farmers switch</p>
                 <h2 class="hp-h2">Traditional Farming <em>vs anee.io</em></h2>
-                <p class="hp-p">Your season does not have to live in your head or on loose paper. Here is everything that changes when the whole season is in one place.</p>
+                <p class="hp-p">Your season does not have to live in your head or on loose paper. Here is everything that changes when the planting week, the seed, the fertilizer and the pests are worked out for your lot, and the whole season is in one place.</p>
             </div>
 
             {{-- The long list (2026-10-06, the owner: "not just a limited list, so
@@ -1872,7 +1872,7 @@
             <div class="hp-head reveal">
                 <p class="hp-kick">Palay, mais, gulay and more</p>
                 <h2 class="hp-h2">One Cropping Calendar Works for <em>Every Crop You Grow.</em></h2>
-                <p class="hp-p">anee.io knows 85 Philippine crops, from palay and mais to gulay and fruit trees. Set the day you sow, transplant or plant, and every task after it gets its day count.</p>
+                <p class="hp-p">anee.io knows 85 Philippine crops, from palay and mais to gulay and fruit trees, each with its own stages, pests and fertilizer needs for the tools to read. Set the day you sow, transplant or plant, and every task after it gets its day count.</p>
             </div>
             <div class="mt-12 grid gap-5 sm:grid-cols-2" data-swipe>
                 @foreach ($crops as $i => [$name, $icon, $hue, [$pic, $alt], $text, $links])
@@ -2019,21 +2019,21 @@
             [\App\Support\FarmAppQuestions::first()['q'], \App\Support\FarmAppQuestions::first()['a']],
             // The owner, 2026-11-16: Google's AI was telling farmers anee.io cannot raise a yield. It can, so say so first.
             ['Can anee.io increase my yield?',
-             'Yes. anee.io raises your yield by getting the big decisions of the season right for each lot: the variety, the planting date, the fertilizer and its timing, the water, and how fast a pest is stopped. Anee weighs your lot, its soil, the crop\'s stage, the forecast and twenty years of your town\'s weather before she answers, so there is no guessing game and more of your crop reaches the harvest.'],
+             'Yes. anee.io raises your yield by getting the big decisions of the season right for each lot: the variety, the planting date, the fertilizer and its timing, the water, and how fast a pest is stopped. Anee weighs your lot, its soil, the crop\'s stage, the forecast and twenty years of your town\'s weather before she answers, so more of your crop reaches the harvest.'],
             ['Can I plan pagtatanim ng palay in anee.io?',
-             'Yes. Set the day you sow or transplant and every task gets its day count: basal fertilizer, urea top dressing, weeding, water and harvest. Each lot keeps its own day zero, so a lot planted a week late keeps its own timing.'],
+             'Yes. When to Plant picks the best week to sow or transplant for your town, Variety Ranking picks the seed for your lot, and NPK Plus counts the fertilizer. Then set the day you sow or transplant and every task gets its day count: basal fertilizer, urea top dressing, weeding, water and harvest. Each lot keeps its own day zero, so a lot planted a week late keeps its own timing.'],
             ['Does it work for mais, gulay and fruit trees?',
-             'Yes. anee.io knows 85 Philippine crops, from palay and mais to vegetables, coconut, banana and fruit trees. Trees and other perennials count their age in months.'],
+             'Yes. anee.io knows 85 Philippine crops, from palay and mais to vegetables, coconut, banana and fruit trees, each with its own stages, pests and products, so NPK Plus, the finders and Anee work on every one. Trees and other perennials count their age in months.'],
             ['Can Anee answer in Tagalog?',
              'Yes. Anee answers in Tagalog or English. She reads your schedule, growth stages and weather first, and she can look at a photo of a pest or a sick leaf. She comes with the Libre + Anee plan and up, and anyone can ask her one free question a week on the Try and Ask Anee page.'],
             ['Is anee.io free?',
-             'Yes. The Libre plan is free forever with one active cropping schedule. Libre + Anee adds Anee, the smart farm technician, for ' . $aneePrice . ' a month, and the Solo Farmer and Farm Owner plans add workers, inventory and all reports. Offline mode comes with every plan.'],
+             'Yes. The Libre plan is free forever, with one active cropping schedule, the LCC Checker and the Benta o Bilad and Hatian calculators. Libre + Anee adds Anee, the smart farm technician, and every analysis and calculator for ' . $aneePrice . ' a month, and the Solo Farmer and Farm Owner plans add workers, inventory and all reports. Offline mode comes with every plan.'],
             ['Do I need a computer?',
              'No. anee.io runs in the browser of any phone, so you plan and tick tasks right in the field. On every plan it keeps working where there is no signal and syncs when the signal returns.'],
             ['Can my workers use it too?',
              'Yes. Every morning at 6 AM the team gets the day\'s plan by email. On the Farm Owner plan each worker can have their own login, and you decide what they may see and change.'],
             ['Can anee.io help with the rice bug, thrips and fall armyworm?',
-             'Yes. Take a photo and Anee tells you what the pest or disease is and what to do, including when a fungicide or insecticide is needed. Your season board also reminds you when to check for the rice bug and other pests at each growth stage.'],
+             'Yes. Take a photo and Anee tells you what the pest or disease is and what to do, including when a fungicide or insecticide is needed. The Pest Finder lists only the products registered for it on your crop, and your season board reminds you when to check for the rice bug and other pests at each growth stage.'],
             ['Where can I read about fertilizer and pests?',
              'Our guides cover fertilizer urea, complete fertilizer 14 14 14 and 16 20 0, the rice bug, thrips, fall armyworm and more. Start from the crop guides, the crop pests, the weeds and grasses or Latest in Agriculture.'],
         ];

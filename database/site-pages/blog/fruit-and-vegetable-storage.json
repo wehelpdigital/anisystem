@@ -15,7 +15,7 @@
     "keeping vegetables fresh",
     "evaporative cooler"
   ],
-  "excerpt": "Good fruit and vegetable storage starts in the field: harvest in the cool of the morning, get the produce into shade within the hour, pack it in crates with air around it, and keep ripening fruit away from leafy greens. Without a cold room, these simple steps decide whether a harvest reaches the buyer fresh or ends up as feed.",
+  "excerpt": "Good fruit and vegetable storage starts in the field: harvest in the cool of the morning, get the produce into shade within the hour, pack it in crates with air around it, and keep ripening fruit away from leafy greens. Without a cold room, these simple steps decide whether a harvest reaches the buyer fresh or ends up as feed. anee.io helps too: Anee reads a photo of spoiled produce, and Satellite Weather warns of rain before you pick.",
   "heroImage": {
     "src": "/images/site/guides/blog-fruit-and-vegetable-storage.webp",
     "alt": "Wooden crates of potatoes, carrots and other vegetables on store shelves, one simple way of fruit and vegetable storage",
@@ -136,11 +136,26 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Track storage losses with anee.io"
+      "text": "Cut Storage Losses with anee.io",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "You can only cut losses you can see. In anee.io, the [harvest records](/features/harvest-records) in Observations keep each lot's yield, buyer and price. They also keep how you stored the harvest, what you lost and the share the buyer rejected, and why. After two or three harvests, the records show whether the loss happens in the field, in storage or on the road.\n\nThe [cropping calendar](/features/cropping-calendar) dates the harvest from each lot's own planting day, so you can line up crates, buyers and transport before the day comes. The forecast beside the plan helps you avoid picking in the rain. If spots or mold show up on stored fruit, send Anee, the smart farm technician, a photo. She reads it with the crop and the weather and answers in Tagalog or English. Anee comes with Libre plus Anee at PHP 100 a month, and her answers use credits."
+      "text": "Much of what rots in storage was decided in the field and on harvest day. anee.io helps on both, so more of the harvest reaches the buyer and earns its price."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo of spots or mold on stored fruit, and your smart farm technician names the rot or pest and what to do first, in Tagalog or English, after reading the crop and the weather. AI credits apply.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name a field disease from what you see and list only the products registered for it on your crop. Many storage rots, like [anthracnose](/diseases/anthracnose) on mango, start on the tree.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain radar and typhoons near the lot, so you pick before the storm and never pack wet produce.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the planting weeks from twenty years of your town's weather, so the harvest does not land in the wettest weeks, when produce rots fastest."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Then the records show where the rest is lost. The [harvest records](/features/harvest-records) in Observations keep each lot's yield, buyer and price, how you stored the harvest, what you lost and the share the buyer rejected, and why. After two or three harvests, they show whether the loss happens in the field, in storage or on the road. The [cropping calendar](/features/cropping-calendar) dates the harvest from each lot's own planting day, so crates, buyers and transport are ready before the day comes.\n\nLibre is free forever. Anee and these tools come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "callout",
@@ -151,7 +166,7 @@
     {
       "type": "cta",
       "title": "See where your harvest is lost",
-      "text": "Sign up free, record each harvest with its buyer, price and losses, and plan the next pick around the weather.",
+      "text": "Start free, pick before the rain with Satellite Weather, ask Anee about spots on stored fruit, and record each harvest with its buyer, price and losses.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -163,6 +178,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Can anee.io help me cut postharvest losses?",
+          "a": "Yes. Anee reads a photo of spoiled produce and says what to do first, the Pest and Disease Finders catch field diseases that turn into storage rots, and Satellite Weather warns of rain before you pick. The harvest records then show where the loss happens. Libre is free forever, and these tools come with Libre plus Anee at PHP 100 a month."
+        },
         {
           "q": "How do you store vegetables without a refrigerator?",
           "a": "Harvest in the cool morning, put the produce in shade right away, pack it in ventilated crates and keep it in an airy, shaded room off the floor. For leafy greens, a clay pot cooler or damp sacks nearby keep the air moist."
@@ -178,10 +197,6 @@
         {
           "q": "How do I keep leafy vegetables fresh longer?",
           "a": "Pick them at dawn, keep them shaded and moist but not dripping, and store them away from ripening fruit. In a cold room near 0 to 5 degrees, they keep for about two to three weeks."
-        },
-        {
-          "q": "Can anee.io help me cut postharvest losses?",
-          "a": "Yes. Its harvest records keep each lot's yield, storage, losses and rejects, so you see where the loss happens. You can also send Anee a photo of spoiled produce for a reading, with Libre plus Anee at PHP 100 a month."
         }
       ]
     },

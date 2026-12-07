@@ -191,10 +191,10 @@
     },
     {
       "type": "cta",
-      "title": "Write your balanced plan once, reuse it every season",
-      "text": "Build the organic and inorganic doses into a protocol, then turn it into a dated cropping calendar when you plant.",
-      "label": "See the Protocol Builder",
-      "url": "/features/protocol-builder"
+      "title": "Check your balanced plan before you buy",
+      "text": "Add the organic and inorganic fertilizers to NPK Plus and see if they meet your palay's need for its target yield. Then build the doses into a protocol and a dated cropping calendar when you plant.",
+      "label": "See NPK Plus",
+      "url": "/features/npk-plus-calculator"
     },
     {
       "type": "heading",

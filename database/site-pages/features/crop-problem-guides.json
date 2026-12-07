@@ -121,11 +121,26 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "From the guide to your board"
+      "text": "From the Guide to the Right Fix",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "The guides tell you what to watch for, and anee.io helps you watch at the right time. [Growth stages and weather](/features/growth-stages-and-weather) lists what to look for at each lot's stage. [Anee's tip of the day](/features/farm-tip-of-the-day) may name the pest of the week, like the rice black bug at tillering. Put each scouting walk or spray on [today on the board](/features/daily-farm-tasks) so it gets a date and a tick.\n\nHalfway through the season, [Analyze So Far](/features/analyze-so-far) weighs the risks ahead for each lot. When one of those risks is a pest or a disease, the matching guide is one tap away."
+      "text": "The guides tell you what to watch for. anee.io's field helpers go one step further and name the problem on your own crop. So you spray once, with the right product, before the loss spreads."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Pest Finder and Disease Finder](/features/pest-and-disease-finders)** name the problem from what you see and list only the products registered for it on your crop.",
+        "**[Weed Control Helper](/weeds)** names the weed and the active ingredients that control it at its stage.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the missing nutrient, so a hungry crop is not sprayed for a disease it does not have.",
+        "**[Coverage Planner](/features/residual-effect-calendar)** shows how many days each spray keeps working, so no stage is left unprotected."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Then anee.io helps you watch at the right time. [Growth stages and weather](/features/growth-stages-and-weather) lists what to look for at each lot's stage. [Anee's tip of the day](/features/farm-tip-of-the-day) may name the pest of the week, like the rice black bug at tillering. Put each scouting walk or spray on [today on the board](/features/daily-farm-tasks) so it gets a date and a tick.\n\nHalfway through the season, [Analyze So Far](/features/analyze-so-far) weighs the risks ahead for each lot. When one of those risks is a pest or a disease, the matching guide is one tap away.\n\nThe guides are free to read in full once you register, and Libre is free forever. The field helpers come with Libre + Anee at PHP 100 a month."
     },
     {
       "type": "callout",

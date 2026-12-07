@@ -16,7 +16,7 @@
     "morning plan email",
     "worker login"
   ],
-  "excerpt": "The simplest way to share the farm plan with workers is to send each day's tasks to their phones the evening before. Use a form they can open without an account. With anee.io, a farm app built for Filipino farmers, you can share a public link to the plan, a day or a task. Your team also gets the day's plan by email at 6 AM, and the people who need more can have their own login.",
+  "excerpt": "The simplest way to share the farm plan with workers is to send each day's tasks to their phones the evening before. Use a form they can open without an account. With anee.io, a farm app built for Filipino farmers, the Crop Protocol Analysis writes the season for your lot, and you share a public link to the plan, a day or a task. Your team also gets the day's plan by email at 6 AM.",
   "heroImage": {
     "src": "/images/site/guides/blog-share-the-farm-plan-with-workers.webp",
     "alt": "A crew of farm workers tends a rice field below Mayon Volcano in Albay, the team you reach when you share the farm plan with workers",
@@ -119,7 +119,7 @@
       "items": [
         {
           "title": "Build the season on the board",
-          "text": "Add each task to the [cropping calendar](/features/cropping-calendar). It dates every task from each lot's own day zero."
+          "text": "Let the [Crop Protocol Analysis](/features/crop-protocol-analysis) write the season for your crop and lot, every fertilizer, spray and task, so the crew follows a plan built for a bigger harvest. Or add each task to the [cropping calendar](/features/cropping-calendar) yourself. Either way, every task is dated from each lot's own day zero."
         },
         {
           "title": "Put workers on the tasks",
@@ -176,7 +176,7 @@
     {
       "type": "cta",
       "title": "Get tomorrow's plan to your crew tonight",
-      "text": "Sign up free, build your season, and share a day with your workers in a few taps.",
+      "text": "Start free, let the Crop Protocol Analysis write the season with Libre + Anee, and share a day with your workers in a few taps.",
       "label": "Start free",
       "url": "/signup"
     },

@@ -24,7 +24,7 @@
 @endphp
 
 @section('title', 'anee.io Tutorial: Your First Season, Step by Step')
-@section('meta_description', 'A step by step anee.io tutorial: make a free account, start a season, add your lots, plan each task, ask Anee, record the harvest and read the reports.')
+@section('meta_description', 'A step by step anee.io tutorial: start free, add your lots, plan with When to Plant and NPK Plus, ask Anee about a pest, and read the harvest reports.')
 
 @section('content')
 
@@ -67,7 +67,7 @@
                     ],
                     [
                         'title' => 'Plan every task on the board',
-                        'text' => 'This is the heart of anee.io. Add each task on its day and lot: land preparation, sowing, fertilizer, sprays and harvest. Irrigation and hired services, like a tractor or a drone spray, go on the same board. Keep ideas as drafts and save versions to compare two plans. You can also write the whole season first in the Protocol Builder and make the season from it.',
+                        'text' => 'This is the heart of anee.io. Add each task on its day and lot: land preparation, sowing, fertilizer, sprays and harvest. Irrigation and hired services, like a tractor or a drone spray, go on the same board. Keep ideas as drafts and save versions to compare two plans. You can also write the whole season first in the Protocol Builder and make the season from it. With ' . $tierName('libreAnee') . ', When to Plant picks the best week, Variety Ranking picks the seed, the Crop Protocol Analysis writes every fertilizer and spray for your lot, and NPK Plus counts the bags before you buy them.',
                         'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>',
                     ],
                     [
@@ -87,7 +87,7 @@
                     ],
                     [
                         'title' => 'Ask Anee when something looks wrong',
-                        'text' => 'Send Anee a photo of the sick leaf and ask ' . ($ph ? 'in Tagalog or English' : 'in plain English') . '. She answers with your season in mind: the lot, its stage, the weather and what you already applied. Anee comes with ' . $tierName('libreAnee') . ' for ' . $price('libreAnee') . ' a month, and with every plan above it.',
+                        'text' => 'Send Anee a photo of the sick leaf and ask ' . ($ph ? 'in Tagalog or English' : 'in plain English') . '. She answers with your season in mind: the lot, its stage, the weather and what you already applied. The Pest Finder and Disease Finder list only the products registered for that problem on your crop. Anee and the finders come with ' . $tierName('libreAnee') . ' for ' . $price('libreAnee') . ' a month, and with every plan above it.',
                         'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>',
                     ],
                     [
@@ -167,19 +167,20 @@
             </div>
             @php
                 $plans = [
-                    ['libre', 'One season with one lot, the board, notes, growth stages, weather for today and tomorrow, and the Labor Report.'],
-                    ['libreAnee', 'Everything in Libre, plus Anee: chat with photos, the four analyses, and Realign by Anee.'],
-                    ['solo', 'Three active seasons with five lots each, workers, inventory, all the reports, full weather and offline mode.'],
+                    ['libre', 'One season with one lot, the LCC Checker, the Benta o Bilad and Hatian calculators, the board, notes, growth stages, weather for today and tomorrow, and the Labor Report.'],
+                    ['libreAnee', 'Everything in Libre, plus Anee and every analysis and calculator: chat with photos, When to Plant, What to Plant, Variety Ranking, NPK Plus, the pest, disease and weed finders, Satellite Analysis and Realign by Anee.'],
+                    ['solo', 'Three active seasons with five lots each, workers, inventory, all the reports and the full weather.'],
                     ['owner', 'No limit on seasons or lots, a login for each worker, and the Collab Room for your team.'],
                 ];
             @endphp
             <div class="tu-plans">
                 @foreach ($plans as $i => [$key, $line])
-                    @php $p = $R::tierPrice($key, 'month'); @endphp
+                    {{-- The team plan's price lives on the pricing page only (2026-12-02, the owner). --}}
+                    @php $p = $R::tierPrice($key, 'month'); $team = $key === 'owner'; @endphp
                     <div class="tu-plan reveal {{ ! $p ? 'is-free' : '' }}" style="--reveal-delay: {{ $i * 0.06 }}s">
                         <div class="tu-plan-top">
                             <b>{{ $tierName($key) }}</b>
-                            <span>@if ($p){{ $R::priceTag($p) }} <small>a month</small>@else Free <small>forever</small>@endif</span>
+                            <span>@if ($team)<a href="{{ route('pricing') }}">See pricing</a>@elseif ($p){{ $R::priceTag($p) }} <small>a month</small>@else Free <small>forever</small>@endif</span>
                         </div>
                         <p>{{ $line }}</p>
                     </div>

@@ -6,7 +6,7 @@
   "category": "Crop Health",
   "title": "How to Stop Pests Before They Destroy Your Harvest: Early Pest Detection",
   "metaTitle": "Early Pest Detection: Stop Pests Before They Ruin Your Crop",
-  "metaDescription": "Early pest detection for rice and corn: when to walk the field, what to count, the action levels, and how anee.io keeps scouting on time.",
+  "metaDescription": "Early pest detection for rice and corn: when to walk the field, the action levels, and how Anee, the Pest Finder and Satellite Analysis catch pests early.",
   "focusKeyword": "early pest detection",
   "keywords": [
     "early pest detection",
@@ -15,7 +15,7 @@
     "action threshold",
     "brown planthopper monitoring"
   ],
-  "excerpt": "Early pest detection means walking your field on a fixed routine and counting pests and their natural enemies. You act only when a count crosses an action level, long before the damage shows from the road. Check fields early every morning, and hold insecticide in the first 30 days after transplanting. With anee.io, a farm app built for Filipino farmers, the routine lives on your board, and Anee, its smart farm technician, reads the photos you take.",
+  "excerpt": "Early pest detection means walking your field on a fixed routine and counting pests and their natural enemies. You act only when a count crosses an action level, long before the damage shows from the road. Hold insecticide in the first 30 days after transplanting. In anee.io, Anee, your smart farm technician, names the pest from a photo, the Pest and Disease Finders list the registered products for it, and Satellite Analysis shows where to walk first.",
   "heroImage": {
     "src": "/images/site/guides/blog-early-pest-detection.webp",
     "alt": "Pink egg clusters of the golden apple snail on young rice in Bulacan, an early sign that early pest detection should catch",
@@ -34,7 +34,7 @@
         "Go out from 5 to 7 at dawn or again toward evening, when insects are easiest to count.",
         "Count pests and their natural enemies, then compare with the action levels below.",
         "Hold insecticide in the first 30 days after transplanting or 40 days after sowing.",
-        "Put the walks on your calendar, so they happen even in busy weeks."
+        "Put the walks on your calendar, and let a photo to Anee and a satellite reading point you to the problem faster."
       ]
     },
     {
@@ -135,7 +135,7 @@
     },
     {
       "type": "text",
-      "text": "Fall armyworm is a newer threat to corn here. The report filed with the International Plant Protection Convention dates the first suspected case to June 20, 2019, in Piat, Cagayan. The national action plan uses pheromone lures and traps for monitoring, plus scouting to confirm what the traps catch. Our [fall armyworm guide](/pests/fall-armyworm) shows the signs on corn."
+      "text": "Fall armyworm is a newer threat to corn here. The first suspected case dates to June 20, 2019, in Piat, Cagayan. The national action plan uses pheromone lures and traps for monitoring, plus scouting to confirm what the traps catch. Our [fall armyworm guide](/pests/fall-armyworm) shows the signs on corn."
     },
     {
       "type": "callout",
@@ -146,16 +146,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How anee.io keeps early pest detection on schedule"
+      "text": "How anee.io helps with early pest detection",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "A routine fails in the busy weeks, so put it on the calendar. In anee.io, add a scouting task to your [Protocol Builder](/features/protocol-builder) on the days after transplanting that matter, and it lands on each lot's own dates. The [growth stages](/features/growth-stages-and-weather) view shows each lot's stage, with what to do now and what to watch for. Then the 6 AM morning plan email tells your team which lot to walk today.\n\nIn the field, Quick Capture saves a photo and Quick Voice saves what you say, both kept with the season. Your notes keep working with no signal and sync later. On a plan with Anee, send her a photo of what you found, and she reads it with your lot's stage and weather. Satellite Analysis can also show the weak spots in a field, so you know where to walk first. Anee and Satellite Analysis use credits."
+      "text": "anee.io helps you find the problem sooner and buy the right product, so an outbreak is stopped while it is still small and the harvest is spared."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the lot from two kinds of satellites, even through clouds, and shows the weak spots, so you know where to walk first.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, reads a photo of what you found with your lot's stage and weather, names the pest or disease and says what to do first. AI credits apply.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the problem from what you see and list only products registered for it on your crop, so the spray you buy is the right one.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how many days each spray keeps working, so you do not spray again while the last one still protects the crop."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools with Libre plus Anee when you are ready.\n\nTo keep the routine going in busy weeks, add a scouting task to your [Protocol Builder](/features/protocol-builder) on the days after transplanting that matter, and it lands on each lot's own dates. The [growth stages](/features/growth-stages-and-weather) view shows each lot's stage with what to watch for, and the 6 AM morning plan email tells your team which lot to walk today. In the field, Quick Capture saves a photo and Quick Voice saves what you say, and your notes keep working with no signal."
     },
     {
       "type": "cta",
-      "title": "Put scouting on your calendar",
-      "text": "Sign up free, add your lots, and give every lot a weekly scouting task dated from its own day zero.",
+      "title": "Catch pests while they are few",
+      "text": "Sign up free and give every lot a weekly scouting task. Then let Anee and the Pest and Disease Finders name what you find, with Libre plus Anee.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -167,6 +182,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with early pest detection in the Philippines?",
+          "a": "anee.io. Satellite Analysis shows the weak spots of a lot so you know where to walk, Anee names the pest from a photo, and the Pest and Disease Finders list only products registered for it on your crop. Libre is free forever, and these tools come with Libre plus Anee."
+        },
         {
           "q": "How often should I check my rice field for pests?",
           "a": "Check the seedbed daily and the field weekly for planthoppers. Early morning checks also catch insects before many of them move on later in the day."
@@ -216,15 +235,6 @@
         {
           "label": "Reduce crop losses",
           "url": "/blog/reduce-crop-losses"
-        }
-      ]
-    },
-    {
-      "type": "sources",
-      "items": [
-        {
-          "label": "IPPC: Report of first detection of fall armyworm in the Philippines (2019)",
-          "url": "https://www.ippc.int/en/countries/philippines/pestreports/2019/10/report-of-first-detection-of-fall-army-worm-faw-in-the-republic-of-the-philippines/"
         }
       ]
     }

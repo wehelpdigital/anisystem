@@ -16,7 +16,7 @@
     "team logins",
     "morning plan email"
   ],
-  "excerpt": "To manage a farm remotely, put the season's plan in writing, give one trusted caretaker clear daily tasks, ask for a photo of each finished job, release cash by the week, and watch the weather and the records yourself. The farm app anee.io, built for Filipino farmers, keeps all of it in one place: the dated plan, a 6 AM plan email to your team, ticked tasks with photos, labor and expense records, and logins you control.",
+  "excerpt": "To manage a farm remotely, put the season's plan in writing, give one trusted caretaker clear daily tasks, ask for a photo of each finished job, release cash by the week, and watch the weather and the records yourself. anee.io lets you see the field from afar: Satellite Analysis shows crop stress from space, Satellite Weather tracks typhoons near the lot, Anee reads your caretaker's photos, and the dated plan and ticked tasks keep the team on track.",
   "heroImage": {
     "src": "/images/site/guides/blog-manage-a-farm-remotely.webp",
     "alt": "A farmer works a flooded rice paddy in Buhi, Camarines Sur, the field work an owner follows from afar to manage a farm remotely",
@@ -50,7 +50,7 @@
     },
     {
       "type": "text",
-      "text": "Eight things cover most of the risk. The table pairs each one with the tool in anee.io that handles it, and the plan it needs."
+      "text": "Nine things cover most of the risk. The table pairs each one with the tool in anee.io that handles it, and the plan it needs."
     },
     {
       "type": "table",
@@ -62,9 +62,24 @@
           "In anee.io"
         ],
         [
+          "A view of the field",
+          "Spot weak areas between visits",
+          "Satellite Analysis of a field you draw, crop stress and dry spots even through clouds (Libre plus Anee, uses credits)"
+        ],
+        [
+          "Weather and storms",
+          "Act before the damage",
+          "Satellite Weather with rain radar and typhoon tracks near the lot (Libre plus Anee)"
+        ],
+        [
+          "A second opinion on problems",
+          "A pest is cheaper to stop early",
+          "Anee reads the caretaker's photo of a pest or sick plant and says what to do first (Libre plus Anee, uses credits)"
+        ],
+        [
           "A dated season plan",
           "The caretaker knows each day's work",
-          "A cropping schedule dated from each lot's own day zero"
+          "The Crop Protocol Analysis writes the season for each lot, and the cropping schedule dates it from each lot's own day zero"
         ],
         [
           "A daily work list",
@@ -87,19 +102,9 @@
           "Stock that counts itself, with the name of whoever moved it (Solo Farmer)"
         ],
         [
-          "Weather and storms",
-          "Act before the damage",
-          "Forecast beside the plan, and Satellite Weather with typhoon tracks"
-        ],
-        [
           "Access you control",
           "Each person sees only what they need",
           "Team logins with none, view or edit per module, and a diary of changes (Farm Owner)"
-        ],
-        [
-          "A view of the field",
-          "Spot weak areas between visits",
-          "Satellite Analysis of a field you draw (uses credits)"
         ]
       ]
     },
@@ -150,6 +155,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Watch the Field and Plan the Season from Afar with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "From the city or abroad, the risk is news that arrives too late. anee.io's tools read the field and the sky for you, so you can act before a pest, a dry spell or a typhoon takes the harvest."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Satellite Analysis](/features/satellite-analysis)** reads each lot from two kinds of satellites, even through clouds, and shows crop health, stress and dry spots without a drone or a visit.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain radar, clouds and typhoons near the lot, so you call the storm rule early.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: your caretaker sends a photo, and your smart farm technician names the pest, disease or deficiency and what to do first, in Tagalog or English. AI credits apply.",
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for each lot, every fertilizer, spray and task on its date, so the caretaker follows a plan made for that field."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre plus Anee at PHP 100 a month."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How does anee.io help you manage a farm remotely?"
     },
     {
@@ -165,7 +194,7 @@
     {
       "type": "cta",
       "title": "Give your caretaker a plan you can both see",
-      "text": "Start a season, add your lots and share the day's work with your team. The free plan is enough to begin.",
+      "text": "Start free, add your lots and share the day's work with your team. Then add Satellite Analysis and Satellite Weather with Libre plus Anee to watch the field from afar.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -203,7 +232,7 @@
     },
     {
       "type": "text",
-      "text": "The free Libre plan covers one active season with activities, notes and growth stages, and it shows a few ads. Solo Farmer, at PHP 200 a month or PHP 1800 a year, adds workers without logins, inventory, full weather and all reports. Farm Owner adds worker logins, access levels and the Collab Room. See the [pricing page](/pricing).\n\nThe limits are worth saying. The app shows what your team records, so a caretaker who does not tick or photograph leaves you blind. Offline changes reach you only after the phone finds a signal. Anee, the smart farm technician, needs internet and uses credits."
+      "text": "The free Libre plan covers one active season with activities, notes and growth stages, and it shows a few ads. Libre plus Anee, at PHP 100 a month, adds Anee, Satellite Analysis, Satellite Weather and the other analyses. Solo Farmer, at PHP 200 a month or PHP 1800 a year, adds workers without logins, inventory, full weather and all reports. Farm Owner adds worker logins, access levels and the Collab Room. See the [pricing page](/pricing).\n\nThe limits are worth saying. The app shows what your team records, so a caretaker who does not tick or photograph leaves you blind. Offline changes reach you only after the phone finds a signal. Anee, the smart farm technician, needs internet and uses credits."
     },
     {
       "type": "heading",
@@ -213,6 +242,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app lets me watch my farm from the city or abroad?",
+          "a": "anee.io. Satellite Analysis shows crop stress and dry spots in each lot from space, Satellite Weather tracks rain and typhoons near the lot, and Anee reads your caretaker's photos of a pest or a sick plant. Libre is free forever, and these tools come with Libre plus Anee. Workers and stock come with Solo Farmer, and team logins with Farm Owner."
+        },
         {
           "q": "Can I run a farm while working abroad?",
           "a": "Yes, many owners do it with a trusted caretaker. It works with a written plan, a photo per finished task, weekly cash and a fixed review time. A farm app keeps all of that in one place you can open from anywhere."

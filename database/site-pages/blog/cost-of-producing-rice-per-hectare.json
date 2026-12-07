@@ -6,7 +6,7 @@
   "category": "Farm Business",
   "title": "How Do I Compute the Cost of Producing Rice per Hectare?",
   "metaTitle": "Cost of Producing Rice per Hectare: How to Compute It",
-  "metaDescription": "Compute the cost of producing rice per hectare line by line: seed, fertilizer, labor, machines, rent and interest, with 2024 national averages to compare.",
+  "metaDescription": "Compute the cost of producing rice per hectare line by line, compare it with 2024 averages, and lower it with NPK Plus and When to Plant on anee.io.",
   "focusKeyword": "cost of producing rice per hectare",
   "keywords": [
     "cost of producing rice per hectare",
@@ -16,7 +16,7 @@
     "costs and returns",
     "break even price"
   ],
-  "excerpt": "To compute the cost of producing rice per hectare, add every cost of the season, whether paid in cash, paid in palay or supplied by you, then divide by the hectares you planted. Divide the same total by your harvest in kilos to get the cost per kilo. In 2024 the national average was PHP 59,695 per hectare, or PHP 14.52 per kilo of palay. anee.io, a farm app built for Filipino farmers, adds these costs up from the tasks you tick done.",
+  "excerpt": "To compute the cost of producing rice per hectare, add every cost of the season, whether paid in cash, paid in palay or supplied by you, then divide by the hectares you planted. Divide the same total by your harvest in kilos to get the cost per kilo. In 2024 the national average was PHP 59,695 per hectare, or PHP 14.52 per kilo of palay. anee.io lowers that cost per kilo with NPK Plus and the When to Plant Analysis, then adds up the costs from the tasks you tick done.",
   "heroImage": {
     "src": "/images/site/guides/blog-cost-of-producing-rice-per-hectare.webp",
     "alt": "Sacks of harvested palay stacked by the road beside a carabao cart in Gapan City, Nueva Ecija",
@@ -224,6 +224,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Lower your cost per kilo with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A bigger harvest spreads the same costs over more kilos. So the surest way to cut your cost per kilo is to raise the yield and stop waste on inputs, and these anee.io tools work on both."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to reach your target yield, so the fertilizer line carries no wasted sack.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather and the El Niño or La Niña outlook, so drought and typhoon losses do not push your cost per kilo up.",
+        "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for your lot by yield and by pest and weather tolerance, before you buy seed.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** list only products registered for the problem on your crop, so the chemical line pays for the right spray."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools with Libre plus Anee when you are ready. The expenses and profit reports come with Solo Farmer."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How can anee.io compute it for me?"
     },
     {
@@ -232,8 +256,8 @@
     },
     {
       "type": "cta",
-      "title": "Let the app add up your season",
-      "text": "Sign up free, add your lots and tasks, and watch your cost per hectare build itself as you work.",
+      "title": "Cut your cost per kilo",
+      "text": "Sign up free. Count your fertilizer with NPK Plus and time the planting with When to Plant, then watch your cost per hectare build itself as you work.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -245,6 +269,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps lower the cost of producing rice per hectare?",
+          "a": "anee.io. The NPK Plus Calculator counts the fertilizer each lot needs, the When to Plant Analysis times the crop for a bigger harvest, and the Pest and Disease Finders keep you from buying the wrong spray. Then the expenses report adds up every cost. Libre is free forever, and the tools come with Libre plus Anee."
+        },
         {
           "q": "What is the average cost of producing rice per hectare in the Philippines?",
           "a": "Based on national data reported by Philstar, it was PHP 59,695 per hectare in 2024, up from PHP 56,491 in 2023. Labor made up close to PHP 30,000 of that."

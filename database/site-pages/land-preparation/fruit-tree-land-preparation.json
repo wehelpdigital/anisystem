@@ -135,9 +135,33 @@
       "text": "Cacao and coffee grow under shade. For cacao, the shade of nurse crops is desirable in the first years. Examples are coconut, Gliricidia, Leucaena and Erythrina. Prune the shade trees later. These are shade trees for cacao that you plant ahead of the seedlings.\n\nYoung durian needs shade too. Plant Lakatan banana ahead of the durian so it shades the young trees. Shade the seedlings for two weeks to a few months after planting as well. Read our [banana land preparation guide](/land-preparation/banana-land-preparation) for the banana rows."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Plan Fruit Tree Land Preparation With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "An orchard is planted once and lives for decades. So the crop, the season and the first feeding matter more than speed. anee.io's What to Plant Analysis, When to Plant Analysis and NPK Plus cover all three."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** compares the fruit crops that fit your land, climate and market before you commit a field for twenty years.",
+        "**[Land Prep Planner](/features/land-preparation-planner)** dates clearing, deep plowing and hole digging, with holes filled ahead, so each tree goes in with the rains.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the planting weeks from twenty years of your town's weather and the El Niño or La Niña outlook, so young trees root before a dry season.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the fertilizer for each planting hole, so the young tree starts fed and no bag is wasted."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Date every task from planting day",
-      "text": "Add each orchard block to anee.io as a lot. Then the [cropping calendar](/features/cropping-calendar) dates clearing, plowing, staking, hole digging and shade planting back from your planting date, and the Growth Stages screen shows what each tree needs next.",
+      "text": "Add each orchard block to anee.io as a lot. The [Land Prep Planner](/features/land-preparation-planner) dates clearing, plowing and hole digging back from your planting date, the cropping calendar keeps the days, and the Growth Stages screen shows what each tree needs next.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -181,6 +205,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps plan a new orchard?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the What to Plant Analysis and the Land Prep Planner, along with the When to Plant Analysis and NPK Plus for the planting holes."
+        },
         {
           "q": "What is the mango planting distance in the Philippines?",
           "a": "For Carabao mango, use 12 m by 12 m up to 20 m by 20 m, depending on soil fertility and intercropping. Closer spacing can work with proper care."

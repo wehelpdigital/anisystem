@@ -182,11 +182,34 @@
       "text": "The list assumes hand transplanting of 21 day seedlings. For a mechanical transplanter, sow 14 to 18 days before instead. Better yet, skip the counting: [anee.io dates every step back from your planting day](/features/land-preparation-planner) for each lot."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Plan Rice Land Preparation With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The 21 day plan works best when its days come from your own field and crew. anee.io's Land Prep Planner dates them for you, from a week the When to Plant Analysis picks."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Land Prep Planner](/features/land-preparation-planner)** dates plowing, harrowing, leveling and the seedbed for every lot, so seedlings are the right age on transplanting day.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the transplanting weeks from twenty years of your town's weather and the El Niño or La Niña outlook.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the basal fertilizer that goes in at the last harrowing for your target yield."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Date every land preparation day",
-      "text": "Land preparation days go on the cropping calendar, dated back from your transplanting date. Add the lot, set day zero, and the plowing, harrowing and leveling dates fall into place.",
-      "label": "Open the cropping calendar",
-      "url": "/features/cropping-calendar"
+      "text": "The Land Prep Planner dates the plowing, harrowing, leveling and seedbed back from your transplanting date. Put the plan on the cropping calendar and every day falls into place.",
+      "label": "See the Land Prep Planner",
+      "url": "/features/land-preparation-planner"
     },
     {
       "type": "heading",
@@ -221,6 +244,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app plans rice land preparation for me?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the Land Prep Planner, the When to Plant Analysis and NPK Plus."
+        },
         {
           "q": "How long does land preparation for rice take?",
           "a": "About 21 to 30 days. You plow first, rest the field for about a week, then harrow three times, 5 to 7 days apart, ending with the final leveling."

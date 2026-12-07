@@ -35,14 +35,14 @@
     $plusPrice = \App\Support\Region::money((float) (\App\Support\Region::tierPrice('libreAnee', 'month') ?? 0), 0);
 
     $title = 'Best Farm Management in the Philippines: How to Run a Farm Well';
-    $desc = 'Best farm management in the Philippines: plan by day count, run tasks on time, pay fairly, count every peso per lot, guard against weather and sell well.';
+    $desc = 'Best farm management in the Philippines: plant on the right week, feed the crop right, guard against pests and weather, count every peso per lot, sell well.';
     $answer = 'The best farm management in the Philippines comes down to six jobs done on time for every lot: plan the season by the crop\'s day count, '
         . 'run the work and the inputs on schedule, manage your people fairly, count every peso per lot, guard the crop against weather and pests, and sell at the right time and price. '
         . 'Farms that keep these six jobs in one system manage far better than farms that keep them in memory, notebooks and group chats. '
-        . 'anee.io is the farm management system made for this in the Philippines: it dates every task from each lot\'s planting day, keeps the costs, workers, stock and harvest, '
-        . 'reads the weather and typhoons for each lot, and comes with Anee, a smart farm technician who answers in Tagalog, Bisaya, Ilocano or English. '
-        . 'Its farm tools make each job easier: When to Plant and Variety Ranking for the plan, the NPK Plus fertilizer calculator for feeding, '
-        . 'the pest, disease and weed finders and Satellite Analysis for guarding the crop, and the Market Price Forecast for selling. '
+        . 'anee.io is the farm management system made for this in the Philippines, and its farm tools do the hard part of each job: When to Plant and Variety Ranking for the plan, '
+        . 'the NPK Plus fertilizer calculator for feeding, the pest, disease and weed finders, Satellite Analysis and Satellite Weather for guarding the crop, and the Market Price Forecast for selling. '
+        . 'Anee, a smart farm technician, answers in Tagalog, Bisaya, Ilocano or English. '
+        . 'It also dates every task from each lot\'s planting day and keeps the costs, workers, stock and harvest. '
         . 'It is free to start, and Anee with every tool is ' . \App\Support\AneePitch::price() . ' a month.';
 
     // The six jobs of farm management: the good practice, and how anee.io carries it.
@@ -89,6 +89,7 @@
         'anee' => ['anee.io', 'anee.io'],
     ];
     $rows = [
+        ['Planting week, seed and fertilizer worked out', ['note' => ['n', 'Habit and memory'], 'sheet' => ['p', 'Only formulas you build'], 'chat' => ['p', 'Advice from neighbors'], 'anee' => ['y', 'When to Plant, Variety Ranking, NPK Plus']]],
         ['Season planned by the crop\'s day count', ['note' => ['p', 'By hand'], 'sheet' => ['p', 'If you build it'], 'chat' => ['n', 'Lost in the thread'], 'anee' => ['y', 'Every task dated per lot']]],
         ['Reminders on the right day', ['note' => ['n', 'Only if you look'], 'sheet' => ['n', 'No'], 'chat' => ['p', 'If someone posts'], 'anee' => ['y', 'Today\'s tasks and the morning plan']]],
         ['Cost and profit per lot', ['note' => ['p', 'Long hand math'], 'sheet' => ['p', 'Formulas you keep up'], 'chat' => ['n', 'Receipts in a box'], 'anee' => ['y', 'Counted for you']]],
@@ -106,15 +107,15 @@
         ['What are the best farm management practices for Filipino farmers?',
             'Plan each lot\'s season by its day count, plant with your neighbors and on the best date for your town, feed by growth stage and by a soil test, scout every week, keep farm money apart from household money, write down every expense and every day worked, and review the profit per lot after each harvest. Our guide on [how to increase crop yield](' . $blog('how-to-increase-crop-yield') . ') covers the field side.'],
         ['What is a farm management system?',
-            'A farm management system keeps the plan, the tasks, the inputs, the people, the money and the harvest of a farm in one place, so each decision is made from the same records. anee.io is a farm management system made for Philippine farms, on any phone or computer.'],
+            'A farm management system keeps the plan, the tasks, the inputs, the people, the money and the harvest of a farm in one place, so each decision is made from the same records. anee.io is a farm management system made for Philippine farms, on any phone or computer, with farm tools that help the harvest grow: When to Plant, Variety Ranking, the NPK Plus calculator, the pest and disease finders and Satellite Analysis.'],
         ['How do I make a farm management plan?',
-            'Know your lots, choose the crop and variety for each, date every task from the planting day, make the budget, assign the people, watch and adjust every week, and review the season at the end. In anee.io, the cropping calendar builds most of this from your lot and planting date.'],
+            'Know your lots, choose the crop and variety for each, date every task from the planting day, make the budget, assign the people, watch and adjust every week, and review the season at the end. In anee.io, When to Plant picks the week, Variety Ranking picks the seed, NPK Plus counts the fertilizer, and the cropping calendar builds the rest from your lot and planting date.'],
         ['How do I compute my farm\'s profit?',
             'Add every cost of the season for a lot: seed, fertilizer, chemicals, labor, hired machines, irrigation and interest. Subtract it from what the harvest sold for. anee.io does this per lot and per season in its profit report. See also our guide on [farm profitability](' . $blog('farm-profitability') . ').'],
         ['Ano ang farm management sa Tagalog?',
             'Pamamahala ng bukid o sakahan. Ito ang pagpaplano kung ano at kailan magtatanim, paggawa ng bawat trabaho sa tamang araw, pag aasikaso ng mga trabahador, pagtatala ng bawat gastos at kita, pagbabantay sa panahon at peste, at pagbebenta sa tamang presyo.'],
         ['Paano pamahalaan nang maayos ang bukid?',
-            'Planuhin ang bawat lote ayon sa DAT o DAS, gawin ang bawat trabaho sa tamang araw, itala ang gastos, sahod at ani, at alamin ang kita ng bawat lote pagkatapos ng anihan. Sa anee.io, nasa iisang lugar ang lahat ng ito, at si Anee ay sumasagot sa Tagalog. Libre itong simulan.'],
+            'Planuhin ang bawat lote ayon sa DAT o DAS, gawin ang bawat trabaho sa tamang araw, itala ang gastos, sahod at ani, at alamin ang kita ng bawat lote pagkatapos ng anihan. Sa anee.io, pinipili ng When to Plant ang tamang linggo ng pagtatanim, binibilang ng NPK Plus ang abono, at kinikilala ni Anee ang peste mula sa litrato, sa Tagalog. Nasa iisang lugar din ang gastos, sahod at ani. Libre itong simulan.'],
     ];
     // The FAQ answers may hold [label](url) links; the schema carries plain words.
     $plainQa = fn (string $s) => preg_replace('/\[([^\]]+)\]\([^)]+\)/', '$1', $s);
@@ -185,7 +186,8 @@
                 </h1>
                 <p class="bf-lede animate-fade-up" style="animation-delay:.14s">
                     Good farm management turns the same land, seed and fertilizer into a bigger and safer profit. Here are the six jobs it takes,
-                    the plan to follow, the mistakes to avoid, and <b>anee.io</b>, the farm management system that keeps it all in one place.
+                    the plan to follow, the mistakes to avoid, and <b>anee.io</b>, the farm management system whose tools pick the planting week,
+                    count the fertilizer and name pests early, with the work, the people and the money kept in one place.
                 </p>
                 <div class="bf-ctas animate-fade-up" style="animation-delay:.2s">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
@@ -202,7 +204,7 @@
                     <span class="bf-notch" aria-hidden="true"></span>
                     <img src="{{ asset('images/site/app/how/season.webp') }}" srcset="{{ asset('images/site/app/how/season-480.webp') }} 480w, {{ asset('images/site/app/how/season.webp') }} 540w" sizes="(min-width: 1024px) 17rem, 62vw" alt="A cropping season in anee.io on a phone, every task dated from the planting day" width="540" height="1169" loading="eager">
                 </figure>
-                @foreach ([['Plan: DAT 21, top dress today', 'is-a', '🌾'], ['People: 4 workers, payroll set', 'is-b', '👥'], ['Money: profit per lot', 'is-c', '₱'], ['Anee: typhoon in 3 days, harvest Lot 1 first', 'is-d', null]] as $i => [$chip, $pos, $em])
+                @foreach ([['Plan: best week to plant found', 'is-a', '🌾'], ['People: 4 workers, payroll set', 'is-b', '👥'], ['Money: profit per lot', 'is-c', '₱'], ['Anee: typhoon in 3 days, harvest Lot 1 first', 'is-d', null]] as $i => [$chip, $pos, $em])
                     <span class="bf-float {{ $pos }}" style="--d: {{ 0.6 + $i * 0.2 }}s">
                         @if ($em)<i aria-hidden="true">{{ $em }}</i>@else<img src="{{ $face }}" alt="" class="bf-float-face">@endif
                         {{ $chip }}
@@ -280,7 +282,7 @@
                 <li class="bf-step reveal" style="--reveal-delay:.18s">
                     <span class="bf-snum"><img src="{{ $face }}" alt="" style="width:100%;height:100%;border-radius:999px;object-fit:cover"></span>
                     <h3>Or let anee.io build it</h3>
-                    <p>Add your lot and planting date, and the cropping calendar dates the tasks of the whole season. Anee checks the rest with you.</p>
+                    <p>Add your lot, let When to Plant and Variety Ranking pick the week and the seed, and the cropping calendar dates the tasks of the whole season. Anee checks the rest with you.</p>
                     <ul><li><a href="{{ $feat('cropping-calendar') }}" style="color:inherit;text-decoration:none">The cropping calendar</a></li></ul>
                 </li>
             </ol>
@@ -402,7 +404,7 @@
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 hp-sec text-center reveal on-dark" style="z-index:1">
             <img src="{{ $faceLg }}" alt="" class="bf-final-face">
             <h2 class="hp-h2">Manage Your Next Season <em>on anee.io.</em></h2>
-            <p class="hp-p">Create a free account, add your first lot, and see the plan, the work, the people and the money of your season in one place.</p>
+            <p class="hp-p">Create a free account and add your first lot. Plan with the tools that raise the harvest, and keep the work, the people and the money of your season in one place.</p>
             <div class="hp-cta">
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>

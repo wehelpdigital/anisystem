@@ -6,7 +6,7 @@
   "category": "Money",
   "title": "Farm Inventory and Expenses: Know What Is in the Shed and What It Cost",
   "metaTitle": "Farm Inventory App: Fertilizer, Seeds and Farm Expenses",
-  "metaDescription": "Track farm inventory of fertilizer, seeds, chemicals and fuel on anee.io. Each activity spends its own stock, and every peso lands in your reports.",
+  "metaDescription": "Farm inventory on anee.io: NPK Plus counts the bags each lot needs, then the shed tracks fertilizer, seeds and chemicals and every peso reaches reports.",
   "focusKeyword": "farm inventory",
   "keywords": [
     "farm inventory",
@@ -17,7 +17,7 @@
     "urea fertilizer",
     "complete fertilizer 14 14 14"
   ],
-  "excerpt": "The farm inventory in anee.io keeps count of what sits in your shed: fertilizer, seeds, chemicals, fuel and tools. When you tick a task done on the board, it takes its materials out of stock, and every purchase, extra expense and sale lands in your reports to the peso.",
+  "excerpt": "The farm inventory in anee.io keeps count of what sits in your shed: fertilizer, seeds, chemicals, fuel and tools. Before you buy, the NPK Plus Calculator counts the bags each lot needs for its target yield. Then when you tick a task done on the board, it takes its materials out of stock, and every purchase, extra expense and sale lands in your reports to the peso.",
   "heroImage": {
     "src": "/images/site/guides/features-farm-inventory-and-expenses.webp",
     "alt": "Grain elevators and rice storage warehouses beside a field, where a farm inventory ends up",
@@ -95,12 +95,26 @@
     },
     {
       "type": "heading",
-      "level": 3,
-      "text": "Buy the right amount"
+      "level": 2,
+      "text": "NPK Plus Counts the Bags, the Farm Inventory Tracks Them",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "A good farm inventory also helps before the season. Work out the bags your lots need with our guide to [fertilizer calculation](/blog/fertilizer-calculation), compare that with what is on the shelf, and buy only the difference."
+      "text": "The shed tells you what you have. anee.io's analysis tools tell you what the crop needs. So you buy the right amount before the season, and no sack goes to waste after it. Our guide to [fertilizer calculation](/blog/fertilizer-calculation) shows the arithmetic behind it."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs, from urea to the micronutrients, to reach your target yield. Set that against what the shed holds and buy only the difference.",
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the season's fertilizer and spray tasks with their dates. Put it on your cropping schedule and the inventory lists the materials the season still needs.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the missing nutrient, so the next bag you buy is the fix and not more of the wrong fertilizer."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. NPK Plus and the analyses come with Libre + Anee at PHP 100 a month. The farm inventory comes with Solo Farmer at PHP 200 a month."
     },
     {
       "type": "heading",
@@ -120,7 +134,7 @@
     {
       "type": "cta",
       "title": "Know what is in your shed",
-      "text": "Sign up free, then open the farm inventory on the Solo Farmer or Farm Owner plan.",
+      "text": "Sign up free, count the bags with NPK Plus on Libre + Anee, then track them in the farm inventory on the Solo Farmer or Farm Owner plan.",
       "label": "Create a free account",
       "url": "/signup"
     },

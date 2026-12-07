@@ -251,6 +251,29 @@
       "text": "Silicon makes a crop stand better and resist pests, but it cannot fix a field short of nitrogen or potassium. Use it alongside a balanced program, not instead of one."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Use Silicon in Plants Against Lodging With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Silicon stiffens palay against wind, blast and hoppers. On anee.io, the LCC Checker and the pest and disease finders add to it, for firm stems, fewer outbreaks and less grain on the ground."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[LCC Checker](/features/lcc-checker)** tells you when palay needs nitrogen from the leaf color chart, so lush, soft growth does not undo the stiffness silicon gives. Firm stems mean less lodging.",
+        "**[Pest Finder and Disease Finder](/features/pest-and-disease-finders)** name blast, planthoppers or stem borers from what you see and list only the products registered for them on rice.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo of drooping leaves or a lodged patch, and Anee says what she sees and what to do first, in Tagalog, Taglish or English."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The LCC Checker is on Libre, free forever. The finders and Anee come with Libre + Anee at PHP 100 a month, and AI credits apply to Anee's photo reading."
+    },
+    {
       "type": "cta",
       "title": "See if silicon reaches your palay when it builds its stems",
       "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether silicon reaches the stages that need it, and where it runs out. Free to start.",
@@ -265,6 +288,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps keep palay from lodging?",
+          "a": "anee.io. The LCC Checker on the free Libre plan keeps nitrogen from running too high. Libre + Anee at PHP 100 a month adds the Pest Finder and Disease Finder and Anee, who reads a photo of the crop."
+        },
         {
           "q": "Is silicon a nutrient for rice?",
           "a": "Silicon is a beneficial nutrient. Rice can live without it, but it takes more silicon than nitrogen and grows much stronger with it."

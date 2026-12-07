@@ -14,7 +14,7 @@
     "fall armyworm",
     "agricultural technician"
   ],
-  "excerpt": "The Collab Room is your season's own meeting place in anee.io. The owner, the foreman and the workers chat with photos and voice notes and draw on one whiteboard. They also call each other and ask Anee together, right beside the plan they are working on.",
+  "excerpt": "The Collab Room is your season's own meeting place in anee.io. The owner, the foreman and the workers chat with photos and voice notes and draw on one whiteboard. They also call each other and ask Anee together, right beside the plan they are working on. Anee reads a photo of a sick plant and says what to do first, and the satellite tools show the lot and the sky before the team decides.",
   "heroImage": {
     "src": "/images/site/app/how/collab.webp",
     "alt": "Team chat in the anee.io Collab Room: a worker reports low water in Lot 2 and that Lot 1 got its top dress of 1.5 bags of urea",
@@ -104,6 +104,29 @@
       "tone": "tip",
       "title": "Agree in the room, then put it on the board",
       "text": "A plan agreed on the whiteboard or in chat still belongs on the season's plan. Before you leave the room, put the task on the [cropping calendar](/features/cropping-calendar). Then it shows on the board for everyone, and in the [morning plan email](/features/morning-plan-email) if you send one."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Bring Anee's Analyses Into the Room",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A team decides better with facts on the table. Before the room settles a plan, read the lot with anee.io's analysis tools."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the lot from two kinds of satellites, even through clouds, and shows stress and dry spots, so the crew knows which corner to walk first.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain radar and typhoons near the lot, so the team agrees on spray and harvest days before the storm, not after.",
+        "**[Pest Finder and Disease Finder](/features/pest-and-disease-finders)** name the problem from what the crew sees and list only the products registered for it on your crop, so the room agrees on one right spray."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, while the Collab Room itself comes with the Farm Owner plan."
     },
     {
       "type": "heading",

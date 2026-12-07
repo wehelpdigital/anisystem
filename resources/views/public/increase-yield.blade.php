@@ -48,7 +48,7 @@
         ['Prepare the land on time', 'Late or uneven land preparation delays planting and leaves weeds and low spots that pull the yield down.',
             'The Land Prep Planner sets plowing, harrowing and leveling for your soil and the weather, counted back from your planting day.', $P::url('landprep'),
             'M4 18h16M6 18l2-8h8l2 8M9 10V6h6v4'],
-        ['Get the plant count right', 'Too few plants leave empty ground; too many fight for light and food. Both lower the harvest.',
+        ['Get the plant count right', 'Too few plants leave empty ground, and too many fight for light and food. Both lower the harvest.',
             'The Seed Count and Distance Calculator says how much seed to buy and how far apart to plant for the stand your variety needs.', $P::url('seedCount'),
             'M4 6h16M4 12h16M4 18h16'],
         ['Feed by your soil and the crop\'s stage', 'Fertilizer pays when it lands in the week the crop needs it, in the amount the soil cannot give.',
@@ -63,7 +63,7 @@
         ['Watch the field and the weather', 'Stress you cannot see from the dike, and a storm you hear about too late, take the yield quietly.',
             'Satellite Analysis reads the health of your lot from space, and Satellite Weather tracks rain and typhoons near your farm.', $P::url('satellite'),
             'M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z'],
-        ['Harvest on time and sell well', 'Grain left too long shatters and cracks; grain sold in the lowest month earns the least.',
+        ['Harvest on time and sell well', 'Grain left too long shatters and cracks, and grain sold in the lowest month earns the least.',
             'The day count shows when each lot is ready, the Market Price Forecast shows the best months to sell, and Benta o Bilad says whether to dry palay first.', $P::url('market'),
             'M12 8c-1.7 0-3 .9-3 2s1.3 2 3 2 3 .9 3 2-1.3 2-3 2m0-8c1.1 0 2.1.4 2.6 1M12 8V7m0 1v8m0 0v1m0-1c-1.1 0-2.1-.4-2.6-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
     ];
@@ -81,7 +81,7 @@
     $faqs = [
         [$q, $answer],
         ['Can an app really increase my yield?',
-            'Yes. The harvest grows from the decisions of the season, and anee.io helps you make each one right for your lot: the planting week, the variety, the fertilizer and its timing, the water, and the pest caught on the first day. Anee weighs your lot and its soil, the crop\'s stage, the forecast, the El Niño or La Niña outlook and twenty years of your town\'s weather before she answers, so there is no guessing game. How much more you harvest depends on your field, the weather and the market.'],
+            'Yes. The harvest grows from the decisions of the season, and anee.io helps you make each one right for your lot: the planting week, the variety, the fertilizer and its timing, the water, and the pest caught on the first day. Anee weighs your lot and its soil, the crop\'s stage, the forecast, the El Niño or La Niña outlook and twenty years of your town\'s weather before she answers, so the advice fits your field. How much more you harvest depends on your field, the weather and the market.'],
         ['What is the best app to increase crop yield in the Philippines?',
             'anee.io. It is made for Philippine crops, weather and products, and its farm tools work on the steps that raise a harvest: When to Plant, What to Plant, Variety Ranking, a Crop Protocol, the NPK Plus fertilizer calculator, the LCC Checker, pest, disease, weed and nutrient finders, Satellite Analysis and the Market Price Forecast, with Anee, a smart farm technician, to ask in Tagalog or English. ' . $P::priceLine()],
         ['How do I increase my rice yield per hectare?',

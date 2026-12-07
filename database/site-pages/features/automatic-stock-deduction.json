@@ -6,7 +6,7 @@
   "category": "Money",
   "title": "Automatic Stock Deduction: Tick a Task Done and the Shed Updates",
   "metaTitle": "Automatic Stock Deduction: Tick a Task, the Shed Updates",
-  "metaDescription": "Automatic stock deduction on anee.io: tick a fertilizer or spray task done and its bags leave the shed count. Untick it and they go back. Costs follow.",
+  "metaDescription": "Automatic stock deduction on anee.io: NPK Plus counts the bags you need, and a fertilizer task ticked done takes them off the shed count. Costs follow.",
   "focusKeyword": "automatic stock deduction",
   "keywords": [
     "automatic stock deduction",
@@ -16,7 +16,7 @@
     "fertilizer calculation",
     "fertilizer computation"
   ],
-  "excerpt": "With automatic stock deduction, you never subtract a sack by hand again. When you tick a fertilizer or spray task done on the anee.io board, the materials it lists leave the shed count. Untick it and they go back on the shelf, and every move carries its cost into your expenses report.",
+  "excerpt": "With automatic stock deduction, you never subtract a sack by hand again. The NPK Plus Calculator counts the bags each lot needs, and when you tick a fertilizer or spray task done on the anee.io board, the materials it lists leave the shed count. Untick it and they go back on the shelf, and every move carries its cost into your expenses report.",
   "heroImage": {
     "src": "/images/site/app/how/stock.webp",
     "alt": "The anee.io inventory shed for automatic stock deduction: complete 14 14 14, muriate of potash, tricyclazole fungicide and urea, each with bags on hand and price per bag",
@@ -98,11 +98,25 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Buy what the plan needs, not more"
+      "text": "Buy What the Plan Needs With NPK Plus, Not More",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Automatic stock deduction tells you what is left, and the plan tells you what is still to come. Put the two together before you drive to the agri supply. First, work out the bags each lot needs with our guide to [fertilizer calculation](/blog/fertilizer-calculation). Then subtract what the shed already holds, say 6 bags of [14 14 14 fertilizer](/blog/complete-fertilizer-14-14-14) left from basal. A fertilizer computation done this way stops the extra sack that sits in the bodega until next season.\n\nThe inventory comes with the Solo Farmer and Farm Owner plans. On Farm Owner, each worker's [team login](/features/team-logins) can view the shed or edit it, as you choose. The full shed, with its units and moves, is on the [farm inventory and expenses](/features/farm-inventory-and-expenses) page."
+      "text": "Automatic stock deduction tells you what is left, and anee.io's analysis tools tell you what is still to come. Put the two together before you drive to the agri supply."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the bags each lot needs for its target yield, macro and micro nutrients both. Subtract what the shed already holds, say 6 bags of [14 14 14 fertilizer](/blog/complete-fertilizer-14-14-14) left from basal, and buy only the rest.",
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** dates every fertilizer and spray task of the season. Put it on the cropping schedule and each task carries its materials, so the shed spends them on the right day.",
+        "**[LCC Checker](/features/lcc-checker)** tells you when palay really needs nitrogen, so a bag of urea leaves the shed when it raises the yield, not a week early."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "A fertilizer computation done this way stops the extra sack that sits in the bodega until next season, and our guide to [fertilizer calculation](/blog/fertilizer-calculation) shows the arithmetic. Libre is free forever, and NPK Plus with the analyses comes with Libre + Anee at PHP 100 a month.\n\nThe inventory comes with the Solo Farmer and Farm Owner plans. On Farm Owner, each worker's [team login](/features/team-logins) can view the shed or edit it, as you choose. The full shed, with its units and moves, is on the [farm inventory and expenses](/features/farm-inventory-and-expenses) page."
     },
     {
       "type": "heading",
@@ -122,7 +136,7 @@
     {
       "type": "cta",
       "title": "Let the shed count itself",
-      "text": "Sign up free, then open the inventory on the Solo Farmer or Farm Owner plan.",
+      "text": "Sign up free and count the bags with NPK Plus on Libre + Anee. Then open the inventory on the Solo Farmer or Farm Owner plan.",
       "label": "Create a free account",
       "url": "/signup"
     },

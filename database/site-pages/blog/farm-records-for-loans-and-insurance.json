@@ -16,7 +16,7 @@
     "farm plan and budget",
     "agricultural loan requirements"
   ],
-  "excerpt": "Most farm loans and crop insurance in the Philippines start with three things: your RSBSA registration, proof that you own, rent or till the land, and a farm plan and budget for the season. PCIC also asks for planting and harvest dates and the farm's location, and a claim needs a notice of loss on time. Good farm records for loans and insurance make each of these quick to fill. In anee.io, a farm app built for Filipino farmers, the plan, dates, costs and photos stay in one place.",
+  "excerpt": "Farm records for loans and crop insurance in the Philippines start with your RSBSA registration, proof that you own, rent or till the land, and a farm plan and budget. PCIC also asks for planting and harvest dates and the farm's location, and a claim needs a notice of loss on time. In anee.io, the Crop Protocol Analysis and NPK Plus build the plan and budget, the When to Plant Analysis steers the crop away from typhoon weeks, and dates, costs and photos stay in one place.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-records-for-loans-and-insurance.webp",
     "alt": "Rice field flooded by Typhoon Ketsana days before harvest in the Philippines",
@@ -190,6 +190,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Build the Plan and Budget, and Avoid the Loss, with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Insurance pays back part of a loss. A better season avoids the loss, and a budget built from your own lot is one a lender can trust. anee.io's analyses help with both."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your lot, every fertilizer, spray and task on its date, the base of the farm plan and budget that PCIC and lenders ask for.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for the target yield, so the fertilizer line of your budget is real and no sack is wasted.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the planting weeks from twenty years of your town's weather and the El Niño or La Niña outlook, so the crop is less likely to meet a typhoon at heading.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain radar and typhoons near the lot, so you can harvest early or photograph each lot before the storm arrives."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre plus Anee, and the cost and profit reports come with Solo Farmer."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How does anee.io help with farm records for loans?"
     },
     {
@@ -199,7 +223,7 @@
     {
       "type": "cta",
       "title": "Keep your loan and insurance records ready",
-      "text": "Sign up free, add your lots, and keep your plan, planting dates and photos together for the whole season.",
+      "text": "Start free, build the season plan with the Crop Protocol Analysis and NPK Plus, and keep your planting dates and photos together for the whole season.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -211,6 +235,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with a farm plan and budget in the Philippines?",
+          "a": "anee.io helps you build it from your own lot. The Crop Protocol Analysis writes every fertilizer, spray and task on its date, NPK Plus counts the fertilizer bags for the target yield, and the When to Plant Analysis picks planting weeks away from typhoons. Libre is free forever, these tools come with Libre plus Anee, and the cost reports come with Solo Farmer."
+        },
         {
           "q": "Do I need RSBSA registration for crop insurance?",
           "a": "RSBSA registration makes you eligible for DA programs, crop and livestock insurance among them. Register at your Municipal Agriculture Office first, then ask PCIC what else your cover needs."

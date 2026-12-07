@@ -16,7 +16,7 @@
     "farm buyers",
     "selling palay"
   ],
-  "excerpt": "There is no single best online marketplace for farmers in the Philippines. Most farmers sell best through a mix: DA Kadiwa outlets and buyer matching, NFA buying stations for palay, a cooperative, and online selling to buyers they can deliver to. anee.io, a farm app built for Filipino farmers, is not a marketplace and does not buy or sell produce, but it keeps your harvest records, buyers and prices so you sell from real numbers.",
+  "excerpt": "There is no single best online marketplace for farmers in the Philippines. Most farmers sell best through a mix: DA Kadiwa outlets and buyer matching, NFA buying stations for palay, a cooperative, and online selling to buyers they can deliver to. anee.io is not a marketplace, but its Market Price Forecast shows the best months to sell, the Benta o Bilad Calculator weighs wet against dried palay in pesos, and your buyers and prices stay on record.",
   "heroImage": {
     "src": "/images/site/guides/blog-online-marketplace-for-farmers-philippines.webp",
     "alt": "Vegetable stalls of farmer groups at a Kadiwa ng Pangulo market in Cebu",
@@ -34,7 +34,7 @@
         "Government channels such as Kadiwa stores and DA buyer matching usually work through registered farmer groups.",
         "The NFA buys palay from farmers listed in the RSBSA, at its buying stations, with moisture and purity standards.",
         "Online selling through social media, chat apps or marketplace sites suits buyers you can reach and deliver to.",
-        "anee.io does not buy produce, sell inputs or take payments. It keeps your records, contacts and community in one place."
+        "anee.io does not buy produce, sell inputs or take payments. It shows the best months to sell, weighs selling wet against drying first, and keeps your records and contacts in one place."
       ]
     },
     {
@@ -199,29 +199,35 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help you sell if it is not a marketplace?"
+      "text": "How does anee.io help you sell if it is not a marketplace?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io does not buy your harvest, sell you inputs or handle payments for produce. Its Shop is marked coming soon and is not open. What it does is keep the facts that make you a better seller."
+      "text": "anee.io does not buy your harvest, sell you inputs or handle payments for produce. Its Shop is marked coming soon and is not open. What it does is help you sell at the right time and price, then keep the facts that make you a better seller."
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
+        "**The Market Price Forecast** shows the best months to sell from the [price history](/blog/palay-price-philippines) where you farm, so you know when holding the harvest pays.",
+        "**The Benta o Bilad Calculator** tells you in pesos if your palay pays more sold wet now or [dried first](/blog/palay-drying). It is free on every plan.",
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** compares the crops that fit your land, season and market, so you plant what buyers will pay for.",
         "**[Harvest records](/features/harvest-records)**: after harvest, note the yield and moisture per lot, the buyer and the price, and any problems. Next season you plan from real numbers.",
         "**Contact List**: keep buyers, traders and haulers with notes and tags such as Buyer, so you find them in seconds every season.",
-        "**Profit Report**: your sales from the harvest records against everything the season cost, on paid plans.",
-        "**Compare Reports**: two seasons side by side, and Anee explains what changed, using credits.",
-        "**The community**: ask other growers where they sell and what buyers paid this week."
+        "**Profit Report**: your sales from the harvest records against everything the season cost, on Solo Farmer."
       ]
     },
     {
+      "type": "text",
+      "text": "Libre is free forever. The Market Price Forecast and the What to Plant Analysis come with Libre plus Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
-      "title": "Keep every buyer and price on record",
-      "text": "Start free on Libre, log your next harvest, and see which buyer really paid best.",
-      "label": "See harvest records",
-      "url": "/features/harvest-records"
+      "title": "Sell at the right time and keep every price on record",
+      "text": "Start free with the Benta o Bilad Calculator, see the best months to sell with the Market Price Forecast, and log which buyer really paid best.",
+      "label": "Start free",
+      "url": "/signup"
     },
     {
       "type": "heading",
@@ -232,12 +238,16 @@
       "type": "faq",
       "items": [
         {
+          "q": "Which app helps Filipino farmers sell at a better price?",
+          "a": "anee.io is not a marketplace, but it helps you sell well. The Market Price Forecast shows the best months to sell from the price history where you farm, and the Benta o Bilad Calculator weighs selling palay wet against drying it first, in pesos. Libre is free forever and includes the calculator, and the forecast comes with Libre plus Anee."
+        },
+        {
           "q": "What is the best online marketplace for farmers in the Philippines?",
           "a": "No single platform is best for every crop. Palay often sells best to the NFA, a miller or a trusted trader, while vegetables and fruit can sell direct online or through Kadiwa. Most farmers do best with two or three channels and good records."
         },
         {
           "q": "Does anee.io buy or sell farm products?",
-          "a": "No. anee.io is a farm app, not a marketplace. It does not buy produce, sell inputs or take payments for produce. It helps you keep harvest records, buyer contacts and prices, and it has a farmer community."
+          "a": "No. anee.io is a farm app, not a marketplace. It does not buy produce, sell inputs or take payments for produce. It shows the best months to sell, weighs selling wet against drying first, and keeps harvest records, buyer contacts and prices."
         },
         {
           "q": "How can I sell palay to the NFA?",

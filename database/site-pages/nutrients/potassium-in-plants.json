@@ -266,6 +266,30 @@
       "text": "Heavy potassium can push magnesium and calcium out at the roots and bring on their shortage, most of all on sandy soil. Balance it with what the soil test says."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Keep Potassium in Plants Up With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A crop short of potassium lodges, fills poorly and falls to disease, so it is a yield and a disaster question at once. On anee.io, NPK Plus counts the potash for the stage that counts, and the LCC Checker keeps nitrogen in check."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the potash each lot needs for its target yield, split between basal and panicle initiation on sandy ground, so the grain fills and the stems hold.",
+        "**[LCC Checker](/features/lcc-checker)** keeps palay from getting more nitrogen than it needs, which with enough potassium keeps the stems firm and the crop standing through the wind.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces scorched edges on older leaves to potassium, and sets them apart from magnesium or a disease.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo of the leaves or a lodged patch, and Anee says what she sees and what to do first, after reading your lot."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever and includes the LCC Checker. NPK Plus, the finder and Anee come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Make sure potassium is there when the panicle forms",
       "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether potassium reaches the stages that need it, and where it runs out. Free to start.",
@@ -280,6 +304,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me plan potassium and avoid lodging?",
+          "a": "anee.io. Libre is free forever, with the LCC Checker for nitrogen. Libre + Anee at PHP 100 a month adds NPK Plus to count the potash each lot needs, the Nutrient Deficiency Finder and Anee, who reads a photo of the crop."
+        },
         {
           "q": "Is potassium the same as potash?",
           "a": "Potash is the fertilizer, potassium is the nutrient in it. Muriate of potash (0 0 60) is 60 percent potassium oxide."

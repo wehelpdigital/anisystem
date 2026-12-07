@@ -14,7 +14,7 @@
     "fertilizer for eggplant",
     "fertilizer for potatoes"
   ],
-  "excerpt": "The best fertilizer for tomatoes in the Philippines is a program by stage, not one bag. Work decomposed manure into the field and put a tablespoon of complete fertilizer 14 14 14 in each planting hole. Then side dress urea and muriate of potash at about 2 weeks and at 30 days after transplanting. Once fruit sets, potassium and steady water matter more than extra nitrogen. anee.io, a farm app built for Filipino farmers, dates each dose from your own transplanting day.",
+  "excerpt": "The best fertilizer for tomatoes in the Philippines is a program by stage, not one bag. Work decomposed manure into the field and put a tablespoon of complete fertilizer 14 14 14 in each planting hole. Then side dress urea and muriate of potash at about 2 weeks and at 30 days after transplanting. Once fruit sets, potassium and steady water matter more than extra nitrogen. In anee.io, NPK Plus checks if potash falls short, and the finders tell hunger from sickness.",
   "heroImage": {
     "src": "/images/site/guides/blog-fertilizer-for-tomatoes.webp",
     "alt": "Young tomato plants on silver plastic mulch beds with bamboo stakes in San Ildefonso, Bulacan, ready for their first fertilizer for tomatoes",
@@ -160,16 +160,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io keep a tomato feeding plan on schedule?"
+      "text": "How does anee.io help tomatoes fill more fruit?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Every dose above counts from transplanting, so the dates move with each planting. In anee.io you write the program once in the [Protocol Builder](/features/protocol-builder), each task on its DAT count. Then the [cropping calendar](/features/cropping-calendar) dates every dose from each lot's own day zero.\n\nThe [NPK Plus calculator](/features/npk-plus-calculator) adds up the N, P and K in your plan, so you see if potash falls short. If leaves curl or fruit rots, the [Pest and Disease Finders](/features/pest-and-disease-finders) help you tell hunger from sickness. Our pages on [tomato leaf curl](/diseases/tomato-leaf-curl), [bacterial wilt](/diseases/bacterial-wilt) and [late blight](/diseases/late-blight) go deeper. Or send a photo to Anee, the smart farm technician inside anee.io, who answers in Tagalog or English and uses credits."
+      "text": "anee.io checks the feeding plan and the plants before a weak spot costs you fruit."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** adds up the N, P and K in your plan, so you see if potash falls short while the fruit fills.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** names the likely missing nutrient from the leaves, so you fix hunger before the yield drops.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** help you tell hunger from sickness when leaves curl or fruit rots. Our pages on [tomato leaf curl](/diseases/tomato-leaf-curl), [bacterial wilt](/diseases/bacterial-wilt) and [late blight](/diseases/late-blight) go deeper.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, reads a photo of the plant and answers in Tagalog or English. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Every dose above counts from transplanting, so the dates move with each planting. You write the program once in the [Protocol Builder](/features/protocol-builder), each task on its DAT count. Then the [cropping calendar](/features/cropping-calendar) dates every dose from each lot's own day zero.\n\nLibre is free forever and keeps the calendar. NPK Plus, the finders and Anee come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",
-      "title": "Put every tomato feeding on a date",
-      "text": "Sign up free, add your tomato lots and transplanting days, and let anee.io date each dose.",
+      "title": "Feed tomatoes for more sound fruit",
+      "text": "Start free with your tomato lots and transplanting days, then add NPK Plus and Anee to check every dose.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -181,6 +196,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me fertilize tomatoes in the Philippines?",
+          "a": "anee.io. NPK Plus checks the N, P and K in your plan, the Nutrient Deficiency Finder names what a yellow leaf lacks, and Anee reads a photo of the plant. They come with Libre plus Anee at PHP 100 a month. Libre is free forever and dates every dose."
+        },
         {
           "q": "How often should I fertilize tomatoes?",
           "a": "Without a soil test, the usual program feeds tomato four times. Seedlings get a starter drench and transplants get 14 14 14. Then the plants get urea and muriate of potash at about 2 weeks and at 30 days after transplanting."

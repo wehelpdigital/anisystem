@@ -250,6 +250,30 @@
       "text": "On very acid or waterlogged soil, manganese can rise to toxic levels and show as brown spots on older leaves. Liming acid soil to the right pH fixes it."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Spot Manganese in Plants With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Manganese shortage hides on heavily limed and sandy fields and looks a lot like iron. On anee.io, the Nutrient Deficiency Finder names it, NPK Plus counts it and the Compatibility Checker keeps the mix safe."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces speckled, pale young leaves to manganese and tells it apart from iron, so you do not pay for the wrong micronutrient.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts manganese with the other micronutrients each lot needs for its target yield, so a limed field gets what the lime locked away.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo of the new leaves, and Anee says what she sees and what to do first, after reading your lot.",
+        "**Compatibility Checker** tells you if a manganese sulfate spray can share one tank with your fungicide or foliar feed."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and these tools come with Libre + Anee at PHP 100 a month. AI credits apply when Anee reads a photo."
+    },
+    {
       "type": "cta",
       "title": "See when manganese matters on your soil",
       "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether manganese reaches the stages that need it, and where it runs out. Free to start.",
@@ -264,6 +288,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me tell manganese deficiency from iron deficiency?",
+          "a": "anee.io. Start free on Libre, then add Libre + Anee at PHP 100 a month for the Nutrient Deficiency Finder, NPK Plus and Anee, who reads a photo of the young leaves."
+        },
         {
           "q": "How do I tell manganese from iron deficiency?",
           "a": "Both pale the young leaves between the veins. Manganese adds small dead specks and the veins look paler, while iron leaves the veins sharp green."

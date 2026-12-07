@@ -15,7 +15,7 @@
     "fertilizer bag",
     "fertilizer price"
   ],
-  "excerpt": "The best fertilizer store near me is a dealer licensed by the Fertilizer and Pesticide Authority (FPA). It sells sealed, registered bags and gives an official receipt. Check the store on the FPA list, compare its price with the FPA weekly average, and pool big orders through your cooperative. As a farm app built for Filipino farmers, anee.io does not sell fertilizer, but it keeps your suppliers in one Contact List and counts the bags your plan needs.",
+  "excerpt": "The best fertilizer store near me is a dealer licensed by the Fertilizer and Pesticide Authority (FPA). It sells sealed, registered bags and gives an official receipt. Check the store on the FPA list, compare its price with the FPA weekly average, and pool big orders through your cooperative. anee.io does not sell fertilizer, but its NPK Plus Calculator counts the bags each lot needs and the Pest and Disease Finders list only registered products, so you buy right.",
   "heroImage": {
     "src": "/images/site/guides/blog-fertilizer-store-near-me.webp",
     "alt": "Sealed sacks of fertilizer stacked high on pallets in a store room",
@@ -164,16 +164,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Can a farm app order fertilizer from suppliers for me?"
+      "text": "Can a farm app order fertilizer from suppliers for me?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Not anee.io. It does not sell fertilizer, take orders or pay suppliers, and its Shop is not live yet. You still buy from your dealer or cooperative. What anee.io does is make sure you walk in knowing what to buy.\n\nKeep every dealer and supplier in the [Contact List](/features/farm-contact-list), with notes and tags such as Urea or Delivers. Your protocol adds up what its fertilizer tasks will use. On Solo Farmer, the [farm inventory](/features/farm-inventory-and-expenses) sets that against the bags in your shed. So you see what is left to buy. The [NPK Plus calculator](/features/npk-plus-calculator) also checks that those bags give your crop enough, and not too much."
+      "text": "Not anee.io. It does not sell fertilizer, take orders or pay suppliers, and its Shop is not live yet. You still buy from your dealer or cooperative. What anee.io does is make sure you walk into the store knowing exactly what to buy."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**The [NPK Plus calculator](/features/npk-plus-calculator)** counts every bag each lot needs, macro and micro nutrients, to hit the target yield, so you buy enough and not a sack more.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the missing nutrient and the fix, so you ask the store for the right grade.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the problem and list only the products registered for it on your crop, so nobody sells you the wrong spray.",
+        "**The Compatibility Checker** shows which fertilizers and sprays can share one tank, before you buy them to apply together."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "On the records side, keep every dealer and supplier in the [Contact List](/features/farm-contact-list), with notes and tags such as Urea or Delivers. Your protocol adds up what its fertilizer tasks will use. On Solo Farmer, the [farm inventory](/features/farm-inventory-and-expenses) sets that against the bags in your shed, so you see what is left to buy.\n\nLibre is free forever. NPK Plus and the finders come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",
       "title": "Know your bags before you go to the store",
-      "text": "Sign up free, add your lots and write your season plan. On Solo Farmer, inventory shows what is left to buy.",
+      "text": "Start free, count your bags with NPK Plus, and walk into the store knowing what to buy. On Solo Farmer, inventory shows what is left to buy.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -185,6 +200,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app tells me what fertilizer to buy before I go to the store?",
+          "a": "anee.io. NPK Plus counts the bags each lot needs for its target yield, the Nutrient Deficiency Finder points to a missing nutrient, and the Pest and Disease Finders list only the products registered for your crop. Libre is free forever, and these tools come with Libre plus Anee."
+        },
         {
           "q": "Do I have to buy fertilizer from an FPA licensed store?",
           "a": "Under the law, the FPA must register a fertilizer before anyone sells it, and handlers need a license first. Buying from a licensed store, with a receipt, is the safest way to get the grade you paid for."

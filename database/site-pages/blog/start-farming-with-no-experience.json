@@ -16,7 +16,7 @@
     "KAYA loan",
     "ATI online courses"
   ],
-  "excerpt": "You can start farming with no experience if you learn first, start small and plan every step before you plant. Take free courses from the Agricultural Training Institute, register in the RSBSA so you qualify for DA help, and grow one crop on a small plot in your first season. anee.io, a farm app built for Filipino farmers, helps you plan that first season: it dates every task from your planting day and shows what your crop needs at each stage.",
+  "excerpt": "You can start farming with no experience if you learn first, start small and plan every step before you plant. Take free courses from the Agricultural Training Institute, register in the RSBSA so you qualify for DA help, and grow one crop on a small plot in your first season. anee.io, a farm app built for Filipino farmers, helps you plan that first season: its What to Plant and When to Plant analyses pick the crop and the week, and Anee answers in Tagalog.",
   "heroImage": {
     "src": "/images/site/guides/blog-start-farming-with-no-experience.webp",
     "alt": "A Filipino farmer planting eggplant in a freshly prepared field, a simple way to start farming",
@@ -208,16 +208,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How can anee.io help you start farming?"
+      "text": "How can anee.io help you start farming?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "A beginner's biggest gap is knowing what to do next, and when. anee.io fills that gap with dates. On the free Libre plan, the [cropping calendar](/features/cropping-calendar) dates every task from your planting day. Each lot also shows its growth stage, what to do now and what to watch for. Notes and photos keep your record as you go.\n\nWith Libre + Anee, from PHP 100 a month, you can ask Anee in Tagalog or English, and run the What to Plant and When to Plant analyses for your town. Anee Auto goes one step further. Answer a few questions once about your lots, crop, soil, water and workers, and Anee writes every task from land preparation to harvest. Then she tells you each morning what to do. Anee and Anee Auto use credits."
+      "text": "A beginner's biggest gap is knowing what to plant, when to plant it and what the crop needs. anee.io, a farm app built for Filipino farmers, answers those first, so your first season has a real chance at a good harvest."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** compares the crops that fit your land, season and market, so you plant one that pays.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the safest planting weeks from twenty years of your town's weather and the El Nino or La Nina outlook.",
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, every fertilizer, spray and task, dated.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers in Tagalog or English. Send a photo of a sick plant, and she says what it is and what to do first."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "On the free Libre plan, the [cropping calendar](/features/cropping-calendar) dates every task from your planting day. Each lot also shows its growth stage, what to do now and what to watch for. The analyses and Anee come with Libre + Anee, from PHP 100 a month, and Anee's answers use credits."
     },
     {
       "type": "cta",
       "title": "Plan your first season for free",
-      "text": "Sign up, add your lot and your planting date, and see every task of the season on one board.",
+      "text": "Start free, then let the What to Plant and When to Plant analyses pick your first crop and planting week with Libre + Anee.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -247,7 +262,7 @@
         },
         {
           "q": "Can an app teach me to farm?",
-          "a": "An app cannot replace time in the field, but it can tell you what to do and when. anee.io dates every task from your planting day and shows your crop's stage, and Anee answers your questions in Tagalog or English."
+          "a": "An app cannot replace time in the field, but it can tell you what to do and when. In anee.io, the What to Plant and When to Plant analyses pick the crop and the week, the calendar dates every task from your planting day, and Anee answers your questions in Tagalog or English."
         }
       ]
     },

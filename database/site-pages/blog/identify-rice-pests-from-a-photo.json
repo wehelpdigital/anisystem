@@ -154,11 +154,12 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How anee.io helps you identify rice pests from a photo"
+      "text": "How anee.io helps you identify rice pests from a photo",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Pick palay in the [Pest Finder in anee.io](/features/pest-and-disease-finders), then where you see the damage: the leaves, the stems, the panicles or the roots. It names the pests that fit, how to be sure, and the active ingredients with their groups, never brands. On a plan with Anee, you can send the photo to Anee, the smart farm technician inside anee.io. She reads it with your lot, its day count, the weather and what you already applied. Then she tells you what it most likely is and what to check next.\n\nQuick Capture saves each photo as a note on the season, with tags such as Pest or Lot 2. Next season you can look back at when the pest came. Anee needs internet and uses credits, while your notes and photos also work on the free Libre plan."
+      "text": "Pick palay in the [Pest Finder in anee.io](/features/pest-and-disease-finders), then where you see the damage: the leaves, the stems, the panicles or the roots. It names the pests that fit, how to be sure, and the active ingredients with their groups, never brands. On a plan with Anee, you can send the photo to Anee, the smart farm technician inside anee.io. She reads it with your lot, its day count, the weather and what you already applied. Then she tells you what it most likely is and what to check next.\n\nBeyond the photo, [Satellite Analysis](/features/satellite-analysis) shows stressed patches in the lot from space, so you know where to walk first before a hopperburn spreads. The [Coverage Planner](/features/residual-effect-calendar) then shows how many days a spray keeps working, so no stage is left open and no spray is wasted.\n\nQuick Capture saves each photo as a note on the season, with tags such as Pest or Lot 2. Next season you can look back at when the pest came. Libre is free forever and keeps your notes and photos. The Pest Finder, Anee and these tools come with Libre plus Anee, and Anee's answers use credits."
     },
     {
       "type": "cta",

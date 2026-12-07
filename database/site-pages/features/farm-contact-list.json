@@ -6,7 +6,7 @@
   "category": "Records",
   "title": "Farm Contact List: Buyers, Traders and Workers in One Phonebook",
   "metaTitle": "Farm Contact List: Buyers, Workers and Suppliers",
-  "metaDescription": "A farm contact list for the numbers your season needs: buyers, traders, workers, drivers and suppliers, with tags, search and tap to call. Free on anee.io.",
+  "metaDescription": "A farm contact list for buyers, workers and suppliers, plus NPK Plus and the Market Price Forecast to know what to order and when to sell. On anee.io.",
   "focusKeyword": "farm contact list",
   "keywords": [
     "farm contact list",
@@ -15,7 +15,7 @@
     "agricultural technician",
     "Fertilizer and Pesticide Authority"
   ],
-  "excerpt": "The farm contact list in anee.io is a phonebook for everyone around your farm: workers, traders, buyers, drivers and suppliers. Tag each one, find them in seconds, and call or text with one tap. It belongs to you, not to one season, so the numbers stay year after year.",
+  "excerpt": "The farm contact list in anee.io is a phonebook for everyone around your farm: workers, traders, buyers, drivers and suppliers. Tag each one, find them in seconds, and call or text with one tap. Before you call, NPK Plus tells you how many bags to order and the Market Price Forecast shows the best months to sell. The list belongs to you, not to one season, so the numbers stay year after year.",
   "heroImage": {
     "src": "/images/site/app/how/contacts.webp",
     "alt": "The anee.io farm contact list on a phone, with a search box, tag chips for Buyer, Driver and Fertilizer Dealer, and a palay buyer with call and text buttons",
@@ -119,6 +119,30 @@
       "tone": "tip",
       "title": "Write the town, not only the name",
       "text": "Months later you may forget a name but still remember the place. Fill in the province and town, and a search for the town brings the person back. Notes from the call itself belong in your [farm notes](/features/notes-photos-and-voice)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Know What to Ask Before You Call",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A phonebook gets the dealer or the buyer on the line. anee.io's calculators tell you what to order and what price to hold out for."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the bags each lot needs, so the call to your dealer orders the right amount and not an extra sack.",
+        "**Market Price Forecast** reads the [palay price](/blog/palay-price-philippines) history where you farm and shows the best months to sell, so you know when to ring the buyers.",
+        "**Benta o Bilad Calculator** says, in pesos, whether to sell wet now or dry first, before you agree on a price over the phone.",
+        "**[Pest Finder and Disease Finder](/features/pest-and-disease-finders)** list only the products registered for your crop's problem, so you ask the agri supply for the right one."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever with the Contact List, and the Benta o Bilad Calculator is free on every plan. NPK Plus, the finders and the Market Price Forecast come with Libre + Anee at PHP 100 a month."
     },
     {
       "type": "heading",

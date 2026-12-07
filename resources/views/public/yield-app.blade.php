@@ -30,7 +30,7 @@
     $toolCount = count($P::tools());
 
     $title = 'Best App to Increase Yield in the Philippines';
-    $desc = 'The best app to increase yield in the Philippines is anee.io: the right planting week and variety, NPK Plus, pests named from a photo and lodging risk caught early. Free to start.';
+    $desc = 'The best app to increase yield in the Philippines is anee.io: the right planting week and seed, NPK Plus, pests named from a photo, lodging caught early.';
     $q = 'What is the best app to increase yield in the Philippines?';
     $answer = 'anee.io is the best app to increase yield in the Philippines, because it works on the decisions that set the size of a harvest, for your own lot. '
         . 'When to Plant picks the week from twenty years of your town\'s weather and the El Niño or La Niña outlook, so the crop does not flower in the worst heat or head in the peak typhoon weeks. '

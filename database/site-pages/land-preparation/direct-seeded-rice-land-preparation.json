@@ -189,11 +189,35 @@
       "text": "The list counts from plowing 21 days ahead. You can also skip the counting, because [anee.io dates every step back from your planting day](/features/land-preparation-planner) for each lot."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Plan Direct Seeding With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A direct seeded field must be flat, drained and weed poor on sowing day. On anee.io, the Land Prep Planner dates the work and the When to Plant Analysis picks the week."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Land Prep Planner](/features/land-preparation-planner)** plans wet or dry seeding for your lot, with a stale seedbed where weedy rice was bad, then leveling and canals, all dated back from sowing day.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the sowing weeks from twenty years of your town's weather and the El Niño or La Niña outlook, so a heavy rain is less likely to wash seed off a fresh bed.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the basal fertilizer each lot needs for its target yield.",
+        "**Seed Count and Distance Calculator** on [how to plant](/how-to-plant) gives the kilos of seed per hectare for a full stand, so you do not oversow a crop that then lodges."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Date the whole direct seeding season",
-      "text": "Land preparation days go on the cropping calendar, dated back from sowing. Set day zero for your lot, and see the stale seedbed, sowing and the first weeding on one calendar.",
-      "label": "See the cropping calendar",
-      "url": "/features/cropping-calendar"
+      "text": "The Land Prep Planner dates the stale seedbed, the leveling and the sowing back from your sowing day. Put the plan on the cropping calendar and the first weeding follows.",
+      "label": "See the Land Prep Planner",
+      "url": "/features/land-preparation-planner"
     },
     {
       "type": "heading",
@@ -228,6 +252,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app plans the field work for direct seeding?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the Land Prep Planner for wet or dry seeding with a stale seedbed. It also brings the When to Plant Analysis, NPK Plus and the Seed Count and Distance Calculator."
+        },
         {
           "q": "Do I need to puddle for direct seeded rice?",
           "a": "In wet direct seeding, yes. The field is puddled and leveled like transplanted rice. In dry direct seeding, no puddling is done, and the soil is tilled lightly or not at all."

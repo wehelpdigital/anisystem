@@ -6,10 +6,10 @@
   "category": "Irrigation",
   "title": "Drip Irrigation System: Parts, Setup and Costs for Small Farms",
   "metaTitle": "Drip Irrigation System: Parts, Setup and Care",
-  "metaDescription": "A drip irrigation system waters each plant at the root through tubes and emitters. See its parts, setup, pros and cons, and how to care for it.",
+  "metaDescription": "A drip irrigation system waters each plant at the root. See its parts, setup and care, and plan the watering and fertigation with anee.io's tools.",
   "focusKeyword": "drip irrigation system",
   "keywords": ["drip irrigation system", "drip irrigation systems", "drip tape", "surface irrigation", "fertigation", "irrigation for vegetables"],
-  "excerpt": "A drip irrigation system delivers water slowly, drop by drop, right at the base of each plant through tubes with small emitters. Very little water is lost to runoff or wet soil between rows, so it uses much less water than flooding or watering cans. Drip irrigation systems suit vegetables, fruit trees and other high value crops, and they can carry fertilizer in the water too.",
+  "excerpt": "A drip irrigation system delivers water slowly, drop by drop, right at the base of each plant through tubes with small emitters. Very little water is lost, so it uses much less water than flooding or watering cans. Drip irrigation systems suit vegetables, fruit trees and other high value crops, and they can carry fertilizer in the water too. anee.io's Crop Protocol Analysis writes each lot's watering, and NPK Plus counts what to feed through the lines.",
   "heroImage": {
     "src": "/images/site/guides/blog-drip-irrigation-system.webp",
     "alt": "Rows of young vegetables, each fed by a button dripper on a drip irrigation system line",
@@ -60,11 +60,19 @@
       "**Roll up and store tape** out of the sun between seasons if you plan to reuse it."
     ] },
     { "type": "text", "text": "Drip works best with good beds and good feeding. See [vegetable farming](/blog/vegetable-farming) for the full growing plan and [fertilizer for vegetables](/blog/fertilizer-for-vegetables-philippines) for what to feed through the lines." },
-    { "type": "heading", "level": 2, "text": "Schedule your watering with anee.io" },
-    { "type": "text", "text": "Even a drip system needs someone to turn it on at the right time. In anee.io, irrigation days go on the [cropping calendar](/features/cropping-calendar) for each lot, beside the fertilizer and spray tasks. The [farm weather forecast](/features/farm-weather-forecast) for each lot shows when rain is coming, so you skip a run and save water and fuel. Anee, the smart farm technician, answers your watering questions in Tagalog or English." },
-    { "type": "cta", "title": "Water on the right days", "text": "Put your irrigation on the calendar beside the week's weather for each lot.", "label": "See the weather forecast", "url": "/features/farm-weather-forecast" },
+    { "type": "heading", "level": 2, "text": "Schedule your watering with anee.io", "id": "tools" },
+    { "type": "text", "text": "Even a drip system needs someone to turn it on at the right time and feed it the right amount. These anee.io tools keep the crop from going thirsty or hungry, without wasting water or fertilizer." },
+    { "type": "list", "ordered": false, "items": [
+      "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, with a watering schedule built from twenty years of weather, your soil and your watering method, drip included.",
+      "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the fertilizer each lot needs to reach your target yield, so the fertigation doses add up and no sack is wasted.",
+      "**The Compatibility Checker** tells you which fertilizers and sprays can share one tank, before you mix them for the injector.",
+      "**[Satellite Weather](/features/satellite-weather)** shows rain radar and clouds near the lot, so you skip a run the rain will do and save water and fuel."
+    ] },
+    { "type": "text", "text": "Start free on Libre, then add these tools with Libre plus Anee when you are ready. Irrigation days go on the [cropping calendar](/features/cropping-calendar) for each lot, beside the fertilizer and spray tasks, with the [farm weather forecast](/features/farm-weather-forecast) next to them. Anee, the smart farm technician, answers your watering questions in Tagalog or English." },
+    { "type": "cta", "title": "Water and feed on the right days", "text": "Let the Crop Protocol Analysis write each lot's watering and NPK Plus count the fertigation, then follow it on the calendar beside the week's weather.", "label": "See Crop Protocol Analysis", "url": "/features/crop-protocol-analysis" },
     { "type": "heading", "level": 2, "text": "Questions about the drip irrigation system" },
     { "type": "faq", "items": [
+      { "q": "Which app helps plan drip irrigation and fertigation in the Philippines?", "a": "anee.io. The Crop Protocol Analysis writes a watering schedule for each lot from twenty years of weather and your soil, NPK Plus counts the fertilizer to feed through the lines, and Satellite Weather shows when rain will save you a run. Libre is free forever, and these tools come with Libre plus Anee." },
       { "q": "What is a drip irrigation system?", "a": "A way of watering that delivers water slowly through tubes and emitters right at the base of each plant, so little is wasted." },
       { "q": "What are the main parts of a drip irrigation system?", "a": "A water source, a pump or raised tank, a filter, main pipes, drip tape or drip line with emitters, valves and end caps." },
       { "q": "Is drip irrigation good for rice?", "a": "Lowland rice is grown flooded, so it uses surface irrigation. Drip suits vegetables, fruit trees and other high value crops." },

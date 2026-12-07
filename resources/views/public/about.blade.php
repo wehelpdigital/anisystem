@@ -23,8 +23,8 @@
 
 @section('title', $ph ? 'About anee.io: Named After Ani, the Palay Harvest' : 'About anee.io: Named After the Harvest')
 @section('meta_description', $ph
-    ? 'anee.io takes its name from ani, the harvest. A farm app built by agronomists for Filipino palay, mais and gulay farmers, from pagtatanim to the last sack.'
-    : 'anee.io takes its name from ani, the Filipino word for harvest. A farm app built by agronomists to plan every cropping season, from sowing to the last sack.')
+    ? 'anee.io is named after ani, the harvest. It began on our own farms, and its tools pick the planting week, count fertilizer and name pests for Filipino farmers.'
+    : 'anee.io is named after ani, the Filipino word for harvest. It began on our own farms, and its tools pick the planting week, count fertilizer and name pests.')
 
 {{-- ABOUT (rebuilt 2026-10-18, the owner: "it looks really bad"). The
      story in the order a reader asks it: who we are (a split hero with the
@@ -104,7 +104,7 @@
                 @foreach ([
                     ['Years in the field', 'Our team has helped farmers grow bigger harvests of ' . \App\Support\Region::t('rice') . ', ' . \App\Support\Region::t('corn') . ' and more through research, technician support, fertilization and farm management, with results recognized here and abroad.', 'team-thumbs', 'Two farmers giving a thumbs up beside their rice field'],
                     ['The system behind the results', 'To get the most from our own farms, our agronomists and technicians built a cropping schedule manager: every task counted from day zero, every cost written down, every season kept on record.', 'transplant', 'A farmer following his plan on a phone at transplanting time'],
-                    ['Now in your hands', 'anee.io puts that same system on your phone, with Anee, the smart farm technician, to answer when a technician cannot be there.', 'anee-chat-hand', 'A hand holding a phone with Anee answering in the middle of a rice field'],
+                    ['Now in your hands', 'anee.io puts that same system on your phone, with the farm tools that pick the planting week and the seed, count the fertilizer and name a pest from a photo, and Anee, the smart farm technician, to answer when a technician cannot be there.', 'anee-chat-hand', 'A hand holding a phone with Anee answering in the middle of a rice field'],
                 ] as $i => [$t, $p, $img, $alt])
                     @php $ch = $pic($img); @endphp
                     <li class="ab-chapter reveal" style="--reveal-delay: {{ $i * 0.12 }}s">
@@ -185,8 +185,8 @@
             </div>
             <ul class="ab-pillars">
                 @foreach ([
-                    ['A higher yield', 'Every task on its right day, counted from each lot\'s own day zero, so the crop gets what it needs when it needs it.', '<path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5"/>'],
-                    ['A lower cost', 'Every ' . ($ph ? 'peso' : 'dollar') . ' written down as it is spent, so nothing is wasted and nothing is forgotten.', '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'],
+                    ['A higher yield', 'When to Plant, Variety Ranking and NPK Plus get the big decisions right for each lot, and every task lands on its right day, so the crop gets what it needs when it needs it.', '<path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5"/>'],
+                    ['A lower cost', 'NPK Plus counts every sack before you buy it, the finders list only products registered for the problem, and every ' . ($ph ? 'peso' : 'dollar') . ' is written down as it is spent.', '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'],
                     ['A smarter next season', 'Every season leaves a record, so the next one starts from what worked on your own farm.', '<path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.1 15a7.5 7.5 0 0013.4 1.5M18.9 9A7.5 7.5 0 005.5 7.5"/>'],
                 ] as $i => [$t, $p, $ico])
                     <li class="ab-pillar reveal" style="--reveal-delay: {{ 0.1 + $i * 0.1 }}s">
@@ -214,7 +214,8 @@
                     has the numbers. A small farm has no room for a missed fertilizer day or a pest found a week late.
                 </p>
                 <p class="hp-p">
-                    So anee.io counts every task from each lot's own day zero, the way agronomists do. It works for
+                    So anee.io picks the planting week from twenty years of your town's weather, names a pest from a photo on the
+                    first day, and counts every task from each lot's own day zero, the way agronomists do. It works for
                     <a href="{{ url('/crops/pagtatanim-ng-palay') }}" class="ab-link">pagtatanim ng palay</a> in a Nueva Ecija
                     palayan, for mais in Isabela and Mindanao, and for gulay on the
                     <a href="{{ url('/crops/vegetables-philippines') }}" class="ab-link">vegetable farms of the Philippines</a>.

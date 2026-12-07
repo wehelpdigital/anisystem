@@ -6,7 +6,7 @@
   "category": "Farm Business",
   "title": "Which Farm Expense Management Software Gives Filipino Farms the Best Value?",
   "metaTitle": "Farm Expense Management Software for Filipino Farms",
-  "metaDescription": "Compare farm expense management software by value: what it must track, what it costs per crop, and how anee.io counts materials, labor and services.",
+  "metaDescription": "Compare farm expense management software by value, and see how anee.io cuts input costs with NPK Plus and Anee, then counts labor and services.",
   "focusKeyword": "farm expense management software",
   "keywords": [
     "farm expense management software",
@@ -16,7 +16,7 @@
     "cost of production",
     "profit per season"
   ],
-  "excerpt": "The best value farm expense management software records each cost where it happens, on the task in the field, and turns it into an expenses report and a real profit figure without retyping. Judge the price per crop and per hectare, not per month. anee.io, a farm app built for Filipino farmers, tracks materials, labor and services from PHP 200 a month, and you can try its free Libre plan first.",
+  "excerpt": "The best value farm expense management software records each cost where it happens and turns it into a real profit figure, and the best kind also helps you spend less. anee.io counts the fertilizer each lot needs with NPK Plus and lists only registered products for the pest you found, so no bag or bottle is wasted. Then it tracks materials, labor and services from PHP 200 a month. Judge the price per crop, not per month, and Libre is free forever.",
   "heroImage": {
     "src": "/images/site/lp/report-money.webp",
     "alt": "Season report in anee.io farm expense management software showing money in, money out and where the money went",
@@ -31,6 +31,7 @@
       "type": "list",
       "ordered": false,
       "items": [
+        "**Spend less before you record it.** NPK Plus counts the bags each lot really needs, and the Pest and Disease Finders keep you from buying the wrong spray.",
         "**Value means cost per crop.** Solo Farmer at PHP 1,800 a year comes to about PHP 900 a crop if you plant twice a year.",
         "**Labor is the big line.** In 2024 it took close to PHP 30,000 of the PHP 59,695 it cost to grow a hectare of palay.",
         "**Record costs at the source.** The best tools log materials, wages and services on the task, then build the reports for you.",
@@ -111,6 +112,31 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Cut farm expenses before they happen",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The cheapest cost is the one you never pay. Before any expense is logged, anee.io helps you spend less on inputs and on spray days that do not pay, so the report ends with a smaller cost and a bigger profit."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to reach your target yield, so you do not buy sacks the crop will never use.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the problem from what you see and list only products registered for it on your crop, so you never pay for the wrong pesticide.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how many days each spray and fertilizer keeps working, so you do not pay for a spray while the last one still protects the crop.",
+        "**The Compatibility Checker** tells you which fertilizers and sprays can share one tank, so one pass can carry both and the spray crew comes once.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, names a pest or disease from a photo and says what to do first, before it spreads into a costly outbreak. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools with Libre plus Anee when you are ready. Workers, inventory and every report come with Solo Farmer."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How do the anee.io plans compare per crop?"
     },
     {
@@ -133,7 +159,7 @@
           "Libre plus Anee",
           "PHP 100 a month or PHP 1,000 a year",
           "PHP 350",
-          "Anee's chat and analyses, with a few ads"
+          "Anee, NPK Plus, the Pest and Disease Finders and the other analyses, with no ads"
         ],
         [
           "Solo Farmer",
@@ -144,7 +170,7 @@
         [
           "Farm Owner",
           "See the pricing page",
-          "PHP 3,250",
+          "See the pricing page",
           "Everything unlimited, worker logins, the Collab Room, no ads"
         ]
       ]
@@ -186,7 +212,7 @@
     {
       "type": "cta",
       "title": "See every peso your season costs",
-      "text": "Start free on Libre, then move to Solo Farmer when you want workers, inventory and all reports.",
+      "text": "Start free on Libre and cut input costs with NPK Plus on Libre plus Anee. Move to Solo Farmer when you want workers, inventory and all reports.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -197,7 +223,7 @@
     },
     {
       "type": "text",
-      "text": "A notebook and a calculator still work for a small farm. A spreadsheet adds up for you, but few farmers fill it in from the field. Free rice apps for Android can keep your rice work, expenses and harvest, then sum up what the season cost to produce and what it likely earned. General bookkeeping apps can handle the money side too, but they do not know your lots, stages or crew.\n\nNow the limits of anee.io. It is a farm records app, not a bookkeeping system for tax filing. Libre and Libre plus Anee show a few ads, and Libre keeps one active season. Anee, the smart farm technician, needs internet and uses credits for her chats and analyses. For the cost side in detail, see our guide to the [cost of producing rice per hectare](/blog/cost-of-producing-rice-per-hectare)."
+      "text": "A notebook and a calculator still work for a small farm. A spreadsheet adds up for you, but few farmers fill it in from the field. Free rice apps for Android can keep your rice work, expenses and harvest, then sum up what the season cost to produce and what it likely earned. General bookkeeping apps can handle the money side too, but they do not know your lots, stages or crew.\n\nNow the limits of anee.io. It is a farm app for analyses and records, not a bookkeeping system for tax filing. Libre shows a few ads, and Libre and Libre plus Anee keep one active season. Anee, the smart farm technician, needs internet and uses credits for her chats and analyses. For the cost side in detail, see our guide to the [cost of producing rice per hectare](/blog/cost-of-producing-rice-per-hectare)."
     },
     {
       "type": "heading",
@@ -207,6 +233,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps cut farm expenses in the Philippines?",
+          "a": "anee.io. The NPK Plus Calculator counts the fertilizer each lot needs, the Pest and Disease Finders list only registered products for the problem you found, and the Coverage Planner shows how long each spray keeps working. Libre is free forever, these tools come with Libre plus Anee, and Solo Farmer adds the expenses and profit reports."
+        },
         {
           "q": "Is there free farm expense management software?",
           "a": "Yes, a spreadsheet costs nothing, and anee.io has a free Libre plan with one active season. Workers, inventory and all reports start with Solo Farmer at PHP 200 a month or PHP 1,800 a year."

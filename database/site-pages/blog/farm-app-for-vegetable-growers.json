@@ -6,14 +6,16 @@
   "category": "Farm Apps",
   "title": "Which Farm App for Vegetable Growers Gives the Best Value in the Philippines?",
   "metaTitle": "Farm App for Vegetable Growers: Best Value in Pesos",
-  "metaDescription": "Which farm app for vegetable growers gives the most for each peso? See what gulay farmers need, what anee.io costs, and what it does not do yet.",
+  "metaDescription": "Which farm app for vegetable growers gives the most for each peso? See the yield tools like When to Plant and the Pest Finder, the records, and the prices.",
   "focusKeyword": "farm app for vegetable growers",
   "keywords": [
     "farm app for vegetable growers",
+    "what to plant analysis",
+    "pest and disease finder",
     "harvest records",
     "farm inventory"
   ],
-  "excerpt": "The best value farm app for vegetable growers in the Philippines is the one that keeps track of many crops, many pickings and many small costs for the fewest pesos. anee.io, a farm app built for Filipino farmers, starts free, and its Solo Farmer plan costs PHP 1,800 a year. That is about 1.4 percent of PHP 132,480, the usual cost of one hectare of ampalaya. Value still depends on you using the records to decide what to plant, buy and sell next.",
+  "excerpt": "The best value farm app for vegetable growers in the Philippines helps you grow more gulay first, then keeps track of many crops, pickings and small costs. anee.io, a farm app built for Filipino farmers, has the What to Plant and When to Plant analyses, NPK Plus for fertilizer and the Pest and Disease Finders. Libre is free forever, Libre plus Anee costs PHP 100 a month, and Solo Farmer, at PHP 1,800 a year, adds workers, inventory and every report.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-app-for-vegetable-growers.webp",
     "alt": "Vegetable beds of different crops on a small farm in Santa Maria, Bulacan, the kind of farm a farm app for vegetable growers must track",
@@ -33,11 +35,37 @@
       "type": "list",
       "ordered": false,
       "items": [
+        "The best value comes from tools that raise the harvest: what to plant, when to plant, how much fertilizer and fast help with pests.",
         "A good farm app for vegetable growers handles several crops at once, each with its own planting day.",
         "It records every picking with the kilos, the price and the buyer, then adds them up for you.",
         "It tracks inputs and labor, because those are most of the cost on a vegetable farm.",
-        "On anee.io, Libre is free for one lot, and Solo Farmer at PHP 200 a month adds up to 5 lots per season, workers, inventory and all reports."
+        "On anee.io, Libre is free forever for one lot. Libre plus Anee, at PHP 100 a month, adds the analyses, NPK Plus and the finders, and Solo Farmer at PHP 200 a month adds up to 5 lots per season, workers, inventory and all reports."
       ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Tools in anee.io that help vegetable growers harvest more",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "On a gulay farm, the choices before planting and the first sign of a pest decide most of the harvest. anee.io, a farm app built for Filipino farmers, puts these tools beside your records."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** compares the crops that fit your land, season and market, so each bed grows the one that pays.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks from twenty years of your town's weather, so the picking weeks miss the heavy rain and typhoons.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the fertilizer bags each lot needs for its target harvest, so no sack is wasted.",
+        "**[Pest and Disease Finders](/features/pest-and-disease-finders)** name the problem from what you see and list only the products registered for it on your crop. Anee can also read a photo, and AI credits apply.",
+        "**[Coverage Planner](/features/residual-effect-calendar)** shows how many days each spray keeps working, so no picking week is left unprotected."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools with Libre plus Anee for PHP 100 a month."
     },
     {
       "type": "heading",
@@ -56,6 +84,16 @@
           "Need",
           "Why it matters",
           "In anee.io"
+        ],
+        [
+          "The right crop and planting weeks",
+          "A crop planted into heavy rain or a glut earns less",
+          "What to Plant and When to Plant Analysis"
+        ],
+        [
+          "Fertilizer for the target harvest",
+          "Too little cuts the pickings, too much wastes pesos",
+          "NPK Plus Calculator"
         ],
         [
           "Several crops at once",
@@ -131,7 +169,7 @@
         [
           "Libre plus Anee",
           "PHP 100 a month or PHP 1,000 a year",
-          "One plot, plus Anee's answers in Tagalog and her analyses"
+          "One plot, plus What to Plant, When to Plant, NPK Plus, the finders and Anee's answers in Tagalog"
         ],
         [
           "Solo Farmer",
@@ -151,8 +189,8 @@
     },
     {
       "type": "cta",
-      "title": "Track your gulay lots free",
-      "text": "Start on Libre with one lot, then add lots, workers and inventory when the farm grows.",
+      "title": "Grow more gulay, starting free",
+      "text": "Start on Libre with one lot. Add When to Plant, NPK Plus and the finders with Libre plus Anee, then lots, workers and inventory when the farm grows.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -166,7 +204,7 @@
       "items": [
         {
           "title": "Plan before you plant",
-          "text": "Add each bed or field as a lot with its crop and planting date. Growth stages cover 85 Philippine crops, gulay included, so each lot shows what to do and what to watch."
+          "text": "Run the What to Plant and When to Plant analyses, then add each bed or field as a lot with its crop and planting date. Growth stages cover 85 Philippine crops, gulay included, so each lot shows what to do and what to watch."
         },
         {
           "title": "Date the work",
@@ -205,6 +243,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps vegetable growers raise yield in the Philippines?",
+          "a": "anee.io. The What to Plant and When to Plant analyses pick the crop and the weeks, NPK Plus counts the fertilizer, and the Pest and Disease Finders name the problem before you spray. Libre is free forever, and these come with Libre plus Anee for PHP 100 a month."
+        },
         {
           "q": "Can one app handle ampalaya, tomato and eggplant at the same time?",
           "a": "Yes, if each crop is its own lot. In anee.io every lot keeps its own crop, variety and day zero. Libre allows one lot per season, Solo Farmer up to five, and Farm Owner has no limit."

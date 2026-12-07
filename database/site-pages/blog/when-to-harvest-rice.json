@@ -159,16 +159,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Know your harvest date in anee.io"
+      "text": "Know your harvest date in anee.io",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "In anee.io, [growth stages](/features/growth-stages-and-weather) show each lot's stage on any date, so you see which lot nears harvest first. Put the drain day, the harvest and the threshing on the [cropping calendar](/features/cropping-calendar). Each lot then gets its own dates from its own day zero.\n\nThe [weather forecast](/features/farm-weather-forecast) for each lot's location helps you pick a dry week for cutting. After harvest, write the sacks, weight and buyer in your [harvest records](/features/harvest-records), and the reports show your yield and profit per lot."
+      "text": "anee.io, a farm app built for Filipino farmers, has tools for the last weeks of the season, when a wrong day costs grain and pesos."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Realign by Anee](/features/realign-by-anee)** reads a lot's records, notes and weather and names its real growth stage and how many days it runs behind, so the harvest date follows the crop, not the calendar. It uses AI credits.",
+        "**[Satellite Weather](/features/satellite-weather)** shows the rain radar and any typhoon near the lot, so you cut in a dry spell and not into a storm.",
+        "**Heat Map Forecast** marks the best days and hours to work and dry for your lot, from the forecast and twenty years of weather there.",
+        "**Benta o Bilad Calculator** tells you in pesos whether to sell the palay wet or [dry it first](/blog/palay-drying). It is free on every plan."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Then put the drain day, the harvest and the threshing on the [cropping calendar](/features/cropping-calendar), and each lot gets its own dates from its own day zero, with its [growth stage](/features/growth-stages-and-weather) on any date. After harvest, write the sacks, weight and buyer in your [harvest records](/features/harvest-records)."
     },
     {
       "type": "cta",
       "title": "See your harvest week coming",
-      "text": "Sign up free, add your lots and their planting dates, and anee.io dates the drain, the harvest and the threshing for each one.",
+      "text": "Start free with the Benta o Bilad Calculator, then add Satellite Weather and Realign by Anee with Libre + Anee to cut in the right week.",
       "label": "Start free",
       "url": "/signup"
     },

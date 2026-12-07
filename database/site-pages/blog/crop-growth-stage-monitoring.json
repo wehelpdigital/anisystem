@@ -6,7 +6,7 @@
   "category": "Crop Health",
   "title": "What Is the Best Crop Growth Stage Monitoring Tool for Rice and Corn in the Philippines?",
   "metaTitle": "Crop Growth Stage Monitoring for Rice and Corn",
-  "metaDescription": "Crop growth stage monitoring for palay and mais: what a good tool must do, how to check each stage in the field, and what anee.io does and costs.",
+  "metaDescription": "Crop growth stage monitoring for palay and mais: what a good tool must do, how to check each stage, and how anee.io adds Realign, LCC and satellites.",
   "focusKeyword": "crop growth stage monitoring",
   "keywords": [
     "crop growth stage monitoring",
@@ -16,7 +16,7 @@
     "growth stages",
     "day zero"
   ],
-  "excerpt": "The best crop growth stage monitoring tool for rice and corn counts each lot's age from its own planting day, names the stage, and tells you what to do at that stage, with the weather beside it. You do not need costly gear, since a notebook, a ruler and a leaf color chart still work. For the counting, the farm app anee.io, built for Filipino farmers, shows the stage of every lot on any date for 85 crops, and its free plan includes it.",
+  "excerpt": "The best crop growth stage monitoring tool for rice and corn counts each lot's age from its own planting day, names the stage, and tells you what to do at that stage. anee.io shows the stage of every lot on any date for 85 crops, free. Realign by Anee finds the real stage of a lot that runs late, the LCC Checker tells you when palay needs nitrogen, and Satellite Analysis shows stressed parts of the lot from space. A notebook, a ruler and a leaf color chart still work too.",
   "heroImage": {
     "src": "/images/site/guides/blog-crop-growth-stage-monitoring.webp",
     "alt": "Young corn plants in rows at an early leaf stage in Baao, Camarines Sur, a field ready for crop growth stage monitoring",
@@ -40,7 +40,7 @@
         "A good tool counts days from each lot's own day zero (DAS, DAT or DAP) and names the stage for your variety.",
         "A count is still a guess until you walk the lot, so field checks must be easy to record.",
         "Paper costs nothing. An app saves the counting, adds the weather and keeps the record.",
-        "anee.io shows each lot's stage, what to do and what to watch on any date."
+        "anee.io shows each lot's stage on any date, Realign by Anee corrects a lot that runs late, and the LCC Checker and Satellite Analysis check the crop between visits."
       ]
     },
     {
@@ -141,6 +141,16 @@
           "Realign by Anee moves that lot's stage count. It uses credits."
         ],
         [
+          "Know when the crop needs nitrogen",
+          "Read a leaf color chart every 7 days",
+          "The LCC Checker, and with Anee it reads a photo of the leaves"
+        ],
+        [
+          "See the whole lot, not one corner",
+          "Walk several spots",
+          "Satellite Analysis reads crop health and stress from space, no drone"
+        ],
+        [
           "Work with no signal",
           "Always works",
           "Offline mode on every plan. Changes sync later."
@@ -168,7 +178,7 @@
           "text": "Check several spots, not just the edge near the road. Give a corn field its stage once half the plants reach it."
         },
         {
-          "title": "Measure instead of guessing",
+          "title": "Measure every 7 days",
           "text": "Count tillers, measure the water and read the leaf color chart every 7 days from 14 DAT or 21 DAS until early flowering."
         },
         {
@@ -186,11 +196,26 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io handle crop growth stage monitoring?"
+      "text": "How does anee.io handle crop growth stage monitoring?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "In anee.io you add each field as a lot with its crop, variety, size and day zero. Then the [growth stages and weather](/features/growth-stages-and-weather) page reads every lot on any date you pick: the stage, the day count, what to do now and what to watch for. The same stage shows on each day of the cropping calendar, so you plan the week with the crop in view.\n\nWhen a lot runs behind, [Realign by Anee](/features/realign-by-anee) reads its tasks, notes and weather and names the stage it is really in. Then it shifts that lot's stage count, while your calendar dates stay put. Also, [offline mode](/features/offline-farm-app) works on every plan, so you can read stages at the far lot with no signal."
+      "text": "In anee.io you add each field as a lot with its crop, variety, size and day zero. Then the [growth stages and weather](/features/growth-stages-and-weather) page reads every lot on any date you pick: the stage, the day count, what to do now and what to watch for. On top of that count, these tools check the crop itself, so each dose and spray lands at the stage that pays."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Realign by Anee](/features/realign-by-anee)** reads a late lot's tasks, notes and weather, names the stage it is really in, and shifts that lot's stage count while your calendar dates stay put. AI credits apply.",
+        "**The [LCC Checker](/features/lcc-checker)** tells you when palay needs nitrogen from the leaf color chart, for firm stems and less lodging. With Anee it reads a photo of the leaves.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the lot from two kinds of satellites, even through clouds, so stress and dry spots show before they cost you the harvest.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how many days each spray and fertilizer keeps working against each stage, so no stage is left unprotected."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free with the stages and the LCC Checker on Libre, then add these tools with Libre plus Anee. Also, [offline mode](/features/offline-farm-app) works on every plan, so you can read stages at the far lot with no signal."
     },
     {
       "type": "image",
@@ -201,7 +226,7 @@
     {
       "type": "cta",
       "title": "See each lot's stage on any date",
-      "text": "Add your lots and their planting days, and anee.io reads the stage of every lot for you.",
+      "text": "Add your lots and their planting days, and anee.io reads the stage of every lot for you. Add Realign, the LCC photo reading and Satellite Analysis with Libre plus Anee.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -212,7 +237,7 @@
     },
     {
       "type": "text",
-      "text": "Growth stages come with every plan. The free Libre plan covers one active season with activities, notes, growth stages and weather for today and tomorrow, and it shows a few ads. Libre plus Anee costs PHP 100 a month and adds Anee's chat, her analyses and Realign by Anee, which run on credits. Solo Farmer, at PHP 200 a month, opens three seasons, full weather, workers and inventory. The [pricing page](/pricing) lists every plan.\n\nBe clear about the limits too. The app counts days and reads your records, but it does not see the field unless you walk it, add notes and photos, or run a satellite reading. Anee also needs internet. For free ways to look closer, read how to [monitor crop health without a drone](/blog/monitor-crop-health-without-a-drone)."
+      "text": "Growth stages come with every plan. The free Libre plan covers one active season with activities, notes, growth stages and weather for today and tomorrow, and it shows a few ads. Libre plus Anee costs PHP 100 a month and adds Anee's chat, her analyses, Satellite Analysis and Realign by Anee, with AI credits for Anee's readings. Solo Farmer, at PHP 200 a month, opens three seasons, full weather, workers and inventory. The [pricing page](/pricing) lists every plan.\n\nBe clear about the limits too. The app counts days and reads your records, but it does not see the field unless you walk it, add notes and photos, or run a satellite reading. Anee also needs internet. For free ways to look closer, read how to [monitor crop health without a drone](/blog/monitor-crop-health-without-a-drone)."
     },
     {
       "type": "heading",
@@ -222,6 +247,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with crop growth stage monitoring in the Philippines?",
+          "a": "anee.io. It shows each lot's stage on any date for 85 crops, free. Realign by Anee finds the real stage of a lot that runs late, the LCC Checker tells you when palay needs nitrogen, and Satellite Analysis shows stressed parts of a lot from space. Libre is free forever with the stages and the LCC chart, and the rest comes with Libre plus Anee."
+        },
         {
           "q": "What are the growth stages of corn?",
           "a": "Corn starts at VE, when the shoot comes out, then counts V stages by leaves with a visible collar. VT is the tassel and R1 is silking. R2 to R5 follow the kernel from blister to dent, and R6 is physiological maturity, when a black layer forms at the kernel base."

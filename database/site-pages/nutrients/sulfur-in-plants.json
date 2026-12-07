@@ -251,6 +251,29 @@
       "text": "Large amounts of elemental sulfur or ammonium sulfate make the soil more acid over time. That helps an alkaline field but hurts an acid one, so watch the pH."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Pair Sulfur in Plants With Nitrogen Using anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A crop short of sulfur looks hungry for nitrogen, so farmers often add more urea and see no change. On anee.io, the Nutrient Deficiency Finder tells the two apart and NPK Plus counts both."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces pale leaves to sulfur when the top yellows first, and to nitrogen when the bottom does, so the next bag is the right one.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the sulfur your ammonium sulfate or other products bring against what each lot needs for its target yield, onions and legumes included.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo of a crop that stayed pale after urea, and Anee says what she sees and what to do first, after reading your lot."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply when Anee reads a photo."
+    },
+    {
       "type": "cta",
       "title": "Pair your sulfur with your nitrogen",
       "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether sulfur reaches the stages that need it, and where it runs out. Free to start.",
@@ -265,6 +288,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me tell sulfur deficiency from a lack of nitrogen?",
+          "a": "anee.io. Libre is free forever, and Libre + Anee at PHP 100 a month adds the Nutrient Deficiency Finder, NPK Plus for the sulfur count and Anee, who reads a photo of the pale crop."
+        },
         {
           "q": "Is sulfur the same as sulfate?",
           "a": "Sulfate is the form of sulfur that plant roots take up. Elemental sulfur has to be turned into sulfate by soil microbes first, which takes weeks."

@@ -6,7 +6,7 @@
   "category": "Farm Business",
   "title": "What Is the Best Farm Labor Tracking App for a Rice Farm in the Philippines?",
   "metaTitle": "Farm Labor Tracking App for Rice Farms in the Philippines",
-  "metaDescription": "Choosing a farm labor tracking app for palay? See what it must do, what labor costs per hectare, and how anee.io counts wages, days and costs.",
+  "metaDescription": "Choosing a farm labor tracking app for palay? See what it must do, what labor costs per hectare, and how anee.io plans work days, then counts wages.",
   "focusKeyword": "farm labor tracking app",
   "keywords": [
     "farm labor tracking app",
@@ -16,7 +16,7 @@
     "farm payroll app",
     "worker attendance"
   ],
-  "excerpt": "The best farm labor tracking app for a Philippine rice farm records who worked, on which task and lot, and at what rate. Then it adds those wages into the season's costs without typing anything twice. It should also keep working where there is no signal. That is what anee.io, a farm app built for Filipino farmers, does with its workers roster, attendance, payroll days and labor report. It starts at PHP 200 a month on the Solo Farmer plan.",
+  "excerpt": "The best farm labor tracking app for a Philippine rice farm records who worked, on which task and lot, and at what rate, then adds those wages into the season's costs by itself, even with no signal. anee.io also helps you waste fewer paid days: the Crop Protocol Analysis dates every task for your lot, and Satellite Weather keeps the spray crew out of the rain. Then its workers roster, attendance and labor report count each day, from PHP 200 a month on Solo Farmer.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-labor-tracking-app.webp",
     "alt": "Farm workers threshing palay beside a mechanical thresher during a rice harvest in Lubao, Pampanga",
@@ -115,6 +115,31 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Fewer wasted labor days with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Tracking labor shows where the money went. Planning it well keeps the money from going to work that brings no harvest. These anee.io tools cut the paid days you never needed."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, every fertilizer, spray and task dated, so you book the crew for the right days instead of a rushed fix after a missed dose.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain radar, clouds and typhoons near the lot, so you do not pay a spray crew on a day the rain washes the work away.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how many days each spray and fertilizer keeps working, so the crew does not spray again while the last one still protects the crop.",
+        "**The Compatibility Checker** tells you which fertilizers and sprays can share one tank, so one pass can do the work of two.",
+        "**The Hatian Calculator** works out the farm manager's fair share from the whole harvest, free on every plan."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, add the analyses with Libre plus Anee, and the workers roster comes with Solo Farmer."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How do I set up labor tracking in anee.io?"
     },
     {
@@ -144,8 +169,8 @@
     },
     {
       "type": "cta",
-      "title": "Count every worker day on your own farm",
-      "text": "See how anee.io keeps your crew, their rates, attendance and payroll days on one board, then try it free.",
+      "title": "Plan the work, then count every worker day",
+      "text": "Date the season's tasks with the Crop Protocol Analysis, then keep your crew, their rates, attendance and payroll days on one board. Try it free.",
       "label": "See workers and payroll",
       "url": "/features/farm-workers-and-payroll"
     },
@@ -175,6 +200,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps plan and track farm labor in the Philippines?",
+          "a": "anee.io. The Crop Protocol Analysis dates every task for your lot, Satellite Weather warns you before rain spoils a paid spray day, and the Coverage Planner stops sprays you do not need. Then the workers roster and labor report on Solo Farmer count each day. Libre is free forever, and the analyses come with Libre plus Anee."
+        },
         {
           "q": "Is there a free farm labor tracking app?",
           "a": "A notebook or spreadsheet costs nothing, and free rice apps for Android cover rice work and expenses. In anee.io, the free Libre plan covers activities and notes, but the workers roster and payroll start with Solo Farmer at PHP 200 a month."

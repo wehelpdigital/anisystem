@@ -14,7 +14,7 @@
     "fertilizer for calamansi",
     "pagtatanim ng puno"
   ],
-  "excerpt": "The right fertilizer for fruit trees depends on the tree's age. Young trees get small, split doses of urea or ammonium sulfate to grow their frame. Bearing trees get complete fertilizer 14 14 14 plus compost, more each year, in a ring under the edge of the canopy. Each year's dose is split between the start and end of the rains, while older calamansi gets three doses, the last after harvest. anee.io, a farm app built for Filipino farmers, keeps every orchard dose on a dated calendar.",
+  "excerpt": "The right fertilizer for fruit trees depends on the tree's age. Young trees get small, split doses of urea or ammonium sulfate. Bearing trees get complete fertilizer 14 14 14 plus compost, more each year, in a ring under the edge of the canopy. Each year's dose is split between the start and end of the rains, while older calamansi gets three doses, the last after harvest. In anee.io, NPK Plus checks each block's mix and the Nutrient Deficiency Finder names what a yellow leaf lacks.",
   "heroImage": {
     "src": "/images/site/guides/blog-fertilizer-for-fruit-trees.webp",
     "alt": "Rows of young calamansi trees in an orchard in Victoria, Tarlac, the kind of planting that needs fertilizer for fruit trees by age",
@@ -221,16 +221,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help you feed an orchard on time?"
+      "text": "How does anee.io help your fruit trees bear more?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Orchard doses come months apart, so they are easy to forget. In anee.io, each block of trees becomes a lot, and you can trace it on the [farm maps](/features/farm-maps). Then the [cropping calendar](/features/cropping-calendar) dates each split dose of fertilizer for fruit trees. The growth stages cover 85 Philippine crops, fruit trees among them.\n\nThe [NPK Plus calculator](/features/npk-plus-calculator) adds up the N, P and K in your mix. If leaves yellow or fruit drops, send a photo to Anee, the smart farm technician inside anee.io. She answers in Tagalog or English and uses credits."
+      "text": "anee.io helps you feed each block of trees for a bigger harvest, then keeps every dose on a date."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** adds up the N, P and K in your mix for each block, so bearing trees get the potash that sizes fruit and no bag is wasted.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** names the likely missing nutrient from the color and pattern on the leaves, such as zinc or boron, before flowering suffers.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name what attacks the leaves or fruit and list only the products registered for it on your crop.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, reads a photo of yellow leaves or dropped fruit and answers in Tagalog or English. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Orchard doses come months apart, so they are easy to forget. Each block of trees becomes a lot, and you can trace it on the [farm maps](/features/farm-maps). Then the [cropping calendar](/features/cropping-calendar) dates each split dose of fertilizer for fruit trees. The growth stages cover 85 Philippine crops, fruit trees among them.\n\nLibre is free forever and keeps the calendar. NPK Plus, the finders and Anee come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",
-      "title": "Never miss a split dose again",
-      "text": "Sign up free, add your orchard as a lot, and let anee.io date every fertilizer run.",
+      "title": "Feed every tree for a bigger harvest",
+      "text": "Start free with your orchard as a lot, then add NPK Plus and Anee to match each dose to the tree.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -242,6 +257,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me fertilize fruit trees in the Philippines?",
+          "a": "anee.io. NPK Plus checks the N, P and K in each block's mix, the Nutrient Deficiency Finder names what a yellow leaf lacks, and Anee reads a photo of the tree. They come with Libre plus Anee at PHP 100 a month. Libre is free forever and dates every dose."
+        },
         {
           "q": "How much fertilizer does a mango tree need?",
           "a": "It depends on age. Without a soil test, a mango tree of 7 to 8 years gets 2 kg of complete fertilizer a year. A tree over 20 years old gets 10 kg plus 15 to 20 kg of organic fertilizer, split in two."

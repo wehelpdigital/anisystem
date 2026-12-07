@@ -210,7 +210,7 @@ class LandingPage
         // the app does not have, or miss a new one (2026-10-13).
         'more' => [
             'headline' => '{tools} tools for your whole season, *in one app*',
-            'sub' => 'No more notebook, calculator, group chat and guessing. {freeTools} of them are free forever on Libre. Tap any tool to see how it helps.',
+            'sub' => 'The planting week, the variety, the fertilizer and the pest that just showed up, all in one app. {freeTools} of them are free forever on Libre. Tap any tool to see how it helps.',
             // An uploaded phone screenshot in place of the season's modules (blank: those).
             'image' => '',
         ],
@@ -247,18 +247,18 @@ class LandingPage
                 ['q' => 'What is Anee Auto?', 'a' => 'The easiest way to use anee.io. Answer a few questions about your farm once, and Anee plans the whole season, tells you each morning what to do, and moves the work herself when the rain comes or a worker cannot. You just follow.'],
                 ['q' => 'Is it hard to use?', 'a' => 'No. If you can send a photo in a chat, you can use anee.io. Add your lot and your crop, and your season plan is there, day by day. The main screens each have a short video that shows how they work.'],
                 ['q' => 'Do I need sensors, drones or special equipment?', 'a' => 'No. Precision agriculture in anee.io runs on what you already have: your phone, your crop\'s growth calendar, the forecast for your field, and your own records.'],
-                ['q' => 'Will it really increase my harvest?', 'a' => 'Yes. Anee raises your harvest by getting the big decisions right for your own lot. Before she answers she weighs your lot and its soil, your variety and its stage, the forecast, the El Niño or La Niña outlook and twenty years of your town\'s weather, so there is no guessing game. Knowing exactly when to apply, what to use, which variety to plant and the best date to plant raises your yield from the very first season and stops the losses that guessing brings. How much more you harvest depends on how much your field loses now and on the season\'s weather.'],
+                ['q' => 'Will it really increase my harvest?', 'a' => 'Yes. Anee raises your harvest by getting the big decisions right for your own lot. Before she answers she weighs your lot and its soil, your variety and its stage, the forecast, the El Niño or La Niña outlook and twenty years of your town\'s weather. Knowing exactly when to apply, what to use, which variety to plant and the best date to plant raises your yield from the very first season and cuts the losses from lodging, pests and bad timing. How much more you harvest depends on how much your field loses now and on the season\'s weather.'],
                 ['q' => 'Do I need a credit card?', 'a' => 'No. You sign up with {signupWays}. Paid plans are paid through {pay}, only if and when you choose one.'],
                 ['q' => 'Can I cancel any time?', 'a' => 'Nothing renews by itself. You pay for a month or a year at a time, and if you stop, your season and your records stay safe and readable.'],
                 ['q' => 'Does it work on my phone, even in the field?', 'a' => 'Yes. anee.io runs in the browser of any phone, tablet or computer, and it is built for the phone first. Solo Farmer and Farm Owner also keep working when the signal drops.'],
                 ['q' => 'Which crops does it know?', 'a' => '{crops} crops grown in the Philippines, each with its own growth stages and day count: rice transplanted or direct seeded, corn, vegetables, fruit trees and more.'],
-                ['q' => 'Can my workers use it too?', 'a' => 'Yes. On Solo Farmer you keep their days and their pay; on Farm Owner they log in themselves, and you choose what each one may see or do.'],
-                ['q' => 'Is my farm data private?', 'a' => 'Yes. Your seasons, notes and money are yours alone unless you choose to share something with the community.'],
+                ['q' => 'Can my workers use it too?', 'a' => 'Yes. On Solo Farmer you keep their days and their pay. On Farm Owner they log in themselves, and you choose what each one may see or do.'],
+                ['q' => 'Is my farm data private?', 'a' => 'Yes. Your seasons, notes and money are yours alone unless you choose to share them with your team.'],
             ],
         ],
         'closer' => [
-            'headline' => 'Ready to stop guessing? *Let\'s plan your season.*',
-            'sub' => 'Set up your first lot in two minutes. anee.io keeps the days, the weather and the money, so you can keep your eyes on the harvest.',
+            'headline' => 'Ready for a bigger harvest? *Let\'s plan your season.*',
+            'sub' => 'Set up your first lot in two minutes. When to Plant and NPK Plus plan the season, and anee.io keeps the days, the weather and the money, so you can keep your eyes on the harvest.',
             'cta' => 'Create my free account',
             'risk' => 'Free forever on Libre · No credit card · Upgrade only when you want',
             // An uploaded background in place of the farmer in the palay (blank: that one).

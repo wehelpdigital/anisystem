@@ -9,7 +9,7 @@
   "metaDescription": "Hybrid rice can out yield inbred palay, but needs new seed every season and good care. See how it works, seed rates, top hybrids and when it pays.",
   "focusKeyword": "hybrid rice",
   "keywords": ["hybrid rice", "rice hybrid", "hybrid rice varieties in the Philippines", "hybrid vs inbred rice", "hybrid rice seed rate"],
-  "excerpt": "Hybrid rice is palay grown from seed made by crossing two different parent lines. The first generation of that cross grows with extra vigor, so a good hybrid can yield more than an inbred variety on a well managed field. But the vigor lasts only one generation. You must buy new seed every season, the seed costs more, and the crop needs good water and fertilizer to pay back the extra cost.",
+  "excerpt": "Hybrid rice is palay grown from seed made by crossing two different parent lines. The first generation of that cross grows with extra vigor, so a good hybrid can yield more than an inbred variety on a well managed field. But the vigor lasts only one generation. You must buy new seed every season, the seed costs more, and the crop needs good water and fertilizer to pay back the extra cost. The Variety Ranking Analysis in anee.io ranks hybrids and inbreds for your lot before you buy seed.",
   "heroImage": {
     "src": "/images/site/guides/blog-hybrid-rice.webp",
     "alt": "A field of ripening rice in an inland valley, the kind of stand farmers plant hybrid rice to get",
@@ -56,11 +56,19 @@
       { "title": "Feed on time", "text": "Hybrids use more nutrients. Split the nitrogen and add potassium where the soil is short. See [fertilizer for rice](/blog/fertilizer-for-rice)." },
       { "title": "Keep water steady", "text": "Water stress at tillering and flowering costs a hybrid more yield than it costs a hardier inbred." }
     ] },
-    { "type": "heading", "level": 2, "text": "Compare varieties before you buy seed" },
-    { "type": "text", "text": "Choosing between a hybrid and an inbred is a money decision, so look at the numbers first. In anee.io, [Variety Research](/features/variety-research) compares varieties for your town and season, using their records and your local weather. The cropping calendar then dates the seedbed, transplanting and each fertilizer for the variety you pick, and the reports show your cost and yield per lot. Variety Research and Anee come with Libre plus Anee at PHP 100 a month." },
-    { "type": "cta", "title": "Compare hybrid and inbred for your farm", "text": "Let Anee compare varieties for your town, season and field before you spend on seed.", "label": "See Variety Research", "url": "/features/variety-research" },
+    { "type": "heading", "level": 2, "text": "Compare varieties before you buy seed", "id": "tools" },
+    { "type": "text", "text": "Choosing between a hybrid and an inbred is a money decision, so look at the numbers first. anee.io helps with four tools that rank the seed, size the planting and feed the crop that wins." },
+    { "type": "list", "ordered": false, "items": [
+      "**[Variety Ranking Analysis](/features/variety-research)** ranks the hybrids and inbreds for your lot by yield and by pest and weather tolerance, from real variety data and field results, before you buy seed.",
+      "**The [Seed Count and Distance Calculator](/how-to-plant)** shows how much seed to buy and how far apart to plant for a full stand, so costly hybrid seed is not wasted.",
+      "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for the hybrid's higher target yield, so the extra vigor is fed and no sack is wasted.",
+      "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the planting weeks from twenty years of your town's weather, so a hybrid flowers away from drought and typhoons."
+    ] },
+    { "type": "text", "text": "The cropping calendar then dates the seedbed, transplanting and each fertilizer for the variety you pick, and the reports show your cost and yield per lot. Libre is free forever, and these tools come with Libre plus Anee at PHP 100 a month." },
+    { "type": "cta", "title": "Compare hybrid and inbred for your farm", "text": "Start free, then let the Variety Ranking Analysis rank hybrids and inbreds for your town, season and field before you spend on seed.", "label": "See Variety Ranking", "url": "/features/variety-research" },
     { "type": "heading", "level": 2, "text": "Questions about hybrid rice" },
     { "type": "faq", "items": [
+      { "q": "Which app helps me choose between hybrid and inbred rice?", "a": "anee.io. The Variety Ranking Analysis ranks hybrids and inbreds for your lot by yield and tolerance, the Seed Count and Distance Calculator sizes the seed you buy, and NPK Plus counts the fertilizer for the target yield. Libre is free forever, and these tools come with Libre plus Anee." },
       { "q": "What is hybrid rice?", "a": "Rice grown from first generation seed of a cross between two parent lines. It grows with extra vigor and can yield more than inbred rice when well managed." },
       { "q": "Can I replant seed from hybrid rice?", "a": "No. The next generation grows unevenly and yields less. Buy new certified hybrid seed every season." },
       { "q": "How many kilograms of hybrid seed per hectare?", "a": "About 15 to 20 kilograms per hectare for transplanting, compared with about 40 kilograms for inbred seed. Follow the seed company's advice." },

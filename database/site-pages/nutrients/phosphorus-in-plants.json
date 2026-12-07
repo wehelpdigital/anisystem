@@ -264,6 +264,30 @@
       "text": "Phosphorus piled on season after season builds up in the soil and makes zinc and iron harder for the crop to take. If a soil test already shows plenty, put the money into the nutrient that is short instead."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Put Phosphorus in Plants Early With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Phosphorus must go in at planting, and a late fix rarely pays. On anee.io, NPK Plus counts it, a Crop Protocol Analysis dates it and the Nutrient Deficiency Finder spots a shortage."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the P2O5 each lot needs for its target yield from your soil test, so the basal dose of 16 20 0 or 14 14 14 is right the first time.",
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** dates the basal phosphorus for your lot at planting or the last harrowing, with every later dose on its own day.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces purple corn leaves and stunted, dark seedlings to phosphorus or to the cold, wet soil that hides it.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo of the young plants, and Anee says what she sees and what to do first, after reading your lot."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools with Libre + Anee at PHP 100 a month. AI credits apply to Anee's analyses."
+    },
+    {
       "type": "cta",
       "title": "Check that phosphorus is in before the roots need it",
       "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether phosphorus reaches the stages that need it, and where it runs out. Free to start.",
@@ -278,6 +302,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me plan phosphorus fertilizer?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds NPK Plus to count the P2O5 each lot needs, a Crop Protocol Analysis to date the basal dose and Anee to read a photo of the young crop."
+        },
         {
           "q": "Should phosphorus go in at planting or later?",
           "a": "At planting. Young roots need it first, and phosphorus moves very little in the soil, so it has to be close to the roots from the start. A late phosphorus topdress does little for the yield."

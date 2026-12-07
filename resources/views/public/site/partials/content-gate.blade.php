@@ -32,7 +32,7 @@
         'nutrient-deficiencies' => ['Find the missing nutrient and fix it', $guide . 'how to tell each deficiency from look alikes and how to be sure. What to apply and the fertilizers sold here come with Libre + Anee.'],
         'land-preparation' => ['Get every step of ' . \Illuminate\Support\Str::lower($name) . ' right', 'Register for free to read every step, then date each one on your own calendar with the Land Prep Planner, counted back from your planting day.'],
         'how-to-plant' => ['See every step of planting it the traditional way', 'Register for free to read every step with its day, the spacing, water and fertilizer, the common mistakes and what to change for a higher yield. Then send it to your Protocol Builder in one tap.'],
-        'crops' => ['Read the whole guide to ' . $name, 'Register for free to read the whole guide, then plan your season in anee.io with every task dated from your own planting day.'],
+        'crops' => ['Read the whole guide to ' . $name, 'Register for free to read the whole guide. With Libre + Anee, When to Plant, Variety Ranking and NPK Plus plan your season, with every task dated from your own planting day.'],
         default => ['Read the whole guide', null],
     };
 @endphp

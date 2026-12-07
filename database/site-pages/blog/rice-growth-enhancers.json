@@ -13,7 +13,7 @@
     "foliar fertilizer",
     "fertilizer spray"
   ],
-  "excerpt": "Sometimes, by a modest amount, and only on top of a sound NPK program. A growth enhancer for rice, whether a biostimulant, a foliar booster or a plant growth regulator, cannot replace the nitrogen, phosphorus and potassium the crop takes from the soil, and results vary from field to field. The only way to know if one pays on your farm is a fair side by side test. anee.io, a farm app built for Filipino farmers, keeps the records of both strips so the harvest decides.",
+  "excerpt": "Sometimes, by a modest amount, and only on top of a sound NPK program. A growth enhancer for rice, whether a biostimulant, a foliar booster or a plant growth regulator, cannot replace the nitrogen, phosphorus and potassium the crop takes from the soil, and results vary from field to field. The only way to know if one pays on your farm is a fair side by side test. The farm app anee.io checks your NPK program first with its NPK Plus Calculator, then keeps the records of both strips.",
   "heroImage": {
     "src": "/images/site/guides/blog-rice-growth-enhancers.webp",
     "alt": "Side by side rice plots in a field trial, the fair way to test a growth enhancer for rice",
@@ -172,6 +172,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Check the Basics Before a Growth Enhancer for Rice",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A booster pays only on top of a sound NPK program, so anee.io, the farm app built for Filipino farmers, starts there. These tools find the cheaper yield first."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag of nitrogen, phosphorus, potassium and micronutrients each lot needs for its target yield, so you fix a real shortage before you pay for a bottle.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the missing nutrient and the fix, so you know whether the crop lacks something a booster does not supply.",
+        "**[LCC Checker](/features/lcc-checker)** shows from the leaf color chart when your palay truly needs nitrogen, for firm stems and less lodging.",
+        "**Compatibility Checker** tells you whether the booster can share one tank with your insecticide or fungicide, so you save a spray trip without spoiling the mix."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and the LCC Checker works on it. NPK Plus, the Nutrient Deficiency Finder and the Compatibility Checker come with Libre + Anee at PHP 100 a month."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Record both strips in anee.io"
     },
     {
@@ -181,7 +205,7 @@
     {
       "type": "cta",
       "title": "Let the harvest decide",
-      "text": "Sign up free, set up a treated strip and a check strip as two lots, and record each harvest.",
+      "text": "Start free, check your NPK program with NPK Plus on Libre + Anee, then set up a treated strip and a check strip as two lots and record each harvest.",
       "label": "Start free",
       "url": "/signup"
     },

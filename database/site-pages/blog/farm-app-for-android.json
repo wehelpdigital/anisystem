@@ -6,13 +6,15 @@
   "category": "Farm Apps",
   "title": "Where Can I Download a Farm Management App for Android?",
   "metaTitle": "Farm App for Android: Where to Get It and How to Install",
-  "metaDescription": "Need a farm app for Android? Get rice apps on Google Play, or add anee.io to your home screen from Chrome. Steps, checks and costs here.",
+  "metaDescription": "Need a farm app for Android? Get rice apps on Google Play, or install anee.io from Chrome for When to Plant, NPK Plus and Anee's photo checks.",
   "focusKeyword": "farm app for android",
   "keywords": [
     "farm app for android",
-    "farm management app"
+    "farm management app",
+    "when to plant analysis",
+    "npk plus calculator"
   ],
-  "excerpt": "You can download a farm app for Android from Google Play, where you will find rice apps such as Binhing Palay and free rice calendar apps. anee.io, a farm app built for Filipino farmers, works another way. It is a web app, so you open anee.io in Chrome and install it to your home screen. It then opens like any other app, offline mode included, but it is not in the Play Store.",
+  "excerpt": "You can download a farm app for Android from Google Play, where you will find rice apps such as Binhing Palay and free rice calendar apps. anee.io, a farm app built for Filipino farmers, works another way. It is a web app, so you open anee.io in Chrome and install it to your home screen. There it picks your planting weeks, counts your fertilizer with NPK Plus and lets Anee read a photo of a sick crop, then keeps your season offline too. It is not in the Play Store.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-app-for-android.webp",
     "alt": "A farm app for Android on three phone screens: Quick Capture taking a photo of the crop, Anee saying hello, and a farm map centred on the phone's location",
@@ -35,7 +37,7 @@
         "The main rice apps are on Google Play, and their maker's Rice Apps page also offers APK files.",
         "anee.io is not in the Play Store. Open it in Chrome, log in, then choose Install from the menu.",
         "Before you install any farm app, check its permissions, storage, offline use, data use and language.",
-        "anee.io's Libre plan is free, with a few ads. Paid plans start at PHP 100 a month."
+        "anee.io's Libre plan is free forever, with a few ads. Libre plus Anee at PHP 100 a month adds Anee and the yield tools, such as When to Plant and NPK Plus."
       ]
     },
     {
@@ -133,7 +135,7 @@
     {
       "type": "cta",
       "title": "Put anee.io on your home screen",
-      "text": "Sign up free in Chrome, then tap Install. Your season opens like any other app, even with no signal.",
+      "text": "Sign up free in Chrome, then tap Install. Plan your planting weeks and fertilizer with When to Plant and NPK Plus, and your season opens like any other app, even with no signal.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -204,18 +206,42 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "What a farm app for Android can do for your harvest",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Installing is the easy part. What matters is what the app does for your yield and your income once it sits on your phone. On anee.io, these tools open in the same window, right in the field."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather and the El Niño or La Niña outlook, so the crop misses drought and the typhoon months.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to reach your target yield, so you buy what the crop will use and no sack is wasted.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, takes a photo from the phone's camera, names the pest, disease or deficiency and says what to do first, in Tagalog or English. AI credits apply.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain radar, clouds and typhoons near your lot, so you spray on a dry morning and get ready before a storm."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add Anee and these tools with Libre plus Anee when you are ready. They need signal, while the board and notes keep working offline."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Which farm apps do Filipino farmers use?"
     },
     {
       "type": "text",
-      "text": "We found no official count of farm app users in the Philippines. So here are the kinds of apps farmers use, with examples you can check yourself."
+      "text": "Here are the kinds of apps farmers use, with examples you can check yourself."
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
         "**Rice advisory apps:** Binhing Palay, a rice calendar app, the MOET app, the LCC app and the RCM Advisory Service all sit on one Rice Apps page.",
-        "**Planning and record apps:** they date the work and add up costs and harvests. anee.io is one, built for Filipino farmers, and our guide to the [best farm management app](/blog/farm-management-app-philippines) shows what to expect.",
+        "**Planning and analysis apps:** they pick planting weeks, count fertilizer and date the work, then add up costs and harvests. anee.io is one, built for Filipino farmers, and our guide to the [best farm management app](/blog/farm-management-app-philippines) shows what to expect.",
         "**Pest and disease photo apps:** you take a photo and get a likely cause. See our guide to the [plant disease identification app](/blog/plant-disease-identification-app).",
         "**Weather apps:** forecasts, rain radar and typhoon warnings for your town.",
         "**Chat and community apps:** where growers trade advice and prices with each other."
@@ -223,7 +249,7 @@
     },
     {
       "type": "text",
-      "text": "You do not need one app for everything. A rice farmer might keep the rice advisory apps for advice, a weather app for rain, and one app for the season's plan and records."
+      "text": "You do not need one app for everything. A rice farmer might keep the rice advisory apps for advice, a weather app for rain, and one app such as anee.io for the planting window, the fertilizer count, the plan and the records."
     },
     {
       "type": "heading",
@@ -243,6 +269,10 @@
       "type": "faq",
       "items": [
         {
+          "q": "Which farm app for Android helps raise yield in the Philippines?",
+          "a": "anee.io, installed from Chrome. The When to Plant Analysis picks your planting weeks, NPK Plus counts the fertilizer each lot needs, Anee names pests and diseases from a photo, and Satellite Weather shows rain and typhoons near your lot. Libre is free forever, and these tools come with Libre plus Anee at PHP 100 a month."
+        },
+        {
           "q": "Is anee.io on the Google Play Store?",
           "a": "No. anee.io is a web app, so you install it from Chrome instead. Open anee.io, log in, tap the menu and choose Install, and it sits on your home screen like any other app."
         },
@@ -252,7 +282,7 @@
         },
         {
           "q": "Do I need mobile data every day?",
-          "a": "No. Offline mode keeps the board, notes and growth stages working without signal, on every plan. Your changes sync when you reach signal. Anee, the weather and the community still need a connection."
+          "a": "No. Offline mode keeps the board, notes and growth stages working without signal, on every plan. Your changes sync when you reach signal. Anee, the analyses and the weather still need a connection."
         },
         {
           "q": "Can I use the same account on a computer?",

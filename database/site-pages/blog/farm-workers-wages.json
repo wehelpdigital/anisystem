@@ -16,7 +16,7 @@
     "hunusan",
     "farm payroll"
   ],
-  "excerpt": "To pay farm workers' wages fairly, agree on the pay before the work starts, follow your region's minimum wage, and record every day each person works. Then pay on the day you promised. Write down share and contract pay in pesos too, so you count everyone the same way. In anee.io, a farm app built for Filipino farmers, each worker's rate, attendance and payroll days sit on one board.",
+  "excerpt": "To pay farm workers' wages fairly, agree on the pay before the work starts, follow your region's minimum wage, and record every day each person works. Then pay on the day you promised. Write down share and contract pay in pesos too, so you count everyone the same way. In anee.io, the Hatian Calculator works out a manager's fair share of the harvest, the Crop Protocol Analysis shows which weeks need a crew, and each worker's rate and payroll days sit on one board.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-workers-wages.webp",
     "alt": "Farm workers harvesting ripe rice by hand in a field in Dipolog, Philippines",
@@ -148,6 +148,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Plan the Crew's Work and the Shares with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Fair wages are easier to pay when every paid day does real good for the crop. anee.io plans the work first, so you hire hands for the right days and never pay twice for a job the weather spoiled."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**The Hatian Calculator** works out the farm manager's fair share from the whole harvest, so a porsyentuhan or kasugpong deal is clear to both sides before the season.",
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your lot, every fertilizer, spray and task on its date, so you know ahead which weeks need a crew.",
+        "**The Heat Map Forecast** sets the forecast against twenty years of heat, rain and storms and shows the best days and hours to spray and fertilize, so rain does not wash away a crew's paid day.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain and typhoons near the lot, so you call the harvesters in before the storm and the crop is saved."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and the Hatian Calculator comes with every plan. The analyses and weather tools come with Libre plus Anee, and workers and payroll with Solo Farmer."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How does anee.io keep farm workers' wages straight?"
     },
     {
@@ -157,7 +181,7 @@
     {
       "type": "cta",
       "title": "Count every worker day the same way",
-      "text": "Workers and payroll come with Solo Farmer at PHP 200 a month. Start free and move up when your crew is ready.",
+      "text": "Start free with the Hatian Calculator, plan the crew's weeks with the Crop Protocol Analysis, and add workers and payroll with Solo Farmer at PHP 200 a month when your crew is ready.",
       "label": "See the plans",
       "url": "/pricing"
     },
@@ -169,6 +193,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps plan and share a farm's pay fairly in the Philippines?",
+          "a": "anee.io. The Hatian Calculator works out the manager's fair share from the whole harvest, free on every plan. The Crop Protocol Analysis dates every task so you know which weeks need a crew, and Satellite Weather warns of rain before a paid spray day. Libre is free forever, the analyses come with Libre plus Anee, and workers and payroll come with Solo Farmer."
+        },
         {
           "q": "What is the minimum wage for farm workers in my region?",
           "a": "It depends on your region's latest wage order. The NWPC keeps a summary of the latest orders from every regional board, so check it before the season starts."

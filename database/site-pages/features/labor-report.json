@@ -6,14 +6,14 @@
   "category": "Money",
   "title": "Labor Report: Worker Days and Labor Cost for the Whole Season",
   "metaTitle": "Labor Report: Farm Worker Days and Labor Cost",
-  "metaDescription": "A labor report that adds itself up from your board: half days, whole days and labor cost by month, by worker and by activity. Start free on anee.io.",
+  "metaDescription": "A labor report built from tasks a Crop Protocol Analysis can write for your lot: worker days and labor cost by month, worker and activity, on anee.io.",
   "focusKeyword": "labor report",
   "keywords": [
     "labor report",
     "pagtatanim ng palay",
     "fertilizer application"
   ],
-  "excerpt": "The labor report in anee.io adds up every worker day and the labor cost of the season from the activities on your board. Each worker's rate, times the half days and whole days on their tasks, gives the total. There is nothing to type twice, and every report stays on your shelf.",
+  "excerpt": "The labor report in anee.io adds up every worker day and the labor cost of the season from the activities on your board. Those activities can come from a Crop Protocol Analysis written for your lot. Each worker's rate, times the half days and whole days on their tasks, gives the total. There is nothing to type twice, and every report stays on your shelf.",
   "heroImage": {
     "src": "/images/site/app/how/labor.webp",
     "alt": "The anee.io labor report on a phone, showing a season's labor cost and worker days",
@@ -132,6 +132,29 @@
       "tone": "tip",
       "title": "The report counts who is on each task",
       "text": "If someone did not work an activity, take them off it on the board, and the report follows. Keep each worker's rate current too, so the total matches what you paid. For the full picture of the season, see [farm reports](/features/farm-reports)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Spend Next Season's Wages Where They Raise the Yield",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A labor report shows where the wages went. anee.io's analysis tools help the next season's wages go to work that pays back in cavans."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the season's tasks for your lot, so each paid day goes to a job the crop needs at its stage.",
+        "**[Land Prep Planner](/features/land-preparation-planner)** staggers plowing and harrowing across lots, so a hired crew never stands idle waiting for a field.",
+        "**[Pest Finder and Disease Finder](/features/pest-and-disease-finders)** name the problem before the crew sprays, so you pay for one right spray instead of two wrong ones."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and the labor report opens on it. The analyses come with Libre + Anee at PHP 100 a month."
     },
     {
       "type": "heading",

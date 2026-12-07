@@ -99,11 +99,35 @@
       "text": "**Sitao.** It does best in rich, loose, crumbly soil full of organic matter that drains well, at pH 5.5 to 6.6. Plow 15 to 20 cm deep two to three times, a week apart, and harrow after each pass. Then set furrows 2.5 to 3.0 m apart. Without a soil test, give each hectare 3 bags of 14 14 14 complete fertilizer plus 20 bags of compost or organic fertilizer. Pole sitao needs stakes 1.5 to 2 m long by 25 days after emergence at the latest. Corn can serve as a living trellis, planted at 100 cm between furrows and 30 cm between hills.\n\n**Soybean.** Philippine trials found zero tillage after lowland rice gave higher grain yield than conventional tillage. Mulch raised soil moisture. We give no furrow sizes for soybean here, so check the DA office in your region.\n\n**Peanut.** In the post rice trials, peanut reached 2.3 megagrams per hectare, which is 2.3 tons. Intensive tillage is not needed before sowing peanut on light soils. A 1995 study also grew peanut after wetland rice, with one site in Bulacan. Ask your municipal agriculturist for peanut furrow sizes."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Plan Legume Land Preparation With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "After rice, a legume field succeeds or fails on drainage and the sowing date. On anee.io, the Land Prep Planner and the When to Plant Analysis plan both."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Land Prep Planner](/features/land-preparation-planner)** dates the draining, the zero or minimum tillage and the sowing after the rice harvest, so mungbean or peanut goes in while the soil still holds moisture.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the sowing weeks from twenty years of your town's weather and the El Niño or La Niña outlook, so a late heavy rain is less likely to drown the young crop.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the basal fertilizer and the inoculant for each lot, so you skip the nitrogen a legume makes for itself.",
+        "**Seed Count and Distance Calculator** on [how to plant](/how-to-plant) gives the seed per hectare and the spacing for a full stand."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Plan the sowing date, not just the plowing",
-      "text": "Land preparation days go on the calendar, dated back from planting. Add your legume lot to anee.io and it dates the draining, tillage and sowing for you.",
-      "label": "See the cropping calendar",
-      "url": "/features/cropping-calendar"
+      "text": "The Land Prep Planner dates the draining, tillage and sowing for your legume lot, and the cropping calendar keeps the days.",
+      "label": "See the Land Prep Planner",
+      "url": "/features/land-preparation-planner"
     },
     {
       "type": "heading",
@@ -158,6 +182,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me plant mungbean after rice?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the Land Prep Planner and the When to Plant Analysis. It also brings NPK Plus, inoculants included, and the Seed Count and Distance Calculator."
+        },
         {
           "q": "Can I plant mungbean right after rice without plowing?",
           "a": "Yes. Zero or minimum tillage works for mungbean after rice. Flood the paddy one to two days before planting, then drain it before sowing."

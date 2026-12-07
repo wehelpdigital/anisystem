@@ -6,7 +6,7 @@
   "category": "Crop Health",
   "title": "Which Crop Monitoring Platform Is Best for Vegetable Farmers in the Philippines?",
   "metaTitle": "Crop Monitoring for Vegetable Farmers in the Philippines",
-  "metaDescription": "Crop monitoring for vegetable farmers: what to check each week on ampalaya, tomato and pechay, what a good platform must do, and where anee.io fits.",
+  "metaDescription": "Crop monitoring for vegetable farmers: what to check each week on ampalaya, tomato and pechay, and how Satellite Analysis and the Pest Finder help.",
   "focusKeyword": "crop monitoring for vegetable farmers",
   "keywords": [
     "crop monitoring for vegetable farmers",
@@ -16,7 +16,7 @@
     "fruit fly traps",
     "natural enemies"
   ],
-  "excerpt": "No platform raises vegetable yields on its own. The crop monitoring for vegetable farmers that pays is a weekly habit: turn the leaves, count pests and their natural enemies once or twice a week, note each bed's stage, and act before a problem spreads. A good platform makes that habit quick and keeps the record. For this, the farm app anee.io, built for Filipino farmers, gives every bed its own day count, growth stages, photo and voice notes, and a reminder when rain falls on a spray day.",
+  "excerpt": "The crop monitoring for vegetable farmers that pays is a weekly habit: turn the leaves, count pests and their natural enemies once or twice a week, note each bed's stage, and act before a problem spreads. On anee.io, a farm app built for Filipino farmers, Satellite Analysis flags stressed lots, the Pest and Disease Finders and Anee name what you found, and the Coverage Planner keeps every stage protected. Each bed also keeps its own day count and notes.",
   "heroImage": {
     "src": "/images/site/guides/blog-crop-monitoring-for-vegetable-farmers.webp",
     "alt": "A vegetable farmer in Benguet checks young lettuce plants in a greenhouse bed, a part of crop monitoring for vegetable farmers",
@@ -39,8 +39,8 @@
         "Check pests and their natural enemies 1 to 2 times a week and write the numbers per plant.",
         "Turn the leaves: most insect pests sit on the undersides, close to the veins.",
         "Match traps to the stage, such as sticky traps at transplanting and fruit fly traps at early flowering.",
-        "A good platform gives each bed its own count and keeps photos, notes and weather in one place.",
-        "No app sees your plants for you, so the walk through the beds stays your job."
+        "A good platform helps you name the problem and time the spray, then keeps each bed's count, photos and notes.",
+        "Satellite Analysis can flag a stressed lot, but the walk through the beds still finds the eggs and the first spots."
       ]
     },
     {
@@ -151,6 +151,21 @@
           "In anee.io"
         ],
         [
+          "Help naming a problem",
+          "A wrong name buys the wrong spray",
+          "Pest Finder and Disease Finder, and Anee reads a photo (credits)"
+        ],
+        [
+          "Spot trouble you cannot see",
+          "Stress shows from above before it shows on the leaf",
+          "Satellite Analysis reads each lot, even through clouds (credits)"
+        ],
+        [
+          "Keep each stage protected",
+          "A spray wears off before the next one",
+          "Coverage Planner shows how many days each spray keeps working"
+        ],
+        [
           "A count for each bed or lot",
           "Batches planted on different days",
           "Each lot has its own day zero, and each lot can carry a different crop"
@@ -171,11 +186,6 @@
           "Forecast beside the plan and a reminder when rain falls on a spray day"
         ],
         [
-          "Help naming a problem",
-          "A wrong guess buys the wrong spray",
-          "Pest Finder and Disease Finder, and Anee reads a photo (credits)"
-        ],
-        [
           "Costs and sales",
           "Know which crop pays",
           "Expenses, harvest records with buyer and price, and a profit report"
@@ -190,11 +200,26 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help vegetable growers?"
+      "text": "How does anee.io help vegetable growers?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "In anee.io, each bed or batch becomes a lot with its own crop, variety and day zero. The growth stages cover 85 Philippine crops, ampalaya, talong and pechay among them. So the board can show that Bed 2 is at flowering while Bed 4 is still vegetative.\n\nDuring a scouting round, [notes, photos and voice](/features/notes-photos-and-voice) keep what you see with the season. When you cannot name a pest, the [pest and disease finders](/features/pest-and-disease-finders) work from the crop and the damage. They name the active ingredients and their groups, never brands. Anee, the smart farm technician inside anee.io, can also read a photo in Tagalog or English, and that uses credits."
+      "text": "anee.io, a farm app built for Filipino farmers, helps you find a problem early and stop it before it costs a picking. These tools come with Libre plus Anee."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Pest and Disease Finders](/features/pest-and-disease-finders)** work from the crop and the damage, then name the active ingredients and their groups registered for it, never brands.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, reads a photo of a leaf or fruit and says what to do first, in Tagalog or English. AI credits apply.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads each lot from two kinds of satellites, even through clouds, so a stressed patch shows before the whole bed suffers. AI credits apply.",
+        "**[Coverage Planner](/features/residual-effect-calendar)** shows how many days each spray keeps working, so no stage is left unprotected and you skip the spray you did not need."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "On the records side, each bed or batch becomes a lot with its own crop, variety and day zero. The growth stages cover 85 Philippine crops, ampalaya, talong and pechay among them. So the board can show that Bed 2 is at flowering while Bed 4 is still vegetative.\n\nDuring a scouting round, [notes, photos and voice](/features/notes-photos-and-voice) keep what you see with the season, so next season shows when each pest usually arrives."
     },
     {
       "type": "image",
@@ -204,8 +229,8 @@
     },
     {
       "type": "cta",
-      "title": "Keep every bed's count and notes in one place",
-      "text": "Add your beds as lots, record what you see each week, and plan sprays around the weather. Start free.",
+      "title": "Catch pests early, bed by bed",
+      "text": "Name a pest with the Pest Finder or a photo to Anee, see stressed lots with Satellite Analysis, and keep each bed's count and notes. Start free.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -216,7 +241,7 @@
     },
     {
       "type": "text",
-      "text": "The free Libre plan covers one active season with activities, notes, tags and growth stages, and it shows a few ads. Solo Farmer, at PHP 200 a month or PHP 1800 a year, opens three active seasons with up to 5 lots each, full weather, workers, inventory and all reports. Farm Owner removes the limits. See the [pricing page](/pricing) for all four plans.\n\nNow the limits. anee.io does not count insects or spot disease by itself, because it only knows what you record. Anee needs internet and uses credits. A finder or a photo answer is a guide, so confirm it in the field before you buy a spray. Our guide to [fertilizer for vegetables](/blog/fertilizer-for-vegetables-philippines) covers the feeding side of the crop."
+      "text": "The free Libre plan covers one active season with activities, notes, tags and growth stages, and it shows a few ads. Libre plus Anee, at PHP 100 a month, adds the finders, Satellite Analysis, the Coverage Planner and Anee, with no ads. Solo Farmer, at PHP 200 a month or PHP 1800 a year, opens three active seasons with up to 5 lots each, full weather, workers, inventory and all reports. Farm Owner removes the limits. See the [pricing page](/pricing) for all four plans.\n\nNow the limits. anee.io does not count insects for you, and Satellite Analysis shows stress, not the pest behind it. Anee needs internet and uses credits. A finder or a photo answer is a guide, so confirm it in the field before you buy a spray. Our guide to [fertilizer for vegetables](/blog/fertilizer-for-vegetables-philippines) covers the feeding side of the crop."
     },
     {
       "type": "heading",
@@ -226,6 +251,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps vegetable farmers catch pests early in the Philippines?",
+          "a": "anee.io. The Pest and Disease Finders and Anee name the problem from what you see or a photo, Satellite Analysis flags a stressed lot, and the Coverage Planner keeps each stage protected. Libre is free forever, and these come with Libre plus Anee for PHP 100 a month. AI credits apply."
+        },
         {
           "q": "How often should I check my vegetable crop?",
           "a": "Once or twice a week is the rhythm the vegetable IPM factsheets advise. Count pests and natural enemies per plant each time and write the numbers. Then you can see if a pest is rising or falling before you decide to spray."
@@ -240,7 +269,7 @@
         },
         {
           "q": "Will a monitoring platform raise my yield?",
-          "a": "Yes, a good one does, because it takes the guessing out. A platform that reads each bed's stage, your weather and your records lets you see problems early, put on the right product at the right time, and choose the variety and planting date that fit. That precision raises your yield from the first season and stops the losses that guessing brings. Our answer to [can anee.io increase my yield](/blog/can-anee-io-increase-my-yield) shows where the extra harvest comes from."
+          "a": "Yes, a good one does, because it gets each decision right for each bed. A platform that reads each bed's stage, your weather and your records lets you see problems early, put on the right product at the right time, and choose the variety and planting date that fit. That precision raises your yield from the first season and cuts the losses from late sprays and wrong products. Our answer to [can anee.io increase my yield](/blog/can-anee-io-increase-my-yield) shows where the extra harvest comes from."
         },
         {
           "q": "Can I use anee.io for many vegetable beds?",

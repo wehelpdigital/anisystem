@@ -146,7 +146,7 @@
             @break
         @case('cta')
             <div class="sp-cta">
-                <b>{{ $b['title'] ?? ($tl ? 'Patakbuhin ang bukid mo sa anee.io' : 'Run your farm on anee.io') }}</b>
+                <b>{{ $b['title'] ?? ($tl ? 'Palakihin ang ani mo sa anee.io' : 'Grow a bigger harvest with anee.io') }}</b>
                 {{-- The first line is the pitch; any line after it is a benefit, ticked. --}}
                 @php($ctaLines = array_values(array_filter(array_map('trim', preg_split('/\R+/', (string) ($b['text'] ?? ''))), fn ($l) => $l !== '')))
                 @if ($ctaLines)<p>{!! $S::inline($ctaLines[0]) !!}</p>@endif

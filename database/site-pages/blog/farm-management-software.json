@@ -6,7 +6,7 @@
   "category": "Farm Apps",
   "title": "What Is the Best Farm Management Software, and Is There a Free One for Small Farms?",
   "metaTitle": "Farm Management Software for Small Farms: Free Options",
-  "metaDescription": "Farm management software explained: the five kinds, what a small farm really needs, the free options for rice, and where anee.io fits.",
+  "metaDescription": "Farm management software for small farms: the free options, and how anee.io plans a bigger harvest with When to Plant, NPK Plus and Satellite Analysis.",
   "focusKeyword": "farm management software",
   "keywords": [
     "farm management software",
@@ -19,7 +19,7 @@
     "farm management application",
     "best farm management app"
   ],
-  "excerpt": "The best farm management software for a small farm dates every task from planting and adds up costs, labor and harvest by itself, on an ordinary phone. You do not need costly precision tools to start. Built for Filipino farmers, anee.io has a free Libre plan for one season. For rice, some calendar apps on Google Play are free too.",
+  "excerpt": "The best farm management software for a small farm helps you plan a bigger harvest, then dates every task and adds up costs by itself, on an ordinary phone. anee.io picks your planting weeks with the When to Plant Analysis, counts the fertilizer with the NPK Plus Calculator and reads your lot by satellite, then keeps the calendar and records. You do not need costly precision tools, and Libre is free forever.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-management-software.webp",
     "alt": "A farmer works at a computer in the open air office of his farm as a utility vehicle crosses the field behind him, the daily setting of farm management software",
@@ -40,9 +40,9 @@
       "ordered": false,
       "items": [
         "There are five kinds: record keepers, crop management, farm business, precision agriculture and livestock software.",
-        "A small crop farm needs the first two most: a plan dated by day count, and records that add up.",
+        "A small crop farm needs the first two most: choices that raise the yield, a plan dated by day count, and records that add up.",
         "Free options exist: a notebook, a spreadsheet, a free rice calendar app, and the Libre plan of anee.io.",
-        "anee.io plans and records crops, with workers, stock and money reports. It keeps no livestock records."
+        "anee.io is crop management software. The When to Plant Analysis, NPK Plus, Satellite Analysis and Anee come first, then the calendar, workers, stock and money reports. It keeps no livestock records."
       ]
     },
     {
@@ -52,7 +52,7 @@
     },
     {
       "type": "text",
-      "text": "At its core, the software keeps three things together: the plan, what really happened, and what it cost. A good farm management application also tells you what is due today. Then, after harvest, it turns the season into numbers you can set beside the next one.\n\nThat is the basic loop of good farming: observe, measure and record, then compare the results and act next season. Software does not replace the walk through the field. It only makes the recording and comparing faster."
+      "text": "At its core, the software keeps three things together: the plan, what really happened, and what it cost. A good farm management application also tells you what is due today. Then, after harvest, it turns the season into numbers you can set beside the next one.\n\nThat is the basic loop of good farming: observe, measure and record, then compare and act. Software does not replace the walk through the field, but it makes the comparing faster."
     },
     {
       "type": "heading",
@@ -101,7 +101,7 @@
     },
     {
       "type": "text",
-      "text": "Many programs mix two or three kinds. A small crop farm gets the most from the first two, because they cover the daily work. Still, some precision tools need no drone, as our guide to [precision agriculture in the Philippines](/blog/precision-agriculture-philippines) shows."
+      "text": "Many programs mix two or three kinds. Still, some precision tools need no drone, as our guide to [precision agriculture in the Philippines](/blog/precision-agriculture-philippines) shows."
     },
     {
       "type": "heading",
@@ -121,6 +121,24 @@
           "Why it matters",
           "Free way to start",
           "In anee.io"
+        ],
+        [
+          "The best weeks to plant",
+          "A crop planted into drought or a typhoon month loses grain",
+          "Ask your municipal agriculturist about the usual planting window",
+          "When to Plant Analysis, from Libre plus Anee"
+        ],
+        [
+          "The right fertilizer amount",
+          "A wasted bag is lost income, a short dose is lost grain",
+          "A fertilizer guide from your dealer",
+          "NPK Plus Calculator, from Libre plus Anee"
+        ],
+        [
+          "Help when a crop looks wrong",
+          "Pests cost most when found late",
+          "Your municipal agriculturist",
+          "Pest and Disease Finders and Anee, from Libre plus Anee"
         ],
         [
           "Tasks dated from planting",
@@ -157,12 +175,6 @@
           "Many fields have weak signal",
           "Paper",
           "Offline mode on every plan"
-        ],
-        [
-          "Help when a crop looks wrong",
-          "Pests cost most when found late",
-          "Your municipal agriculturist",
-          "Pest and disease finders and Anee, from Libre plus Anee"
         ]
       ]
     },
@@ -173,14 +185,14 @@
     },
     {
       "type": "text",
-      "text": "Yes, and for a small farm the free options go a long way. Start with one of these."
+      "text": "Yes, and for a small farm the free options go a long way."
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
         "**A notebook or a spreadsheet.** Both cost nothing, but neither reminds you what is due. Our comparison of a [farm record keeping app and a notebook](/blog/farm-record-keeping-app) weighs them fairly.",
-        "**A free rice calendar app.** You can find some on Google Play for Android. They date the season from your variety, planting method and fertilizer choice, keep expenses and harvest, and add up cost and net income when the season ends. They cover rice only.",
+        "**A free rice calendar app.** Some on Google Play date the season from your variety and planting method, then add up cost and net income. They cover rice only.",
         "**anee.io Libre.** Free for good, with a few ads: one active season with one lot, the activities board, notes, tags, growth stages, harvest observations and the labor report, offline too."
       ]
     },
@@ -191,36 +203,61 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Farm management software that helps you harvest more",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Most farm management software only records what already happened. anee.io starts earlier, with the choices that decide your yield and your income, so a typhoon, a dry spell or a wasted bag costs you less."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather and the El Niño or La Niña outlook, so the crop misses the dry spells and the storm months.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to reach your target yield, so you buy only what the crop will use.",
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, every fertilizer, spray and task, dated from your planting day.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, names a pest, disease or deficiency from one photo and says what to do first. AI credits apply.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the lot from two kinds of satellites, even through clouds, and shows stress and dry spots with no drone."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools with Libre plus Anee."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Where does anee.io fit among farm management software?"
     },
     {
       "type": "text",
-      "text": "anee.io is crop management software with record keeping and money reports built in. It runs in the browser of any phone, tablet or computer. Its [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero. The [farm reports](/features/farm-reports) then add up from the tasks you tick, so you never type a cost twice. Here is what each plan adds."
+      "text": "On the records side, anee.io runs on any phone, tablet or computer. Its [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero, and the [farm reports](/features/farm-reports) add up from the tasks you tick, so you never type a cost twice. Here is what each plan adds."
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
         "**Libre, free:** the season basics above, with a few ads.",
-        "**Libre plus Anee, PHP 100 a month or PHP 1,000 a year:** adds Anee, the smart farm technician, with chat, photos and four analyses, such as What to Plant. Her answers use credits.",
+        "**Libre plus Anee, PHP 100 a month or PHP 1,000 a year:** adds Anee, the smart farm technician, with chat and photos, plus the analyses and calculators such as When to Plant, What to Plant, NPK Plus and Satellite Analysis. Her answers use credits.",
         "**Solo Farmer, PHP 200 a month or PHP 1,800 a year:** 3 active seasons of up to 5 lots, workers, inventory, all reports, 30 AI credits each renewal, no ads.",
         "**Farm Owner:** everything unlimited, plus worker logins, the Collab Room and 100 AI credits each renewal. See the [pricing page](/pricing)."
       ]
     },
     {
       "type": "text",
-      "text": "Would you rather not plan at all? With Anee Auto, you answer a few questions about your farm once. Then Anee plans the whole season and keeps it on track, using credits. See the [pricing page](/pricing) for the full list. You pay from any bank or wallet app. For what other programs charge, see our guide to [farm management software cost](/blog/farm-management-software-cost)."
+      "text": "Would you rather not plan? Anee Auto plans the season and keeps it on track, using credits. You pay from any bank or wallet app. For what other programs charge, see our guide to [farm management software cost](/blog/farm-management-software-cost)."
     },
     {
       "type": "callout",
       "tone": "tip",
       "title": "Test it on one lot for a full season",
-      "text": "Before you move every field into any new program, run it on one lot from land preparation to harvest. If you still open it on day 60, it fits your habits. If you stop after a week, a simpler tool will serve you better, and that is fine."
+      "text": "Before you move every field into a new program, run it on one lot from land preparation to harvest. If you still open it on day 60, it fits your habits."
     },
     {
       "type": "cta",
       "title": "Start with one lot, free",
-      "text": "Sign up for the Libre plan, add a lot and its planting day, and see your season dated task by task.",
+      "text": "Sign up for Libre and add a lot and its planting day. Then try the When to Plant Analysis and NPK Plus with Libre plus Anee to plan a bigger harvest.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -241,7 +278,7 @@
     },
     {
       "type": "text",
-      "text": "Our guide to the [best farm management app in the Philippines](/blog/farm-management-app-philippines) covers workers, stock and team logins in detail."
+      "text": "Our guide to the [best farm management app in the Philippines](/blog/farm-management-app-philippines) covers the yield tools first, then workers, stock and team logins in detail."
     },
     {
       "type": "heading",
@@ -253,11 +290,11 @@
       "items": [
         {
           "q": "What is the best farm management software for a small farm?",
-          "a": "Look for one that dates each task from planting, adds up labor and costs, and works on a phone without signal. It should also cost little in pesos. On anee.io, the free Libre plan covers the basics, and Solo Farmer at PHP 200 a month adds workers, inventory and every report."
+          "a": "Look for one that helps you raise the yield, dates each task from planting, adds up labor and costs, and works on a phone without signal. On anee.io, Libre is free forever. Libre plus Anee at PHP 100 a month adds the When to Plant Analysis, NPK Plus, Satellite Analysis and Anee, and Solo Farmer at PHP 200 a month adds workers, inventory and every report."
         },
         {
           "q": "Is any farm management software free?",
-          "a": "Yes. Rice farmers can find free calendar apps on Google Play. The Libre plan of anee.io is free too, with a few ads and one active season. A spreadsheet also costs nothing if you own a phone or computer."
+          "a": "Yes. Rice farmers can find free calendar apps on Google Play. The Libre plan of anee.io is free too, with a few ads and one active season."
         },
         {
           "q": "What is the difference between crop management software and farm accounting software?",

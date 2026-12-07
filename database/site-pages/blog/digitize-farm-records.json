@@ -6,13 +6,13 @@
   "category": "Farm Business",
   "title": "How Do I Digitize Farm Records From a Notebook or Spreadsheet Into a Farm App?",
   "metaTitle": "Digitize Farm Records: From Notebook or Spreadsheet to App",
-  "metaDescription": "Digitize farm records step by step: what to bring from a notebook or spreadsheet, where each record goes in a farm app, and how to keep paper as a backup.",
+  "metaDescription": "Digitize farm records step by step: what to bring over, where it goes in a farm app, and how anee.io turns it into When to Plant and NPK Plus plans.",
   "focusKeyword": "digitize farm records",
   "keywords": [
     "digitize farm records",
     "farm record keeping"
   ],
-  "excerpt": "To digitize farm records, do not copy every old page. Bring over the few numbers you will compare, start fresh with the current season, and keep the notebook as a backup for one season. anee.io, a farm app built for Filipino farmers, has no spreadsheet import. So you type the key records in and photograph the old pages into the season. On a paid plan, Anee can also read a photo of a page for you.",
+  "excerpt": "To digitize farm records, do not copy every old page. Bring over the few numbers you will compare, start fresh with the current season, and keep the notebook as a backup for one season. In anee.io, each lot's place, soil and water, typed in once, then feed the When to Plant Analysis, the NPK Plus Calculator and Anee, so your records help raise next season's yield. There is no spreadsheet import, so you type the key records and photograph the old pages.",
   "heroImage": {
     "src": "/images/site/guides/blog-digitize-farm-records.webp",
     "alt": "Three phone screens used to digitize farm records: adding a worker with pay and days off, tags such as Buyer and Fertilizer Dealer, and the seed and fertilizer on hand checked against a rice protocol",
@@ -159,9 +159,33 @@
     {
       "type": "cta",
       "title": "Start this season's records free",
-      "text": "Sign up for Libre, add your lot and its planting day, and let each task you tick become a record that adds itself up.",
+      "text": "Sign up for Libre and add your lot and its planting day. Plan the season with When to Plant and NPK Plus on Libre plus Anee, and let each task you tick become a record that adds itself up.",
       "label": "Start free",
       "url": "/signup"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Put your digitized farm records to work",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Records pay off when they change what you do next season. Once your lots are in anee.io, the analyses read them, so the time you spent typing turns into a bigger harvest and fewer wasted inputs."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** weighs each lot's place, soil and water against twenty years of the town's weather and the El Niño or La Niña outlook, then picks the best planting weeks.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to reach your target yield, so the sacks wasted last season are not bought again.",
+        "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for your lot by yield and by pest and weather tolerance, before you buy seed.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, reads your season, its stages and the weather before she answers, and names a pest or disease from a photo. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and these tools come with Libre plus Anee when you are ready."
     },
     {
       "type": "heading",
@@ -198,8 +222,8 @@
         ],
         [
           "Subscription farm app, such as anee.io",
-          "Tasks per lot, workers, stock, photos and reports that add up, offline too",
-          "A monthly or yearly fee for workers, stock and all reports"
+          "Planting, fertilizer and pest analyses first, then tasks per lot, workers, stock, photos and reports, offline too",
+          "A monthly or yearly fee for the analyses, workers, stock and all reports"
         ],
         [
           "Accounting app",
@@ -248,6 +272,10 @@
       "type": "faq",
       "items": [
         {
+          "q": "Which app turns farm records into a better harvest in the Philippines?",
+          "a": "anee.io. Once your lots are in, the When to Plant Analysis picks the planting weeks from each lot and twenty years of weather, NPK Plus counts the fertilizer each lot needs, and Anee answers after reading your season. Libre is free forever, and these tools come with Libre plus Anee."
+        },
+        {
           "q": "Can I import my spreadsheet into anee.io?",
           "a": "No. anee.io has no spreadsheet import, so you type the totals you need into a note or a season. On a paid plan, Anee can read a photo of the sheet in the chat and sum it up for you, using credits. Check her numbers before you type them in."
         },
@@ -265,7 +293,7 @@
         },
         {
           "q": "Who owns my farm records in the app?",
-          "a": "You do. anee.io's terms say your records stay yours and are never sold. Your seasons, notes and money figures stay private unless you post something to the community."
+          "a": "You do. anee.io's terms say your records stay yours and are never sold. Your seasons, notes and money figures stay private unless you share them."
         }
       ]
     },
@@ -292,15 +320,6 @@
         {
           "label": "Notes, photos and voice in anee.io",
           "url": "/features/notes-photos-and-voice"
-        }
-      ]
-    },
-    {
-      "type": "sources",
-      "items": [
-        {
-          "label": "UW Madison Division of Extension: Recordkeeping for your food or farm business",
-          "url": "https://farms.extension.wisc.edu/articles/recordkeeping-for-your-food-or-farm-business"
         }
       ]
     }

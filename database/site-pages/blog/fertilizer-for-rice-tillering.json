@@ -13,7 +13,7 @@
     "fertilizer application for rice",
     "fertilizer urea"
   ],
-  "excerpt": "Nitrogen is the main fertilizer for tillering. Palay makes more tillers when about 30 percent of its nitrogen goes in the basal dose by 14 days after transplanting, with all the phosphorus, and urea or ammonium sulfate follows at active tillering. But fertilizer alone does not make productive tillers. Young seedlings, the right spacing and shallow water matter as much, and late tillers may bear no panicle. anee.io, a farm app built for Filipino farmers, shows each lot's growth stage on any date, so the tillering dose lands on time.",
+  "excerpt": "Nitrogen is the main fertilizer for tillering. Palay makes more tillers when about 30 percent of its nitrogen goes in the basal dose by 14 days after transplanting, with all the phosphorus, and urea or ammonium sulfate follows at active tillering. Young seedlings, the right spacing and shallow water matter as much. In anee.io, NPK Plus counts the nitrogen for your lot, the LCC Checker says when palay needs it, and each lot's growth stage shows the day the dose is due.",
   "heroImage": {
     "src": "/images/site/guides/blog-fertilizer-for-rice-tillering.webp",
     "alt": "Young rice hills in a wet paddy, each a dense clump of new tillers, the stage when fertilizer for tillering goes on",
@@ -173,18 +173,34 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io time the tillering dose?"
+      "text": "How does anee.io time the tillering dose?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "[Growth stages](/features/growth-stages-and-weather) in anee.io show each lot's stage on any date you pick. Every lot counts from its own day zero, so a lot transplanted a week later gets its tillering dose a week later. If a lot runs behind after drought or a late transplant, [Realign by Anee](/features/realign-by-anee) reads its records and weather, then moves its stage count to match the crop. That reading uses credits.\n\nWrite the doses once in the [Protocol Builder](/features/protocol-builder), and they land on the cropping calendar with the right dates. On Solo Farmer and Farm Owner, each urea task you tick done takes its bags out of stock."
+      "text": "anee.io helps palay make more good tillers with tools that set the seed, the spacing and the nitrogen for each lot, then time the dose to the real stage."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**The [Seed Count and Distance Calculator](/how-to-plant)** shows how much seed to buy and how far apart to plant for a full stand, so each hill has room to tiller.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the nitrogen and phosphorus each lot needs for its target yield, so the basal and tillering doses are right and no sack is wasted.",
+        "**The [LCC Checker](/features/lcc-checker)** reads the leaf color chart, or a photo of the leaves with Anee, and says when palay needs nitrogen.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces pale, bronzed or stunted leaves to the missing nutrient, such as zinc or sulfur, the shortages that cut tillers when urea cannot help.",
+        "**[Realign by Anee](/features/realign-by-anee)** reads a lot's records, notes and weather and names its real growth stage and how many days it runs behind after drought or a late transplant, so each dose follows the crop, not the calendar. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "On the records side, [growth stages](/features/growth-stages-and-weather) show each lot's stage on any date you pick. Every lot counts from its own day zero, so a lot transplanted a week later gets its tillering dose a week later. Write the doses once in the [Protocol Builder](/features/protocol-builder), and they land on the cropping calendar with the right dates. On Solo Farmer and Farm Owner, each urea task you tick done takes its bags out of stock.\n\nLibre is free forever and includes the LCC Checker. Anee and the other tools come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",
-      "title": "See which lot is due for its tillering dose",
-      "text": "Pick any date and see each lot's growth stage, what to do now and what to watch for.",
-      "label": "See growth stages",
-      "url": "/features/growth-stages-and-weather"
+      "title": "Time the tillering dose for every lot",
+      "text": "Start free, count the nitrogen with NPK Plus, check the leaves with the LCC Checker, and see each lot's growth stage on any date.",
+      "label": "Start free",
+      "url": "/signup"
     },
     {
       "type": "heading",
@@ -194,6 +210,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with fertilizer for tillering in the Philippines?",
+          "a": "anee.io. NPK Plus counts the nitrogen and phosphorus each lot needs for its target yield, the LCC Checker says when palay needs nitrogen, and the Seed Count and Distance Calculator sets the spacing so each hill can tiller. Libre is free forever and includes the LCC Checker, and the other tools come with Libre plus Anee."
+        },
         {
           "q": "How many days after transplanting does tillering start?",
           "a": "Tillering may start once the main stem has 5 or 6 leaves. In practice, the first urea for tillering goes on at 18 to 31 days after transplanting, depending on variety maturity."

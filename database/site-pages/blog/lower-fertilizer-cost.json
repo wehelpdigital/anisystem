@@ -16,7 +16,7 @@
     "price per kilo of nitrogen",
     "fertilizer discount voucher"
   ],
-  "excerpt": "You can lower fertilizer cost without lowering your harvest by cutting waste, not nutrients. Test the soil before you buy, return rice straw and manure to the field, let a leaf color chart decide each nitrogen dose and compare bags by the price per kilo of nutrient. Pairing inorganic fertilizer with organic sources can save PHP 2,000 to 4,000 per hectare. anee.io, a farm app built for Filipino farmers, helps you buy only what your plan needs and shows what each season really cost.",
+  "excerpt": "You can lower fertilizer cost without lowering your harvest by cutting waste, not nutrients. Test the soil before you buy, return rice straw and manure to the field, let a leaf color chart decide each nitrogen dose and compare bags by the price per kilo of nutrient. Pairing inorganic fertilizer with organic sources can save PHP 2,000 to 4,000 per hectare. anee.io's free LCC Checker and its NPK Plus Calculator show which bags you can skip before you buy.",
   "heroImage": {
     "src": "/images/site/guides/blog-lower-fertilizer-cost.webp",
     "alt": "Two farmers in Laguna spread rice straw back over a wet paddy, a free source of nutrients that helps lower fertilizer cost",
@@ -139,11 +139,26 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help me spend less?"
+      "text": "How does anee.io help me spend less?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "One easy way to lower fertilizer cost is to stop overbuying. In anee.io, your protocol adds up what its tasks will use. On Solo Farmer, the [farm inventory](/features/farm-inventory-and-expenses) sets that against what is already in the shed. So you buy only what is left, and each fertilizer task you tick done takes its bags out of stock.\n\nThe [NPK Plus calculator](/features/npk-plus-calculator) shows if your plan carries too much of a nutrient before you pay for it. After harvest, the [expenses report](/features/expenses-report) shows every peso the season cost, materials included. Compare Reports then sets one season beside another."
+      "text": "The cheapest bag is the one you never needed. anee.io's tools cut that waste before you pay, while the crop still gets what it needs for a full harvest."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[LCC Checker](/features/lcc-checker)**, free on Libre, turns your leaf color chart reading into a yes or no on nitrogen, so you skip the urea the crop does not need.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** shows if your plan carries too much of a nutrient, or too little, before you pay for it.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** names the likely missing nutrient from the leaves, so you buy that one input and not a whole new program.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, reads your plan against your lot, soil and season and says where you can cut. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Then stop overbuying. Your protocol adds up what its tasks will use. On Solo Farmer, the [farm inventory](/features/farm-inventory-and-expenses) sets that against what is already in the shed. So you buy only what is left, and each fertilizer task you tick done takes its bags out of stock.\n\nAfter harvest, the [expenses report](/features/expenses-report) shows every peso the season cost, materials included. Compare Reports then sets one season beside another. Libre is free forever and includes the LCC Checker. NPK Plus and Anee come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "image",
@@ -153,10 +168,10 @@
     },
     {
       "type": "cta",
-      "title": "Buy only what your plan needs",
-      "text": "Track every bag in and out, and see what your season really cost before you plan the next one.",
-      "label": "See farm inventory",
-      "url": "/features/farm-inventory-and-expenses"
+      "title": "Buy only what your crop needs",
+      "text": "Start free with the LCC Checker, then let NPK Plus show which bags you can skip before you pay.",
+      "label": "Start free",
+      "url": "/signup"
     },
     {
       "type": "heading",
@@ -166,6 +181,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps lower fertilizer cost in the Philippines?",
+          "a": "anee.io. Its LCC Checker, free on Libre, tells you when rice really needs nitrogen. NPK Plus shows if your plan carries too much of a nutrient, and the Nutrient Deficiency Finder names what is missing. NPK Plus comes with Libre plus Anee at PHP 100 a month."
+        },
         {
           "q": "Is ammosul cheaper than urea?",
           "a": "Per bag, yes. In the FPA survey for October 5 to 9, 2026, ammosul averaged PHP 1,238.95 and prilled urea PHP 2,241.41. Per kilo of nitrogen, urea was cheaper at about PHP 97 against PHP 118."

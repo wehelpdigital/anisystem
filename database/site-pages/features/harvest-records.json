@@ -6,7 +6,7 @@
   "category": "Records",
   "title": "Harvest Records: Yield, Moisture, Price and Buyer per Lot",
   "metaTitle": "Harvest Records App: Yield, Moisture, Price and Buyer",
-  "metaDescription": "Keep harvest records per lot: yield, moisture, wet or dry weight, price and buyer, with photos. Plan next season from real numbers. Start free on anee.io.",
+  "metaDescription": "Harvest records per lot: yield, moisture, price and buyer, with the Benta o Bilad Calculator and Market Price Forecast to sell right. Start free on anee.io.",
   "focusKeyword": "harvest records",
   "keywords": [
     "harvest records",
@@ -15,7 +15,7 @@
     "pag aani ng palay",
     "palay price today"
   ],
-  "excerpt": "Harvest records in anee.io live in the Observations module of each season. After the ani (the harvest), note the yield, moisture, price and buyer for each lot. Add any problem you saw, and next season you plan from real numbers instead of memory.",
+  "excerpt": "Harvest records in anee.io live in the Observations module of each season. After the ani (the harvest), note the yield, moisture, price and buyer for each lot. The Benta o Bilad Calculator and the Market Price Forecast then help you sell those cavans for more. Add any problem you saw, and next season you plan from real numbers instead of memory.",
   "heroImage": {
     "src": "/images/site/app/how/observations.webp",
     "alt": "Recording harvest records in anee.io on a phone: the Record an observation form set to Yield, with the lot, how much was harvested, the unit and the moisture at harvest",
@@ -103,6 +103,30 @@
       "tone": "tip",
       "title": "Record it the day you weigh",
       "text": "Write the observation while the sacks are still in front of you, and snap a photo of the weighing. A number noted that day beats one you try to recall six months later. The [farm reports](/features/farm-reports) can only add up what you wrote down."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Sell the Harvest Right, Then Plant Better",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Harvest records hold the numbers. anee.io's calculators and analyses put them to work, so the same cavans earn more now and the next harvest grows."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Benta o Bilad Calculator** takes the moisture and the buyers' prices and says, in pesos, whether to sell the palay wet now or [dry it first](/blog/palay-drying).",
+        "**Market Price Forecast** reads the [palay price](/blog/palay-price-philippines) history where you farm and shows the best months to sell.",
+        "**Hatian Calculator** works out the farm manager's fair share from the whole harvest, so the split is clear before the sacks leave.",
+        "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for your lot by yield and tolerance, so next season's seed can beat this season's record."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and the Benta o Bilad and Hatian calculators are free on every plan. The Market Price Forecast and the analyses come with Libre + Anee at PHP 100 a month."
     },
     {
       "type": "heading",

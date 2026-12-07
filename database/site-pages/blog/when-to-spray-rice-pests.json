@@ -202,16 +202,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Keep your pest counts in anee.io"
+      "text": "Decide when to spray with anee.io",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "In anee.io, scouting goes on the calendar like any other task. Add a weekly pest walk to the [cropping calendar](/features/cropping-calendar), and each lot gets its own dates, so you also see when a lot passes 30 DAT. If you find something you cannot name, the [pest and disease finders](/features/pest-and-disease-finders) narrow it down by crop and signs.\n\nYou can also send a photo to Anee, the smart farm technician. She answers in Tagalog or English, and she checks your lot's stage and weather before she says whether to spray."
+      "text": "anee.io, a farm app built for Filipino farmers, helps you spray only when it pays."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Pest Finder and Disease Finder](/features/pest-and-disease-finders)** name what you found and list only products registered for it on rice.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, reads a photo with your lot's stage and weather and says whether to spray.",
+        "**[Coverage Planner](/features/residual-effect-calendar)** shows how many days the last spray keeps working, so you never spray twice.",
+        "**Heat Map Forecast** marks the best days and hours to spray."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "A weekly pest walk also goes on the [cropping calendar](/features/cropping-calendar), dated for each lot."
     },
     {
       "type": "cta",
       "title": "Scout on schedule, spray only when it pays",
-      "text": "Sign up free, add your lots, and anee.io dates every pest walk from each lot's own planting day.",
+      "text": "Start free, then add the Pest Finder, Coverage Planner and Anee with Libre + Anee.",
       "label": "Start free",
       "url": "/signup"
     },

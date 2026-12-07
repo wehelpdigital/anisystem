@@ -16,7 +16,7 @@
     "product label",
     "spray day"
   ],
-  "excerpt": "Read the hourly forecast for your farm's exact location the evening before and again that morning, and spray only if no rain is expected for the dry period your product label asks for. Most products survive a shower 2 hours after spraying without a respray, but the label decides. The farm app anee.io, built for Filipino farmers, shows the forecast beside your plan and flags a spray task that falls on a rainy day, so you can move it before you mix.",
+  "excerpt": "Read the hourly forecast for your farm's exact location the evening before and again that morning, and spray only if no rain is expected for the dry period your product label asks for. Most products survive a shower 2 hours after spraying without a respray, but the label decides. The farm app anee.io, built for Filipino farmers, marks the best spray hours on its Heat Map Forecast and plays back the rain radar in Satellite Weather, so you can move a spray before you mix.",
   "heroImage": {
     "src": "/images/site/guides/blog-rain-before-spraying.webp",
     "alt": "A farmer sprays young rice against pests at dawn under a few clouds, a calm hour to check for rain before spraying",
@@ -154,16 +154,30 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io warn you about rain before spraying?"
+      "text": "How does anee.io warn you about rain before spraying?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "In anee.io, the [farm weather forecast](/features/farm-weather-forecast) sits beside your plan and each lot's growth stage. When a spray task lands on a day with rain forecast for its lot, the board shows a reminder that rain falls on a spray day. Drag the task to a drier day, and the work stays on schedule.\n\nFor the next few hours, [Satellite Weather](/features/satellite-weather) plays back the rain radar and the clouds over your farm, and shows where the rain clusters are headed hour by hour. That helps on the morning you are standing with a full tank. It runs on credits."
+      "text": "anee.io, a farm app built for Filipino farmers, has three tools for the spray day, so no tank washes off and the crop stays protected through the stages that matter."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Heat Map Forecast** sets the week's forecast for your lot beside twenty years of heat, rain and storms there, and marks the best days and hours to spray and fertilize.",
+        "**[Satellite Weather](/features/satellite-weather)** plays back the rain radar and the clouds over your farm and shows where the rain clusters are headed hour by hour. That helps on the morning you are standing with a full tank.",
+        "**[Coverage Planner](/features/residual-effect-calendar)** shows how many days each spray keeps working, so when rain pushes a spray back you can see whether the crop is still covered."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "On the records side, the [farm weather forecast](/features/farm-weather-forecast) sits beside your plan. When a spray task lands on a day with rain forecast for its lot, the board shows a reminder, and you drag the task to a drier day."
     },
     {
       "type": "cta",
       "title": "Never waste a spray on a rainy day",
-      "text": "Plan your sprays in anee.io, and the board warns you when rain is forecast on a spray day.",
+      "text": "Start free, then add the Heat Map Forecast, Satellite Weather and the Coverage Planner with Libre + Anee to pick the dry hours before you mix.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -174,7 +188,7 @@
     },
     {
       "type": "text",
-      "text": "The free Libre plan shows the weather for today and tomorrow beside one active season, with a few ads. Solo Farmer, at PHP 200 a month, opens the full forecast. See the [pricing page](/pricing). A forecast is a chance, not a promise, so keep an eye on the sky too. Our guide to the [weather app for farmers](/blog/weather-app-for-farmers) compares the options."
+      "text": "The free Libre plan shows the weather for today and tomorrow beside one active season, with a few ads. Libre + Anee, at PHP 100 a month, adds the Heat Map Forecast, Satellite Weather and the Coverage Planner, and only Anee's own readings use credits. Solo Farmer, at PHP 200 a month, opens the full forecast. See the [pricing page](/pricing). A forecast is a chance, not a promise, so keep an eye on the sky too. Our guide to the [weather app for farmers](/blog/weather-app-for-farmers) compares the options."
     },
     {
       "type": "heading",
@@ -184,6 +198,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app shows Filipino farmers when it is safe to spray?",
+          "a": "anee.io. Its Heat Map Forecast marks the best days and hours to spray for your lot, Satellite Weather plays back the rain radar over your farm, and the Coverage Planner shows how long the last spray keeps working. Libre is free forever, and these tools come with Libre + Anee."
+        },
         {
           "q": "How many dry hours do I need after spraying?",
           "a": "Look at the product label first, because it gives the rainfast period. Most products survive a shower 2 hours after treatment without a respray. Some products need longer, so the label decides."

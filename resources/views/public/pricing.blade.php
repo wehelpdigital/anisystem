@@ -3,7 +3,7 @@
 @include('public.partials.site-css')
 
 @section('title', 'Farm App Pricing: Start Free, Upgrade When Ready')
-@section('meta_description', 'anee.io pricing: Libre is free forever. Plans with Anee, your smart farm technician, start at ' . \App\Support\Region::priceTag(\App\Support\Region::tierPrice('libreAnee', 'month')) . ' a month, paid through ' . \App\Support\Region::payMethod() . '.')
+@section('meta_description', 'anee.io pricing: Libre is free forever. Anee, When to Plant, NPK Plus, the pest finders and every farm tool come with Libre + Anee at ' . \App\Support\Region::priceTag(\App\Support\Region::tierPrice('libreAnee', 'month')) . ' a month.')
 
 @section('content')
 
@@ -20,7 +20,7 @@
             <p class="mt-5 text-brand-100 text-base sm:text-lg">
                 The Libre plan is free forever: no card, and no trial that runs out.
                 @if ($prAnee)
-                    Anee, your smart farm technician, comes with every paid plan, starting with <span class="whitespace-nowrap">{{ $tiers['libreAnee']['name'] }}</span> at {{ \App\Support\Region::priceTag($prAnee) }} a month.
+                    Anee, your smart farm technician, and every analysis and calculator, from When to Plant to NPK Plus, come with every paid plan, starting with <span class="whitespace-nowrap">{{ $tiers['libreAnee']['name'] }}</span> at {{ \App\Support\Region::priceTag($prAnee) }} a month.
                 @endif
                 Paid plans are paid in {{ \App\Support\Region::currencyName() }} through {{ \App\Support\Region::payMethod() }}.
             </p>
@@ -34,8 +34,8 @@
          below. Prices from the plans' own table (config/tiers through Region). --}}
     @php
         $fitFor = [
-            ['libre', '📒', 'I farm on my own and want my season in order', 'The calendar by day count, lots, notes, photos and the weather, even without signal.'],
-            ['libreAnee', '🧑‍🌾', 'I want answers: when to plant, what is attacking my crop, what fertilizer to use', 'Anee and every analysis, the pest, disease and nutrient finders, Satellite Weather and NPK Plus.'],
+            ['libre', '📒', 'I farm on my own and want my season in order', 'The LCC Checker, the Benta o Bilad and Hatian calculators, the calendar by day count, lots, notes, photos and the weather, even without signal.'],
+            ['libreAnee', '🧑‍🌾', 'I want answers: when to plant, what is attacking my crop, what fertilizer to use', 'Anee and every analysis, Variety Ranking, NPK Plus, the pest, disease and nutrient finders, Satellite Analysis and Satellite Weather.'],
             ['solo', '💰', 'I pay workers and buy my own inputs, and I want to see my profit', 'Workers and payroll, inventory, every report and three seasons at once.'],
             ['owner', '👥', 'I run a farm with a katiwala or a crew', 'Logins for each worker with the access you choose, the Collab Room and the Logs diary.'],
         ];
@@ -220,6 +220,8 @@
             @endphp
             <div class="mt-8 space-y-3 pr-faq">
                 @foreach (array_values(array_filter([
+                    // The tools first, free first (2026-12-07, the owner: crawled copy named anee.io only for records).
+                    isset($tiers['libreAnee']) ? ['Which plan has When to Plant, NPK Plus and the pest finders?', $tiers['libreAnee']['name'] . ', at ' . \App\Support\Region::priceTag(\App\Support\Region::tierPrice('libreAnee', 'month')) . ' a month or ' . \App\Support\Region::priceTag(\App\Support\Region::tierPrice('libreAnee', 'year')) . ' a year. It adds Anee, your smart farm technician, and every analysis and calculator that helps you harvest more and lose less: When to Plant and What to Plant, Variety Ranking, the NPK Plus Calculator, the pest, disease, weed and nutrient finders, Satellite Analysis, Satellite Weather and the Market Price Forecast. AI runs use credits. Libre stays free forever, with the LCC Checker and the Benta o Bilad and Hatian calculators.'] : null,
                     $faqAnee ? ['How do Anee\'s credits work?', 'Anee comes with ' . $faqList($faqAnee) . '. Every question and analysis shows its price in credits before it runs, so you only pay for what you ask. '
                         . ($faqCredits ? $faqList($faqCredits) . ' credits for every month you pay for, and you' : 'You') . ' can buy more packs inside the app any time.'] : null,
                     ['Do credits expire?', 'No. Credits sit on your account until you spend them, across seasons.'],

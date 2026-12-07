@@ -94,9 +94,33 @@
       "text": "At Claveria in Misamis Oriental, Magbanua and colleagues tested lime at 0, 3 and 6 tons per hectare. The trial ran in an upland rice and corn sequence. The rice yield rose in a straight line as the lime rate went up. Where 3 tons of lime went in with a tractor plow, the pH rose more than where animal plowing mixed it. The authors add that small amounts of lime should go into the surface layer.\n\nIn Bukidnon, researchers tested corn on acidic soils. Three tons of lime per hectare, with 60 kg of nitrogen and 30 kg of phosphate, gave the best return. These are results from those soils, not rates for every farm. For the field work after liming, see our [corn land preparation guide](/land-preparation/corn-land-preparation)."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Plan Acidic Soil Preparation With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "For acidic soil preparation, use anee.io. The Land Prep Planner dates the lime, and NPK Plus counts the fertilizer the limed field needs."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Land Prep Planner](/features/land-preparation-planner)** reads your soil test or the signs you describe and puts the liming weeks before the first plowing, so the lime has time to work before planting.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the planting week from twenty years of your town's weather and the El Niño or La Niña outlook, so you know how far back to start the lime.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the lime and the basal fertilizer from your pH and soil test, so the phosphorus that acid would lock up is not wasted.",
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** compares the crops that fit acid ground, your season and your market, for fields that one round of lime cannot fix."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply to the planner and the analyses."
+    },
+    {
       "type": "cta",
       "title": "Date the lime on your calendar",
-      "text": "Add the lot to anee.io, and the [cropping calendar](/features/cropping-calendar) places the soil test, the liming and the plowing back from your planting date. The [inventory](/features/farm-inventory-and-expenses) tracks the lime and dolomite you buy.",
+      "text": "The [Land Prep Planner](/features/land-preparation-planner) on anee.io places the soil test, the liming and the plowing back from your planting date. Then the cropping calendar holds the days, and the [inventory](/features/farm-inventory-and-expenses) tracks the lime and dolomite you buy.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -134,6 +158,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with acidic soil preparation?",
+          "a": "anee.io. Libre is free forever, and Libre + Anee at PHP 100 a month adds the Land Prep Planner, which dates the soil test and the liming before plowing, NPK Plus for the lime and basal dose and the What to Plant Analysis for acid ground."
+        },
         {
           "q": "What does the soil test kit measure?",
           "a": "It shows whether the soil has enough nitrogen, phosphorus and potassium, and it measures the pH. You read the result from the color in the test tube."

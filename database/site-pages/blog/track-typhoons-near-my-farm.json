@@ -165,11 +165,12 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help you track typhoons?"
+      "text": "How does anee.io help you track typhoons?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "[Satellite Weather](/features/satellite-weather) in anee.io is a storm map centered on your farm. It plays back the satellite clouds and rain radar of the last hours, then runs the forecast forward. It shows every active typhoon with its path, its cone, the time at each forecast point and how far it is from your field. The storm tracks come from GDACS, a disaster awareness system that the United Nations and the European Commission run together.\n\nPick one of your lots, and Anee, the smart farm technician, reads the storm against that lot's crop, age and [growth stage](/features/growth-stages-and-weather). She then lists the steps with their timing: now, before the storm, during and after. The regular [farm weather forecast](/features/farm-weather-forecast) also sits beside your plan every day."
+      "text": "[Satellite Weather](/features/satellite-weather) in anee.io is a storm map centered on your farm. It plays back the satellite clouds and rain radar of the last hours, then runs the forecast forward. It shows every active typhoon with its path, its cone, the time at each forecast point and how far it is from your field. The storm tracks come from GDACS, a disaster awareness system that the United Nations and the European Commission run together.\n\nPick one of your lots, and Anee, the smart farm technician, reads the storm against that lot's crop, age and [growth stage](/features/growth-stages-and-weather). She then lists the steps with their timing: now, before the storm, during and after.\n\nThe best defense starts months earlier. The [When to Plant Analysis](/features/when-to-plant-analysis) reads twenty years of your town's weather and the El Nino or La Nina outlook, then picks a planting week so the harvest comes before the worst typhoon weeks. After a storm sets a lot back, [Realign by Anee](/features/realign-by-anee) reads the lot's records, notes and weather. It names the real growth stage and how many days the lot runs behind. So the harvest date follows the crop, not the calendar. The regular [farm weather forecast](/features/farm-weather-forecast) also sits beside your plan every day."
     },
     {
       "type": "image",

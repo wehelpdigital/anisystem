@@ -16,7 +16,7 @@
     "leaf color chart",
     "wet season yield target"
   ],
-  "excerpt": "The best fertilizer for wet season rice is a smaller plan with sharper timing, because cloudy months cap the yield the crop can reach. The general recommendation for irrigated lowland gives 97 kg of nitrogen per hectare in the wet season, against 139 kg in the dry season. A quick guide for Nueva Ecija uses 2 to 4 bags of 14 14 14 at transplanting, then urea at active tillering and at panicle initiation, by yield target. anee.io, a farm app built for Filipino farmers, dates each dose from your transplanting day and shows the rain forecast beside it.",
+  "excerpt": "The best fertilizer for wet season rice is a smaller plan with sharper timing, because cloudy months cap the yield the crop can reach. The general recommendation for irrigated lowland gives 97 kg of nitrogen per hectare in the wet season, against 139 kg in the dry season. In anee.io, NPK Plus counts the bags for your wet season target, the LCC Checker holds back nitrogen that would lodge the crop, and Satellite Weather shows the rain and typhoons before each top dressing.",
   "heroImage": {
     "src": "/images/site/guides/blog-fertilizer-for-wet-season-rice.webp",
     "alt": "Lush tillering palay beside an irrigation canal under a cloudy August sky in a rice field in Muñoz, Nueva Ecija, a wet season rice crop",
@@ -163,18 +163,34 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io keep the wet season plan on time?"
+      "text": "How does anee.io keep the wet season plan on time?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "In the [Protocol Builder](/features/protocol-builder) you write every dose on its day after transplanting. Keep one version for the wet season and one for the dry. When you plant, the protocol becomes a [cropping calendar](/features/cropping-calendar) dated from each lot's own transplanting day.\n\nThe [farm weather forecast](/features/farm-weather-forecast) sits beside your plan, so you see the rain before you send workers out with urea. Anee, the smart farm technician inside anee.io, can review the protocol and point out a stage with nothing planned or a rate that looks too high. Her reviews use credits."
+      "text": "anee.io fits the wet season plan to your lot and the weather with five tools, so the crop gets enough nitrogen to fill the grain but not so much that the wind lays it flat."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the planting weeks from twenty years of your town's weather and the El Niño or La Niña outlook, so flowering misses the worst typhoon weeks.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for its wet season yield target, so no urea is spent on a yield the cloudy months cannot give.",
+        "**The [LCC Checker](/features/lcc-checker)** reads the leaf color chart, or a photo of the leaves with Anee, and says when palay needs nitrogen, for firm stems and less lodging.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain radar, clouds and typhoons near the lot, so you hold a top dressing before a storm.",
+        "**The Heat Map Forecast** shows the best days and hours to fertilize from the forecast and twenty years of rain and storms."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Then the plan keeps its dates. In the [Protocol Builder](/features/protocol-builder) you write every dose on its day after transplanting, one version for the wet season and one for the dry. When you plant, the protocol becomes a [cropping calendar](/features/cropping-calendar) dated from each lot's own transplanting day.\n\nLibre is free forever and includes the LCC Checker. Anee and the other tools come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",
-      "title": "Keep a wet season version of your plan",
-      "text": "Write your wet season fertilizer protocol once in the Protocol Builder, then reuse it every year with new dates.",
-      "label": "See the Protocol Builder",
-      "url": "/features/protocol-builder"
+      "title": "Plan your wet season fertilizer right",
+      "text": "Start free, count your wet season bags with NPK Plus, time each top dressing around the rain with Satellite Weather, and reuse the plan every year with new dates.",
+      "label": "Start free",
+      "url": "/signup"
     },
     {
       "type": "heading",
@@ -184,6 +200,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps plan fertilizer for wet season rice?",
+          "a": "anee.io. NPK Plus counts the bags for your wet season yield target, the LCC Checker says when palay needs nitrogen so the crop does not grow soft and lodge, and Satellite Weather shows rain and typhoons near the lot before each top dressing. Libre is free forever and includes the LCC Checker, and the other tools come with Libre plus Anee."
+        },
         {
           "q": "How many bags of urea does wet season rice need?",
           "a": "The Nueva Ecija wet season quick guide uses 2 to 4 bags of urea per hectare in total, split between active tillering and panicle initiation. The amount rises with the yield target, from 70 to 90 cavans up to 110 to 130 cavans."

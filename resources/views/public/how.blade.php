@@ -6,12 +6,12 @@
 @include('public.partials.site-css')
 
 @section('title', 'How anee.io Works: Anee at Every Step of the Season')
-@section('meta_description', 'See how anee.io works from the first plan to the last sack: plan, plant, grow, protect and harvest, with Anee, your smart farm technician, at every step.')
+@section('meta_description', 'How anee.io works, step by step: When to Plant, Variety Ranking, NPK Plus, the pest finders and Satellite Analysis, with Anee at every step of the season.')
 
 @push('head')
     <link rel="canonical" href="{{ route('how') }}">
     <meta property="og:title" content="How anee.io works">
-    <meta property="og:description" content="Plan, build the plan, plant, grow, protect, harvest and look back, with Anee, your smart farm technician, at every step.">
+    <meta property="og:description" content="Plan the season with When to Plant and Variety Ranking, feed it with NPK Plus, protect it with the pest finders and Satellite Analysis, and harvest more, with Anee, your smart farm technician, at every step.">
     <meta property="og:url" content="{{ route('how') }}">
     <meta property="og:image" content="{{ asset('images/site/photos/palay-phone.jpg') }}">
     @php
@@ -85,7 +85,7 @@
                 <div class="hwi-copy">
                     <p class="hwi-kick">Your season, start to finish</p>
                     <h2 class="hwi-h">Bring your next season to <em>anee.io</em></h2>
-                    <p class="hwi-p">Start free on the Libre plan, with no payment and no trial clock. {{ $hwFreeTools }} of the {{ $hwAllTools->count() }} tools are free on every plan. Anee's analyses run on credits, and some tools come with paid plans.</p>
+                    <p class="hwi-p">Start free on the Libre plan, with no payment and no trial clock. {{ $hwFreeTools }} of the {{ $hwAllTools->count() }} tools are free on every plan. Anee and every analysis and calculator, from When to Plant to NPK Plus, come with {{ \App\Support\Tier::planName('libreAnee') }} at {{ \App\Support\Region::priceTag(\App\Support\Region::tierPrice('libreAnee', 'month')) }} a month, and AI runs use credits.</p>
                     <ul class="hwi-pts">
                         @foreach (['No payment and no trial clock', 'Works at the far lot, without signal', 'Anee answers in Tagalog or English'] as $pt)
                             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{ $pt }}</li>

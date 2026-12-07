@@ -303,11 +303,12 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Adjust the schedule with a leaf color chart and NPK Plus"
+      "text": "Adjust the schedule with a leaf color chart and NPK Plus",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "The urea rows are the part most worth adjusting. From 14 DAT, read a leaf color chart every 7 days. If 6 or more of 10 leaves read below the critical value, the crop needs nitrogen, even if the schedule says wait. If the leaves stay dark green, you can hold a dose and save the bag.\n\nBefore you buy, run your plan through [NPK Plus](/features/npk-plus-calculator), the fertilizer calculator in anee.io. Pick palay and your bags, and it adds up the nitrogen, phosphorus and potassium per hectare. Then it holds them against the usual rate for rice. If something comes out short or too much, ask Anee, the smart farm technician, what to change."
+      "text": "The urea rows are the part most worth adjusting. From 14 DAT, read a leaf color chart every 7 days, or let the [LCC Checker](/features/lcc-checker) in anee.io do the count and tell you how much urea your area needs. If 6 or more of 10 leaves read below the critical value, the crop needs nitrogen, even if the schedule says wait. If the leaves stay dark green, you can hold a dose, save the bag and keep the stems firm against lodging.\n\nBefore you buy, run your plan through [NPK Plus](/features/npk-plus-calculator), the fertilizer calculator in anee.io. Pick palay and your bags, and it adds up the nitrogen, phosphorus and potassium per hectare. Then it holds them against the usual rate for rice. If something comes out short or too much, ask Anee, the smart farm technician, what to change."
     },
     {
       "type": "text",
@@ -315,8 +316,8 @@
     },
     {
       "type": "cta",
-      "title": "Put this fertilizer schedule on your calendar",
-      "text": "Sign up free, add your lots with their variety and transplanting date, and anee.io dates every bag for you.",
+      "title": "Check every bag before you buy",
+      "text": "Start free with the LCC Checker, then add NPK Plus with Libre + Anee to count your bags for the target yield, and let the calendar date every dose.",
       "label": "Start free",
       "url": "/signup"
     },

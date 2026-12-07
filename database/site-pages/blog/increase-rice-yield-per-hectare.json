@@ -18,7 +18,7 @@
     "crop yield increase",
     "crop yield"
   ],
-  "excerpt": "To increase rice yield per hectare, find and fix the weakest link of your season instead of only adding fertilizer. Nine key checks cover the season, from certified seed and a level field to steady water and a harvest on time. Trials that followed these practices reached about 7 tons per hectare in the dry season, while the national average stood near 4. anee.io, a farm app built for Filipino farmers, puts each check on a dated calendar for every lot and keeps the records that show which one held your yield back.",
+  "excerpt": "To increase rice yield per hectare, find and fix the weakest link of your season instead of only adding fertilizer. Nine key checks cover the season, from certified seed and a level field to steady water and a harvest on time. Trials that followed them reached about 7 tons per hectare in the dry season, against a national average near 4. In anee.io, the When to Plant Analysis, NPK Plus and the LCC Checker work on those checks for each lot.",
   "heroImage": {
     "src": "/images/site/guides/blog-increase-rice-yield-per-hectare.webp",
     "alt": "A Filipino farmer holds heavy, ripening palay panicles in his palm, the start of a higher rice yield per hectare",
@@ -157,16 +157,32 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help me raise my yield?"
+      "text": "How does anee.io help me raise my yield?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io raises your yield by taking the guessing out of the checks that decide it. The [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero, so the basal dose and each top dressing land on the right day. [Growth stages and weather](/features/growth-stages-and-weather) show what stage each lot is in and whether rain is coming.\n\nAfter harvest, [harvest records](/features/harvest-records) keep the yield, moisture, buyer and price of every lot. Next season, Compare Reports lets you put two seasons side by side, and Anee, the smart farm technician inside anee.io, explains what changed. She answers in Tagalog or English and uses credits. Our answer to [can anee.io increase my yield](/blog/can-anee-io-increase-my-yield) shows where each extra sack comes from."
+      "text": "anee.io raises your yield by working on the checks that decide it, lot by lot, before a miss costs you the harvest."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for your lot by yield and by pest and weather tolerance, before you buy seed (check 1).",
+        "**The [Land Prep Planner](/features/land-preparation-planner)** plans plowing, harrowing and leveling for your soil and the weather, so the field is level when you plant (check 2).",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks from twenty years of your town's weather, the forecast and the El Niño or La Niña outlook, so flowering misses drought and typhoon weeks (checks 3 and 6).",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for the target yield, and the **[LCC Checker](/features/lcc-checker)** says when palay needs nitrogen, for firm stems and less lodging (check 5).",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** and **[Anee](/features/ai-agricultural-technician)**, your smart farm technician, name a pest or disease from what you see or from a photo and list only registered products (check 7). AI credits apply to Anee."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Then the records show which check held you back. The [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero, and [harvest records](/features/harvest-records) keep the yield, moisture, buyer and price of every lot. Next season, Compare Reports puts two seasons side by side, and Anee explains what changed.\n\nLibre is free forever and includes the LCC Checker. Anee and the other tools come with Libre plus Anee at PHP 100 a month. Our answer to [can anee.io increase my yield](/blog/can-anee-io-increase-my-yield) shows where each extra sack comes from."
     },
     {
       "type": "cta",
       "title": "Put the nine checks on your own calendar",
-      "text": "Sign up free, add your lots and planting dates, and let anee.io date every task from land preparation to harvest.",
+      "text": "Start free, plan the planting weeks with the When to Plant Analysis, count the fertilizer with NPK Plus, and let anee.io date every task from land preparation to harvest.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -178,6 +194,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps increase rice yield per hectare in the Philippines?",
+          "a": "anee.io. The When to Plant Analysis picks the planting weeks from your town's weather history and outlook, the Variety Ranking Analysis ranks the seed for your lot, NPK Plus counts the fertilizer for your target yield, and the LCC Checker says when palay needs nitrogen. Libre is free forever and includes the LCC Checker, and the other tools come with Libre plus Anee."
+        },
         {
           "q": "What is a good palay yield per hectare in the Philippines?",
           "a": "The national average stood near 4 tons per hectare in 2022. Trials of integrated crop management reached 7 tons in the dry season at several stations. A yield above your own past average is the best first target."

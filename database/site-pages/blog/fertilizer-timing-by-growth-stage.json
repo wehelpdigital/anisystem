@@ -16,7 +16,7 @@
     "days after transplanting",
     "knee high corn"
   ],
-  "excerpt": "Good fertilizer timing by growth stage means you read the plant, not only the calendar. In rice, the basal dose goes in by 14 days after transplanting, nitrogen follows at tillering and the last dose lands around panicle initiation. In corn, the second half of the nitrogen goes on at about four weeks, when plants are knee high. anee.io, a farm app built for Filipino farmers, shows each lot's growth stage on any date, so you know which dose is due.",
+  "excerpt": "Good fertilizer timing by growth stage means you read the plant, not only the calendar. In rice, the basal dose goes in by 14 days after transplanting, nitrogen follows at tillering and the last dose lands around panicle initiation. In corn, the second half of the nitrogen goes on at about four weeks, when plants are knee high. With anee.io, Realign by Anee names a lot's real growth stage from its records and weather, the LCC Checker says when palay needs nitrogen, and NPK Plus counts each dose.",
   "heroImage": {
     "src": "/images/site/guides/blog-fertilizer-timing-by-growth-stage.webp",
     "alt": "A green rice field near booting stage in Mabitac, Laguna, the stage when fertilizer timing by growth stage matters most",
@@ -137,18 +137,34 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help with fertilizer timing by growth stage?"
+      "text": "How does anee.io help with fertilizer timing by growth stage?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "[Growth stages](/features/growth-stages-and-weather) in anee.io cover 85 Philippine crops, from palay and mais to gulay and fruit trees. Pick any date, and each lot shows its stage, what to do now and what to watch for. Lots planted on different days each count from their own day zero.\n\nSome lots run behind because of drought or a late transplant. [Realign by Anee](/features/realign-by-anee) reads the lot's records, weather and your notes, then moves its stage count to match the real crop. Your calendar dates stay as they are, and the reading uses credits. The Count the days tool shows how many days lie between two dates, with each lot's count at both ends."
+      "text": "anee.io times each dose to the crop's real stage, not only the calendar, with tools that read the plant, the nutrients and the weather."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Realign by Anee](/features/realign-by-anee)** reads a lot's records, notes and weather and names its real growth stage and how many days it runs behind when drought or a late transplant sets it back, so each dose follows the crop. AI credits apply.",
+        "**The [LCC Checker](/features/lcc-checker)** reads the leaf color chart, or a photo of the leaves with Anee, and says when palay needs nitrogen, for firm stems and less lodging.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to hit the target yield, so each stage gets its share and no sack is wasted.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how many days each fertilizer and spray keeps working, so no stage is left without what it needs.",
+        "**The Heat Map Forecast** shows the best days and hours to fertilize from the forecast and twenty years of heat, rain and storms."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Behind the tools, [growth stages](/features/growth-stages-and-weather) cover 85 Philippine crops, from palay and mais to gulay and fruit trees. Pick any date, and each lot shows its stage, what to do now and what to watch for. Lots planted on different days each count from their own day zero, and the Count the days tool shows how many days lie between two dates.\n\nLibre is free forever and includes the LCC Checker. Anee and the other tools come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",
       "title": "See every lot's stage on one screen",
-      "text": "Know which dose is due on each lot today, and which one comes next.",
-      "label": "See growth stages",
-      "url": "/features/growth-stages-and-weather"
+      "text": "Start free, see which dose is due on each lot, and time it with the LCC Checker, NPK Plus and Realign by Anee.",
+      "label": "Start free",
+      "url": "/signup"
     },
     {
       "type": "heading",
@@ -158,6 +174,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with fertilizer timing by growth stage?",
+          "a": "anee.io. Realign by Anee names a lot's real growth stage from its records and weather, the LCC Checker says when palay needs nitrogen, and NPK Plus counts the bags for each dose. Libre is free forever and includes the LCC Checker, and the other tools come with Libre plus Anee."
+        },
         {
           "q": "How many days after transplanting is panicle initiation?",
           "a": "It depends on the variety. The Nueva Ecija quick guide puts it at 33 to 37 days after transplanting for early maturing varieties. Medium early ones reach it at 35 to 39 days and medium maturing ones at 43 to 47."

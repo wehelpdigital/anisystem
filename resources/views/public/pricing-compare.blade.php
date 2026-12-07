@@ -8,7 +8,7 @@
 @include('public.partials.site-css')
 
 @section('title', 'Pricing Comparison: Every anee.io Plan Side by Side')
-@section('meta_description', 'Compare anee.io plans side by side, stage by stage: planning, growing and crop care, harvest and selling, Anee, workers, reports and storage. Libre is free.')
+@section('meta_description', 'Compare anee.io plans side by side: When to Plant, NPK Plus, the pest finders, Satellite Analysis and Anee, then workers, reports and storage. Libre is free.')
 
 @push('head')
     <link rel="canonical" href="{{ route('pricing.compare') }}">
@@ -32,6 +32,10 @@
             <h1 class="mt-2 font-heading text-4xl sm:text-5xl font-bold text-white text-balance">Every Plan, Side by Side</h1>
             <p class="mt-5 text-brand-100 text-base sm:text-lg">
                 Every limit below is the same one the app uses. {{ $pcFree !== false ? $pcPlans[$pcFree]['name'] : 'Libre' }} is free forever.
+                @if (config('tiers.libreAnee'))
+                    Anee and every analysis and calculator, from When to Plant and Variety Ranking to NPK Plus, the pest finders and Satellite Analysis,
+                    come with {{ \App\Support\Tier::planName('libreAnee') }} at {{ \App\Support\Region::priceTag(\App\Support\Region::tierPrice('libreAnee', 'month')) }} a month.
+                @endif
                 The other plans are paid in {{ \App\Support\Region::currencyName() }} through {{ \App\Support\Region::payMethod() }}.
             </p>
             <a href="{{ route('pricing') }}" class="pc-back">

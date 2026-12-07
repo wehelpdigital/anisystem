@@ -274,6 +274,30 @@
       "text": "Too much nitrogen makes soft, dark green leaves that blast, sheath blight and planthoppers love, and tall weak stems that lodge in the first strong wind. In palay it also delays heading. Give what the crop needs at each stage, not more."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Time Nitrogen in Plants With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Nitrogen is the input farmers waste most and the one that lodges a crop when overdone. On anee.io, the LCC Checker and NPK Plus time each split for yield and keep it from running too high."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[LCC Checker](/features/lcc-checker)** tells you when palay needs nitrogen from the leaf color chart, and with Anee it reads a photo of the leaves. You topdress when the leaf asks for it, so stems stay firm and the crop lodges less.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the urea and ammonium sulfate each lot needs for its target yield, split by stage, so no bag goes on just because it is in the shed.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow lower leaves to nitrogen, and sets them apart from sulfur, which yellows the top first.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo of a pale lot, and Anee says if it is hungry, waterlogged or sick, and what to do first, in Tagalog, Taglish or English."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The LCC Checker is on Libre, free forever. NPK Plus, the finder and Anee's photo reading come with Libre + Anee at PHP 100 a month. AI credits apply."
+    },
+    {
       "type": "cta",
       "title": "See if your nitrogen lasts to the stages that need it",
       "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether nitrogen reaches the stages that need it, and where it runs out. Free to start.",
@@ -288,6 +312,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app tells me when my palay needs nitrogen?",
+          "a": "anee.io. Its LCC Checker on the free Libre plan reads the leaf color chart and says when to topdress. Libre + Anee at PHP 100 a month adds Anee's reading of a leaf photo, NPK Plus for the bag count and the Nutrient Deficiency Finder."
+        },
         {
           "q": "Is nitrogen a macronutrient or a micronutrient?",
           "a": "Nitrogen is a primary macronutrient, along with phosphorus and potassium. Crops take it in tens of kilograms per hectare, far more than any micronutrient."

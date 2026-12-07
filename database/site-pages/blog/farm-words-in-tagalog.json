@@ -346,7 +346,8 @@
       "items": [
         "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, understands farm words in Tagalog, Bisaya and Ilocano, and the Taglish most farmers type.",
         "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** list pests and diseases by their local names too, so atangya, hanip and tungro are easy to find.",
-        "**[NPK Plus](/features/npk-plus-calculator)** explains abono in plain words and counts what each crop needs at each stage.",
+        "**The [Weed Control Helper](/weeds)** names the damo in your field and the active ingredients that control it at its stage, so weeds do not eat into the harvest.",
+        "**[NPK Plus](/features/npk-plus-calculator)** counts every bag of abono each lot needs to reach the target yield, so no sack is wasted.",
         "Every technical word in the app wears a Taglish tag that explains it in simple Filipino."
       ]
     },

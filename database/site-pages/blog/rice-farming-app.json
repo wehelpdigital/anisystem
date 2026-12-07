@@ -6,14 +6,14 @@
   "category": "Farm Apps",
   "title": "What Is the Best Rice Farming App for Filipino Palay Farmers?",
   "metaTitle": "Rice Farming App for Palay Farmers: What to Look For",
-  "metaDescription": "The best rice farming app counts DAT for each lot, times fertilizer by stage, tracks labor and harvest, and works offline. A checklist from seed to drying.",
+  "metaDescription": "The best rice farming app picks the planting week and variety, counts fertilizer for your yield target and dates every task by DAT. A checklist for palay.",
   "focusKeyword": "rice farming app",
   "keywords": [
     "rice farming app",
     "palay farming",
     "fertilizer application for rice"
   ],
-  "excerpt": "The best rice farming app counts the days after sowing or transplanting from each lot's own day zero. It times fertilizer, water and pest checks by growth stage, keeps labor and harvest records, and works without signal. anee.io, a farm app built for Filipino farmers, does this from a free plan. Keep the free rice tools beside it.",
+  "excerpt": "The best rice farming app helps you plant the right variety in the right week, feed the crop for a bigger harvest and catch pests early. Then it counts the days after sowing or transplanting from each lot's own day zero and works without signal. anee.io, a farm app built for Filipino farmers, starts free, and its When to Plant Analysis, Variety Ranking Analysis and NPK Plus Calculator come with Libre + Anee. Keep the free rice tools beside it.",
   "heroImage": {
     "src": "/images/site/guides/blog-rice-farming-app.webp",
     "alt": "Three phones showing a rice farming app: a wet season palay protocol counted in DAS and DAT, the activities board, and the weed helper asking how old the rice is",
@@ -33,10 +33,10 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Pick an app that counts DAS or DAT from each lot's own day zero.",
-        "Check it against every area of the season, from seed to postharvest.",
+        "Pick an app that helps the yield first: the planting week, the variety and the fertilizer count for each lot.",
+        "It should count DAS or DAT from each lot's own day zero and cover the season from seed to postharvest.",
         "It should also keep labor and harvest records, track typhoons, work offline and cost little.",
-        "anee.io does this from its free Libre plan up. Free rice tools answer other questions."
+        "anee.io starts free on Libre, and its analyses and calculators come with Libre + Anee. Free rice tools answer other questions."
       ]
     },
     {
@@ -58,6 +58,21 @@
           "How anee.io handles it"
         ],
         [
+          "Planting week",
+          "Heat at flowering or a typhoon at harvest cuts the yield",
+          "When to Plant Analysis, from twenty years of your town's weather"
+        ],
+        [
+          "Variety for the lot",
+          "A tall variety lodges in wind, a weak one falls to pests",
+          "Variety Ranking Analysis, by yield, pest and weather tolerance"
+        ],
+        [
+          "Fertilizer by growth stage",
+          "Nutrients count most from tillering to flowering",
+          "NPK Plus counts every bag for the target yield, and the LCC Checker says when nitrogen is due"
+        ],
+        [
           "DAS and DAT per lot",
           "Lots sown a week apart need fertilizer a week apart",
           "Every task counts from its lot's own day zero"
@@ -66,11 +81,6 @@
           "The nine Key Checks",
           "Nine checks, from seed to drying",
           "Write each check as a task in the Protocol Builder"
-        ],
-        [
-          "Fertilizer by growth stage",
-          "Nutrients count most from tillering to flowering",
-          "Palay growth stages, fertilizer tasks with rates, and the NPK Plus calculator on paid plans"
         ],
         [
           "Water",
@@ -121,7 +131,7 @@
     },
     {
       "type": "text",
-      "text": "Few farmers plant every paddy on one day. The usual rule is to plant within 14 days of the regular schedule of your irrigation service area. So two lots on one farm can sit ten days apart and both be on time.\n\nThat is why each lot needs its own count. In anee.io, every lot keeps its own day zero and its own growth stage. If a lot falls behind after a dry spell, Realign by Anee reads its records and moves its stage count to match, using credits."
+      "text": "Few farmers plant every paddy on one day. The usual rule is to plant within 14 days of the regular schedule of your irrigation service area. So two lots on one farm can sit ten days apart and both be on time.\n\nThat is why each lot needs its own count. In anee.io, every lot keeps its own day zero and its own growth stage. If a lot falls behind after a dry spell, Realign by Anee reads its records, notes and weather. It names the real growth stage and how many days the lot runs behind. Each reading uses credits."
     },
     {
       "type": "heading",
@@ -137,7 +147,7 @@
       "items": [
         {
           "title": "Before day zero",
-          "text": "Write the season in the [Protocol Builder](/features/protocol-builder), each fertilizer and spray on its DAS or DAT. See [rice land preparation](/land-preparation/rice-land-preparation) for the field work."
+          "text": "Pick the week with the [When to Plant Analysis](/features/when-to-plant-analysis) and the variety with the [Variety Ranking Analysis](/features/variety-research), and let the [NPK Plus Calculator](/features/npk-plus-calculator) count the fertilizer for your target yield. Then write the season in the [Protocol Builder](/features/protocol-builder), each fertilizer and spray on its DAS or DAT. See [rice land preparation](/land-preparation/rice-land-preparation) for the field work."
         },
         {
           "title": "On day zero",
@@ -191,7 +201,7 @@
       "items": [
         "**Free rice tools:** the Rice Crop Manager Advisory Service on the web. Binhing Palay and a few rice calendar apps also cost nothing on Google Play.",
         "**anee.io Libre, free:** one active season with one lot, the board, growth stages, harvest observations and the labor report, with a few ads.",
-        "**Libre plus Anee, PHP 100 a month:** adds Anee and her analyses, which use credits.",
+        "**Libre plus Anee, PHP 100 a month:** adds Anee, her analyses, NPK Plus and the finders. Anee's answers use credits.",
         "**Solo Farmer, PHP 200 a month or PHP 1,800 a year:** up to 5 lots per season, payroll, inventory, all reports, no ads.",
         "**Farm Owner:** adds worker logins for a team."
       ]
@@ -203,7 +213,7 @@
     {
       "type": "cta",
       "title": "Put your next palay season on the board",
-      "text": "Sign up free, add a lot and its sowing or transplanting day, and see every task dated by DAS or DAT.",
+      "text": "Start free, add the When to Plant Analysis, Variety Ranking Analysis and NPK Plus with Libre + Anee, and see every task dated by DAS or DAT.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -276,7 +286,7 @@
       "items": [
         {
           "q": "What is the best rice farming app in the Philippines?",
-          "a": "Look for one that counts DAS or DAT for each lot, follows the palay growth stages and keeps labor and harvest records. It must also work offline. anee.io does all of this and starts free."
+          "a": "Look for one that picks the planting week and variety, counts fertilizer for your yield target, names pests from a photo and counts DAS or DAT for each lot. It must also work offline. anee.io does all of this. It starts free, and the When to Plant Analysis, Variety Ranking Analysis, NPK Plus and Anee come with Libre + Anee."
         },
         {
           "q": "Is there a free rice farming app?",
@@ -284,11 +294,11 @@
         },
         {
           "q": "Can a rice farming app tell me when to apply fertilizer?",
-          "a": "It puts each dose on its day once the plan is set. In anee.io, you write the fertilizer tasks on their DAS or DAT, or ask Anee for a Crop Protocol Analysis. Still, take the rates from a soil test, MOET or the Rice Crop Manager."
+          "a": "Yes. In anee.io, the LCC Checker says when your palay needs nitrogen, NPK Plus counts the bags for your target yield, and a Crop Protocol Analysis from Anee writes every dose on its DAS or DAT. A soil test or MOET makes the count sharper."
         },
         {
           "q": "Will a rice farming app raise my yield?",
-          "a": "Yes, a good one does, because it takes the guessing out. Anee weighs your lot, its soil, your variety, its stage and the weather, so you know when to apply, what to use, which variety to plant and the best date to plant. That precision raises your palay yield from the first season and stops the losses that guessing brings."
+          "a": "Yes, a good one does. Anee weighs your lot, its soil, your variety, its stage and the weather, so you know when to apply, what to use, which variety to plant and the best date to plant. That precision raises your palay yield from the first season and stops the losses that late or wrong choices bring."
         }
       ]
     },

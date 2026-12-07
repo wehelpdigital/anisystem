@@ -55,7 +55,7 @@
     { "type": "text", "text": "Small amounts of kitchen waste help too. Our guide on [eggshell as fertilizer](/blog/eggshell-as-fertilizer) explains what crushed shells can and cannot do. For a full farm approach, read [organic farming in the Philippines](/blog/organic-farming-philippines)." },
     { "type": "heading", "level": 2, "text": "See the benefit in your own records" },
     { "type": "text", "text": "Organic fertilizer benefits show slowly, so the only way to see them is to compare seasons. In anee.io, the inventory records every sack of compost, manure and fertilizer each lot used. The [Compare Reports](/features/compare-reports) view puts your seasons side by side, so you can see your yield and your fertilizer cost change after you start adding organic matter. Anee, the smart farm technician, answers questions about mixing organic and inorganic fertilizer in Tagalog or English." },
-    { "type": "cta", "title": "Compare your seasons side by side", "text": "Track what each lot used and harvested, and see whether your soil work is paying off.", "label": "See Compare Reports", "url": "/features/compare-reports" },
+    { "type": "cta", "title": "Get more from every sack of compost", "text": "Start free, then let NPK Plus count what your organic inputs give and what the crop still needs.", "label": "Start free", "url": "/signup" },
     {
       "type": "heading",
       "level": 2,
@@ -71,7 +71,7 @@
       "ordered": false,
       "items": [
         "**[NPK Plus](/features/npk-plus-calculator)** counts the nitrogen, phosphorus and potassium in your plan, organic inputs included, against what the crop needs at each stage.",
-        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the nutrient that is missing, so you know if organic inputs is the fix.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the nutrient that is missing, so you know if organic inputs are the fix.",
         "Send **[Anee](/features/ai-agricultural-technician)** a photo of your crop and ask about organic inputs: she reads your lot, its soil and the crop stage first.",
         "**The [Coverage Planner](/features/residual-effect-calendar)** shows how long organic inputs keeps working, so there is no hungry gap between feedings."
       ]

@@ -6,7 +6,7 @@
   "category": "Farm Apps",
   "title": "Is There an App That Tells Me What to Do on My Farm Today?",
   "metaTitle": "What to Do on My Farm Today: An App That Plans Each Day",
-  "metaDescription": "Asking what to do on my farm today? anee.io shows each lot's tasks, stage and weather every morning and emails the plan at 6 AM. See how it works.",
+  "metaDescription": "Asking what to do on my farm today? anee.io shows each lot's tasks and stage, marks the best hours to spray and emails the plan at 6 AM. See how it works.",
   "focusKeyword": "what to do on my farm today",
   "keywords": [
     "what to do on my farm today",
@@ -16,7 +16,7 @@
     "cropping calendar app",
     "Anee Auto"
   ],
-  "excerpt": "Yes. If you keep asking what to do on my farm today, anee.io, a farm app built for Filipino farmers, answers it every morning. Each lot shows its tasks, growth stage, watch list and weather, dated from its own planting day, and the plan reaches your team by email at 6 AM. If you would rather not plan at all, let Anee, the smart farm technician, run Anee Auto on credits: she writes the whole season and moves tasks when rain comes.",
+  "excerpt": "Yes. If you keep asking what to do on my farm today, anee.io, a farm app built for Filipino farmers, answers it every morning. Each lot shows its tasks, growth stage and weather, dated from its own planting day. The Heat Map Forecast marks the best hours to spray, and the plan reaches your team by email at 6 AM. If you would rather not plan at all, let Anee, the smart farm technician, run Anee Auto on credits: she writes the whole season and moves tasks when rain comes.",
   "heroImage": {
     "src": "/images/site/guides/blog-what-to-do-on-my-farm-today.webp",
     "alt": "A farmer in Imugan, Nueva Vizcaya, plants tomato seedlings on a hillside plot, one clear answer to what to do on my farm today",
@@ -55,6 +55,16 @@
           "What you need to know",
           "Where it is in anee.io",
           "What you see"
+        ],
+        [
+          "Whether today is a good day to spray or fertilize",
+          "Heat Map Forecast",
+          "The best days and hours to spray, fertilize, water and dry for each lot, from the forecast and twenty years of weather there"
+        ],
+        [
+          "What is wrong with a sick plant",
+          "Pest Finder, Disease Finder and Anee",
+          "The problem named from what you see or a photo, with only the products registered for it on your crop"
         ],
         [
           "What work is due, and on which lot",
@@ -140,7 +150,7 @@
       "type": "callout",
       "tone": "tip",
       "title": "The plan is only as good as day zero",
-      "text": "Enter the real sowing or transplanting date of each lot. If a lot runs ahead of or behind its calendar, [Realign by Anee](/features/realign-by-anee) reads its records, its weather and your notes, then moves that lot's stage count to match. It uses credits."
+      "text": "Enter the real sowing or transplanting date of each lot. If a lot runs ahead of or behind its calendar, [Realign by Anee](/features/realign-by-anee) reads its records, its weather and your notes. Then it names the real growth stage and how many days the lot runs ahead or behind. It uses credits."
     },
     {
       "type": "heading",
@@ -164,7 +174,7 @@
         [
           "Libre plus Anee",
           "PHP 100 a month or PHP 1,000 a year",
-          "Everything in Libre, plus Anee's chat, her analyses and Realign by Anee, with a few ads"
+          "Everything in Libre, plus Anee's chat, her analyses and Realign by Anee, with no ads"
         ],
         [
           "Solo Farmer",

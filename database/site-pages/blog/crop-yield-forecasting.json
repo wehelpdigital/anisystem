@@ -6,7 +6,7 @@
   "category": "Planning",
   "title": "Crop Yield Forecasting: Can a Farm App Predict My Harvest Before I Cut?",
   "metaTitle": "Crop Yield Forecasting: What a Farm App Can and Cannot Do",
-  "metaDescription": "Crop yield forecasting for Filipino farmers: what crop yield means, how to estimate palay yield from panicle counts, and what apps and satellites can tell.",
+  "metaDescription": "Crop yield forecasting for Filipino farmers: estimate palay yield from panicle counts, and see how Satellite Analysis and NPK Plus help raise the number.",
   "focusKeyword": "crop yield forecasting",
   "keywords": [
     "crop yield forecasting",
@@ -15,7 +15,7 @@
     "what is crop yield",
     "crop yield increase"
   ],
-  "excerpt": "Crop yield forecasting can give you a fair range before harvest, but no app can promise an exact number. Once the grains fill, count panicles and grains in a few small samples for a field estimate. A crop cut at harvest then gives the true figure. Built for Filipino farmers, the anee.io farm app does not predict an exact yield. Instead, it keeps each lot's past harvests and shows the yield your fertilizer plan can feed.",
+  "excerpt": "Crop yield forecasting can give you a fair range before harvest, but no app can promise an exact number. Once the grains fill, count panicles and grains in a few small samples for a field estimate. A crop cut at harvest then gives the true figure. On anee.io, a farm app built for Filipino farmers, Satellite Analysis finds weak spots while the crop grows, NPK Plus shows the yield your fertilizer plan can feed, and each lot's past harvests give a fair range.",
   "heroImage": {
     "src": "/images/site/guides/blog-crop-yield-forecasting.webp",
     "alt": "Ripe rice panicles heavy with grain in a field near harvest, the stage for crop yield forecasting",
@@ -217,16 +217,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help with crop yield forecasting?"
+      "text": "How does anee.io help with crop yield forecasting?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io does not predict an exact yield. Instead, it gives you the pieces for an honest estimate.\n\nFirst, the [NPK Plus Calculator](/features/npk-plus-calculator) adds up the nutrients in your fertilizer plan. It shows the harvest that fertilizer alone can feed and the nutrient that runs out first. Your soil adds its own share, so treat that line as a balance check.\n\nNext, [harvest records](/features/harvest-records) keep each lot's yield, moisture, wet or dry weight and area harvested. Then [Compare Reports](/features/compare-reports) sets two seasons side by side, and Anee, the smart farm technician inside anee.io, explains what changed.\n\nDuring the season, [Satellite Analysis](/features/satellite-analysis) reads Sentinel 2 pictures and Sentinel 1 radar of a field you draw, and Anee names the weak spots. Growth stages show when each lot should flower, so you know which weeks to watch. NPK Plus comes with Libre plus Anee, Solo Farmer and Farm Owner, and Satellite Analysis uses credits on the same plans. Compare Reports also uses credits and needs Solo Farmer or Farm Owner."
+      "text": "anee.io gives you the pieces for an honest estimate, and the tools to raise the number while the crop still grows."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Satellite Analysis](/features/satellite-analysis)** reads Sentinel 2 pictures and Sentinel 1 radar of a field you draw, and Anee names the weak spots, so you can fix them before they cut the harvest. AI credits apply.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** shows the harvest your fertilizer plan can feed and the nutrient that runs out first, so you add the bag that lifts the yield. Your soil adds its own share, so treat that line as a balance check.",
+        "**[Satellite Weather](/features/satellite-weather)** shows the rain, clouds and typhoons near your lot in the weeks around flowering, when the weather decides the most.",
+        "**[Realign by Anee](/features/realign-by-anee)** finds the lot's true growth stage, so you know which weeks it flowers and when to watch. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "On the records side, [harvest records](/features/harvest-records) keep each lot's yield, moisture, wet or dry weight and area harvested. Then [Compare Reports](/features/compare-reports) sets two seasons side by side, and Anee, the smart farm technician inside anee.io, explains what changed. The tools above come with Libre plus Anee, and Compare Reports needs Solo Farmer or Farm Owner and uses credits."
     },
     {
       "type": "cta",
-      "title": "Keep every harvest, lot by lot",
-      "text": "Sign up free and record each lot's harvest with its moisture and area.",
+      "title": "Find weak spots before harvest",
+      "text": "Start free, then add Satellite Analysis and NPK Plus with Libre plus Anee to raise the harvest. Record each lot's yield with its moisture and area.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -238,6 +253,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with crop yield forecasting in the Philippines?",
+          "a": "anee.io. Satellite Analysis finds weak spots while the crop grows, NPK Plus shows the harvest your fertilizer plan can feed, and each lot's harvest records give your normal range. Libre is free forever, and these tools come with Libre plus Anee for PHP 100 a month. AI credits apply."
+        },
         {
           "q": "How accurate is a yield estimate from panicle counts?",
           "a": "It gives a fair range, not an exact figure. Rats, lodging and late rain can still cut the harvest, so confirm it by weighing."

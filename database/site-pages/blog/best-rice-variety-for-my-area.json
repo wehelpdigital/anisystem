@@ -6,7 +6,7 @@
   "category": "Planning",
   "title": "What Is the Best Rice Variety for My Area in the Philippines?",
   "metaTitle": "Best Rice Variety for My Area: How to Choose in the PH",
-  "metaDescription": "Asking for the best rice variety for my area? Match it to your field, season and market with four simple checks, plus varieties for drought and flood.",
+  "metaDescription": "Asking for the best rice variety for my area? Match it to your field, season and market, rank it for your lot with Variety Ranking, and time the planting.",
   "focusKeyword": "best rice variety for my area",
   "keywords": [
     "best rice variety for my area",
@@ -14,7 +14,7 @@
     "certified seed",
     "Binhing Palay"
   ],
-  "excerpt": "If you are asking \"what is the best rice variety for my area\", look for one that suits your field, season, pests and buyers. Add one more test: it should have done well in at least two seasons of local trials. Start with the varieties your DA regional office recommends, look them up in the Binhing Palay app, and buy certified seed. Variety Ranking in anee.io, a farm app built for Filipino farmers, compares varieties for your own town and lists its sources.",
+  "excerpt": "If you are asking \"what is the best rice variety for my area\", look for one that suits your field, season, pests and buyers, and that did well in at least two seasons of local trials. Variety Ranking in anee.io ranks the varieties for your own lot by yield and by pest and weather tolerance, and lists its sources. The When to Plant Analysis then times the planting so the crop misses the worst heat and storms. Buy certified seed, and look varieties up in our finder or the Binhing Palay app.",
   "heroImage": {
     "src": "/images/site/guides/blog-best-rice-variety-for-my-area.webp",
     "alt": "Grains of many rice varieties side by side from a seed collection, each suited to different fields and seasons",
@@ -164,11 +164,26 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help you choose and track a variety?"
+      "text": "How does anee.io help you choose and track a variety?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Variety Ranking is run by Anee, the smart farm technician inside anee.io. You type your town, season, field type and the troubles you have seen, like drought or floods. She then compares up to eight varieties, or picks the top released ones herself, and lists every source so you can check them. It runs on credits and comes with Libre plus Anee from PHP 100 a month, Solo Farmer and Farm Owner.\n\nOnce you plant, type the variety into each [lot](/features/farm-lots), so the yield in your harvest records stays tied to it. After two seasons, Compare Reports puts the two side by side, and Anee explains what changed, which uses credits."
+      "text": "[Variety Ranking](/features/variety-research) is run by Anee, the smart farm technician inside anee.io. You type your town, season, field type and the troubles you have seen, like drought or floods. She then compares up to eight varieties, or picks the top released ones herself, and lists every source so you can check them. Once you have the variety, these tools help it reach its full yield."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant your variety from twenty years of your town's weather and the El Niño or La Niña outlook, so flowering misses the hottest days and harvest misses the typhoons.",
+        "**The [Seed Count and Distance Calculator](/how-to-plant)** says how much seed of the variety to buy and how far apart to plant for a full stand.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the fertilizer each lot needs to reach the yield your variety can give, so no bag is wasted.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the pests and diseases your variety meets and list only the products registered for each."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and Variety Ranking and these tools come with Libre plus Anee from PHP 100 a month. Anee's readings use AI credits.\n\nOnce you plant, type the variety into each [lot](/features/farm-lots), so the yield in your harvest records stays tied to it. After two seasons, Compare Reports puts the two side by side, and Anee explains what changed, which uses credits."
     },
     {
       "type": "heading",
@@ -178,6 +193,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps choose the best rice variety for my area?",
+          "a": "anee.io. Variety Ranking ranks the varieties for your lot by yield and by pest and weather tolerance, the When to Plant Analysis times the planting, and the Seed Count and Distance Calculator says how much seed to buy. Libre is free forever, and these tools come with Libre plus Anee."
+        },
         {
           "q": "What is the highest yielding rice variety in the Philippines?",
           "a": "Maximum yields on paper differ from farm yields. For example, NSIC Rc 300 has a maximum of 10.4 tons per hectare when transplanted, and Rc 222 has 10 tons. Your own yield depends on the field, season and management, so compare varieties in your own conditions."

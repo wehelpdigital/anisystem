@@ -156,11 +156,36 @@
       "text": "The schedule above follows the usual 21 to 30 day window and the weekly harrowing rhythm. Adjust it to your soil and water supply, and ask your technician when the dry spell is long."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Plan the Field Work With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "For land preparation in the Philippines, the app we built for Filipino farmers is anee.io. Its Land Prep Planner dates every pass for your crop and crew. The When to Plant Analysis picks the week, and NPK Plus counts the basal dose."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Land Prep Planner](/features/land-preparation-planner)** reads your crop, soil, field history and crew, then dates plowing, harrowing and leveling for every lot, so no lot waits and no crew is booked twice.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best planting weeks from twenty years of your town's weather and the El Niño or La Niña outlook, the date every pass counts back from.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain radar and typhoons near the lot, so the tractor goes in on a workable day and not into a flooded field.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the basal fertilizer that goes in at the last harrowing, for the yield you aim for.",
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** compares the crops that fit acid, salty or poorly drained ground, so a problem soil grows something that pays."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply."
+    },
+    {
       "type": "cta",
       "title": "Put land preparation on the calendar",
-      "text": "On anee.io, every land preparation day goes on the cropping calendar, dated back from planting. Set the planting date of a lot and the plowing, harrowing and leveling days line up behind it.",
-      "label": "See the cropping calendar",
-      "url": "/features/cropping-calendar"
+      "text": "On anee.io the Land Prep Planner dates every pass back from planting. Set the planting date of a lot, and the plowing, harrowing and leveling days line up on the cropping calendar.",
+      "label": "See the Land Prep Planner",
+      "url": "/features/land-preparation-planner"
     },
     {
       "type": "heading",
@@ -279,6 +304,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with land preparation in the Philippines?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the Land Prep Planner, which dates every pass around your crew. It also brings the When to Plant Analysis, Satellite Weather and NPK Plus for the basal dose."
+        },
         {
           "q": "How many days before planting should I plow?",
           "a": "For rice, plow or rotovate 21 to 30 days before planting, then harrow every 7 days. Other crops use shorter windows, so check the guide for your crop."

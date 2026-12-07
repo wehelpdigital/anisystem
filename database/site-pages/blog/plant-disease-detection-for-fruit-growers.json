@@ -124,11 +124,12 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help fruit growers?"
+      "text": "How does anee.io help fruit growers?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io knows 85 Philippine crops, fruit trees among them, and counts perennials by their own stages. Its [Disease Finder in anee.io](/features/pest-and-disease-finders) asks for your crop and the signs you see: spots, wilting, yellowing, rot or mottled leaves. It then names the diseases that fit, what to do first and the active ingredients with their groups. For a virus, it says no spray cures it.\n\nThe Pest Finder works the same way for [kurikong](/pests/mango-cecid-fly) and fruit flies. On a plan with Anee, you can also send a photo of a leaf or fruit to Anee, the smart farm technician. She reads it with your crop, its stage and the weather. Every photo from Quick Capture stays with the season. You can compare the same tree month after month."
+      "text": "anee.io knows 85 Philippine crops, fruit trees among them, and counts perennials by their own stages. Its [Disease Finder in anee.io](/features/pest-and-disease-finders) asks for your crop and the signs you see: spots, wilting, yellowing, rot or mottled leaves. It then names the diseases that fit, what to do first and the active ingredients with their groups. For a virus, it says no spray cures it.\n\nThe Pest Finder works the same way for [kurikong](/pests/mango-cecid-fly) and fruit flies. On a plan with Anee, you can also send a photo of a leaf or fruit to Anee, the smart farm technician. She reads it with your crop, its stage and the weather.\n\nTwo more tools catch trouble early. If leaves yellow with no spots, the [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder) traces it to the missing nutrient and the fix. On a big orchard, [Satellite Analysis](/features/satellite-analysis) reads the block from two kinds of satellites, even through clouds, and flags stressed or dry patches, so you know which trees to walk to first. After that, every photo from Quick Capture stays with the season, so you can compare the same tree month after month."
     },
     {
       "type": "heading",
@@ -141,7 +142,7 @@
       "items": [
         "Anee needs internet and uses credits. Your notes and photos also work on the free Libre plan.",
         "No app, Anee included, can run the lab test that confirms a virus or Fusarium wilt.",
-        "Libre shows a few ads and holds one active season. Solo Farmer removes the ads and adds full weather."
+        "Libre is free forever, with a few ads and one active season. The finders, Satellite Analysis and Anee come with Libre + Anee at PHP 100 a month, with no ads. Solo Farmer adds full weather, workers, inventory and reports."
       ]
     },
     {

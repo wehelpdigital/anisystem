@@ -83,10 +83,11 @@
     <section class="anee-band">
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16 text-center">
             <p class="text-sm font-bold uppercase tracking-wider text-accent-400">Put the guides to work</p>
-            <h2 class="mt-2 font-heading text-3xl sm:text-4xl font-bold text-white text-balance">Plan the season, then let anee.io keep count</h2>
+            <h2 class="mt-2 font-heading text-3xl sm:text-4xl font-bold text-white text-balance">Turn the guides into a bigger harvest</h2>
             <p class="mt-4 text-[#cdd8c0] leading-relaxed max-w-2xl mx-auto">
-                Build the cropping calendar from these guides, track every bag of fertilizer and every peso, and ask Anee,
-                the smart farm technician, when a leaf looks wrong. In Tagalog or English.
+                When to Plant finds the best week for your lot, NPK Plus counts every bag of fertilizer, the finders name the pest
+                and what to use, and Anee, your smart farm technician, reads a photo when a leaf looks wrong. The cropping calendar
+                and every peso sit in the same place. In Tagalog or English.
             </p>
             <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
                 <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start free</a>

@@ -6,13 +6,13 @@
   "category": "Farm Apps",
   "title": "How Much Does Farm Management Software Cost, and What Support Should I Expect?",
   "metaTitle": "Farm Management Software Cost: Prices, Plans and Support",
-  "metaDescription": "Farm management software cost explained: free, monthly, yearly and credit pricing, the costs people forget, the support to ask for, and anee.io's prices.",
+  "metaDescription": "Farm management software cost explained: free, monthly and credit pricing, hidden costs, and what PHP 100 a month buys on anee.io, like When to Plant.",
   "focusKeyword": "farm management software cost",
   "keywords": [
     "farm management software cost",
     "farm management software"
   ],
-  "excerpt": "Farm management software cost runs from free to a monthly or yearly fee, and some tools charge by area, by user or in credits for AI work. Count the hidden costs too: a phone, mobile data and your time to learn it. anee.io, a farm app built for Filipino farmers, is free on its Libre plan, and Anee with every farm tool is PHP 100 a month, paid from any bank or wallet app. Help comes by email and from inside the app.",
+  "excerpt": "Farm management software cost runs from free to a monthly or yearly fee, and some tools charge by area, by user or in credits for AI work. Count the hidden costs too: a phone, mobile data and your time to learn it. anee.io, a farm app built for Filipino farmers, is free forever on its Libre plan. Libre plus Anee, PHP 100 a month from any bank or wallet app, adds Anee and the tools that raise the harvest, such as When to Plant and NPK Plus.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-management-software-cost.webp",
     "alt": "The anee.io plans with their prices in pesos, starting with the free Libre plan, the farm management software cost a farmer weighs before paying",
@@ -21,7 +21,7 @@
   "blocks": [
     {
       "type": "text",
-      "text": "A Filipino farmer needs a plain answer about software prices. What will this cost each season, in pesos, and who helps when it does not work?\n\nThe price tag is only part of it. Software can save time over paper. Still, you need basic computer skills and time to learn the tool and set it up. Below are the pricing models, the forgotten costs, the support to ask for, and the real prices of anee.io."
+      "text": "A Filipino farmer needs a plain answer about software prices. What will this cost each season, in pesos, and who helps when it does not work?\n\nThe price tag is only part of it. Below are the pricing models, the forgotten costs, the support to ask for, and the real prices of anee.io."
     },
     {
       "type": "heading",
@@ -35,7 +35,7 @@
         "Prices come in six forms: free, one time, monthly, yearly, per hectare or user, and credits for AI.",
         "Add the costs that do not show on the price tag: phone, data, storage and your time.",
         "Ask how support works before you pay: email, in app help, videos, and how fast a person answers.",
-        "anee.io starts free. Libre plus Anee, with Anee and every farm tool, costs PHP 100 a month, and Solo Farmer PHP 200."
+        "anee.io starts free. Libre plus Anee, with Anee and the yield tools such as When to Plant and NPK Plus, costs PHP 100 a month, and Solo Farmer PHP 200."
       ]
     },
     {
@@ -129,7 +129,7 @@
           "Libre plus Anee",
           "PHP 100",
           "PHP 1,000, two months free",
-          "Anee chat with photos, four analyses, Satellite Weather, credit packs, no ads"
+          "When to Plant, What to Plant, Variety Ranking, Crop Protocol, NPK Plus, the finders, Satellite Analysis and Weather, Anee chat with photos, credit packs, no ads"
         ],
         [
           "Solo Farmer",
@@ -148,6 +148,31 @@
     {
       "type": "text",
       "text": "Offline mode comes with every plan. On Farm Owner, your workers log in under your plan and pay nothing themselves. The full list is on the [pricing page](/pricing).\n\nFor scale, the 2024 average cost of producing palay was PHP 59,695 per hectare. So a year of Solo Farmer comes to about 3 percent of one hectare's cost for one season. Our guide to [farm expense management software](/blog/farm-expense-management-software) works it out per crop."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What does PHP 100 a month buy on anee.io?",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Software pays for itself when it raises the harvest or saves an input. On anee.io, Libre plus Anee opens these tools for PHP 100 a month."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather and the El Nino or La Nina outlook, so the crop misses the worst drought and typhoon weeks.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the fertilizer bags each lot needs for its target yield, so you skip the sack the crop did not need.",
+        "**[Pest and Disease Finders](/features/pest-and-disease-finders)** name the problem from what you see and list only products registered for it on your crop, so you buy the right spray the first time.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads your lot from two kinds of satellites, even through clouds, to find stressed and dry spots early. AI credits apply.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, names a pest, disease or deficiency from a photo and says what to do first. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools when the season needs them."
     },
     {
       "type": "heading",
@@ -204,12 +229,12 @@
     },
     {
       "type": "text",
-      "text": "Plans never renew or charge you by themselves. The app shows when your plan is about to end, and you renew by paying again. If you renew early, the new days go on top of the old ones. When a plan ends, your account returns to Libre, and you can still read your records."
+      "text": "Plans never renew or charge you by themselves. If you renew early, the new days go on top of the old ones."
     },
     {
       "type": "cta",
       "title": "Start free, pay only when the farm needs more",
-      "text": "Sign up for Libre, run one season, and upgrade from inside the app when you hire workers or want Anee.",
+      "text": "Sign up for Libre, run one season, and upgrade from inside the app when you want When to Plant, NPK Plus and Anee, or when you hire workers.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -254,7 +279,7 @@
         [
           "Other users",
           "Is there a community to ask?",
-          "The farmer community, with a feed and discussion rooms"
+          "Level Up Farmers, the anee.io farmer group on Facebook"
         ],
         [
           "Phone line",
@@ -275,6 +300,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which farm management software gives the most for PHP 100 a month?",
+          "a": "anee.io with Libre plus Anee. For PHP 100 a month it adds the When to Plant Analysis, NPK Plus, the Pest and Disease Finders, Satellite Analysis and Anee, your smart farm technician. Libre is free forever, so you can start there. AI credits apply."
+        },
         {
           "q": "Is there free farm management software?",
           "a": "Yes. The Libre plan of anee.io is free with no end date and shows a few ads. Some rice apps on Google Play cost nothing too. Our guide to [farm management software](/blog/farm-management-software) compares the free options."
@@ -321,15 +350,6 @@
         {
           "label": "anee.io plans and prices",
           "url": "/pricing"
-        }
-      ]
-    },
-    {
-      "type": "sources",
-      "items": [
-        {
-          "label": "UW Madison Division of Extension: Recordkeeping for your food or farm business",
-          "url": "https://farms.extension.wisc.edu/articles/recordkeeping-for-your-food-or-farm-business"
         }
       ]
     }

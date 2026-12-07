@@ -69,7 +69,7 @@
       "items": [
         "**[NPK Plus](/features/npk-plus-calculator)** adds up every nutrient your plan gives, slow release fertilizer included, and shows what is short and what is too much.",
         "**The [Coverage Planner](/features/residual-effect-calendar)** shows how many days slow release fertilizer keeps feeding the crop, so the next dose is never late.",
-        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** matches leaf signs to the missing nutrient, so you feed what the crop lacks instead of guessing with slow release fertilizer.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** matches leaf signs to the missing nutrient, so you feed what the crop lacks and the plant stays green and full.",
         "Send **[Anee](/features/ai-agricultural-technician)** a photo of your crop and ask about slow release fertilizer: she reads your lot, its soil and the crop stage first."
       ]
     },
@@ -79,7 +79,7 @@
     },
     { "type": "heading", "level": 2, "text": "Keep track of feeding with anee.io" },
     { "type": "text", "text": "Whether you feed with coated granules or with sack fertilizer, the hard part is remembering when you last did it. In anee.io, the [cropping calendar](/features/cropping-calendar) dates each feeding for every lot or bed, and the inventory records what you bought and used. For nursery and vegetable growers, Anee, the smart farm technician, can look at a photo of a plant with yellow or burnt leaves and tell you in Tagalog or English whether it is hungry or overfed." },
-    { "type": "cta", "title": "Never forget a feeding date", "text": "Put every fertilizer application on one calendar and track what each bed or lot used.", "label": "Start free", "url": "/signup" },
+    { "type": "cta", "title": "Know when the slow release runs out", "text": "Start free, then let the Coverage Planner show how long each dose keeps feeding and NPK Plus check the mix.", "label": "Start free", "url": "/signup" },
     { "type": "heading", "level": 2, "text": "Questions about Osmocote fertilizer" },
     { "type": "faq", "items": [
         {

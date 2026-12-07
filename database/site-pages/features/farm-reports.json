@@ -6,7 +6,7 @@
   "category": "Money",
   "title": "Farm Reports: Labor, Expenses, Profit and Your Season's Ani",
   "metaTitle": "Farm Reports App: Labor, Expenses, Profit and Yield",
-  "metaDescription": "Farm reports that add themselves up: labor, expenses and profit from your season plan, yield per hectare, and Anee's season report. Start free on anee.io.",
+  "metaDescription": "Farm reports on anee.io add up labor, expenses, profit and yield, then analyses like When to Plant and NPK Plus turn them into a better next season.",
   "focusKeyword": "farm reports",
   "keywords": [
     "farm reports",
@@ -16,7 +16,7 @@
     "profit report",
     "season report"
   ],
-  "excerpt": "The farm reports in anee.io add themselves up from the records you already keep on the board. Labor, expenses and profit come out of the season plan, and the harvest comes from your observations. Anee can then read all of it and tell you what to change next season.",
+  "excerpt": "The farm reports in anee.io add themselves up from the records you already keep on the board. Labor, expenses and profit come out of the season plan, and the harvest comes from your observations. Anee can then read all of it and tell you what to change. Her analyses, from the When to Plant Analysis to NPK Plus, help you plan that change for next season.",
   "heroImage": {
     "src": "/images/site/lp/report-top.webp",
     "alt": "Anee's season report in anee.io, one of the farm reports, showing a score, net profit, money in, money out and harvest in sacks per hectare",
@@ -105,13 +105,37 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "From Farm Reports to a Better Next Season",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Farm reports tell you what happened. anee.io's analysis tools turn that into a better plan, so the next report shows a bigger harvest and a smaller bill."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather and the El Niño or La Niña outlook, so the next season misses the dry spell or the typhoon that hurt this one.",
+        "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for your lot, so a lot that lagged in the yield report gets a better seed.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the bags each lot needs for the yield you aim for, so the fertilizer line shrinks while the harvest does not.",
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the next season for each lot, every fertilizer, spray and task dated."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, with the labor report. The analyses come with Libre + Anee at PHP 100 a month, and the full report shelf with Solo Farmer at PHP 200 a month."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How farm reports helps your crops and your farm"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "**Know if the season paid.** Labor, expenses and profit are counted from your own records, not guessed.",
+        "**Know if the season paid.** Labor, expenses and profit are counted from your own records, to the peso.",
         "**See the yield the fair way.** Yield per hectare lets you compare lots and seasons of different sizes.",
         "**Learn what to change.** Anee's season report and the comparisons point to the steps that cost you most.",
         "**Records that open doors.** Clear reports help with loans, insurance and talks with buyers or partners."
@@ -120,7 +144,7 @@
     {
       "type": "cta",
       "title": "See your season in numbers",
-      "text": "Sign up free and start keeping the records your farm reports will read.",
+      "text": "Sign up free, plan the season with Anee's analyses on Libre + Anee, and keep the records your farm reports will read.",
       "label": "Create a free account",
       "url": "/signup"
     },

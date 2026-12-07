@@ -16,7 +16,7 @@
     "Satellite Weather",
     "wind signals"
   ],
-  "excerpt": "The best weather app for farmers in the Philippines gives the forecast for your own farm, hour by hour, and puts it beside your work so you can move a spray or a harvest in time. For warnings and wind signals, PAGASA stays the official source, and its daily farm weather forecast is free. The farm app anee.io, built for Filipino farmers, adds the forecast to each lot's plan, reminds you when rain falls on a spray day and tracks typhoons on a satellite map.",
+  "excerpt": "The best weather app for farmers in the Philippines gives the forecast for your own farm, hour by hour, and puts it beside your work so you can move a spray or a harvest in time. For warnings and wind signals, PAGASA stays the official source. The farm app anee.io marks the best spray hours on its Heat Map Forecast. It also tracks typhoons in Satellite Weather and picks the planting week with its When to Plant Analysis.",
   "heroImage": {
     "src": "/images/site/guides/blog-weather-app-for-farmers.webp",
     "alt": "Heavy rain clouds roll over pineapple fields in Bukidnon and hide Mount Kitanglad, the kind of afternoon downpour a weather app for farmers should warn about",
@@ -62,6 +62,16 @@
           "anee.io"
         ],
         [
+          "Pick the planting week",
+          "Seasonal outlooks by region",
+          "When to Plant Analysis reads twenty years of the town's weather and the El Nino or La Nina outlook for each lot"
+        ],
+        [
+          "Mark the best hours to spray",
+          "Farming advisories for the day",
+          "Heat Map Forecast marks the best days and hours to spray, fertilize, water and dry for each lot"
+        ],
+        [
           "Forecast your location",
           "By region, with lowland and upland columns",
           "By the town of each lot, so a farm in three towns gets three forecasts"
@@ -84,12 +94,12 @@
         [
           "Track typhoons",
           "Tropical cyclone bulletins",
-          "Satellite Weather with storm tracks, cones and the distance to your field. It uses credits."
+          "Satellite Weather with storm tracks, cones and the distance to your field. Anee's reading against a lot uses credits."
         ],
         [
           "Cost",
           "Free on the PAGASA website",
-          "Today and tomorrow free on Libre, the full forecast on Solo Farmer at PHP 200 a month"
+          "Today and tomorrow free on Libre, Satellite Weather, the Heat Map and the analyses on Libre + Anee at PHP 100 a month, the full forecast on Solo Farmer at PHP 200 a month"
         ]
       ]
     },
@@ -154,11 +164,25 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io handle weather for farmers?"
+      "text": "How does anee.io handle weather for farmers?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "The [farm weather forecast](/features/farm-weather-forecast) in anee.io follows your lots. Each town where you have a lot gets the rain and heat for the coming days, beside the growth stage of each lot. On the Activities board, a spray task that lands on a rainy day gets a reminder, so you can drag it to a drier day.\n\nFor storms, [Satellite Weather](/features/satellite-weather) plays back the clouds and rain radar of the last hours over your farm and runs the forecast forward. It shows every typhoon with its path, its cone, the time at each forecast point and how far it is from your field. Anee, the smart farm technician, can then read the storm against a lot's crop and stage."
+      "text": "anee.io, a farm app built for Filipino farmers, turns the weather into choices that protect the harvest."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Satellite Weather](/features/satellite-weather)** plays back the clouds and rain radar of the last hours over your farm and runs the forecast forward. It shows every typhoon with its path, its cone and how far it is from your field, and Anee, the smart farm technician, can read the storm against a lot's crop and stage.",
+        "**Heat Map Forecast** sets the week's forecast beside twenty years of heat, rain and storms for your lot and marks the best days and hours to spray and fertilize, so no tank washes off.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** reads twenty years of your town's weather and the El Nino or La Nina outlook, then picks the planting weeks that keep flowering out of the worst heat and harvest out of the storm weeks."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Day to day, the [farm weather forecast](/features/farm-weather-forecast) follows your lots. Each town where you have a lot gets the rain and heat for the coming days, beside the growth stage of each lot. On the Activities board, a spray task that lands on a rainy day gets a reminder, so you can drag it to a drier day."
     },
     {
       "type": "image",
@@ -169,9 +193,9 @@
     {
       "type": "cta",
       "title": "Put the forecast beside your plan",
-      "text": "Add your lots and their towns, and anee.io shows each lot's weather next to its tasks and growth stage.",
-      "label": "See the farm forecast",
-      "url": "/features/farm-weather-forecast"
+      "text": "Start free with today's and tomorrow's weather beside your plan, then add Satellite Weather and the Heat Map Forecast with Libre + Anee.",
+      "label": "See Satellite Weather",
+      "url": "/features/satellite-weather"
     },
     {
       "type": "heading",
@@ -180,7 +204,7 @@
     },
     {
       "type": "text",
-      "text": "On the free Libre plan, anee.io shows the weather for today and tomorrow, beside one active season, and it shows a few ads. Solo Farmer, at PHP 200 a month or PHP 1800 a year, opens the full weather. Satellite Weather and Anee's readings start at Libre plus Anee, PHP 100 a month. Satellite Weather is included, and Anee's readings run on credits. See the [pricing page](/pricing) for each plan.\n\nNow the limits. anee.io helps you plan farm work, but it does not issue warnings. For wind signals, storm surge and evacuation, follow PAGASA and your municipal disaster office. A forecast is a chance, not a promise, and it needs a signal to refresh."
+      "text": "On the free Libre plan, anee.io shows the weather for today and tomorrow, beside one active season, and it shows a few ads. Solo Farmer, at PHP 200 a month or PHP 1800 a year, opens the full weather. Satellite Weather, the Heat Map Forecast, the When to Plant Analysis and Anee's readings start at Libre plus Anee, PHP 100 a month. The tools are included, and Anee's readings run on credits. See the [pricing page](/pricing) for each plan.\n\nNow the limits. anee.io helps you plan farm work, but it does not issue warnings. For wind signals, storm surge and evacuation, follow PAGASA and your municipal disaster office. A forecast is a chance, not a promise, and it needs a signal to refresh."
     },
     {
       "type": "heading",

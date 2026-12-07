@@ -166,7 +166,7 @@
       "items": [
         "**[NPK Plus](/features/npk-plus-calculator)** shows how much 16 20 0 fertilizer the crop really needs before you buy a single bag.",
         "**A [Crop Protocol](/features/crop-protocol-analysis)** dates every fertilizer task for your lot, 16 20 0 fertilizer included, from the basal dose to the last topdress.",
-        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** matches leaf signs to the missing nutrient, so you feed what the crop lacks instead of guessing with 16 20 0 fertilizer.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** matches leaf signs to the missing nutrient, so you feed what the crop lacks instead of adding more 16 20 0 fertilizer by habit.",
         "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about 16 20 0 fertilizer in Tagalog or English, after reading your lot."
       ]
     },
@@ -185,8 +185,8 @@
     },
     {
       "type": "cta",
-      "title": "Never miss the basal window again",
-      "text": "Sign up free and let anee.io date every fertilizer task from your own transplanting day.",
+      "title": "Get the basal dose right",
+      "text": "Let NPK Plus count the bags each lot needs for its target yield, then let anee.io date every fertilizer task from your own transplanting day. Sign up free.",
       "label": "Start free",
       "url": "/signup"
     },

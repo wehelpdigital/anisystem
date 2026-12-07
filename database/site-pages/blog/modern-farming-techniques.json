@@ -15,7 +15,7 @@
     "farmer field school",
     "free farming courses"
   ],
-  "excerpt": "The best way to learn modern farming techniques in the Philippines is to pair a free course with practice on your own field. Take an ATI online course or join a farmer field school, score your rice season against nine key checks from seed to drying, then try one new technique per season on part of your lot and compare it with your old way. anee.io, a farm app built for Filipino farmers, makes that comparison easy, because it records what you did, on which day and what it cost, season after season.",
+  "excerpt": "The best way to learn modern farming techniques in the Philippines is to pair a free course with practice on your own field. Take an online course or join a farmer field school, score your rice season against nine key checks, then test one new technique per season on part of your lot. anee.io puts several on your phone: NPK Plus counts fertilizer by need, the LCC Checker reads leaf color, and Satellite Analysis checks crop health from space.",
   "heroImage": {
     "src": "/images/site/guides/blog-modern-farming-techniques.webp",
     "alt": "A drone sprays a rice field during a demonstration of modern farming techniques in Los Banos, Laguna",
@@ -174,18 +174,33 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help you learn and test new techniques?"
+      "text": "How does anee.io help you learn and test new techniques?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io turns your own farm into the classroom. The [Protocol Builder](/features/protocol-builder) lets you write the new method task by task, with materials and rates, and keep it as a version beside your old one. Each lot keeps its own day zero, so a test plot and a normal plot each follow their own dates on the [cropping calendar](/features/cropping-calendar).\n\nAt harvest, the harvest records keep the yield and moisture per lot. [Compare Reports](/features/compare-reports) puts two seasons side by side, and Anee explains what changed and why. View as Protocol then turns the lot that did best into a step by step recipe for next season. Anee's explanations use credits."
+      "text": "anee.io puts several modern farming techniques on your phone, each one aimed at a bigger harvest or a loss avoided."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** feeds by need: it counts every bag each lot needs for the target yield, so a soil test plan turns into bags and no sack is wasted.",
+        "**The [LCC Checker](/features/lcc-checker)** reads leaf color on your phone, and with Anee from a photo, so urea goes on only when palay needs it, for firm stems and less lodging.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** plans by the weather, from twenty years of your town's records and the El Niño or La Niña outlook.",
+        "**[Satellite Analysis](/features/satellite-analysis)** brings precision farming without a drone, reading crop health, stress and dry spots from two kinds of satellites."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Then your own farm becomes the classroom. The [Protocol Builder](/features/protocol-builder) lets you write the new method task by task, with materials and rates, and keep it as a version beside your old one. Each lot keeps its own day zero, so a test plot and a normal plot each follow their own dates on the [cropping calendar](/features/cropping-calendar). At harvest, the harvest records keep the yield and moisture per lot. Then [Compare Reports](/features/compare-reports) puts two seasons side by side, and Anee explains what changed.\n\nLibre is free forever and includes the LCC Checker and the Protocol Builder. Anee and the other tools come with Libre plus Anee at PHP 100 a month, and Anee's explanations use credits."
     },
     {
       "type": "cta",
-      "title": "Write your new method as a protocol",
-      "text": "Plan every task of the new technique on its day, then compare it with your usual way at harvest.",
-      "label": "Open the Protocol Builder",
-      "url": "/features/protocol-builder"
+      "title": "Try modern techniques on your own lot",
+      "text": "Start free with the LCC Checker, add NPK Plus and Satellite Analysis with Libre plus Anee, and compare the new way with your usual way at harvest.",
+      "label": "Start free",
+      "url": "/signup"
     },
     {
       "type": "heading",
@@ -195,6 +210,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Can an app teach modern farming techniques?",
+          "a": "An app cannot replace a field school, but it can put the techniques in your hands. anee.io has NPK Plus for fertilizer by need, the LCC Checker for leaf color, the When to Plant Analysis for planting by the weather and Satellite Analysis for crop health from space. It also records each task, input and cost per lot, so you can compare a new technique with your usual way. Libre is free forever, and the tools come with Libre plus Anee."
+        },
         {
           "q": "What are examples of modern farming techniques in the Philippines?",
           "a": "Common ones are crop management by key checks, alternate wetting and drying for irrigated rice, fertilizer by soil test or leaf color, and mechanized planting, harvest and drying. Keeping records and planning by the weather also count."
@@ -210,10 +229,6 @@
         {
           "q": "Is it better to buy farm machines or hire them?",
           "a": "It depends on how many hectares you farm and how often you would use the machine. Compare the hire cost per hectare with the yearly cost of owning, including repairs, fuel and the operator."
-        },
-        {
-          "q": "Can an app teach modern farming techniques?",
-          "a": "An app cannot replace a field school, but it helps you test and remember. anee.io records each task, input and cost per lot, so you can compare a new technique with your usual way at harvest."
         }
       ]
     },

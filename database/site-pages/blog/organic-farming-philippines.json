@@ -14,7 +14,7 @@
     "organic agriculture",
     "organic farming in the Philippines"
   ],
-  "excerpt": "Organic farming grows crops without synthetic fertilizers, synthetic pesticides or genetically modified seed. Instead, it feeds the soil with compost, manure and green manure. It keeps pests down with rotation, natural enemies and approved natural sprays. Here is what it allows, how certification works in the Philippines, and how to start without losing your harvest.",
+  "excerpt": "Organic farming grows crops without synthetic fertilizers, synthetic pesticides or genetically modified seed. Instead, it feeds the soil with compost, manure and green manure. It keeps pests down with rotation, natural enemies and approved natural sprays. Here is what it allows, how certification works in the Philippines, and how to start without losing your harvest. In anee.io, NPK Plus counts the nutrients in your compost and manure, and Anee names a pest from one photo.",
   "heroImage": {
     "src": "/images/site/guides/fertilizer-types-compost.webp",
     "alt": "Long piles of compost made from crop waste lying in a grassy field, the kind of homemade compost organic farming depends on",
@@ -160,16 +160,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Run an organic season in anee.io"
+      "text": "Run an organic season in anee.io",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Organic farming lives on records, and anee.io keeps them in one place. Plan the season in the [Protocol Builder](/features/protocol-builder), with compost, green manure and allowed sprays as materials. Then turn it into a cropping calendar for your lot, with each task dated from its day zero.\n\nOn the paid plans, the inventory tracks how much compost and other inputs each activity used. Save photos and notes from every field visit, so you have proof of what you did and when. And when a pest appears, send a photo to Anee, the smart farm technician, who answers in Tagalog or English."
+      "text": "The hard part of organic farming is keeping the yield up without synthetic inputs. anee.io helps you feed the crop from your own compost and catch problems early, while there is still time for a natural fix."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts chicken or carabao manure and vermicompost against what each lot needs for the target yield, so you know if your compost is enough.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the missing nutrient and the fix, before the shortage costs you the harvest.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the problem from what you see, so you know what you face before you choose a control your certifier allows.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, reads a photo of a pest or a sick plant and answers in Tagalog or English. Tell her you farm organic, and her advice fits. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Organic farming also lives on records. Plan the season in the [Protocol Builder](/features/protocol-builder), with compost, green manure and allowed sprays as materials, then turn it into a cropping calendar for your lot, with each task dated from its day zero. On the paid plans, the inventory tracks how much compost and other inputs each activity used. Save photos and notes from every field visit, so you have proof of what you did and when.\n\nLibre is free forever and includes the Protocol Builder. Anee and these tools come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",
       "title": "Keep your organic records in one place",
-      "text": "Sign up free, add your lot and date every compost, green manure and scouting task on one calendar.",
+      "text": "Start free, count your compost and manure with NPK Plus, and date every compost, green manure and scouting task on one calendar.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -181,6 +196,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps with organic farming in the Philippines?",
+          "a": "anee.io. NPK Plus counts your manure and compost against what each lot needs, the Nutrient Deficiency Finder traces odd leaves to a missing nutrient, and Anee reads a photo of a pest. Libre is free forever, and these tools come with Libre plus Anee."
+        },
         {
           "q": "What is organic farming in simple words?",
           "a": "It means growing crops without synthetic fertilizers, synthetic pesticides or genetically modified seed. You feed the soil with compost and manure and control pests with natural methods."

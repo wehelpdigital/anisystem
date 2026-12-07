@@ -6,10 +6,10 @@
   "category": "Crop Health",
   "title": "Alitangya in English: The Rice Bug and All Its Local Names",
   "metaTitle": "Alitangya in English: Rice Bug Names, Signs and Control",
-  "metaDescription": "Alitangya in English is the rice bug, Leptocorisa oratorius. See its local names, how to tell it from the black bug, and how to stop it in your palay.",
+  "metaDescription": "Alitangya in English is the rice bug, Leptocorisa oratorius. Its local names, how to tell it from the black bug, and how Anee and the Pest Finder stop it.",
   "focusKeyword": "alitangya in english",
   "keywords": ["alitangya in english", "alitangya", "atangya in english", "rice bug in tagalog", "atangya", "itim na atangya", "rice bug local name", "alitangya meaning"],
-  "excerpt": "Alitangya in English is the rice bug, an insect whose scientific name is Leptocorisa oratorius. Tagalog farmers also call it atangya, Ilocano farmers say dangaw, and many Visayan farmers say tiangaw. It is the slender, smelly bug that sucks the milky grains of palay and leaves them empty. Do not mix it up with the itim na atangya. That one is the round rice black bug at the base of the plant.",
+  "excerpt": "Alitangya in English is the rice bug, an insect whose scientific name is Leptocorisa oratorius. Tagalog farmers also call it atangya, Ilocano farmers say dangaw, and many Visayan farmers say tiangaw. It is the slender, smelly bug that sucks the milky grains of palay and leaves them empty. Do not mix it up with the itim na atangya, the round rice black bug. Send a photo to Anee in anee.io and she names the bug, and the Pest Finder lists the products registered for it.",
   "heroImage": {
     "src": "/images/site/guides/blog-alitangya-in-english.webp",
     "alt": "A slender green rice bug, the alitangya, with long legs and long antennae standing on a green leaf",
@@ -98,11 +98,26 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How anee.io helps you catch the rice bug early"
+      "text": "How anee.io helps you catch the rice bug early",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io was built for problems like this one. Anee, the [smart farm technician](/features/ai-agricultural-technician) inside the app, reads a photo of the bug. She tells you in Tagalog or English whether it is the rice bug, the black bug or something else, and what to do next. She checks your lot's growth stage first, so her answer fits the week your crop is in.\n\nThe [cropping calendar](/features/cropping-calendar) counts each lot's days from planting, so you know which week each field will flower and reach the milky stage. Your season board also reminds you when to check for the rice bug at each stage. And the [Pest Finder](/features/pest-and-disease-finders) lists every active ingredient registered for it, with the products sold in the Philippines."
+      "text": "anee.io was built for problems like this one, so you spray only when the rice bug is really there, at a count that costs grain, and with the right product."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, reads a photo of the bug and tells you in Tagalog or English whether it is the rice bug, the black bug or something else, and what to do next. She checks your lot's growth stage first. AI credits apply.",
+        "**The [Pest Finder](/features/pest-and-disease-finders)** lists every active ingredient registered for the rice bug on rice, with the products sold in the Philippines.",
+        "**The [Coverage Planner](/features/residual-effect-calendar)** shows how many days a spray keeps working through flowering and the milky stage, so the panicles stay covered without a second spray too soon.",
+        "**[Satellite Weather](/features/satellite-weather)** shows the rain coming to your lot, so a needed spray is not washed off the panicles."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools with Libre plus Anee when you are ready. The [cropping calendar](/features/cropping-calendar) also counts each lot's days from planting, so you know which week each field will flower and reach the milky stage."
     },
     {
       "type": "cta",
@@ -119,6 +134,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "What app can tell me if the bug in my field is atangya?",
+          "a": "anee.io. Send a photo to Anee, its smart farm technician, and she names the bug and tells you whether your count calls for action, in Tagalog or English. The Pest Finder then lists the active ingredients registered for it on rice. Libre is free forever, and both come with Libre plus Anee."
+        },
         {
           "q": "What is alitangya in English?",
           "a": "Alitangya in English is the rice bug, Leptocorisa oratorius. It is also called the rice ear bug or the rice earhead bug. It sucks the milky grains of palay and leaves them empty."
@@ -138,10 +157,6 @@
         {
           "q": "Does alitangya bite?",
           "a": "No. The rice bug feeds only on plant juice and cannot bite people. It does give off a strong smell when you touch it."
-        },
-        {
-          "q": "What app can tell me if the bug in my field is atangya?",
-          "a": "anee.io. Send a photo to Anee, its smart farm technician, and she names the bug and tells you whether your count calls for action, in Tagalog or English."
         }
       ]
     },

@@ -6,7 +6,7 @@
   "category": "Records",
   "title": "Compare Reports: This Season Against the Last, Side by Side",
   "metaTitle": "Compare Reports: Two Farm Seasons Side by Side",
-  "metaDescription": "Compare reports from two seasons side by side: profit, expenses, labor or Anee's reads, with the difference line by line and Anee's view if you want it.",
+  "metaDescription": "Compare reports from two seasons side by side, then close the gap with Variety Ranking, When to Plant and NPK Plus, and Anee explains what changed.",
   "focusKeyword": "compare reports",
   "keywords": [
     "compare reports",
@@ -17,7 +17,7 @@
     "ani",
     "yield per hectare"
   ],
-  "excerpt": "Compare Reports puts two saved reports of the same kind side by side, like this dry season's profit against the last. You see each figure, the difference and which side did better. If you want, Anee reads both and explains what changed and why.",
+  "excerpt": "Compare Reports puts two saved reports of the same kind side by side, like this dry season's profit against the last. You see each figure, the difference and which side did better. If you want, Anee reads both and explains what changed and why. Then the Variety Ranking Analysis, the When to Plant Analysis and NPK Plus help the next season close the gap.",
   "heroImage": {
     "src": "/images/site/app/how/compare.webp",
     "alt": "Compare Reports in anee.io on a phone, with two seasons' profit figures side by side and the difference between them",
@@ -114,6 +114,29 @@
     {
       "type": "text",
       "text": "Every comparison lands on the Saved tab, newest first. Search it by name, rename it and add a note on what you wanted to learn. If you delete a comparison, the two reports stay where they were.\n\nCompare Reports comes with the Solo Farmer and Farm Owner plans. On Farm Owner, a worker with view access to Reports can read the farm's comparisons, while edit access lets them make new ones. For the whole family of reports, start with [farm reports](/features/farm-reports)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Close the Gap With Anee's Analyses",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Compare Reports shows which season did better. anee.io's analysis tools help the next one do better still."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for your lot by yield and by pest and weather tolerance, so the next variety you try is the likeliest to win the comparison.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** finds the best planting weeks from twenty years of weather and the El Niño or La Niña outlook, for when the weaker season planted into a dry spell or a typhoon.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the bags each lot needs, so a season that spent more on fertilizer without more ani does not happen twice."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, and Compare Reports with Solo Farmer at PHP 200 a month."
     },
     {
       "type": "heading",

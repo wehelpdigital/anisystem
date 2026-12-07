@@ -6,7 +6,7 @@
   "category": "Records",
   "title": "Works Without Signal: An Offline Farm App for the Far Lot",
   "metaTitle": "Offline Farm App: Keep Working With No Signal",
-  "metaDescription": "anee.io works as an offline farm app in the field. Tick tasks, write notes and take photos with no signal, and your changes sync once you are back online.",
+  "metaDescription": "anee.io works as an offline farm app: the plan a Crop Protocol Analysis wrote opens with no signal, you tick tasks and write notes, and it all syncs later.",
   "focusKeyword": "offline farm app",
   "keywords": [
     "offline farm app",
@@ -14,7 +14,7 @@
     "maisan",
     "corn seedling"
   ],
-  "excerpt": "anee.io works as an offline farm app when the signal drops at the far lot. Offline mode is always on, on every plan, so your recent seasons stay open with no internet. Tick tasks done and write notes out there. The changes wait on the phone, then sync by themselves when the signal comes back.",
+  "excerpt": "anee.io works as an offline farm app when the signal drops at the far lot. Offline mode is always on, on every plan, so your recent seasons stay open with no internet, including the plan a Crop Protocol Analysis wrote for each lot. Tick tasks done and write notes out there. The changes wait on the phone, then sync by themselves when the signal comes back.",
   "heroImage": {
     "src": "/images/site/app/how/offline.webp",
     "alt": "The anee.io account menu on a phone with the Offline mode switch, above the Activities board of a wet season palay plan",
@@ -100,6 +100,29 @@
     {
       "type": "text",
       "text": "The growth stage you read offline follows any reading from [Realign by Anee](/features/realign-by-anee), so a lot that runs late shows its real stage out there too. Back in signal, the dashboard greets you with [Anee's tip of the day](/features/farm-tip-of-the-day). For the full picture of photos, clips and voice on the farm, see [notes, photos and voice](/features/notes-photos-and-voice)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Plan With Signal, Work Without It",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Anee's analyses need the internet to run, so run them at home and carry the results to the far lot. What they put on the board stays on the phone with the rest of the season."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes every fertilizer, spray and task for your lot. Put it on the board while you have signal, and the dated plan opens at the far lot with no bars.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the bags each lot needs before you leave town, so the right sacks ride out to the field.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain radar and typhoons near the lot. Check it before you lose signal, so the crew does not spray into a storm."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, offline mode included. These tools come with Libre + Anee at PHP 100 a month."
     },
     {
       "type": "heading",

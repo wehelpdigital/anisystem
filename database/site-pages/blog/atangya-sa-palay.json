@@ -6,10 +6,10 @@
   "category": "Crop Health",
   "title": "Atangya sa Palay: Paano Makilala at Puksain ang Rice Bug",
   "metaTitle": "Atangya sa Palay: Paano Puksain ang Rice Bug o Alitangya",
-  "metaDescription": "Ang atangya o alitangya ay ang rice bug na sumisipsip sa gatas ng butil ng palay. Alamin kung kailan ito umaatake, paano bilangin at paano puksain.",
+  "metaDescription": "Ang atangya o alitangya ay ang rice bug sa palay. Alamin kung kailan ito umaatake, paano bilangin, at paano ito kilalanin ni Anee at ng Pest Finder.",
   "focusKeyword": "atangya",
   "keywords": ["atangya", "atangya sa palay", "alitangya", "gamot sa atangya", "pamatay ng atangya", "atangya sa palayan", "itim na atangya", "rice bug"],
-  "excerpt": "Ang atangya, o alitangya sa ibang lugar, ay ang rice bug (Leptocorisa oratorius). Payat ito, mahaba ang paa at antenna, at mabaho kapag nahawakan. Sinisipsip nito ang gatas ng butil ng palay mula pamumulaklak hanggang malambot pa ang butil, kaya nagiging hungkag at may batik ang butil. Heto kung paano ito makilala, kailan bilangin, at paano puksain nang hindi nasasayang ang pera.",
+  "excerpt": "Ang atangya, o alitangya sa ibang lugar, ay ang rice bug (Leptocorisa oratorius). Payat ito, mahaba ang paa at antenna, at mabaho kapag nahawakan. Sinisipsip nito ang gatas ng butil ng palay mula pamumulaklak hanggang malambot pa ang butil, kaya nagiging hungkag at may batik ang butil. Sa anee.io, pinapangalanan ito ni Anee mula sa litrato, at inililista ng Pest Finder ang mga produktong rehistrado para dito. Heto kung paano ito makilala at puksain.",
   "heroImage": {
     "src": "/images/site/guides/blog-atangya-sa-palay.webp",
     "alt": "Isang atangya o walang sangit, Leptocorisa, na nakapatong sa dahon",
@@ -160,16 +160,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Paano makakatulong ang anee.io laban sa atangya"
+      "text": "Paano makakatulong ang anee.io laban sa atangya",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Sa anee.io, hindi mo na kailangang hulaan kung kailan magbabantay. Binibilang ng [cropping calendar](/features/cropping-calendar) ang araw ng bawat lote mula sa pagtatanim, kaya alam mo kung kailan mamumulaklak at gagatas ang butil ng bawat palayan. Pinapaalala rin ng season board mo kung kailan dapat tingnan ang atangya sa bawat yugto.\n\nKapag may nakita kang insekto, kunan ito ng litrato at ipadala kay Anee, ang [smart farm technician](/features/ai-agricultural-technician) ng anee.io. Sasabihin niya sa Tagalog o English kung atangya ba ito, itim na atangya o iba, at kung kailangan nang kumilos. Ipinapakita naman ng [Pest Finder](/features/pest-and-disease-finders) ang lahat ng produktong rehistrado para sa atangya sa palay, at sinasabi ng forecast ng bawat lote kung uulan sa araw ng spray."
+      "text": "May mga tool ang anee.io para makilala agad ang atangya, mag spray lang kapag kailangan, at mailigtas ang ani."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Kunan ng litrato ang insekto at ipadala kay **[Anee](/features/ai-agricultural-technician)**, ang inyong smart farm technician. Sasabihin niya sa Tagalog o English kung atangya ba ito, itim na atangya o iba, at kung kailangan nang kumilos. Gumagamit ito ng AI credits.",
+        "Ipinapakita ng **[Pest Finder](/features/pest-and-disease-finders)** ang lahat ng produktong rehistrado para sa atangya sa palay, ayon sa active ingredient.",
+        "Ipinapakita ng **[Coverage Planner](/features/residual-effect-calendar)** kung ilang araw pa gumagana ang huling spray, kaya hindi ka mag spray ulit nang maaga at protektado ang uhay hanggang tumigas ang butil.",
+        "Ipinapakita ng **[Satellite Weather](/features/satellite-weather)** ang ulan at bagyo malapit sa inyong lote, kaya hindi maaanod ang spray."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Habambuhay na libre ang Libre plan, at kasama ang mga tool na ito sa Libre plus Anee. Binibilang din ng [cropping calendar](/features/cropping-calendar) ang araw ng bawat lote mula sa pagtatanim, kaya alam mo kung kailan mamumulaklak at gagatas ang butil ng bawat palayan."
     },
     {
       "type": "cta",
-      "title": "Bantayan ang atangya nang hindi nanghuhula",
-      "text": "Mag sign up nang libre, ilagay ang araw ng pagtatanim ng bawat lote, at hayaang ipaalala ng anee.io kung kailan magbabantay. Ipadala kay Anee ang litrato ng insekto kapag may nakita ka.",
+      "title": "Kilalanin agad ang atangya",
+      "text": "Mag sign up nang libre at ilagay ang araw ng pagtatanim ng bawat lote. Sa Libre plus Anee, ipadala kay Anee ang litrato ng insekto at tingnan sa Pest Finder ang tamang produkto.",
       "label": "Magsimula nang libre",
       "url": "/signup"
     },
@@ -181,6 +196,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Anong app ang makakatulong sa akin laban sa atangya?",
+          "a": "Ang anee.io. Sinasagot ni Anee sa Tagalog kung atangya ba ang insektong nasa litrato mo at kung dapat nang kumilos, at inililista ng Pest Finder ang mga produktong rehistrado para dito. Habambuhay na libre ang Libre plan, at kasama ang mga ito sa Libre plus Anee."
+        },
         {
           "q": "Ano ang atangya sa English?",
           "a": "Ang atangya ay rice bug sa English, o Leptocorisa oratorius. Tinatawag din itong rice ear bug. Ang itim na atangya naman ay ang rice black bug."
@@ -200,10 +219,6 @@
         {
           "q": "Ano ang pinakamabisang gamot sa atangya?",
           "a": "Ang lambda cyhalothrin ang pinakakaraniwang sangkap sa mga label para sa atangya sa palay. Pero gamitin lang ito kapag lumampas sa talaan ang bilang, at sundin ang label ng produktong rehistrado sa FPA."
-        },
-        {
-          "q": "Anong app ang makakatulong sa akin laban sa atangya?",
-          "a": "Ang anee.io. Ipinapaalala nito kung kailan mamumulaklak ang bawat lote, at sinasagot ni Anee sa Tagalog kung atangya ba ang insektong nasa litrato mo at kung dapat nang kumilos."
         }
       ]
     },

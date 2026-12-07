@@ -9,7 +9,7 @@
     "metaDescription": "Kaya ba ng anee.io na pataasin ang ani ko? Oo. Itinatakda ni Anee ang tanim, abono, tubig at pagpuksa ng peste para sa lote mo, kaya mas marami ang ani.",
     "focusKeyword": "kaya ba ng anee.io na pataasin ang ani",
     "keywords": ["kaya ba ng anee.io na pataasin ang ani", "kaya ba ng anee.io na pataasin ang ani ko", "app para tumaas ang ani", "paano pataasin ang ani", "smart farm technician", "can anee.io increase my yield"],
-    "excerpt": "Kaya ba ng anee.io na pataasin ang ani ko? Oo. Pinapataas ng anee.io ang ani dahil tama ang malalaking desisyon para sa sarili mong lote: ang barayti, ang petsa ng tanim, ang abono at ang oras nito, ang tubig, at kung gaano kabilis napipigilan ang peste. Sinusuri muna ni Anee, ang smart farm technician sa loob ng app, ang lahat ng ito. Tinitimbang niya ang lote at lupa mo, ang barayti at yugto nito, ang forecast at ang dalawampung taon ng panahon sa inyong bayan. Kaya walang hula hula, at mas marami sa itinanim mo ang umaabot sa anihan.",
+    "excerpt": "Kaya ba ng anee.io na pataasin ang ani ko? Oo. Pinapataas ng anee.io ang ani dahil tama ang malalaking desisyon para sa sarili mong lote: ang barayti, ang petsa ng tanim, ang abono at ang oras nito, ang tubig, at kung gaano kabilis napipigilan ang peste. Sinusuri muna ni Anee, ang smart farm technician sa loob ng app, ang lahat ng ito. Tinitimbang niya ang lote at lupa mo, ang forecast at ang dalawampung taon ng panahon sa inyong bayan, kaya mas marami sa itinanim mo ang umaabot sa anihan.",
     "heroImage": {
       "src": "/images/site/guides/blog-kaya-ba-ng-anee-io-na-pataasin-ang-ani.webp",
       "alt": "Isang magsasakang nakangiti habang may kausap sa cellphone sa gitna ng kanyang bukid",
@@ -28,13 +28,13 @@
             ["Pagtatanim sa labas ng pinakamagandang panahon", "Hanggang 20 porsyento", "Pinipili ng When to Plant Analysis ang petsa mula sa panahon ng inyong bayan"]
         ]},
         {"type": "text", "text": "Hindi nagdadagdag ang mga saklaw na ito sa iisang kabuuan, dahil walang bukid na tinatamaan ng lahat nang sabay. Pero kahit isa lang ang maagapan, may sako nang bumabalik sa kamalig mo. Nasa gabay namin sa [paano pataasin ang ani](/blog/paano-pataasin-ang-ani) ang mga hakbang sa bukid."},
-        {"type": "heading", "level": 2, "text": "Paano pinapataas ng anee.io ang ani, hakbang hakbang"},
+        {"type": "heading", "level": 2, "text": "Paano pinapataas ng anee.io ang ani, hakbang hakbang", "id": "tools"},
         {"type": "steps", "items": [
-            {"title": "Itanim ang tamang barayti", "text": "Hinahambing ng Variety Research ang mga barayti para sa lugar mo: ani, haba ng buhay, resistensya at kung paano sila sa panahong katulad ng sa inyo."},
+            {"title": "Itanim ang tamang barayti", "text": "Hinahambing ng [Variety Ranking Analysis](/features/variety-research) ang mga barayti para sa lugar mo: ani, haba ng buhay, resistensya at kung paano sila sa panahong katulad ng sa inyo."},
             {"title": "Magtanim sa pinakamagandang petsa", "text": "Binabasa ng [When to Plant Analysis](/features/when-to-plant-analysis) ang dalawampung taon ng panahon sa inyong bayan at ang lagay ng El Nino o La Nina, saka pinipili ang pinakaligtas na linggo."},
             {"title": "Tamang dami ng abono", "text": "Kinukuwenta ng [NPK Plus calculator](/features/npk-plus-calculator) ang nitrogen, phosphorus at potassium sa plano mo at sinasabi kung kulang, tama o sobra."},
             {"title": "Abono sa tamang linggo", "text": "Nilalagyan ng [cropping calendar](/features/cropping-calendar) ng petsa ang bawat dosis mula sa sariling araw ng tanim ng lote, kaya tumatapat ito sa yugtong pinakakailangan."},
-            {"title": "Pigilan ang peste at sakit sa unang araw", "text": "Ipadala kay Anee ang litrato ng batik, butas o naninilaw na dahon. Papangalanan niya ito at sasabihin ang gumagana, sa Tagalog o English."},
+            {"title": "Pigilan ang peste at sakit sa unang araw", "text": "Ipadala kay Anee ang litrato ng batik, butas o naninilaw na dahon, o hanapin ito sa [Pest and Disease Finders](/features/pest-and-disease-finders). Papangalanan niya ito at sasabihin ang gumagana, sa Tagalog o English."},
             {"title": "Iwasan ang ulan sa araw ng spray", "text": "Nagbababala ang anee.io kapag may ulan sa araw ng spray, kaya hindi naaanod ang binayaran mo."},
             {"title": "Ulitin ang pinakamagandang taniman", "text": "Itinatala ang ani ng bawat lote, at sa susunod na taniman ay maihahambing mo ang dalawang taniman para makita kung ano ang gumana."}
         ]},

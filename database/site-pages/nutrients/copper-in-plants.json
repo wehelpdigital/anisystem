@@ -250,6 +250,30 @@
       "text": "Copper does not wash away, so years of copper sprays can build it up to harmful levels in the soil, most of all in orchards and vegetable plots. Spray copper when disease calls for it, not by habit."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Check Copper in Plants With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Copper is needed in grams, and many farms already spray it as a fungicide. On anee.io, NPK Plus and the Nutrient Deficiency Finder show if the crop truly lacks it or already has enough."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts copper with the other micronutrients each lot needs for its target yield, so peat and sandy fields get it and the rest skip a product they do not need.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces twisted, wilting young leaves and empty grain to copper or to the nutrient really behind them.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo of the new leaves or the heads, and Anee says what she sees and what to check first, in Tagalog, Taglish or English.",
+        "**Compatibility Checker** tells you if a copper fungicide can share one tank with your foliar feed or another spray, so the mix does not burn the leaves or waste a trip."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start on Libre, free forever, and add these tools with Libre + Anee at PHP 100 a month. AI credits apply to Anee's photo reading."
+    },
+    {
       "type": "cta",
       "title": "Know when copper matters in your crop",
       "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether copper reaches the stages that need it, and where it runs out. Free to start.",
@@ -264,6 +288,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app tells me if my crop needs copper?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds NPK Plus to count the copper each lot needs, the Nutrient Deficiency Finder for the signs, Anee to read a photo and the Compatibility Checker for copper sprays."
+        },
         {
           "q": "Do copper fungicides also feed the plant?",
           "a": "Yes. Copper hydroxide and copper oxychloride sprays supply copper as they protect against disease."

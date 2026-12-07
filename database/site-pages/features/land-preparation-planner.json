@@ -98,7 +98,7 @@
     },
     {
       "type": "text",
-      "text": "Every plan is saved on its own, so you can rename it and open it again from the field. Send it to the [Protocol Builder](/features/protocol-builder), into a protocol you have or a new one. The same planting day starts your [cropping calendar](/features/cropping-calendar)."
+      "text": "Every plan is saved on its own, so you can rename it and open it again from the field. Put it on a [cropping schedule](/features/cropping-calendar) lot by lot, or send it to the [Protocol Builder](/features/protocol-builder), into a protocol you have or a new one.\n\nThe planner works best beside two other analyses. The [When to Plant Analysis](/features/when-to-plant-analysis) picks the planting week the plan counts back from, so the field is ready when the weather is right. Then the [NPK Plus Calculator](/features/npk-plus-calculator) counts the basal fertilizer that goes in at the last harrowing, so the young crop starts fed and no bag is wasted."
     },
     {
       "type": "heading",

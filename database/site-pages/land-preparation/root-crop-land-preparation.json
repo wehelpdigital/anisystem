@@ -148,11 +148,35 @@
       "text": "For upland gabi, plow and harrow thoroughly to kill weeds and pulverize the soil, then set furrows or plant flat. For lowland gabi, prepare the field like lowland rice, with the weeds removed and the soil puddled. Confirm these details with your local DA office.\n\nA 1984 Philippine study on upland taro found that planting in holes beat flat planting at every plant population in leaf area and total yield."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Plan Root Crop Land Preparation With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Roots swell where the soil is loose and never sits in water. So the work is deep plowing, ridges and drains at the right time. anee.io's Land Prep Planner dates it, and NPK Plus counts what goes in."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Land Prep Planner](/features/land-preparation-planner)** dates the deep plowing and the ridges or mounds for kamote, cassava, ube or gabi, so the beds are ready when the cuttings are.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the basal fertilizer and compost each lot needs for its target yield, potash included, so the tubers fill and no bag is wasted.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain and typhoons near the lot, so the ridges go up and the drains open before a downpour floods the beds.",
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** compares which root crop fits your land, season and market, for example gabi on a wet lowland and kamote on sandy upland."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Date every pass on the calendar",
-      "text": "Land preparation days go on the calendar, dated back from planting. Set your day zero and anee.io places plowing, ridging and the post planting passes for you.",
-      "label": "See the cropping calendar",
-      "url": "/features/cropping-calendar"
+      "text": "The Land Prep Planner dates the plowing and ridging back from planting day, and the cropping calendar keeps the days with the passes after planting.",
+      "label": "See the Land Prep Planner",
+      "url": "/features/land-preparation-planner"
     },
     {
       "type": "heading",
@@ -199,6 +223,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me prepare a field for kamote or cassava?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the Land Prep Planner and NPK Plus, with Satellite Weather and the What to Plant Analysis beside them."
+        },
         {
           "q": "How high should kamote ridges be?",
           "a": "Usually 15 to 20 cm high, 75 to 100 cm apart. Higher ridges of 30 to 45 cm, 90 to 120 cm apart, also work, and go higher still in wet areas. Ridges are not needed on sandy loam."

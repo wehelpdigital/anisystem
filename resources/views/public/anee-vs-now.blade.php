@@ -168,7 +168,7 @@
         ['Do I have to pay every month?', 'Nothing renews by itself. You pay for a month or a year at a time, and if you stop, your seasons and records stay safe and readable on Libre.'],
         ['Do credits expire?', 'No. Credits stay on your account until you spend them, across seasons. Every question and analysis shows its price in credits before it runs.'],
         ['How much is Anee Auto?', 'Anee Auto is priced per lot for the whole season, and the app shows the price before you start. Its credits cover Anee\'s planning, her daily readings and your questions all season.'],
-        ['Will it really increase my harvest?', 'Yes. Anee raises your harvest by getting the big decisions right for your own lot. Before she answers she weighs your lot and its soil, your variety and its stage, the forecast, the El Niño or La Niña outlook and twenty years of your town\'s weather, so there is no guessing game. Knowing exactly when to apply, what to use, which variety to plant and the best date to plant raises your yield from the very first season and stops the losses that guessing brings. How much more you harvest depends on how much your field loses now and on the season\'s weather.'],
+        ['Will it really increase my harvest?', 'Yes. Anee raises your harvest by getting the big decisions right for your own lot. Before she answers she weighs your lot and its soil, your variety and its stage, the forecast, the El Niño or La Niña outlook and twenty years of your town\'s weather, so every answer fits your field. When to Plant picks the best date, Variety Ranking picks the seed and NPK Plus counts the fertilizer, so knowing exactly when to apply and what to use raises your yield from the very first season and stops the losses a wrong call brings. How much more you harvest depends on how much your field loses now and on the season\'s weather.'],
     ];
 
     $title = 'Anee vs Now: Your Farm Today and Your Farm With anee.io';
@@ -889,7 +889,7 @@
     <section class="avn-final">
         <img src="{{ asset('images/site/lp/palay-phone.webp') }}" alt="" width="1400" height="1046" loading="lazy">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
-            <h2 class="reveal">Stop Guessing. <em>Start This Season With Anee.</em></h2>
+            <h2 class="reveal">Grow More This Season. <em>Start It With Anee.</em></h2>
             <p class="reveal">Set up your first lot in two minutes. Free forever on {{ $freeName }}, no card needed, and upgrade only when it pays.</p>
             <div class="hp-cta is-tight reveal">
                 <div class="hp-cta-row">

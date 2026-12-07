@@ -155,11 +155,12 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How anee.io helps you decide"
+      "text": "How anee.io helps you decide",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io has two helpers for this exact question. The [Pest Finder](/features/pest-and-disease-finders) asks where you see the damage. The Disease Finder asks what you see: spots or streaks, wilting, yellowing, stunted plants, rotting, powdery or fuzzy growth, or curled and mottled leaves. If you cannot tell, try both, or compare the signs in our [crop pests](/pests) and [crop diseases](/diseases) catalogues.\n\nOn a plan with Anee, send a photo to Anee, the smart farm technician inside anee.io. She reads it with your lot, its stage, the weather and what you already applied. Halfway through the season, Analyze So Far reads your season and lists the risks ahead. Both use credits and need internet, while your photo notes also work on the free Libre plan."
+      "text": "anee.io has two helpers for this exact question. The [Pest Finder](/features/pest-and-disease-finders) asks where you see the damage. The Disease Finder asks what you see: spots or streaks, wilting, yellowing, stunted plants, rotting, powdery or fuzzy growth, or curled and mottled leaves. If you cannot tell, try both, or compare the signs in our [crop pests](/pests) and [crop diseases](/diseases) catalogues. And if the leaves yellow with no spots and no insects, the [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder) traces it to the missing nutrient and the fix.\n\nOn a plan with Anee, send a photo to Anee, the smart farm technician inside anee.io. She reads it with your lot, its stage, the weather and what you already applied. Halfway through the season, Analyze So Far reads your season and lists the risks ahead. Both use credits and need internet, while your photo notes also work on the free Libre plan."
     },
     {
       "type": "cta",

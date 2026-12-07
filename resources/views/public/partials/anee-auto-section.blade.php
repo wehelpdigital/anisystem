@@ -35,9 +35,9 @@
             <ul class="hp-auto-skip" aria-label="What you no longer have to do">
                 <li>No schedules to build</li>
                 <li>No analyses to run one by one</li>
-                <li>No guessing the weather</li>
+                <li>No checking the sky every morning</li>
                 <li>No missed fertilizer days</li>
-                <li>No guessing what to spray</li>
+                <li>No wrong spray bought</li>
             </ul>
         </div>
 
@@ -84,7 +84,7 @@
 
         <div class="hp-auto-cta reveal">
             <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">{{ $aaSay('cta', 'Let Anee plan my season') }}</a>
-            <span>Answer once. Anee does the thinking; you do the farming.</span>
+            <span>Answer once. Anee does the thinking, and you do the farming.</span>
         </div>
     </div>
 </section>

@@ -149,11 +149,35 @@
       "text": "Cucumber can take three kinds of mulch: organic mulch such as rice straw or dry cogon, plastic mulch, and living mulch such as pechay or kangkong. Mulch helps control weeds and keeps soil moisture after about 20 days from emergence.\n\nIf you use plastic, lay it over the bed before planting and make planting holes. For the steps, follow the method in our [vegetable land preparation](/land-preparation/vegetable-land-preparation) guide. For squash, also lay 5 to 6 cm of straw or rice hull under the fruits, so they do not touch the soil and rot."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Plan Cucurbit Land Preparation With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Vines that hate wet feet need beds and drains before the seed goes in. On anee.io, the Land Prep Planner dates that work and NPK Plus counts what goes into each hill."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Land Prep Planner](/features/land-preparation-planner)** dates the plowing, bed shaping, compost and mulch back from planting day, so the beds stand ready and drained when the seed arrives.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the basal fertilizer for each hill or furrow, so ampalaya and squash start fed without a wasted bag.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain and typhoons near the lot, so drains are open before a heavy rain floods the young vines.",
+        "**Seed Count and Distance Calculator** on [how to plant](/how-to-plant) gives the seed count and the spacing between hills for a full stand."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Put every field task on one calendar",
-      "text": "Land preparation days go on the calendar, dated back from planting. Add your cucurbit lot to anee.io and it dates the plowing, trellis building and planting for you.",
-      "label": "See the cropping calendar",
-      "url": "/features/cropping-calendar"
+      "text": "The Land Prep Planner dates the plowing, bed making and planting for your cucurbit lot, and the cropping calendar keeps the days with the trellis work beside them.",
+      "label": "See the Land Prep Planner",
+      "url": "/features/land-preparation-planner"
     },
     {
       "type": "heading",
@@ -199,6 +223,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me prepare a field for ampalaya or squash?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the Land Prep Planner for the beds, NPK Plus for the basal dose, Satellite Weather and the Seed Count and Distance Calculator."
+        },
         {
           "q": "How far apart should ampalaya furrows be?",
           "a": "Set them 2 m apart in the dry season and 3 m in the wet season, with hills 1.5 to 2.5 m apart along the furrow."

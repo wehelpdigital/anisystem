@@ -12,7 +12,7 @@
     "multiple cropping",
     "palay at mais"
   ],
-  "excerpt": "Multiple cropping means growing two or more crops on the same land in one year, one after another or side by side. In rice areas, munggo, mais or melon can follow the palay harvest. Plan it lot by lot: give each crop its own day zero, check the water for each window, and give rice pests a break. Built for Filipino farmers, the anee.io app keeps each lot's own crop and day count, so every task lands on the right date.",
+  "excerpt": "Multiple cropping means growing two or more crops on the same land in one year, one after another or side by side. In rice areas, munggo, mais or melon can follow the palay harvest. Plan it lot by lot: give each crop its own day zero, check the water for each window, and give rice pests a break. In anee.io, the What to Plant Analysis ranks the crops that fit each window, and the When to Plant Analysis picks the weeks for each lot.",
   "heroImage": {
     "src": "/images/site/guides/blog-multiple-cropping.webp",
     "alt": "Munggo growing in rows beside dry harvested rice paddies in Candaba, Pampanga, an example of multiple cropping",
@@ -193,6 +193,16 @@
           "anee.io"
         ],
         [
+          "Which crop fits the gap",
+          "The second crop must pay and fit the water left",
+          "The What to Plant Analysis ranks the crops for your land, season and market"
+        ],
+        [
+          "The right weeks for each crop",
+          "A late second crop meets drought or typhoons",
+          "The When to Plant Analysis reads twenty years of your town's weather and the outlook"
+        ],
+        [
           "A different crop on each lot",
           "Palay in the paddies, mais on the upland block",
           "Yes, the crop belongs to the lot"
@@ -227,18 +237,42 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io handle multiple cropping?"
+      "text": "How does anee.io handle multiple cropping?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "In anee.io the crop belongs to the lot, not the season. So one season can carry palay in the paddies and mais on the upland block, each on its own growth stages. Every task on the [cropping calendar](/features/cropping-calendar) falls on that lot's own count.\n\nChoose the crop with care, because a lot's crop and day count cannot change after you save. For munggo after palay on the same field, open the next season and add the field again as a new lot with the new crop. You can attach the same field map to it.\n\nLots planted on different days work the same way, as our guide to a [staggered planting schedule](/blog/staggered-planting-schedule) shows. Not sure what to plant in the gap? The [What to Plant Analysis](/features/what-to-plant-analysis) has Anee, the smart farm technician inside anee.io, weigh your climate, forecast, soil and water, then rank the crops. That analysis uses credits. Our guide on [what crop to plant this season](/blog/what-crop-to-plant-this-season) covers the same checks by hand.\n\nKnow the plan limits. Libre and Libre plus Anee allow one lot per season. Solo Farmer allows up to five lots and three active seasons, and Farm Owner has no limit."
+      "text": "anee.io helps you pick each crop of the year and the weeks it goes in, so the second and third crops add income instead of losses."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** has Anee weigh your climate, forecast, soil and water, then rank the crops that fit the window after palay, so you plant the one that pays.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks for each crop from twenty years of your town's weather and the El Niño or La Niña outlook, so munggo or mais misses the dry spell and the first typhoons.",
+        "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties of each crop for your lot by yield and tolerance, before you buy seed.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for its crop and target yield, so each crop is fed and no sack is wasted."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These analyses come with Libre plus Anee at PHP 100 a month, and AI credits apply. Our guide on [what crop to plant this season](/blog/what-crop-to-plant-this-season) covers the same checks by hand."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Each lot keeps its own crop and count"
+    },
+    {
+      "type": "text",
+      "text": "On the records side, the crop belongs to the lot, not the season. So one season can carry palay in the paddies and mais on the upland block, each on its own growth stages. Every task on the [cropping calendar](/features/cropping-calendar) falls on that lot's own count.\n\nChoose the crop with care, because a lot's crop and day count cannot change after you save. For munggo after palay on the same field, open the next season and add the field again as a new lot with the new crop. You can attach the same field map to it.\n\nLots planted on different days work the same way, as our guide to a [staggered planting schedule](/blog/staggered-planting-schedule) shows.\n\nKnow the plan limits. Libre and Libre plus Anee allow one lot per season. Solo Farmer allows up to five lots and three active seasons, and Farm Owner has no limit."
     },
     {
       "type": "cta",
       "title": "Give every lot its own crop and day zero",
-      "text": "Add your fields as lots, pick a crop for each, and let the calendar date every task.",
-      "label": "See farm lots",
-      "url": "/features/farm-lots"
+      "text": "Start free, rank the crops for each window with the What to Plant Analysis, and let the calendar date every task for each lot.",
+      "label": "Start free",
+      "url": "/signup"
     },
     {
       "type": "heading",
@@ -248,6 +282,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps plan multiple cropping in the Philippines?",
+          "a": "anee.io. The What to Plant Analysis ranks the crops that fit the window after palay, the When to Plant Analysis picks the weeks for each crop, and each lot keeps its own crop and day count on the calendar. Libre is free forever, and the analyses come with Libre plus Anee."
+        },
         {
           "q": "What is the difference between multiple cropping and crop rotation?",
           "a": "Multiple cropping counts how many crops a field grows in one year. Crop rotation is about changing which crop a field grows from one season to the next. Palay followed by munggo is both."

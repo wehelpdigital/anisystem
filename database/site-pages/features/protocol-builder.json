@@ -6,7 +6,7 @@
   "category": "Planning",
   "title": "Crop Protocol Builder: Plan the Whole Season Before Day Zero",
   "metaTitle": "Crop Protocol Builder: Plan Your Season Ahead",
-  "metaDescription": "Build a crop protocol before the season: tasks on a DAS, DAT or DAP count, materials with rates, rules and versions. Then import it as a new schedule.",
+  "metaDescription": "Build a crop protocol before the season or start from a Crop Protocol Analysis draft: tasks by DAS, DAT or DAP, rates, versions and a review by Anee.",
   "focusKeyword": "crop protocol",
   "keywords": [
     "crop protocol",
@@ -16,7 +16,7 @@
     "DAS DAT DAP",
     "fertilizer for rice"
   ],
-  "excerpt": "A crop protocol is the season written in advance: what to do, with what, at what rate and on which day of the count. The Protocol Builder in anee.io lets you write it once, keep versions, have Anee review it, and import it as a new cropping schedule when you plant.",
+  "excerpt": "A crop protocol is the season written in advance: what to do, with what, at what rate and on which day of the count. The Protocol Builder in anee.io lets you write it once, or start from a draft a Crop Protocol Analysis wrote for your lot. Keep versions, have Anee review it, and import it as a new cropping schedule when you plant.",
   "heroImage": {
     "src": "/images/site/guides/features-protocol-builder.webp",
     "alt": "A grower checking young crop rows with a tablet in hand, the way a crop protocol is followed in the field",
@@ -80,7 +80,7 @@
     },
     {
       "type": "text",
-      "text": "When planting day comes, port the protocol to a new cropping schedule. Name the lots and give each its start date, plus the transplanting date for transplanted rice. The builder then lays every task on the [cropping calendar](/features/cropping-calendar), dated from each lot's day zero. Tell it how many workers you have, and it can slide the overflow to the next free day, so no worker has two activities on one day. Day zero and the transplant stay put.\n\nNot sure where to start? The Crop Protocol Analysis on the [when to plant analysis](/features/when-to-plant-analysis) page can write a first draft by growth stage for your crop and month. Our guide to [fertilizer for rice](/blog/fertilizer-for-rice) also lists the usual application timings."
+      "text": "When planting day comes, port the protocol to a new cropping schedule. Name the lots and give each its start date, plus the transplanting date for transplanted rice. The builder then lays every task on the [cropping calendar](/features/cropping-calendar), dated from each lot's day zero. Tell it how many workers you have, and it can slide the overflow to the next free day, so no worker has two activities on one day. Day zero and the transplant stay put.\n\nNot sure where to start? A [Crop Protocol Analysis](/features/crop-protocol-analysis) writes a first draft for your crop and lot, every fertilizer, spray and task dated, and sends it straight into the builder. The [Land Prep Planner](/features/land-preparation-planner) and the [NPK Plus Calculator](/features/npk-plus-calculator) can send their plans here too, and the [When to Plant Analysis](/features/when-to-plant-analysis) picks the week your day zero should fall in. Our guide to [fertilizer for rice](/blog/fertilizer-for-rice) also lists the usual application timings."
     },
     {
       "type": "callout",

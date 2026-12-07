@@ -209,16 +209,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Paano makakatulong ang anee.io sa maisan"
+      "text": "Paano makakatulong ang anee.io sa maisan",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Sa anee.io, ilalagay mo lang ang petsa ng pagtatanim ng bawat lote. Lalabas na sa [cropping calendar](/features/cropping-calendar) ang bawat gawain mula basal hanggang ani, na binibilang mula sa sariling DAP ng lote. Makikita mo rin ang growth stage ng mais sa kahit anong petsa, pati ang panahon sa lokasyon ng lote. Kapag may nakitang peste, kunan ng litrato at itanong kay Anee, ang smart farm technician na sumasagot sa Tagalog o English."
+      "text": "Bago ka gumastos sa binhi at abono, sinusuri na ng anee.io, ang farm app para sa magsasakang Pilipino, ang lote mo para tumaas ang ani."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Pinipili ng **[When to Plant Analysis](/features/when-to-plant-analysis)** ang pinakaligtas na linggo ng tanim mula sa dalawampung taon ng panahon sa inyong bayan.",
+        "Inihahanay ng **[Variety Ranking Analysis](/features/variety-research)** ang mga barayti ng mais para sa lote mo ayon sa ani at tibay sa peste.",
+        "Binibilang ng **[NPK Plus Calculator](/features/npk-plus-calculator)** ang bawat sako ng abono para sa target na ani ng bawat lote.",
+        "Kapag may fall armyworm, itanong kay **[Anee](/features/ai-agricultural-technician)** gamit ang litrato, o hanapin sa **[Pest Finder](/features/pest-and-disease-finders)** ang produktong rehistrado laban dito."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Pagkatapos, lalabas sa [cropping calendar](/features/cropping-calendar) ang bawat gawain mula basal hanggang ani, mula sa sariling DAP ng lote. Libre habang buhay ang Libre. Kasama si Anee at ang mga tool na ito sa Libre plus Anee sa PHP 100 kada buwan, at gumagamit ng AI credits si Anee."
     },
     {
       "type": "cta",
       "title": "Simulan ang maisan season sa anee.io",
-      "text": "May libreng plan, ang Libre. Gumawa ng cropping schedule, idagdag ang mga lote, at hayaang paalalahanan ka ng anee.io sa bawat gawain sa pagtatanim ng mais.",
+      "text": "Magsimula nang libre, saka idagdag ang When to Plant Analysis, NPK Plus at si Anee para sa pagtatanim ng mais.",
       "label": "Gumawa ng libreng account",
       "url": "/signup"
     },

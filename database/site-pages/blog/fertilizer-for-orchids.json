@@ -19,7 +19,7 @@
     "fertilizer for bermuda grass",
     "fertilizer for plants"
   ],
-  "excerpt": "The best fertilizer for orchids is a balanced, water soluble feed mixed weak and given weekly. Once a month, water with plain water to flush out salts. Other ornamentals differ: bougainvillea blooms with less feed, roses want regular feeding, hydrangea color follows soil pH, and snake plants need very little. anee.io is a farm app, but its NPK Plus calculator and Anee, its smart farm technician, can still help a flower grower.",
+  "excerpt": "The best fertilizer for orchids is a balanced, water soluble feed mixed weak and given weekly. Once a month, water with plain water to flush out salts. Other ornamentals differ: bougainvillea blooms with less feed, roses want regular feeding, hydrangea color follows soil pH, and snake plants need very little. anee.io is a farm app, but its NPK Plus calculator, Nutrient Deficiency Finder and Anee, its smart farm technician, can still help a flower grower.",
   "heroImage": {
     "src": "/images/site/guides/blog-fertilizer-for-orchids.webp",
     "alt": "Rows of young orchids in clay pots on benches under shade netting at a nursery in San Rafael, Bulacan, where fertilizer for orchids goes on weak and often",
@@ -189,16 +189,30 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Can anee.io help a flower grower?"
+      "text": "Can anee.io help a flower grower?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io is built for farm crops and cropping seasons. Still, two parts help any grower. The [NPK Plus calculator](/features/npk-plus-calculator) adds up the N, P and K in the fertilizers you mix. And [Anee, the smart farm technician](/features/ai-agricultural-technician), can read a photo of a yellowing leaf and answer in Tagalog or English, using credits. For homemade feeds, see our [organic fertilizer examples](/blog/organic-fertilizer-examples)."
+      "text": "anee.io is built for farm crops and cropping seasons. Still, three of its tools help anyone who grows flowers for sale or keeps a nursery."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**The [NPK Plus calculator](/features/npk-plus-calculator)** adds up the N, P and K in the fertilizers you mix, so the feed stays balanced and no bag is wasted.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the missing nutrient and the fix, before the blooms suffer.",
+        "**[Anee, the smart farm technician](/features/ai-agricultural-technician)**, reads a photo of a sick leaf, names the pest, disease or deficiency and says what to do first, in Tagalog or English. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and these tools come with Libre plus Anee. For homemade feeds, see our [organic fertilizer examples](/blog/organic-fertilizer-examples)."
     },
     {
       "type": "cta",
-      "title": "Add up your fertilizer mix for free",
-      "text": "Tap the fertilizers you use and NPK Plus shows the nitrogen, phosphorus and potassium they add up to.",
+      "title": "Add up your fertilizer mix with NPK Plus",
+      "text": "Start free, then open NPK Plus and the Nutrient Deficiency Finder with Libre plus Anee. Tap the fertilizers you use and see the nitrogen, phosphorus and potassium they add up to.",
       "label": "Open NPK Plus",
       "url": "/features/npk-plus-calculator"
     },
@@ -210,6 +224,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Is there an app that helps with fertilizer for orchids?",
+          "a": "anee.io is a farm app, but NPK Plus adds up the N, P and K of the feeds you mix, and the Nutrient Deficiency Finder traces yellow leaves to the missing nutrient. Anee can also read a photo of a sick leaf. Libre is free forever, and these tools come with Libre plus Anee."
+        },
         {
           "q": "Is 20 20 20 good for orchids?",
           "a": "Yes, as a balanced base feed mixed weak. In a trial on Vanda, a balanced grade plus a high phosphorus feed every fifth spray flowered best. Rinse with plain water once a month."

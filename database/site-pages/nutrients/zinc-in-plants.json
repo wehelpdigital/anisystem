@@ -263,6 +263,30 @@
       "text": "Zinc is needed in grams, not kilograms, and too much harms the crop and the soil. Follow the label rate, and repeat only when the signs come back."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Catch Zinc in Plants Early With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Zinc shortage in flooded palay shows two to four weeks after transplanting, when a fix still saves the season. On anee.io, the Nutrient Deficiency Finder catches it then, and the Compatibility Checker keeps the zinc spray safe."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces the dusty brown spots and stunted, uneven hills of young rice to zinc, so you act before tillering slows.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the zinc each lot needs from your soil test and target yield, so a field that needs it gets it at planting.",
+        "**Compatibility Checker** tells you if zinc sulfate can share one tank with your other fertilizers and sprays, so the mix does not settle out or burn the leaves.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo of the young hills, and Anee says what she sees and what to do first, in Tagalog, Taglish or English."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. Add these tools with Libre + Anee at PHP 100 a month, and AI credits apply to Anee's photo reading."
+    },
+    {
       "type": "cta",
       "title": "Get zinc in before the young crop needs it",
       "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether zinc reaches the stages that need it, and where it runs out. Free to start.",
@@ -277,6 +301,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me spot zinc deficiency in palay?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the Nutrient Deficiency Finder, NPK Plus for the zinc count, the Compatibility Checker for zinc sulfate and Anee, who reads a photo of the young hills."
+        },
         {
           "q": "When should I apply zinc to palay?",
           "a": "Before or at transplanting on soils known to be short, or as a spray as soon as the signs show, usually two to four weeks after transplanting. Zinc after flowering only raises the zinc in the grain."

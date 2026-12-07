@@ -14,7 +14,7 @@
     "palay harvester",
     "palay grains"
   ],
-  "excerpt": "Dry palay to 12 to 14 percent moisture within 12 to 24 hours after harvest or threshing. Sun drying on a clean pavement or net costs little in good weather. A palay dryer at a cooperative or mill, though, keeps going through rain and at night. Built for Filipino farmers, anee.io shows the rain radar before you spread your grain and keeps each lot's harvest moisture and price on record.",
+  "excerpt": "Dry palay to 12 to 14 percent moisture within 12 to 24 hours after harvest or threshing. Sun drying on a clean pavement or net costs little in good weather. A palay dryer at a cooperative or mill, though, keeps going through rain and at night. Built for Filipino farmers, anee.io shows the rain radar before you spread your grain, and its free Benta o Bilad Calculator tells you in pesos whether to sell wet or dry first.",
   "heroImage": {
     "src": "/images/site/guides/blog-palay-drying.webp",
     "alt": "A tall mechanical palay dryer beside a flooded rice field in Cabaluay, Zamboanga City, with a heap of rice straw in front",
@@ -233,22 +233,27 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help with drying?"
+      "text": "How does anee.io help with drying?",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "anee.io is a farm app built for Filipino farmers, and its tools help you keep more of the grain you grew and sell it at the better price."
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "**See the rain coming.** [Satellite Weather](/features/satellite-weather) plays back the rain radar over your farm, shows where rain clusters are heading hour by hour, and tracks typhoons. Libre shows weather for today and tomorrow, and Solo Farmer and Farm Owner add full weather.",
-        "**Plan the drying day.** Put harvest, threshing and drying on your [cropping calendar](/features/cropping-calendar), with the dryer as a hired service so its fee lands in your expenses.",
-        "**Keep the numbers.** Note each lot's yield, moisture, buyer and price in your [harvest records](/features/harvest-records), so next season you know what drying earned you.",
-        "**Keep the contacts.** Save the harvester operator, the dryer and your buyers in the [Contact List](/features/farm-contact-list)."
+        "**Sell wet or dry it first.** The Benta o Bilad Calculator works out in pesos whether you earn more selling the palay wet today or paying to dry it first. It is free on every plan.",
+        "**See the rain coming.** [Satellite Weather](/features/satellite-weather) plays back the rain radar over your farm, shows where rain clusters are heading hour by hour, and tracks typhoons, so you never spread grain into a shower. It comes with Libre + Anee.",
+        "**Harvest outside the storm weeks.** The [When to Plant Analysis](/features/when-to-plant-analysis) reads twenty years of your town's weather and sets the planting date so harvest and drying miss the worst rain and typhoon weeks.",
+        "**Keep the numbers.** Put harvest, threshing and drying on your [cropping calendar](/features/cropping-calendar), then note each lot's yield, moisture, buyer and price in your [harvest records](/features/harvest-records), so next season you know what drying earned you."
       ]
     },
     {
       "type": "cta",
       "title": "Check the rain before you spread your palay",
-      "text": "Sign up free, add your lots, and keep harvest moisture and prices on record season after season.",
+      "text": "Start free with the Benta o Bilad Calculator, then add Satellite Weather with Libre + Anee to see the rain radar over your lot before you dry.",
       "label": "Start free",
       "url": "/signup"
     },

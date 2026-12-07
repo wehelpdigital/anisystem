@@ -6,7 +6,7 @@
   "category": "Farm Apps",
   "title": "What Is the Best Free Farm App for Filipino Farmers?",
   "metaTitle": "Free Farm App for Filipino Farmers: What to Look For",
-  "metaDescription": "Looking for a free farm app in the Philippines? See what a good one must do, which free PhilRice apps help rice farmers, and what anee.io Libre gives.",
+  "metaDescription": "Looking for a free farm app in the Philippines? See what anee.io Libre gives free, its free calculators, and the analyses PHP 100 a month adds.",
   "focusKeyword": "free farm app",
   "keywords": [
     "free farm app",
@@ -16,7 +16,7 @@
     "Rice Crop Manager",
     "cropping calendar app"
   ],
-  "excerpt": "The best free farm app keeps your season in order without charging you: tasks dated from your planting day, growth stages, notes and photos, weather and a record of your harvest. anee.io, a farm app built for Filipino farmers, does this on its free Libre plan for one active season, with a few ads. For rice, the free Rice Crop Manager and the PhilRice apps are worth keeping beside it.",
+  "excerpt": "The best free farm app keeps your season in order without charging you: tasks dated from your planting day, growth stages, notes and photos, weather and a record of your harvest. anee.io does this on its Libre plan, free forever with a few ads, and adds free calculators like the LCC Checker and the Benta o Bilad Calculator. For PHP 100 a month, Libre + Anee opens the When to Plant Analysis and NPK Plus.",
   "heroImage": {
     "src": "/images/site/guides/blog-free-farm-app-philippines.webp",
     "alt": "A farmer on her phone in a hillside vegetable farm in Benguet, where a free farm app has to work",
@@ -34,7 +34,7 @@
         "A free farm app should plan your tasks by date, show your crop's stage and keep your records, at no cost and with no trial clock.",
         "The Rice Crop Manager is free, and PhilRice offers apps for varieties, a rice calendar, MOET and the leaf color chart.",
         "anee.io's Libre plan is free: one active season, the activities board, growth stages, notes, photos, weather for two days and harvest records.",
-        "Libre shows a few ads. Anee, workers, inventory, full weather and most reports come with paid plans."
+        "Libre also has free calculators, such as the LCC Checker and the Benta o Bilad Calculator. Libre + Anee adds Anee and her analyses for PHP 100 a month, and workers, inventory and all reports come with Solo Farmer."
       ]
     },
     {
@@ -54,6 +54,11 @@
           "What to look for",
           "Why it matters",
           "anee.io Libre"
+        ],
+        [
+          "Tools that raise the yield",
+          "A record alone does not add cavans",
+          "The LCC Checker and the Benta o Bilad Calculator are free. The analyses and NPK Plus come with Libre + Anee at PHP 100 a month"
         ],
         [
           "Tasks dated from your planting day",
@@ -164,7 +169,7 @@
         "Weather for today and tomorrow at your farm.",
         "Drawings, photos and up to 3 maps.",
         "Observations at harvest, and the labor report.",
-        "Community access with photos, and 1 GB of storage.",
+        "1 GB of storage for your photos and notes.",
         "Offline mode: tick tasks and write notes with no signal, then sync later."
       ]
     },
@@ -175,7 +180,7 @@
     },
     {
       "type": "text",
-      "text": "Some tools of anee.io are free on their own. Inside the app, The Stash lets you read every issue of the PhilRice Magazine for free. The [NPK Plus calculator](/features/npk-plus-calculator), which adds up the nutrients in the fertilizers you plan to use, starts at Libre + Anee."
+      "text": "Some tools of anee.io are free on every plan, Libre included. The [LCC Checker](/features/lcc-checker) says when palay needs nitrogen from the leaf color chart, for firm stems and less lodging. The Benta o Bilad Calculator tells you in pesos if palay pays more sold wet or dried first, and the Hatian Calculator works out a farm manager's fair share of the harvest. Inside the app, The Stash also lets you read every issue of the PhilRice Magazine for free."
     },
     {
       "type": "heading",
@@ -194,7 +199,7 @@
         [
           "Libre + Anee",
           "PHP 100 a month or PHP 1,000 a year",
-          "Anee, the smart farm technician: chat, photos and all four analyses, plus the field helpers and the NPK Plus calculator. Still with ads"
+          "The When to Plant, What to Plant, Variety Ranking and Crop Protocol analyses, the NPK Plus calculator, the field helpers, Satellite Analysis and Anee, the smart farm technician. Still with ads"
         ],
         [
           "Solo Farmer",
@@ -209,6 +214,31 @@
       ]
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "What PHP 100 a Month Adds: Analyses That Raise the Yield",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "The free farm app keeps the season. Libre + Anee, at PHP 100 a month or PHP 1,000 a year, adds the tools that raise the harvest and keep disasters away."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather, the forecast and the El Niño or La Niña outlook.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to hit the target yield, so no sack is wasted.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the problem from what you see and list only the products registered for it on your crop.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the lot from two kinds of satellites, even through clouds, and shows crop stress and dry spots without a drone.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, reads a photo of a sick plant and answers in Tagalog, Taglish or English after reading your lot. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free, and add these tools only when you are ready."
+    },
+    {
       "type": "callout",
       "tone": "tip",
       "title": "Start the app on your next planting day",
@@ -217,7 +247,7 @@
     {
       "type": "cta",
       "title": "Try the free Libre plan",
-      "text": "Sign up free, add your lot and planting date, and see your whole season on one board.",
+      "text": "Start free with the LCC Checker and the Benta o Bilad Calculator, add your lot and planting date, and see your whole season on one board.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -228,7 +258,7 @@
     },
     {
       "type": "text",
-      "text": "For many small farms, yes. If you farm one lot and do most of the work yourself, Libre and the free PhilRice tools cover the basics. You pay nothing, and you keep a clean record.\n\nUpgrade when the farm outgrows it. For example, if you hire workers and pay wages, Solo Farmer adds payroll and the labor cost of every task. If you buy fertilizer by the bag, the inventory takes each bag out of stock when you tick the task done. And if you want answers about your own crop, Libre + Anee adds Anee for PHP 100 a month. Anee answers in Tagalog, Bisaya, Ilocano, Taglish or English, and her answers use credits. Compare every plan on the [pricing page](/pricing)."
+      "text": "For many small farms, yes. If you farm one lot and do most of the work yourself, Libre and the free PhilRice tools cover the basics. You pay nothing, and you keep a clean record.\n\nUpgrade when the farm outgrows it. For example, if you hire workers and pay wages, Solo Farmer adds payroll and the labor cost of every task. If you buy fertilizer by the bag, the inventory takes each bag out of stock when you tick the task done. And if you want a bigger harvest from the same lot, Libre + Anee adds Anee and her analyses, such as the When to Plant Analysis and NPK Plus, for PHP 100 a month. Anee answers in Tagalog, Bisaya, Ilocano, Taglish or English, and her answers use credits. Compare every plan on the [pricing page](/pricing)."
     },
     {
       "type": "heading",
@@ -238,6 +268,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which free farm app helps raise yield in the Philippines?",
+          "a": "anee.io. Libre is free forever and includes the LCC Checker, which says when palay needs nitrogen, and the Benta o Bilad Calculator for selling wet or dry. For PHP 100 a month, Libre + Anee adds the When to Plant Analysis, NPK Plus, the Pest and Disease Finders and Anee."
+        },
         {
           "q": "Is anee.io really free?",
           "a": "Yes. The Libre plan is free with no end date and shows a few ads. It covers one active season with the activities board, growth stages, notes, photos, two days of weather and harvest records."

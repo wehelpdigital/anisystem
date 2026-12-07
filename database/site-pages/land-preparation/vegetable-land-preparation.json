@@ -168,11 +168,35 @@
       ]
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Plan Vegetable Land Preparation With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Vegetables need the nursery, the raised beds and the drains ready in the same week. On anee.io, the Land Prep Planner lines them up and NPK Plus counts the basal dose."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Land Prep Planner](/features/land-preparation-planner)** dates the nursery so seedlings are ready, then the plowing, raised beds, compost and mulch, so the beds wait for the seedlings and not the other way round.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the basal fertilizer for each bed and lot, for the yield you aim for.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain and typhoons near the lot, so the drains are open before a downpour sits on the beds.",
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** compares the vegetables that fit your land, season and market, so the beds grow the one that pays."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Date every land preparation task",
-      "text": "Land preparation days go on the calendar, dated back from planting. Set your day zero once and anee.io places each plowing, harrowing and bed making task for you.",
-      "label": "See the cropping calendar",
-      "url": "/features/cropping-calendar"
+      "text": "The Land Prep Planner dates each plowing, harrowing and bed making task back from planting, and the cropping calendar keeps the days.",
+      "label": "See the Land Prep Planner",
+      "url": "/features/land-preparation-planner"
     },
     {
       "type": "heading",
@@ -211,6 +235,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me plan vegetable land preparation?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the Land Prep Planner for the nursery and the beds, with NPK Plus, Satellite Weather and the What to Plant Analysis."
+        },
         {
           "q": "How deep should I plow for vegetables?",
           "a": "For tomato, eggplant, okra, upo and squash, plow 15 to 20 cm deep. Plow two to three times, one week apart, and harrow after each pass."

@@ -6,7 +6,7 @@
   "category": "Farm Apps",
   "title": "What Digital Farming Tools Does a Modern Filipino Farm Need?",
   "metaTitle": "Digital Farming Tools a Modern Filipino Farm Needs",
-  "metaDescription": "The digital farming tools a Filipino farm needs: records, weather, fertilizer and variety advice, prices and RSBSA. Most are free and run on a phone.",
+  "metaDescription": "The digital farming tools a Filipino farm needs: When to Plant, NPK Plus, satellite crop checks, pest help, weather and records. Most run on a phone.",
   "focusKeyword": "digital farming tools",
   "keywords": [
     "digital farming tools",
@@ -17,7 +17,7 @@
     "farm records app",
     "crop production tools"
   ],
-  "excerpt": "A modern Filipino farm needs six digital farming tools: a planning and records app, a weather and typhoon tracker, a fertilizer adviser, a variety guide, a pest and disease helper, and a way to check prices and reach buyers. Most of them are free and run on an ordinary smartphone. Built for Filipino farmers, the anee.io farm app covers planning, records, weather and pest help in one place. It works best beside free government tools such as RCMAS, Binhing Palay and PAGASA's agri weather.",
+  "excerpt": "A modern Filipino farm needs six digital farming tools: a planning and records app, a weather and typhoon tracker, a fertilizer adviser, a variety guide, a pest and disease helper, and a way to check prices. Most run on an ordinary smartphone. anee.io covers the first five in one app, led by its analyses: the When to Plant Analysis, the NPK Plus Calculator, Variety Ranking, Satellite Analysis and Anee, who reads a photo of a sick crop. Free tools such as Binhing Palay fit beside it.",
   "heroImage": {
     "src": "/images/site/guides/blog-digital-farming-tools.webp",
     "alt": "A farmer picks leafy greens into a crate inside a greenhouse in La Trinidad, Benguet, the kind of modern farm that digital farming tools serve",
@@ -40,7 +40,7 @@
         "Start with three: a farm record app, PAGASA's agri weather and your RSBSA registration.",
         "Get fertilizer and variety advice from free government tools, RCMAS and the Binhing Palay app.",
         "Check prices before you sell, using the DA's price monitoring page and your own buyer records.",
-        "One farm app can hold the plan, costs, weather and pest help, so you do not juggle five notebooks."
+        "One farm app can pick the planting weeks, count the fertilizer, rank the varieties, watch the crop by satellite and keep the records, so you do not juggle five notebooks."
       ]
     },
     {
@@ -60,9 +60,9 @@
         ],
         [
           "Planning and records app",
-          "Dates tasks, tracks costs, labor and harvest",
+          "Picks the planting weeks, dates tasks, tracks costs and harvest",
           "A paper notebook works too",
-          "Cropping calendar, workers, inventory and reports"
+          "When to Plant Analysis and Crop Protocol Analysis first, then the calendar, workers, inventory and reports"
         ],
         [
           "Weather and typhoon tracker",
@@ -86,7 +86,7 @@
           "Pest and disease helper",
           "Names the problem before you spray",
           "Your municipal agriculturist",
-          "Pest Finder and Disease Finder, and Anee reads a photo"
+          "Pest Finder and Disease Finder, Anee reads a photo, and Satellite Analysis spots stressed parts of the lot"
         ],
         [
           "Prices and buyers",
@@ -139,7 +139,7 @@
         },
         {
           "title": "Ask for fertilizer advice",
-          "text": "Ask your extension worker for an RCMAS recommendation before your first fertilizer application."
+          "text": "Before your first fertilizer application, count the bags each lot needs with the NPK Plus Calculator, or ask your extension worker for an RCMAS recommendation."
         },
         {
           "title": "Add tools as the farm grows",
@@ -165,7 +165,7 @@
     {
       "type": "cta",
       "title": "Put the whole season on one app",
-      "text": "Start free on one lot. anee.io keeps the plan, the costs, the weather and the harvest together.",
+      "text": "Start free on one lot. Add When to Plant, NPK Plus and Anee with Libre plus Anee, and keep the plan, the costs and the harvest together.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -181,11 +181,27 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io fit into a digital farm?"
+      "text": "How does anee.io fit into a digital farm?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io puts the planning, records and field help in one app that runs in any phone browser and keeps working without signal. The [cropping calendar](/features/cropping-calendar) dates every task, and the [NPK Plus calculator](/features/npk-plus-calculator) checks a fertilizer plan. The [pest and disease finders](/features/pest-and-disease-finders) name active ingredients, never brands. In The Stash, you can read every PhilRice Magazine issue inside the app.\n\nBe clear on the limits too. Anee needs internet and uses credits. The free Libre plan has ads, one active season and one lot. NPK Plus and the finders start at Libre plus Anee, and workers and inventory at Solo Farmer."
+      "text": "anee.io puts the yield tools, the field help and the records in one app that runs in any phone browser. The tools come first, because they decide the harvest."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather and the El Niño or La Niña outlook, so harvest misses the typhoon months.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to reach your target yield, so no sack is wasted.",
+        "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for your lot by yield and by pest and weather tolerance, before you buy seed.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the problem and list only products registered for it on your crop, by active ingredient, never by brand.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, names a pest, disease or deficiency from a photo and says what to do first. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The [cropping calendar](/features/cropping-calendar) then dates every task, the records keep costs and harvest, and the board keeps working without signal. In The Stash, you can read every PhilRice Magazine issue inside the app.\n\nBe clear on the limits too. Anee needs internet and uses credits. Libre is free forever, with ads, one active season and one lot. The analyses, NPK Plus and the finders start at Libre plus Anee, and workers and inventory at Solo Farmer."
     },
     {
       "type": "heading",
@@ -195,6 +211,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which digital farming tools help raise yield in the Philippines?",
+          "a": "Tools that time the planting, count the fertilizer and catch pests early. On anee.io, the When to Plant Analysis picks the planting weeks, NPK Plus counts the bags each lot needs, Satellite Analysis shows stressed parts of a lot, and Anee names a pest from a photo. Libre is free forever, and these tools come with Libre plus Anee."
+        },
         {
           "q": "What is the most important digital tool for a small farmer?",
           "a": "A simple record of what you did, what you spent and what you harvested. Without it, no other tool can tell you if the season paid. Start with one lot and keep it up for a full season."

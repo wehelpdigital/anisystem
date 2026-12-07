@@ -15,7 +15,7 @@
     "rice fish duck farming",
     "diversified farming"
   ],
-  "excerpt": "An integrated farming system combines crops, livestock, fish or trees on one farm so that each part feeds another. Rice straw feeds the carabao, manure feeds the compost, ducks weed the paddy and fish droppings feed the rice. Done well, it spreads your income and your risk. But it also takes more work, skill and planning than one crop.",
+  "excerpt": "An integrated farming system combines crops, livestock, fish or trees on one farm so that each part feeds another. Rice straw feeds the carabao, manure feeds the compost, ducks weed the paddy and fish droppings feed the rice. Done well, it spreads your income and your risk. But it also takes more work, skill and planning than one crop. anee.io helps on the crop side: the What to Plant Analysis compares the crops that pay, and NPK Plus counts your manure beside the fertilizer bags.",
   "heroImage": {
     "src": "/images/site/guides/blog-integrated-farming-system.webp",
     "alt": "A flock of ducks feeding in a wet rice paddy in Candaba, Pampanga, rice and ducks in one integrated farming system",
@@ -136,16 +136,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Keep the crop side on track with anee.io"
+      "text": "Keep the crop side on track with anee.io",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io is built around crops, so it has no fish or duck module and does not track animal health or feed. Still, the crop side of an integrated farm fits well. Add the paddy, the vegetable plot and the coconut block as separate [farm lots](/features/farm-lots). Then put the fish stocking, the duck days and the compost turning on the [cropping calendar](/features/cropping-calendar), right beside the rice work.\n\nKeep fish and duck counts and photos in the lot's notes, and each harvest's yield, buyer and price in the harvest records. The NPK Plus calculator counts chicken or carabao manure and vermicompost beside your fertilizer bags. When you ask Anee, the smart farm technician, about a pest, tell her the field holds fish or ducks so her advice fits. Anee and NPK Plus come with Libre plus Anee at PHP 100 a month, and Anee's answers use credits."
+      "text": "anee.io is built around crops, so it has no fish or duck module and does not track animal health or feed. On the crop side of an integrated farm, though, its tools help each part pay."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** compares the crops that fit your land, season and market, so the vegetable plot or the coconut intercrop is the one that pays.",
+        "**The [NPK Plus calculator](/features/npk-plus-calculator)** counts chicken or carabao manure and vermicompost beside your fertilizer bags, so the farm's own waste replaces bought bags.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the planting weeks from twenty years of your town's weather, so the rice and the vegetables miss the typhoon and dry weeks.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, reads a photo of a pest or a sick plant. Tell her the paddy holds fish or ducks, and her advice fits. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "For the records, add the paddy, the vegetable plot and the coconut block as separate [farm lots](/features/farm-lots). Then put the fish stocking, the duck days and the compost turning on the [cropping calendar](/features/cropping-calendar), right beside the rice work. Keep fish and duck counts and photos in the lot's notes, and each harvest's yield, buyer and price in the harvest records.\n\nLibre is free forever. Anee and these tools come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",
       "title": "Plan every part of your farm on one calendar",
-      "text": "Sign up free, add each part of the farm as a lot and see the rice, compost and duck work side by side.",
+      "text": "Start free, pick the crops that pay with the What to Plant Analysis, and see the rice, compost and duck work side by side.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -157,6 +172,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps plan the crops of an integrated farming system?",
+          "a": "anee.io. The What to Plant Analysis compares the crops that fit your land, season and market, NPK Plus counts your manure and compost beside the fertilizer bags, and the When to Plant Analysis picks the planting weeks. Libre is free forever, and these tools come with Libre plus Anee."
+        },
         {
           "q": "What is an integrated farming system in simple words?",
           "a": "It is a farm that links crops, animals, fish or trees. The waste of one becomes the feed or fertilizer of another. Rice straw feeds animals, and their manure feeds the crops."

@@ -81,6 +81,29 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Before You Post, Ask Anee's Field Helpers",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Farmers near you know the ground. anee.io's field helpers know the problem, so bring both to your question and act before a pest or a deficiency spreads."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo, and Anee names the pest, disease or deficiency and what to do first, in Tagalog, Taglish or English, after reading your lot.",
+        "**[Pest Finder and Disease Finder](/features/pest-and-disease-finders)** name the problem from what you see and list only the products registered for it on your crop.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the missing nutrient and the fix."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply to Anee's chat."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How the farmer community helps your crops and your farm"
     },
     {

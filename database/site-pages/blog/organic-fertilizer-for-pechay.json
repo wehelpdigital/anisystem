@@ -15,7 +15,7 @@
     "organic fertilizer for plants",
     "fertilizer homemade"
   ],
-  "excerpt": "The best organic fertilizer for pechay is mature compost or fully decomposed chicken manure, worked into the bed before planting. Add a weekly fish amino acid (FAA) spray while the leaves grow. Pechay is ready 3 to 4 weeks after transplanting, so its nitrogen must already be in the soil. Homemade liquids help, but they cannot replace a rich bed. anee.io, a farm app built for Filipino farmers, dates every feeding from your own planting day.",
+  "excerpt": "The best organic fertilizer for pechay is mature compost or fully decomposed chicken manure, worked into the bed before planting. Add a weekly fish amino acid (FAA) spray while the leaves grow. Pechay is ready 3 to 4 weeks after transplanting, so its nitrogen must already be in the soil. Homemade liquids help, but they cannot replace a rich bed. In anee.io, NPK Plus counts the compost and manure each bed needs, and Anee reads a photo of pale or holed leaves.",
   "heroImage": {
     "src": "/images/site/guides/blog-organic-fertilizer-for-pechay.webp",
     "alt": "Beds of young pechay beside a freshly prepared bed of dark soil in Pulilan, Bulacan, the kind of bed that needs organic fertilizer for pechay",
@@ -194,16 +194,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io help with an organic pechay plan?"
+      "text": "How does anee.io help with an organic pechay plan?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Pechay runs on short cycles, so it suits a new bed every week or two. In anee.io, write the plan once in the [Protocol Builder](/features/protocol-builder): compost on bed day, then FAA every 7 days. Each bed becomes a lot, and the [cropping calendar](/features/cropping-calendar) dates its sprays from its own planting day. Our [staggered planting schedule](/blog/staggered-planting-schedule) guide shows how to space the beds.\n\nIf leaves turn pale or full of holes, send a photo to Anee, the smart farm technician inside anee.io. She answers in Tagalog or English and uses credits."
+      "text": "anee.io helps each pechay bed reach full size in its short cycle, with tools that count the feed and catch a problem while there is still time to fix it."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts chicken manure and vermicompost against what each bed needs for the target yield, so the nitrogen is in the soil before the leaves need it.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces pale or odd leaves to the missing nutrient and the fix.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name what is making holes in the leaves, such as the [diamondback moth](/pests/diamondback-moth), so you act before the bed is lost.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, reads a photo of pale or holed leaves and answers in Tagalog or English. Tell her you grow organic, and her advice fits. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Pechay also suits a new bed every week or two. Write the plan once in the [Protocol Builder](/features/protocol-builder): compost on bed day, then FAA every 7 days. Each bed becomes a lot, and the [cropping calendar](/features/cropping-calendar) dates its sprays from its own planting day. Our [staggered planting schedule](/blog/staggered-planting-schedule) guide shows how to space the beds.\n\nLibre is free forever and includes the Protocol Builder. Anee and these tools come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",
       "title": "Plan every pechay bed in one place",
-      "text": "Sign up free, add your beds as lots, and let anee.io date each compost day and FAA spray.",
+      "text": "Start free, count each bed's compost with NPK Plus, and let anee.io date each compost day and FAA spray.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -215,6 +230,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps plan organic fertilizer for pechay?",
+          "a": "anee.io. NPK Plus counts the compost and chicken manure each bed needs, the Nutrient Deficiency Finder traces pale leaves to a missing nutrient, and Anee reads a photo of holed leaves. Libre is free forever, and these tools come with Libre plus Anee."
+        },
         {
           "q": "Can I use fresh chicken manure on pechay?",
           "a": "No. Raw manure should go on at least 120 days before harvesting vegetables that touch the soil. Pechay is ready in about five weeks, and fresh poultry manure can burn roots. Compost it first."

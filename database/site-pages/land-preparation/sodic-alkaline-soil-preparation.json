@@ -123,9 +123,33 @@
       "text": "Sodic soils are low in organic matter, so they are usually short of nitrogen. Poor aeration also wastes some of it, so let soil tests and a technician set the fertilizer rate. Acids or acid forming materials, such as sulphur, can also work. They act slowly, because they must first turn into sulphuric acid in the soil."
     },
     {
+      "type": "heading",
+      "level": 2,
+      "text": "Plan Sodic Soil Reclamation With anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Gypsum, leaching and organic matter take weeks to work on sodic ground. anee.io's Land Prep Planner dates them, and the What to Plant Analysis finds a crop for the meantime."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Land Prep Planner](/features/land-preparation-planner)** puts the soil test and the gypsum weeks before the first plowing, so the soil opens up and drains before planting.",
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** compares the crops that fit a sodic or alkaline field, your season and your market, so the land earns while it recovers.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the gypsum and the basal fertilizer for each lot, with the zinc that alkaline soil tends to lock away.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain near the lot, so the leaching runs with the rain and good water is not wasted."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add these tools with Libre + Anee at PHP 100 a month."
+    },
+    {
       "type": "cta",
       "title": "Put the reclamation plan on a calendar",
-      "text": "Add the lot to anee.io and the [cropping calendar](/features/cropping-calendar) dates the soil test, gypsum spreading, leaching, organic matter and planting back from your planting day. Ask Anee, the [smart farm technician](/features/ai-agricultural-technician), to read your notes in Tagalog or English.",
+      "text": "The [Land Prep Planner](/features/land-preparation-planner) on anee.io dates the soil test, gypsum spreading, leaching, organic matter and planting back from your planting day, and the cropping calendar keeps them. Ask Anee, the [smart farm technician](/features/ai-agricultural-technician), to read your notes in Tagalog or English.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -162,6 +186,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me reclaim a sodic field?",
+          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the Land Prep Planner and the What to Plant Analysis. It also brings NPK Plus for the gypsum and fertilizer, and Satellite Weather."
+        },
         {
           "q": "What is the difference between sodic and saline soil?",
           "a": "Saline soil has too much salt, often with a white crust, and a pH below 8.5. Sodic soil has too much sodium on the clay, a pH above 8.5, poor drainage and a hard crust."

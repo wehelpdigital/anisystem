@@ -314,12 +314,14 @@ def build(v, allv, stats):
         T(('It takes about %d days from sowing to harvest%s. ') % (mat, (', and about %d days if you seed it directly' % int(d['maturity'])) if d else '')
           + ('Varieties of 100 to 120 days count as short duration and 120 to 140 days as medium, so this one counts as %s. ' % grp)
           + 'Then harvest when 85 to 90 percent of the grains turn golden yellow. '
-            'Because the day count drives every task, anee.io counts it for you from each lot\'s own planting day, with the '
+            'The [When to Plant Analysis](/features/when-to-plant-analysis) in anee.io picks planting weeks that keep flowering and harvest clear of the worst weather. '
+            'anee.io then dates every task from each lot\'s own planting day, with the '
             '[growth stages and weather](/features/growth-stages-and-weather) beside it.')
     else:
         H('How many days does it take, and how much does it yield?')
         T('This variety\'s days to harvest and trial yields are not published yet. '
           'So ask the seed seller or your municipal agriculturist for the figures from the trials in your region before you plan the season. '
+          'The [Variety Ranking Analysis](/features/variety-research) in anee.io ranks the newest rice varieties for your lot by yield and pest tolerance. '
           'Once you know the day count, anee.io dates every task from each lot\'s own planting day, with the '
           '[growth stages and weather](/features/growth-stages-and-weather) beside it. '
           'Meanwhile, our guide to [raising rice yield per hectare](/blog/increase-rice-yield-per-hectare) covers the habits that matter with any variety.')
@@ -421,7 +423,8 @@ def build(v, allv, stats):
 
     # ---- the way into the app
     blocks.append({'type': 'cta', 'title': 'Plan your next season of %s' % n,
-                   'text': 'Set the planting day of each lot and anee.io dates every task to harvest, with the weather beside it. Free on the Libre plan.',
+                   'text': 'Rank the varieties for your lot, plant in the best weeks, count your fertilizer and name any pest you see. '
+                           'Libre is free forever, and these tools come with Libre + Anee.',
                    'label': 'Start free', 'url': '/signup'})
 
     # ---- similar varieties

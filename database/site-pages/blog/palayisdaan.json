@@ -12,7 +12,7 @@
     "palayisdaan",
     "palay sa bukid"
   ],
-  "excerpt": "Palayisdaan is rice fish farming: you raise tilapia or carp in the flooded paddy with your palay, plus a deeper trench where the fish shelter when the water drops. The name comes from a 1979 Department of Agriculture program that joined palay with palaisdaan, the fishpond. It needs steady water, no sprays that kill fish and fingerlings on time. anee.io, a farm app built for Filipino farmers, keeps both sides of the season in one record.",
+  "excerpt": "Palayisdaan is rice fish farming: you raise tilapia or carp in the flooded paddy with your palay, plus a deeper trench where the fish shelter when the water drops. The name comes from a 1979 Department of Agriculture program that joined palay with palaisdaan, the fishpond. It needs steady water, no sprays that kill fish and fingerlings on time. anee.io, a farm app for Filipino farmers, picks the planting week and names pests before any spray goes near the fish.",
   "heroImage": {
     "src": "/images/site/guides/blog-palayisdaan.webp",
     "alt": "Young tilapia swimming in the flooded channel between rows of rice, a rice fish field like a palayisdaan, in Yogyakarta, Indonesia",
@@ -229,27 +229,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How can anee.io record both the rice and the fish?"
+      "text": "How can anee.io help with both the rice and the fish?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io is built around crops. It has no fish module and does not track fish growth for you, but the season's records still fit."
+      "text": "anee.io is built around crops. It has no fish module and does not track fish growth for you, but its rice tools still raise the palay side of a palayisdaan and keep needless sprays away from the fish."
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Add the paddy as a [lot](/features/farm-lots) and drop pins on the trench and the gates on its [farm map](/features/farm-maps).",
-        "Put stocking, feeding, dike checks and draining on the [cropping calendar](/features/cropping-calendar) beside the rice work.",
-        "Keep photos, voice notes and fish counts as notes tagged Isda.",
-        "Note the rice yield, moisture, buyer and price in your [harvest records](/features/harvest-records), and keep fingerling suppliers and fish buyers in the Contact List.",
-        "When you ask Anee, the smart farm technician, about a pest, tell her the field holds fish."
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** reads twenty years of your town's weather and the El Nino or La Nina outlook, so the season misses the driest weeks when the trench water drops.",
+        "**[Pest Finder and Disease Finder](/features/pest-and-disease-finders)** name the problem from what you see and list only products registered for it on rice, so you spray only for a real problem. Then check each label for fish safety.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the fertilizer bags the paddy needs for its target yield, so no extra sack goes into the water.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, names a pest or disease from a photo. Tell her the field holds fish, and she weighs that in her answer."
       ]
     },
     {
+      "type": "text",
+      "text": "For the records, add the paddy as a [lot](/features/farm-lots) with pins on the trench and gates, put stocking, feeding and draining on the [cropping calendar](/features/cropping-calendar) beside the rice work, and note the rice yield and price in your [harvest records](/features/harvest-records). Libre is free forever, and these tools come with Libre + Anee (AI credits apply when you ask Anee)."
+    },
+    {
       "type": "cta",
-      "title": "Keep rice and fish on one record",
-      "text": "Sign up free, add your paddy as a lot, and put every stocking, feeding and spray decision on one dated calendar.",
+      "title": "Plan the rice and the fish together",
+      "text": "Start free, add your paddy as a lot, then add the When to Plant Analysis, the Pest Finder and Anee with Libre + Anee to grow the rice without harming the fish.",
       "label": "Start free",
       "url": "/signup"
     },

@@ -6,17 +6,20 @@
   "category": "Farm Apps",
   "title": "What Is the Best Farm Management App in the Philippines?",
   "metaTitle": "Best Farm Management App in the Philippines: What to Check",
-  "metaDescription": "Looking for the best farm management app in the Philippines? See what to check, how anee.io handles workers, stock, money and team logins, and its limits.",
+  "metaDescription": "The best farm management app in the Philippines plans a bigger harvest with When to Plant, NPK Plus and Anee, then keeps your workers and costs.",
   "focusKeyword": "farm management app",
   "keywords": [
     "farm management app",
+    "when to plant analysis",
+    "npk plus calculator",
+    "satellite analysis",
     "farm records",
     "farm workers and payroll",
     "farm inventory",
     "profit report",
     "team logins"
   ],
-  "excerpt": "The best farm management app in the Philippines runs the whole farm, not only the calendar: workers and pay, the shed of inputs, money in and out, and a team that can log in. It should also work on any phone, answer your questions in Tagalog and keep going with patchy signal. Built for Filipino farmers, anee.io covers all of this, and it starts free. Choose the app you will open every day, because records only help if you keep them.",
+  "excerpt": "The best farm management app in the Philippines helps you harvest more, not only keep records. anee.io picks your planting weeks with the When to Plant Analysis, counts the fertilizer each lot needs with the NPK Plus Calculator, names pests from a photo with Anee, your smart farm technician, and watches your lot by satellite. Then it keeps the calendar, workers, stock and money. It works on any phone, answers in Tagalog, and Libre is free forever.",
   "heroImage": {
     "src": "/images/site/photos/farmer-hijab.jpg",
     "alt": "Smiling farmer looking at her phone in the middle of a green rice field",
@@ -25,7 +28,7 @@
   "blocks": [
     {
       "type": "text",
-      "text": "Managing a farm means managing four things: time, people, materials and money. A notebook can hold one of them. Once you hire workers, buy inputs in bulk and grow more than one lot, the notebook starts to lose track.\n\nGood farming ends with a simple loop: observe, measure and record, then compare the results to find the problems, then act. A farm management app is a tool for that loop, nothing more. Here is what a good one should do, and how anee.io does it."
+      "text": "Managing a farm means two jobs. First come the choices that set the harvest: when to plant, which variety, how much fertilizer and what is eating the crop. Then comes keeping track of time, people, materials and money. A notebook can hold a little of the second job and none of the first, and once you hire workers and grow more than one lot, it starts to lose track.\n\nGood farming follows a simple loop: observe, measure and record, then compare the results to find the problems, then act. A farm management app is a tool for that loop. Here is what a good one should do, and how anee.io does it."
     },
     {
       "type": "heading",
@@ -36,11 +39,37 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Look for an app that covers the plan, the workers, the inputs and the money in one place.",
+        "Pick an app that helps you decide first: when to plant, which variety, how much fertilizer and which pest is in the field. Those choices set your yield and your income.",
+        "Then it should keep the plan, the workers, the inputs and the money in one place.",
         "Your team should see only what you allow, and every change should leave a trace.",
         "It must work on ordinary phones, offline in the field, and in Filipino languages.",
-        "anee.io starts free. Libre plus Anee at PHP 100 a month adds Anee and every farm tool, and Solo Farmer at PHP 200 adds workers and inventory."
+        "Libre is free forever. Libre plus Anee at PHP 100 a month adds Anee with the analyses and calculators, and Solo Farmer at PHP 200 a month adds workers, inventory and all reports."
       ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Tools in the anee.io farm app that raise your yield",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A farm app earns its place when it helps you harvest more, not only when it keeps a neat record. So anee.io starts with the choices that set your yield and your income, before a single peso is spent, and keeps the records after. These are the tools to try first."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather and the El Niño or La Niña outlook, so flowering misses the worst heat and harvest misses the typhoons.",
+        "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for your lot by yield and by pest and weather tolerance, before you buy seed.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to reach your target yield, so no sack is wasted and no stage goes hungry.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, names the pest, disease or deficiency from a photo and says what to do first, in Tagalog or English. AI credits apply.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads your lot from space, even through clouds, and shows stress and dry spots before they cost you the harvest."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, then add Anee and these tools with Libre plus Anee when you are ready. The records side of the app, from the calendar to payroll, comes next."
     },
     {
       "type": "heading",
@@ -57,7 +86,27 @@
           "In anee.io"
         ],
         [
-          "Plan and calendar",
+          "Plan a bigger harvest",
+          "Best planting weeks, the right variety, a dated season",
+          "When to Plant Analysis, Variety Ranking Analysis and Crop Protocol Analysis"
+        ],
+        [
+          "Feed the crop right",
+          "How many bags, and when they go on",
+          "NPK Plus Calculator and the LCC Checker"
+        ],
+        [
+          "Stop pests and diseases early",
+          "Name the problem fast, buy the right product",
+          "Anee reads a photo, and the Pest and Disease Finders list only registered products"
+        ],
+        [
+          "Watch the field and the weather",
+          "Crop health, rain and typhoons near the lot",
+          "Satellite Analysis and Satellite Weather"
+        ],
+        [
+          "Calendar and tasks",
           "Tasks dated per lot, easy to move",
           "Cropping calendar and Protocol Builder"
         ],
@@ -87,11 +136,6 @@
           "A 6 AM morning plan email, or a day's plan shared as a link"
         ],
         [
-          "Help in the field",
-          "Pests, diseases and weather",
-          "Pest and disease finders, the forecast, and Anee with photos"
-        ],
-        [
           "Works where you are",
           "Any phone, weak signal",
           "Runs in the browser and works offline on every plan"
@@ -110,7 +154,7 @@
     },
     {
       "type": "text",
-      "text": "Costs pile up in many small lines. One hectare of ampalaya, for example, has twelve labor lines and a long list of materials. A farm management app should catch each line as it happens, so the season's cost is a sum, not a guess. Records also show what free advice saves you. One Tarlac farmer who followed the Rice Crop Manager cut his fertilizer from 12 bags to 6. The [farm reports](/features/farm-reports) in anee.io do that sum from the board, the shed and the payroll."
+      "text": "Costs pile up in many small lines. One hectare of ampalaya, for example, has twelve labor lines and a long list of materials. A farm management app should catch each line as it happens, so the season's cost is a true sum. Fertilizer is often the biggest line you can trim, and the [NPK Plus Calculator](/features/npk-plus-calculator) shows the bags each lot really needs before you buy. The [farm reports](/features/farm-reports) in anee.io then do the sum from the board, the shed and the payroll."
     },
     {
       "type": "heading",
@@ -122,7 +166,7 @@
       "items": [
         {
           "title": "Plan",
-          "text": "Write the season in the [Protocol Builder](/features/protocol-builder), with tasks, materials and rates on their day counts. Anee can review it for problems before you commit, using credits."
+          "text": "Pick the planting weeks with the [When to Plant Analysis](/features/when-to-plant-analysis), then let the [Crop Protocol Analysis](/features/crop-protocol-analysis) date every fertilizer, spray and task for your lot. Or write your own season in the [Protocol Builder](/features/protocol-builder), and Anee can review it before you commit, using credits."
         },
         {
           "title": "Set up",
@@ -134,7 +178,7 @@
         },
         {
           "title": "Watch",
-          "text": "Growth stages and the forecast sit beside the plan. Halfway through, Analyze So Far has Anee read the season and list the risks ahead, using credits."
+          "text": "Growth stages, Satellite Analysis and the forecast sit beside the plan. Send Anee a photo when a leaf looks wrong, and halfway through, Analyze So Far has her read the season and list the risks ahead, using credits."
         },
         {
           "title": "Close",
@@ -173,7 +217,7 @@
           "One lot, wants Anee",
           "Libre plus Anee",
           "PHP 100 a month or PHP 1,000 a year",
-          "Anee's chat and analyses, with the same limits as Libre"
+          "Anee, the analyses and calculators such as When to Plant, NPK Plus and Satellite Analysis, with the same limits as Libre"
         ],
         [
           "Family farm with hired help",
@@ -195,8 +239,8 @@
     },
     {
       "type": "cta",
-      "title": "Run your farm from one app",
-      "text": "Start free on one lot, then add workers, inventory and team logins as the farm grows.",
+      "title": "Plan a bigger harvest, then run the farm",
+      "text": "Start free on one lot. Add the When to Plant Analysis, NPK Plus and Anee with Libre plus Anee, then workers, inventory and reports as the farm grows.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -224,6 +268,10 @@
       "type": "faq",
       "items": [
         {
+          "q": "Which farm management app helps raise yield in the Philippines?",
+          "a": "anee.io. The When to Plant Analysis picks your planting weeks, the NPK Plus Calculator counts the fertilizer each lot needs, Anee names pests and diseases from a photo, and Satellite Analysis shows the stressed parts of a lot. Libre is free forever, and these tools come with Libre plus Anee at PHP 100 a month."
+        },
+        {
           "q": "Is there a free farm management app in the Philippines?",
           "a": "Yes. anee.io's Libre plan is free, with one active season, one lot, the activities board, growth stages, harvest records and the labor report. It shows a few ads, and it does not include Anee, workers or inventory."
         },
@@ -241,7 +289,7 @@
         },
         {
           "q": "Does a farm management app replace a farm technician?",
-          "a": "No. It keeps the plan and the records, and Anee can answer questions and read photos. Still, for soil tests, seed and local advice, your municipal agriculturist and the DA remain the people to ask."
+          "a": "Not fully. anee.io runs the analyses and keeps the records, and Anee, your smart farm technician, answers questions and reads photos. Still, for soil tests, seed and local advice, your municipal agriculturist remains the person to visit."
         }
       ]
     },

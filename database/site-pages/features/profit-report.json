@@ -6,7 +6,7 @@
   "category": "Money",
   "title": "Farm Profit Report: What Your Harvest Earned Against What It Cost",
   "metaTitle": "Profit Report for Farms: Harvest Sales Against Season Costs",
-  "metaDescription": "A profit report that sets your harvest sales against every peso the season cost, lot by lot, with margin and cost per cavan. Start free on anee.io.",
+  "metaDescription": "A profit report that sets harvest sales against every peso spent, lot by lot, plus the anee.io analyses that raise it: What to Plant, NPK Plus and more.",
   "focusKeyword": "profit report",
   "keywords": [
     "profit report",
@@ -17,7 +17,7 @@
     "cavan rice",
     "palay price today"
   ],
-  "excerpt": "The anee.io profit report sets what your harvest earned against everything the season spent. Sales come from the yields and prices you record after harvest. Costs come from the same records as your expenses. What is left is your real profit, for the whole season and for each lot.",
+  "excerpt": "The anee.io profit report sets what your harvest earned against everything the season spent. Sales come from the yields and prices you record after harvest. Costs come from the same records as your expenses. What is left is your real profit, for the whole season and for each lot. To raise it, the What to Plant Analysis, the Variety Ranking Analysis and NPK Plus work on the yield and the costs before you plant.",
   "heroImage": {
     "src": "/images/site/app/how/profit.webp",
     "alt": "The anee.io profit report on a phone, with net profit, margin, money in, money out and a profit card for each lot",
@@ -100,13 +100,37 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Raise Next Season's Profit With Anee's Analyses",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Profit grows two ways: more cavans, and more pesos for each one. anee.io's analysis tools work on both before the season starts."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** compares the crops that fit your land, season and market, so you plant the one that pays.",
+        "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for your lot by yield and by pest and weather tolerance, before you buy seed.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the bags each lot needs for its target yield, so fertilizer money buys harvest and not leftovers.",
+        "**Market Price Forecast** reads the [palay price](/blog/palay-price-philippines) history where you farm and shows the best months to sell. The Benta o Bilad Calculator then says, in pesos, whether to sell wet now or dry first."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and the Benta o Bilad Calculator is free on every plan. The analyses come with Libre + Anee at PHP 100 a month."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How the profit report helps your crops and your farm"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "**Know if the season paid.** Harvest sales against every cost give the real profit, not a guess.",
+        "**Know if the season paid.** Harvest sales against every cost give the real profit, lot by lot.",
         "**Price your harvest well.** Seeing your cost per kilo helps you know the lowest price you can take.",
         "**Find what eats the profit.** The costs laid out show where to save next season.",
         "**Track it season after season.** Compare profits to see if your changes are paying off."
@@ -115,7 +139,7 @@
     {
       "type": "cta",
       "title": "Know what your harvest really earned",
-      "text": "Sign up free and keep your season on the board. Then open the profit report on the Solo Farmer or Farm Owner plan.",
+      "text": "Sign up free and pick the crop and variety that pay with Anee's analyses. Then open the profit report on the Solo Farmer or Farm Owner plan.",
       "label": "Create a free account",
       "url": "/signup"
     },

@@ -17,7 +17,7 @@
     "surface irrigation",
     "water for irrigation"
   ],
-  "excerpt": "Irrigation systems bring water to your crop when the rain does not. It can be a gravity canal, a pump on a shallow tube well, a farm pond or drip lines under mulch. This guide explains each kind, what it costs, which crops it suits and how to time the water.",
+  "excerpt": "Irrigation systems bring water to your crop when the rain does not. It can be a gravity canal, a pump on a shallow tube well, a farm pond or drip lines under mulch. This guide explains each kind, what it costs, which crops it suits and how to time the water. anee.io helps you water at the right time: Satellite Analysis shows the dry spots in each lot, and Satellite Weather shows the rain coming before you pump.",
   "heroImage": {
     "src": "/images/site/guides/blog-irrigation-systems.webp",
     "alt": "An irrigation canal and farm road running between green rice fields, seen from the air",
@@ -159,16 +159,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Plan irrigation days in anee.io"
+      "text": "Plan irrigation days in anee.io",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "In anee.io, irrigation is a task on the Activities board, just like plowing or spraying. Put each watering, the AWD start and the final drain on your [cropping calendar](/features/cropping-calendar). Each lot then gets its own dates from its own day zero.\n\nThe [weather forecast](/features/farm-weather-forecast) for each lot shows the rain ahead, so you can skip a pumping the rain will do. On the paid plans, log pump fuel and repairs as expenses. The reports then show what water cost you each season. If a crop wilts and you cannot tell thirst from disease, send a photo to Anee, the smart farm technician."
+      "text": "Whatever irrigation system you use, anee.io helps you give water where and when the crop needs it, so no stage suffers drought and no peso goes to a pumping the rain would do."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the lot from two kinds of satellites, even through clouds, and shows crop stress and dry spots, so you see where the water does not reach.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain radar, clouds and typhoons near the lot, so you skip a pumping before rain and drain before a storm.",
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, every watering with every fertilizer and spray, dated from day zero.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the planting weeks from twenty years of your town's weather and the El Niño or La Niña outlook, so the crop's thirstiest weeks do not fall in a dry spell."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "On the records side, irrigation is a task on the Activities board, just like plowing or spraying. Put each watering, the AWD start and the final drain on your [cropping calendar](/features/cropping-calendar), and each lot gets its own dates from its own day zero. On the paid plans, log pump fuel and repairs as expenses, and the reports show what water cost you each season. If a crop wilts and you cannot tell thirst from disease, send a photo to Anee, the smart farm technician.\n\nLibre is free forever. Anee and these tools come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",
       "title": "Put every watering on the calendar",
-      "text": "Sign up free, add your lots and let anee.io date each irrigation from your own planting day.",
+      "text": "Start free, see the dry spots with Satellite Analysis, skip a pumping when Satellite Weather shows rain, and date each irrigation from your own planting day.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -180,6 +195,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps time irrigation on a Philippine farm?",
+          "a": "anee.io. Satellite Analysis shows crop stress and dry spots in each lot, Satellite Weather shows rain and typhoons coming, and the Crop Protocol Analysis dates every watering for your crop and lot. Libre is free forever, and these tools come with Libre plus Anee."
+        },
         {
           "q": "What are the main kinds of irrigation systems?",
           "a": "Surface irrigation (basin, flood and furrow), sprinkler irrigation and drip irrigation. Surface irrigation is the most common in the Philippines, while drip saves the most water."

@@ -235,11 +235,12 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How can anee.io add up my NPK?"
+      "text": "How can anee.io add up my NPK?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "The [NPK Plus calculator](/features/npk-plus-calculator) in anee.io does this math for you. Tap the fertilizers you plan to use, and it adds up every nutrient per hectare and in all. Then it tells you if each one is short, right or too much for rice.\n\nOnce the mix looks right, put each dose on its day in the [Protocol Builder](/features/protocol-builder). Anee, the smart farm technician inside anee.io, can also read the plan against your place and season, using credits."
+      "text": "The [NPK Plus calculator](/features/npk-plus-calculator) in anee.io does this math for you. Tap the fertilizers you plan to use, and it adds up every nutrient per hectare and in all. Then it tells you if each one is short, right or too much for rice.\n\nOnce the mix looks right, put each dose on its day in the [Protocol Builder](/features/protocol-builder). Anee, the smart farm technician inside anee.io, can also read the plan against your place and season, using credits.\n\nDuring the season, the [LCC Checker](/features/lcc-checker) tells you from the leaf color chart if the next nitrogen split is needed, so the ratio fits the crop you actually have. Libre is free forever and includes the LCC Checker. NPK Plus and Anee come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",

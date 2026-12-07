@@ -91,6 +91,29 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "When a Tip Calls for Action",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A tip names the job. anee.io's analysis tools help you do it right, so the advice turns into yield and not wasted inputs."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[LCC Checker](/features/lcc-checker)**: when the tip says the nitrogen split goes on at tillering, the leaf color chart tells you if palay really needs it now. With Anee, it reads a photo of the leaves.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the bags each lot needs for its target yield, so the dose behind the tip is the right amount.",
+        "**[Pest Finder and Disease Finder](/features/pest-and-disease-finders)**: when the tip warns of a pest at this stage, they name what you found and list only the products registered for it on your crop."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The tip and the LCC Checker are on the free Libre plan. NPK Plus, the finders and Anee's photo reading come with Libre + Anee at PHP 100 a month."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How the tip of the day helps your crops and your farm"
     },
     {

@@ -77,7 +77,7 @@
     },
     {
       "type": "text",
-      "text": "A registered tree variety is described from its mother tree, not from trial plots. The mother tree of R2T3 QP Recto was about 4 to 5 meters tall when it was registered. A grafted or marcotted tree bears years sooner than one grown from seed, and its yield climbs as the tree grows.\n\nanee.io keeps the records of each block of trees, from fertilizer to harvest, with [the growth stages and weather](/features/growth-stages-and-weather) beside them."
+      "text": "A registered tree variety is described from its mother tree, not from trial plots. The mother tree of R2T3 QP Recto was about 4 to 5 meters tall when it was registered. A grafted or marcotted tree bears years sooner than one grown from seed, and its yield climbs as the tree grows.\n\nThe [NPK Plus Calculator](/features/npk-plus-calculator) in anee.io counts the bags each block of trees needs, so no sack goes to waste. anee.io keeps each block's records too, with [the growth stages and weather](/features/growth-stages-and-weather) beside them."
     },
     {
       "type": "heading",
@@ -113,13 +113,13 @@
         "Buy grafted or budded plants from an accredited nursery, with the variety name on the tag.",
         "Ask your municipal agriculturist or nearby farmers how it did in your area last season.",
         "Plant a few trees first if the variety is new to your area, before you fill the whole farm.",
-        "Write down the planting day, inputs and harvest, so you can compare varieties on your own ground. anee.io keeps these records for you."
+        "The [Variety Ranking Analysis](/features/variety-research) in anee.io ranks your crop's newest varieties for your lot by yield and pest tolerance. Keep the planting day, inputs and harvest in anee.io too, so you can compare varieties on your own ground."
       ]
     },
     {
       "type": "cta",
       "title": "Plan your next cashew season",
-      "text": "Set the planting day of each lot and anee.io dates every task to harvest, with the weather beside it. Free on the Libre plan.",
+      "text": "Rank the varieties for your lot, plant in the best weeks, count your fertilizer and name any pest you see. Libre is free forever, and these tools come with Libre + Anee.",
       "label": "Start free",
       "url": "/signup"
     },

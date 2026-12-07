@@ -148,16 +148,32 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Track your erosion work in anee.io"
+      "text": "Keep your topsoil with anee.io",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Erosion control is slow work done in many small jobs, so it helps to keep it on a calendar. In anee.io, you can draw and measure each lot over satellite imagery with [Farm Maps](/features/farm-maps). Then add hedgerow pruning, cover crops and canal cleaning to your [cropping calendar](/features/cropping-calendar), each task dated from the lot's day zero.\n\nThe weather forecast for each lot warns you when heavy rain is coming, so you can clear the canals first. After a storm, save photos of rills and gullies in the lot's notes to compare season by season. You can also send Anee, the smart farm technician, a photo of a slope that keeps washing out. She answers in Tagalog or English."
+      "text": "Soil erosion does its worst in a few heavy rains, so the tools in anee.io, a farm app built for Filipino farmers, help you see the rain coming and keep the yield the topsoil feeds."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Satellite Weather](/features/satellite-weather)** shows rain radar, clouds and typhoons near the lot, so you clear the canals and cover bare ground before a downpour.",
+        "**[Land Prep Planner](/features/land-preparation-planner)** plans plowing, harrowing and leveling for your soil and the weather, so you can time tillage away from the heaviest rains.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the lot from two kinds of satellites, even through clouds, and shows stressed and dry spots, so you can check whether washed out patches are spreading.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the fertilizer each lot needs for its target yield, so you replace what washed away without wasting a sack.",
+        "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, reads a photo of a slope that keeps washing out and answers in Tagalog or English."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Then draw and measure each lot over satellite imagery with [Farm Maps](/features/farm-maps), and add hedgerow pruning, cover crops and canal cleaning to your [cropping calendar](/features/cropping-calendar). After a storm, save photos of rills and gullies in the lot's notes to compare season by season. Libre is free forever, and these tools come with Libre + Anee at PHP 100 a month."
     },
     {
       "type": "cta",
       "title": "Plan your soil care season by season",
-      "text": "Sign up free, map your sloping lots and put hedgerow pruning, mulching and canal cleaning on one calendar.",
+      "text": "Start free, then add Satellite Weather and the Land Prep Planner with Libre + Anee to plan soil care before the heavy rains come.",
       "label": "Start free",
       "url": "/signup"
     },

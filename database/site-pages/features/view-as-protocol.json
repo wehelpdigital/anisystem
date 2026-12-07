@@ -6,7 +6,7 @@
   "category": "Planning",
   "title": "View as Protocol: Turn Your Best Lot Into Next Season's Recipe",
   "metaTitle": "View as Protocol: Your Best Lot as Next Season's Recipe",
-  "metaDescription": "View as Protocol writes one lot's finished season as a step by step recipe: what you did, with what and on which DAS, DAT or DAP day. Start free on anee.io.",
+  "metaDescription": "View as Protocol writes one lot's finished season as a recipe by DAS, DAT or DAP day. Check it against a Crop Protocol Analysis and NPK Plus on anee.io.",
   "focusKeyword": "view as protocol",
   "keywords": [
     "view as protocol",
@@ -17,7 +17,7 @@
     "pagtatanim ng palay",
     "ani"
   ],
-  "excerpt": "View as Protocol turns one lot's finished season into a step by step recipe. It lists the work you really did, in order by the lot's own day count, with the materials and the crew. At the bottom sits what the recipe produced, so you can tell a protocol worth keeping from one to fix.",
+  "excerpt": "View as Protocol turns one lot's finished season into a step by step recipe. It lists the work you really did, in order by the lot's own day count, with the materials and the crew. At the bottom sits what the recipe produced, so you can tell a protocol worth keeping from one to fix. Hold it up against a Crop Protocol Analysis and NPK Plus, and you see which step to change for a bigger harvest.",
   "heroImage": {
     "src": "/images/site/app/how/asProtocol.webp",
     "alt": "View as Protocol in anee.io on a phone, listing one lot's finished farm tasks in order by day count with their materials",
@@ -93,6 +93,29 @@
     {
       "type": "text",
       "text": "View as Protocol comes with the Solo Farmer and Farm Owner plans, along with the other reports beyond the labor report. See the whole family on the [farm reports](/features/farm-reports) page."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Check Your Recipe Against Anee's Analyses",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "Your own recipe shows what you did. anee.io's analysis tools show what the crop needed, so the gap between the two becomes next season's extra cavans."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the season Anee would run on the same lot, every fertilizer, spray and task dated. Set it beside your recipe and the late or missing step stands out.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** adds up the nutrients your recipe gave against what the crop needs for its target yield, so you see what ran short and what was wasted.",
+        "**[Coverage Planner](/features/residual-effect-calendar)** shows how many days each spray and fertilizer kept working, so a stage left unprotected shows up before it costs you again."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month."
     },
     {
       "type": "heading",

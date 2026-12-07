@@ -12,7 +12,7 @@
     "farm sensors",
     "crop production tools"
   ],
-  "excerpt": "Some farm apps connect to farm sensors such as weather stations, soil moisture probes and water level meters, mostly on big farms. In the Philippines, public projects like AutoMonPH and SARAI send their own text advisories instead. For a small rice farm, a plastic AWD tube and a good forecast do much of the same job. Built for Filipino farmers, the anee.io app does not connect to sensors or machines. It works from forecast weather, satellite pictures and your own field notes.",
+  "excerpt": "Some farm apps connect to farm sensors such as weather stations, soil moisture probes and water level meters, mostly on big farms. In the Philippines, public projects like AutoMonPH and SARAI send text advisories instead. For a small rice farm, a plastic AWD tube and a good forecast do much of the job. anee.io does not connect to sensors. Its Satellite Analysis reads crop stress and dry spots from space, and Satellite Weather tracks rain and typhoons near the lot.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-sensors-philippines.webp",
     "alt": "Weather station with farm sensors beside rice paddies in Los Banos, Laguna",
@@ -36,7 +36,7 @@
         "**The cheapest water sensor is a simple tube.** A field water tube shows when a paddy needs water under alternate wetting and drying (AWD).",
         "**Philippine projects exist:** the AutoMonPH water level sensor, and the SARAI weather stations and soil moisture system.",
         "**Sensors need batteries, signal and someone who acts on them.** They pay best when a group shares them.",
-        "**anee.io does not connect to sensors or machines.** It uses forecasts, satellite pictures and your notes."
+        "**anee.io does not connect to sensors or machines.** Satellite Analysis, Satellite Weather and the When to Plant Analysis read the lot, the sky and twenty years of your town's weather instead."
       ]
     },
     {
@@ -185,16 +185,17 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How does anee.io work without sensors?"
+      "text": "How does anee.io work without sensors?",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io does not connect to sensors, weather stations, tractors or drones. Instead, it works from data any farmer can get, plus what you see in the field.\n\nFirst, the [farm weather forecast](/features/farm-weather-forecast) shows rain and heat for each lot's location beside your plan, with a reminder when rain falls on a spray day. Next, [Satellite Weather](/features/satellite-weather) plays back clouds and rain radar and tracks every typhoon near your farm.\n\nFor crop health, [Satellite Analysis](/features/satellite-analysis) reads Sentinel 2 pictures and Sentinel 1 radar of a field you draw. Anee, the smart farm technician inside anee.io, then names the weak spots to walk first. That uses credits. Our guide to [satellite images of your farm](/blog/satellite-crop-monitoring-philippines) explains what those pictures can and cannot show.\n\nYour own readings count too. Write your AWD tube depth or rain gauge reading as a note on the day, even offline. Over a season, those notes become the record a sensor would have kept."
+      "text": "anee.io does not connect to sensors, weather stations, tractors or drones. Instead, it works from data any farmer can get, plus what you see in the field.\n\nFirst, the [farm weather forecast](/features/farm-weather-forecast) shows rain and heat for each lot's location beside your plan, with a reminder when rain falls on a spray day. Next, [Satellite Weather](/features/satellite-weather) plays back clouds and rain radar and tracks every typhoon near your farm.\n\nFor crop health, [Satellite Analysis](/features/satellite-analysis) reads Sentinel 2 pictures and Sentinel 1 radar of a field you draw. Anee, the smart farm technician inside anee.io, then names the weak spots to walk first. That uses credits. Our guide to [satellite images of your farm](/blog/satellite-crop-monitoring-philippines) explains what those pictures can and cannot show.\n\nFor the season plan, the [When to Plant Analysis](/features/when-to-plant-analysis) reads twenty years of your town's weather with the El Niño or La Niña outlook, a record no new weather station could give you. The Heat Map Forecast then shows the best days and hours to spray and fertilize, so rain does not wash the inputs away.\n\nYour own readings count too. Write your AWD tube depth or rain gauge reading as a note on the day, even offline. Over a season, those notes become the record a sensor would have kept."
     },
     {
       "type": "cta",
       "title": "Plan around the weather, not a gadget",
-      "text": "Sign up free and see the forecast for each lot beside your cropping calendar.",
+      "text": "Start free, then read your lot with Satellite Analysis and plan the planting weeks with the When to Plant Analysis when you add Anee.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -208,7 +209,7 @@
       "items": [
         {
           "q": "Does anee.io connect to soil sensors or weather stations?",
-          "a": "No. anee.io does not connect to sensors or machines. It uses forecast weather, satellite pictures and the notes, photos and readings you record yourself."
+          "a": "No. anee.io does not connect to sensors or machines. Satellite Analysis reads crop stress and dry spots from two kinds of satellites, Satellite Weather tracks rain and typhoons near the lot, and the When to Plant Analysis reads twenty years of your town's weather. These come with Libre plus Anee, and Libre is free forever. Your own notes and readings fill in the rest."
         },
         {
           "q": "What is the cheapest sensor for a rice farm?",

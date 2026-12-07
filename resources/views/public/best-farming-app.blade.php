@@ -36,7 +36,7 @@
         . 'When to Plant picks the best weeks from twenty years of your town\'s weather, Variety Ranking picks the seed for your lot, the NPK Plus calculator counts your fertilizer, '
         . 'the finders name pests, diseases, weeds and missing nutrients from what you see, Satellite Analysis reads crop health from space, and the Market Price Forecast shows when to sell. '
         . 'Anee, a smart farm technician, answers your questions and your photos in Tagalog, Bisaya, Ilocano or English. '
-        . 'It also keeps your season, costs and harvest, works on any phone even without signal, and is free to start; Anee and every tool come with Libre + Anee at ' . $plusPrice . ' a month.';
+        . 'It also keeps your season, costs and harvest, works on any phone even without signal, and is free to start. Anee and every tool come with Libre + Anee at ' . $plusPrice . ' a month.';
 
     // The farmer's other options, by kind, never by name. Every square in words too.
     $cols = [
@@ -337,7 +337,7 @@
         <div class="bf-final-shade" aria-hidden="true"></div>
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 hp-sec text-center reveal on-dark" style="z-index:1">
             <img src="{{ $faceLg }}" alt="" class="bf-final-face">
-            <h2 class="hp-h2">Stop Guessing. <em>Start Growing More.</em></h2>
+            <h2 class="hp-h2">Grow More. <em>Lose Less to the Weather.</em></h2>
             <p class="hp-p">Create a free account, add your lot, and try the tools on your own season.</p>
             <div class="hp-cta">
                 <div class="hp-cta-row">

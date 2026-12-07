@@ -17,7 +17,7 @@
     "mais",
     "fertilizer application in corn"
   ],
-  "excerpt": "To increase corn yield, get three things right before you spend more on fertilizer: enough plants per hectare, nutrients matched to your soil test and a weed free first month. A good target for certified hybrid corn is 8 tons per hectare with at least 75,000 plants. Put all the phosphorus and potassium at planting and the second half of the nitrogen when plants are knee high. anee.io, a farm app built for Filipino farmers, dates each of these tasks for every lot and keeps the harvest records that show what worked.",
+  "excerpt": "To increase corn yield, get three things right before you spend more on fertilizer: enough plants per hectare, nutrients matched to your soil test and a weed free first month. A good target for certified hybrid corn is 8 tons per hectare with at least 75,000 plants. Put all the phosphorus and potassium at planting and the second half of the nitrogen when plants are knee high. In anee.io, the Seed Count and Distance Calculator sets the stand and NPK Plus checks the feeding for every lot.",
   "heroImage": {
     "src": "/images/site/guides/blog-increase-corn-yield-per-hectare.webp",
     "alt": "Corn plants with tassels, silks and young ears in a maize field in Bulacan, the stage that decides corn yield",
@@ -149,11 +149,27 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How anee.io helps you increase corn yield"
+      "text": "How anee.io helps you increase corn yield",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "Corn tasks run on days after planting, and anee.io counts them for you. The [cropping calendar](/features/cropping-calendar) dates the basal dose, the off barring, the hill up and the side dressing from each lot's own planting day. [Growth stages and weather](/features/growth-stages-and-weather) show each lot's stage beside the forecast, so you can side dress before rain and not during a downpour.\n\nThe [NPK Plus calculator](/features/npk-plus-calculator) adds up the nitrogen, phosphorus and potassium in your plan and tells you if each one is short, right or too much for corn. If worms show up, the Pest Finder names the likely pest and its active ingredients. Always follow the label and the FPA registration."
+      "text": "anee.io has a tool for each of the three things that decide a corn harvest: the stand, the feeding and the timing."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Seed Count and Distance Calculator](/how-to-plant)** works out the seed and the spacing for your target stand, so the field holds its 75,000 plants per hectare.",
+        "**[Variety Ranking Analysis](/features/variety-research)** ranks the hybrids that fit your place and season before you buy seed.",
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the weeks to plant from twenty years of your town's weather, so silking does not fall in a dry spell.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** adds up the nitrogen, phosphorus and potassium in your plan and tells you if each one is short, right or too much for corn.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the likely pest when worms show up, with its active ingredients. Always follow the label and the FPA registration."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Corn tasks run on days after planting, and anee.io counts them for you. The [cropping calendar](/features/cropping-calendar) dates the basal dose, the off barring, the hill up and the side dressing from each lot's own planting day. [Growth stages and weather](/features/growth-stages-and-weather) show each lot's stage beside the forecast, so you can side dress before rain and not during a downpour.\n\nLibre is free forever and keeps the calendar. The analyses and NPK Plus come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",
@@ -170,6 +186,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps increase corn yield in the Philippines?",
+          "a": "anee.io. The Seed Count and Distance Calculator sets the stand, the When to Plant Analysis picks the weeks to plant, and NPK Plus checks the fertilizer for corn. The analyses and NPK Plus come with Libre plus Anee at PHP 100 a month. Libre is free forever."
+        },
         {
           "q": "How many corn plants should I have per hectare?",
           "a": "Aim for at least 75,000 plants per hectare for hybrid corn. That means 18 to 20 cm between hills and 70 cm between furrows. Open pollinated corn needs at least 50,000 plants, at 25 cm by 75 cm."

@@ -158,6 +158,30 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Make Every Subsidized Bag Count with anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "A voucher covers part of the bags, and anee.io helps the whole plan pay off, so each bag, free or bought, turns into a bigger harvest."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to hit the target yield, so you know how many to buy on top of the subsidized ones, and no sack is wasted.",
+        "**The [LCC Checker](/features/lcc-checker)** says when palay needs nitrogen from the leaf color chart, so subsidized urea goes on at the right time. Firm stems also mean less lodging.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the missing nutrient, so you see if the free grade covers what the crop lacks.",
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo and your smart farm technician names the problem and what to do first, in Tagalog or English, after reading your lot. AI credits apply."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever and includes the LCC Checker. Anee and the other tools come with Libre plus Anee at PHP 100 a month."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How can anee.io help when I ask for assistance?"
     },
     {
@@ -167,7 +191,7 @@
     {
       "type": "cta",
       "title": "Keep your farm records ready",
-      "text": "Sign up free and keep your lots, season plan and fertilizer tasks in one place.",
+      "text": "Start free, count the bags each lot needs with NPK Plus, and keep your lots, season plan and fertilizer tasks in one place.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -179,6 +203,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps me use subsidized fertilizer well?",
+          "a": "anee.io. NPK Plus counts the bags each lot needs for its target yield, so you know what to add to the subsidized ones, and the LCC Checker says when palay needs nitrogen. Libre is free forever and includes the LCC Checker, and NPK Plus comes with Libre plus Anee."
+        },
         {
           "q": "Is there a fertilizer subsidy for palay this season?",
           "a": "It depends on the year and your town. The DA ran fertilizer discount vouchers for the 2022 wet season and the 2022 to 2023 dry season, and DA Central Visayas handed out vouchers in April 2025. Ask your MAO what runs now."

@@ -202,8 +202,8 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**[NPK Plus](/features/npk-plus-calculator)** shows how much fertilizer calculation the crop really needs before you buy a single bag.",
-        "**The [LCC Checker](/features/lcc-checker)** tells you when palay is hungry for nitrogen, so fertilizer calculation lands in the week it pays.",
+        "**[NPK Plus](/features/npk-plus-calculator)** does the fertilizer calculation for you and shows what the crop really needs before you buy a single bag.",
+        "**The [LCC Checker](/features/lcc-checker)**, free on Libre, tells you when palay is hungry for nitrogen, so each split lands in the week it pays.",
         "**A [Crop Protocol](/features/crop-protocol-analysis)** dates every fertilizer task for your lot, fertilizer calculation included, from the basal dose to the last topdress.",
         "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about fertilizer calculation in Tagalog or English, after reading your lot."
       ]
@@ -223,8 +223,8 @@
     },
     {
       "type": "cta",
-      "title": "Plan your fertilizer before you buy",
-      "text": "Build the season's fertilizer plan in the Protocol Builder, measure your lots, and track every bag. Start free.",
+      "title": "Let NPK Plus do the fertilizer math",
+      "text": "Start free with the LCC Checker, then tap the bags you plan to use and NPK Plus shows what is short, right or too much.",
       "label": "Create a free account",
       "url": "/signup"
     },

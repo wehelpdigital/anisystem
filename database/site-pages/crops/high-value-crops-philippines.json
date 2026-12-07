@@ -145,7 +145,32 @@
     },
     {
       "type": "text",
-      "text": "Still deciding? Our guide on [what crop to plant this season](/blog/what-crop-to-plant-this-season) walks through the six checks. In anee.io, the [What to Plant Analysis](/features/what-to-plant-analysis) asks about your field, water, budget and market. Then Anee ranks the crops that fit your land, each with a planting and harvest window."
+      "text": "Still deciding? Our guide on [what crop to plant this season](/blog/what-crop-to-plant-this-season) walks through the six checks."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Grow high value crops with less risk using anee.io",
+      "id": "tools"
+    },
+    {
+      "type": "text",
+      "text": "High value crops pay only when the crop fits the land and nothing eats the margin. anee.io, a farm app built for Filipino farmers, has a tool for each risk above."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** asks about your field, water, budget and market. Then Anee ranks the crops that fit your land, each with a planting and harvest window.",
+        "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for your lot by yield, pest and weather tolerance, before you buy seed.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for its target yield, so costly inputs are not wasted.",
+        "**[Pest Finder and Disease Finder](/features/pest-and-disease-finders)** name the problem from what you see and list only products registered for it on your crop.",
+        "**Market Price Forecast** shows the best months to sell from the price history where you farm, so a price swing hurts less."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Libre is free forever, and these tools come with Libre + Anee at PHP 100 a month."
     },
     {
       "type": "heading",

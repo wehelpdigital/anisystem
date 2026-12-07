@@ -87,7 +87,7 @@
     },
     {
       "type": "text",
-      "text": "This variety's days to harvest and trial yields are not published yet. So ask the seed seller or your municipal agriculturist for the figures from the trials in your region before you plan the season. Once you know the day count, anee.io dates every task from each lot's own planting day, with the [growth stages and weather](/features/growth-stages-and-weather) beside it. Meanwhile, our guide to [raising rice yield per hectare](/blog/increase-rice-yield-per-hectare) covers the habits that matter with any variety."
+      "text": "This variety's days to harvest and trial yields are not published yet. So ask the seed seller or your municipal agriculturist for the figures from the trials in your region before you plan the season. The [Variety Ranking Analysis](/features/variety-research) in anee.io ranks the newest rice varieties for your lot by yield and pest tolerance. Once you know the day count, anee.io dates every task from each lot's own planting day, with the [growth stages and weather](/features/growth-stages-and-weather) beside it. Meanwhile, our guide to [raising rice yield per hectare](/blog/increase-rice-yield-per-hectare) covers the habits that matter with any variety."
     },
     {
       "type": "heading",
@@ -211,7 +211,7 @@
     {
       "type": "cta",
       "title": "Plan your next season of NSIC Rc 722H",
-      "text": "Set the planting day of each lot and anee.io dates every task to harvest, with the weather beside it. Free on the Libre plan.",
+      "text": "Rank the varieties for your lot, plant in the best weeks, count your fertilizer and name any pest you see. Libre is free forever, and these tools come with Libre + Anee.",
       "label": "Start free",
       "url": "/signup"
     },

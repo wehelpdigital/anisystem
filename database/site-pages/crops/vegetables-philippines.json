@@ -261,11 +261,26 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Vegetable farming in the Philippines with anee.io"
+      "text": "Vegetable farming in the Philippines with anee.io",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io has [growth stages](/features/growth-stages-and-weather) for 85 Philippine crops, including tomato, pechay, ampalaya, talong, okra, kalabasa, cabbage, carrots and potato. Pick a date and you see each lot's stage, what to do, and what to watch for.\n\nFor the planting steps in Tagalog, read our guide to [pagtatanim ng gulay](/crops/pagtatanim-ng-gulay)."
+      "text": "anee.io, a farm app built for Filipino farmers, has tools that raise the harvest from each bed."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[What to Plant Analysis](/features/what-to-plant-analysis)** compares the vegetables that fit your land, season and market.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for its target yield.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the missing nutrient and the fix.",
+        "**[Pest Finder and Disease Finder](/features/pest-and-disease-finders)** name the pest or disease and list only products registered for it on your crop."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Then the [growth stages](/features/growth-stages-and-weather) for 85 Philippine crops show each lot's stage, what to do and what to watch for. Libre is free forever, and these tools come with Libre + Anee.\n\nFor the planting steps in Tagalog, read our guide to [pagtatanim ng gulay](/crops/pagtatanim-ng-gulay)."
     },
     {
       "type": "faq",
@@ -291,7 +306,7 @@
     {
       "type": "cta",
       "title": "Plan your next vegetable season",
-      "text": "Set up a cropping schedule on anee.io and every fertilizer, spray and harvest gets a date from each lot's own day zero.",
+      "text": "Start free, then add the What to Plant Analysis, NPK Plus and the finders with Libre + Anee.",
       "label": "Sign up free",
       "url": "/signup"
     },

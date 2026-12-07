@@ -19,7 +19,7 @@
     "fertilizer for potatoes",
     "organic fertilizer for vegetables"
   ],
-  "excerpt": "The best fertilizer for vegetables like ampalaya, tomato and eggplant is a program, not a single bag. Work in compost or decomposed manure before planting, give complete fertilizer 14 14 14 at planting, then side dress small doses of urea and muriate of potash every few weeks through the harvest. Ampalaya, for example, gets 20 grams of 14 14 14 per hill and then 10 grams of urea per hill every two weeks. anee.io, a farm app built for Filipino farmers, dates every side dressing from each lot's own planting day.",
+  "excerpt": "The best fertilizer for vegetables like ampalaya, tomato and eggplant is a program, not a single bag. Work in compost or decomposed manure before planting, give complete fertilizer 14 14 14 at planting, then side dress small doses of urea and muriate of potash every few weeks through the harvest. Ampalaya gets 20 grams of 14 14 14 per hill, then 10 grams of urea per hill every two weeks. In anee.io, NPK Plus checks every side dressing and the Nutrient Deficiency Finder names what a leaf lacks.",
   "heroImage": {
     "src": "/images/site/guides/blog-fertilizer-for-vegetables-philippines.webp",
     "alt": "Ampalaya vines climbing a trellis over plastic mulch in San Rafael, Bulacan, a vegetable crop that needs fertilizer through the harvest",
@@ -145,7 +145,7 @@
       "ordered": false,
       "items": [
         "**[NPK Plus](/features/npk-plus-calculator)** adds up every nutrient your plan gives, fertilizer for vegetables included, and shows what is short and what is too much.",
-        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** matches leaf signs to the missing nutrient, so you feed what the crop lacks instead of guessing with fertilizer for vegetables.",
+        "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** matches leaf signs to the missing nutrient, so you feed what the crop lacks and the harvest keeps coming.",
         "**The Compatibility Checker** says if fertilizer for vegetables can go in the same tank as your foliar feed or spray.",
         "Send **[Anee](/features/ai-agricultural-technician)** a photo of your crop and ask about fertilizer for vegetables: she reads your lot, its soil and the crop stage first."
       ]
@@ -165,8 +165,8 @@
     },
     {
       "type": "cta",
-      "title": "Put every side dressing on a date",
-      "text": "Sign up free, add your vegetable lots and transplanting days, and let anee.io schedule each feeding until the last harvest.",
+      "title": "Feed vegetables for a longer harvest",
+      "text": "Start free, then let NPK Plus check each side dressing and the Nutrient Deficiency Finder name what a yellow leaf lacks.",
       "label": "Start free",
       "url": "/signup"
     },

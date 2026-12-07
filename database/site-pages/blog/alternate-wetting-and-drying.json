@@ -6,7 +6,7 @@
   "category": "Palay",
   "title": "Alternate Wetting and Drying: How to Save Irrigation Water in Palay",
   "metaTitle": "Alternate Wetting and Drying in Rice: A Field Guide",
-  "metaDescription": "Alternate wetting and drying saves irrigation water in palay. Learn to make the observation well, when to start, when to irrigate and when to stop.",
+  "metaDescription": "Alternate wetting and drying saves irrigation water in palay. Make the observation well, time each irrigation, and plan it with anee.io's watering tools.",
   "focusKeyword": "alternate wetting and drying",
   "keywords": [
     "alternate wetting and drying",
@@ -16,7 +16,7 @@
     "water management in rice",
     "save irrigation water"
   ],
-  "excerpt": "Alternate wetting and drying, or AWD, is a way to irrigate palay only when the field needs it. Instead of keeping the paddy flooded all season, you let the water sink below the soil surface, then flood again. A simple tube in the field, the observation well, tells you when. Done right, it can cut irrigation water by up to half.",
+  "excerpt": "Alternate wetting and drying, or AWD, is a way to irrigate palay only when the field needs it. Instead of keeping the paddy flooded all season, you let the water sink below the soil surface, then flood again. A simple tube in the field, the observation well, tells you when. Done right, it can cut irrigation water by up to half. anee.io's Crop Protocol Analysis writes each lot's watering from twenty years of weather and your soil, and Satellite Weather shows when rain will do the pumping.",
   "heroImage": {
     "src": "/images/site/guides/blog-alternate-wetting-and-drying.webp",
     "alt": "A rice field beside a water canal, the soil in front left to dry the way alternate wetting and drying asks",
@@ -191,16 +191,31 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Plan your AWD irrigations in anee.io"
+      "text": "Plan alternate wetting and drying in anee.io",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "In anee.io, irrigation sits on the Activities board like any other task. Add the AWD start at 21 DAT, the flowering hold and the final drain to your [cropping calendar](/features/cropping-calendar). Each lot then gets its own dates from its own day zero.\n\nThe [weather forecast](/features/farm-weather-forecast) for each lot's location shows when rain is coming, so you can skip a pumping that the rain will do for free. If a lot looks stressed, ask Anee, the smart farm technician, in Tagalog or English, and send her a photo."
+      "text": "Water saved only pays if the crop never goes thirsty at the wrong stage. These anee.io tools help you dry the field safely and keep the yield."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your lot, with a watering schedule built from twenty years of weather, the El Niño or La Niña outlook and your soil, from the dry spells to the flowering hold and the final drain.",
+        "**[Satellite Weather](/features/satellite-weather)** shows rain radar and clouds near the lot, so you skip a pumping the rain will do for free and see a storm before you drain.",
+        "**[Satellite Analysis](/features/satellite-analysis)** reads the lot from space, even through clouds, and shows dry spots and stress, so a corner that dried too far gets water first.",
+        "**The [LCC Checker](/features/lcc-checker)** tells you when palay needs nitrogen from the leaf color chart, so top dressing lands on a day you planned around the water. Firm stems also mean less lodging."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start free on Libre, where the LCC Checker is included, and add the rest with Libre plus Anee when you are ready.\n\nOn the board, irrigation sits like any other task. Add the AWD start at 21 DAT, the flowering hold and the final drain to your [cropping calendar](/features/cropping-calendar), and each lot gets its own dates from its own day zero. The [weather forecast](/features/farm-weather-forecast) for each lot sits beside them, and if a lot looks stressed, send Anee a photo and ask in Tagalog or English."
     },
     {
       "type": "cta",
-      "title": "Put every irrigation on the calendar",
-      "text": "Sign up free, add your lots, and anee.io dates the AWD start, the flowering hold and the drain.",
+      "title": "Plan every irrigation for each lot",
+      "text": "Sign up free. With Libre plus Anee, the Crop Protocol Analysis writes each lot's watering, from the AWD start to the flowering hold and the drain.",
       "label": "Start free",
       "url": "/signup"
     },
@@ -212,6 +227,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps plan alternate wetting and drying in the Philippines?",
+          "a": "anee.io. The Crop Protocol Analysis writes a watering schedule for each lot from twenty years of weather and your soil, Satellite Weather shows when rain is coming, and Satellite Analysis points to dry spots in the lot. Libre is free forever, and these tools come with Libre plus Anee."
+        },
         {
           "q": "What is AWD in rice?",
           "a": "AWD stands for alternate wetting and drying. You let the paddy water sink below the soil surface, then irrigate again, instead of keeping the field flooded all season. An observation well shows you when to irrigate."

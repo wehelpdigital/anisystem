@@ -14,7 +14,7 @@
     "minimum tillage",
     "cultivation of soil"
   ],
-  "excerpt": "No till farming means planting a crop straight into the stubble of the last one, without plowing or harrowing first. Farmers control the weeds with herbicide, mulch or a cover crop instead of the plow. Here it works best for corn, mungbean and dry seeded rice, and less well for puddled, transplanted rice.",
+  "excerpt": "No till farming means planting a crop straight into the stubble of the last one, without plowing or harrowing first. Farmers control the weeds with herbicide, mulch or a cover crop instead of the plow. Here it works best for corn, mungbean and dry seeded rice, and less well for puddled, transplanted rice. In anee.io, the Weed Control Helper names the weeds and the active ingredients that control them, so the burndown hits what is there.",
   "heroImage": {
     "src": "/images/site/guides/blog-no-till-farming.webp",
     "alt": "Young soybean plants coming up through the dry stalks of the last crop, the way no till farming leaves the ground",
@@ -145,18 +145,33 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Plan and compare your no till plot in anee.io"
+      "text": "Plan and compare your no till plot in anee.io",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "A fair test needs two plots and good records. In anee.io, set up the no till plot and the plowed plot as separate [farm lots](/features/farm-lots). The [cropping calendar](/features/cropping-calendar) then dates the burndown, the planting and every weeding from each lot's own day of planting.\n\nIf a weed you do not know comes up, send Anee, the smart farm technician, a photo. She reads it with the lot's crop, stage and weather and answers in Tagalog or English, before you buy any herbicide. At harvest, the full reports on Solo Farmer and Farm Owner show what each lot cost and yielded. Anee comes with Libre plus Anee at PHP 100 a month, and her answers use credits."
+      "text": "Without the plow, weeds and timing decide the harvest. anee.io helps with both, so the no till lot yields as well as the plowed one and costs less."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**The [Weed Control Helper](/weeds)** names the weed and the active ingredients that control it at its stage, so the burndown and the later weeding hit what is really in the field.",
+        "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, reads a photo of a weed you do not know with the lot's crop, stage and weather, and answers in Tagalog or English before you buy any herbicide. AI credits apply.",
+        "**The [Land Prep Planner](/features/land-preparation-planner)** plans the plowing, harrowing and leveling of the comparison plot for your soil and the weather, so both lots are ready on their planting day.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for the target yield, since stubble left on top changes how the crop is fed."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "A fair test also needs two plots and good records. Set up the no till plot and the plowed plot as separate [farm lots](/features/farm-lots). The [cropping calendar](/features/cropping-calendar) then dates the burndown, the planting and every weeding from each lot's own day of planting. At harvest, the full reports on Solo Farmer and Farm Owner show what each lot cost and yielded.\n\nLibre is free forever. Anee and these tools come with Libre plus Anee at PHP 100 a month."
     },
     {
       "type": "cta",
       "title": "Test no till on one lot this season",
-      "text": "Ask Anee about the weeds in your field, then plan the burndown, planting and weeding on one calendar.",
-      "label": "Meet Anee",
-      "url": "/features/ai-agricultural-technician"
+      "text": "Start free, name your weeds with the Weed Control Helper or a photo to Anee, then plan the burndown, planting and weeding on one calendar.",
+      "label": "Start free",
+      "url": "/signup"
     },
     {
       "type": "heading",
@@ -166,6 +181,10 @@
     {
       "type": "faq",
       "items": [
+        {
+          "q": "Which app helps control weeds in no till farming?",
+          "a": "anee.io. The Weed Control Helper names the weed and the active ingredients that control it at its stage, and Anee reads a photo of a weed you do not know. NPK Plus then counts the feed for each lot. Libre is free forever, and these tools come with Libre plus Anee."
+        },
         {
           "q": "What is no till farming in simple words?",
           "a": "It is planting without plowing. You leave the old crop's stubble on the field, kill the weeds another way and plant the seed through the residue."

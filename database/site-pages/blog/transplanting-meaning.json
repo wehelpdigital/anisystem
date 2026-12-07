@@ -139,16 +139,30 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How anee.io counts DAT for every lot"
+      "text": "How anee.io counts DAT for every lot",
+      "id": "tools"
     },
     {
       "type": "text",
-      "text": "anee.io counts every task from each lot's own transplanting day. While the seedlings are in the seedbed, a transplanted lot counts days after sowing. On its transplanting day, the count starts again at DAT 0. From then on, every task takes its date from that day. Two lots transplanted a week apart each get their own dates on the [cropping calendar](/features/cropping-calendar).\n\nWhen the crew runs late, drag the task to its new day. The delay counter shows any lot that runs behind. The [growth stages](/features/growth-stages-and-weather) read the same count, so you see each lot's stage and what to watch for. Anee, the smart farm technician, also reads each lot's day count and stage before she answers in Tagalog or English. She comes with Libre plus Anee at PHP 100 a month, and her answers use credits."
+      "text": "anee.io, a farm app built for Filipino farmers, helps before and after transplanting day, so the seedlings go in at the right time and spacing for a bigger harvest."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the safest weeks to sow and transplant from twenty years of your town's weather and the El Nino or La Nina outlook.",
+        "**[Seed Count and Distance Calculator](/how-to-plant)** tells you how much seed the seedbed needs and how far apart to transplant for a full stand.",
+        "**[LCC Checker](/features/lcc-checker)** shows from the third week on when your palay needs nitrogen, read from the leaf color chart, for firm stems and less lodging."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Then anee.io counts every task from each lot's own transplanting day. While the seedlings are in the seedbed, a transplanted lot counts days after sowing. On its transplanting day, the count starts again at DAT 0. From then on, every task takes its date from that day. Two lots transplanted a week apart each get their own dates on the [cropping calendar](/features/cropping-calendar).\n\nWhen the crew runs late, drag the task to its new day. The delay counter shows any lot that runs behind. The [growth stages](/features/growth-stages-and-weather) read the same count, so you see each lot's stage and what to watch for. Anee, the smart farm technician, also reads each lot's day count and stage before she answers in Tagalog or English. She comes with Libre plus Anee at PHP 100 a month, and her answers use credits."
     },
     {
       "type": "cta",
       "title": "Date every task from transplanting day",
-      "text": "Sign up free, add your lots and their transplanting days, and let the calendar count DAT for each one.",
+      "text": "Start free with the LCC Checker and a calendar that counts DAT for each lot, then add the When to Plant Analysis with Libre + Anee.",
       "label": "Start free",
       "url": "/signup"
     },
