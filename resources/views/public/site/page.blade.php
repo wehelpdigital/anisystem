@@ -325,10 +325,10 @@
                         </div>
                     @endif
                     <div class="sp-promo">
-                        <b>{{ $page->lang === 'tl' ? 'Ang buong season mo, nasa isang app' : 'Your whole season in one app' }}</b>
+                        <b>{{ $page->lang === 'tl' ? 'Mas malaking ani, sa isang app' : 'A bigger harvest, in one app' }}</b>
                         <p>{{ $page->lang === 'tl'
-                            ? 'Kalendaryo ng bawat gawain, abono at gastos na nakatala, at si Anee, ang smart farm technician na sumasagot sa Tagalog.'
-                            : 'A cropping calendar that dates every task, a record of your fertilizer and costs, and Anee, the smart farm technician who answers in Tagalog or English.' }}</p>
+                            ? 'Pinipili ng When to Plant ang tamang linggo ng pagtatanim, binibilang ng NPK Plus ang abono, at si Anee, ang smart farm technician, ang nagsasabi kung anong peste mula sa litrato. Nakatala rin ang kalendaryo, gastos at ani, at libre habambuhay ang Libre.'
+                            : 'When to Plant picks your planting weeks, NPK Plus counts your fertilizer, and Anee, the smart farm technician, names a pest from a photo in Tagalog or English. Your calendar, costs and harvest are kept too, and Libre is free forever.' }}</p>
                         <a href="{{ route('signup') }}" class="btn btn-accent">{{ $page->lang === 'tl' ? 'Magsimula nang libre' : 'Start free' }}</a>
                     </div>
                     @if ($related->count())

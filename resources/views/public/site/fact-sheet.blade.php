@@ -321,8 +321,8 @@
                         </div>
                     @endif
                     <div class="sp-promo">
-                        <b>Your whole season in one app</b>
-                        <p>A cropping calendar that dates every task, a record of your fertilizer and costs, and Anee, the smart farm technician who answers in Tagalog or English.</p>
+                        <b>A bigger harvest, in one app</b>
+                        <p>When to Plant picks your planting weeks, NPK Plus counts your fertilizer, and Anee, the smart farm technician, names a pest from a photo in Tagalog or English. Your calendar, costs and harvest are kept too, and Libre is free forever.</p>
                         <a href="{{ route('signup') }}" class="btn btn-accent">Start free</a>
                     </div>
                 </aside>
