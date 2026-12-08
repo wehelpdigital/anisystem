@@ -388,7 +388,6 @@
         @media (prefers-reduced-motion: reduce) { .se-lotbar span, .se-prog span { animation: none; transition: none; } }
         /* Past its harvest day: the bar full and red, the words saying by how much (2026-10-28). Harvested: full and gold. */
         .se-lotbar.is-late span { background: linear-gradient(90deg, #f08a7e, #c2453d); animation: none; }
-        .se-lotbar.is-done span { background: linear-gradient(90deg, #f5c518, #e0a94a); animation: none; }
         .se-card.is-closed .se-prog span { background: linear-gradient(90deg, #93c5fd, #2563eb); background-size: 220% 100%; }
         html.dark .se-lotbar, html.dark .se-prog { background: rgb(255 255 255 / .08); }
         .se-lotfoot, .se-progline { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem;
@@ -827,11 +826,10 @@
                                             <div class="se-read-lot">{{ $r['icon'] }} {{ $r['lot'] }}</div>
                                             @if ($r['through'] !== null)
                                                 @php $lateBy = $r['late'] ?? null; @endphp
-                                                <div class="se-lotbar{{ $lateBy ? ' is-late' : (! empty($r['harvested']) ? ' is-done' : '') }}"><span style="width: {{ $r['through'] }}%"></span></div>
+                                                <div class="se-lotbar{{ $lateBy ? ' is-late' : '' }}"><span style="width: {{ $r['through'] }}%"></span></div>
                                                 <div class="se-lotfoot{{ $lateBy ? ' is-late' : '' }}">
                                                     <span>
-                                                        @if (! empty($r['harvested'])) Harvested {{ $r['harvested'] }}
-                                                        @elseif ($lateBy) Harvest was due {{ $lateBy }} {{ \Illuminate\Support\Str::plural('day', (int) $lateBy) }} ago
+                                                        @if ($lateBy) Harvest was due {{ $lateBy }} {{ \Illuminate\Support\Str::plural('day', (int) $lateBy) }} ago
                                                         @elseif ($r['next']) {{ $r['next'] }} in {{ $r['nextIn'] }} {{ \Illuminate\Support\Str::plural('day', (int) $r['nextIn']) }}
                                                         @elseif (($r['harvestIn'] ?? null) !== null) Harvest in {{ $r['harvestIn'] }} {{ \Illuminate\Support\Str::plural('day', (int) $r['harvestIn']) }}
                                                         @else The harvest window @endif
@@ -850,9 +848,22 @@
                                                 <i class="{{ $i === 0 ? 'is-on' : '' }}" data-rdot="{{ $i }}" role="button" tabindex="0" aria-label="Lot {{ $i + 1 }}"></i>
                                             @endforeach
                                         </span>
-                                        <span class="se-rcount">{{ count($reads) }} lots</span>
+                                        <span class="se-rcount">{{ count($reads) }} lots{{ ($card['harvested'] ?? 0) ? ', ' . $card['harvested'] . ' harvested' : '' }}</span>
                                     </div>
                                 @endif
+                            </div>
+                        @elseif (($card['harvested'] ?? 0) > 0)
+                            {{-- Harvested lots leave the strip (2026-12-09), so a season whose lots are all in says so
+                                 here rather than "not counting yet". --}}
+                            <div class="se-panel is-quiet is-harvested">
+                                <svg fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>
+                                <span>
+                                    @if ($card['harvested'] >= $card['lotsTotal'])
+                                        {{ $card['lotsTotal'] > 1 ? 'Every lot is harvested, the last on ' : 'Harvested on ' }}{{ $card['lastHarvest'] }}.
+                                    @else
+                                        {{ $card['harvested'] }} of {{ $card['lotsTotal'] }} lots harvested, the last on {{ $card['lastHarvest'] }}. The rest start counting at day zero.
+                                    @endif
+                                </span>
                             </div>
                         @elseif ($card['progress'] !== null)
                             {{-- No lot counting, but the season has dates: how far through them it is. --}}

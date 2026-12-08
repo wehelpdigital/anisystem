@@ -124,12 +124,20 @@ class CroppingScheduleController extends Controller
             // Every lot that can be read, not just the furthest on: a farm
             // with four lots was being told about one of them.
             $readings = [];
+            $harvestedOn = [];
             foreach ($s->lots as $lot) {
                 $crop = \App\Support\CropStages::normalize($lot->crop);
                 if ($crop && ! isset($icons[$crop])) {
                     $icons[$crop] = \App\Support\CropStages::icon($lot->crop);
                 }
-                $age = \App\Support\LotCalendar::ageOf($lot, $today, $dayZeroEff[$lot->id] ?? null, $transplantEff[$lot->id] ?? null);
+                // A lot set as harvested is done with this season, so it leaves the strip (2026-12-09, the owner:
+                // "if the lot in that croping season is already set as harvested, no need to show it in the
+                // slider"). The card only keeps the count and the last harvest day, for when every lot is in.
+                if ($lot->harvestedAt) {
+                    $harvestedOn[] = \Illuminate\Support\Carbon::parse($lot->harvestedAt);
+                    continue;
+                }
+                $age =\App\Support\LotCalendar::ageOf($lot, $today, $dayZeroEff[$lot->id] ?? null, $transplantEff[$lot->id] ?? null);
                 if (! $age || ! $crop) {
                     continue;
                 }
@@ -140,21 +148,17 @@ class CroppingScheduleController extends Controller
                 // through this one. The last stage has no end, so it held at 88% however long past the harvest a lot
                 // stood (2026-10-28, the owner: "the das is way past the harvest date ... but it still says 88% ...
                 // make the progress bar red and 100%"): an annual crop with a sowing day and days to maturity is read
-                // against its harvest day, as the harvest module reads it (sowing plus the days to maturity), and a
-                // lot harvested is whole.
+                // against its harvest day, as the harvest module reads it (sowing plus the days to maturity).
                 $through = null;
                 $late = null;
                 $harvestIn = null;
-                $harvested = $lot->harvestedAt ? \Illuminate\Support\Carbon::parse($lot->harvestedAt) : null;
                 $sown = $dayZeroEff[$lot->id] ?? null;
                 if ($stage && ! empty($stage['count'])) {
                     $through = (int) round(100 * min(1, max(0,
                         ($stage['index'] + ($stage['progress'] ?? 0)) / $stage['count']
                     )));
                 }
-                if ($harvested) {
-                    $through = 100;
-                } elseif ($maturity && $sown && ($age['unit'] ?? 'day') === 'day') {
+                if ($maturity && $sown && ($age['unit'] ?? 'day') === 'day') {
                     $grown = (int) $sown->copy()->startOfDay()->diffInDays($today, false) + (int) ($lot->growthShiftDays ?? 0);
                     $through = (int) round(100 * min(1, max(0, $grown / $maturity)));
                     if ($grown > $maturity) {
@@ -172,10 +176,9 @@ class CroppingScheduleController extends Controller
                     'through' => $through,
                     'next' => $stage['next']['label'] ?? null,
                     'nextIn' => $stage['next']['inDays'] ?? null,
-                    // Past its harvest day by this many days (the bar turns red), or harvested.
+                    // Past its harvest day by this many days (the bar turns red).
                     'late' => $late,
                     'harvestIn' => $harvestIn,
-                    'harvested' => $harvested?->format('M j'),
                 ];
             }
             // The one furthest through its season leads, because that is the
@@ -197,6 +200,10 @@ class CroppingScheduleController extends Controller
                 'icons' => array_slice(array_values($icons), 0, 3),
                 'reading' => $reading,
                 'readings' => $readings,
+                // Lots set as harvested (left out of the strip above): how many, of how many, and the last day.
+                'harvested' => count($harvestedOn),
+                'lotsTotal' => count($s->lots),
+                'lastHarvest' => $harvestedOn ? max($harvestedOn)->format('M j') : null,
                 'progress' => $progress,
                 'window' => $start && $last
                     ? $start->format('M j') . ' to ' . $last->format('M j, Y')
