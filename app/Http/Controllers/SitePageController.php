@@ -315,6 +315,10 @@ class SitePageController extends Controller
                 '- ' . $F::description() . ' Film: ' . $F::contentUrl() . ' On the homepage: ' . rtrim(url('/'), '/') . '/#film'], array_map(
                 fn ($c) => '- ' . $F::clock($c['t']) . ' ' . $c['name'] . ': ' . $F::at($c['t']), $F::chapters()), ['']);
         }
+        // Where anee.io lives off the site (2026-12-09): its own profiles, then the farmers' group it runs.
+        $out = array_merge($out, ['## Follow anee.io', ''], array_map(
+            fn ($p) => '- anee.io on ' . $p[0] . ': ' . $p[1], array_values(\App\Support\SocialLinks::PROFILES)),
+            ['- Level Up Farmers, the Facebook group for Filipino farmers that anee.io runs: ' . \App\Support\GroupInvite::URL, '']);
         $out = array_merge($out, ['## Farm tools in anee.io (what each one answers)', '']);
         foreach (\App\Support\AneePitch::tools() as $t) {
             $plan = \App\Support\AneePitch::plan($t['key']) === 'libre' ? 'Free on every plan' : 'With Libre + Anee, ' . \App\Support\AneePitch::phpPrice() . ' a month';

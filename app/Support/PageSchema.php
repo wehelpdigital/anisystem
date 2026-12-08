@@ -50,6 +50,8 @@ class PageSchema
             'logo' => ['@type' => 'ImageObject', '@id' => $site . '/#logo', 'url' => asset('images/logo.png'), 'caption' => 'anee.io'],
             'email' => 'support@anee.io',
             'areaServed' => 'PH',
+            // Its own YouTube, Facebook and LinkedIn (2026-12-09).
+            'sameAs' => SocialLinks::sameAs(),
         ], [
             '@type' => 'WebSite',
             '@id' => $web,

@@ -221,7 +221,7 @@ class AneePitch
             'featureList' => self::featureList(),
             'offers' => self::offers(),
             'isAccessibleForFree' => true,
-            'publisher' => ['@type' => 'Organization', 'name' => 'anee.io', 'url' => url('/')],
+            'publisher' => ['@type' => 'Organization', 'name' => 'anee.io', 'url' => url('/'), 'sameAs' => SocialLinks::sameAs()],
         ], $extra);
     }
 }

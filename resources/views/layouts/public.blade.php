@@ -265,6 +265,15 @@
         .fo-list { display: grid; gap: .45rem; font-size: .86rem; color: #9ca3af; }
         .fo-list a { color: #9ca3af; text-decoration: none; transition: color .28s cubic-bezier(.22,1,.36,1); }
         .fo-list a:hover { color: #f5c518; }
+        /* Follow anee.io (2026-12-09): one pill per profile, a thumb tall; the icon takes its own colour on hover. */
+        .fo-social { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .fo-social a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .95rem 0 .8rem; border-radius: 999px; font-size: .84rem; font-weight: 700; color: #d1d5db; text-decoration: none;
+            background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .1);
+            transition: color .28s cubic-bezier(.22,1,.36,1), border-color .28s cubic-bezier(.22,1,.36,1), background-color .28s cubic-bezier(.22,1,.36,1), transform .28s cubic-bezier(.22,1,.36,1); }
+        .fo-social svg { flex: none; width: 1.15rem; height: 1.15rem; transition: color .28s cubic-bezier(.22,1,.36,1); }
+        .fo-social a:hover, .fo-social a:focus-visible { color: #fff; border-color: rgb(255 255 255 / .24); background: rgb(255 255 255 / .09); transform: translateY(-1px); }
+        .fo-social a.is-youtube:hover svg { color: #ff3b30; } .fo-social a.is-facebook:hover svg, .fo-social a.is-group:hover svg { color: #4b8ff7; } .fo-social a.is-linkedin:hover svg { color: #3b8ede; }
+        @media (prefers-reduced-motion: reduce) { .fo-social a, .fo-social svg { transition: none; } .fo-social a:hover { transform: none; } }
         /* Two columns even on a phone: one long list was a screen of links. */
         .fo-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
         @media (min-width: 480px) { .fo-two { gap: 1.4rem; } }
@@ -666,6 +675,25 @@
                     <ul class="fo-list">
                         <li><a href="mailto:support@anee.io">support@anee.io</a></li>
                         <li>Philippines</li>
+                    </ul>
+                </div>
+                {{-- Where anee.io lives off the site (2026-12-09): plain links a crawler follows, the same list as the
+                     Organization's sameAs (App\Support\SocialLinks). rel="me" says the profile is ours; the group is
+                     a community, so it is a plain link. --}}
+                @php
+                    $soIcons = [
+                        'youtube' => '<path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/>',
+                        'facebook' => '<path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/>',
+                        'linkedin' => '<path fill="currentColor" d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6c0-.9-.7-1.6-1.6-1.6zM8 19H5V9.5h3V19zM6.5 8.2a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.7 1.2-1.7 2.4V19h-3V9.5h2.9v1.3c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.4 2 3.4 4.7V19z"/>',
+                        'group' => '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><path d="M15.5 5a3.1 3.1 0 0 1 0 6M17.8 14.2c1.9.8 3.2 2.6 3.2 5.3"/></g>',
+                    ];
+                @endphp
+                <div>
+                    <h2 class="fo-h">Follow anee.io</h2>
+                    <ul class="fo-social">
+                        @foreach (\App\Support\SocialLinks::all() as $soKey => [$soName, $soUrl])
+                            <li><a href="{{ $soUrl }}" class="is-{{ $soKey }}" target="_blank" rel="{{ $soKey === 'group' ? 'noopener' : 'me noopener' }}"><svg viewBox="0 0 24 24" aria-hidden="true">{!! $soIcons[$soKey] !!}</svg><span>{{ $soName }}</span></a></li>
+                        @endforeach
                     </ul>
                 </div>
                 @if (\App\Support\Region::ph() && ! View::hasSection('slimFooter'))

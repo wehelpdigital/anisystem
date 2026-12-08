@@ -91,7 +91,7 @@ class PublicSeoTags
         $root = rtrim(url('/'), '/');
         $graph = [
             ['@type' => 'Organization', '@id' => $root . '/#org', 'name' => 'anee.io', 'url' => $root, 'logo' => asset('images/site/logo-white.png'),
-                'email' => 'support@anee.io', 'areaServed' => 'PH'],
+                'email' => 'support@anee.io', 'areaServed' => 'PH', 'sameAs' => \App\Support\SocialLinks::sameAs()],
             ['@type' => 'WebSite', '@id' => $root . '/#site', 'name' => 'anee.io', 'url' => $root, 'publisher' => ['@id' => $root . '/#org'], 'inLanguage' => 'en-PH'],
         ];
         if (stripos($html, 'application/ld+json') === false) {
