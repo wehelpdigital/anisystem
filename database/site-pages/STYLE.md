@@ -505,7 +505,7 @@ Blog:
 /blog/vegetable-farming, /blog/soil-degradation, /blog/drip-irrigation-system,
 /blog/how-to-increase-crop-yield, /blog/how-to-increase-vegetable-yield,
 /blog/drought-resistant-crops, /blog/lodging-in-rice, /blog/crop-protection,
-/blog/climate-resilient-agriculture
+/blog/climate-resilient-agriculture, /blog/best-guide-to-increase-crop-yield
 
 Filipino twins of English guides (2026-11-23, `SitePages::TWINS` links each pair
 with a language switch): /blog/paano-pataasin-ang-ani,
