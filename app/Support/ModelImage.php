@@ -173,6 +173,14 @@ class ModelImage
      * one, say what is in them, and weigh them with anything attached. A
      * question with a report or a Realign reading attached was being
      * answered from the report alone.
+     *
+     * 2026-12-09, the owner: "Merong stripes as you see sa mais ko" with one
+     * close leaf, and she renamed the stripes "patches in a line", read them
+     * as windowpane feeding and led with a fall armyworm spray plan. Twice.
+     * A photo is one leaf in one light; the farmer is standing in the field.
+     * So the sign they name is the question, a sign with several look-alike
+     * causes is answered with the likeliest few and the check between them,
+     * and no spray is led with for an insect or disease nobody has found.
      */
     public static function lookLine(int $count): string
     {
@@ -185,7 +193,20 @@ class ModelImage
             . 'Begin by saying briefly what you actually see (the crop and its stage, the grain and leaf color, '
             . 'any pest, disease, damage or problem), then answer, weighing what the photos show together with '
             . 'anything attached above. If a photo and the attached material disagree, say so and trust the photo '
-            . 'for what the field looks like now. Never say you cannot see photos that are attached.]' . "\n\n";
+            . 'for what the field looks like now. Never say you cannot see photos that are attached.' . "\n"
+            . 'What the farmer says they see is evidence as strong as the photo: they are standing in the field and see '
+            . 'the whole crop, a photo shows one part of it in one light. If they name a sign (stripes, spots, holes, '
+            . 'yellowing, burning, curling, wilting), find that sign in the photo and answer about that sign first, in their '
+            . 'words. Never turn it into a different sign. If you also notice something else, say so separately after. '
+            . 'Trusting the photo is only ever against the attached material, never against what the farmer tells you.' . "\n"
+            . 'Many signs have several causes that look alike in a photo (stripes along corn leaves can be a shortage of '
+            . 'zinc, magnesium, sulfur or manganese, downy mildew, herbicide injury, thrips, or a harmless genetic stripe). '
+            . 'When that is so, do not pick one: name the two or three likeliest for this crop, stage and sign, say for each '
+            . 'what the farmer can check in the field to tell them apart (which leaves, old or new, where on the leaf, how '
+            . 'many plants, what is under the leaf or in the whorl, what was applied lately), and say which one you lean to '
+            . 'and why. Give the full treatment only for a cause you are fairly sure of. Do not lead with a spray for an '
+            . 'insect or a disease nobody has found in the field yet: say what to look for first, then what to use once it is '
+            . 'found.]' . "\n\n";
     }
 
     /**
