@@ -181,6 +181,11 @@ class ModelImage
      * So the sign they name is the question, a sign with several look-alike
      * causes is answered with the likeliest few and the check between them,
      * and no spray is led with for an insect or disease nobody has found.
+     * 2026-12-15 (the owner: no rule about one crop, fix how it works): the
+     * example of corn stripes is gone from these words. What fixes the way
+     * a photo is read is App\Support\PhotoLook, which has the photo looked
+     * at first by a reader told no causes, and puts the field catalogue's
+     * fitting causes for the crop beside it.
      */
     public static function lookLine(int $count): string
     {
@@ -199,9 +204,9 @@ class ModelImage
             . 'yellowing, burning, curling, wilting), find that sign in the photo and answer about that sign first, in their '
             . 'words. Never turn it into a different sign. If you also notice something else, say so separately after. '
             . 'Trusting the photo is only ever against the attached material, never against what the farmer tells you.' . "\n"
-            . 'Many signs have several causes that look alike in a photo (stripes along corn leaves can be a shortage of '
-            . 'zinc, magnesium, sulfur or manganese, downy mildew, herbicide injury, thrips, or a harmless genetic stripe). '
-            . 'When that is so, do not pick one: name the two or three likeliest for this crop, stage and sign, say for each '
+            . 'Many signs have several causes that look alike in a photo: a nutrient shortage, a disease, an insect, a '
+            . 'chemical burn, the weather or the variety itself. When that is so, do not pick one: name the two or three '
+            . 'likeliest for this crop, stage and sign, say for each '
             . 'what the farmer can check in the field to tell them apart (which leaves, old or new, where on the leaf, how '
             . 'many plants, what is under the leaf or in the whorl, what was applied lately), and say which one you lean to '
             . 'and why. Give the full treatment only for a cause you are fairly sure of. Do not lead with a spray for an '

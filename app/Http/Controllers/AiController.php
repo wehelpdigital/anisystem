@@ -488,6 +488,23 @@ class AiController extends Controller
      * The answer to one question: its photos read, the chat so far, the
      * model, the charge. Returns ['ok' => bool, 'message' => ..., 'data' => ...].
      */
+    /** The crop the chat's season grows (its first lot's, else the season's), for reading a photo. */
+    private function seasonCrop(AiConversation $conversation): ?string
+    {
+        $id = (int) ($conversation->croppingScheduleId ?? 0);
+        if ($id < 1) {
+            return null;
+        }
+        try {
+            $lot = \App\Models\AsScheduleLot::where('croppingScheduleId', $id)->where('deleteStatus', 1)
+                ->whereNotNull('crop')->where('crop', '!=', '')->orderBy('id')->value('crop');
+
+            return $lot ?: (\App\Models\AsCroppingSchedule::whereKey($id)->value('cropType') ?: null);
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
     private function answerTurn(Request $request, AiSetting $settings, AiConversation $conversation, AiMessage $userMessage, array $wanted, string $context, string $prompt, string $analysisCtx, int $payerId, int $userId): array
     {
         $images = [];
@@ -547,8 +564,15 @@ class AiController extends Controller
         // season: readings, reports, reviews, analyses (AneeMemory::season).
         $memory = $request->boolean('forget') ? '' : \App\Support\AneeMemory::seasonById($request->input('scheduleId'), $userId);
 
-        // This question's photos: looked at, said, and weighed with the rest.
-        $result = $this->ai->ask($settings, $history, $memory . $carry['block'] . $context . \App\Support\ModelImage::lookLine(count($images)) . $prompt, $image);
+        /* This question's photos: looked at first by a reader told no causes, with the field catalogue's
+         * causes that fit beside it (App\Support\PhotoLook, 2026-12-15), then said and weighed with the rest. */
+        $look = \App\Support\PhotoLook::brief($this->ai, $settings, $images, $prompt, $this->seasonCrop($conversation), $userId, $payerId);
+        $result = $this->ai->ask($settings, $history, $memory . $carry['block'] . $context . $look['block'] . \App\Support\ModelImage::lookLine(count($images)) . $prompt, $image);
+        if ($result['ok'] ?? false) {
+            // The look is part of the answer: its tokens are metered with it.
+            $result['tokensIn'] = (int) $result['tokensIn'] + (int) $look['tokensIn'];
+            $result['tokensOut'] = (int) $result['tokensOut'] + (int) $look['tokensOut'];
+        }
 
         if (! $result['ok']) {
             // Nothing was produced, so nothing is charged.
