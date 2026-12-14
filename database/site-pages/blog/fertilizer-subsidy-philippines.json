@@ -177,7 +177,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever and includes the LCC Checker. Anee and the other tools come with Libre plus Anee at PHP 100 a month."
+      "text": "The LCC Checker, Anee and the other tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -186,13 +186,13 @@
     },
     {
       "type": "text",
-      "text": "To be clear, anee.io does not give out aid or apply for programs for you. What it does is keep your farm's records in one place. Each lot carries its crop, variety, size and place in [farm lots](/features/farm-lots). The [cropping calendar](/features/cropping-calendar) dates every fertilizer task, and on Solo Farmer the [expenses report](/features/expenses-report) shows what each season cost.\n\nSave your MAO technician's number in the Contact List, too. When a program asks about your farm, you have the answers ready, and our guide to [farm records for loans and insurance](/blog/farm-records-for-loans-and-insurance) shows more ways to use them."
+      "text": "To be clear, anee.io does not give out aid or apply for programs for you. What it does is keep your farm's records in one place. Each lot carries its crop, variety, size and place in [farm lots](/features/farm-lots). The [cropping calendar](/features/cropping-calendar) dates every fertilizer task, and the [expenses report](/features/expenses-report) shows what each season cost.\n\nSave your MAO technician's number in the Contact List, too. When a program asks about your farm, you have the answers ready, and our guide to [farm records for loans and insurance](/blog/farm-records-for-loans-and-insurance) shows more ways to use them."
     },
     {
       "type": "cta",
       "title": "Keep your farm records ready",
-      "text": "Start free, count the bags each lot needs with NPK Plus, and keep your lots, season plan and fertilizer tasks in one place.",
-      "label": "Start free",
+      "text": "Start now, count the bags each lot needs with NPK Plus, and keep your lots, season plan and fertilizer tasks in one place.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -205,7 +205,7 @@
       "items": [
         {
           "q": "Which app helps me use subsidized fertilizer well?",
-          "a": "anee.io. NPK Plus counts the bags each lot needs for its target yield, so you know what to add to the subsidized ones, and the LCC Checker says when palay needs nitrogen. Libre is free forever and includes the LCC Checker, and NPK Plus comes with Libre plus Anee."
+          "a": "anee.io. NPK Plus counts the bags each lot needs for its target yield, so you know what to add to the subsidized ones, and the LCC Checker says when palay needs nitrogen. The LCC Checker and NPK Plus are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Is there a fertilizer subsidy for palay this season?",

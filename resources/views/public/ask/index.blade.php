@@ -21,7 +21,6 @@
 @endpush
 
 @section('content')
-@php $aneePrice = \App\Support\Region::priceTag(\App\Support\Region::tierPrice('libreAnee', 'month')); @endphp
 <style>
     /* Everything here wears the house easing and stands still for reduced motion. */
     .ak-hero { position: relative; overflow: hidden; background: radial-gradient(60rem 30rem at 85% -10%, rgb(245 197 24 / .16), transparent 60%),
@@ -325,7 +324,7 @@
                 <p class="ak-why">She uses these to fit the answer to your farm. Your answer is sent to your email.</p>
                 <p class="ak-limit">
                     <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path stroke-linecap="round" d="M8 3v4M16 3v4M3 10h18"/></svg>
-                    <span><b>One free question a week</b> for every farmer, members too. Want to ask Anee any time? She comes with Libre + Anee in the app. <a href="{{ route('login') }}">Log in</a></span>
+                    <span><b>One free question a week</b> for every farmer, members too. Want to ask Anee any time? She is part of anee.io, in the app. <a href="{{ route('login') }}">Log in</a></span>
                 </p>
                 <div class="ak-grid">
                     <div>
@@ -420,9 +419,9 @@
                 </div>
                 <div class="ak-more">
                     <b>Want Anee on your farm every day?</b>
-                    <p>Plan your whole season, see the growth stage and the weather for every lot, and ask Anee anytime, even with a photo of a sick plant. Start free on Libre, and add Anee for {{ $aneePrice }} a month.</p>
+                    <p>Plan your whole season, see the growth stage and the weather for every lot, and ask Anee anytime, even with a photo of a sick plant. {{ \App\Support\Plans::line(false) }}</p>
                     <div class="btns">
-                        <a class="btn btn-accent" href="{{ route('signup') }}?utm_source=ask-anee&utm_medium=page">Try it for free</a>
+                        <a class="btn btn-accent" href="{{ route('signup') }}?utm_source=ask-anee&utm_medium=page">Start now</a>
                         <a class="ak-ghost" href="{{ url('/questions') }}">Read other answers</a>
                     </div>
                 </div>
@@ -468,11 +467,10 @@
         <h2 class="mt-2 font-heading text-3xl sm:text-4xl font-bold text-white text-balance">Have Anee on your farm every day</h2>
         <p class="mt-4 text-[#cdd8c0] leading-relaxed max-w-2xl mx-auto">
             anee.io plans your whole season day by day, shows the growth stage and the weather for every lot,
-            and lets you ask Anee anytime, even with a photo of a sick plant. The app is free to start, and Anee
-            joins your farm with Libre + Anee for {{ $aneePrice }} a month.
+            and lets you ask Anee anytime, even with a photo of a sick plant. {{ \App\Support\Plans::line(false) }}
         </p>
         <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-            <a href="{{ route('signup') }}?utm_source=ask-anee&utm_medium=page" class="btn btn-accent btn-lg">Try it for free</a>
+            <a href="{{ route('signup') }}?utm_source=ask-anee&utm_medium=page" class="btn btn-accent btn-lg">Start your season</a>
             <a href="{{ route('features') }}" class="btn btn-lg btn-on-dark">See every feature</a>
         </div>
     </div>
@@ -505,7 +503,7 @@
             <div><small>You can ask again on</small><b id="akModalDate"></b></div>
         </div>
         <div class="ak-modal-btns">
-            <a class="btn btn-accent btn-lg" id="akModalGo" href="{{ route('signup') }}?utm_source=ask-anee&utm_medium=limit">Make a free account</a>
+            <a class="btn btn-accent btn-lg" id="akModalGo" href="{{ route('signup') }}?utm_source=ask-anee&utm_medium=limit">Start now</a>
             <button type="button" class="ak-modal-ok" id="akModalOk" data-shut>OK, got it</button>
         </div>
         <p class="ak-modal-foot">The form will be cleared so you can start fresh.</p>
@@ -820,12 +818,12 @@
     /* ---- the refusal: this email's week, or this browser's week ----
        Said in a modal; closing it, by any way out, starts the form over. Members ask here too, one
        question a week like everyone (2026-12-04); for them (d.member) the way on is the log in, where
-       Anee comes with Libre + Anee, never a new account. */
+       Anee is part of anee.io, never a new account. */
     const modal = $('akModal');
     const MORE = (d) => d.member
-        ? 'Want Anee any time? Log in: she comes with Libre + Anee in the app.'
-        : 'Want Anee every day? Start with a free anee.io account.';
-    const NEXT = (d) => d.member ? ['Log in to anee.io', LOGIN] : ['Make a free account', SIGNUP];
+        ? 'Want Anee any time? Log in: she is part of anee.io, in the app.'
+        : 'Want Anee every day? Start your season on anee.io.';
+    const NEXT = (d) => d.member ? ['Log in to anee.io', LOGIN] : ['Start now', SIGNUP];
     const WHY = {
         week: {
             ic: '🗓️', t: 'You already asked Anee this week',

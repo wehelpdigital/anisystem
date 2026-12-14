@@ -228,7 +228,7 @@
     {
       "type": "cta",
       "title": "Put every coconut fertilizer run on a calendar",
-      "text": "Coconut is one of the 85 crops in the anee.io growth stages. Log a block of palms as a lot and date every fertilizer run on the cropping calendar. On Solo Farmer and Farm Owner, you can also track the sacks in your inventory.",
+      "text": "Coconut is one of the 85 crops in the anee.io growth stages. Log a block of palms as a lot and date every fertilizer run on the cropping calendar. You can also track the sacks in your inventory.",
       "label": "See the cropping calendar",
       "url": "/features/cropping-calendar"
     },
@@ -241,7 +241,7 @@
       "items": [
         {
           "q": "Which app helps with coconut fertilizer in the Philippines?",
-          "a": "anee.io. For coconut fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+          "a": "anee.io. For coconut fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
         },
         {
           "q": "How much salt should I give a coconut tree?",
@@ -287,7 +287,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for coconut fertilizer."
+      "text": "Every tool on this list for coconut fertilizer is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "links",

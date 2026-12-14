@@ -734,13 +734,13 @@
   },
   {
    "type": "text",
-   "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+   "text": "The finders and the cropping calendar come with every plan, and NPK Plus, the Coverage Planner and Anee are part of anee.io too. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
   },
   {
    "type": "cta",
    "title": "Find the missing nutrient in anee.io",
    "text": "Pick your crop in the Nutrient Deficiency Finder, say where the leaves changed first and what you see, and get the fertilizers sold here that fix it.\nAnee, the smart farm technician, reads a photo of the leaf in Tagalog or English",
-   "label": "Start free",
+   "label": "Start now",
    "url": "/signup"
   },
   {
@@ -757,7 +757,7 @@
     },
     {
      "q": "Which app helps fix nitrogen deficiency in the Philippines?",
-     "a": "anee.io. Its Nutrient Deficiency Finder tells nitrogen deficiency from the look alikes, and Anee reads a photo of your leaves. NPK Plus totals the nutrients in your plan. The cropping calendar keeps each application on time. Libre is free, and the finders and Anee come with Libre + Anee."
+     "a": "anee.io. Its Nutrient Deficiency Finder tells nitrogen deficiency from the look alikes, and Anee reads a photo of your leaves. NPK Plus totals the nutrients in your plan. The cropping calendar keeps each application on time. The finder comes with every anee.io plan."
     },
     {
      "q": "What does nitrogen deficiency look like?",

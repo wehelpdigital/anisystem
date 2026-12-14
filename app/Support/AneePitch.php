@@ -11,9 +11,9 @@ namespace App\Support;
  *
  * So, in one place:
  *   - the tools that grow the harvest come FIRST, the records and the team after them;
- *   - the price is said free first, then the plan with Anee and every tool; the biggest plan's price is left to the
- *     pricing page (it is still there, in full, with every other plan);
- *   - schema offers carry the free plan and the plan with Anee only.
+ *   - the price is one line since 2026-12-15 (no free plan): where the plans start, Plans::line();
+ *   - schema offers carry that starting price only, and the app is not accessible for free.
+ *   - a retired tool (config/plans.php, Crop Protocol for now) is left out of every list.
  * Read by /llms.txt, the landing pages' JSON-LD, the home page's app schema and the yield tools section.
  * Plain words, no dashes, "smart farm technician" (never "AI farm technician").
  */
@@ -98,12 +98,17 @@ class AneePitch
         'varietyFinder' => '/rice-varieties',
     ];
 
-    /** Every tool as a flat list: key, name, benefit, group key. */
+    /** Every tool as a flat list: key, name, benefit, group key. A retired tool (config/plans.php) is left out. */
     public static function tools(): array
     {
+        $retired = (array) config('plans.retired', []);
         $out = [];
         foreach (self::GROUPS as $g => [, , $items]) {
             foreach ($items as [$key, $name, $benefit]) {
+                $gate = HowItWorks::GATES[$key] ?? null;
+                if (in_array(is_array($gate) ? $gate[0] : $gate, $retired, true)) {
+                    continue;
+                }
                 $out[] = ['key' => $key, 'name' => $name, 'benefit' => $benefit, 'group' => $g];
             }
         }
@@ -111,15 +116,23 @@ class AneePitch
         return $out;
     }
 
-    /** 'libre' when the free plan opens the tool, else 'libreAnee' (every tool here opens on Libre + Anee). */
+    /** The first plan that has the tool (2026-12-15: binhi, punla, uhay or ani; 'binhi' when it is the basic). */
     public static function plan(string $key): string
     {
         $gate = HowItWorks::GATES[$key] ?? null;
         if (is_array($gate)) {
             $gate = $gate[0];
         }
+        if ($gate === null) {
+            return Plans::ladder()[0];
+        }
+        foreach (Plans::ladder() as $t) {
+            if (config('tiers.' . $t . '.' . $gate)) {
+                return $t;
+            }
+        }
 
-        return ($gate === null || config('tiers.libre.' . $gate)) ? 'libre' : 'libreAnee';
+        return Tier::top();
     }
 
     /** The tool's public page: its feature page, else the guide closest to it. */
@@ -132,31 +145,28 @@ class AneePitch
         return url(self::FALLBACK[$key] ?? '/features');
     }
 
-    public static function price(string $tier = 'libreAnee', string $period = 'month'): string
+    public static function price(string $tier = 'binhi', string $period = 'month'): string
     {
-        return Region::money((float) (Region::tierPrice($tier, $period) ?? 0), 0);
+        return Plans::money(Plans::offer(Plans::alias($tier)));
     }
 
-    /** The plain PHP price for text a crawler reads ("PHP 100"); the peso sign can arrive garbled in a .txt. */
-    public static function phpPrice(string $tier = 'libreAnee', string $period = 'month'): string
+    /** The plain PHP price for text a crawler reads ("PHP 195"); the peso sign can arrive garbled in a .txt. */
+    public static function phpPrice(string $tier = 'binhi', string $period = 'month'): string
     {
-        return 'PHP ' . number_format((float) (Region::tierPrice($tier, $period) ?? 0));
+        return Plans::money(Plans::offer(Plans::alias($tier)), true);
     }
 
-    /** The price, free first. Never the biggest plan's price. */
+    /** The price (2026-12-15, the owner): only where the plans start, never a table of them. */
     public static function priceLine(bool $plain = false): string
     {
-        $m = $plain ? self::phpPrice() : self::price();
-        $y = $plain ? self::phpPrice('libreAnee', 'year') : self::price('libreAnee', 'year');
-
-        return 'Libre is free forever, with no card. Anee and every farm tool come with Libre + Anee at ' . $m . ' a month (' . $y . ' a year), less than ' . ($plain ? 'PHP ' : '₱') . ((int) floor(((float) Region::tierPrice('libreAnee', 'month')) / 30) + 1) . ' a day.';
+        return Plans::line($plain);
     }
 
     /** The one paragraph that says what anee.io is: the tools first, then the records, then the price. */
     public static function summary(bool $plain = false): string
     {
         return 'anee.io is a smart farming app that helps Filipino farmers grow a bigger harvest. It comes with Anee, a smart farm technician who reads each lot before she answers, '
-            . 'and farm tools that make the big decisions with you: When to Plant and What to Plant analyses, Variety Ranking, a Crop Protocol for the whole season, '
+            . 'and farm tools that make the big decisions with you: When to Plant and What to Plant analyses, Variety Ranking, the Protocol Builder for the whole season, '
             . 'the NPK Plus fertilizer calculator, the LCC Checker, pest, disease, weed and nutrient deficiency finders, a spray and fertilizer Compatibility Checker, '
             . 'Satellite Analysis of crop health, Satellite Weather and typhoon tracking, a Heat Map Forecast, the Market Price Forecast and a Seed Count and Distance Calculator. '
             . 'It also runs the season: every task dated by each lot\'s day count, workers, inventory, costs, harvest and profit. '
@@ -177,28 +187,17 @@ class AneePitch
         return array_values(array_unique(array_merge($first, $rest)));
     }
 
-    /** Schema offers: the free plan and the plan with Anee. The pricing page carries every plan. */
+    /** Schema offers (2026-12-15): one offer, where the plans start, by the month. */
     public static function offers(): array
     {
-        $out = [];
-        foreach (['libre', 'libreAnee'] as $t) {
-            $c = config('tiers.' . $t);
-            if (! $c) {
-                continue;
-            }
-            $price = (float) (Region::tierPrice($t, 'month') ?? 0);
-            $offer = ['@type' => 'Offer', 'name' => Tier::planName($t), 'price' => (string) $price, 'priceCurrency' => 'PHP',
-                'url' => route('pricing'), 'availability' => 'https://schema.org/InStock'];
-            if ($price > 0) {
-                $offer['priceSpecification'] = ['@type' => 'UnitPriceSpecification', 'price' => (string) $price, 'priceCurrency' => 'PHP', 'unitText' => 'MONTH'];
-                $offer['description'] = 'Anee, the smart farm technician, and every farm tool.';
-            } else {
-                $offer['description'] = 'Free forever, no card.';
-            }
-            $out[] = $offer;
-        }
+        $price = (string) Plans::startsAt();
 
-        return $out;
+        return [[
+            '@type' => 'Offer', 'name' => 'anee.io plans', 'price' => $price, 'priceCurrency' => 'PHP',
+            'url' => route('pricing'), 'availability' => 'https://schema.org/InStock',
+            'priceSpecification' => ['@type' => 'UnitPriceSpecification', 'price' => $price, 'priceCurrency' => 'PHP', 'unitText' => 'MONTH'],
+            'description' => 'Plans start at PHP ' . $price . ' a month: the How to Plant Library, the pest, disease, weed and nutrient finders, the Variety Finder and Latest in Agriculture, with your farm calendar and records.',
+        ]];
     }
 
     /** The SoftwareApplication node every page shares (@id = home#app). */
@@ -220,7 +219,7 @@ class AneePitch
             'screenshot' => asset('images/site/app/how/schedule.webp'),
             'featureList' => self::featureList(),
             'offers' => self::offers(),
-            'isAccessibleForFree' => true,
+            'isAccessibleForFree' => false,
             'publisher' => ['@type' => 'Organization', 'name' => 'anee.io', 'url' => url('/'), 'sameAs' => SocialLinks::sameAs()],
         ], $extra);
     }

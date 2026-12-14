@@ -13,7 +13,7 @@
     "palay farming",
     "fertilizer application for rice"
   ],
-  "excerpt": "The best rice farming app helps you plant the right variety in the right week, feed the crop for a bigger harvest and catch pests early. Then it counts the days after sowing or transplanting from each lot's own day zero and works without signal. anee.io, a farm app built for Filipino farmers, starts free, and its When to Plant Analysis, Variety Ranking Analysis and NPK Plus Calculator come with Libre + Anee. Keep the free rice tools beside it.",
+  "excerpt": "The best rice farming app helps you plant the right variety in the right week, feed the crop for a bigger harvest and catch pests early. Then it counts the days after sowing or transplanting from each lot's own day zero and works without signal. anee.io, a farm app built for Filipino farmers, has the When to Plant Analysis, Variety Ranking Analysis and NPK Plus Calculator. Keep the free rice tools beside it.",
   "heroImage": {
     "src": "/images/site/guides/blog-rice-farming-app.webp",
     "alt": "Three phones showing a rice farming app: a wet season palay protocol counted in DAS and DAT, the activities board, and the weed helper asking how old the rice is",
@@ -36,7 +36,7 @@
         "Pick an app that helps the yield first: the planting week, the variety and the fertilizer count for each lot.",
         "It should count DAS or DAT from each lot's own day zero and cover the season from seed to postharvest.",
         "It should also keep labor and harvest records, track typhoons, work offline and cost little.",
-        "anee.io starts free on Libre, and its analyses and calculators come with Libre + Anee. Free rice tools answer other questions."
+        "On anee.io, plans start at PHP 195 a month, down from PHP 500 for a limited time. Its analyses and calculators are part of it. Free rice tools answer other questions."
       ]
     },
     {
@@ -90,7 +90,7 @@
         [
           "Pests, diseases and weeds",
           "A problem found late costs the most",
-          "Pest, disease and weed finders, and Anee reads a photo, on paid plans"
+          "Pest, disease and weed finders, and Anee reads a photo"
         ],
         [
           "Typhoons and rain",
@@ -100,7 +100,7 @@
         [
           "Labor",
           "Wages add up fast",
-          "Labor report on every plan, payroll from Solo Farmer"
+          "Payroll on every plan"
         ],
         [
           "Harvest records",
@@ -120,7 +120,7 @@
         [
           "Price",
           "A dollar price keeps many farmers out",
-          "Free Libre plan, paid plans from PHP 100 a month"
+          "Plans start at PHP 195 a month, down from PHP 500 for a limited time"
         ]
       ]
     },
@@ -155,7 +155,7 @@
         },
         {
           "title": "From tillering to panicle initiation",
-          "text": "Each top dressing shows on its day. Tick it done, and on Solo Farmer the shed takes the urea out of stock."
+          "text": "Each top dressing shows on its day. Tick it done, and the shed takes the urea out of stock."
         },
         {
           "title": "When something looks wrong",
@@ -200,21 +200,21 @@
       "ordered": false,
       "items": [
         "**Free rice tools:** the Rice Crop Manager Advisory Service on the web. Binhing Palay and a few rice calendar apps also cost nothing on Google Play.",
-        "**anee.io Libre, free:** one active season with one lot, the board, growth stages, harvest observations and the labor report, with a few ads.",
-        "**Libre plus Anee, PHP 100 a month:** adds Anee, her analyses, NPK Plus and the finders. Anee's answers use credits.",
-        "**Solo Farmer, PHP 200 a month or PHP 1,800 a year:** up to 5 lots per season, payroll, inventory, all reports, no ads.",
-        "**Farm Owner:** adds worker logins for a team."
+        "**Every anee.io plan:** the board, growth stages, harvest observations, workers and payroll, the inventory and the finders.",
+        "**Part of anee.io too:** Anee, her analyses, NPK Plus and the reports. Anee's answers use credits.",
+        "**The price:** Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
+        "**For a team:** worker logins are part of anee.io too."
       ]
     },
     {
       "type": "text",
-      "text": "Most family rice farms with a hired crew fit Solo Farmer. Compare every line on the [pricing page](/pricing), or see the [best free farm app](/blog/free-farm-app-philippines) to stay free."
+      "text": "See the plans on the [pricing page](/pricing), or read our guide to [free farm apps](/blog/free-farm-app-philippines)."
     },
     {
       "type": "cta",
       "title": "Put your next palay season on the board",
-      "text": "Start free, add the When to Plant Analysis, Variety Ranking Analysis and NPK Plus with Libre + Anee, and see every task dated by DAS or DAT.",
-      "label": "Start free",
+      "text": "Start now, add the When to Plant Analysis, Variety Ranking Analysis and NPK Plus, and see every task dated by DAS or DAT.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -272,7 +272,7 @@
       "items": [
         "Anee needs internet and uses credits. The board and notes work offline, but her answers wait for a signal.",
         "It does not run Key Check assessments or count panicles. You write the checks into your plan.",
-        "Libre holds one active season with one lot, and shows a few ads.",
+        "",
         "Its screens are in English. Anee is the part that answers in Tagalog, Bisaya or Ilocano."
       ]
     },
@@ -286,15 +286,15 @@
       "items": [
         {
           "q": "What is the best rice farming app in the Philippines?",
-          "a": "Look for one that picks the planting week and variety, counts fertilizer for your yield target, names pests from a photo and counts DAS or DAT for each lot. It must also work offline. anee.io does all of this. It starts free, and the When to Plant Analysis, Variety Ranking Analysis, NPK Plus and Anee come with Libre + Anee."
+          "a": "Look for one that picks the planting week and variety, counts fertilizer for your yield target, names pests from a photo and counts DAS or DAT for each lot. It must also work offline. anee.io does all of this. The When to Plant Analysis, Variety Ranking Analysis, NPK Plus and Anee are part of it. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Is there a free rice farming app?",
-          "a": "Yes. Binhing Palay and some rice calendar apps cost nothing on Google Play, and the Rice Crop Manager Advisory Service is free on the web. Libre, the anee.io free plan, works too, with a few ads."
+          "a": "Yes. Binhing Palay and some rice calendar apps cost nothing on Google Play, and the Rice Crop Manager Advisory Service is free on the web. anee.io is a paid app, and plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Can a rice farming app tell me when to apply fertilizer?",
-          "a": "Yes. In anee.io, the LCC Checker says when your palay needs nitrogen, NPK Plus counts the bags for your target yield, and a Crop Protocol Analysis from Anee writes every dose on its DAS or DAT. A soil test or MOET makes the count sharper."
+          "a": "Yes. In anee.io, the LCC Checker says when your palay needs nitrogen, NPK Plus counts the bags for your target yield, and the Protocol Builder puts every dose on its DAS or DAT. A soil test or MOET makes the count sharper."
         },
         {
           "q": "Will a rice farming app raise my yield?",
@@ -315,7 +315,7 @@
           "url": "/blog/farm-management-app-philippines"
         },
         {
-          "label": "Best free farm app for Filipino farmers",
+          "label": "Choosing a farm app for Filipino farmers",
           "url": "/blog/free-farm-app-philippines"
         },
         {

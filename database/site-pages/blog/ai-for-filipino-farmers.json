@@ -34,7 +34,7 @@
         "AI helps most by catching costly mistakes early: wrong diagnosis, wrong fertilizer, bad timing.",
         "Advice built from field data works. Farmers who followed Rice Crop Manager advice had higher yield and net benefit.",
         "AI is a helper, not an agriculturist. Check every pesticide against its label and FPA registration.",
-        "On anee.io, Anee comes with Libre + Anee for PHP 100 a month and with every paid plan, and she uses credits."
+        "On anee.io, Anee is part of the app, and she uses credits."
       ]
     },
     {
@@ -64,7 +64,7 @@
         [
           "Fertilizer by habit",
           "Adds up every nutrient and checks it against what the crop needs",
-          "NPK Plus Calculator and Crop Protocol Analysis"
+          "NPK Plus Calculator and Protocol Review"
         ],
         [
           "Planting at the wrong time",
@@ -89,7 +89,7 @@
         [
           "Not knowing what paid",
           "Reads the finished season and explains it",
-          "Anee Season Report and Compare Reports"
+          "Anee Season Report and Analyze So Far"
         ]
       ]
     },
@@ -168,39 +168,12 @@
       "text": "How much does AI for farmers cost on anee.io?"
     },
     {
-      "type": "table",
-      "caption": "anee.io plans and Anee, in Philippine pesos",
-      "rows": [
-        [
-          "Plan",
-          "Price",
-          "What you get from Anee"
-        ],
-        [
-          "Libre",
-          "Free, with a few ads",
-          "No Anee"
-        ],
-        [
-          "Libre + Anee",
-          "PHP 100 a month or PHP 1,000 a year",
-          "When to Plant, Variety Ranking and the other analyses, the NPK Plus Calculator, chat with photos and Realign by Anee. Buy credit packs as needed"
-        ],
-        [
-          "Solo Farmer",
-          "PHP 200 a month or PHP 1,800 a year",
-          "Anee, plus 30 AI credits each renewal"
-        ],
-        [
-          "Farm Owner",
-          "See the pricing page",
-          "Anee, plus 100 AI credits each renewal"
-        ]
-      ]
+      "type": "text",
+      "text": "Plans start at PHP 195 a month, down from PHP 500 for a limited time. You pay by the month from any bank or wallet app. Every plan has Realign by Anee, the Pest, Disease and Nutrient Deficiency Finders and the Variety Finder. Chat with Anee, with photos, the When to Plant and Variety Ranking analyses and the NPK Plus Calculator are part of anee.io too, and her analyses use credits, which you can buy in packs as needed."
     },
     {
       "type": "text",
-      "text": "There is also Anee Auto, where you answer a few questions once and Anee plans the whole season, then moves the work when rain comes or a worker cannot come. It uses credits too. See every plan on the [pricing page](/pricing)."
+      "text": "There is also Anee Auto, where you answer a few questions once and Anee plans the whole season, then moves the work when rain comes or a worker cannot come. It uses credits too. See the plans on the [pricing page](/pricing)."
     },
     {
       "type": "cta",
@@ -219,7 +192,7 @@
       "items": [
         {
           "q": "Which AI tools help Filipino farmers raise yield?",
-          "a": "On anee.io, the [When to Plant Analysis](/features/when-to-plant-analysis) picks the planting weeks, the [Variety Ranking Analysis](/features/variety-research) the seed and [NPK Plus](/features/npk-plus-calculator) the fertilizer, and Anee names a pest or disease from a photo. Libre is free forever, and these come with Libre + Anee for PHP 100 a month. AI credits apply."
+          "a": "On anee.io, the [When to Plant Analysis](/features/when-to-plant-analysis) picks the planting weeks, the [Variety Ranking Analysis](/features/variety-research) the seed and [NPK Plus](/features/npk-plus-calculator) the fertilizer, and Anee names a pest or disease from a photo. These are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time. AI credits apply."
         },
         {
           "q": "Can AI really increase my farm income?",
@@ -239,7 +212,7 @@
         },
         {
           "q": "How much does it cost to use Anee?",
-          "a": "Anee comes with Libre + Anee for PHP 100 a month, and with Solo Farmer and Farm Owner. Every answer and analysis uses credits, and you can buy more credit packs when you need them."
+          "a": "Anee is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Every answer and analysis uses credits, and you can buy more credit packs when you need them."
         }
       ]
     },

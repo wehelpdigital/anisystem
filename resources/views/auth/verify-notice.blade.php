@@ -52,6 +52,9 @@
     };
     // Just sent (the signup, or a resend): the button rests a minute, as the server does.
     $vnJustSent = (bool) session('signup.fresh') || (bool) session('success');
+    // After confirming, the payment for the plan chosen at signup (2026-12-15), or the plans when none was chosen.
+    $vnPlan = \App\Support\Plans::alias((string) session('signup.plan'));
+    $vnPayUrl = in_array($vnPlan, \App\Support\Plans::ladder(), true) ? route('checkout', ['item' => $vnPlan . ':month']) : route('plans.choose');
     $vnLogin = route('login') . ($reading ? '?read=' . urlencode((string) parse_url($reading['url'], PHP_URL_PATH)) : '');
     // From a members' guide (2026-11-19, the owner: "persuade to verify email first"): the way back to the guide opens
     // only once the email is confirmed (the account cannot log in before), so the page says so and what confirming
@@ -63,7 +66,7 @@
 @endphp
 <div class="bg-gray-50 py-10 md:py-16 px-4 min-h-[70vh] flex items-start justify-center">
     <div class="w-full max-w-md">
-        <div id="vnSteps">@include('auth.partials.signup-steps', ['at' => 2, 'reading' => $reading])</div>
+        <div id="vnSteps">@include('auth.partials.signup-steps', ['at' => 3, 'reading' => $reading])</div>
 
         <div class="card card-body text-center vn-card vn-waiting" id="vnWaiting">
             <div class="mx-auto w-16 h-16 rounded-full bg-brand-50 ring-1 ring-brand-100 flex items-center justify-center">
@@ -78,29 +81,21 @@
             <p class="mt-2 text-sm text-gray-600 leading-relaxed">
                 We sent a confirmation link
                 @if ($email) to <span class="font-semibold text-gray-900" style="overflow-wrap:anywhere">{{ $email }}</span>@endif.
-                {{ ($existing ?? false) ? 'Every account confirms its email before it goes on. Tap the link and you are back in.' : 'Your registration is complete only once you tap it. Then your free account opens.' }}
+                {{ ($existing ?? false) ? 'Every account confirms its email before it goes on. Tap the link and you are back in.' : 'Tap it, then pay for your plan, and your farm opens.' }}
             </p>
             @if ($reading)
                 <div class="vn-lock">
                     <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V8a4 4 0 018 0v3"/></svg>
                     <span>
-                        @if ($vnPlus)
-                            <b>{{ $reading['title'] }}</b> waits for you behind this link. Confirm your email and we take you straight back. Your free account opens the whole guide, and how to stop it and what to spray come with {{ $vnPlusName }}.
-                        @else
-                            The rest of <b>{{ $reading['title'] }}</b> opens the moment you confirm your email. Until then it stays locked, so tap the link now and we take you straight back to it.
-                        @endif
+                        <b>{{ $reading['title'] }}</b> waits for you. Confirm your email and pay for your plan, and we take you straight back to it.
                     </span>
                 </div>
                 <div class="vn-gets">
-                    <b>Confirming opens</b>
+                    <b>Your plan opens</b>
                     <ul>
-                    @if ($vnPlus)
-                        <li><svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>The whole of {{ $reading['title'] }}, and every pest, disease, weed, deficiency and variety guide, with what to spray when you add Anee</span></li>
-                    @else
-                        <li><svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>The whole of {{ $reading['title'] }}, and every land preparation, how to plant and nutrient guide</span></li>
-                    @endif
-                    <li><svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Your free farm calendar, with every task dated from your planting day</span></li>
-                    <li><svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Growth stages, notes and photos for your season, free</span></li>
+                    <li><svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>The whole of {{ $reading['title'] }}, and every pest, disease, weed, deficiency, variety and how to plant guide</span></li>
+                    <li><svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Your farm calendar, with every task dated from your planting day</span></li>
+                    <li><svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Growth stages, notes and photos for every season</span></li>
                     </ul>
                 </div>
             @endif
@@ -184,21 +179,21 @@
             done = true;
             // Opened in another tab of this same browser: this one is signed in too.
             if (signedIn) {
-                document.getElementById('vnDoneSays').textContent = @json(($existing ?? false) ? 'You are in. Your account is open.' : 'You are in. Your registration is complete and your free account is open.');
+                document.getElementById('vnDoneSays').textContent = @json(($existing ?? false) ? 'You are in. Your account is open.' : 'Email confirmed. One last step: pay for your plan and your farm opens.');
                 const go = document.getElementById('vnDoneGo');
-                go.href = @json(route('signup.welcome'));
-                go.textContent = 'Keep going';
+                go.href = {{ \Illuminate\Support\Js::from($vnPayUrl) }};
+                go.textContent = 'Go to payment';
             }
             document.getElementById('vnWaiting').hidden = true;
             document.getElementById('vnWrong').hidden = true;
             document.getElementById('vnDone').hidden = false;
             const steps = document.querySelectorAll('#vnSteps .su-step');
-            if (steps[1]) {
-                steps[1].classList.remove('is-now'); steps[1].classList.add('is-done'); steps[1].removeAttribute('aria-current');
-                const dot = steps[1].querySelector('.su-dot');
+            if (steps[2]) {
+                steps[2].classList.remove('is-now'); steps[2].classList.add('is-done'); steps[2].removeAttribute('aria-current');
+                const dot = steps[2].querySelector('.su-dot');
                 if (dot) dot.innerHTML = '<svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
             }
-            if (steps[2]) { steps[2].classList.add('is-now'); steps[2].setAttribute('aria-current', 'step'); }
+            if (steps[3]) { steps[3].classList.add('is-now'); steps[3].setAttribute('aria-current', 'step'); }
         };
         const ask = async () => {
             clearTimeout(timer);

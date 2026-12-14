@@ -210,7 +210,7 @@
     },
     {
       "type": "text",
-      "text": "You can start free on the Libre plan, and the tools above for foliar fertilizer come with Libre + Anee."
+      "text": "The tools above for foliar fertilizer all live in one app, beside your lots and your calendar. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -224,8 +224,8 @@
     {
       "type": "cta",
       "title": "Spray foliar feed only when it pays",
-      "text": "Start free, then let the Coverage Planner time each spray and NPK Plus count what the crop still needs.",
-      "label": "Start free",
+      "text": "Start now, then let the Coverage Planner time each spray and NPK Plus count what the crop still needs.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -238,7 +238,7 @@
       "items": [
         {
           "q": "Which app helps with foliar fertilizer in the Philippines?",
-          "a": "anee.io. For foliar fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Compatibility Checker says what can share a tank. You can start free."
+          "a": "anee.io. For foliar fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Compatibility Checker says what can share a tank."
         },
         {
           "q": "Can foliar fertilizer replace urea or complete fertilizer?",

@@ -16,8 +16,12 @@ namespace App\Support;
  *
  * 2026-10-18 (the owner: "update the pricing table comparison"): a row for
  * every module the dashboard's Global and Quick Tools open. No add-on any
- * more: the field helpers come with Libre + Anee and up (fieldHelpers), as do
+ * more: the field helpers come with the plans that open them (fieldHelpers), as do
  * Satellite Weather (skyWeather) and the NPK Plus calculator (npkPlus).
+ *
+ * 2026-12-15 (paid plans only): no public page draws this table any more (no plan comparison is shown to
+ * visitors), the resting tools (Crop Protocol Analysis, Compare Reports, the Collab Room, View as Protocol) are
+ * out of it and no row names an old plan.
  *
  * 2026-12-02: grouped by the season's stages, as the dashboard's icons are
  * (Planning, Growing and crop care, Harvest and selling, Misc), no longer by
@@ -28,7 +32,13 @@ class PlanCompare
     /** The plans in order, admin left out: [key => config]. */
     public static function plans(): array
     {
-        return array_filter(config('tiers'), fn ($t, $k) => $k !== 'admin', ARRAY_FILTER_USE_BOTH);
+        // The paid plans only (2026-12-15): 'none' and 'admin' are not plans anyone buys.
+        $out = [];
+        foreach (Plans::ladder() as $k) {
+            $out[$k] = (array) config('tiers.' . $k, []);
+        }
+
+        return $out;
     }
 
     public static function groups(): array
@@ -37,8 +47,6 @@ class PlanCompare
         $gate = fn (string $key) => fn (array $t) => (bool) ($t[$key] ?? false);
         $all = fn () => fn (array $t) => true;
         $paid = fn (array $t) => ! empty($t['price']);
-        // Kept reading both wordings (label-style: stored text other code reads).
-        $adFree = fn (array $t) => (bool) array_intersect(['No ads', 'Ad-free'], $t['features'] ?? []);
         $ph = Region::ph();
         $open = Community::open();
 
@@ -67,13 +75,12 @@ class PlanCompare
                 $ph ? ['Latest in Agriculture', 'The farm news every few days, with what it means for your farm in Taglish and English', $all()] : null,
                 // Not sold while its doors are shut (AutoLock::DOORS, 2026-11-30).
                 AutoLock::doorsShown() ? ['Anee Auto', 'Anee plans the whole season and keeps it on track', $gate('aiAnalyses'), 'anee-auto'] : null,
-            ])), 'Anee works on AI credits, and every chat and analysis shows its price before it runs. Solo Farmer and Farm Owner add credits for every month you pay for, and any plan with Anee can buy more packs inside the app.'],
+            ])), 'Anee works on AI credits, and every chat and analysis shows its price before it runs. The higher plans add credits for every month you pay for, and any plan with Anee can buy more packs inside the app.'],
             ['Planning', 'M9 4.5H7a2 2 0 00-2 2V19a2 2 0 002 2h10a2 2 0 002-2V6.5a2 2 0 00-2-2h-2M9 4.5V3.6c0-.6.5-1.1 1.1-1.1h3.8c.6 0 1.1.5 1.1 1.1v.9M9 4.5h6M8.6 11.2l1.5 1.5 2.7-2.9M8.6 16.3h6.8', [
                 ['When to Plant', 'Your safest planting window, from twenty years of your town\'s weather and the El Niño or La Niña outlook', $gate('aiAnalyses'), 'when-to-plant'],
                 ['What to Plant', 'The crops that fit your lot, your season and your market', $gate('aiAnalyses'), 'what-to-plant'],
                 ['Variety Ranking', 'The varieties ranked for your place and season', $gate('aiAnalyses'), 'variety-ranking'],
                 ['Variety Finder', 'Every registered variety, with days to harvest, yield and resistance', $gate('fieldHelpers'), 'variety-finder'],
-                ['Crop Protocol', 'Your whole season from Anee: fertilizer, sprays and water, lot by lot', $gate('aiAnalyses'), 'crop-protocol'],
                 ['Protocol Builder', 'Write the season before day zero and make a season from it', $all(), 'protocol-builder'],
                 ['Anee reviews your protocol', 'Problems, strengths and weak spots before you commit', $gate('aiAnalyses'), 'anee-review'],
                 ['Coverage Planner', 'How long every fertilizer and spray on the plan keeps working, against what each stage needs', $gate('fieldHelpers'), 'range-effect'],
@@ -98,14 +105,13 @@ class PlanCompare
                 ['Benta o Bilad Calculator', 'Sell the palay wet or dry it first: which leaves you more money', $gate('bentaBilad'), 'benta-o-bilad'],
                 ['Hatian Calculator', 'The harvest shared fairly with your farm manager, in sacks or in money', $gate('hatian'), 'hatian'],
                 ['Labor report and observations', null, $all(), 'labor-report'],
-                ['Compare Reports and every other report', 'Expenses, profit, the Anee Season Report, Analyze So Far and View as Protocol', $gate('reportsAll'), 'compare-reports'],
+                ['Every other report', 'Expenses, profit, the Anee Season Report and Analyze So Far', $gate('reportsAll')],
             ], 'Sell well and share the harvest fairly.'],
             ['Workers and team', 'M17 20h5v-1a4 4 0 00-4-4h-1M9 11a4 4 0 100-8 4 4 0 000 8zm8 0a3 3 0 100-6M2 20v-1a5 5 0 015-5h4a5 5 0 015 5v1H2z', [
                 ['Workers and payroll', 'Rates, attendance and labor cost on every task', $gate('workers'), 'workers'],
                 ['Global Workers', 'Your crew once, put on any season or land prep plan', $gate('workers')],
                 ['Inventory', 'The shed: what you have, and stock that counts itself', $gate('inventory'), 'mod-inventory'],
                 ['Worker logins', 'With access levels per module', $gate('workerLogins')],
-                ['Collab Room', 'Team chat, whiteboard and calls', $gate('collab'), 'mod-collab-room'],
                 ['Logs diary', 'Every change and who made it', $gate('auditLogs')],
             ]],
             ['Misc', 'M6 4h3a2 2 0 012 2v3a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2zM15 4h3a2 2 0 012 2v3a2 2 0 01-2 2h-3a2 2 0 01-2-2V6a2 2 0 012-2zM6 13h3a2 2 0 012 2v3a2 2 0 01-2 2H6a2 2 0 01-2-2v-3a2 2 0 012-2zM15 13h3a2 2 0 012 2v3a2 2 0 01-2 2h-3a2 2 0 01-2-2v-3a2 2 0 012-2z', [
@@ -129,11 +135,6 @@ class PlanCompare
                 $open ? ['Private rooms', 'Password and approval rooms', $gate('discussionPrivateJoin')] : null,
                 $open ? ['Create your own rooms', null, $gate('discussionCreate')] : null,
             ]))],
-            // Said as what the reader sees, not as a tick for "No ads": a
-            // dash under "No ads" was a double negative on a phone.
-            ['Ads', 'M3 11l18-5v12L3 14v-3zM11.6 16.8a3 3 0 11-5.8-1.6', [
-                ['Ads in the app', 'They keep Libre free', fn (array $t) => $adFree($t) ? 'None' : 'A few'],
-            ]],
         ];
 
         // A group with nothing to show (the Community while it is closed) is left out.

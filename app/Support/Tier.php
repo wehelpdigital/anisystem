@@ -23,12 +23,33 @@ use Illuminate\Support\Facades\DB;
  */
 final class Tier
 {
-    /** The acting user's own tier key: libre | solo | owner | admin. */
+    /** The acting user's own tier key: binhi | punla | uhay | ani | admin, or none (no paid plan, 2026-12-15). */
     public static function of(?User $user = null): string
     {
         $user = $user ?: Auth::user();
 
-        return $user ? $user->planTier() : 'libre';
+        return $user ? $user->planTier() : 'none';
+    }
+
+    /** Whether a member has a plan that opens the app (a paid one, or the house's). */
+    public static function paid(?User $user = null): bool
+    {
+        return self::of($user) !== 'none';
+    }
+
+    /**
+     * Whether a tool is retired for now (config/plans.php 'retired': Crop Protocol, Compare Reports, the Collab
+     * Room, View as Protocol, the owner, 2026-12-15). Its doors stay shut for everyone but the admins.
+     */
+    public static function retired(string $key): bool
+    {
+        return in_array($key, (array) config('plans.retired', []), true) && ! (Auth::user()?->isSuperAdmin() ?? false);
+    }
+
+    /** The paid plans from the lowest up. */
+    public static function ladder(): array
+    {
+        return (array) config('plans.ladder', self::PAID_LADDER);
     }
 
     /** The tier that governs a schedule — its owner's. */
@@ -66,7 +87,7 @@ final class Tier
         }
         $boss = $grant->boss ?: User::find($grant->bossUserId);
 
-        return $boss ? $boss->planTier() : 'libre';
+        return $boss ? $boss->planTier() : 'none';
     }
 
     /** True when a boolean feature is on for the farm being worked. */
@@ -90,7 +111,7 @@ final class Tier
     /** The whole limit row for a tier key. */
     public static function limits(string $tier): array
     {
-        return config('tiers.' . $tier, config('tiers.libre', []));
+        return config('tiers.' . $tier, config('tiers.none', []));
     }
 
     /** One limit for the acting user (or a given user). */
@@ -119,8 +140,8 @@ final class Tier
 
     /* ------------------------------------------- which plan opens a door */
 
-    /** The paid rungs, cheapest first, in config order. Never 'admin'. */
-    public const PAID_LADDER = ['libreAnee', 'solo', 'owner'];
+    /** The paid rungs, cheapest first (config/plans.php 'ladder' is read first). Never 'admin'. */
+    public const PAID_LADDER = ['binhi', 'punla', 'uhay', 'ani'];
 
     /**
      * THE CHEAPEST PLAN THAT OPENS THIS DOOR, for somebody standing on
@@ -137,24 +158,18 @@ final class Tier
      *  - a boolean switch opens on `true`;
      *  - a numeric cap opens on null (unlimited) or a number larger than the
      *    one the member has now -- "upgrade for more lots" means MORE lots.
-     * Falls back to 'owner', the top of what is sold.
+     * Falls back to the top of what is sold. Somebody with no plan ('none') is sold from the bottom up.
      */
     public static function unlocksAt(string $key, ?string $fromTier = null): string
     {
         $fromTier = $fromTier ?? self::of();
-        $ladder = array_values(array_filter(
-            array_keys((array) config('tiers', [])),
-            fn ($k) => $k !== 'admin'
-        ));
-        if (! $ladder) {
-            $ladder = array_merge(['libre'], self::PAID_LADDER);
-        }
+        $ladder = self::ladder();
         $pos = array_search($fromTier, $ladder, true);
-        $here = self::limits(in_array($fromTier, $ladder, true) ? $fromTier : 'libre')[$key] ?? null;
+        $here = self::limits(in_array($fromTier, $ladder, true) ? $fromTier : 'none')[$key] ?? null;
 
         foreach ($ladder as $i => $rung) {
-            if ($rung === 'libre' || ($pos !== false && $i <= $pos)) {
-                continue;   // the free floor is never sold; nor is anything at or below you
+            if ($pos !== false && $i <= $pos) {
+                continue;   // nothing at or below you is sold to you
             }
             $row = self::limits($rung);
             if (! array_key_exists($key, $row)) {
@@ -175,7 +190,15 @@ final class Tier
             }
         }
 
-        return 'owner';
+        return self::top();
+    }
+
+    /** The top plan sold. */
+    public static function top(): string
+    {
+        $ladder = self::ladder();
+
+        return (string) ($ladder[count($ladder) - 1] ?? 'ani');
     }
 
     /** The rung for a door on the farm being worked (the boss's plan for a worker). */
@@ -190,28 +213,24 @@ final class Tier
         return self::unlocksAt($key, self::forSchedule($schedule));
     }
 
-    /** A rung's display name: 'Farm Owner', 'Libre + Anee'. */
+    /** A rung's display name: 'Binhi', 'Ani'. */
     public static function planName(string $tier): string
     {
+        $tier = Plans::alias($tier);
+
         return (string) (config('tiers.' . $tier . '.name') ?? ucfirst($tier));
     }
 
-    /**
-     * How a sentence names a rung: "Libre + Anee" (a name that already reads
-     * as a plan) or "the Solo Farmer plan". For words like "... comes with
-     * {withPlan}".
-     */
+    /** How a sentence names a rung: "the Punla plan". For words like "... comes with {withPlan}". */
     public static function withPlan(string $tier): string
     {
-        return $tier === 'libreAnee'
-            ? self::planName($tier)
-            : 'the ' . self::planName($tier) . ' plan';
+        return 'the ' . self::planName($tier) . ' plan';
     }
 
     /**
      * Why Anee is shut, said the same at every Anee door: the plan that
      * brings her, and whose account it must be on (a worker rides the
-     * farm owner's). "This analysis runs on Anee, who comes with Libre + Anee
+     * farm owner's). "This analysis runs on Anee, who comes with the Binhi plan
      * and every plan above it."
      */
     public static function aneeNeeds(User $payer, string $what = 'This analysis'): string
@@ -262,10 +281,10 @@ final class Tier
      * this door so the modal can sell that rung, not a vague "subscribers"
      * -- prefer denyFor(), which works the rung out from the ladder.
      */
-    public static function deny(string $message, string $unlocksAt = 'solo')
+    public static function deny(string $message, string $unlocksAt = 'binhi')
     {
-        if (! in_array($unlocksAt, self::PAID_LADDER, true)) {
-            $unlocksAt = 'owner';
+        if (! in_array($unlocksAt, self::ladder(), true)) {
+            $unlocksAt = self::top();
         }
         $request = request();
         if ($request->expectsJson() || $request->ajax()) {
@@ -285,11 +304,9 @@ final class Tier
                 . ' Only the farm owner can change that.'));
         }
 
-        // The subscription page opens the same sheet the tap would have,
-        // selling the same rung (the layout reads `tierLock`).
-        abort(redirect()->route('account.subscription')
-            ->with('error', $message)
-            ->with('tierLock', $unlocksAt));
+        // The plans page, starting at the plan that opens this door (2026-12-15).
+        abort(redirect()->route('plans.choose', ['to' => $unlocksAt])
+            ->with('error', $message));
     }
 
     /* ---------------------------------------------------------- storage */

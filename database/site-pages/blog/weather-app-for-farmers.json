@@ -79,7 +79,7 @@
         [
           "Show the hours",
           "One outlook valid for 24 hours",
-          "Hour by hour on Solo Farmer and Farm Owner, with the hour rain will likely start"
+          "Hour by hour, with the hour rain will likely start"
         ],
         [
           "Say what it means for the crop",
@@ -99,7 +99,7 @@
         [
           "Cost",
           "Free on the PAGASA website",
-          "Today and tomorrow free on Libre, Satellite Weather, the Heat Map and the analyses on Libre + Anee at PHP 100 a month, the full forecast on Solo Farmer at PHP 200 a month"
+          "The full forecast on every plan. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         ]
       ]
     },
@@ -193,7 +193,7 @@
     {
       "type": "cta",
       "title": "Put the forecast beside your plan",
-      "text": "Start free with today's and tomorrow's weather beside your plan, then add Satellite Weather and the Heat Map Forecast with Libre + Anee.",
+      "text": "Start now with the full forecast beside your plan, then add Satellite Weather and the Heat Map Forecast.",
       "label": "See Satellite Weather",
       "url": "/features/satellite-weather"
     },
@@ -204,7 +204,7 @@
     },
     {
       "type": "text",
-      "text": "On the free Libre plan, anee.io shows the weather for today and tomorrow, beside one active season, and it shows a few ads. Solo Farmer, at PHP 200 a month or PHP 1800 a year, opens the full weather. Satellite Weather, the Heat Map Forecast, the When to Plant Analysis and Anee's readings start at Libre plus Anee, PHP 100 a month. The tools are included, and Anee's readings run on credits. See the [pricing page](/pricing) for each plan.\n\nNow the limits. anee.io helps you plan farm work, but it does not issue warnings. For wind signals, storm surge and evacuation, follow PAGASA and your municipal disaster office. A forecast is a chance, not a promise, and it needs a signal to refresh."
+      "text": "On every plan, anee.io shows the full forecast beside your season. Satellite Weather, the Heat Map Forecast, the When to Plant Analysis and Anee's readings are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time. The tools are included, and Anee's readings run on credits. See the [pricing page](/pricing) for each plan.\n\nNow the limits. anee.io helps you plan farm work, but it does not issue warnings. For wind signals, storm surge and evacuation, follow PAGASA and your municipal disaster office. A forecast is a chance, not a promise, and it needs a signal to refresh."
     },
     {
       "type": "heading",
@@ -216,7 +216,7 @@
       "items": [
         {
           "q": "Is there a free weather app for farmers in the Philippines?",
-          "a": "Yes. The PAGASA Farm Weather Forecast is free on its website and comes out each morning. The free Libre plan of anee.io also shows today's and tomorrow's weather beside your farm plan."
+          "a": "Yes. The PAGASA Farm Weather Forecast is free on its website and comes out each morning. On anee.io, the full forecast sits beside your farm plan, and plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Which weather app is the most accurate?",

@@ -56,7 +56,7 @@
         ['Does Anee work for crops other than rice?',
             'Yes. She covers palay, mais, vegetables, root crops and fruit trees, about 85 crops in all, each with its own growth stages, varieties, pests and diseases.'],
         ['Can I try Anee for free?',
-            'Yes. You can ask Anee one question a week for free on the Ask Anee page, with no account. Inside the app, Anee comes with the Libre + Anee plan and the plans above it, and her analyses run on credits.'],
+            'Yes. You can ask Anee one question a week for free on the Ask Anee page, with no account. Inside the app, Anee is part of anee.io, and her analyses run on credits.'],
     ];
 @endphp
 
@@ -128,7 +128,7 @@
                     twenty years of your town's weather before she gives you an answer.
                 </p>
                 <div class="wa-ctas animate-fade-up" style="animation-delay:.18s">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Create your free account {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
                 <ul class="wa-ticks animate-fade-up" style="animation-delay:.24s">
@@ -297,7 +297,7 @@
             <p class="hp-p wa-eng-foot reveal">
                 Anee runs on a top language model too. The difference is what she reads before she answers. Each of her
                 analyses, from <a href="{{ $feat('when-to-plant-analysis') }}" class="wa-link">When to Plant</a> to the
-                <a href="{{ $feat('crop-protocol-analysis') }}" class="wa-link">Crop Protocol</a>, pulls in your season and the
+                <a href="{{ $feat('analyze-so-far') }}" class="wa-link">Analyze So Far</a>, pulls in your season and the
                 records we keep for every town in the Philippines. That is how AI in agriculture should work: the answer fits
                 your field, your variety and this week's weather.
             </p>
@@ -397,7 +397,7 @@
                     cheaper as she learns, and land in your plan as dated tasks.
                 </p>
                 <div class="wa-inline-cta">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="{{ $feat('ai-agricultural-technician') }}" class="wa-textlink">Everything Anee can do {!! $arrow !!}</a>
                 </div>
             </div>
@@ -406,7 +406,7 @@
                     <span class="wa-pillar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10"/></svg></span>
                     <span>
                         <h3>One lot, one set of facts</h3>
-                        <p>When to Plant, the Crop Protocol, the <a href="{{ $feat('npk-plus-calculator') }}">NPK Plus calculator</a> and <a href="{{ $feat('satellite-analysis') }}">Satellite Analysis</a> read the same shelves, so they agree about your lot.</p>
+                        <p>When to Plant, the Protocol Builder, the <a href="{{ $feat('npk-plus-calculator') }}">NPK Plus calculator</a> and <a href="{{ $feat('satellite-analysis') }}">Satellite Analysis</a> read the same shelves, so they agree about your lot.</p>
                     </span>
                 </li>
                 <li class="wa-pillar reveal" style="--reveal-delay:.2s">
@@ -486,13 +486,13 @@
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 hp-sec text-center reveal on-dark" style="z-index:1">
             <img src="{{ $faceLg }}" alt="" class="wa-final-face">
             <h2 class="hp-h2">Farm With an AI That <em>Knows Your Field.</em></h2>
-            <p class="hp-p">Create a free account, add your first lot, and let Anee read it before she answers.</p>
+            <p class="hp-p">Add your first lot, and let Anee read it before she answers.</p>
             <div class="hp-cta">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Create your free account {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
                     <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
-                <p class="hp-cta-note">Free forever on Libre. Anee comes with Libre + Anee and the plans above it.</p>
+                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
             </div>
         </div>
     </section>

@@ -202,7 +202,7 @@
     },
     {
       "type": "text",
-      "text": "During flowering and fruit set, you can also spray calcium made from eggshells. Water only to keep the root zone moist, because tomato is very sensitive to flooding and excess moisture brings blight.\n\nIn anee.io, each dose becomes a dated task on the [cropping calendar](/features/cropping-calendar), counted from each lot's transplanting day. On Solo Farmer and Farm Owner, the [inventory](/features/farm-inventory-and-expenses) then takes the urea and potash off your stock as each activity uses them."
+      "text": "During flowering and fruit set, you can also spray calcium made from eggshells. Water only to keep the root zone moist, because tomato is very sensitive to flooding and excess moisture brings blight.\n\nIn anee.io, each dose becomes a dated task on the [cropping calendar](/features/cropping-calendar), counted from each lot's transplanting day. The [inventory](/features/farm-inventory-and-expenses) then takes the urea and potash off your stock as each activity uses them."
     },
     {
       "type": "heading",
@@ -280,7 +280,7 @@
     },
     {
       "type": "text",
-      "text": "Then the [growth stages](/features/growth-stages-and-weather) for 85 Philippine crops show each lot's stage, what to do and what to watch for. Libre is free forever, and these tools come with Libre + Anee.\n\nFor the planting steps in Tagalog, read our guide to [pagtatanim ng gulay](/crops/pagtatanim-ng-gulay)."
+      "text": "Then the [growth stages](/features/growth-stages-and-weather) for 85 Philippine crops show each lot's stage, what to do and what to watch for. Plans start at PHP 195 a month, down from PHP 500 for a limited time.\n\nFor the planting steps in Tagalog, read our guide to [pagtatanim ng gulay](/crops/pagtatanim-ng-gulay)."
     },
     {
       "type": "faq",
@@ -306,8 +306,8 @@
     {
       "type": "cta",
       "title": "Plan your next vegetable season",
-      "text": "Start free, then add the What to Plant Analysis, NPK Plus and the finders with Libre + Anee.",
-      "label": "Sign up free",
+      "text": "Start now, and use the What to Plant Analysis, NPK Plus and the finders for your vegetables.",
+      "label": "Start now",
       "url": "/signup"
     },
     {

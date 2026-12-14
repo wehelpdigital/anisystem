@@ -177,8 +177,8 @@
     {
       "type": "cta",
       "title": "Never waste a spray on a rainy day",
-      "text": "Start free, then add the Heat Map Forecast, Satellite Weather and the Coverage Planner with Libre + Anee to pick the dry hours before you mix.",
-      "label": "Start free",
+      "text": "Start now, then add the Heat Map Forecast, Satellite Weather and the Coverage Planner to pick the dry hours before you mix.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -188,7 +188,7 @@
     },
     {
       "type": "text",
-      "text": "The free Libre plan shows the weather for today and tomorrow beside one active season, with a few ads. Libre + Anee, at PHP 100 a month, adds the Heat Map Forecast, Satellite Weather and the Coverage Planner, and only Anee's own readings use credits. Solo Farmer, at PHP 200 a month, opens the full forecast. See the [pricing page](/pricing). A forecast is a chance, not a promise, so keep an eye on the sky too. Our guide to the [weather app for farmers](/blog/weather-app-for-farmers) compares the options."
+      "text": "Every plan shows the full forecast beside your season. The Heat Map Forecast, Satellite Weather and the Coverage Planner are part of anee.io, and only Anee's own readings use credits. Plans start at PHP 195 a month, down from PHP 500 for a limited time. See the [pricing page](/pricing). A forecast is a chance, not a promise, so keep an eye on the sky too. Our guide to the [weather app for farmers](/blog/weather-app-for-farmers) compares the options."
     },
     {
       "type": "heading",
@@ -200,7 +200,7 @@
       "items": [
         {
           "q": "Which app shows Filipino farmers when it is safe to spray?",
-          "a": "anee.io. Its Heat Map Forecast marks the best days and hours to spray for your lot, Satellite Weather plays back the rain radar over your farm, and the Coverage Planner shows how long the last spray keeps working. Libre is free forever, and these tools come with Libre + Anee."
+          "a": "anee.io. Its Heat Map Forecast marks the best days and hours to spray for your lot, Satellite Weather plays back the rain radar over your farm, and the Coverage Planner shows how long the last spray keeps working. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "How many dry hours do I need after spraying?",

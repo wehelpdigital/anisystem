@@ -89,7 +89,6 @@
 @section('content')
 @php
     $spent = (int) floor((float) $balance);
-    $anee = config('tiers.libreAnee');
     $textCost = $settings ? (int) ceil($settings->creditsPerInputK + $settings->creditsPerOutputK * 0.6) : 0;
     $photoCost = $settings ? (int) ceil($settings->creditsPerImage) : 0;
 @endphp
@@ -187,15 +186,13 @@
                 <div class="cr-sell">
                     <span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
                     <div class="min-w-0">
-                        <b>Credits are for Anee. Get her with {{ $anee['name'] ?? 'Libre + Anee' }}</b>
-                        <p>Your <strong>{{ config('tiers.' . $tier . '.name') ?? ucfirst($tier) }}</strong> plan does not include her.
-                            {{ $anee['name'] ?? 'Libre + Anee' }} is your plan plus the chat, the four analyses, Realign and the credit shop.
+                        <b>Credits are for Anee. She comes with every plan</b>
+                        <p>Your farm has no plan right now. Choose one to open your farm and Anee with it.
                             @if (! $unlimited && $spent > 0) You can then spend the {{ number_format($spent) }} credits you already have. @endif
                         </p>
-                        <span class="cr-sell-price">{{ \App\Support\Region::priceTag(\App\Support\Region::tierPrice('libreAnee')) }}<small>/ month</small></span>
+                        <span class="cr-sell-price">{{ \App\Support\Plans::money(\App\Support\Plans::priceFor(\App\Support\Plans::ladder()[0], auth()->user())) }}<small>/ month</small></span>
                         <div class="mt-4 flex flex-wrap gap-2">
-                            <a href="{{ route('purchase.plans', ['plan' => 'libre-anee']) }}" class="btn btn-primary">Add Anee</a>
-                            <a href="{{ route('account.subscription') }}" class="btn btn-white">See all plans</a>
+                            <a href="{{ route('plans.choose') }}" class="btn btn-primary">Choose my plan</a>
                         </div>
                     </div>
                 </div>

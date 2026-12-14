@@ -289,7 +289,7 @@
                                 <li><b>Keep it from coming back.</b> Put the prevention steps on next season's calendar, and record each outbreak in a note with a photo.</li>
                             @endif
                         </ul>
-                        <p class="mt-3"><a href="{{ route('signup') }}" class="btn btn-accent btn-sm">Start free on anee.io</a></p>
+                        <p class="mt-3"><a href="{{ route('signup') }}" class="btn btn-accent btn-sm">Start now on anee.io</a></p>
                     </section>
 
                     <section class="fs-box">
@@ -322,8 +322,8 @@
                     @endif
                     <div class="sp-promo">
                         <b>A bigger harvest, in one app</b>
-                        <p>When to Plant picks your planting weeks, NPK Plus counts your fertilizer, and Anee, the smart farm technician, names a pest from a photo in Tagalog or English. Your calendar, costs and harvest are kept too, and Libre is free forever.</p>
-                        <a href="{{ route('signup') }}" class="btn btn-accent">Start free</a>
+                        <p>When to Plant picks your planting weeks, NPK Plus counts your fertilizer, and Anee, the smart farm technician, names a pest from a photo in Tagalog or English. Your calendar, costs and harvest are kept too. {{ \App\Support\Plans::line(false) }}</p>
+                        <a href="{{ route('signup') }}" class="btn btn-accent">Start now</a>
                     </div>
                 </aside>
             </div>

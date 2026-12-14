@@ -6,7 +6,7 @@
   "category": "Resources",
   "title": "The Stash: Every PhilRice Magazine Issue, Read Inside anee.io",
   "metaTitle": "PhilRice Magazine: Every Issue in The Stash on anee.io",
-  "metaDescription": "Read every PhilRice Magazine issue inside anee.io. The Stash shelves resources shared by partners, with search by title, topic and year. Free to read.",
+  "metaDescription": "Read every PhilRice Magazine issue inside anee.io. The Stash shelves resources shared by partners, with search by title, topic and year. No credits to read.",
   "focusKeyword": "PhilRice magazine",
   "keywords": [
     "PhilRice magazine",
@@ -82,8 +82,8 @@
     {
       "type": "callout",
       "tone": "info",
-      "title": "Free on every plan",
-      "text": "The Stash comes with every anee.io account, Libre included. Reading costs no credits."
+      "title": "On every plan",
+      "text": "The Stash comes with every anee.io plan. Reading costs no credits."
     },
     {
       "type": "heading",
@@ -97,14 +97,14 @@
         "**Good reading in your pocket.** Partners' magazines and guides open right in the app.",
         "**Learn from other farmers.** Stories of varieties, methods and the people who made them work.",
         "**Find a topic fast.** Search by year, title or subject.",
-        "**Free to read.** No extra app and nothing to pay."
+        "**Nothing extra.** No extra app and no credits."
       ]
     },
     {
       "type": "cta",
       "title": "Open the Stash",
-      "text": "Sign up free and read every PhilRice Magazine issue on your phone.",
-      "label": "Create a free account",
+      "text": "Sign up and read every PhilRice Magazine issue on your phone.",
+      "label": "Get started",
       "url": "/signup"
     },
     {
@@ -120,8 +120,8 @@
           "a": "No. PhilRice Magazine belongs to the Philippine Rice Research Institute. The Stash shelves resources that partners share with anee.io farmers, and each issue links back to its original page."
         },
         {
-          "q": "Is the Stash free?",
-          "a": "Yes, with any anee.io account, Libre included. Reading uses no credits."
+          "q": "Does reading the Stash cost credits?",
+          "a": "No. It comes with every anee.io plan, and reading uses no credits."
         },
         {
           "q": "Which issues are on the shelf?",

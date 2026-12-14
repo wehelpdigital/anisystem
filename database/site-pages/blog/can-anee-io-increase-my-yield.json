@@ -59,7 +59,7 @@
         [
           "Water at the wrong stage",
           "Up to 25 percent",
-          "Crop Protocol gives each lot a watering schedule from twenty years of weather"
+          "When to Plant reads twenty years of weather for each lot"
         ],
         [
           "Days waiting for an answer",
@@ -116,7 +116,7 @@
         },
         {
           "title": "Repeat your best season",
-          "text": "Harvest records keep the yield of every lot, and Compare Reports puts two seasons side by side. Anee then writes a season report on what worked, so the next season starts from your best one."
+          "text": "Harvest records keep the yield of every lot, season after season. Anee then writes a season report on what worked, so the next season starts from your best one."
         }
       ]
     },
@@ -147,8 +147,8 @@
     {
       "type": "cta",
       "title": "Start raising your yield this season",
-      "text": "Sign up free, then add When to Plant, NPK Plus and Anee with Libre plus Anee. Your lots and planting dates give every task its day.",
-      "label": "Start free",
+      "text": "Sign up, then use When to Plant, NPK Plus and Anee on your own lot. Your lots and planting dates give every task its day.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -208,8 +208,8 @@
           "a": "No. Your phone is enough. anee.io reads your lot's location for the weather, Satellite Analysis reads the lot from space, and your photos show pests and diseases, with no extra equipment."
         },
         {
-          "q": "Is anee.io free?",
-          "a": "Yes. The Libre plan is free with one active cropping schedule and the full calendar. Anee and her analyses come with Libre plus Anee and every plan above it."
+          "q": "How much does anee.io cost?",
+          "a": "Yes. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Anee and her analyses are part of anee.io."
         }
       ]
     },

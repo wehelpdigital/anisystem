@@ -32,7 +32,6 @@
     $feat = fn (string $slug) => \App\Support\SitePages::url('features', $slug);
     $blog = fn (string $slug) => \App\Support\SitePages::url('blog', $slug);
     $F = $facts;
-    $plusPrice = \App\Support\Region::money((float) (\App\Support\Region::tierPrice('libreAnee', 'month') ?? 0), 0);
 
     $title = 'Best Farm Management in the Philippines: How to Run a Farm Well';
     $desc = 'Best farm management in the Philippines: plant on the right week, feed the crop right, guard against pests and weather, count every peso per lot, sell well.';
@@ -43,7 +42,7 @@
         . 'the NPK Plus fertilizer calculator for feeding, the pest, disease and weed finders, Satellite Analysis and Satellite Weather for guarding the crop, and the Market Price Forecast for selling. '
         . 'Anee, a smart farm technician, answers in Tagalog, Bisaya, Ilocano or English. '
         . 'It also dates every task from each lot\'s planting day and keeps the costs, workers, stock and harvest. '
-        . 'It is free to start, and Anee with every tool is ' . \App\Support\AneePitch::price() . ' a month.';
+        . 'It is paid by the month. ' . \App\Support\Plans::line();
 
     // The six jobs of farm management: the good practice, and how anee.io carries it.
     $jobs = [
@@ -54,7 +53,7 @@
         ['Manage people fairly', 'Clear tasks, fair daily pay, a record of the days each person worked, and a fair share with the katiwala or tenant.',
             'Workers with daily rates, days off and payroll, logins with the access you choose, and the Hatian Calculator for the harvest share.', $feat('farm-workers-and-payroll'), 'M17 20h5v-1a4 4 0 00-4-4h-1M9 11a4 4 0 100-8 4 4 0 000 8zm8 0a3 3 0 100-6M2 20v-1a5 5 0 015-5h4a5 5 0 015 5v1H2z'],
         ['Count every peso', 'Keep farm money apart from household money, write down every expense, and know the cost per kilo and the profit of each lot.',
-            'Expenses, labor and profit reports per lot and season, and Compare Reports to see which season and which lot paid best.', $feat('profit-report'), 'M12 8c-1.7 0-3 .9-3 2s1.3 2 3 2 3 .9 3 2-1.3 2-3 2m0-8c1.1 0 2.1.4 2.6 1M12 8V7m0 1v8m0 0v1m0-1c-1.1 0-2.1-.4-2.6-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
+            'Expenses, labor and profit reports per lot and season, so you see which lot paid best and what to change next time.', $feat('profit-report'), 'M12 8c-1.7 0-3 .9-3 2s1.3 2 3 2 3 .9 3 2-1.3 2-3 2m0-8c1.1 0 2.1.4 2.6 1M12 8V7m0 1v8m0 0v1m0-1c-1.1 0-2.1-.4-2.6-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
         ['Guard against weather and pests', 'Watch the field every week, plan around typhoons and dry spells, and keep records that support insurance and loans.',
             'Satellite Weather with typhoon tracks, your town\'s twenty years of weather, the pest and disease finders, and the Range Effect calendar.', $feat('satellite-weather'), 'M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z'],
         ['Sell at the right time', 'Know where the price is heading, decide whether to sell wet or dry the harvest first, and keep a list of buyers who pay fairly.',
@@ -115,7 +114,7 @@
         ['Ano ang farm management sa Tagalog?',
             'Pamamahala ng bukid o sakahan. Ito ang pagpaplano kung ano at kailan magtatanim, paggawa ng bawat trabaho sa tamang araw, pag aasikaso ng mga trabahador, pagtatala ng bawat gastos at kita, pagbabantay sa panahon at peste, at pagbebenta sa tamang presyo.'],
         ['Paano pamahalaan nang maayos ang bukid?',
-            'Planuhin ang bawat lote ayon sa DAT o DAS, gawin ang bawat trabaho sa tamang araw, itala ang gastos, sahod at ani, at alamin ang kita ng bawat lote pagkatapos ng anihan. Sa anee.io, pinipili ng When to Plant ang tamang linggo ng pagtatanim, binibilang ng NPK Plus ang abono, at kinikilala ni Anee ang peste mula sa litrato, sa Tagalog. Nasa iisang lugar din ang gastos, sahod at ani. Libre itong simulan.'],
+            'Planuhin ang bawat lote ayon sa DAT o DAS, gawin ang bawat trabaho sa tamang araw, itala ang gastos, sahod at ani, at alamin ang kita ng bawat lote pagkatapos ng anihan. Sa anee.io, pinipili ng When to Plant ang tamang linggo ng pagtatanim, binibilang ng NPK Plus ang abono, at kinikilala ni Anee ang peste mula sa litrato, sa Tagalog. Nasa iisang lugar din ang gastos, sahod at ani. Buwanan ang bayad, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan.'],
     ];
     // The FAQ answers may hold [label](url) links; the schema carries plain words.
     $plainQa = fn (string $s) => preg_replace('/\[([^\]]+)\]\([^)]+\)/', '$1', $s);
@@ -190,13 +189,15 @@
                     count the fertilizer and name pests early, with the work, the people and the money kept in one place.
                 </p>
                 <div class="bf-ctas animate-fade-up" style="animation-delay:.2s">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="#fmJobs" class="hp-alt is-glass">Read the six jobs</a>
                 </div>
+                {{-- The one price line and the offer's clock (2026-12-15). --}}
+                <p class="bf-price-line animate-fade-up" style="animation-delay:.23s"><span>{{ \App\Support\Plans::line(false) }}</span>@include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'dark'])</p>
                 <ul class="bf-ticks animate-fade-up" style="animation-delay:.26s">
                     <li>{!! $mk['y'] !!}Made for palay, mais, gulay and fruit</li>
                     <li>{!! $mk['y'] !!}Every peso counted per lot</li>
-                    <li>{!! $mk['y'] !!}Free to start</li>
+                    <li>{!! $mk['y'] !!}Paid by the month</li>
                 </ul>
             </div>
             <div class="bf-hero-art animate-fade-up" style="animation-delay:.12s">
@@ -372,7 +373,7 @@
                         <a href="{{ $ask }}" class="btn btn-accent btn-lg hp-go"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                         <a href="{{ route('best.software') }}" class="hp-alt">Farm management software</a>
                     </div>
-                    <p class="hp-cta-note">Anee comes with Libre + Anee at {{ $plusPrice }} a month and the plans above it. Libre is free forever.</p>
+                    <p class="hp-cta-note">One free question a week, no account needed. Inside anee.io, Anee is part of the app.</p>
                 </div>
             </div>
         </div>
@@ -404,13 +405,13 @@
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 hp-sec text-center reveal on-dark" style="z-index:1">
             <img src="{{ $faceLg }}" alt="" class="bf-final-face">
             <h2 class="hp-h2">Manage Your Next Season <em>on anee.io.</em></h2>
-            <p class="hp-p">Create a free account and add your first lot. Plan with the tools that raise the harvest, and keep the work, the people and the money of your season in one place.</p>
+            <p class="hp-p">Add your first lot. Plan with the tools that raise the harvest, and keep the work, the people and the money of your season in one place.</p>
             <div class="hp-cta">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
                     <a href="{{ route('how') }}" class="hp-alt is-glass">See how it works</a>
                 </div>
-                <p class="hp-cta-note">Free forever on Libre. No card, no download, any phone.</p>
+                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }} No download, any phone.</p>
             </div>
         </div>
     </section>

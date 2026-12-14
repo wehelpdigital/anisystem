@@ -35,6 +35,10 @@ class GoogleAuthController extends Controller
         if (array_key_exists((string) $request->query('occupation'), User::OCCUPATIONS)) {
             $request->session()->put('signup.occupation', (string) $request->query('occupation'));
         }
+        // And the plan chosen on the signup (2026-12-15): a new account pays for it next.
+        if (in_array(\App\Support\Plans::alias((string) $request->query('plan')), \App\Support\Plans::ladder(), true)) {
+            $request->session()->put('signup.plan', \App\Support\Plans::alias((string) $request->query('plan')));
+        }
 
         return redirect('https://accounts.google.com/o/oauth2/v2/auth?'.http_build_query([
             'client_id' => config('services.google.client_id'),
@@ -142,6 +146,17 @@ class GoogleAuthController extends Controller
 
         if (\App\Support\UserHats::needsChoice($user)) {
             return redirect()->route('account.choose');
+        }
+
+        // No free plan (2026-12-15): a new account pays for the plan it chose, or chooses one.
+        if ($fresh && ! \App\Support\Tier::paid($user)) {
+            $tier = (string) $request->session()->pull('signup.plan', '');
+            if (in_array($tier, \App\Support\Plans::ladder(), true)) {
+                return redirect()->route('checkout', ['item' => $tier . ':month'])
+                    ->with('success', 'Welcome to anee.io! One last step: pay for your plan and your farm opens.');
+            }
+
+            return redirect()->route('plans.choose');
         }
 
         // A signup that began on a members' guide chooses where to go, the guide first (Auth\WelcomeController).

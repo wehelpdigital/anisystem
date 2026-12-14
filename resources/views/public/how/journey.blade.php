@@ -87,10 +87,11 @@
     $hwTop = $hwMode === 'site' ? 'h1' : 'h2';
     $hwHead = $hwMode === 'site' ? 'h2' : 'h3';
     $hwWords = fn (string $s) => collect(preg_split('/\s+/u', trim($s)))->map(fn ($w, $k) => '<span class="hw-w" style="--k:' . $k . '">' . e($w) . '</span>')->implode(' ');
-    // Up top, how many tools there are and how many are free (2026-10-28, the owner: "mention the total number of tools
+    // Up top, how many tools there are and how many come with every plan (2026-10-28, the owner: "mention the total number of tools
     // that anee.io has up top"), counted from the list itself, as the dashboard's tour counts them.
     $hwAll = collect($hwStages)->flatMap(fn ($s) => array_filter($s['items']));
-    $hwFirstPlan = array_key_first(array_filter(config('tiers'), fn ($t, $k) => $k !== 'admin', ARRAY_FILTER_USE_BOTH));
+    // The first paid plan (2026-12-15): its tools are "on every plan"; the rest are "part of anee.io". No plan is named.
+    $hwFirstPlan = \App\Support\Plans::ladder()[0] ?? 'binhi';
     $hwTally = ['tools' => $hwAll->count(), 'free' => $hwAll->filter(fn ($it) => ($it['plan']['tier'] ?? null) === $hwFirstPlan)->count(), 'anee' => $hwAll->filter(fn ($it) => $it['anee'])->count()];
 @endphp
 
@@ -174,7 +175,7 @@
     .hw-h1 em { font-style: normal; color: var(--acc); }
     .hw-lede { margin: 1.1rem auto 0; max-width: 40rem; font-size: 1.04rem; line-height: 1.65; color: var(--mute); }
     .hw-btns { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
-    /* The tally up top: how many tools, steps, free ones and Anee's own, counted up as the page opens. */
+    /* The tally up top: how many tools, steps, the ones on every plan and Anee's own, counted up as the page opens. */
     .hw-tally { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; max-width: 40rem; margin: 1.3rem auto 0; }
     @media (max-width: 560px) { .hw-tally { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 22rem; } }
     .hw-tally > span { display: grid; justify-items: center; gap: .15rem; padding: .7rem .5rem; border-radius: 1rem; background: rgb(255 255 255 / .05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .09);
@@ -778,7 +779,7 @@
         border-radius: .75rem; background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12);
         font-size: .8rem; font-weight: 800; line-height: 1.35; color: var(--ink); }
     .hw-plan i { flex: none; width: .6rem; height: .6rem; margin-top: .3rem; border-radius: 999px; background: var(--leaf); box-shadow: 0 0 0 3px rgb(168 204 126 / .18); }
-    .hw-plan.is-libreAnee i { background: var(--acc); box-shadow: 0 0 0 3px rgb(245 197 24 / .22); }
+    .hw-plan.is-part i { background: var(--acc); box-shadow: 0 0 0 3px rgb(245 197 24 / .22); }
     .hw-plan.is-solo i { background: #7fb24e; }
     .hw-plan.is-owner i { background: #e4f1d4; box-shadow: 0 0 0 3px rgb(228 241 212 / .2); }
     .hw-plan small { display: block; margin-top: .1rem; font-size: .74rem; font-weight: 700; color: var(--mute); }
@@ -1249,13 +1250,13 @@
             <div class="hw-tally">
                 <span class="is-gold"><b data-hw-count="{{ $hwTally['tools'] }}">{{ $hwTally['tools'] }}</b><small>tools in one app</small></span>
                 <span><b data-hw-count="{{ count($hwStages) }}">{{ count($hwStages) }}</b><small>steps, one season</small></span>
-                <span><b data-hw-count="{{ $hwTally['free'] }}">{{ $hwTally['free'] }}</b><small>free on every plan</small></span>
+                <span><b data-hw-count="{{ $hwTally['free'] }}">{{ $hwTally['free'] }}</b><small>on every plan</small></span>
                 <span><b data-hw-count="{{ $hwTally['anee'] }}">{{ $hwTally['anee'] }}</b><small>run by Anee herself</small></span>
             </div>
             <p class="hw-lede">{{ $hwTally['tools'] }} tools that follow your season the way a farm lives it: plan, build the plan, plant, grow, protect, harvest, then look back. Every step has its tools, and Anee, your smart farm technician, works beside you at each one.</p>
             <div class="hw-btns">
                 @if ($hwMode === 'site')
-                    <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start free</a>
+                    <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
                 @endif
                 <button type="button" class="hw-ghost" data-hw-go="{{ $hwStages[0]['key'] }}">See the {{ \App\Support\HowItWorks::stepWord() }} steps
                     <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6"/></svg>
@@ -1322,7 +1323,7 @@
                      plan it comes with, Anee's mark), the cards rising in as the step is reached and a light passing from
                      card to card while it is on screen. The dashboard's tour keeps the burst around Anee. --}}
                 @php
-                    $hwFreeTier = $hwFreeTier ?? array_key_first(array_filter(config('tiers'), fn ($t, $k) => $k !== 'admin', ARRAY_FILTER_USE_BOTH));
+                    $hwFreeTier = $hwFirstPlan;
                     $dkFree = count(array_filter($st['items'], fn ($t) => ($t['plan']['tier'] ?? '') === $hwFreeTier));
                     $dkAnee = count(array_filter($st['items'], fn ($t) => $t['anee']));
                     // On a desk, the columns that leave the fewest gaps in the last row (four when it is a tie).
@@ -1364,7 +1365,7 @@
                                     <span class="hw-txt"><b>{{ $it['name'] }}</b><small>{{ $it['short'] }}</small></span>
                                     @if ($it['anee'])<span class="hw-by"><img src="{{ asset('images/anee/avatar-160.jpg') }}" alt="">Anee</span>@endif
                                     <span class="hw-dk-foot">
-                                        <em class="hw-dk-plan {{ $dkIsFree ? 'is-free' : '' }}">{{ $dkIsFree ? 'Free' : $it['plan']['name'] }}</em>
+                                        <em class="hw-dk-plan {{ $dkIsFree ? 'is-free' : '' }}">{{ $dkIsFree ? 'Every plan' : 'Part of anee.io' }}</em>
                                         <i class="hw-plus {{ $it['video'] ? '' : 'is-words' }}" aria-hidden="true"></i>
                                     </span>
                                 </button>
@@ -1379,7 +1380,7 @@
                                         @if (! empty($it['helps']))
                                             <div class="hw-helps"><div class="hw-helps-h">How it helps your crops and your farm</div>@foreach ($it['helps'] as $h)<div class="hw-helps-i">{!! \App\Support\HowItWorks::helpHtml($h) !!}</div>@endforeach</div>
                                         @endif
-                                        <div class="hw-plan is-{{ $it['plan']['tier'] }}"><i aria-hidden="true"></i><span>{{ $it['plan']['says'] }}@if ($it['plan']['more'])<small>{{ $it['plan']['more'] }}</small>@endif</span></div>
+                                        <div class="hw-plan {{ ($it['plan']['tier'] ?? '') === $hwFirstPlan ? '' : 'is-part' }}"><i aria-hidden="true"></i><span>{{ ($it['plan']['tier'] ?? '') === $hwFirstPlan ? 'On every plan' : 'Part of anee.io' }}</span></div>
                                         @if ($link)
                                             <a class="hw-link" href="{{ $link[0] }}">{{ $link[1] }}
                                                 <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1455,9 +1456,9 @@
                                     @if (! empty($it['helps']))
                                         <div class="hw-helps"><div class="hw-helps-h">How it helps your crops and your farm</div>@foreach ($it['helps'] as $h)<div class="hw-helps-i">{!! \App\Support\HowItWorks::helpHtml($h) !!}</div>@endforeach</div>
                                     @endif
-                                    {{-- The plan it comes with, read off config/tiers.php (2026-10-18). A div, so the
+                                    {{-- What it comes with (2026-10-18), naming no plan since 2026-12-15. A div, so the
                                          film modal's paragraph rule leaves it be. --}}
-                                    <div class="hw-plan is-{{ $it['plan']['tier'] }}"><i aria-hidden="true"></i><span>{{ $it['plan']['says'] }}@if ($it['plan']['more'])<small>{{ $it['plan']['more'] }}</small>@endif</span></div>
+                                    <div class="hw-plan {{ ($it['plan']['tier'] ?? '') === $hwFirstPlan ? '' : 'is-part' }}"><i aria-hidden="true"></i><span>{{ ($it['plan']['tier'] ?? '') === $hwFirstPlan ? 'On every plan' : 'Part of anee.io' }}</span></div>
                                     @if ($link)
                                         <a class="hw-link" href="{{ $link[0] }}">{{ $link[1] }}
                                             <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1485,13 +1486,13 @@
             <span class="hw-loop" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.1 15a7.5 7.5 0 0013.4 1.5M18.9 9A7.5 7.5 0 005.5 7.5"/></svg></span>
             <p class="hw-step">And then <span>season after season</span></p>
             <{{ $hwHead }} class="hw-h2">The next season starts smarter</{{ $hwHead }}>
-            <p>Your best lot becomes next season's protocol, Compare Reports shows what changed, and Anee reads it all with you. Every season you record makes the next one easier to plan.</p>
+            <p>Your best lot's season goes into the Protocol Builder, the Anee Season Report says what to change, and Anee reads it all with you. Every season you record makes the next one easier to plan.</p>
             {{-- The loop of a season into the next, as three cards (2026-10-28, the owner: "make ... the lower parts of
                  /how-it-works look better"). --}}
             <div class="hw-cycle">
                 @foreach ([
-                    ['icons/checklist.png', 'Your best lot, as a recipe', 'View as Protocol writes what worked, step by step, ready for the next season.'],
-                    ['icons/ab-testing.png', 'What changed, side by side', 'Compare Reports sets this season against the last, and Anee explains why the numbers moved.'],
+                    ['icons/checklist.png', 'Your best lot, as a recipe', 'Write what worked into the Protocol Builder, on a day count, ready for the next season.'],
+                    ['icons/ab-testing.png', 'What to change, in plain words', 'The Anee Season Report reads the season you kept and says what to change next time.'],
                     ['anee/avatar-160.jpg', 'A plan that starts ahead', 'Anee reads every record you kept, so the next plan starts from your own numbers, not from zero.'],
                 ] as $i => [$icon, $t, $w])
                     <div class="hw-cy" style="--k: {{ $i }}">

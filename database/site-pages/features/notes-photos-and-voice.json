@@ -6,7 +6,7 @@
   "category": "Records",
   "title": "Farm Notes With Photos, Videos and Voice, Made in the Field",
   "metaTitle": "Farm Notes App: Photos, Videos and Voice Notes",
-  "metaDescription": "Farm notes the fast way: snap a photo, film a clip or speak, and Anee reads them to name a pest or find a lot's real stage. Start free on anee.io.",
+  "metaDescription": "Farm notes the fast way: snap a photo, film a clip or speak, and Anee reads them to name a pest or find a lot's real stage, on anee.io.",
   "focusKeyword": "farm notes",
   "keywords": [
     "farm notes",
@@ -48,7 +48,7 @@
     },
     {
       "type": "text",
-      "text": "Voice notes play right on the card, in notes, on activities and in chat. Photos, clips and voice notes can also ride on any activity, so the proof of the work sits beside the task. Photos and voice notes work on every plan, and video recording comes with Solo Farmer and Farm Owner."
+      "text": "Voice notes play right on the card, in notes, on activities and in chat. Photos, clips and voice notes can also ride on any activity, so the proof of the work sits beside the task. Photos, voice notes and video recording work on every plan."
     },
     {
       "type": "heading",
@@ -104,7 +104,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, notes included. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply."
+      "text": "Notes come with every plan, and these tools are part of anee.io, with AI credits for Anee. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -124,8 +124,8 @@
     {
       "type": "cta",
       "title": "Start your farm notebook",
-      "text": "Sign up free. Farm notes, photos, voice notes, drawings and tags are all on the free Libre plan.",
-      "label": "Start free",
+      "text": "Sign up. Farm notes, photos, voice notes and tags come with every plan.",
+      "label": "Start now",
       "url": "/signup"
     },
     {

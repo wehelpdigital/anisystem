@@ -6,7 +6,7 @@
   "category": "Workers",
   "title": "Team Logins: Each Worker Opens Only What You Allow",
   "metaTitle": "Team Logins for Your Farm: Worker Access by Module",
-  "metaDescription": "Team logins on anee.io let each worker follow the plan a Crop Protocol Analysis wrote. Pick none, view or edit per module and see who changed what.",
+  "metaDescription": "Team logins on anee.io let each worker follow the season's plan on their own phone. Pick none, view or edit per module and see who changed what.",
   "focusKeyword": "team logins",
   "keywords": [
     "team logins",
@@ -15,7 +15,7 @@
     "fertilizer urea",
     "palay"
   ],
-  "excerpt": "Team logins in anee.io give each worker, foreman or partner an account of their own on your farm. You decide, module by module, what each person may open and what they may change. The crew then follows a plan Anee's Crop Protocol Analysis can write for each lot. The season also keeps a diary of every change, with the name of the person who made it.",
+  "excerpt": "Team logins in anee.io give each worker, foreman or partner an account of their own on your farm. You decide, module by module, what each person may open and what they may change. The crew then follows the plan you built for each lot in the Protocol Builder. The season also keeps a diary of every change, with the name of the person who made it.",
   "heroImage": {
     "src": "/images/site/app/how/access.webp",
     "alt": "The Edit Worker sheet in anee.io with the Login access card open: Send registration link, Set a password and a Create login button for team logins",
@@ -97,7 +97,7 @@
     },
     {
       "type": "text",
-      "text": "Logins also open the season's [Collab Room](/features/collab-room), where the team chats and draws on one whiteboard. A worker with no login can still get the [morning plan email](/features/morning-plan-email) with their own tasks, as long as their card has an email address."
+      "text": "A worker with no login can still get the [morning plan email](/features/morning-plan-email) with their own tasks, as long as their card has an email address."
     },
     {
       "type": "heading",
@@ -106,7 +106,7 @@
     },
     {
       "type": "text",
-      "text": "Each season keeps a logs diary under Settings. It lists what was done, whose hand did it and when, and you can narrow it to one person. So when a date moved and nobody remembers why, the diary answers.\n\nWorker logins and the logs diary come with the Farm Owner plan. See [farm workers and payroll](/features/farm-workers-and-payroll) for the roster, rates and payroll days that come before them."
+      "text": "Each season keeps a logs diary under Settings. It lists what was done, whose hand did it and when, and you can narrow it to one person. So when a date moved and nobody remembers why, the diary answers.\n\nWorker logins are part of anee.io, and the logs diary comes with every plan. See [farm workers and payroll](/features/farm-workers-and-payroll) for the roster, rates and payroll days that come before them."
     },
     {
       "type": "heading",
@@ -122,14 +122,14 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the season's fertilizer, spray and field tasks for each lot, dated, so the foreman follows the board and not memory.",
+        "**[Protocol Builder](/features/protocol-builder)** holds the season's fertilizer, spray and field tasks for each lot by day count, so the foreman follows the board and not memory.",
         "**[Chat with Anee](/features/ai-agricultural-technician)**: with Chat Anee switched on, a worker at the far lot sends a photo, and Anee names the pest, disease or deficiency and what to do first, in Tagalog, Taglish or English.",
         "**[Satellite Weather](/features/satellite-weather)** shows rain and typhoons near the lot, so you move the spray day before the crew walks out."
       ]
     },
     {
       "type": "text",
-      "text": "Libre is free forever. The analyses come with Libre + Anee at PHP 100 a month, while team logins come with the Farm Owner plan, shown on the pricing page."
+      "text": "Team logins and the analyses are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -149,7 +149,7 @@
     {
       "type": "cta",
       "title": "Give your crew their own logins",
-      "text": "Team logins come with the Farm Owner plan, along with the Collab Room and the logs diary. Compare the plans and pick the one that fits your farm.",
+      "text": "Team logins are part of anee.io, and the [pricing page](/pricing) shows the plan that has them. Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
       "label": "See the plans",
       "url": "/pricing"
     },
@@ -163,7 +163,7 @@
       "items": [
         {
           "q": "Which plan has team logins?",
-          "a": "Worker logins, access by module and the logs diary come with the Farm Owner plan. Solo Farmer has the worker roster and payroll, but no logins."
+          "a": "Worker logins and access by module are part of anee.io, and the [pricing page](/pricing) shows the plan that has them. Every plan has the worker roster, payroll and the logs diary."
         },
         {
           "q": "Does a worker need a smartphone?",
@@ -192,8 +192,8 @@
           "url": "/features/farm-workers-and-payroll"
         },
         {
-          "label": "Collab Room",
-          "url": "/features/collab-room"
+          "label": "Daily Farm Tasks",
+          "url": "/features/daily-farm-tasks"
         },
         {
           "label": "Morning plan email",

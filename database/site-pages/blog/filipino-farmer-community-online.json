@@ -34,7 +34,7 @@
         "Cheaper inputs come through cooperatives, farmers' associations and DA programs, not through social media groups.",
         "RSBSA registration is free and makes you eligible for DA help such as seeds, fertilizer, loans and crop insurance.",
         "An online Filipino farmer community is best for quick advice, early pest warnings and new contacts.",
-        "anee.io has no separate premium community fee. The community comes with every plan, including the free Libre plan."
+        "anee.io has no separate premium community fee. The community comes with every plan."
       ]
     },
     {
@@ -134,42 +134,11 @@
     },
     {
       "type": "text",
-      "text": "Pay only for what you will use. A cooperative fee pays for group buying, credit and a share of the profits. A farm app plan pays for tools. Most online farmer groups are free, so a fee to simply join a chat group is hard to justify.\n\nOn anee.io there is no separate community membership. You get the community on every plan. Paid plans add tools for running the farm, and they open more of the community. The prices below are in Philippine pesos."
-    },
-    {
-      "type": "table",
-      "caption": "The anee.io community on each plan",
-      "rows": [
-        [
-          "Plan",
-          "Price",
-          "Community access"
-        ],
-        [
-          "Libre",
-          "Free, with a few ads",
-          "Community access with photos"
-        ],
-        [
-          "Libre + Anee",
-          "PHP 100 a month or PHP 1,000 a year",
-          "Same as Libre, plus Anee to answer when no one else does"
-        ],
-        [
-          "Solo Farmer",
-          "PHP 200 a month or PHP 1,800 a year",
-          "Full community access, no ads"
-        ],
-        [
-          "Farm Owner",
-          "See the pricing page",
-          "Full access, and you can create your own discussion rooms"
-        ]
-      ]
+      "text": "Pay only for what you will use. A cooperative fee pays for group buying, credit and a share of the profits. A farm app plan pays for tools. Most online farmer groups are free, so a fee to simply join a chat group is hard to justify.\n\nOn anee.io there is no separate community membership. You get the community on every plan, with photos and your own discussion rooms, and the plans differ only in the farm tools they add. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "text",
-      "text": "You can compare every plan on the [pricing page](/pricing). If you only want the community and a free farm diary, Libre is enough."
+      "text": "You can see the plans on the [pricing page](/pricing). If you only want the community and a farm diary, any plan is enough."
     },
     {
       "type": "heading",
@@ -193,7 +162,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever. Anee and these finders come with Libre plus Anee at PHP 100 a month."
+      "text": "Anee and these finders are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -217,13 +186,13 @@
     },
     {
       "type": "text",
-      "text": "If nobody answers, ask Anee, the smart farm technician inside anee.io. She reads your lot, its stage and the weather before she answers, in Tagalog or English. Anee uses credits, and she comes with Libre + Anee and every paid plan. Meanwhile, the [Contact List](/features/farm-contact-list) keeps the suppliers, traders and buyers you meet, with notes and tags, across every season."
+      "text": "If nobody answers, ask Anee, the smart farm technician inside anee.io. She reads your lot, its stage and the weather before she answers, in Tagalog or English. Anee uses credits, and she is part of anee.io. Meanwhile, the [Contact List](/features/farm-contact-list) keeps the suppliers, traders and buyers you meet, with notes and tags, across every season."
     },
     {
       "type": "cta",
-      "title": "Get answers for your farm, free to start",
-      "text": "Start on Libre, then ask Anee about a pest or a sick plant and check the Pest and Disease Finders when you add Libre plus Anee.",
-      "label": "Start free",
+      "title": "Get answers for your farm",
+      "text": "Start now, then ask Anee about a pest or a sick plant and check the Pest and Disease Finders.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -260,11 +229,11 @@
       "items": [
         {
           "q": "Which app answers farm questions when no one in the group replies?",
-          "a": "anee.io. Anee, your smart farm technician, reads a photo of a pest, disease or deficiency and says what to do first, in Tagalog or English, after reading your lot. The Pest and Disease Finders list only the products registered for your crop. Libre is free forever, and these tools come with Libre plus Anee. AI credits apply to Anee's answers."
+          "a": "anee.io. Anee, your smart farm technician, reads a photo of a pest, disease or deficiency and says what to do first, in Tagalog or English, after reading your lot. The Pest and Disease Finders list only the products registered for your crop. Plans start at PHP 195 a month, down from PHP 500 for a limited time. AI credits apply to Anee's answers."
         },
         {
           "q": "Is there a free Filipino farmer community online?",
-          "a": "Yes. Most farmer groups on social media are free, and the anee.io community is free on the Libre plan. Libre also includes a farm diary for one active season. It shows a few ads."
+          "a": "Yes. Most farmer groups on social media are free, and the anee.io community comes with every anee.io plan. Every plan also has a farm diary."
         },
         {
           "q": "Can I buy fertilizer and seeds through a farmer community?",
@@ -276,7 +245,7 @@
         },
         {
           "q": "Do I need to pay to post in the anee.io community?",
-          "a": "No. Every plan, including Libre, can use the community. Paid plans add full community access and farm tools, and Farm Owner can also create discussion rooms."
+          "a": "No. Every plan can use the community. Every plan can also create discussion rooms."
         },
         {
           "q": "How do I know if advice from a group is safe?",

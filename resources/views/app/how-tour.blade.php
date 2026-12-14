@@ -42,17 +42,19 @@
             $htTools[$it['key']] = ['name' => $it['name'], 'short' => $it['short'], 'what' => HowItWorks::plain($it['what']), 'gets' => array_map([HowItWorks::class, 'plain'], $it['gets']), 'helps' => array_map([HowItWorks::class, 'helpHtml'], $it['helps'] ?? []),
                 'anee' => (bool) $it['anee'], 'icon' => asset('images/' . $it['icon']), 'shot' => $shot[0] ?? null, 'plan' => $it['plan']['says'] ?? '', 'more' => $it['plan']['more'] ?? null,
                 'href' => $link[0] ?? null, 'go' => $link[1] ?? null, 'step' => $si];
-            $htPlans[$it['plan']['tier'] ?? 'libre'] = ($htPlans[$it['plan']['tier'] ?? 'libre'] ?? 0) + 1;
-            $htOwn[$it['plan']['tier'] ?? 'libre'][] = $it['key'];
+            $htTier = $it['plan']['tier'] ?? (\App\Support\Plans::ladder()[0] ?? 'binhi');
+            $htPlans[$htTier] = ($htPlans[$htTier] ?? 0) + 1;
+            $htOwn[$htTier][] = $it['key'];
         }
     }
     $htCount = count($htTools);
     // What each plan opens, counted up the ladder: a plan has its own tools and every one below it.
     $htLadder = [];
     $htSum = 0;
-    foreach (array_filter(config('tiers'), fn ($t, $k) => $k !== 'admin', ARRAY_FILTER_USE_BOTH) as $k => $t) {
+    // The paid plans in their order (2026-12-15): no free plan, never 'none' or 'admin'.
+    foreach (\App\Support\Plans::ladder() as $k) {
         $htSum += $htPlans[$k] ?? 0;
-        $htLadder[] = ['name' => $t['name'], 'n' => $htSum, 'own' => $htPlans[$k] ?? 0, 'keys' => $htOwn[$k] ?? []];
+        $htLadder[] = ['name' => \App\Support\Plans::name($k), 'n' => $htSum, 'own' => $htPlans[$k] ?? 0, 'keys' => $htOwn[$k] ?? []];
     }
     $htFree = $htLadder[0]['n'] ?? 0;
     $htMaxStep = max(array_map(fn ($s) => count(array_filter($s['items'])), $htStages));
@@ -313,7 +315,7 @@
                 <div class="hwt-stats" data-in style="--d: 240ms">
                     <div class="hwt-stat"><b data-count="{{ count($htStages) }}">{{ count($htStages) }}</b><span>steps in a season</span></div>
                     <div class="hwt-stat"><b data-count="{{ $htCount }}">{{ $htCount }}</b><span>tools that work together</span></div>
-                    <div class="hwt-stat is-gold"><b data-count="{{ $htFree }}">{{ $htFree }}</b><span>free on every plan</span></div>
+                    <div class="hwt-stat is-gold"><b data-count="{{ $htFree }}">{{ $htFree }}</b><span>on every plan</span></div>
                 </div>
                 <button type="button" class="stm-next" data-stm-next data-in style="--d: 320ms">See the season, step by step
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-6-6l6 6 6-6"/></svg></button>
@@ -426,8 +428,8 @@
     {{-- 5. What each plan opens --}}
     <section class="stm-scene" data-title="The plans">
         <div class="stm-wrap">
-            <span class="stm-kick" data-in>Start free, grow when you are ready</span>
-            <h2 class="stm-h2" data-in style="--d: 80ms">{{ $htFree }} of the {{ $htCount }} tools are free on every plan.</h2>
+            <span class="stm-kick" data-in>Start small, grow when you are ready</span>
+            <h2 class="stm-h2" data-in style="--d: 80ms">{{ $htFree }} of the {{ $htCount }} tools come with every plan.</h2>
             <p class="stm-p" data-in style="--d: 140ms">Each plan keeps every tool of the plans before it and adds its own. Open a plan to see its tools, and tap one to see what it does.</p>
             {{-- Each plan opens to its tools (2026-10-28, the owner: "show all the free tools if you expand libre, then show the
                  all tools that encompasses libre + anee and so on ... expandable contractable ... clickable as well to show
@@ -446,7 +448,7 @@
                         <div class="hwt-plb" id="hwtPl{{ $i }}" role="region" aria-label="{{ $pl['name'] }} tools" hidden><div><div class="hwt-plb-in">
                             @foreach (array_reverse(array_slice($htLadder, 0, $i + 1), true) as $j => $from)
                                 @if ($from['keys'])
-                                    <p class="hwt-plb-h">{{ $j === $i ? ($i === 0 ? 'Free on every plan' : 'Added with ' . $from['name']) : 'Kept from ' . $from['name'] }} <em>{{ count($from['keys']) }}</em></p>
+                                    <p class="hwt-plb-h">{{ $j === $i ? ($i === 0 ? 'On every plan' : 'Added with ' . $from['name']) : 'Kept from ' . $from['name'] }} <em>{{ count($from['keys']) }}</em></p>
                                     <div class="hwt-plb-g">
                                         @foreach ($from['keys'] as $k => $key)
                                             @php $t = $htTools[$key]; @endphp

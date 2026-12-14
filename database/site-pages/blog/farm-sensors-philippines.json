@@ -195,8 +195,8 @@
     {
       "type": "cta",
       "title": "Plan around the weather, not a gadget",
-      "text": "Start free, then read your lot with Satellite Analysis and plan the planting weeks with the When to Plant Analysis when you add Anee.",
-      "label": "Start free",
+      "text": "Start now, read your lot with Satellite Analysis and plan the planting weeks with the When to Plant Analysis.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -209,7 +209,7 @@
       "items": [
         {
           "q": "Does anee.io connect to soil sensors or weather stations?",
-          "a": "No. anee.io does not connect to sensors or machines. Satellite Analysis reads crop stress and dry spots from two kinds of satellites, Satellite Weather tracks rain and typhoons near the lot, and the When to Plant Analysis reads twenty years of your town's weather. These come with Libre plus Anee, and Libre is free forever. Your own notes and readings fill in the rest."
+          "a": "No. anee.io does not connect to sensors or machines. Satellite Analysis reads crop stress and dry spots from two kinds of satellites, Satellite Weather tracks rain and typhoons near the lot, and the When to Plant Analysis reads twenty years of your town's weather. These are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Your own notes and readings fill in the rest."
         },
         {
           "q": "What is the cheapest sensor for a rice farm?",

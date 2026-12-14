@@ -47,6 +47,7 @@
     .hwi-h { margin-top: .5rem; font-family: var(--font-heading); font-size: clamp(1.8rem, 4.4vw, 2.7rem); font-weight: 800; line-height: 1.1; color: #fff; text-wrap: balance; }
     .hwi-h em { font-style: normal; color: #f5c518; }
     .hwi-p { margin-top: .9rem; font-size: 1rem; line-height: 1.65; color: #c9d8b8; }
+    .hwi-clock { margin-top: .8rem; }
     .hwi-pts { display: grid; gap: .45rem; margin: 1rem 0 0; padding: 0; list-style: none; }
     .hwi-pts li { display: flex; align-items: center; gap: .55rem; font-size: .92rem; font-weight: 700; color: #eef4e6; }
     .hwi-pts svg { flex: none; width: 1.3rem; height: 1.3rem; padding: .2rem; border-radius: 999px; color: #2b2100; background: #f5c518; }
@@ -72,12 +73,13 @@
 @section('content')
     @include('public.how.journey', ['hwMode' => 'site'])
 
-    {{-- The way in (2026-10-28, the owner: "make ... the lower parts of /how-it-works look better"): one card, the free
-         start and the plans on the left, the two other doors on the right (how Anee differs, one free question). --}}
+    {{-- The way in (2026-10-28, the owner: "make ... the lower parts of /how-it-works look better"): one card, the price
+         line and the plans on the left, the two other doors on the right (how Anee differs, one free question). Since
+         2026-12-15 no free plan and no plan named: "on every plan" and the one price line, with the offer's clock. --}}
     @php
         $hwAllTools = collect(\App\Support\HowItWorks::stages())->flatMap(fn ($s) => array_filter($s['items']));
-        $hwFreeTier = array_key_first(array_filter(config('tiers'), fn ($t, $k) => $k !== 'admin', ARRAY_FILTER_USE_BOTH));
-        $hwFreeTools = $hwAllTools->filter(fn ($it) => ($it['plan']['tier'] ?? null) === $hwFreeTier)->count();
+        $hwFirstPlan = \App\Support\Plans::ladder()[0] ?? 'binhi';
+        $hwEveryTools = $hwAllTools->filter(fn ($it) => ($it['plan']['tier'] ?? null) === $hwFirstPlan)->count();
     @endphp
     <section class="hwi">
         <div class="hwi-in reveal">
@@ -85,14 +87,15 @@
                 <div class="hwi-copy">
                     <p class="hwi-kick">Your season, start to finish</p>
                     <h2 class="hwi-h">Bring your next season to <em>anee.io</em></h2>
-                    <p class="hwi-p">Start free on the Libre plan, with no payment and no trial clock. {{ $hwFreeTools }} of the {{ $hwAllTools->count() }} tools are free on every plan. Anee and every analysis and calculator, from When to Plant to NPK Plus, come with {{ \App\Support\Tier::planName('libreAnee') }} at {{ \App\Support\Region::priceTag(\App\Support\Region::tierPrice('libreAnee', 'month')) }} a month, and AI runs use credits.</p>
+                    <p class="hwi-p">{{ \App\Support\Plans::line(false) }} {{ $hwEveryTools }} of the {{ $hwAllTools->count() }} tools come with every plan, from the farm calendar to the finders, workers and pay. When to Plant, NPK Plus, Anee and the other analyses are part of anee.io too.</p>
+                    <p class="hwi-clock">@include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'dark'])</p>
                     <ul class="hwi-pts">
-                        @foreach (['No payment and no trial clock', 'Works at the far lot, without signal', 'Anee answers in Tagalog or English'] as $pt)
+                        @foreach (['Paid by the month', 'Works at the far lot, without signal', 'Anee answers in Tagalog or English'] as $pt)
                             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{ $pt }}</li>
                         @endforeach
                     </ul>
                     <div class="hwi-btns">
-                        <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start free</a>
+                        <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
                         <a href="{{ route('pricing') }}" class="hwi-ghost">See the plans</a>
                     </div>
                 </div>

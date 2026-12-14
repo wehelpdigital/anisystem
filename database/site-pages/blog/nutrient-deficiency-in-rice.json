@@ -16,7 +16,7 @@
     "zinc deficiency in rice",
     "leaf color chart"
   ],
-  "excerpt": "You can spot a nutrient deficiency in rice by where and how the leaves change color. Older leaves gone yellowish green point to nitrogen, short plants with dark leaves standing straight up point to phosphorus, and deep green plants whose leaf edges turn yellowish brown point to potassium. Dusty brown spots on the upper leaves 2 to 4 weeks after transplanting point to zinc. In anee.io, the Nutrient Deficiency Finder names the likely gap and the free LCC Checker reads the chart.",
+  "excerpt": "You can spot a nutrient deficiency in rice by where and how the leaves change color. Older leaves gone yellowish green point to nitrogen, short plants with dark leaves standing straight up point to phosphorus, and deep green plants whose leaf edges turn yellowish brown point to potassium. Dusty brown spots on the upper leaves 2 to 4 weeks after transplanting point to zinc. In anee.io, the Nutrient Deficiency Finder names the likely gap and the LCC Checker reads the chart.",
   "heroImage": {
     "src": "/images/site/guides/blog-nutrient-deficiency-in-rice.webp",
     "alt": "A farmer in Bohol stands on a bund in the middle of her green rice field, checking the crop for signs of nutrient deficiency in rice",
@@ -162,14 +162,14 @@
       "ordered": false,
       "items": [
         "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** asks which leaves changed and how, then names the likely missing nutrient, from nitrogen to zinc.",
-        "**[LCC Checker](/features/lcc-checker)**, free on Libre, turns your leaf color chart reading into a yes or no on nitrogen.",
+        "**[LCC Checker](/features/lcc-checker)**, turns your leaf color chart reading into a yes or no on nitrogen.",
         "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** help you rule out tungro and other diseases that look like hunger.",
         "**[NPK Plus Calculator](/features/npk-plus-calculator)** shows whether your plan was short on nitrogen, phosphorus or potassium in the first place."
       ]
     },
     {
       "type": "text",
-      "text": "Or take a photo of the leaves and send it to [Anee, the smart farm technician](/features/ai-agricultural-technician) inside anee.io. She answers in Tagalog or English with your farm in mind: the lot, its growth stage, the weather and the fertilizer you already applied. Her answers use credits, so treat her reading as a strong lead and confirm it in the field.\n\nLibre is free forever and includes the LCC Checker. The finders, NPK Plus and Anee come with Libre plus Anee at PHP 100 a month."
+      "text": "Or take a photo of the leaves and send it to [Anee, the smart farm technician](/features/ai-agricultural-technician) inside anee.io. She answers in Tagalog or English with your farm in mind: the lot, its growth stage, the weather and the fertilizer you already applied. Her answers use credits, so treat her reading as a strong lead and confirm it in the field.\n\nThe LCC Checker, the finders, NPK Plus and Anee are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
@@ -188,7 +188,7 @@
       "items": [
         {
           "q": "Which app helps find nutrient deficiency in rice?",
-          "a": "anee.io. The Nutrient Deficiency Finder names the likely missing nutrient from the leaves, the LCC Checker reads the leaf color chart, and Anee reads a photo with your lot's stage in mind. Only the LCC Checker is free on Libre, and the others come with Libre plus Anee at PHP 100 a month."
+          "a": "anee.io. The Nutrient Deficiency Finder names the likely missing nutrient from the leaves, the LCC Checker reads the leaf color chart, and Anee reads a photo with your lot's stage in mind. The LCC Checker and the others are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Why are only some hills yellow or brown?",

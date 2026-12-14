@@ -193,13 +193,13 @@
     },
     {
       "type": "text",
-      "text": "On the records side, [growth stages](/features/growth-stages-and-weather) show each lot's stage on any date you pick. Every lot counts from its own day zero, so a lot transplanted a week later gets its tillering dose a week later. Write the doses once in the [Protocol Builder](/features/protocol-builder), and they land on the cropping calendar with the right dates. On Solo Farmer and Farm Owner, each urea task you tick done takes its bags out of stock.\n\nLibre is free forever and includes the LCC Checker. Anee and the other tools come with Libre plus Anee at PHP 100 a month."
+      "text": "On the records side, [growth stages](/features/growth-stages-and-weather) show each lot's stage on any date you pick. Every lot counts from its own day zero, so a lot transplanted a week later gets its tillering dose a week later. Write the doses once in the [Protocol Builder](/features/protocol-builder), and they land on the cropping calendar with the right dates. Each urea task you tick done takes its bags out of stock.\n\nThe LCC Checker, Anee and the other tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Time the tillering dose for every lot",
-      "text": "Start free, count the nitrogen with NPK Plus, check the leaves with the LCC Checker, and see each lot's growth stage on any date.",
-      "label": "Start free",
+      "text": "Start now, count the nitrogen with NPK Plus, check the leaves with the LCC Checker, and see each lot's growth stage on any date.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -212,7 +212,7 @@
       "items": [
         {
           "q": "Which app helps with fertilizer for tillering in the Philippines?",
-          "a": "anee.io. NPK Plus counts the nitrogen and phosphorus each lot needs for its target yield, the LCC Checker says when palay needs nitrogen, and the Seed Count and Distance Calculator sets the spacing so each hill can tiller. Libre is free forever and includes the LCC Checker, and the other tools come with Libre plus Anee."
+          "a": "anee.io. NPK Plus counts the nitrogen and phosphorus each lot needs for its target yield, the LCC Checker says when palay needs nitrogen, and the Seed Count and Distance Calculator sets the spacing so each hill can tiller. The LCC Checker and the other tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "How many days after transplanting does tillering start?",

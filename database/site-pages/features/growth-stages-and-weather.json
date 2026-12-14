@@ -6,7 +6,7 @@
   "category": "Agronomy",
   "title": "Crop Growth Stages and Weather for Every Lot on Your Farm",
   "metaTitle": "Crop Growth Stages and Weather Forecast per Lot",
-  "metaDescription": "See crop growth stages for 85 Philippine crops on any date, with what to do, what to watch for and the forecast for each lot. Try it free on anee.io.",
+  "metaDescription": "See crop growth stages for 85 Philippine crops on any date, with what to do, what to watch for and the forecast for each lot, on anee.io.",
   "focusKeyword": "crop growth stages",
   "keywords": [
     "crop growth stages",
@@ -48,7 +48,7 @@
     },
     {
       "type": "text",
-      "text": "Weather in anee.io follows the lot, not the province. Pin a lot on the [farm map](/features/farm-maps) and its forecast comes from that spot. You get the days ahead with highs, lows and the chance of rain. Then come the hours of today, so you can see when the rain will likely start. A short line says what the day means for field work, like coming in when you hear thunder.\n\nOn the free Libre plan you see today and tomorrow. Solo Farmer and Farm Owner show the full forecast and the weather right now."
+      "text": "Weather in anee.io follows the lot, not the province. Pin a lot on the [farm map](/features/farm-maps) and its forecast comes from that spot. You get the days ahead with highs, lows and the chance of rain. Then come the hours of today, so you can see when the rain will likely start. A short line says what the day means for field work, like coming in when you hear thunder.\n\nEvery plan shows the full forecast and the weather right now."
     },
     {
       "type": "image",
@@ -63,7 +63,7 @@
     },
     {
       "type": "text",
-      "text": "Crops do not always keep the calendar's pace. Cold nights hold one lot back, heat pushes another ahead, and a typhoon can set a field back a week. When you see a lot running late, set its delay counter to the days it is behind. Every task on the board then shows the delayed count beside the calendar's count.\n\nFor a closer reading, ask for Realign by Anee. She reads the lot's records, its notes and the weather it went through, then names the stage the crop is really in. After that, the lot's stages shift to match, while the calendar's own count stays as it was. Realign needs a plan with Anee and runs on credits, like everything [Anee, the smart farm technician](/features/ai-agricultural-technician) does."
+      "text": "Crops do not always keep the calendar's pace. Cold nights hold one lot back, heat pushes another ahead, and a typhoon can set a field back a week. When you see a lot running late, set its delay counter to the days it is behind. Every task on the board then shows the delayed count beside the calendar's count.\n\nFor a closer reading, ask for Realign by Anee. She reads the lot's records, its notes and the weather it went through, then names the stage the crop is really in. After that, the lot's stages shift to match, while the calendar's own count stays as it was. Realign comes with every plan and runs on credits, like everything [Anee, the smart farm technician](/features/ai-agricultural-technician) does."
     },
     {
       "type": "callout",
@@ -89,8 +89,8 @@
     {
       "type": "cta",
       "title": "Know where every lot stands",
-      "text": "Sign up free. Growth stages and the weather for today and tomorrow are on the free Libre plan.",
-      "label": "Start free",
+      "text": "Sign up. Growth stages and the full forecast come with every plan.",
+      "label": "Start now",
       "url": "/signup"
     },
     {

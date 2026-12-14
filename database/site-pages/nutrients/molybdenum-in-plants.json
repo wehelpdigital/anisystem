@@ -269,13 +269,13 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply to Anee's photo reading."
+      "text": "These tools are part of anee.io, and AI credits apply to Anee's photo reading. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Plan molybdenum for your legumes and crucifers",
-      "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether molybdenum reaches the stages that need it, and where it runs out. Free to start.",
-      "label": "Start free",
+      "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether molybdenum reaches the stages that need it, and where it runs out. Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -288,7 +288,7 @@
       "items": [
         {
           "q": "Which app helps me know if my legumes need molybdenum?",
-          "a": "anee.io. Libre is free forever, and Libre + Anee at PHP 100 a month adds the Nutrient Deficiency Finder, NPK Plus for the micronutrient count and Anee, who reads a photo of the leaves."
+          "a": "anee.io. It brings the Nutrient Deficiency Finder, NPK Plus for the micronutrient count and Anee, who reads a photo of the leaves."
         },
         {
           "q": "Which crops need molybdenum?",

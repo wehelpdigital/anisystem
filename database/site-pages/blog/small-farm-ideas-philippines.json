@@ -228,7 +228,7 @@
     },
     {
       "type": "text",
-      "text": "Then add your plot as a lot with its crop and planting date, and the [cropping calendar](/features/cropping-calendar) dates each task. At harvest, the harvest records keep the kilos, the buyer and the price. On Solo Farmer, up to 5 lots each keep their own day zero, which suits batch planting, and the Profit Report shows sales against every cost.\n\nLibre is free forever. These tools come with Libre + Anee at PHP 100 a month, and the What to Plant Analysis uses AI credits."
+      "text": "Then add your plot as a lot with its crop and planting date, and the [cropping calendar](/features/cropping-calendar) dates each task. At harvest, the harvest records keep the kilos, the buyer and the price. Each lot keeps its own day zero, which suits batch planting, and the Profit Report shows sales against every cost.\n\nThese tools are part of anee.io, and the What to Plant Analysis uses AI credits. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
@@ -263,7 +263,7 @@
         },
         {
           "q": "How do I know if my small farm is making money?",
-          "a": "Write down every sale and every cost, including your own work days, for the whole season. Sales minus costs is your profit. anee.io keeps the harvest records and, on Solo Farmer, builds a Profit Report from them."
+          "a": "Write down every sale and every cost, including your own work days, for the whole season. Sales minus costs is your profit. anee.io keeps the harvest records and builds a Profit Report from them."
         }
       ]
     },

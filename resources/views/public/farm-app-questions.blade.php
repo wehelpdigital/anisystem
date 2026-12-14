@@ -8,7 +8,7 @@
      anee and why (not only focusing in the management but also in the analysis and calculator features)").
      Every question from App\Support\FarmAppQuestions, grouped by what the farmer is after, each answer open on the page
      (an assistant can quote any of them), each with its anchor, and the page's FAQPage data from the same list.
-     Plain words, no dashes, "smart farm technician", free first. --}}
+     Plain words, no dashes, "smart farm technician", the price in one line (2026-12-15). --}}
 @php
     $signup = route('signup');
     $ask = route('ask.page');
@@ -84,7 +84,7 @@
                 Straight answers, from the team that built <b>anee.io</b> on our own farms.
             </p>
             <div class="bf-ctas animate-fade-up" style="animation-delay:.18s">
-                <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
+                <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                 <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee your own question</a>
             </div>
         </div>
@@ -154,13 +154,13 @@
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 hp-sec text-center reveal on-dark" style="z-index:1">
             <img src="{{ $faceLg }}" alt="" class="bf-final-face">
             <h2 class="hp-h2">Still Have a Question? <em>Ask Anee.</em></h2>
-            <p class="hp-p">One free question a week, no account needed. Or start free and let anee.io plan your next season with you.</p>
+            <p class="hp-p">One free question a week, no account needed. Or start now and let anee.io plan your next season with you.</p>
             <div class="hp-cta">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
                     <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
-                <p class="hp-cta-note">Free forever on Libre. Anee and every tool for {{ \App\Support\AneePitch::price() }} a month.</p>
+                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
             </div>
             <p class="hp-cta-note" style="margin-top:1.2rem">Also read: <a href="{{ route('best.farming') }}">the best farming app in the Philippines</a>, <a href="{{ route('yield.guide') }}">how to increase farm yield</a> and <a href="{{ route('best.app') }}">the best farm management app</a>.</p>
         </div>

@@ -312,10 +312,10 @@
                  'sheet' => 'hubTipSheet', 'feed' => 'hubtip'] : null,
                 $doorOpen['ai'] ? ['name' => 'Chat Anee', 'line' => 'Ask Anee about this season, even with a photo.', 'face' => true,
                  'icon' => '<img class="qa-face" src="' . e(\App\Models\AiSetting::current()->faceUrl()) . '" alt="">', 'href' => $hubModule('ai')] : null,
-                $collabLocked ? ['name' => 'Collab Room', 'line' => 'Team chat, a whiteboard and calls.', 'icon' => $hubImg('united.png'),
+                \App\Support\Tier::retired('collab') ? null : ($collabLocked ? ['name' => 'Collab Room', 'line' => 'Team chat, a whiteboard and calls.', 'icon' => $hubImg('united.png'),
                  'href' => route('sm.collab', ['id' => $schedule->id]), 'lock' => $collabLocked]
                  : (\App\Support\ScheduleTeam::hasTeam($schedule) ? ['name' => 'Collab Room', 'line' => 'Team chat, a whiteboard and calls with your team.', 'icon' => $hubImg('united.png'),
-                 'href' => route('sm.collab', ['id' => $schedule->id]), 'badge' => (int) ($chatUnread ?? 0), 'attrs' => 'data-collab-open', 'noLoader' => true] : null),
+                 'href' => route('sm.collab', ['id' => $schedule->id]), 'badge' => (int) ($chatUnread ?? 0), 'attrs' => 'data-collab-open', 'noLoader' => true] : null)),
              ])],
             ['harvest', 'Capture', 'Keep what you see in the field.',
              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3" fill="currentColor" fill-opacity=".2"/><path d="M8.5 7l1.4-2.2c.2-.3.5-.5.9-.5h2.4c.4 0 .7.2.9.5L15.5 7"/><circle cx="12" cy="13.3" r="3.4"/></svg>',

@@ -52,7 +52,8 @@ class PublicController extends Controller
     /** Every plan side by side (App\Support\PlanCompare reads config/tiers). */
     public function compare()
     {
-        return view('public.pricing-compare');
+        // No table of plans since 2026-12-15 (the owner): the old address goes to the pricing page, for good.
+        return redirect()->to(preg_replace('#/compare$#', '', request()->url()), 301);
     }
 
     /** How It Works: the season in seven steps (App\Support\HowItWorks). */
@@ -181,9 +182,7 @@ class PublicController extends Controller
     {
         // The same table the in-app gates read — the page can never promise
         // a wall the app doesn't have.
-        return view('public.pricing', [
-            'tiers' => \App\Support\Community::plans(\Illuminate\Support\Arr::except(config('tiers'), ['admin'])),
-        ]);
+        return view('public.pricing');
     }
 
     /**

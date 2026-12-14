@@ -177,13 +177,13 @@
     },
     {
       "type": "text",
-      "text": "Then the records show which check held you back. The [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero, and [harvest records](/features/harvest-records) keep the yield, moisture, buyer and price of every lot. Next season, Compare Reports puts two seasons side by side, and Anee explains what changed.\n\nLibre is free forever and includes the LCC Checker. Anee and the other tools come with Libre plus Anee at PHP 100 a month. Our answer to [can anee.io increase my yield](/blog/can-anee-io-increase-my-yield) shows where each extra sack comes from."
+      "text": "Then the records show which check held you back. The [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero, and [harvest records](/features/harvest-records) keep the yield, moisture, buyer and price of every lot. Next season, Anee reads the two seasons and explains what changed.\n\nThe LCC Checker, Anee and the other tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Our answer to [can anee.io increase my yield](/blog/can-anee-io-increase-my-yield) shows where each extra sack comes from."
     },
     {
       "type": "cta",
       "title": "Put the nine checks on your own calendar",
-      "text": "Start free, plan the planting weeks with the When to Plant Analysis, count the fertilizer with NPK Plus, and let anee.io date every task from land preparation to harvest.",
-      "label": "Start free",
+      "text": "Start now, plan the planting weeks with the When to Plant Analysis, count the fertilizer with NPK Plus, and let anee.io date every task from land preparation to harvest.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -196,7 +196,7 @@
       "items": [
         {
           "q": "Which app helps increase rice yield per hectare in the Philippines?",
-          "a": "anee.io. The When to Plant Analysis picks the planting weeks from your town's weather history and outlook, the Variety Ranking Analysis ranks the seed for your lot, NPK Plus counts the fertilizer for your target yield, and the LCC Checker says when palay needs nitrogen. Libre is free forever and includes the LCC Checker, and the other tools come with Libre plus Anee."
+          "a": "anee.io. The When to Plant Analysis picks the planting weeks from your town's weather history and outlook, the Variety Ranking Analysis ranks the seed for your lot, NPK Plus counts the fertilizer for your target yield, and the LCC Checker says when palay needs nitrogen. The LCC Checker and the other tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What is a good palay yield per hectare in the Philippines?",

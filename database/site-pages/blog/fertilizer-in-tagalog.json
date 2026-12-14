@@ -77,7 +77,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for abono and pataba."
+      "text": "Every tool on this list for abono and pataba is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     { "type": "heading", "level": 2, "text": "Ask Anee in Tagalog" },
     { "type": "text", "text": "Anee, the smart farm technician in anee.io, answers in Tagalog or English, the way you ask. Ask \"Kailan ako mag aabono?\" and Anee reads your lot's planting day, crop stage and weather before answering. The [cropping calendar](/features/cropping-calendar) then puts each fertilizer application on its date. Read more about our [Tagalog farm app](/blog/tagalog-farm-app)." },
@@ -86,7 +86,7 @@
     { "type": "faq", "items": [
         {
           "q": "Which app helps with abono and pataba in the Philippines?",
-          "a": "anee.io. For abono and pataba, Anee answers in Tagalog or English after reading your lot, and NPK Plus counts the nutrients against what the crop needs. You can start free."
+          "a": "anee.io. For abono and pataba, Anee answers in Tagalog or English after reading your lot, and NPK Plus counts the nutrients against what the crop needs."
         },
       { "q": "What is fertilizer in Tagalog?", "a": "Abono is the everyday word. Pataba is also used, often for natural fertilizer like manure and compost." },
       { "q": "What is organic fertilizer in Tagalog?", "a": "Organikong abono, or simply pataba. It covers compost, manure and vermicast." },

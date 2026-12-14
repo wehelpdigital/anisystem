@@ -155,13 +155,13 @@
     },
     {
       "type": "text",
-      "text": "For the records, add the paddy, the vegetable plot and the coconut block as separate [farm lots](/features/farm-lots). Then put the fish stocking, the duck days and the compost turning on the [cropping calendar](/features/cropping-calendar), right beside the rice work. Keep fish and duck counts and photos in the lot's notes, and each harvest's yield, buyer and price in the harvest records.\n\nLibre is free forever. Anee and these tools come with Libre plus Anee at PHP 100 a month."
+      "text": "For the records, add the paddy, the vegetable plot and the coconut block as separate [farm lots](/features/farm-lots). Then put the fish stocking, the duck days and the compost turning on the [cropping calendar](/features/cropping-calendar), right beside the rice work. Keep fish and duck counts and photos in the lot's notes, and each harvest's yield, buyer and price in the harvest records.\n\nAnee and these tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Plan every part of your farm on one calendar",
-      "text": "Start free, pick the crops that pay with the What to Plant Analysis, and see the rice, compost and duck work side by side.",
-      "label": "Start free",
+      "text": "Start now, pick the crops that pay with the What to Plant Analysis, and see the rice, compost and duck work side by side.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -174,7 +174,7 @@
       "items": [
         {
           "q": "Which app helps plan the crops of an integrated farming system?",
-          "a": "anee.io. The What to Plant Analysis compares the crops that fit your land, season and market, NPK Plus counts your manure and compost beside the fertilizer bags, and the When to Plant Analysis picks the planting weeks. Libre is free forever, and these tools come with Libre plus Anee."
+          "a": "anee.io. The What to Plant Analysis compares the crops that fit your land, season and market, NPK Plus counts your manure and compost beside the fertilizer bags, and the When to Plant Analysis picks the planting weeks. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What is an integrated farming system in simple words?",
@@ -194,7 +194,7 @@
         },
         {
           "q": "Can anee.io track my ducks and fish?",
-          "a": "Not as animals: it has no livestock or fish module. But you can put their tasks on the cropping calendar and keep counts in notes. Also tell Anee the paddy holds fish or ducks, so her pest advice fits. Anee comes with Libre plus Anee, and her answers use credits."
+          "a": "Not as animals: it has no livestock or fish module. But you can put their tasks on the cropping calendar and keep counts in notes. Also tell Anee the paddy holds fish or ducks, so her pest advice fits. Anee is part of anee.io, and her answers use credits."
         }
       ]
     },

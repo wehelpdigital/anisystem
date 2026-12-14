@@ -6,7 +6,7 @@
   "category": "Agronomy",
   "title": "Anee's Tip of the Day: Farm Tips for Your Crop's Stage",
   "metaTitle": "Farm Tips of the Day, Fitted to Your Crop's Stage",
-  "metaDescription": "One of the farm tips anee.io keeps for each crop stage greets you every morning, picked for what your lots are doing today. Free on every plan.",
+  "metaDescription": "One of the farm tips anee.io keeps for each crop stage greets you every morning, picked for what your lots are doing today. On every plan.",
   "focusKeyword": "farm tips",
   "keywords": [
     "farm tips",
@@ -71,7 +71,7 @@
     },
     {
       "type": "text",
-      "text": "Under the tip sits a link: Ask Anee about this. Tap it and the chat opens with the question already in the box, the tip followed by 'What should I do about this on my farm?' Nothing goes out until you press send, so you can add the lot, the variety or a photo first. On a season's hub, the chat opens right where you are.\n\nReading the tip is free on every plan, Libre included, and it uses no credits. Asking about it needs a plan with Anee: Libre plus Anee, Solo Farmer or Farm Owner. Each question then costs credits, like any chat with [Anee, the smart farm technician](/features/ai-agricultural-technician)."
+      "text": "Under the tip sits a link: Ask Anee about this. Tap it and the chat opens with the question already in the box, the tip followed by 'What should I do about this on my farm?' Nothing goes out until you press send, so you can add the lot, the variety or a photo first. On a season's hub, the chat opens right where you are.\n\nReading the tip comes with every plan, and it uses no credits. Asking about it opens the chat with Anee, and each question costs credits, like any chat with [Anee, the smart farm technician](/features/ai-agricultural-technician)."
     },
     {
       "type": "heading",
@@ -109,7 +109,7 @@
     },
     {
       "type": "text",
-      "text": "The tip and the LCC Checker are on the free Libre plan. NPK Plus, the finders and Anee's photo reading come with Libre + Anee at PHP 100 a month."
+      "text": "The tip and the finders come with every plan, and NPK Plus, the LCC Checker and Anee's photo reading are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -129,8 +129,8 @@
     {
       "type": "cta",
       "title": "Get a tip for your own crop",
-      "text": "Sign up free, add a lot with its crop and day zero, and tomorrow's tip starts reading your field.",
-      "label": "Start free",
+      "text": "Sign up, add a lot with its crop and day zero, and tomorrow's tip starts reading your field.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -143,7 +143,7 @@
       "items": [
         {
           "q": "Does the tip of the day cost credits?",
-          "a": "No. The tip is free on every plan. Only asking Anee about it uses credits."
+          "a": "No. The tip comes with every plan and uses no credits. Only asking Anee about it uses credits."
         },
         {
           "q": "Why did I get a general tip?",

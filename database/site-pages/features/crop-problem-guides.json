@@ -5,8 +5,8 @@
   "lang": "en",
   "category": "Crop care",
   "title": "Crop Problem Guides: Pests, Diseases and Weeds of Philippine Farms",
-  "metaTitle": "Crop Problems in the Philippines: Free Field Guides",
-  "metaDescription": "Free guides to crop problems in the Philippines: the pests, diseases and weeds of every crop, from palay and mais to vegetables and fruit trees.",
+  "metaTitle": "Crop Problems in the Philippines: Field Guides",
+  "metaDescription": "Field guides to crop problems in the Philippines: the pests, diseases and weeds of every crop, from palay and mais to vegetables and fruit trees.",
   "focusKeyword": "crop problems",
   "keywords": [
     "crop problems",
@@ -16,7 +16,7 @@
     "common weeds in the philippines",
     "fertilizer and pesticide authority"
   ],
-  "excerpt": "The anee.io crop problem guides are free field guides to the crop problems Filipino farmers meet most: the pests, diseases and weeds of palay, mais, vegetables and fruit. Each guide shows how to spot the problem, why it comes and what to do about it, with the local names farmers use. Anyone can read the start of each guide, and you can register for free to read them in full.",
+  "excerpt": "The anee.io crop problem guides are field guides to the crop problems Filipino farmers meet most: the pests, diseases and weeds of palay, mais, vegetables and fruit. Each guide shows how to spot the problem, why it comes and what to do about it, with the local names farmers use. Anyone can read the start of each guide, and members read them in full.",
   "heroImage": {
     "src": "/images/site/app/how/guides.webp",
     "alt": "The anee.io crop problems page on a phone, with filters for rice pests, corn pests, crop diseases and weeds above the rice bug guide",
@@ -116,7 +116,7 @@
     },
     {
       "type": "text",
-      "text": "When you cannot tell, a plan with Anee lets you send the photo to [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io. She looks at the picture, weighs it against your crop and its stage, and tells you what she sees and what to check next. Treat her reading as a first opinion, and call your municipal agriculturist for a serious outbreak."
+      "text": "When you cannot tell, send the photo to [Anee, the smart farm technician](/features/ai-agricultural-technician) in anee.io. She looks at the picture, weighs it against your crop and its stage, and tells you what she sees and what to check next. Treat her reading as a first opinion, and call your municipal agriculturist for a serious outbreak."
     },
     {
       "type": "heading",
@@ -140,7 +140,7 @@
     },
     {
       "type": "text",
-      "text": "Then anee.io helps you watch at the right time. [Growth stages and weather](/features/growth-stages-and-weather) lists what to look for at each lot's stage. [Anee's tip of the day](/features/farm-tip-of-the-day) may name the pest of the week, like the rice black bug at tillering. Put each scouting walk or spray on [today on the board](/features/daily-farm-tasks) so it gets a date and a tick.\n\nHalfway through the season, [Analyze So Far](/features/analyze-so-far) weighs the risks ahead for each lot. When one of those risks is a pest or a disease, the matching guide is one tap away.\n\nThe guides are free to read in full once you register, and Libre is free forever. The field helpers come with Libre + Anee at PHP 100 a month."
+      "text": "Then anee.io helps you watch at the right time. [Growth stages and weather](/features/growth-stages-and-weather) lists what to look for at each lot's stage. [Anee's tip of the day](/features/farm-tip-of-the-day) may name the pest of the week, like the rice black bug at tillering. Put each scouting walk or spray on [today on the board](/features/daily-farm-tasks) so it gets a date and a tick.\n\nHalfway through the season, [Analyze So Far](/features/analyze-so-far) weighs the risks ahead for each lot. When one of those risks is a pest or a disease, the matching guide is one tap away.\n\nMembers read the guides in full, and the field helpers come with every plan. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "callout",
@@ -160,14 +160,14 @@
         "**Know what you are looking at.** Pictures and signs help you name the pest, the disease or the weed before you buy anything.",
         "**Spray less, and spray right.** The guides say what to do first and which active ingredients work, so you skip the sprays that will not help.",
         "**Prevent the next attack.** Each guide carries what to do before the problem comes back next season.",
-        "**Free to read in the field.** The guides open on your phone, so the answer is with you where the problem is."
+        "**Ready in the field.** The guides open on your phone, so the answer is with you where the problem is."
       ]
     },
     {
       "type": "cta",
       "title": "Catch crop problems at the right stage",
-      "text": "Register for free to read every guide in full, and to see each lot's stage, what to watch for and a daily tip on your phone.",
-      "label": "Start free",
+      "text": "Sign up to read every guide in full, and to see each lot's stage, what to watch for and a daily tip on your phone.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -180,7 +180,7 @@
       "items": [
         {
           "q": "Can I read the guides without an account?",
-          "a": "Anyone can read the start of every guide. Register for free to read them in full on your phone."
+          "a": "Anyone can read the start of every guide. Members read them in full on their phone."
         },
         {
           "q": "Which crops do the guides cover?",

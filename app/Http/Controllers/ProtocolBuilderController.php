@@ -537,11 +537,11 @@ class ProtocolBuilderController extends Controller
         return array_map(fn ($e) => $e['kind'] === 'file' ? $e + ['file' => $this->fileShape($files[$e['fileId']])] : $e, ProtocolNotes::entries($v));
     }
 
-    /** A file beside the rules: a label, a leaflet, a soil test. Libre + Anee and above. */
+    /** A file beside the rules: a label, a leaflet, a soil test. Every plan (docUploads). */
     public function fileStore(Request $request, int $id, int $vid)
     {
         if (! self::canUpload()) {
-            Tier::deny('Files beside your protocol (labels, leaflets, soil tests) come with Libre + Anee and every plan above it. Writing the rules and notes stays free.', 'libreAnee');
+            Tier::deny('Files beside your protocol (labels, leaflets, soil tests) come with every plan.', Tier::unlocksAt('docUploads'));
         }
         $p = $this->mine($id);
         $ver = $p ? $this->versionOf($p, $vid) : null;
@@ -2038,10 +2038,10 @@ PROMPT;
         return $use;
     }
 
-    /** Files beside a protocol are Libre + Anee and above; writing its rules is every tier's. */
+    /** Files beside a protocol come with every plan (config/tiers.php docUploads). */
     public static function canUpload(): bool
     {
-        return Tier::of() !== 'libre';
+        return Tier::can('docUploads');
     }
 
     /** The protocol's versions, in order. A protocol that has none gets Version 1 from what it holds. */

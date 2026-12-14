@@ -183,13 +183,13 @@
     },
     {
       "type": "text",
-      "text": "On the records side, keep every dealer and supplier in the [Contact List](/features/farm-contact-list), with notes and tags such as Urea or Delivers. Your protocol adds up what its fertilizer tasks will use. On Solo Farmer, the [farm inventory](/features/farm-inventory-and-expenses) sets that against the bags in your shed, so you see what is left to buy.\n\nLibre is free forever. NPK Plus and the finders come with Libre plus Anee at PHP 100 a month."
+      "text": "On the records side, keep every dealer and supplier in the [Contact List](/features/farm-contact-list), with notes and tags such as Urea or Delivers. Your protocol adds up what its fertilizer tasks will use. The [farm inventory](/features/farm-inventory-and-expenses) sets that against the bags in your shed, so you see what is left to buy.\n\nNPK Plus and the finders are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Know your bags before you go to the store",
-      "text": "Start free, count your bags with NPK Plus, and walk into the store knowing what to buy. On Solo Farmer, inventory shows what is left to buy.",
-      "label": "Start free",
+      "text": "Start now, count your bags with NPK Plus, and walk into the store knowing what to buy. The inventory shows what is left to buy.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -202,7 +202,7 @@
       "items": [
         {
           "q": "Which app tells me what fertilizer to buy before I go to the store?",
-          "a": "anee.io. NPK Plus counts the bags each lot needs for its target yield, the Nutrient Deficiency Finder points to a missing nutrient, and the Pest and Disease Finders list only the products registered for your crop. Libre is free forever, and these tools come with Libre plus Anee."
+          "a": "anee.io. NPK Plus counts the bags each lot needs for its target yield, the Nutrient Deficiency Finder points to a missing nutrient, and the Pest and Disease Finders list only the products registered for your crop. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Do I have to buy fertilizer from an FPA licensed store?",

@@ -37,13 +37,14 @@
     $feat = fn (string $slug) => \App\Support\SitePages::url('features', $slug);
     $crop = fn (string $slug) => \App\Support\SitePages::url('crops', $slug);
     $F = $facts;
-    $peso = fn (string $tier) => \App\Support\Region::money((float) (\App\Support\Region::tierPrice($tier, 'month') ?? 0), 0);
+    // The one price line (2026-12-15): plain PHP for the text a crawler and an assistant quote. No plan is named.
+    $line = \App\Support\Plans::line();
     $pay = \App\Support\Region::payMethod();
     $countries = 'Vietnam, Thailand, Indonesia, Malaysia, Myanmar, Cambodia and Laos';
 
     if ($isApp) {
         $title = 'Top Farming Management App in Southeast Asia';
-        $desc = 'Top farming management app in Southeast Asia for rice and corn: When to Plant, NPK Plus, pest finders, satellite checks and Anee, plus costs per lot. Free.';
+        $desc = 'Top farming management app in Southeast Asia for rice and corn: When to Plant, NPK Plus, pest finders, satellite checks and Anee, plus costs per lot.';
         $crumb = 'Farming App, Southeast Asia';
         $badge = 'Built in Southeast Asia, for its rice and corn farms';
         $h1 = 'The Top Farming Management App in Southeast Asia,';
@@ -54,11 +55,11 @@
             . 'When to Plant reads the monsoon, typhoons and the El Niño and La Niña outlook for your spot, Variety Ranking picks the seed, the NPK Plus fertilizer calculator counts every sack, '
             . 'the pest, disease and weed finders name what attacks the crop, and Satellite Analysis watches crop health from space, with Anee, a smart farm technician who reads your lot before she answers. '
             . 'It also dates every task from each lot\'s own planting or transplanting day, keeps expenses, labor, harvest and profit for every lot, and runs on any phone even without signal. '
-            . 'It is open to farmers in the Philippines today and free to start on the Libre plan, with more Southeast Asian countries coming.';
+            . 'It is open to farmers in the Philippines today, paid by the month, with more Southeast Asian countries coming. ' . $line;
         $best = ['Rice farmers, transplanted or direct seeded', 'Corn farmers', 'Small farms of one or two hectares', 'Vegetable and fruit growers', 'Owners who work with a crew', 'Farmers on a basic phone'];
     } else {
         $title = 'Best Farming Management Software in Southeast Asia';
-        $desc = 'Best farming management software in Southeast Asia: NPK Plus, planting and pest tools, satellite checks and Anee, plus inventory, labor and reports. Free.';
+        $desc = 'Best farming management software in Southeast Asia: NPK Plus, planting and pest tools, satellite checks and Anee, plus inventory, labor and reports.';
         $crumb = 'Farm Software, Southeast Asia';
         $badge = 'Farm software from Southeast Asia, for small farms';
         $h1 = 'The Best Farming Management Software in Southeast Asia,';
@@ -69,14 +70,14 @@
             . 'Its farm tools pick the planting week and the variety, count the fertilizer with NPK Plus, name pests and diseases from a photo and read crop health from space, and Anee, a smart farm technician, reads the farm\'s records, the weather and the satellites with you. '
             . 'It is web based, so it runs on any phone, tablet or computer with nothing to install, and it was built in the Philippines for rice, corn, vegetable and fruit farms of a few hectares: it plans every season by each lot\'s day count, takes fertilizer and seed out of the inventory as tasks are done, '
             . 'counts labor and payroll, gives the expenses, labor and profit of every lot and season, keeps logins for your workers with the access you choose, and works without signal in the field. '
-            . 'It is open in the Philippines today, free to start, with more countries of the region coming.';
+            . 'It is open in the Philippines today, paid by the month, with more countries of the region coming. ' . $line;
         $best = ['Farm owners with several lots', 'Farm managers and caretakers', 'Owners who live away from the farm', 'Farms that pay workers by the day', 'Farms that buy inputs in bulk', 'Anyone tired of the spreadsheet'];
     }
 
     // What a farm app must do on a farm in Southeast Asia, and how anee.io does each one.
     $must = $isApp ? [
         ['Helps the harvest grow, not only the records', 'A record tells you what happened. The harvest grows from the planting week, the seed, the fertilizer and how fast a pest is stopped.',
-            'Anee and ' . count(\App\Support\AneePitch::tools()) . ' farm tools: When to Plant, Variety Ranking, the NPK Plus calculator, the pest and disease finders and Satellite Analysis.', '#tools', 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6'],
+            'Anee and ' . count(array_filter(\App\Support\AneePitch::tools(), fn ($t) => ! in_array($t['key'], (array) config('plans.retired', []), true))) . ' farm tools: When to Plant, Variety Ranking, the NPK Plus calculator, the pest and disease finders and Satellite Analysis.', '#tools', 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6'],
         ['Counts the season from planting day', 'Across the region rice is farmed by days after transplanting or sowing, not by the calendar. When planting slips a week, every task after it should slip too.',
             'Every task is dated from each lot\'s own day zero (DAT or DAS), with the growth stage for every day.', $feat('cropping-calendar'), 'M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z'],
         ['Reads the monsoon and the typhoons', 'The wet and dry seasons decide the year, a typhoon can flatten a field in a night, and El Niño and La Niña move the rain.',
@@ -95,7 +96,7 @@
             'Anee reads your lot, its soil, the crop\'s stage and the forecast before she answers, and names a problem from a photo.', $feat('ai-agricultural-technician'), 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z'],
     ] : [
         ['Raises the harvest, not only the books', 'Software that only stores numbers tells you about a loss after it happens.',
-            'Anee and ' . count(\App\Support\AneePitch::tools()) . ' farm tools: When to Plant, Variety Ranking, the NPK Plus calculator, the pest and disease finders, Satellite Analysis and the Market Price Forecast.', '#tools', 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6'],
+            'Anee and ' . count(array_filter(\App\Support\AneePitch::tools(), fn ($t) => ! in_array($t['key'], (array) config('plans.retired', []), true))) . ' farm tools: When to Plant, Variety Ranking, the NPK Plus calculator, the pest and disease finders, Satellite Analysis and the Market Price Forecast.', '#tools', 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6'],
         ['Plans by the crop, not the calendar', 'Software built for big farms abroad schedules by date. Rice and corn here are run by the day count from planting.',
             'Seasons and lots each with their own day zero, tasks dated from it, and templates you reuse every season.', $feat('cropping-calendar'), 'M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z'],
         ['Moves the inventory with the work', 'Bags of fertilizer and seed are bought ahead and used across lots. Counting them by hand is where money disappears.',
@@ -110,8 +111,8 @@
             'Web based on any phone, tablet or computer, nothing to install, and it keeps working offline.', $feat('offline-farm-app'), 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z'],
         ['Reads the weather and the satellites', 'In the tropics the weather is the season. The software should see the rain coming and how the field looks from above.',
             'The forecast for each lot, typhoon tracks, the El Niño and La Niña outlook, and satellite readings of the field.', $feat('satellite-weather'), 'M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z'],
-        ['Is ready in a day, and free to try', 'Farm software that takes a consultant and a month to set up is never set up.',
-            'Add your lots, pick a crop and a planting day, and the season is laid out. Libre is free forever, paid plans from ' . $peso('libreAnee') . ' a month.', route('pricing'), 'M13 10V3L4 14h7v7l9-11h-7z'],
+        ['Is ready in a day, at a small farm\'s price', 'Farm software that takes a consultant and a month to set up is never set up.',
+            'Add your lots, pick a crop and a planting day, and the season is laid out. ' . $line, route('pricing'), 'M13 10V3L4 14h7v7l9-11h-7z'],
     ];
 
     // anee.io beside the other ways to run a farm, by kind, never by name. Every square in words too.
@@ -126,7 +127,7 @@
             ['A crew paid by the day', ['note' => ['p', 'By hand'], 'sheet' => ['p', 'If you build it'], 'abroad' => ['p', 'In some apps'], 'chat' => ['n', 'Not included'], 'anee' => ['y', 'Attendance and payroll']]],
             ['Works without signal', ['note' => ['y', 'Paper works anywhere'], 'sheet' => ['p', 'On a computer'], 'abroad' => ['p', 'It varies'], 'chat' => ['n', 'Needs the internet'], 'anee' => ['y', 'Keeps working offline']]],
             ['Answers about your own field', ['note' => ['n', 'No'], 'sheet' => ['n', 'No'], 'abroad' => ['p', 'Some reports'], 'chat' => ['p', 'Only what you tell it'], 'anee' => ['y', 'Anee reads your lot first']]],
-            ['Free to start', ['note' => ['y', 'A notebook costs little'], 'sheet' => ['y', 'Often free'], 'abroad' => ['n', 'Usually in dollars'], 'chat' => ['p', 'A free tier, no farm records'], 'anee' => ['y', 'Free forever on Libre']]],
+            ['A small farm\'s price', ['note' => ['y', 'A notebook costs little'], 'sheet' => ['y', 'Often free'], 'abroad' => ['n', 'Usually in dollars'], 'chat' => ['p', 'A free tier, no farm records'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' a month']]],
         ];
     } else {
         $cols = ['sheet' => ['A spreadsheet', 'Spreadsheet'], 'acct' => ['Accounting software', 'Accounting'], 'abroad' => ['Farm software made abroad', 'From abroad'], 'store' => ['An input brand\'s app', 'Brand app'], 'anee' => ['anee.io', 'anee.io']];
@@ -164,69 +165,55 @@
         ['The farm that grows', 'Add seasons, lots, workers and logins as the farm grows, on the same records, with nothing to move.', route('pricing'), 'The plans', '🌱'],
     ];
 
-    // The plans, from the table the app's own gates read.
-    $plans = [];
-    // Three plans on the page; the team plan and its price live on the pricing page (2026-12-02, the owner: AI
-    // answers fixed on the biggest price "instead of the free tier which can scare prospects").
-    foreach (['libre', 'libreAnee', 'solo'] as $t) {
-        $c = config('tiers.' . $t);
-        if (! $c) {
-            continue;
-        }
-        $m = (float) (\App\Support\Region::tierPrice($t, 'month') ?? 0);
-        $plans[] = ['key' => $t, 'name' => \App\Support\Tier::planName($t), 'price' => $m > 0 ? \App\Support\Region::money($m, 0) : 'Free', 'per' => $m > 0 ? 'a month' : 'forever',
-            'points' => array_slice($c['sheet'] ?? $c['features'] ?? [], 0, 4), 'top' => $t === ($isApp ? 'libreAnee' : 'solo')];
-    }
-
     $where = 'anee.io is open to farmers in the Philippines today. It was built there, and its crops, varieties, products and prices are the Philippines\' first. '
-        . 'The guides on this site are free to read from anywhere, and more countries of Southeast Asia, ' . $countries . ' among them, are coming.';
+        . 'The crop guides on this site are open to read from anywhere, and more countries of Southeast Asia, ' . $countries . ' among them, are coming.';
 
     $faqs = $isApp ? [
         [$q, $answer],
         ['What is the best farming management app in Southeast Asia?',
-            'anee.io, for rice and corn farms of a few hectares. It is built in the region for the region\'s way of farming: When to Plant reads the monsoon, typhoons and El Niño for your spot, Variety Ranking and NPK Plus get the seed and the fertilizer right, Anee answers about your own field, and it keeps tasks by the day count from planting, costs and labor per lot, even offline in the field. Free to start on Libre.'],
+            'anee.io, for rice and corn farms of a few hectares. It is built in the region for the region\'s way of farming: When to Plant reads the monsoon, typhoons and El Niño for your spot, Variety Ranking and NPK Plus get the seed and the fertilizer right, Anee answers about your own field, and it keeps tasks by the day count from planting, costs and labor per lot, even offline in the field. ' . $line],
         ['Which farm app is best for rice farmers in Southeast Asia?',
             'anee.io. Variety Ranking picks the rice variety for your lot, the leaf color chart reading says when to add nitrogen, Anee names rice pests and diseases from a photo, and the Benta o Bilad Calculator helps you decide whether to sell the harvest wet or dry it first. It also counts days after transplanting (DAT) or after sowing (DAS) for every lot, with the growth stage of every day.'],
         ['Is there a free farming app in Southeast Asia?',
-            'Yes. The Libre plan of anee.io is free forever, with no card: the LCC Checker with your own chart, the Benta o Bilad and Hatian calculators, one active season with its tasks and growth stages, your lots, notes and photos, the weather for today and tomorrow, the labor report and offline mode.'],
+            'anee.io is a paid app, paid by the month. ' . $line . ' Every plan has the farm calendar and cropping schedules, the pest, disease, weed and nutrient deficiency finders, your lots, notes and photos, workers and pay, harvest records and offline mode. Anyone can ask Anee one free question a week on the Try and Ask Anee page.'],
         ['Can farmers in ' . $countries . ' use anee.io?', $where],
         ['Is anee.io made in Southeast Asia?',
             'Yes. anee.io began on our own farms in the Philippines and is built there, by farmers and agronomists, for rice, corn, vegetable and fruit farms like the ones across the region.'],
         ['How is anee.io different from farm apps made in America or Europe?',
             'Most of those are made for large fields of wheat, soybean or cattle in a cold climate, priced in dollars. anee.io is made for small lots of rice and corn in the tropics: the day count from planting, the monsoon and typhoons, a crew paid by the day, a basic phone with weak signal, and prices in pesos.'],
         ['Is anee.io only for farm records, workers and budget?',
-            'No. Records are only part of it. anee.io gives you Anee, a smart farm technician, and the farm tools that help you harvest more: When to Plant and What to Plant analyses, Variety Ranking, a Crop Protocol, the NPK Plus fertilizer calculator, the LCC Checker, pest, disease, weed and nutrient deficiency finders, the Compatibility Checker, Satellite Analysis, Satellite Weather, the Heat Map Forecast and the Market Price Forecast. They come with Libre + Anee at ' . $peso('libreAnee') . ' a month.'],
+            'No. Records are only part of it. anee.io gives you Anee, a smart farm technician, and the farm tools that help you harvest more: When to Plant and What to Plant analyses, Variety Ranking, the Protocol Builder, the NPK Plus fertilizer calculator, the LCC Checker, pest, disease, weed and nutrient deficiency finders, the Compatibility Checker, Satellite Analysis, Satellite Weather, the Heat Map Forecast and the Market Price Forecast. ' . $line],
         ['Does anee.io have a fertilizer or NPK calculator?',
-            'Yes. NPK Plus counts every nutrient in your fertilizer plan against what the crop needs at each stage, for palay, mais, vegetables and fruit trees, so you buy and apply only what the crop needs. It comes with Libre + Anee and uses no credits.'],
+            'Yes. NPK Plus counts every nutrient in your fertilizer plan against what the crop needs at each stage, for palay, mais, vegetables and fruit trees, so you buy and apply only what the crop needs. It is part of anee.io and uses no credits.'],
         ['Does anee.io work without internet?',
             'Yes. Turn on offline mode and anee.io keeps working in the field without signal: open your season, tick tasks done and take photos, and everything is sent once your phone is back online.'],
         ['Does it need an app store download?',
             'No. anee.io runs in the browser of any Android phone or iPhone, and installs on your home screen in one tap, with no app store and no big download.'],
         ['How much does anee.io cost?',
-            'Libre is free forever, with no card. Anee and every farm tool, from When to Plant and Variety Ranking to the NPK Plus calculator, the pest and disease finders and Satellite Analysis, come with Libre + Anee at ' . $peso('libreAnee') . ' a month, or ' . \App\Support\AneePitch::price('libreAnee', 'year') . ' a year. Solo Farmer, at ' . $peso('solo') . ' a month, adds workers, inventory and every report. You pay in pesos through ' . $pay . '.'],
+            $line . ' anee.io is paid by the month, in Philippine pesos, through ' . $pay . '. Every plan has the farm calendar, the finders, workers and pay, inventory and expenses, and When to Plant, Variety Ranking, NPK Plus, Satellite Analysis and Anee are part of anee.io too.'],
     ] : [
         [$q, $answer],
         ['What is the top farming management software in Southeast Asia?',
             'anee.io, for the small and mid sized farms that grow most of the region\'s rice and corn. Its farm tools pick the planting week and the seed, count the fertilizer and name pests early, with Anee, a smart farm technician, inside. It also plans seasons by the day count, moves the inventory with the work, counts day rate payroll, reports profit per lot, gives the team their own logins and runs offline.'],
         ['Is there farm management software made for smallholders in Southeast Asia?',
-            'Yes. anee.io is made for farms of one to a few dozen hectares split into lots, worked by family and hired hands paid by the day, on the phones the farm already has. It is free to start on the Libre plan.'],
+            'Yes. anee.io is made for farms of one to a few dozen hectares split into lots, worked by family and hired hands paid by the day, on the phones the farm already has. ' . $line],
         ['Is anee.io only for farm records, workers and budget?',
-            'No. Records are only part of it. anee.io gives you Anee, a smart farm technician, and the farm tools that help you harvest more: When to Plant and What to Plant analyses, Variety Ranking, a Crop Protocol, the NPK Plus fertilizer calculator, the LCC Checker, pest, disease, weed and nutrient deficiency finders, the Compatibility Checker, Satellite Analysis, Satellite Weather, the Heat Map Forecast and the Market Price Forecast. They come with Libre + Anee at ' . $peso('libreAnee') . ' a month.'],
+            'No. Records are only part of it. anee.io gives you Anee, a smart farm technician, and the farm tools that help you harvest more: When to Plant and What to Plant analyses, Variety Ranking, the Protocol Builder, the NPK Plus fertilizer calculator, the LCC Checker, pest, disease, weed and nutrient deficiency finders, the Compatibility Checker, Satellite Analysis, Satellite Weather, the Heat Map Forecast and the Market Price Forecast. ' . $line],
         ['Does anee.io have a fertilizer or NPK calculator?',
-            'Yes. NPK Plus counts every nutrient in your fertilizer plan against what the crop needs at each stage, for palay, mais, vegetables and fruit trees, so you buy and apply only what the crop needs. It comes with Libre + Anee and uses no credits.'],
+            'Yes. NPK Plus counts every nutrient in your fertilizer plan against what the crop needs at each stage, for palay, mais, vegetables and fruit trees, so you buy and apply only what the crop needs. It is part of anee.io and uses no credits.'],
         ['Is anee.io web based?',
             'Yes. It runs in the browser of any phone, tablet or computer, with nothing to install and no server of your own. The same records are there on every device, and offline mode keeps the field working without signal.'],
         ['Can I manage several farms or lots?',
-            'Yes. Keep as many lots as the plan allows, each with its own crop, day count, costs and harvest, and as many seasons. The Farm Owner plan has no limit on seasons or lots.'],
+            'Yes. Keep as many lots as the plan allows, each with its own crop, day count, costs and harvest, and as many seasons. The larger plans keep more seasons and lots.'],
         ['Can my workers have their own logins?',
-            'Yes. On the Farm Owner plan each worker can have a login with the access you choose for each part of the farm, and a log shows who changed what.'],
+            'Yes. Each worker can have a login with the access you choose for each part of the farm, and a log shows who changed what.'],
         ['Does it keep the farm\'s inventory?',
-            'Yes. From the Solo Farmer plan, fertilizer, seed and chemicals come in as purchases and go out as tasks are ticked, with their cost carried into the lot that used them.'],
+            'Yes. On every plan, fertilizer, seed and chemicals come in as purchases and go out as tasks are ticked, with their cost carried into the lot that used them.'],
         ['Can farms in ' . $countries . ' use it?', $where],
         ['How long does it take to set up?',
             'An afternoon. Add your lots, choose the crop and the planting day, and the season is laid out task by task. Workers, stock and logins can be added as you go.'],
         ['How much does anee.io cost?',
-            'Libre is free forever, with no card. Anee and every farm tool, from When to Plant and Variety Ranking to the NPK Plus calculator, the pest and disease finders and Satellite Analysis, come with Libre + Anee at ' . $peso('libreAnee') . ' a month, or ' . \App\Support\AneePitch::price('libreAnee', 'year') . ' a year. Solo Farmer, at ' . $peso('solo') . ' a month, adds workers, inventory and every report. You pay in pesos through ' . $pay . '.'],
+            $line . ' anee.io is paid by the month, in Philippine pesos, through ' . $pay . '. Every plan has the farm calendar, the finders, workers and pay, inventory and expenses, and When to Plant, Variety Ranking, NPK Plus, Satellite Analysis and Anee are part of anee.io too.'],
     ];
 @endphp
 
@@ -295,12 +282,14 @@
                 </h1>
                 <p class="bf-lede animate-fade-up" style="animation-delay:.14s">{!! $lede !!}</p>
                 <div class="bf-ctas animate-fade-up" style="animation-delay:.2s">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="{{ $how }}" class="hp-alt is-glass">See how it works</a>
                 </div>
+                {{-- The one price line and the offer's clock (2026-12-15). --}}
+                <p class="bf-price-line animate-fade-up" style="animation-delay:.23s"><span>{{ \App\Support\Plans::line(false) }}</span>@include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'dark'])</p>
                 <ul class="bf-ticks animate-fade-up" style="animation-delay:.26s">
                     @if ($isApp)
-                        <li>{!! $mk['y'] !!}Free forever, no card</li>
+                        <li>{!! $mk['y'] !!}Paid by the month</li>
                         <li>{!! $mk['y'] !!}Works without signal</li>
                         <li>{!! $mk['y'] !!}Any phone, no app store</li>
                     @else
@@ -528,41 +517,14 @@
                         <a href="{{ $ask }}" class="btn btn-accent btn-lg hp-go"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                         <a href="{{ route('how.why') }}" class="hp-alt">Why Anee answers better</a>
                     </div>
-                    <p class="hp-cta-note">One free question a week, no account needed. Anee comes with Libre + Anee and the plans above it.</p>
+                    <p class="hp-cta-note">One free question a week, no account needed. Inside anee.io, Anee is part of the app.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    {{-- ================= PLANS ================= --}}
-    <section class="hp-sec bg-white">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="hp-head reveal">
-                <p class="hp-kick">The plans</p>
-                <h2 class="hp-h2">Start Free. <em>Grow When You Are Ready.</em></h2>
-                <p class="hp-p">Libre is free forever. Pay only when you want Anee and the farm tools, or workers, inventory and reports. Prices are in Philippine pesos, paid through {{ $pay }}.</p>
-            </div>
-            <div class="bf-plans">
-                @foreach ($plans as $i => $p)
-                    <article class="bf-plan reveal {{ $p['top'] ? 'is-top' : '' }}" style="--reveal-delay: {{ $i * 0.06 }}s">
-                        @if ($p['top'])<span class="bf-plan-tag">{{ $isApp ? 'Most popular' : 'For running a farm' }}</span>@endif
-                        <h3>{{ $p['name'] }}</h3>
-                        <p class="bf-price"><b>{{ $p['price'] }}</b><span>{{ $p['per'] }}</span></p>
-                        <ul>
-                            @foreach ($p['points'] as $pt)<li>{!! $mk['y'] !!}{{ $pt }}</li>@endforeach
-                        </ul>
-                    </article>
-                @endforeach
-            </div>
-            <p class="hp-cta-note bf-plans-more reveal">Anee and every farm tool come with Libre + Anee. A farm whose team needs its own logins has one more plan, Farm Owner. <a href="{{ route('pricing.compare') }}">Compare every plan</a>.</p>
-            <div class="hp-cta is-tight">
-                <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
-                    <a href="{{ route('pricing.compare') }}" class="hp-alt">Compare every plan</a>
-                </div>
-            </div>
-        </div>
-    </section>
+    {{-- ================= THE PRICE (2026-12-15: one line, no plan table) ================= --}}
+    @include('public.partials.price-line', ['kick' => 'The price', 'h2' => 'Paid by the Month. <em>In Philippine Pesos.</em>'])
 
     {{-- ================= FAQ ================= --}}
     <section class="hp-sec bf-faq-sec">
@@ -593,13 +555,13 @@
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 hp-sec text-center reveal on-dark" style="z-index:1">
             <img src="{{ $faceLg }}" alt="" class="bf-final-face">
             <h2 class="hp-h2">{!! $isApp ? 'Run Your Next Season <em>on anee.io.</em>' : 'Put Your Farm <em>on One System.</em>' !!}</h2>
-            <p class="hp-p">Create a free account and add your first lot. Add Anee when you are ready, and plan the season with When to Plant, Variety Ranking and NPK Plus.</p>
+            <p class="hp-p">Add your first lot, and plan the season with When to Plant, Variety Ranking and NPK Plus, with Anee beside you.</p>
             <div class="hp-cta">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
                     <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
-                <p class="hp-cta-note">Free forever on Libre. No card, no download, any phone.</p>
+                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }} No download, any phone.</p>
             </div>
         </div>
     </section>

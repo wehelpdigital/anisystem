@@ -105,7 +105,7 @@
     },
     {
       "type": "text",
-      "text": "Each lot keeps its own day zero, the day it was sown or transplanted. So a task written as day 21 after transplanting lands on the right date for each lot, even when you planted the lots a week apart. When the rain comes, drag a task to another day, and the board keeps the record for your reports.\n\nStart the season from a protocol you wrote in the [Protocol Builder](/features/protocol-builder), from Anee's Crop Protocol Analysis, or from scratch. The [daily farm tasks](/features/daily-farm-tasks) board then shows each day, and the [morning plan email](/features/morning-plan-email) sends it to your team. Offline mode keeps the board working where there is no signal, and your changes sync later."
+      "text": "Each lot keeps its own day zero, the day it was sown or transplanted. So a task written as day 21 after transplanting lands on the right date for each lot, even when you planted the lots a week apart. When the rain comes, drag a task to another day, and the board keeps the record for your reports.\n\nStart the season from a protocol you wrote in the [Protocol Builder](/features/protocol-builder), from a protocol Anee helped you build, or from scratch. The [daily farm tasks](/features/daily-farm-tasks) board then shows each day, and the [morning plan email](/features/morning-plan-email) sends it to your team. Offline mode keeps the board working where there is no signal, and your changes sync later."
     },
     {
       "type": "heading",
@@ -116,8 +116,8 @@
       "type": "steps",
       "items": [
         {
-          "title": "Sign up free",
-          "text": "Create an account. The free Libre plan holds one active season, enough to try a full crop."
+          "title": "Start now",
+          "text": "Create an account. Every plan holds a full crop, from day zero to harvest."
         },
         {
           "title": "Add your lots",
@@ -125,11 +125,11 @@
         },
         {
           "title": "Load the season's tasks",
-          "text": "Pick a protocol, ask Anee for a Crop Protocol Analysis, or write tasks yourself, counted in days after sowing or transplanting."
+          "text": "Pick a protocol, build one in the Protocol Builder, or write tasks yourself, counted in days after sowing or transplanting."
         },
         {
           "title": "Add your team",
-          "text": "On Solo Farmer, keep a roster of workers and put them on tasks. Farm Owner adds a login for each of them."
+          "text": "Keep a roster of workers and put them on tasks. Worker logins give each of them their own."
         },
         {
           "title": "Open Today each morning",
@@ -158,35 +158,8 @@
       "text": "What does it cost?"
     },
     {
-      "type": "table",
-      "caption": "anee.io plans for a daily farm plan, in Philippine pesos",
-      "rows": [
-        [
-          "Plan",
-          "Price",
-          "For your daily plan"
-        ],
-        [
-          "Libre",
-          "Free",
-          "One active season, the board, growth stages, notes, and weather for today and tomorrow, with a few ads"
-        ],
-        [
-          "Libre plus Anee",
-          "PHP 100 a month or PHP 1,000 a year",
-          "Everything in Libre, plus Anee's chat, her analyses and Realign by Anee, with no ads"
-        ],
-        [
-          "Solo Farmer",
-          "PHP 200 a month or PHP 1,800 a year",
-          "3 active seasons of up to 5 lots each, full weather, workers and inventory, 30 AI credits each renewal, no ads"
-        ],
-        [
-          "Farm Owner",
-          "See the pricing page",
-          "Everything in Solo Farmer without limits, worker logins, the Collab Room and 100 AI credits each renewal"
-        ]
-      ]
+      "type": "text",
+      "text": "Plans start at PHP 195 a month, down from PHP 500 for a limited time. Every plan has the board, growth stages, notes, the full weather, workers and inventory for as many lots as you farm, with Realign by Anee. Anee's chat, her analyses and worker logins are part of anee.io too, and the higher plans add AI credits at each renewal."
     },
     {
       "type": "text",
@@ -195,8 +168,8 @@
     {
       "type": "cta",
       "title": "Get tomorrow's plan tonight",
-      "text": "Sign up free, add your lots and their planting dates, and open anee.io tomorrow morning to a plan for every lot.",
-      "label": "Start free",
+      "text": "Sign up, add your lots and their planting dates, and open anee.io tomorrow morning to a plan for every lot.",
+      "label": "Start now",
       "url": "/signup"
     },
     {

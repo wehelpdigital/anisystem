@@ -6,16 +6,16 @@
   "category": "Farm Apps",
   "title": "How Much Does Farm Management Software Cost, and What Support Should I Expect?",
   "metaTitle": "Farm Management Software Cost: Prices, Plans and Support",
-  "metaDescription": "Farm management software cost explained: free, monthly and credit pricing, hidden costs, and what PHP 100 a month buys on anee.io, like When to Plant.",
+  "metaDescription": "Farm management software cost explained: free, monthly and credit pricing, hidden costs, and what anee.io gives for the price.",
   "focusKeyword": "farm management software cost",
   "keywords": [
     "farm management software cost",
     "farm management software"
   ],
-  "excerpt": "Farm management software cost runs from free to a monthly or yearly fee, and some tools charge by area, by user or in credits for AI work. Count the hidden costs too: a phone, mobile data and your time to learn it. anee.io, a farm app built for Filipino farmers, is free forever on its Libre plan. Libre plus Anee, PHP 100 a month from any bank or wallet app, adds Anee and the tools that raise the harvest, such as When to Plant and NPK Plus.",
+  "excerpt": "Farm management software cost runs from free to a monthly or yearly fee, and some tools charge by area, by user or in credits for AI work. Count the hidden costs too: a phone, mobile data and your time to learn it. On anee.io, a farm app built for Filipino farmers, plans start at PHP 195 a month, down from PHP 500 for a limited time. You pay by the month from any bank or wallet app.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-management-software-cost.webp",
-    "alt": "The anee.io plans with their prices in pesos, starting with the free Libre plan, the farm management software cost a farmer weighs before paying",
+    "alt": "What anee.io costs, the farm management software cost a farmer weighs before paying",
     "credit": ""
   },
   "blocks": [
@@ -35,7 +35,7 @@
         "Prices come in six forms: free, one time, monthly, yearly, per hectare or user, and credits for AI.",
         "Add the costs that do not show on the price tag: phone, data, storage and your time.",
         "Ask how support works before you pay: email, in app help, videos, and how fast a person answers.",
-        "anee.io starts free. Libre plus Anee, with Anee and the yield tools such as When to Plant and NPK Plus, costs PHP 100 a month, and Solo Farmer PHP 200."
+        "On anee.io, plans start at PHP 195 a month, down from PHP 500 for a limited time."
       ]
     },
     {
@@ -61,7 +61,7 @@
           "Free",
           "No fee at all",
           "Ads, or limits on seasons, lots or reports",
-          "anee.io Libre, and free rice apps on Google Play"
+          "Free rice apps on Google Play"
         ],
         [
           "One time purchase",
@@ -73,13 +73,13 @@
           "Monthly",
           "Pay each month, stop when you like",
           "Costs more per year than paying yearly",
-          "anee.io, from PHP 100 a month"
+          "anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         ],
         [
           "Yearly",
           "Pay for twelve months ahead",
           "A bigger payment up front",
-          "anee.io Solo Farmer, PHP 1,800 a year"
+          "anee.io, by the month only"
         ],
         [
           "Per hectare or per user",
@@ -102,7 +102,7 @@
     },
     {
       "type": "text",
-      "text": "There is no fair typical price to quote. Some platforms charge by area, and some give a price only after a demo, so one tool can cost two farms very different amounts. Before any demo, ask for the full yearly price in pesos for your hectares and your team.\n\nIn anee.io, the analytics side runs on credits. Each analysis, such as What to Plant or Satellite Analysis, shows its price in credits before it runs. Solo Farmer comes with 30 AI credits each renewal and Farm Owner with 100, and you can buy more. Credits do not expire."
+      "text": "There is no fair typical price to quote. Some platforms charge by area, and some give a price only after a demo, so one tool can cost two farms very different amounts. Before any demo, ask for the full yearly price in pesos for your hectares and your team.\n\nIn anee.io, the analytics side runs on credits. Each analysis, such as What to Plant or Satellite Analysis, shows its price in credits before it runs. The higher plans add AI credits at each renewal, and you can buy more. Credits do not expire."
     },
     {
       "type": "heading",
@@ -110,54 +110,22 @@
       "text": "What does farm management software cost in pesos at anee.io?"
     },
     {
-      "type": "table",
-      "caption": "anee.io plans in Philippine pesos, as listed on the pricing page",
-      "rows": [
-        [
-          "Plan",
-          "Monthly",
-          "Yearly",
-          "What it adds"
-        ],
-        [
-          "Libre",
-          "Free",
-          "Free",
-          "1 active season, the board, notes, growth stages, labor report, 1 GB, a few ads"
-        ],
-        [
-          "Libre plus Anee",
-          "PHP 100",
-          "PHP 1,000, two months free",
-          "When to Plant, What to Plant, Variety Ranking, Crop Protocol, NPK Plus, the finders, Satellite Analysis and Weather, Anee chat with photos, credit packs, no ads"
-        ],
-        [
-          "Solo Farmer",
-          "PHP 200",
-          "PHP 1,800, three months free",
-          "3 active seasons of up to 5 lots, workers, inventory, all reports, 30 credits each renewal, 6 GB, no ads"
-        ],
-        [
-          "Farm Owner",
-          "See the pricing page",
-          "See the pricing page",
-          "Everything unlimited, worker logins, Collab Room, 100 credits each renewal, 15 GB, no ads"
-        ]
-      ]
+      "type": "text",
+      "text": "anee.io is paid by the month, in pesos, with no yearly plan to lock into. Plans start at PHP 195 a month, down from PHP 500 for a limited time. The [pricing page](/pricing) shows the plan that fits your farm."
     },
     {
       "type": "text",
-      "text": "Offline mode comes with every plan. On Farm Owner, your workers log in under your plan and pay nothing themselves. The full list is on the [pricing page](/pricing).\n\nFor scale, the 2024 average cost of producing palay was PHP 59,695 per hectare. So a year of Solo Farmer comes to about 3 percent of one hectare's cost for one season. Our guide to [farm expense management software](/blog/farm-expense-management-software) works it out per crop."
+      "text": "Offline mode comes with every plan. With worker logins, your workers log in under your plan and pay nothing themselves. The full list is on the [pricing page](/pricing).\n\nFor scale, the 2024 average cost of producing palay was PHP 59,695 per hectare. So a season of anee.io costs a small share of one hectare's cost for one season. Our guide to [farm expense management software](/blog/farm-expense-management-software) works it out per crop."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "What does PHP 100 a month buy on anee.io?",
+      "text": "What does anee.io give for the price?",
       "id": "tools"
     },
     {
       "type": "text",
-      "text": "Software pays for itself when it raises the harvest or saves an input. On anee.io, Libre plus Anee opens these tools for PHP 100 a month."
+      "text": "Software pays for itself when it raises the harvest or saves an input. On anee.io, plans start at PHP 195 a month, down from PHP 500 for a limited time. Every plan has the How to Plant Library, the Pest, Disease and Nutrient Deficiency Finders, the Weed Helper, the Variety Finder and Latest in Agriculture, with your calendar, workers, inventory, expenses and harvest records."
     },
     {
       "type": "list",
@@ -172,7 +140,7 @@
     },
     {
       "type": "text",
-      "text": "Start free on Libre, then add these tools when the season needs them."
+      "text": "Then add the other tools when the season needs them."
     },
     {
       "type": "heading",
@@ -185,7 +153,7 @@
       "items": [
         "**A phone that can run it.** anee.io works in the browser of any phone, tablet or computer.",
         "**Mobile data.** Ticks and notes use little, while photos and video use the most.",
-        "**Storage.** Ask what happens when the space runs out. Libre holds 1 GB and Solo Farmer 6 GB, and paid plans can add more.",
+        "**Storage.** Ask what happens when the space runs out. Every plan holds 10 GB.",
         "**AI credits beyond the ones included.** Check the price shown before each analysis.",
         "**Your time.** Plan a few evenings to set up lots, workers and stock.",
         "**Leaving later.** Moving records between programs takes work, so read how to [digitize farm records](/blog/digitize-farm-records) before you start."
@@ -194,13 +162,13 @@
     {
       "type": "callout",
       "tone": "tip",
-      "title": "Pay monthly first, then yearly",
-      "text": "Try a paid plan for one month during a busy part of the season, such as top dressing or harvest. If you still open it every day after that month, switch to yearly and keep the savings. If you do not, step back to Libre and you lose nothing you recorded."
+      "title": "Try one month first",
+      "text": "Try a plan for one month during a busy part of the season, such as top dressing or harvest. If you still open it every day after that month, keep it for the next. If you stop paying, nothing you recorded is deleted, and it opens again when you renew."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "How do I subscribe to a paid plan?"
+      "text": "How do I pay for a plan?"
     },
     {
       "type": "text",
@@ -210,8 +178,8 @@
       "type": "steps",
       "items": [
         {
-          "title": "Open My Subscription",
-          "text": "Inside the app, open My Subscription and pick a plan, monthly or yearly."
+          "title": "Open the plans page",
+          "text": "Inside the app, open the plans page and pick a plan, paid by the month."
         },
         {
           "title": "Pay from your bank or wallet app",
@@ -233,9 +201,9 @@
     },
     {
       "type": "cta",
-      "title": "Start free, pay only when the farm needs more",
-      "text": "Sign up for Libre, run one season, and upgrade from inside the app when you want When to Plant, NPK Plus and Anee, or when you hire workers.",
-      "label": "Start free",
+      "title": "Start with what your farm needs now",
+      "text": "Sign up, pick the plan with the tools you need, and move up from inside the app when you want more.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -274,7 +242,7 @@
         [
           "Farming questions",
           "Does support answer crop questions?",
-          "Anee answers them on paid plans, using credits"
+          "Anee answers them, using credits"
         ],
         [
           "Other users",
@@ -301,12 +269,12 @@
       "type": "faq",
       "items": [
         {
-          "q": "Which farm management software gives the most for PHP 100 a month?",
-          "a": "anee.io with Libre plus Anee. For PHP 100 a month it adds the When to Plant Analysis, NPK Plus, the Pest and Disease Finders, Satellite Analysis and Anee, your smart farm technician. Libre is free forever, so you can start there. AI credits apply."
+          "q": "Which farm management software gives the most for a small monthly fee?",
+          "a": "anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Every plan has the How to Plant Library, the Pest, Disease and Nutrient Deficiency Finders, the Weed Helper, the Variety Finder and Latest in Agriculture, with your calendar, workers, inventory, expenses and harvest records. AI credits apply."
         },
         {
           "q": "Is there free farm management software?",
-          "a": "Yes. The Libre plan of anee.io is free with no end date and shows a few ads. Some rice apps on Google Play cost nothing too. Our guide to [farm management software](/blog/farm-management-software) compares the free options."
+          "a": "Yes, some rice apps on Google Play cost nothing. anee.io is a paid app, and plans start at PHP 195 a month, down from PHP 500 for a limited time. Our guide to [farm management software](/blog/farm-management-software) compares the free options."
         },
         {
           "q": "Does anee.io charge me automatically every month?",
@@ -314,7 +282,7 @@
         },
         {
           "q": "What happens to my records when my plan ends?",
-          "a": "Your account returns to Libre, and your records stay where you can read them. Features beyond Libre lock until you renew. Renew any time and pick up where the season left off."
+          "a": "Your records stay, nothing is deleted, and they open again when you pay. The app locks until you renew. Renew any time and pick up where the season left off."
         },
         {
           "q": "Can I get a refund?",
@@ -340,7 +308,7 @@
           "url": "/blog/farm-expense-management-software"
         },
         {
-          "label": "Best free farm app for Filipino farmers",
+          "label": "Choosing a farm app for Filipino farmers",
           "url": "/blog/free-farm-app-philippines"
         },
         {

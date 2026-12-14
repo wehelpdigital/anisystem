@@ -19,7 +19,7 @@
     "farm management application",
     "best farm management app"
   ],
-  "excerpt": "The best farm management software for a small farm helps you plan a bigger harvest, then dates every task and adds up costs by itself, on an ordinary phone. anee.io picks your planting weeks with the When to Plant Analysis, counts the fertilizer with the NPK Plus Calculator and reads your lot by satellite, then keeps the calendar and records. You do not need costly precision tools, and Libre is free forever.",
+  "excerpt": "The best farm management software for a small farm helps you plan a bigger harvest, then dates every task and adds up costs by itself, on an ordinary phone. anee.io picks your planting weeks with the When to Plant Analysis, counts the fertilizer with the NPK Plus Calculator and reads your lot by satellite, then keeps the calendar and records. You do not need costly precision tools.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-management-software.webp",
     "alt": "A farmer works at a computer in the open air office of his farm as a utility vehicle crosses the field behind him, the daily setting of farm management software",
@@ -41,7 +41,7 @@
       "items": [
         "There are five kinds: record keepers, crop management, farm business, precision agriculture and livestock software.",
         "A small crop farm needs the first two most: choices that raise the yield, a plan dated by day count, and records that add up.",
-        "Free options exist: a notebook, a spreadsheet, a free rice calendar app, and the Libre plan of anee.io.",
+        "Free options exist: a notebook, a spreadsheet and a free rice calendar app.",
         "anee.io is crop management software. The When to Plant Analysis, NPK Plus, Satellite Analysis and Anee come first, then the calendar, workers, stock and money reports. It keeps no livestock records."
       ]
     },
@@ -114,7 +114,7 @@
     },
     {
       "type": "table",
-      "caption": "What a small crop farm needs, a free start, and the anee.io plan that covers it",
+      "caption": "What a small crop farm needs, a free way to start, and the anee.io tool that covers it",
       "rows": [
         [
           "What you need",
@@ -126,49 +126,49 @@
           "The best weeks to plant",
           "A crop planted into drought or a typhoon month loses grain",
           "Ask your municipal agriculturist about the usual planting window",
-          "When to Plant Analysis, from Libre plus Anee"
+          "When to Plant Analysis"
         ],
         [
           "The right fertilizer amount",
           "A wasted bag is lost income, a short dose is lost grain",
           "A fertilizer guide from your dealer",
-          "NPK Plus Calculator, from Libre plus Anee"
+          "NPK Plus Calculator"
         ],
         [
           "Help when a crop looks wrong",
           "Pests cost most when found late",
           "Your municipal agriculturist",
-          "Pest and Disease Finders and Anee, from Libre plus Anee"
+          "Pest and Disease Finders and Anee"
         ],
         [
           "Tasks dated from planting",
           "A dose a week late costs grain",
           "A notebook calendar, or a free rice calendar app",
-          "Each lot's day count and growth stage, on Libre"
+          "Each lot's day count and growth stage"
         ],
         [
           "Weather beside the plan",
           "Rain right after a spray wastes it",
           "A weather app",
-          "Two days on Libre, the full forecast on Solo Farmer"
+          "The full forecast for each lot"
         ],
         [
           "Labor and pay",
           "Daily wages add up fast",
           "One notebook page per pay day",
-          "Labor report on Libre, payroll on Solo Farmer"
+          "Payroll days and the labor report"
         ],
         [
           "Stock in the shed",
           "Uncounted bags go missing",
           "A list on the shed door",
-          "Inventory that deducts itself, on Solo Farmer"
+          "Inventory that deducts itself"
         ],
         [
           "Expenses and profit",
           "Only sales against costs show if it paid",
           "A spreadsheet",
-          "Expenses and profit reports, on Solo Farmer"
+          "Expenses and profit reports"
         ],
         [
           "Works without signal",
@@ -193,12 +193,12 @@
       "items": [
         "**A notebook or a spreadsheet.** Both cost nothing, but neither reminds you what is due. Our comparison of a [farm record keeping app and a notebook](/blog/farm-record-keeping-app) weighs them fairly.",
         "**A free rice calendar app.** Some on Google Play date the season from your variety and planting method, then add up cost and net income. They cover rice only.",
-        "**anee.io Libre.** Free for good, with a few ads: one active season with one lot, the activities board, notes, tags, growth stages, harvest observations and the labor report, offline too."
+        "**anee.io.** A paid app: plans start at PHP 195 a month, down from PHP 500 for a limited time. Every plan has the How to Plant Library, the Pest, Disease and Nutrient Deficiency Finders, the Weed Helper, the Variety Finder and Latest in Agriculture, with your calendar, workers, inventory, expenses and harvest records, offline too."
       ]
     },
     {
       "type": "text",
-      "text": "Before you rely on a free app in the field, check that it still works without signal. Our list of the [best free farm app for Filipino farmers](/blog/free-farm-app-philippines) compares the free tools in more detail."
+      "text": "Before you rely on a free app in the field, check that it still works without signal. Our guide to [free farm apps for Filipino farmers](/blog/free-farm-app-philippines) looks at the free tools in more detail."
     },
     {
       "type": "heading",
@@ -216,14 +216,14 @@
       "items": [
         "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather and the El Niño or La Niña outlook, so the crop misses the dry spells and the storm months.",
         "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to reach your target yield, so you buy only what the crop will use.",
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, every fertilizer, spray and task, dated from your planting day.",
+        "**[Protocol Builder](/features/protocol-builder)** holds the whole season for your crop, every fertilizer, spray and task, dated from your planting day.",
         "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, names a pest, disease or deficiency from one photo and says what to do first. AI credits apply.",
         "**[Satellite Analysis](/features/satellite-analysis)** reads the lot from two kinds of satellites, even through clouds, and shows stress and dry spots with no drone."
       ]
     },
     {
       "type": "text",
-      "text": "Start free on Libre, then add these tools with Libre plus Anee."
+      "text": "These tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -238,10 +238,10 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**Libre, free:** the season basics above, with a few ads.",
-        "**Libre plus Anee, PHP 100 a month or PHP 1,000 a year:** adds Anee, the smart farm technician, with chat and photos, plus the analyses and calculators such as When to Plant, What to Plant, NPK Plus and Satellite Analysis. Her answers use credits.",
-        "**Solo Farmer, PHP 200 a month or PHP 1,800 a year:** 3 active seasons of up to 5 lots, workers, inventory, all reports, 30 AI credits each renewal, no ads.",
-        "**Farm Owner:** everything unlimited, plus worker logins, the Collab Room and 100 AI credits each renewal. See the [pricing page](/pricing)."
+        "**Every plan:** the season basics above, with the How to Plant Library and the finders.",
+        "**Part of anee.io too:** Anee, the smart farm technician, with chat and photos, plus the analyses and calculators such as When to Plant, What to Plant, NPK Plus and Satellite Analysis. Her answers use credits.",
+        "**The price:** Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
+        "**For a team:** worker logins and the full report shelf, shown on the [pricing page](/pricing). See the [pricing page](/pricing)."
       ]
     },
     {
@@ -256,9 +256,9 @@
     },
     {
       "type": "cta",
-      "title": "Start with one lot, free",
-      "text": "Sign up for Libre and add a lot and its planting day. Then try the When to Plant Analysis and NPK Plus with Libre plus Anee to plan a bigger harvest.",
-      "label": "Start free",
+      "title": "Start with one lot",
+      "text": "Sign up and add a lot and its planting day. Then try the When to Plant Analysis and NPK Plus to plan a bigger harvest.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -290,11 +290,11 @@
       "items": [
         {
           "q": "What is the best farm management software for a small farm?",
-          "a": "Look for one that helps you raise the yield, dates each task from planting, adds up labor and costs, and works on a phone without signal. On anee.io, Libre is free forever. Libre plus Anee at PHP 100 a month adds the When to Plant Analysis, NPK Plus, Satellite Analysis and Anee, and Solo Farmer at PHP 200 a month adds workers, inventory and every report."
+          "a": "Look for one that helps you raise the yield, dates each task from planting, adds up labor and costs, and works on a phone without signal. On anee.io, plans start at PHP 195 a month, down from PHP 500 for a limited time. The When to Plant Analysis, NPK Plus, Satellite Analysis, Anee and the reports are part of it."
         },
         {
           "q": "Is any farm management software free?",
-          "a": "Yes. Rice farmers can find free calendar apps on Google Play. The Libre plan of anee.io is free too, with a few ads and one active season."
+          "a": "Yes. Rice farmers can find free calendar apps on Google Play. anee.io is a paid app, and plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What is the difference between crop management software and farm accounting software?",
@@ -325,7 +325,7 @@
           "url": "/blog/farm-record-keeping-app"
         },
         {
-          "label": "Best free farm app for Filipino farmers",
+          "label": "Choosing a farm app for Filipino farmers",
           "url": "/blog/free-farm-app-philippines"
         },
         {

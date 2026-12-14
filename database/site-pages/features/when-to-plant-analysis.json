@@ -75,17 +75,17 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Crop Protocol Analysis"
+      "text": "Protocol Builder"
     },
     {
       "type": "text",
-      "text": "The last tool writes the season itself. Give it your location, crop, variety, planting month and method, like transplanting or direct seeding. Anee then writes a protocol by growth stage: the fertilizer and when, the sprays to have ready, the water, and the pests and weeds to watch.\n\nBuild on it in the [Protocol Builder](/features/protocol-builder), or hold it up against the plan you already use. For corn growers, our guide to [pagtatanim ng mais](/crops/pagtatanim-ng-mais) pairs well with it."
+      "text": "The last step writes the season itself. In the [Protocol Builder](/features/protocol-builder) you lay out your crop, variety and method, like transplanting or direct seeding, by day count: the fertilizer and when, the sprays to have ready, the water, and the pests and weeds to watch.\n\nAsk Anee to review it before you plant, or hold it up against the plan you already use. For corn growers, our guide to [pagtatanim ng mais](/crops/pagtatanim-ng-mais) pairs well with it."
     },
     {
       "type": "callout",
       "tone": "info",
       "title": "Runs on credits",
-      "text": "Anee runs all four analyses on credits, and each one shows its price and your balance before you start. They come with the Libre plus Anee, Solo Farmer and Farm Owner plans. Every result stays on its shelf, where you can search it and open it again."
+      "text": "Anee runs the analyses on credits, and each one shows its price and your balance before you start. They are part of anee.io. Every result stays on its shelf, where you can search it and open it again."
     },
     {
       "type": "heading",
@@ -105,8 +105,8 @@
     {
       "type": "cta",
       "title": "Find your planting window",
-      "text": "Sign up free, add Anee, and run your first When to Plant Analysis for your own town.",
-      "label": "Create a free account",
+      "text": "Sign up and run your first When to Plant Analysis for your own town.",
+      "label": "Get started",
       "url": "/signup"
     },
     {
@@ -131,7 +131,7 @@
         },
         {
           "q": "Which plans include the analyses?",
-          "a": "You need Anee, which comes with Libre plus Anee, Solo Farmer and Farm Owner. Each run uses credits."
+          "a": "You need Anee, which comes with Each run uses credits. The [pricing page](/pricing) shows the plan that has it."
         },
         {
           "q": "Can I keep the results?",

@@ -1,6 +1,7 @@
 {{-- THE TOOLS THAT GROW THE HARVEST (2026-12-02, the owner: AI answers named anee.io only as a way to manage workers and
      budget; the best app pages "do not include the other features like the analysis"). The tools first, by what a
-     farmer needs, each with its plan and its page, from App\Support\AneePitch so every page says the same.
+     farmer needs, each with its page, from App\Support\AneePitch so every page says the same. Since 2026-12-15 no plan
+     is named: a tool on every plan wears "Every plan", the rest are part of anee.io, and the price is the one line.
      @include('public.partials.yield-tools', ['ytKick' => ..., 'ytTitle' => ..., 'ytLede' => ..., 'ytDark' => false])
      Needs hp-base. Plain words, no dashes. --}}
 @php
@@ -12,7 +13,10 @@
         'watch' => 'M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z',
         'sell' => 'M12 8c-1.7 0-3 .9-3 2s1.3 2 3 2 3 .9 3 2-1.3 2-3 2m0-8c1.1 0 2.1.4 2.6 1M12 8V7m0 1v8m0 0v1m0-1c-1.1 0-2.1-.4-2.6-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
     ];
-    $ytCount = count(\App\Support\AneePitch::tools());
+    // The tools that rest since 2026-12-15 (config/plans.php 'retired') are never offered.
+    $ytRest = (array) config('plans.retired', []);
+    $ytCount = count(array_filter(\App\Support\AneePitch::tools(), fn ($t) => ! in_array($t['key'], $ytRest, true)));
+    $ytFirst = \App\Support\Plans::ladder()[0] ?? 'binhi';
     $ytArrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>';
 @endphp
 <section class="hp-sec yt-sec {{ ! empty($ytDark) ? 'on-dark is-dark' : '' }}" id="tools">
@@ -34,10 +38,11 @@
                     </header>
                     <ul class="yt-list">
                         @foreach ($items as [$key, $name, $benefit])
-                            @php $free = \App\Support\AneePitch::plan($key) === 'libre'; @endphp
+                            @continue(in_array($key, $ytRest, true))
+                            @php $every = \App\Support\AneePitch::plan($key) === $ytFirst; @endphp
                             <li>
                                 <a href="{{ \App\Support\AneePitch::url($key) }}" class="yt-tool">
-                                    <span class="yt-name">{{ $name }} <em class="{{ $free ? 'is-free' : '' }}">{{ $free ? 'Free' : 'Libre + Anee' }}</em></span>
+                                    <span class="yt-name">{{ $name }}@if ($every) <em class="is-every">Every plan</em>@endif</span>
                                     <span class="yt-what">{{ $benefit }}</span>
                                 </a>
                             </li>
@@ -47,9 +52,10 @@
             @endforeach
             <article class="yt-card yt-price reveal" style="--reveal-delay: .3s">
                 <p class="yt-price-k">What it costs</p>
-                <p class="yt-price-big"><b>Free</b> to start</p>
+                <p class="yt-price-big">Paid by <b>the month</b></p>
                 <p class="yt-price-p">{{ \App\Support\AneePitch::priceLine() }}</p>
-                <a href="{{ route('signup') }}" class="btn btn-accent hp-go yt-go">Start free on Libre {!! $ytArrow !!}</a>
+                <p class="yt-clock">@include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'dark'])</p>
+                <a href="{{ route('signup') }}" class="btn btn-accent hp-go yt-go">Start now {!! $ytArrow !!}</a>
                 <a href="{{ route('features') }}" class="bf-more yt-more">See every feature {!! $ytArrow !!}</a>
             </article>
         </div>
@@ -77,7 +83,8 @@
     .yt-tool:hover { background: #f4f9ee; transform: translateX(3px); }
     .yt-name { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-weight: 800; font-size: .95rem; color: var(--hp-deep); }
     .yt-name em { font-style: normal; font-size: .66rem; font-weight: 800; letter-spacing: .02em; padding: .14rem .5rem; border-radius: 999px; background: #fff6cf; color: #6b5200; border: 1px solid #f3df8c; }
-    .yt-name em.is-free { background: #e8f5dc; color: #2f5219; border-color: #cfe7b6; }
+    .yt-name em.is-every { background: #e8f5dc; color: #2f5219; border-color: #cfe7b6; }
+    .yt-clock { margin-top: .8rem; }
     .yt-what { font-size: .86rem; line-height: 1.5; color: #4b5563; }
     .yt-price { justify-content: center; background: radial-gradient(120% 90% at 100% 0%, #3d5a24, #1f3312); border-color: #2c4419; color: #fff; }
     .yt-price:hover { border-color: #4a6b2c; }

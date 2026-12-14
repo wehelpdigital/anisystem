@@ -196,13 +196,13 @@
     },
     {
       "type": "text",
-      "text": "anee.io helps on the selling side too. On the Solo Farmer and Farm Owner plans, its [farm reports](/features/farm-reports) track every expense and your yield per lot. You can also log post harvest observations like buyers and prices, so next season you can compare who paid best."
+      "text": "anee.io helps on the selling side too. Its [farm reports](/features/farm-reports) track every expense and your yield per lot. You can also log post harvest observations like buyers and prices, so next season you can compare who paid best."
     },
     {
       "type": "cta",
       "title": "Know your cost per kilo before you sell",
-      "text": "anee.io records each lot's expenses, yield and buyers, and the reports on the paid plans show your profit per season. Then you know the lowest palay price that still pays.",
-      "label": "Start free",
+      "text": "anee.io records each lot's expenses, yield and buyers, and the reports show your profit per season. Then you know the lowest palay price that still pays.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -228,7 +228,7 @@
     },
     {
       "type": "text",
-      "text": "You can start free on the Libre plan, and the tools above for palay come with Libre + Anee."
+      "text": "The tools above for palay all live in one app, beside your lots and your calendar. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -240,7 +240,7 @@
       "items": [
         {
           "q": "Which app helps me sell palay at a better price?",
-          "a": "anee.io. For palay, the Market Price Forecast shows the best months to sell, and the Benta o Bilad Calculator says whether to dry before selling. You can start free."
+          "a": "anee.io. For palay, the Market Price Forecast shows the best months to sell, and the Benta o Bilad Calculator says whether to dry before selling."
         },
         {
           "q": "What is the palay price today per kilo?",

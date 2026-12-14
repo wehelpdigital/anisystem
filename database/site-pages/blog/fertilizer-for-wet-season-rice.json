@@ -183,13 +183,13 @@
     },
     {
       "type": "text",
-      "text": "Then the plan keeps its dates. In the [Protocol Builder](/features/protocol-builder) you write every dose on its day after transplanting, one version for the wet season and one for the dry. When you plant, the protocol becomes a [cropping calendar](/features/cropping-calendar) dated from each lot's own transplanting day.\n\nLibre is free forever and includes the LCC Checker. Anee and the other tools come with Libre plus Anee at PHP 100 a month."
+      "text": "Then the plan keeps its dates. In the [Protocol Builder](/features/protocol-builder) you write every dose on its day after transplanting, one version for the wet season and one for the dry. When you plant, the protocol becomes a [cropping calendar](/features/cropping-calendar) dated from each lot's own transplanting day.\n\nThe LCC Checker, Anee and the other tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Plan your wet season fertilizer right",
-      "text": "Start free, count your wet season bags with NPK Plus, time each top dressing around the rain with Satellite Weather, and reuse the plan every year with new dates.",
-      "label": "Start free",
+      "text": "Start now, count your wet season bags with NPK Plus, time each top dressing around the rain with Satellite Weather, and reuse the plan every year with new dates.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -202,7 +202,7 @@
       "items": [
         {
           "q": "Which app helps plan fertilizer for wet season rice?",
-          "a": "anee.io. NPK Plus counts the bags for your wet season yield target, the LCC Checker says when palay needs nitrogen so the crop does not grow soft and lodge, and Satellite Weather shows rain and typhoons near the lot before each top dressing. Libre is free forever and includes the LCC Checker, and the other tools come with Libre plus Anee."
+          "a": "anee.io. NPK Plus counts the bags for your wet season yield target, the LCC Checker says when palay needs nitrogen so the crop does not grow soft and lodge, and Satellite Weather shows rain and typhoons near the lot before each top dressing. The LCC Checker and the other tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "How many bags of urea does wet season rice need?",

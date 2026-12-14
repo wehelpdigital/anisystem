@@ -5,8 +5,10 @@
      the selling pages only (layouts/public decides). --}}
 <div class="scta" id="stickyCta" aria-hidden="true">
     <img src="{{ asset('images/anee/avatar-160.jpg') }}" alt="" width="36" height="36" loading="lazy">
-    <span class="scta-t"><b>Free forever on Libre</b><small>No card. Ready in minutes.</small></span>
-    <a href="{{ route('signup') }}" class="scta-go" tabindex="-1">Start free</a>
+    {{-- Since 2026-12-15 (no free plan): the starting price, said short, and the way in. --}}
+    @php $sctaOn = \App\Support\Offer::active(); @endphp
+    <span class="scta-t"><b>Plans start at {{ \App\Support\Plans::money($sctaOn ? \App\Support\Plans::startsAt() : \App\Support\Plans::startsWas()) }} a month</b><small>{{ $sctaOn ? 'Down from ' . \App\Support\Plans::money(\App\Support\Plans::startsWas()) . ' for a limited time.' : 'Paid by the month. Ready in minutes.' }}</small></span>
+    <a href="{{ route('signup') }}" class="scta-go" tabindex="-1">Start now</a>
 </div>
 <style>
     .scta { position: fixed; left: .6rem; right: .6rem; bottom: calc(.6rem + env(safe-area-inset-bottom, 0px)); z-index: 45; display: flex; align-items: center; gap: .6rem;

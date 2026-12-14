@@ -6,7 +6,7 @@
   "category": "Records",
   "title": "Farm Photo Gallery: Every Photo, Clip and Drawing From the Season",
   "metaTitle": "Farm Photo Gallery: Albums and Every Season in One Place",
-  "metaDescription": "A farm photo gallery that fills itself, and Anee reads the pictures: send a photo and she names the pest, disease or deficiency. Start free on anee.io.",
+  "metaDescription": "A farm photo gallery that fills itself, and Anee reads the pictures: send a photo and she names the pest, disease or deficiency, on anee.io.",
   "focusKeyword": "farm photo gallery",
   "keywords": [
     "farm photo gallery",
@@ -37,8 +37,8 @@
       "items": [
         "**All Media**: every photo, drawing and map from this season",
         "**Albums**: groups of pictures you put together yourself",
-        "**Videos**: every clip from notes, days, the Collab Room and Quick Record",
-        "**Team box**: call and camera recordings, whiteboard drawings and team maps from the Collab Room"
+        "**Videos**: every clip from notes, days and Quick Record",
+        "**Team box**: drawings and maps the team made for the season"
       ]
     },
     {
@@ -108,7 +108,7 @@
     },
     {
       "type": "text",
-      "text": "The gallery is on every plan. Video recording comes with Solo Farmer and Farm Owner. The Collab Room that fills the Team box is a Farm Owner feature. Your plan also sets the storage: 1 GB on Libre, 6 GB on Solo Farmer, 15 GB on Farm Owner."
+      "text": "The gallery and video recording are on every plan, and every plan holds 10 GB of photos, clips and files."
     },
     {
       "type": "callout",
@@ -137,7 +137,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, with the gallery. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply when Anee reads a photo."
+      "text": "The gallery comes with every plan. These tools are part of anee.io, and AI credits apply when Anee reads a photo. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -157,8 +157,8 @@
     {
       "type": "cta",
       "title": "Start your season's gallery",
-      "text": "Sign up free. The gallery, albums and the Global Gallery are on every plan.",
-      "label": "Start free",
+      "text": "Sign up. The gallery, albums and the Global Gallery are on every plan.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -183,11 +183,11 @@
         },
         {
           "q": "Can I record videos?",
-          "a": "Yes, on Solo Farmer and Farm Owner. Every clip from notes, days, the Collab Room and Quick Record lands on the Videos shelf."
+          "a": "Yes, on every plan. Every clip from notes, days and Quick Record lands on the Videos shelf."
         },
         {
           "q": "Is there a storage limit?",
-          "a": "Yes, by plan: 1 GB on Libre, 6 GB on Solo Farmer, 15 GB on Farm Owner."
+          "a": "Yes. Every plan holds 10 GB."
         }
       ]
     },

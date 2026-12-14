@@ -201,13 +201,13 @@
     },
     {
       "type": "text",
-      "text": "More doses also mean more dates to remember. Write the split program once in the [Protocol Builder](/features/protocol-builder), and the [cropping calendar](/features/cropping-calendar) dates every dose from each lot's own day zero.\n\nLibre is free forever and includes the LCC Checker. Anee and the other tools come with Libre plus Anee at PHP 100 a month."
+      "text": "More doses also mean more dates to remember. Write the split program once in the [Protocol Builder](/features/protocol-builder), and the [cropping calendar](/features/cropping-calendar) dates every dose from each lot's own day zero.\n\nThe LCC Checker, Anee and the other tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Put every split dose on the calendar",
-      "text": "Start free, count your split doses with NPK Plus, time the nitrogen with the LCC Checker, and let anee.io date each dose for sandy and heavy soils alike.",
-      "label": "Start free",
+      "text": "Start now, count your split doses with NPK Plus, time the nitrogen with the LCC Checker, and let anee.io date each dose for sandy and heavy soils alike.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -220,7 +220,7 @@
       "items": [
         {
           "q": "Which app helps plan fertilizer for sandy soil?",
-          "a": "anee.io. NPK Plus counts the bags each lot needs and adds up every split dose, the LCC Checker says when palay needs the next nitrogen, and the Heat Map Forecast shows the best days to fertilize before heavy rain. Libre is free forever and includes the LCC Checker, and the other tools come with Libre plus Anee."
+          "a": "anee.io. NPK Plus counts the bags each lot needs and adds up every split dose, the LCC Checker says when palay needs the next nitrogen, and the Heat Map Forecast shows the best days to fertilize before heavy rain. The LCC Checker and the other tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What is the best fertilizer for sandy soil?",

@@ -253,6 +253,26 @@
          is built behind it and shown whole. --}}
     @include('partials.boot-veil')
 
+    {{-- The free week (2026-12-15, database/migrations/..._the_free_plan_ends): the members who had the free plan are
+         on Binhi for seven days. Every page counts the days down and offers the plans; never a worker's bar. --}}
+    @auth
+        @php $__grace = \App\Support\WorkerContext::inWorkerContext() ? null : auth()->user()->activeSubscription(); @endphp
+        @if ($__grace && str_starts_with((string) $__grace->planKey, 'grace-'))
+            @php $__left = max(0, (int) $__grace->daysRemaining()); @endphp
+            <div class="grace-bar" role="status">
+                <span>{{ $__left <= 1 ? 'Your free week on Binhi ends today.' : 'Your free week on Binhi ends in ' . $__left . ' days.' }} Choose your plan to keep your farm open. Everything you saved stays with you.</span>
+                <a href="{{ route('plans.choose') }}">Choose my plan</a>
+            </div>
+            <style>
+                .grace-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem .9rem; padding: .55rem 1rem; background: #fff4d6; color: #5b4200; font-size: .85rem; font-weight: 700; text-align: center; border-bottom: 1px solid #f5d76e; animation: graceIn .4s cubic-bezier(.22, 1, .36, 1) both; }
+                .grace-bar a { flex: none; background: #f5c518; color: #3b2f00; font-weight: 900; border-radius: .6rem; padding: .3rem .8rem; text-decoration: none; }
+                .grace-bar a:hover { background: #ffd23f; }
+                @keyframes graceIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+                @media (prefers-reduced-motion: reduce) { .grace-bar { animation: none; } }
+            </style>
+        @endif
+    @endauth
+
     {{-- Top app bar --}}
     <header class="sticky top-0 z-40 bg-white border-b border-gray-200">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -578,7 +598,7 @@
                             </div>
                             <div class="sheet-body dt-rows" style="padding-bottom:1.1rem">
                                 {{-- Your own land first, ALWAYS: every worker
-                                     login is a full free account of its own
+                                     login is a full account of its own
                                      (the Kathleen/Gero pattern), so "My own
                                      farm" is dealt here exactly as the login
                                      chooser deals it — even before a first
@@ -604,7 +624,7 @@
                                         </span>
                                         <span class="dt-row-body">
                                             <b>My own farm</b>
-                                            <i>You are the <strong>owner</strong> here. {{ \App\Support\WorkerContext::ownsSchedules() ? 'Your own schedules and land' : 'Your free account, ready for a first schedule' }}.</i>
+                                            <i>You are the <strong>owner</strong> here. {{ \App\Support\WorkerContext::ownsSchedules() ? 'Your own schedules and land' : 'Your own account, ready for a first schedule' }}.</i>
                                         </span>
                                         <svg class="dt-row-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                                     </button>

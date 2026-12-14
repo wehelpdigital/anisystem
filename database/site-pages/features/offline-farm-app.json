@@ -6,7 +6,7 @@
   "category": "Records",
   "title": "Works Without Signal: An Offline Farm App for the Far Lot",
   "metaTitle": "Offline Farm App: Keep Working With No Signal",
-  "metaDescription": "anee.io works as an offline farm app: the plan a Crop Protocol Analysis wrote opens with no signal, you tick tasks and write notes, and it all syncs later.",
+  "metaDescription": "anee.io works as an offline farm app: your season's plan opens with no signal, you tick tasks and write notes, and it all syncs when you are back.",
   "focusKeyword": "offline farm app",
   "keywords": [
     "offline farm app",
@@ -14,7 +14,7 @@
     "maisan",
     "corn seedling"
   ],
-  "excerpt": "anee.io works as an offline farm app when the signal drops at the far lot. Offline mode is always on, on every plan, so your recent seasons stay open with no internet, including the plan a Crop Protocol Analysis wrote for each lot. Tick tasks done and write notes out there. The changes wait on the phone, then sync by themselves when the signal comes back.",
+  "excerpt": "anee.io works as an offline farm app when the signal drops at the far lot. Offline mode is always on, on every plan, so your recent seasons stay open with no internet, including the plan you built for each lot. Tick tasks done and write notes out there. The changes wait on the phone, then sync by themselves when the signal comes back.",
   "heroImage": {
     "src": "/images/site/app/how/offline.webp",
     "alt": "The anee.io account menu on a phone with the Offline mode switch, above the Activities board of a wet season palay plan",
@@ -90,7 +90,7 @@
     },
     {
       "type": "text",
-      "text": "Offline mode comes with every plan, Libre included, and with every worker's login too.\n\nanee.io runs in your phone's browser, and you can add it to your home screen like an app. Before you hand the phone to someone else, log out: the saved copies belong to your account."
+      "text": "Offline mode comes with every plan, and with every worker's login too.\n\nanee.io runs in your phone's browser, and you can add it to your home screen like an app. Before you hand the phone to someone else, log out: the saved copies belong to your account."
     },
     {
       "type": "heading",
@@ -115,14 +115,14 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes every fertilizer, spray and task for your lot. Put it on the board while you have signal, and the dated plan opens at the far lot with no bars.",
+        "**[Protocol Builder](/features/protocol-builder)** holds every fertilizer, spray and task for your crop. Port it to the board while you have signal, and the dated plan opens at the far lot with no bars.",
         "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the bags each lot needs before you leave town, so the right sacks ride out to the field.",
         "**[Satellite Weather](/features/satellite-weather)** shows rain radar and typhoons near the lot. Check it before you lose signal, so the crew does not spray into a storm."
       ]
     },
     {
       "type": "text",
-      "text": "Libre is free forever, offline mode included. These tools come with Libre + Anee at PHP 100 a month."
+      "text": "Offline mode comes with every plan, and these tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -142,7 +142,7 @@
     {
       "type": "cta",
       "title": "Take the farm where the signal is not",
-      "text": "Start free on Libre, offline mode included, and move to a bigger plan when you need workers and the full weather.",
+      "text": "Sign up, and offline mode comes with every plan, along with your workers and the full weather.",
       "label": "See the plans",
       "url": "/pricing"
     },
@@ -172,7 +172,7 @@
         },
         {
           "q": "Which plans have offline mode?",
-          "a": "Every plan, Libre included. A worker logged in to a farm has it too."
+          "a": "Every plan. A worker logged in to a farm has it too."
         }
       ]
     },

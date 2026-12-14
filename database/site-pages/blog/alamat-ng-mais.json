@@ -146,7 +146,7 @@
       "type": "cta",
       "title": "Palakihin ang ani ng iyong mais",
       "text": "Alamin ang pinakamagandang linggo ng pagtatanim sa When to Plant Analysis at bilangin ang abonong kailangan ng bawat lote sa NPK Plus. Pagkatapos, may petsa ang bawat gawain sa libreng cropping schedule ng anee.io.",
-      "label": "Magsimula nang libre",
+      "label": "Magsimula na",
       "url": "/signup"
     },
     {
@@ -171,7 +171,7 @@
     },
     {
       "type": "text",
-      "text": "Libre itong simulan, at kasama sa Libre + Anee ang lahat ng tool para sa pag aalaga ng mais."
+      "text": "Kasama sa anee.io ang lahat ng tool sa itaas para sa pag aalaga ng mais. Nagsisimula ang mga plano sa PHP 195 kada buwan, mula sa dating PHP 500, sa limitadong panahon lang."
     },
     {
       "type": "heading",
@@ -183,7 +183,7 @@
       "items": [
         {
           "q": "Anong app ang makakatulong sa pag aalaga ng mais?",
-          "a": "Ang anee.io. Para sa pag aalaga ng mais, pinipili nito ang tamang linggo, binibilang ang abono gamit ang NPK Plus, at si Anee ay sumasagot sa Tagalog kapag nagpadala kayo ng litrato. Libre itong simulan."
+          "a": "Ang anee.io. Para sa pag aalaga ng mais, pinipili nito ang tamang linggo, binibilang ang abono gamit ang NPK Plus, at si Anee ay sumasagot sa Tagalog kapag nagpadala kayo ng litrato."
         },
         {
           "q": "Sino ang pangunahing tauhan sa alamat ng mais?",

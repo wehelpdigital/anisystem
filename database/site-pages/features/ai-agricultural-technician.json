@@ -64,7 +64,7 @@
     },
     {
       "type": "text",
-      "text": "Besides the chat, Anee runs longer jobs that land as full reports. You can keep each one and open it again later. The season report and Analyze So Far sit with the full report shelf, so they need Solo Farmer or Farm Owner."
+      "text": "Besides the chat, Anee runs longer jobs that land as full reports. You can keep each one and open it again later. The season report and Analyze So Far sit with the full report shelf."
     },
     {
       "type": "list",
@@ -74,7 +74,7 @@
         "**Analyze So Far**: a mid season reading of one lot, whether it is on track, and what to do next",
         "**When to Plant and What to Plant**: the safer planting months for your town and the crops that fit your field, explained on the [when to plant analysis](/features/when-to-plant-analysis) page",
         "**Variety Ranking**: varieties for your crop, ranked by what matters to you",
-        "**Crop Protocol Analysis**: a season plan by growth stage for your crop, variety and planting month",
+        "**Protocol Review**: Anee reads the crop protocol you wrote in the Protocol Builder and says what is missing before you plant",
         "**Protocol review**: she checks a plan you built in the [Protocol Builder](/features/protocol-builder) and marks its strengths, gaps and risks"
       ]
     },
@@ -100,7 +100,7 @@
     },
     {
       "type": "text",
-      "text": "Anee runs on credits. The chat shows what each question costs, and each analysis shows its price and your balance before you confirm. Every new account starts with 20 credits, kept ready for the day you add Anee.\n\nThe Libre plus Anee plan, at 100 pesos a month, opens the chat and every analysis. Solo Farmer adds 30 credits at each renewal and Farm Owner adds 100. On any plan with Anee you can buy a credit pack when you run low. The [pricing page](/pricing) lists the current plans."
+      "text": "Anee runs on credits. The chat shows what each question costs, and each analysis shows its price and your balance before you confirm. The higher plans add credits at each renewal, and you can buy a credit pack whenever you run low.\n\nPlans start at PHP 195 a month, down from PHP 500 for a limited time. The [pricing page](/pricing) shows the plan that has the chat."
     },
     {
       "type": "heading",
@@ -120,8 +120,8 @@
     {
       "type": "cta",
       "title": "Ask Anee your first question",
-      "text": "Sign up free, set up your first cropping schedule, then add Anee with Libre plus Anee or any paid plan. Your 20 starter credits wait for you.",
-      "label": "Create a free account",
+      "text": "Sign up, set up your first cropping schedule, and ask Anee about your own lot.",
+      "label": "Get started",
       "url": "/signup"
     },
     {
@@ -150,7 +150,7 @@
         },
         {
           "q": "Which plans include Anee?",
-          "a": "Libre plus Anee, Solo Farmer and Farm Owner. The free Libre plan does not include the chat, but you can add Anee any time for 100 pesos a month."
+          "a": "The chat with Anee is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time. The [pricing page](/pricing) shows the plan that has it."
         }
       ]
     },

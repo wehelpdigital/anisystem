@@ -129,7 +129,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for a bigger ani."
+      "text": "Every tool on this list for a bigger ani is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -138,7 +138,7 @@
     },
     {
       "type": "text",
-      "text": "anee.io takes its name from ani, the harvest. The app is built around one aim, a bigger ani at a lower cost per kilo.\n\nFor instance, the [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero, so fertilizer and water go in on time. Then the [farm reports](/features/farm-reports) track labor, expenses, profit and yield per lot, and Compare Reports sets one season against another. The free Libre plan has the labor report only, and the other reports come with Solo Farmer and Farm Owner. When something looks wrong in the field, Anee, the smart farm technician, answers in Tagalog or English and can read a photo of a pest or a sick plant. She comes with the Libre plus Anee plan and above, and every new account starts with 20 AI credits."
+      "text": "anee.io takes its name from ani, the harvest. The app is built around one aim, a bigger ani at a lower cost per kilo.\n\nFor instance, the [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero, so fertilizer and water go in on time. Then the [farm reports](/features/farm-reports) track labor, expenses, profit and yield per lot, so you can set one season against another. The reports sit together on the full report shelf. When something looks wrong in the field, Anee, the smart farm technician, answers in Tagalog or English and can read a photo of a pest or a sick plant. She is part of anee.io, and her answers use credits."
     },
     {
       "type": "heading",
@@ -179,8 +179,8 @@
     {
       "type": "cta",
       "title": "Raise your ani lot by lot",
-      "text": "Pick the planting weeks with When to Plant and count the fertilizer with NPK Plus. Then anee.io records each lot's yield, expenses and buyers, and on the paid plans Compare Reports sets one season against the next. Start on the free Libre plan.",
-      "label": "Start free",
+      "text": "Pick the planting weeks with When to Plant and count the fertilizer with NPK Plus. Then anee.io records each lot's yield, expenses and buyers, so you can set one season against the next. Start now. Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -193,7 +193,7 @@
       "items": [
         {
           "q": "Which app helps Filipino farmers get a bigger ani?",
-          "a": "anee.io. For a bigger ani, When to Plant picks the best weeks to plant, and NPK Plus counts the nutrients against what the crop needs. You can start free."
+          "a": "anee.io. For a bigger ani, When to Plant picks the best weeks to plant, and NPK Plus counts the nutrients against what the crop needs."
         },
         {
           "q": "What does ani mean in English?",

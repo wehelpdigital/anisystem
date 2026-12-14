@@ -236,13 +236,13 @@
     },
     {
       "type": "text",
-      "text": "On the records side, [harvest records](/features/harvest-records) keep each lot's yield, moisture, wet or dry weight and area harvested. Then [Compare Reports](/features/compare-reports) sets two seasons side by side, and Anee, the smart farm technician inside anee.io, explains what changed. The tools above come with Libre plus Anee, and Compare Reports needs Solo Farmer or Farm Owner and uses credits."
+      "text": "On the records side, [harvest records](/features/harvest-records) keep each lot's yield, moisture, wet or dry weight and area harvested. Then the [Anee Season Report](/features/anee-season-report) reads each finished season, and Anee, the smart farm technician inside anee.io, explains what changed. The tools above are part of anee.io, and the season report uses credits."
     },
     {
       "type": "cta",
       "title": "Find weak spots before harvest",
-      "text": "Start free, then add Satellite Analysis and NPK Plus with Libre plus Anee to raise the harvest. Record each lot's yield with its moisture and area.",
-      "label": "Start free",
+      "text": "Start now, and use Satellite Analysis and NPK Plus to raise the harvest. Record each lot's yield with its moisture and area.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -255,7 +255,7 @@
       "items": [
         {
           "q": "Which app helps with crop yield forecasting in the Philippines?",
-          "a": "anee.io. Satellite Analysis finds weak spots while the crop grows, NPK Plus shows the harvest your fertilizer plan can feed, and each lot's harvest records give your normal range. Libre is free forever, and these tools come with Libre plus Anee for PHP 100 a month. AI credits apply."
+          "a": "anee.io. Satellite Analysis finds weak spots while the crop grows, NPK Plus shows the harvest your fertilizer plan can feed, and each lot's harvest records give your normal range. These tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time. AI credits apply."
         },
         {
           "q": "How accurate is a yield estimate from panicle counts?",

@@ -2,7 +2,8 @@
      want you to fix how the anee auto part is presented. its our main or most expensive service so make it look good in
      that part but still looks good in mobile"). Right below its step on the public page: a morning as the farmer gets it
      (played on a loop while it is on screen), the five steps before she takes over, what she does every day, the same
-     hectare with and without her, and the plan it comes with. Never its price: that is said inside the app. --}}
+     hectare with and without her, and how to start. Never its price: that is said inside the app. No plan is named
+     since 2026-12-15. --}}
 @php
     $axPlan = \App\Support\HowItWorks::planOf('auto');
     $axFace = fn (string $f) => asset('images/anee/emoji/' . $f . '.png');
@@ -125,10 +126,10 @@
         <img src="{{ $axFace('salute') }}" alt="" width="64" height="64" loading="lazy">
         <div>
             <b>Let Anee run your next season</b>
-            <span>{{ $axPlan['says'] }}. Start free, then switch it on when you are ready.</span>
+            <span>Anee Auto is part of anee.io. Start your season, then switch it on when you are ready.</span>
         </div>
         <div class="hwx-cta-b">
-            <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start free</a>
+            <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
             <a href="{{ route('pricing') }}" class="hw-ghost">See the plans</a>
         </div>
     </div>

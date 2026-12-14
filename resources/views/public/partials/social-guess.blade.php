@@ -86,7 +86,7 @@
 
         {{-- The What Anee does instead card is gone (2026-10-29, the owner); its two buttons stay, on their own. --}}
         <div class="sg-cta is-solo" data-sg>
-            <a href="{{ $sgSignup }}" class="btn btn-accent btn-lg">Start free, ask with a photo</a>
+            <a href="{{ $sgSignup }}" class="btn btn-accent btn-lg">Start now, ask with a photo</a>
             @if ($sgAsk)<a href="{{ url('/ask-anee') }}" class="sg-ghost">Or ask her one question now</a>@endif
         </div>
         <p class="sg-fine">A real screenshot from a public Facebook group, shared to show how many answers from strangers can pull a farmer in different directions. Every name and face is blurred. Everyone in it was trying to help.</p>

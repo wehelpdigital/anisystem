@@ -30,13 +30,17 @@ class FieldPackGate
                 $tool = $m[1];
             }
         }
+        // The Compatibility Checker is an Uhay tool since 2026-12-15; the finders come with every plan.
+        if ($tool === 'compat' && ! \App\Support\Tier::farmCan('compat')) {
+            \App\Support\Tier::farmDenyFor('compat', 'The Spray Compatibility Checker comes with {plan}. Check which products can share one tank before you mix them.');
+        }
         if (! in_array($tool, FieldPack::TOOLS, true) || ! FieldPack::lockedHere()) {
             return $next($request);
         }
 
         if ($request->expectsJson()) {
             return response()->json(['success' => false, 'packLock' => true,
-                'message' => 'The field helpers are part of Libre + Anee and every plan above it. Upgrade to open them.'], 403);
+                'message' => 'The field helpers come with every plan. Choose a plan to open them.'], 403);
         }
 
         $name = FieldHelperController::TOOLS[$tool][0] ?? 'Field helpers';

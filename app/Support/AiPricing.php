@@ -363,7 +363,7 @@ final class AiPricing
                     'note' => $intl ? 'Sold outside the Philippines' : 'International is closed, so it does not set the floor today'];
             }
         }
-        foreach (['solo', 'owner'] as $tier) {
+        foreach (Plans::ladder() as $tier) {
             $t = (array) config('tiers.' . $tier, []);
             $m = (int) ($t['creditsMonthly'] ?? 0);
             if ($m > 0 && ! empty($t['price'])) {
@@ -376,7 +376,7 @@ final class AiPricing
         } catch (\Throwable $e) {
             $signup = 0;
         }
-        $out[] = ['channel' => 'Sign up gift (' . $signup . ' credits), Libre starter (' . (int) config('tiers.libre.creditsOnGrant', 0) . '), admin grants',
+        $out[] = ['channel' => 'Sign up gift (' . $signup . ' credits), admin grants',
             'pesoPerCredit' => 0.0, 'counts' => false, 'note' => 'Free, so no margin can hold on them'];
 
         return $out;

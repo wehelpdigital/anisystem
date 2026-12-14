@@ -37,8 +37,9 @@
     // list, with the icons the tools wear in the app (2026-10-13).
     $hwSteps = \App\Support\HowItWorks::stages();
     $hwTools = collect($hwSteps)->flatMap(fn ($st) => $st['items'])->keyBy('key');
-    // The plan every account has (the first in config/tiers): its tools are the free ones.
-    $freeTier = array_key_first(array_filter(config('tiers'), fn ($t, $k) => $k !== 'admin', ARRAY_FILTER_USE_BOTH));
+    // The plan every account has (the first in config/tiers): its tools come with every plan. Since 2026-12-15 no
+    // plan is named and nothing is called free: "With every plan" or "Part of anee.io".
+    $freeTier = \App\Support\Plans::ladder()[0] ?? 'binhi';
     $isFree = fn (array $t) => ($t['plan']['tier'] ?? null) === $freeTier;
 @endphp
 
@@ -185,6 +186,8 @@
         .lp-copy.is-right .lp-hello .as-say { margin-left: auto; flex-direction: row-reverse; }
         .lp-copy.is-right .lp-hello .as-bubble { border-radius: 1.1rem 1.1rem .3rem 1.1rem; }
     }
+    .lp-clock { margin-top: .7rem; }
+    .lp-copy.is-right .lp-clock { text-align: right; }
     .lp-note span { display: inline-flex; align-items: center; gap: .35rem; }
     .lp-note svg { width: 1rem; height: 1rem; color: #4a7c2a; }
     /* The hero's phone, and what floats beside it. */
@@ -305,7 +308,7 @@
             background: repeating-linear-gradient(90deg, #6b9f3d 0 4px, transparent 4px 7px); }
     }
     /* Everything in one app (2026-10-28): the season's modules beside the tools, in one fold per step of the season,
-       each fold's head showing its count, how many are free and its first icons; a tool opens a sheet with what it
+       each fold's head showing its count, how many are on every plan and its first icons; a tool opens a sheet with what it
        does and how it helps. The first fold starts open. */
     .lp-all { display: grid; gap: 2.5rem; align-items: start; }
     @media (min-width: 1024px) { .lp-all { grid-template-columns: 20rem 1fr; gap: 3.5rem; } .lp-all-phone { position: sticky; top: 2rem; } }
@@ -470,6 +473,8 @@
                             @if (trim($bit) !== '')<span>{!! $check !!}{{ rtrim(trim($bit), '.') }}</span>@endif
                         @endforeach
                     </p>
+                    {{-- The offer's clock beside the price line (2026-12-15). --}}
+                    <p class="lp-clock">@include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'light'])</p>
                 </div>
                 <div class="lp-stage animate-fade-up" style="animation-delay: .12s">
                     <div class="ph-frame ph-tilt-r">
@@ -712,7 +717,7 @@
                             <h3>{{ $t['title'] }}</h3>
                             <p>{{ $t['text'] }}</p>
                             @if ($tool)
-                                <span class="lp-space-plan {{ $isFree($tool) ? '' : 'is-paid' }}">{{ $isFree($tool) ? 'Free on ' . $tool['plan']['name'] : 'With ' . $tool['plan']['name'] }}</span>
+                                <span class="lp-space-plan {{ $isFree($tool) ? '' : 'is-paid' }}">{{ $isFree($tool) ? 'With every plan' : 'Part of anee.io' }}</span>
                             @endif
                         </div>
                     </div>
@@ -748,7 +753,7 @@
                         <div class="lp-fold reveal {{ $si === 0 ? 'is-open' : '' }}">
                             <button type="button" class="lp-fold-h" aria-expanded="{{ $si === 0 ? 'true' : 'false' }}" aria-controls="lpFold{{ $si }}">
                                 <b class="n">{{ $si + 1 }}</b>
-                                <span class="t">{{ $st['title'] }}<small>{{ $nAll }} {{ $nAll === 1 ? 'tool' : 'tools' }}@if ($nFree), <b>{{ $nFree === $nAll ? 'all free' : $nFree . ' free' }}</b>@endif</small></span>
+                                <span class="t">{{ $st['title'] }}<small>{{ $nAll }} {{ $nAll === 1 ? 'tool' : 'tools' }}@if ($nFree), <b>{{ $nFree === $nAll ? 'all on every plan' : $nFree . ' on every plan' }}</b>@endif</small></span>
                                 <span class="lp-fold-ics" aria-hidden="true">
                                     @foreach (array_slice($st['items'], 0, 4) as $t)
                                         <img src="{{ asset('images/' . $t['icon']) }}" alt="" width="40" height="40" loading="lazy" class="{{ str_starts_with($t['icon'], 'anee/') ? 'is-face' : '' }}">
@@ -762,7 +767,7 @@
                                         <button type="button" class="lp-tile" data-tool="{{ $t['key'] }}" @if ($si !== 0) tabindex="-1" @endif>
                                             <span class="e{{ str_starts_with($t['icon'], 'anee/') ? ' is-face' : '' }}" aria-hidden="true"><img src="{{ asset('images/' . $t['icon']) }}" alt="" loading="lazy" width="40" height="40"></span>
                                             <span><span class="lp-tile-h">{{ $t['name'] }}@if ($t['anee'])<i class="lp-tile-tag">Anee</i>@endif</span><small>{{ $t['short'] }}</small></span>
-                                            @if ($isFree($t))<i class="lp-tile-free">Free</i>@endif
+                                            @if ($isFree($t))<i class="lp-tile-free">Every plan</i>@endif
                                         </button>
                                     @endforeach
                                 </div>
@@ -795,7 +800,7 @@
             'anee' => (bool) $t['anee'],
             'what' => $t['what'],
             'helps' => array_map([\App\Support\HowItWorks::class, 'helpHtml'], $t['helps'] ?? []),
-            'plan' => $isFree($t) ? 'Free on ' . $t['plan']['name'] . ', forever' : 'Comes with ' . $t['plan']['name'],
+            'plan' => $isFree($t) ? 'Comes with every plan' : 'Part of anee.io',
             'free' => $isFree($t),
             'shot' => \App\Support\HowItWorks::shot($t['key'])[0] ?? null,
         ]);

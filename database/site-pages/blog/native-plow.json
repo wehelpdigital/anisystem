@@ -148,7 +148,7 @@
     },
     {
       "type": "text",
-      "text": "With an animal or a hired machine, timing decides everything. The [Land Prep Planner](/features/land-preparation-planner) in anee.io asks how many workers you have and whether you have a tractor or a hand tractor. It also asks how many days a week the crew works. Then Anee dates the plowing, each harrowing and the leveling for every lot, so each one is ready on its planting day. She also reads the forecast and the rain history of your area for that window.\n\nNot sure of the planting day itself? The [When to Plant Analysis](/features/when-to-plant-analysis) picks the best weeks from twenty years of your town's weather and the El Niño or La Niña outlook, so the crop misses the typhoon and dry weeks, and the plowing is planned back from that date.\n\nOnce the season starts, the [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero. Add a hired plowman or tractor as a hired service on the task, so its cost stays in the season's records. Libre is free forever, and the Land Prep Planner, the When to Plant Analysis and Anee come with Libre plus Anee at PHP 100 a month. Anee's plans and answers use credits."
+      "text": "With an animal or a hired machine, timing decides everything. The [Land Prep Planner](/features/land-preparation-planner) in anee.io asks how many workers you have and whether you have a tractor or a hand tractor. It also asks how many days a week the crew works. Then Anee dates the plowing, each harrowing and the leveling for every lot, so each one is ready on its planting day. She also reads the forecast and the rain history of your area for that window.\n\nNot sure of the planting day itself? The [When to Plant Analysis](/features/when-to-plant-analysis) picks the best weeks from twenty years of your town's weather and the El Niño or La Niña outlook, so the crop misses the typhoon and dry weeks, and the plowing is planned back from that date.\n\nOnce the season starts, the [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero. Add a hired plowman or tractor as a hired service on the task, so its cost stays in the season's records. The Land Prep Planner, the When to Plant Analysis and Anee are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Anee's plans and answers use credits."
     },
     {
       "type": "cta",
@@ -183,7 +183,7 @@
         },
         {
           "q": "Can Anee plan my land preparation?",
-          "a": "Yes. In the Land Prep Planner, Anee dates the plowing, harrowing and leveling for each lot around your crew and your planting day. It comes with Libre plus Anee, and her plans use credits."
+          "a": "Yes. In the Land Prep Planner, Anee dates the plowing, harrowing and leveling for each lot around your crew and your planting day. It is part of anee.io, and her plans use credits."
         }
       ]
     },

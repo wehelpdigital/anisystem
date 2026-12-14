@@ -18,7 +18,7 @@
              there. What stays here is the word for a plan without logins. --}}
         @unless (auth()->user()->canWorkerAccounts())
             <div class="card p-4 mb-4 border-amber-200">
-                <p class="text-sm text-gray-700"><strong>🔒 Worker logins</strong> come with <strong>{{ \App\Support\Tier::withPlan(\App\Support\Tier::unlocksAt('workerLogins')) }}</strong>. <a href="{{ route('account.subscription') }}" class="text-brand-600 font-semibold">Upgrade</a> to give workers their own login and email notifications.</p>
+                <p class="text-sm text-gray-700"><strong>🔒 Worker logins</strong> come with <strong>{{ \App\Support\Tier::withPlan(\App\Support\Tier::unlocksAt('workerLogins')) }}</strong>. <a href="{{ route('plans.choose', ['to' => \App\Support\Tier::unlocksAt('workerLogins')]) }}" class="text-brand-600 font-semibold">Upgrade</a> to give workers their own login and email notifications.</p>
             </div>
         @endunless
 
@@ -52,7 +52,9 @@
          button on a worker's card opens the PM panel right here instead of
          walking the page off to the community. Renders itself only when the
          schedule has a real team. --}}
+    @unless (\App\Support\Tier::retired('collab'))
     @include('sm.partials.schedule-chat-float', ['schedule' => $schedule])
+    @endunless
 
 @endsection
 

@@ -79,7 +79,7 @@
     },
     {
       "type": "text",
-      "text": "The [Protocol Builder](/features/protocol-builder) already warns you as you write. For example, it flags two sprays on one day or a spray within 14 days of harvest. Those checks are free and instant. The review goes further, because Anee reads the whole season as an agronomist would, including what is not there yet.\n\nNo protocol yet? Let the [Crop Protocol Analysis](/features/crop-protocol-analysis) write a first plan by growth stage. Then write your own in the builder and ask for a review before day zero."
+      "text": "The [Protocol Builder](/features/protocol-builder) already warns you as you write. For example, it flags two sprays on one day or a spray within 14 days of harvest. Those checks are instant and use no credits. The review goes further, because Anee reads the whole season as an agronomist would, including what is not there yet.\n\nNo protocol yet? Start one in the builder from your usual timings, then ask for a review before day zero."
     },
     {
       "type": "heading",
@@ -88,13 +88,13 @@
     },
     {
       "type": "text",
-      "text": "Anee flags rates that look too high or too low, but the season's fertilizer is still yours to work out. Our guide to [fertilizer calculation](/blog/fertilizer-calculation) turns a recommendation into bags for your area. [Fertilizer for rice](/blog/fertilizer-for-rice) lists the usual timing of each split, top dressing fertilizer included. For sprays, use only products registered with the [Fertilizer and Pesticide Authority](/blog/fertilizer-and-pesticide-authority), and follow the label.\n\nThe review also reads your Materials tab, with how much of each input you have on hand. If the tasks call for more, she sees the shortfall. Once the season runs, the [farm inventory](/features/farm-inventory-and-expenses) on Solo Farmer and Farm Owner keeps count of what you buy and use."
+      "text": "Anee flags rates that look too high or too low, but the season's fertilizer is still yours to work out. Our guide to [fertilizer calculation](/blog/fertilizer-calculation) turns a recommendation into bags for your area. [Fertilizer for rice](/blog/fertilizer-for-rice) lists the usual timing of each split, top dressing fertilizer included. For sprays, use only products registered with the [Fertilizer and Pesticide Authority](/blog/fertilizer-and-pesticide-authority), and follow the label.\n\nThe review also reads your Materials tab, with how much of each input you have on hand. If the tasks call for more, she sees the shortfall. Once the season runs, the [farm inventory](/features/farm-inventory-and-expenses) keeps count of what you buy and use."
     },
     {
       "type": "callout",
       "tone": "info",
       "title": "Runs on credits",
-      "text": "The review comes with Libre plus Anee, Solo Farmer and Farm Owner. Its sheet shows the price and your balance, and no credits come off until you tap Analyze it. Removing a review from the tab does not return its credits. The Protocol Builder itself is free on every plan."
+      "text": "The review is part of anee.io. Its sheet shows the price and your balance, and no credits come off until you tap Analyze it. Removing a review from the tab does not return its credits."
     },
     {
       "type": "heading",
@@ -114,8 +114,8 @@
     {
       "type": "cta",
       "title": "Let Anee check your plan",
-      "text": "Write your protocol free in the Protocol Builder, then add Anee for a review before you plant.",
-      "label": "Start free",
+      "text": "Write your protocol in the Protocol Builder, then ask Anee for a review before you plant.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -144,7 +144,7 @@
         },
         {
           "q": "Which plans include it?",
-          "a": "Libre plus Anee, Solo Farmer and Farm Owner, and each review uses credits. The Protocol Builder itself is free on every plan."
+          "a": "It is part of anee.io, and each review uses credits."
         }
       ]
     },
@@ -157,8 +157,8 @@
           "url": "/features/protocol-builder"
         },
         {
-          "label": "Crop protocol analysis",
-          "url": "/features/crop-protocol-analysis"
+          "label": "NPK Plus Calculator",
+          "url": "/features/npk-plus-calculator"
         },
         {
           "label": "Anee, the smart farm technician",

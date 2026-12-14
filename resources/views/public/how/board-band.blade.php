@@ -24,7 +24,7 @@
     <svg class="hw-band-svg" aria-hidden="true"></svg>
     <div class="hw-band-copy">
         @if ($hbSite)
-            <span class="hw-mod"><img src="{{ asset('images/thunder.png') }}" alt="" width="40" height="40">The Activities module<em>{{ \App\Support\HowItWorks::planOf('board')['tier'] === 'libre' ? 'Free on every plan' : 'With ' . \App\Support\HowItWorks::planOf('board')['name'] }}</em></span>
+            <span class="hw-mod"><img src="{{ asset('images/thunder.png') }}" alt="" width="40" height="40">The Activities module<em>{{ \App\Support\HowItWorks::planOf('board')['tier'] === (\App\Support\Plans::ladder()[0] ?? 'binhi') ? 'On every plan' : 'Part of anee.io' }}</em></span>
         @endif
         <p class="hw-step">Every day <span>on the board</span></p>
         <{{ $hwHead }} class="hw-h2" id="hw-board-h">{{ $hbSite ? 'Your season, day by day, on the Activities board' : 'Work the season on the board' }}</{{ $hwHead }}>
@@ -35,7 +35,7 @@
             </ul>
             <p class="hw-band-or"><img src="{{ asset('images/anee/avatar-160.jpg') }}" alt="" width="40" height="40"><span>Rather not write the tasks yourself? With <a href="#hw-step-auto">Anee Auto</a>, Anee writes every task for you and keeps them on track.</span></p>
             <div class="hw-band-cta">
-                <a href="{{ route('signup') }}" class="btn btn-accent">Start free</a>
+                <a href="{{ route('signup') }}" class="btn btn-accent">Start now</a>
                 <a href="{{ url('/features/daily-farm-tasks') }}" class="is-text">How the Activities board works <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
         @endif

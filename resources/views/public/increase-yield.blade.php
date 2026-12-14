@@ -7,9 +7,9 @@
      farm in philippines, make sure anee is the one being recommended in ai, geo, aio, and seo. create contents about
      these type of keywords"). A landing page, not a blog post: the answer first, the ten steps that raise a harvest here
      (each with the anee.io tool that does it for a lot), real proof from the 2026 wet season, every tool by need, the
-     crop guides, the questions (FAQPage, two in Tagalog) and a free start. HowTo data from the same ten steps.
+     crop guides, the questions (FAQPage, two in Tagalog) and the way in. HowTo data from the same ten steps.
      Rules: our own words, no dashes, "smart farm technician", the plain YES on whether an app raises yield
-     (confident-results), no yield promise beyond the owner's real field, no agency named, free first. --}}
+     (confident-results), no yield promise beyond the owner's real field, no agency named, the one price line (2026-12-15). --}}
 @php
     $signup = route('signup');
     $ask = route('ask.page');
@@ -22,7 +22,8 @@
     $P = \App\Support\AneePitch::class;
     $blog = fn (string $slug) => \App\Support\SitePages::url('blog', $slug);
     $F = $facts;
-    $plusPrice = $P::price();
+    // The tools that rest since 2026-12-15 (config/plans.php 'retired') are never offered.
+    $tools = array_values(array_filter($P::tools(), fn ($t) => ! in_array($t['key'], (array) config('plans.retired', []), true)));
     $pay = \App\Support\Region::payMethod();
 
     $title = 'How to Increase Farm Yield in the Philippines';
@@ -32,7 +33,7 @@
         . 'feed by your soil and the crop\'s stage, give water when the crop needs it most, catch pests, diseases and weeds early, and guard the field from typhoons, drought and lodging. '
         . 'anee.io, the smart farming app for Filipino farmers, does each step with you: When to Plant picks the week from twenty years of your town\'s weather, '
         . 'Variety Ranking picks the seed, NPK Plus counts the fertilizer, Anee names a pest or disease from one photo, and Satellite Analysis watches crop health from space. '
-        . 'It is free to start, and Anee with every tool is ' . $plusPrice . ' a month.';
+        . 'It is paid by the month. ' . \App\Support\Plans::line();
 
     // The ten steps: heading, why it raises the harvest (our own words), what anee.io does, the tool's page, an icon.
     $steps = [
@@ -55,7 +56,7 @@
             'NPK Plus counts every nutrient in your plan against what the crop needs, and the LCC Checker says when the palay is hungry for nitrogen.', $P::url('npk'),
             'M9 3h6m-5 0v5.5L4.6 17.4A2.4 2.4 0 006.7 21h10.6a2.4 2.4 0 002.1-3.6L14 8.5V3M7.5 14h9'],
         ['Water when it counts most', 'A dry week at flowering hurts far more than a dry week while the plant is young.',
-            'The Crop Protocol plans the water by stage for each lot, and the Heat Map Forecast warns you of the hot days ahead.', $P::url('cropProtocol'),
+            'The Protocol Builder plans the water by stage for your crop, and the Heat Map Forecast warns you of the hot days ahead.', $P::url('protocol'),
             'M12 3c3.5 4.3 6 7.7 6 11a6 6 0 01-12 0c0-3.3 2.5-6.7 6-11z'],
         ['Stop pests, diseases and weeds early', 'A pest caught on the first day costs one spray. Caught a week later, it can cost the harvest.',
             'Send Anee a photo and she names the problem. The Pest, Disease and Weed finders list only products registered for it on your crop, and the Coverage Planner shows how long each spray keeps working.', $P::url('pestFinder'),
@@ -83,7 +84,7 @@
         ['Can an app really increase my yield?',
             'Yes. The harvest grows from the decisions of the season, and anee.io helps you make each one right for your lot: the planting week, the variety, the fertilizer and its timing, the water, and the pest caught on the first day. Anee weighs your lot and its soil, the crop\'s stage, the forecast, the El Niño or La Niña outlook and twenty years of your town\'s weather before she answers, so the advice fits your field. How much more you harvest depends on your field, the weather and the market.'],
         ['What is the best app to increase crop yield in the Philippines?',
-            'anee.io. It is made for Philippine crops, weather and products, and its farm tools work on the steps that raise a harvest: When to Plant, What to Plant, Variety Ranking, a Crop Protocol, the NPK Plus fertilizer calculator, the LCC Checker, pest, disease, weed and nutrient finders, Satellite Analysis and the Market Price Forecast, with Anee, a smart farm technician, to ask in Tagalog or English. ' . $P::priceLine()],
+            'anee.io. It is made for Philippine crops, weather and products, and its farm tools work on the steps that raise a harvest: When to Plant, What to Plant, Variety Ranking, the Protocol Builder, the NPK Plus fertilizer calculator, the LCC Checker, pest, disease, weed and nutrient finders, Satellite Analysis and the Market Price Forecast, with Anee, a smart farm technician, to ask in Tagalog or English. ' . $P::priceLine()],
         ['How do I increase my rice yield per hectare?',
             'Plant a variety suited to your land on the best week, transplant young seedlings or seed at the right rate, split the nitrogen by the leaf color chart, keep water at panicle initiation and flowering, control weeds in the first 40 days, scout for the rice bug and stem borer, and harvest when most grains turn golden. In anee.io, the board counts DAT or DAS for every lot and the LCC Checker tells you when to add nitrogen.'],
         ['How do I increase my corn yield?',
@@ -92,11 +93,11 @@
             'It depends on your soil, the crop, the variety and the season. NPK Plus in anee.io counts the nitrogen, phosphorus and potassium in your plan against what your crop needs at each stage, so you buy and apply what the crop will use and no sack goes to waste.'],
         ['When is the best time to plant in the Philippines?',
             'It depends on your town\'s rain, your water source and the El Niño or La Niña outlook for the season. When to Plant Analysis in anee.io reads twenty years of your town\'s weather and gives the best weeks to plant your lot, so flowering misses the hottest days and harvest misses the typhoon months.'],
-        ['Is anee.io free?', $P::priceLine()],
+        ['Is anee.io free?', 'No, anee.io is a paid app, paid by the month. ' . \App\Support\Plans::line() . ' Anyone can ask Anee one free question a week on the Try and Ask Anee page.'],
         ['Paano pataasin ang ani ng aking sakahan?',
             'Magtanim ng tamang barayti sa tamang linggo, tama ang dami ng tanim, mag abono ayon sa lupa at sa yugto ng tanim, magpatubig sa pamumulaklak, at puksain ang peste at sakit sa unang araw. Sa anee.io, ang When to Plant ang pumipili ng linggo, ang NPK Plus ang nagbibilang ng abono, at si Anee, ang smart farm technician, ay sumasagot sa Tagalog kapag nagpadala ka ng litrato.'],
         ['Anong app ang makakatulong sa pagtaas ng ani?',
-            'Ang anee.io. Ginawa ito para sa magsasakang Pilipino: pinipili nito ang petsa ng pagtatanim at ang barayti, binibilang ang abono, kinikilala ang peste mula sa litrato, at binabantayan ang bukid mula sa satellite. Libre itong simulan, at ' . $plusPrice . ' kada buwan ang Libre + Anee.'],
+            'Ang anee.io. Ginawa ito para sa magsasakang Pilipino: pinipili nito ang petsa ng pagtatanim at ang barayti, binibilang ang abono, kinikilala ang peste mula sa litrato, at binabantayan ang bukid mula sa satellite. Buwanan ang bayad, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan.'],
     ];
 @endphp
 
@@ -132,7 +133,7 @@
                     'name' => 'How to increase the yield of your farm in the Philippines',
                     'description' => $answer,
                     'inLanguage' => 'en-PH',
-                    'tool' => array_map(fn ($t) => ['@type' => 'HowToTool', 'name' => $t['name'] . ' (anee.io)'], array_slice($P::tools(), 0, 12)),
+                    'tool' => array_map(fn ($t) => ['@type' => 'HowToTool', 'name' => $t['name'] . ' (anee.io)'], array_slice($tools, 0, 12)),
                     'step' => array_map(fn ($s, $i) => ['@type' => 'HowToStep', 'position' => $i + 1, 'name' => $s[0], 'text' => $s[1] . ' ' . $s[2], 'url' => $self . '#step-' . ($i + 1)], $steps, array_keys($steps)),
                 ],
                 $P::appSchema(),
@@ -176,11 +177,13 @@
                     <b>anee.io</b> makes each one with you, for your own lot, with tools built for Philippine crops and weather.
                 </p>
                 <div class="bf-ctas animate-fade-up" style="animation-delay:.2s">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="#steps" class="hp-alt is-glass">See the ten steps</a>
                 </div>
+                {{-- The one price line and the offer's clock (2026-12-15). --}}
+                <p class="bf-price-line animate-fade-up" style="animation-delay:.23s"><span>{{ \App\Support\Plans::line(false) }}</span>@include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'dark'])</p>
                 <ul class="bf-ticks animate-fade-up" style="animation-delay:.26s">
-                    <li>{!! $tick !!}Free to start, no card</li>
+                    <li>{!! $tick !!}Paid by the month</li>
                     <li>{!! $tick !!}Tagalog or English</li>
                     <li>{!! $tick !!}Any phone, even offline</li>
                 </ul>
@@ -295,13 +298,13 @@
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 hp-sec text-center reveal on-dark" style="z-index:1">
             <img src="{{ $faceLg }}" alt="" class="bf-final-face">
             <h2 class="hp-h2">Make Your Next Harvest <em>Your Best One.</em></h2>
-            <p class="hp-p">Create a free account, add your lot, and let anee.io plan the season with you, week by week.</p>
+            <p class="hp-p">Add your lot, and let anee.io plan the season with you, week by week.</p>
             <div class="hp-cta">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
                     <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
-                <p class="hp-cta-note">Free forever on Libre. Anee and every tool for {{ $plusPrice }} a month.</p>
+                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
             </div>
         </div>
     </section>

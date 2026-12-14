@@ -1,10 +1,17 @@
 @extends('layouts.public')
 
-@section('title', 'Create Your Free anee.io Farm Account')
+@section('title', 'Start Your anee.io Farm Account')
 
 @push('head')
     @include('partials.ad-tags')
     <style>
+        .su-chosen { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 0 0 1rem; padding: .7rem .9rem; border-radius: .9rem; background: #f6f9f1; border: 1px solid #dfe9d2; font-size: .9rem; color: #14210c; }
+        .su-chosen b { font-weight: 900; }
+        .su-chosen button { flex: none; background: #fff; border: 1px solid #cfdcbf; border-radius: .6rem; padding: .3rem .7rem; font-weight: 800; font-size: .8rem; color: #2d5016; cursor: pointer; }
+        .su-in { animation: suIn .4s cubic-bezier(.22, 1, .36, 1) both; }
+        @keyframes suIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .su-in { animation: none; } }
+        html.dark .su-chosen { background: #0f1a0a; border-color: #23361a; color: #e5e7eb; }
         /* The header already wears the logo; on a phone the second one only
            pushed the form down. */
         @media (max-width: 639.98px) { .au-logo { display: none; } }
@@ -90,19 +97,41 @@
 @endpush
 
 @section('content')
+@php
+    // The plan the wizard offers first (?to=punla from a locked tool), and the one chosen (kept on a refused form).
+    $suLadder = \App\Support\Plans::ladder();
+    $start = \App\Support\Plans::alias((string) ($start ?? 'binhi'));
+    $start = in_array($start, $suLadder, true) ? $start : $suLadder[0];
+    $suPlan = \App\Support\Plans::alias((string) old('plan', $plan ?: $start));
+    $suPlan = in_array($suPlan, $suLadder, true) ? $suPlan : $start;
+    // Back from a refused form: straight to the account step, the plan already chosen.
+    $suAccountFirst = $errors->any() || filled(old('plan'));
+@endphp
 <div class="bg-gray-50 py-10 md:py-16 px-4 min-h-[70vh] flex items-start justify-center">
-    <div class="w-full max-w-md">
+    <div class="w-full" style="max-width: 32rem">
         <div class="text-center mb-5">
             <img src="{{ asset('images/logo.png') }}?v=anee2" alt="anee.io" class="au-logo h-9 w-auto mx-auto mb-4">
-            <h1 class="text-2xl font-bold text-gray-900">Create your free account</h1>
+            <h1 class="text-2xl font-bold text-gray-900">Start your farm on anee.io</h1>
             <p class="su-ticks">
-                <span><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free forever</span>
-                <span><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>No card</span>
+                <span><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>From {{ \App\Support\Plans::money(\App\Support\Plans::startsAt()) }} a month</span>
+                <span><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>Stop any month</span>
                 <span><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>Works on any phone</span>
             </p>
         </div>
 
-        @include('auth.partials.signup-steps', ['at' => 1, 'reading' => $reading])
+        @include('auth.partials.signup-steps', ['at' => $suAccountFirst ? 2 : 1, 'reading' => $reading])
+
+        {{-- Registering is buying (2026-12-15, the owner: "registration is payment process as well"): the plan first,
+             each plan above it offered once, then the account, the email link and the payment (CheckoutController). --}}
+        <div id="suPlanStep" @if ($suAccountFirst) hidden @endif>
+            @include('partials.plan-wizard', ['pwStart' => $start, 'pwMode' => 'signup', 'pwSkip' => request('from') === 'pricing'])
+        </div>
+
+        <div id="suAccountStep" @unless ($suAccountFirst) hidden @endunless>
+        <div class="su-chosen" role="status">
+            <span>Your plan: <b data-su-plan-name>{{ \App\Support\Plans::name($suPlan) }}</b> · <span data-su-plan-price>{{ \App\Support\Plans::money(\App\Support\Plans::priceFor($suPlan)) }}</span> a month</span>
+            <button type="button" data-su-change>Change</button>
+        </div>
 
         {{-- A members' guide sent them here: say which, and that it waits for them (Auth\WelcomeController). --}}
         @if ($reading)
@@ -111,7 +140,7 @@
                 <div class="min-w-0">
                     <p class="su-read-k">You were reading</p>
                     <p class="su-read-t">{{ $reading['title'] }}</p>
-                    <p class="su-read-s">Make your free account and confirm your email. We bring you right back to this guide.</p>
+                    <p class="su-read-s">Make your account, confirm your email and pay for your plan. We bring you right back to this guide.</p>
                 </div>
             </div>
         @endif
@@ -140,9 +169,7 @@
             @endphp
             <form method="POST" action="{{ route('signup.attempt') }}" class="space-y-4 su-form" id="signupForm" novalidate>
                 @csrf
-                @if ($plan)
-                    <input type="hidden" name="plan" value="{{ $plan }}">
-                @endif
+                <input type="hidden" name="plan" id="suPlanInput" value="{{ $suPlan }}">
 
                 {{-- Who they are (2026-11-19, the owner): saved with the account and on the newsletter lists, so the
                      guides and news we send can fit a farmer, a student or anyone else. --}}
@@ -252,10 +279,11 @@
 
                 <button type="submit" class="btn btn-accent btn-lg w-full su-go" id="suGo">
                     <span class="su-spin" aria-hidden="true"></span>
-                    <span id="suGoText">Create my free account</span>
+                    <span id="suGoText">Create my account</span>
                 </button>
-                <p class="text-center text-sm text-gray-500">We will email you a link. Your registration is complete once you tap it.</p>
+                <p class="text-center text-sm text-gray-500">We will email you a link. Tap it, then pay for your plan, and your farm opens.</p>
             </form>
+        </div>
         </div>
 
         <p class="text-center text-sm text-gray-600 mt-6">
@@ -429,7 +457,7 @@
             goText.textContent = 'Making your account…';
         });
         // Back from the next page (the browser's own copy): the button works again.
-        window.addEventListener('pageshow', () => { sent = false; go.classList.remove('is-busy'); go.removeAttribute('aria-disabled'); goText.textContent = 'Create my free account'; });
+        window.addEventListener('pageshow', () => { sent = false; go.classList.remove('is-busy'); go.removeAttribute('aria-disabled'); goText.textContent = 'Create my account'; });
 
         // After a refused try, the first field to fix gets the caret.
         const bad = form.querySelector('[aria-invalid="true"]');
@@ -440,6 +468,53 @@
                 bad.focus({ preventScroll: true });
             });
         }
+    })();
+</script>
+<script>
+    // The plan step hands over to the account step (and back), animated, the chosen plan carried on the form and
+    // on the Google button.
+    (() => {
+        const planStep = document.getElementById('suPlanStep');
+        const acct = document.getElementById('suAccountStep');
+        if (!planStep || !acct) return;
+        const steps = document.querySelectorAll('.su-steps .su-step');
+        const mark = (at) => steps.forEach((li, i) => {
+            li.classList.toggle('is-done', i + 1 < at);
+            li.classList.toggle('is-now', i + 1 === at);
+            const dot = li.querySelector('.su-dot');
+            if (dot) dot.innerHTML = i + 1 < at ? '<svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : String(i + 1);
+        });
+        const swap = (from, to) => {
+            from.hidden = true;
+            to.hidden = false;
+            to.classList.remove('su-in');
+            void to.offsetWidth;
+            to.classList.add('su-in');
+            window.scrollTo({ top: Math.max(0, to.getBoundingClientRect().top + window.scrollY - 140), behavior: 'smooth' });
+        };
+        const setGoogle = (tier) => {
+            const g = document.querySelector('[data-google-go]');
+            if (!g) return;
+            const u = new URL(g.href, location.href);
+            u.searchParams.set('plan', tier);
+            g.href = u.toString();
+        };
+        setGoogle(document.getElementById('suPlanInput').value);
+        planStep.addEventListener('anee:plan-chosen', (e) => {
+            const d = e.detail || {};
+            document.getElementById('suPlanInput').value = d.tier;
+            acct.querySelector('[data-su-plan-name]').textContent = d.name;
+            acct.querySelector('[data-su-plan-price]').textContent = '\u20B1' + Number(d.price).toLocaleString();
+            setGoogle(d.tier);
+            mark(2);
+            swap(planStep, acct);
+            setTimeout(() => document.getElementById('firstName')?.focus({ preventScroll: true }), 450);
+        });
+        acct.querySelector('[data-su-change]')?.addEventListener('click', () => {
+            mark(1);
+            swap(acct, planStep);
+            planStep.querySelector('[data-pw]')?.dispatchEvent(new CustomEvent('anee:plan-reopen'));
+        });
     })();
 </script>
 @endsection

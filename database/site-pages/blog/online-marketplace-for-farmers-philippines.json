@@ -211,22 +211,22 @@
       "ordered": false,
       "items": [
         "**The Market Price Forecast** shows the best months to sell from the [price history](/blog/palay-price-philippines) where you farm, so you know when holding the harvest pays.",
-        "**The Benta o Bilad Calculator** tells you in pesos if your palay pays more sold wet now or [dried first](/blog/palay-drying). It is free on every plan.",
+        "**The Benta o Bilad Calculator** tells you in pesos if your palay pays more sold wet now or [dried first](/blog/palay-drying). It is part of anee.io.",
         "**[What to Plant Analysis](/features/what-to-plant-analysis)** compares the crops that fit your land, season and market, so you plant what buyers will pay for.",
         "**[Harvest records](/features/harvest-records)**: after harvest, note the yield and moisture per lot, the buyer and the price, and any problems. Next season you plan from real numbers.",
         "**Contact List**: keep buyers, traders and haulers with notes and tags such as Buyer, so you find them in seconds every season.",
-        "**Profit Report**: your sales from the harvest records against everything the season cost, on Solo Farmer."
+        "**Profit Report**: your sales from the harvest records against everything the season cost."
       ]
     },
     {
       "type": "text",
-      "text": "Libre is free forever. The Market Price Forecast and the What to Plant Analysis come with Libre plus Anee at PHP 100 a month."
+      "text": "The Market Price Forecast and the What to Plant Analysis are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Sell at the right time and keep every price on record",
-      "text": "Start free with the Benta o Bilad Calculator, see the best months to sell with the Market Price Forecast, and log which buyer really paid best.",
-      "label": "Start free",
+      "text": "Start now with the Benta o Bilad Calculator, see the best months to sell with the Market Price Forecast, and log which buyer really paid best.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -239,7 +239,7 @@
       "items": [
         {
           "q": "Which app helps Filipino farmers sell at a better price?",
-          "a": "anee.io is not a marketplace, but it helps you sell well. The Market Price Forecast shows the best months to sell from the price history where you farm, and the Benta o Bilad Calculator weighs selling palay wet against drying it first, in pesos. Libre is free forever and includes the calculator, and the forecast comes with Libre plus Anee."
+          "a": "anee.io is not a marketplace, but it helps you sell well. The Market Price Forecast shows the best months to sell from the price history where you farm, and the Benta o Bilad Calculator weighs selling palay wet against drying it first, in pesos. The calculator and the forecast are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What is the best online marketplace for farmers in the Philippines?",

@@ -38,7 +38,7 @@ class ProtocolEffectController extends Controller
     {
         if (FieldPack::lockedHere()) {
             abort(response()->json(['success' => false, 'packLock' => true,
-                'message' => 'The Coverage Planner comes with Libre + Anee and every plan above it. Upgrade to see how long every product you apply keeps working.'], 403));
+                'message' => 'The Coverage Planner comes with ' . \App\Support\Tier::withPlan(\App\Support\Tier::farmUnlocksAt('coverage')) . '. Upgrade to see how long every product you apply keeps working.'], 403));
         }
     }
 

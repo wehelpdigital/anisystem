@@ -90,7 +90,7 @@
                 and every peso sit in the same place. In Tagalog or English.
             </p>
             <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start free</a>
+                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
                 <a href="{{ route('features') }}" class="btn btn-lg btn-on-dark">See every feature</a>
             </div>
         </div>

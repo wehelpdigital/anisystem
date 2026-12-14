@@ -234,7 +234,7 @@
                 </p>
                 <p class="ezp-badge animate-fade-up" style="animation-delay:.16s"><i aria-hidden="true"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#0038a8"/><rect y="10" width="30" height="10" fill="#ce1126"/><path d="M0 0 L17.3 10 L0 20 Z" fill="#fff"/><circle cx="5.8" cy="10" r="2.2" fill="#fcd116"/></svg></i>Made and designed by Filipino farmers, for Filipino farmers</p>
                 <div class="ezp-ctas animate-fade-up" style="animation-delay:.2s">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Try it free {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="{{ route('tutorial') }}" class="hp-alt">Watch the tutorial</a>
                 </div>
             </div>
@@ -352,10 +352,10 @@
             </div>
             <div class="hp-cta">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Create your free account {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="{{ route('how') }}" class="hp-alt">See How It Works</a>
                 </div>
-                <p class="hp-cta-note">Free forever on Libre. No card needed.</p>
+                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
             </div>
         </div>
     </section>

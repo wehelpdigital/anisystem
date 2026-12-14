@@ -81,7 +81,7 @@
     },
     {
       "type": "text",
-      "text": "The crop belongs to the lot, not to the season. So one cropping schedule can carry palay in the paddies and mais on the upland block, each with its own stages and count. [Growth stages and weather](/features/growth-stages-and-weather) then show each lot's stage on any date you pick.\n\nThe free Libre plan and Libre plus Anee allow one lot per season. Solo Farmer allows up to five lots in a season, and Farm Owner has no limit. Adding, editing and deleting lots stays with the farm owner. Workers with a [team login](/features/team-logins) still see the lots on the board."
+      "text": "The crop belongs to the lot, not to the season. So one cropping schedule can carry palay in the paddies and mais on the upland block, each with its own stages and count. [Growth stages and weather](/features/growth-stages-and-weather) then show each lot's stage on any date you pick.\n\nEvery plan lets a season carry as many lots as you farm. Adding, editing and deleting lots stays with the farm owner. Workers with a [team login](/features/team-logins) still see the lots on the board."
     },
     {
       "type": "callout",
@@ -111,7 +111,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, with one lot per season. These analyses come with Libre + Anee at PHP 100 a month."
+      "text": "Lots come with every plan, and these analyses are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -130,9 +130,9 @@
     },
     {
       "type": "cta",
-      "title": "Set up your first lot free",
-      "text": "Sign up free, start a cropping schedule and add your first lot. Libre includes one lot per season.",
-      "label": "Start free",
+      "title": "Set up your first lot today",
+      "text": "Sign up, start a cropping schedule and add your first lot. Every plan takes as many lots as you farm.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -157,7 +157,7 @@
         },
         {
           "q": "How many lots can I add?",
-          "a": "One per season on Libre and Libre plus Anee, up to five on Solo Farmer, and as many as you need on Farm Owner."
+          "a": "As many as you need, on every plan."
         },
         {
           "q": "Can one season have two crops?",

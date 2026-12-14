@@ -226,8 +226,7 @@ season (a "cropping schedule"). It has:
   annuals and perennials): pick a date and see each lot's stage, what to do
   and what to watch for.
 - Weather: the week's forecast per lot location; When to Plant Analysis and
-  What to Plant Analysis for your town; Variety Research and Comparison; Crop
-  Protocol Analysis.
+  What to Plant Analysis for your town; Variety Research and Comparison.
 - Anee, the smart farm technician: answers in Tagalog or English, reads your
   schedules, stages and weather first, can look at a photo of a pest or a sick
   plant, and can write a full season report. Runs on credits.
@@ -237,9 +236,9 @@ season (a "cropping schedule"). It has:
 - Notes, photos, videos and voice notes; a drawing pad; Maps to draw and
   measure fields over satellite imagery; a gallery; tags.
 - Reports: labor, expenses, profit, yield and post harvest observations
-  (buyers, prices); Compare Reports season against season.
+  (buyers, prices).
 - Community: news feed, discussion rooms, direct messages, co-farmers, a
-  ranking ladder; a team Collab Room per season with chat and whiteboard.
+  ranking ladder.
 - Range Effect (2026-10-29), a calendar on the Activities board: for one lot
   and one thing (N, P, K, a micronutrient, insects, diseases, weeds or a named
   pest), how long each fertilizer and spray on the tasks keeps working, day by
@@ -250,18 +249,36 @@ season (a "cropping schedule"). It has:
   links between products and nutrients (acid freeing zinc or calcium,
   lockouts, lime, gypsum), and crop health (lush nitrogen days, K and Si).
   Always called a guide, never a soil test.
-- Offline mode for the field (every plan, Libre included), a Contact List,
+- Offline mode for the field (every plan), a Contact List,
   Global Notes, Global Lots (each field's place, soil and water, answered once).
-- Plans: Libre (free, with ads), Libre plus Anee, Solo Farmer, Farm Owner;
-  pay from any bank or wallet app in the Philippines (never name one wallet). Sign up at /signup.
-- What comes with which plan (2026-10-18, config/tiers.php decides; the
-  comparison at /pricing/compare shows it): Anee, her analyses, the Land
-  Prep Planner, the field helpers (pest, disease, weed, nutrient and variety
-  finders and the Compatibility Checker), Satellite Weather, the NPK Plus
-  calculator, Maps and the Range Effect calendar come with Libre plus Anee
-  and every plan above it, and are locked on Libre. There is no add-on. NPK Plus is not free: its count
-  uses no credits. Workers and inventory come with Solo Farmer; worker
-  logins and the Collab Room with Farm Owner.
+- Plans (2026-12-15, config/tiers.php decides): there is no free plan and
+  no yearly plan. Four monthly plans, paid from any bank or wallet app in the
+  Philippines (never name one wallet). Sign up at /signup.
+- On a public page say only: "Plans start at PHP 195 a month, down from PHP
+  500 for a limited time." (App\Support\Plans::line()). No pricing tables, no
+  price per plan, no plan comparison, and never name a plan. Never write
+  "free" about anee.io, "free forever", "start free", "no card", "Libre",
+  "Solo Farmer", "Farm Owner", PHP 100, PHP 200, PHP 600 or a yearly price.
+  The one free thing is Try and Ask Anee: one free question a week for
+  everyone at /ask-anee. Calls to action: "Start now", "Get started" or
+  "Start your season".
+- Every plan has: the How to Plant Library, the Pest Finder, the Disease
+  Finder, the Nutrient Deficiency Finder, the Weed Helper, Latest in
+  Agriculture, the Variety Finder, the farm calendar and cropping schedules,
+  activities, notes, photos, voice notes, tags, documents, workers and pay,
+  inventory, expenses, observations, harvest records, Realign by Anee and
+  offline mode. Write "comes with every plan".
+- Everything else is "part of anee.io" (never say which plan or price): What
+  to Plant, When to Plant, the Market Price Forecast, Variety Ranking, the LCC
+  Checker, the Nutrient Guides, Maps, Draw, Benta o Bilad, Hatian, the
+  Protocol Builder, the Land Prep Planner, Satellite Analysis, the Heat Map
+  Forecast, the Spray Compatibility Checker, worker logins, NPK Plus, the
+  Coverage Planner, the Seed Count and Distance Calculator, Satellite Weather,
+  Chat with Anee, the labor, expenses and profit reports, the Anee Season
+  Report and Analyze So Far. The higher plans add AI credits at each renewal.
+- Resting for now (2026-12-15), never offer or link them: Crop Protocol
+  Analysis, Compare Reports, the Collab Room and View as Protocol. The
+  Protocol Builder stays.
 
 ## 8. URL map (link only to these)
 
@@ -294,9 +311,9 @@ Features:
 /features/notes-photos-and-voice, /features/farmer-community,
 /features/protocol-builder,
 /features/what-to-plant-analysis, /features/variety-research,
-/features/crop-protocol-analysis, /features/farm-drawing,
+/features/farm-drawing,
 /features/protocol-review-by-anee, /features/farm-lots,
-/features/team-logins, /features/collab-room, /features/morning-plan-email,
+/features/team-logins, /features/morning-plan-email,
 /features/automatic-stock-deduction, /features/farm-weather-forecast,
 /features/realign-by-anee, /features/daily-farm-tasks,
 /features/offline-farm-app, /features/farm-tip-of-the-day,
@@ -304,8 +321,7 @@ Features:
 /features/harvest-records, /features/farm-contact-list,
 /features/farm-documentation, /features/farm-photo-gallery,
 /features/labor-report, /features/expenses-report, /features/profit-report,
-/features/anee-season-report, /features/compare-reports,
-/features/view-as-protocol, /features/satellite-analysis,
+/features/anee-season-report, /features/satellite-analysis,
 /features/satellite-weather, /features/npk-plus-calculator,
 /features/pest-and-disease-finders, /features/the-stash,
 /features/residual-effect-calendar

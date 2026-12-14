@@ -137,7 +137,7 @@
     },
     {
       "type": "text",
-      "text": "A farmer cannot stop a typhoon or set the farmgate price. Still, most of the other levers sit on the farm: timing, input rates, labor and records. That is where a simple app helps.\n\nIn anee.io, the [cropping calendar](/features/cropping-calendar) dates every task from each lot's own planting day, so fertilizer and spraying happen on time. The [inventory and expenses](/features/farm-inventory-and-expenses) module tracks every sack of fertilizer and what each activity used. At harvest, the [farm reports](/features/farm-reports) show labor, expenses, profit and yield, and you can compare one season against another. Most reports and the inventory come with the Solo Farmer and Farm Owner plans. Anee, the smart farm technician, answers questions in Tagalog or English and checks your crop stage and the weather first. She comes with the Libre plus Anee plan and above."
+      "text": "A farmer cannot stop a typhoon or set the farmgate price. Still, most of the other levers sit on the farm: timing, input rates, labor and records. That is where a simple app helps.\n\nIn anee.io, the [cropping calendar](/features/cropping-calendar) dates every task from each lot's own planting day, so fertilizer and spraying happen on time. The [inventory and expenses](/features/farm-inventory-and-expenses) module tracks every sack of fertilizer and what each activity used. At harvest, the [farm reports](/features/farm-reports) show labor, expenses, profit and yield, and you can compare one season against another. The inventory comes with every plan, and the reports are part of anee.io too. Anee, the smart farm technician, answers questions in Tagalog or English and checks your crop stage and the weather first. She is part of anee.io."
     },
     {
       "type": "callout",
@@ -148,8 +148,8 @@
     {
       "type": "cta",
       "title": "Plan a bigger harvest on your own lots",
-      "text": "Pick the planting weeks with When to Plant and count the fertilizer with NPK Plus. Then log every input and see your real cost and yield per lot. Start free on anee.io.",
-      "label": "Create a free account",
+      "text": "Pick the planting weeks with When to Plant and count the fertilizer with NPK Plus. Then log every input and see your real cost and yield per lot. Start now on anee.io.",
+      "label": "Get started",
       "url": "/signup"
     },
     {
@@ -174,7 +174,7 @@
     },
     {
       "type": "text",
-      "text": "Start free, then add Anee and these tools for farm output with Libre + Anee when you are ready."
+      "text": "Every tool above for farm output sits beside your own lots and your cropping calendar. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -186,7 +186,7 @@
       "items": [
         {
           "q": "Which app helps Filipino farmers raise their farm output?",
-          "a": "anee.io. For farm output, When to Plant picks the best weeks to plant, and NPK Plus counts the nutrients against what the crop needs. You can start free."
+          "a": "anee.io. For farm output, When to Plant picks the best weeks to plant, and NPK Plus counts the nutrients against what the crop needs."
         },
         {
           "q": "What is the share of agriculture in the economy of the Philippines?",

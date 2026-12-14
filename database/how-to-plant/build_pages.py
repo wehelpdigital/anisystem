@@ -423,8 +423,8 @@ def page_of(g, order, heroes, hubs, used):
                             "[Protocol Builder](/features/protocol-builder) in one tap, each on its own day. There you can change the seed, the spacing "
                             "and the fertilizer, then turn it into a cropping calendar for your lots." % crop)})
     blocks.append({"type": "cta", "title": "Plan your %s season in anee.io" % say,
-                   "text": "Start from the traditional way, make it better, and let anee.io date every task from your own planting day. Free to start.",
-                   "label": "Start free", "url": "/signup"})
+                   "text": "Start from the traditional way, make it better, and let anee.io date every task from your own planting day. Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
+                   "label": "Start now", "url": "/signup"})
 
     faq = [{"q": ("%s?" % fcap) if tagalog else ("%s the traditional way?" % fcap),
             "a": "%s Follow the steps above in order, %s, then change one thing at a time for a higher yield." % (

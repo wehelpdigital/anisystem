@@ -5,7 +5,9 @@ features ... not only for alingtaya but all problems, pests, deficiencies, and m
 Every problem page in database/site-pages (pests, diseases, weeds, nutrient deficiencies, and their guides) gets:
   * an H2 section "How to Stop X with anee.io" (anchor how-to-stop): an answer first paragraph that names anee.io,
     six steps that tie the page's own facts (signs, threshold, ingredients on Philippine labels, prevention, natural
-    enemies, the carrier insect, the crop) to the anee.io tools that do each step, and the plans line;
+    enemies, the carrier insect, the crop) to the anee.io tools that do each step, and the plans line (2026-12-15:
+    no free plan, monthly plans only, and a public page names no plan and says only where the plans start, the
+    words of App\Support\Plans::line());
   * two questions at the top of its FAQ: "How do I stop X?" and "Which app helps control X in the Philippines?";
   * "how to stop X" and "how to control X" in its keywords.
 Written from the catalogue data, so each page says its own facts; a page that already has the section is rebuilt,
@@ -20,14 +22,17 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SITE = 'c:/xampp/htdocs/anisystem/database/site-pages'
-CAT = 'c:/xampp/htdocs/anisystem/database/field-catalogue'
-# The crop names and the Libre + Anee price, read from the app itself (php), so this file needs nothing beside it.
+# The checkout this file sits in (a worktree works too).
+SITE = HERE
+CAT = os.path.join(HERE, '..', 'field-catalogue')
+ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
+# The crop names and the plans line ("Plans start at PHP 195 a month, ..."), read from the app itself (php), so this
+# file needs nothing beside it.
 _PHP = ('require "vendor/autoload.php"; $app = require "bootstrap/app.php"; $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); '
         'echo json_encode(["crops" => App\Support\FieldCatalogue::crops(), "nutrients" => App\Support\DeficiencyCatalogue::NUTRIENTS, '
-        '"price" => (int) config("tiers.libreAnee.price")], JSON_UNESCAPED_UNICODE);')
-FACTS = json.loads(subprocess.run(['php', '-r', _PHP], cwd='c:/xampp/htdocs/anisystem', capture_output=True, text=True, encoding='utf8').stdout)
-PRICE = FACTS['price']
+        '"line" => App\Support\Plans::line()], JSON_UNESCAPED_UNICODE);')
+FACTS = json.loads(subprocess.run(['php', '-r', _PHP], cwd=ROOT, capture_output=True, text=True, encoding='utf8').stdout)
+PRICE_LINE = FACTS['line']
 P = json.load(open(CAT + '/problems.json', encoding='utf8'))
 PROB = {x['slug']: x for x in P['pests'] + P['diseases']}
 WEED = {x['slug']: x for x in json.load(open(CAT + '/weeds.json', encoding='utf8'))}
@@ -203,20 +208,16 @@ L_LCC = '/features/lcc-checker'
 L_LANDPREP = '/features/land-preparation-planner'
 L_DEFFINDER = '/features/nutrient-deficiency-finder'
 L_LOTS = '/features/farm-lots'
-L_COMPARE = '/features/compare-reports'
+L_GALLERY = '/features/farm-photo-gallery'
 L_INV = '/features/farm-inventory-and-expenses'
-
-PLANS = ('The calendar, growth stages, notes and the LCC Checker are free on Libre. '
-         'The finders, NPK Plus and Anee come with Libre + Anee at PHP %d a month.' % PRICE)
 
 
 def plans_line(slug):
+    """What every plan has, then where the plans start. No plan is named and no table of prices is given."""
     return pick(slug, [
-        PLANS,
-        'You can start free. The calendar, growth stages and notes are on Libre. '
-        'The finders, NPK Plus and Anee come with Libre + Anee at PHP %d a month.' % PRICE,
-        'The calendar, the growth stages and your notes cost nothing on Libre. '
-        'Libre + Anee, at PHP %d a month, adds the finders, NPK Plus and Anee.' % PRICE,
+        'Every anee.io plan has the finders, the cropping calendar, the growth stages and your notes. ' + PRICE_LINE,
+        'The finders and the cropping calendar come with every plan, and NPK Plus, the Coverage Planner and Anee are part of anee.io too. ' + PRICE_LINE,
+        'The calendar, the growth stages, your notes and the finders are on every plan. ' + PRICE_LINE,
     ], 'plans')
 
 
@@ -323,7 +324,7 @@ def pest_section(page, e):
         {'q': 'Which app helps control %s in the Philippines?' % name,
          'a': ('anee.io, built on our own farms for Philippine crops. The Pest Finder names %s, and Anee answers about a photo of your field. '
                'The cropping calendar dates the weeks of harm for every lot. The weather forecast tells you which day is dry enough to spray. '
-               'Libre is free, and the finders and Anee come with Libre + Anee.' % name)},
+               'The Pest Finder comes with every anee.io plan.' % name)},
     ]
     return Name, body, steps, faq
 
@@ -413,7 +414,7 @@ def disease_section(page, e):
         {'q': 'Which app helps control %s in the Philippines?' % name,
          'a': ('anee.io, built on our own farms for Philippine crops. The Disease Finder names %s, and Anee answers about a photo of your field. '
                'Variety Ranking compares varieties that resist it. The cropping calendar keeps the prevention steps on time for every lot. '
-               'Libre is free, and the finders and Anee come with Libre + Anee.' % name)},
+               'The Disease Finder comes with every anee.io plan.' % name)},
     ]
     return Name, body, steps, faq
 
@@ -468,7 +469,7 @@ def weed_section(page, e):
         {'q': 'Which app helps control weeds like %s in the Philippines?' % name,
          'a': ('anee.io. Anee names the weed from a photo. The Weed Control Helper picks the active ingredients by how you planted and how old '
                'your crop is. The Land Prep Planner dates the land work, and the cropping calendar keeps every weeding on time. '
-               'Libre is free, and the helpers and Anee come with Libre + Anee.')},
+               'The Weed Control Helper comes with every anee.io plan.')},
     ]
     return Name, body, steps, faq
 
@@ -498,13 +499,13 @@ def deficiency_crop_section(page):
     steps += [
         {'title': 'Buy a product that carries it', 'text': 'The finder lists the fertilizers registered here for each nutrient, Philippine companies first. Products for the soil and sprays for the leaves sit apart.'},
         {'title': 'Put the fix on the calendar', 'text': 'Add each application as a task on your %s by growth stage. The %s shows how long each fertilizer keeps working.' % (link('cropping calendar', L_CAL), link('Coverage Planner', L_COVER))},
-        {'title': 'See whether it worked', 'text': 'Photograph the same spot every week in a %s. Then compare this season with the last in %s.' % (link('note', L_NOTES), link('Compare Reports', L_COMPARE))},
+        {'title': 'See whether it worked', 'text': 'Photograph the same spot every week in a %s. Then lay this season\'s photos beside the last in the %s.' % (link('note', L_NOTES), link('photo gallery', L_GALLERY))},
     ]
     faq = [
         {'q': 'How do I fix nutrient deficiency in %s?' % cw,
          'a': 'Find the nutrient first. Where the yellowing starts, on old or young leaves, tells most of them apart. Then apply a fertilizer that carries it. In anee.io, the %s ranks the likely nutrients for %s and lists the fertilizers sold here. %s checks the whole plan.' % (link('Nutrient Deficiency Finder', L_DEFFINDER), cw, link('NPK Plus', L_NPK))},
         {'q': 'Which app helps find nutrient deficiency in %s?' % cw,
-         'a': 'anee.io. Its Nutrient Deficiency Finder works from the leaves you see, and Anee reads a photo. NPK Plus totals the nutrients in your plan%s. The cropping calendar keeps every application on time. Libre is free, and the finders and Anee come with Libre + Anee.' % (', and the LCC Checker times nitrogen' if cereal else '')},
+         'a': 'anee.io. Its Nutrient Deficiency Finder works from the leaves you see, and Anee reads a photo. NPK Plus totals the nutrients in your plan%s. The cropping calendar keeps every application on time. The finder comes with every anee.io plan.' % (', and the LCC Checker times nitrogen' if cereal else '')},
     ]
     return Name, body, steps, faq
 
@@ -534,7 +535,7 @@ def deficiency_nutrient_section(page):
         {'q': 'How do I fix %s fast?' % fk,
          'a': 'A leaf spray acts within days, and a soil fertilizer carries the crop to harvest. In anee.io, the %s confirms it is %s and lists the products sold here. %s checks how much your plan supplies.' % (link('Nutrient Deficiency Finder', L_DEFFINDER), fk, link('NPK Plus', L_NPK))},
         {'q': 'Which app helps fix %s in the Philippines?' % fk,
-         'a': 'anee.io. Its Nutrient Deficiency Finder tells %s from the look alikes, and Anee reads a photo of your leaves. NPK Plus totals the nutrients in your plan. The cropping calendar keeps each application on time. Libre is free, and the finders and Anee come with Libre + Anee.' % fk},
+         'a': 'anee.io. Its Nutrient Deficiency Finder tells %s from the look alikes, and Anee reads a photo of your leaves. NPK Plus totals the nutrients in your plan. The cropping calendar keeps each application on time. The finder comes with every anee.io plan.' % fk},
     ]
     return Name, body, steps, faq
 
@@ -568,7 +569,7 @@ def guide_section(page):
         {'q': 'How do I stop %s?' % topic,
          'a': 'Name each one first, act only in the weeks of harm, and choose a control that still works. In anee.io, the %s names it from the damage or a photo. Your %s reminds you when to scout, and the finder lists what works.' % (link(finder, L_FINDER), link('cropping calendar', L_CAL))},
         {'q': 'Which app helps control %s in the Philippines?' % topic,
-         'a': 'anee.io, built on our own farms for Philippine crops. The Pest Finder, Disease Finder and Weed Control Helper name the problem, and Anee answers about a photo. The cropping calendar and weather forecast put every job on the right day. Libre is free, and the finders and Anee come with Libre + Anee.'},
+         'a': 'anee.io, built on our own farms for Philippine crops. The Pest Finder, Disease Finder and Weed Control Helper name the problem, and Anee answers about a photo. The cropping calendar and weather forecast put every job on the right day. The finders come with every anee.io plan.'},
     ]
     return Name, body, steps, faq
 

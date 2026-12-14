@@ -199,7 +199,7 @@
         animation: aneeBreath 6s ease-in-out infinite; }
     @keyframes aneeBreath { 0%, 100% { transform: scale(.95); opacity: .6; } 50% { transform: scale(1.06); opacity: 1; } }
 
-    /* free-tier price row on the public tier cards */
+    /* the highlighted price row on the public tier cards */
     .pr-amount.is-free { color: #4a7c2a; }
     .pr-billing { margin-top: 1rem; display: inline-flex; align-self: flex-start; border-radius: 999px;
         background: #eef4e6; padding: .2rem; gap: .2rem; }

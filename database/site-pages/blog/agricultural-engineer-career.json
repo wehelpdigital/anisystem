@@ -182,7 +182,7 @@
     },
     {
       "type": "text",
-      "text": "Start free, then add Anee and these tools for farm advice with Libre + Anee when you are ready."
+      "text": "Every tool above for farm advice sits beside your own lots and your cropping calendar. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -191,7 +191,7 @@
     },
     {
       "type": "text",
-      "text": "Field teams get the same kinds of questions again and again. That is where [Anee, the smart farm technician](/features/ai-agricultural-technician), can help, from the Libre plus Anee plan up. Anee answers in Tagalog or English and reads the farm's cropping schedule, each lot's growth stage and the weather first. She can look at a photo of a pest or a sick plant.\n\nFor the team itself, anee.io keeps the plan and the people in one place. The [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero. The [workers and payroll](/features/farm-workers-and-payroll) module assigns hands to activities. It comes with the Solo Farmer plan, and the Farm Owner plan adds worker logins with access levels. Meanwhile, [farm maps](/features/farm-maps) let you draw and measure fields over satellite imagery."
+      "text": "Field teams get the same kinds of questions again and again. That is where [Anee, the smart farm technician](/features/ai-agricultural-technician), can help. Anee answers in Tagalog or English and reads the farm's cropping schedule, each lot's growth stage and the weather first. She can look at a photo of a pest or a sick plant.\n\nFor the team itself, anee.io keeps the plan and the people in one place. The [cropping calendar](/features/cropping-calendar) dates every task from each lot's own day zero. The [workers and payroll](/features/farm-workers-and-payroll) module assigns hands to activities. It comes with every plan, and worker logins with access levels are part of anee.io too. Meanwhile, [farm maps](/features/farm-maps) let you draw and measure fields over satellite imagery."
     },
     {
       "type": "callout",
@@ -216,7 +216,7 @@
       "items": [
         {
           "q": "Which app helps agricultural engineers and technicians advise farmers?",
-          "a": "anee.io. For farm advice, Satellite Analysis reads crop health from space, and NPK Plus counts the nutrients against what the crop needs. You can start free."
+          "a": "anee.io. For farm advice, Satellite Analysis reads crop health from space, and NPK Plus counts the nutrients against what the crop needs."
         },
         {
           "q": "What course do I take to become an agricultural engineer?",

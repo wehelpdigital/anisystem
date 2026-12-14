@@ -68,7 +68,7 @@
     },
     {
       "type": "text",
-      "text": "A drawing made inside a season stays with it, in a note, on a day of the board or on the team whiteboard. On Farm Owner, workers with their own login can open those drawings if you give them access to Draw. So the foreman in the field and the owner in town look at the same layout. You set that access per person on [team logins](/features/team-logins).\n\nThe [Collab Room](/features/collab-room) on Farm Owner also has a whiteboard the whole team can draw on. Save it, and it joins the season's drawings marked as a team drawing."
+      "text": "A drawing made inside a season stays with it, in a note, on a day of the board or on the team whiteboard. Workers with their own login can open those drawings if you give them access to Draw. So the foreman in the field and the owner in town look at the same layout. You set that access per person on [team logins](/features/team-logins)."
     },
     {
       "type": "heading",
@@ -83,7 +83,7 @@
       "type": "callout",
       "tone": "tip",
       "title": "Sketch before day zero",
-      "text": "Draw the plan while changes are still free. Mark the seedbed, the order of planting and who takes each lot. Then put the work on the [cropping calendar](/features/cropping-calendar), lot by lot, so the dates match the picture."
+      "text": "Draw the plan while changes still cost nothing. Mark the seedbed, the order of planting and who takes each lot. Then put the work on the [cropping calendar](/features/cropping-calendar), lot by lot, so the dates match the picture."
     },
     {
       "type": "heading",
@@ -106,7 +106,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and Draw is on it. These tools come with Libre + Anee at PHP 100 a month."
+      "text": "Draw and these tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -125,9 +125,9 @@
     },
     {
       "type": "cta",
-      "title": "Sketch your farm plan free",
-      "text": "Draw comes with every plan, including the free Libre plan. Sign up and make your first farm drawing today.",
-      "label": "Start free",
+      "title": "Sketch your farm plan today",
+      "text": "Draw is part of anee.io. Sign up and make your first farm drawing today.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -139,8 +139,8 @@
       "type": "faq",
       "items": [
         {
-          "q": "Is the drawing pad free?",
-          "a": "Yes. Draw is on every plan, including the free Libre plan."
+          "q": "Is the drawing pad part of anee.io?",
+          "a": "Yes. Draw is one of the anee.io tools, and the [pricing page](/pricing) shows the plan that has it."
         },
         {
           "q": "Can I draw on a photo of my field?",
@@ -148,7 +148,7 @@
         },
         {
           "q": "Can my workers see my drawings?",
-          "a": "Drawings made inside a season stay with it. On Farm Owner, workers with their own login can open them if you allow the Draw module."
+          "a": "Drawings made inside a season stay with it. Workers with their own login can open them if you allow the Draw module."
         },
         {
           "q": "Can I change a drawing later?",
@@ -156,7 +156,7 @@
         },
         {
           "q": "What is the difference between Draw and Maps?",
-          "a": "Draw is a free sketch on a blank sheet or a photo. Maps traces your field over a satellite view and measures its area and sides."
+          "a": "Draw is a sketch on a blank sheet or a photo. Maps traces your field over a satellite view and measures its area and sides."
         }
       ]
     },
@@ -169,8 +169,8 @@
           "url": "/features/farm-maps"
         },
         {
-          "label": "Collab Room",
-          "url": "/features/collab-room"
+          "label": "Farm Lots",
+          "url": "/features/farm-lots"
         },
         {
           "label": "Team logins",

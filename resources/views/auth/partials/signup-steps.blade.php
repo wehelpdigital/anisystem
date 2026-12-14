@@ -3,11 +3,12 @@
      came from a members' guide, so the last step is going back to it. --}}
 @php
     $at = (int) ($at ?? 1);
-    $labels = ['Your details', 'Confirm your email', ! empty($reading) ? 'Back to your guide' : 'Into anee.io'];
+    // Four since 2026-12-15 (no free plan): the plan, the account, the email link, the payment.
+    $labels = ['Your plan', 'Your details', 'Confirm your email', 'Pay and start'];
 @endphp
 @once
     <style>
-        .su-steps { display: flex; justify-content: center; gap: .25rem; margin: 0 auto 1.25rem; padding: 0; list-style: none; max-width: 24rem; }
+        .su-steps { display: flex; justify-content: center; gap: .25rem; margin: 0 auto 1.25rem; padding: 0; list-style: none; max-width: 28rem; }
         .su-step { position: relative; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: .4rem;
             text-align: center; font-size: .72rem; line-height: 1.25; font-weight: 700; color: #9ca3af; }
         .su-step:not(:last-child)::after { content: ""; position: absolute; top: .8rem; left: calc(50% + 1.05rem); right: calc(-50% + 1.05rem);
@@ -32,7 +33,7 @@
         @media (prefers-reduced-motion: reduce) { .su-step.is-now .su-dot { animation: none; } .su-dot, .su-step::after { transition: none; } }
     </style>
 @endonce
-<ol class="su-steps" aria-label="Signing up, step {{ $at }} of 3">
+<ol class="su-steps" aria-label="Signing up, step {{ $at }} of 4">
     @foreach ($labels as $i => $label)
         @php $n = $i + 1; $state = $n < $at ? 'is-done' : ($n === $at ? 'is-now' : ''); @endphp
         <li class="su-step {{ $state }}" @if ($n === $at) aria-current="step" @endif>

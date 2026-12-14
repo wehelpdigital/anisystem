@@ -163,12 +163,12 @@
         "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs, macro and micro nutrients, to hit the target yield, so no sack is wasted.",
         "**[Coverage Planner](/features/residual-effect-calendar)** shows how many days each fertilizer keeps feeding the crop, so the next split lands before the last one runs out.",
         "**[LCC Checker](/features/lcc-checker)** says when palay truly needs nitrogen, from the leaf color chart, for firm stems and less lodging.",
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, every fertilizer, spray and task, dated."
+        "**[Protocol Builder](/features/protocol-builder)** holds the whole season for your crop, every fertilizer, spray and task, dated."
       ]
     },
     {
       "type": "text",
-      "text": "You can also write every task of the season yourself in the [Protocol Builder](/features/protocol-builder): land preparation, sowing, each fertilizer with its rate. Keep one version for the wet season and one for the dry. Anee can then review the protocol for a rate that looks too high or a stage with nothing planned. Her review uses credits.\n\nWhen you plant, the protocol becomes a [cropping calendar](/features/cropping-calendar) dated from each lot's own day zero. The protocol also adds up the materials its tasks will use, and on Solo Farmer it sets them against your stock, so you see what is left to buy. Cash to prepare then shows the money each day or stretch of days needs. After harvest, View as Protocol turns a lot's finished work into a ready start for next season."
+      "text": "You can also write every task of the season yourself in the [Protocol Builder](/features/protocol-builder): land preparation, sowing, each fertilizer with its rate. Keep one version for the wet season and one for the dry. Anee can then review the protocol for a rate that looks too high or a stage with nothing planned. Her review uses credits.\n\nWhen you plant, the protocol becomes a [cropping calendar](/features/cropping-calendar) dated from each lot's own day zero. The protocol also adds up the materials its tasks will use, and it sets them against your stock, so you see what is left to buy. Cash to prepare then shows the money each day or stretch of days needs. After harvest, the Protocol Builder keeps the plan ready for next season."
     },
     {
       "type": "image",
@@ -179,7 +179,7 @@
     {
       "type": "cta",
       "title": "Count the bags before you buy",
-      "text": "Start free, then let NPK Plus count every bag for your target yield with Libre + Anee, and turn the plan into a dated cropping calendar when you plant.",
+      "text": "Start now, then let NPK Plus count every bag for your target yield, and turn the plan into a dated cropping calendar when you plant.",
       "label": "Try NPK Plus",
       "url": "/features/npk-plus-calculator"
     },

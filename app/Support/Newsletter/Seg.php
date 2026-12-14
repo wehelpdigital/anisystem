@@ -40,10 +40,12 @@ final class Seg
     public const LABELS = [
         self::ALL => ['Everyone', 'Every subscriber, members and not'],
         self::NONUSERS => ['Not members yet', 'Asked or tried Anee on the public site, no account'],
-        self::FREE => ['Libre', 'Members on the free plan'],
-        self::PLUS => ['Libre + Anee', 'Members on Libre + Anee'],
-        self::SOLO => ['Solo Farmer', 'Members on Solo Farmer'],
-        self::OWNER => ['Farm Owner', 'Members on Farm Owner'],
+        // The plans of 2026-12-15 sit on the old lists (their keys and Acumbamail ids stay): the free list holds the
+        // members with no paid plan (the free week included), the next three the plans by price.
+        self::FREE => ['No plan', 'Members with no paid plan, the free week included'],
+        self::PLUS => ['Binhi and Punla', 'Members on Binhi or Punla'],
+        self::SOLO => ['Uhay', 'Members on Uhay'],
+        self::OWNER => ['Ani', 'Members on Ani'],
         self::PAID => ['Paid anything', 'Paid for a plan, a tool pack or credits, ever'],
         self::CREDITS => ['Bought credits', 'Bought AI credits, ever'],
     ];
@@ -78,9 +80,9 @@ final class Seg
     public static function tierCell(string $tier): string
     {
         return match ($tier) {
-            'libreAnee' => self::PLUS,
-            'solo' => self::SOLO,
-            'owner', 'admin' => self::OWNER,
+            'binhi', 'punla', 'libreAnee' => self::PLUS,
+            'uhay', 'solo' => self::SOLO,
+            'ani', 'owner', 'admin' => self::OWNER,
             default => self::FREE,
         };
     }

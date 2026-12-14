@@ -176,7 +176,7 @@
     </div>
     {{-- The same words the season Workers page says for a plan without logins. --}}
     @unless ($canLogins)
-        <p class="gw-lock-note mt-4">🔒 <strong>Worker logins</strong> come with <strong>{{ \App\Support\Tier::withPlan(\App\Support\Tier::unlocksAt('workerLogins')) }}</strong>. <a href="{{ route('account.subscription') }}" class="text-brand-600 font-semibold">Upgrade</a> to give workers their own login and email notifications.</p>
+        <p class="gw-lock-note mt-4">🔒 <strong>Worker logins</strong> come with <strong>{{ \App\Support\Tier::withPlan(\App\Support\Tier::unlocksAt('workerLogins')) }}</strong>. <a href="{{ route('plans.choose', ['to' => \App\Support\Tier::unlocksAt('workerLogins')]) }}" class="text-brand-600 font-semibold">Upgrade</a> to give workers their own login and email notifications.</p>
     @endunless
     <div class="gw-bar">
         <label class="gw-search"><span class="sr-only">Find a worker</span>

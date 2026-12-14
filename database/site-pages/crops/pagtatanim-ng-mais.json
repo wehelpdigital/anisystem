@@ -140,7 +140,7 @@
     },
     {
       "type": "text",
-      "text": "Sa dry season, ilagay na ang lahat ng abono habang may basa pa ang lupa sa pagtatanim. Kung manilaw ang dahon dahil kulang sa nitrogen at may basa pa ang lupa, puwedeng magdagdag ng isa hanggang dalawang sako ng urea.\n\nSa Solo Farmer at Farm Owner plan ng anee.io, nakatala sa Inventory ang bawat sako ng abono na nagamit sa bawat gawain, kaya alam mo ang gastos kada lote."
+      "text": "Sa dry season, ilagay na ang lahat ng abono habang may basa pa ang lupa sa pagtatanim. Kung manilaw ang dahon dahil kulang sa nitrogen at may basa pa ang lupa, puwedeng magdagdag ng isa hanggang dalawang sako ng urea.\n\nSa anee.io, nakatala sa Inventory ang bawat sako ng abono na nagamit sa bawat gawain, kaya alam mo ang gastos kada lote."
     },
     {
       "type": "heading",
@@ -228,12 +228,12 @@
     },
     {
       "type": "text",
-      "text": "Pagkatapos, lalabas sa [cropping calendar](/features/cropping-calendar) ang bawat gawain mula basal hanggang ani, mula sa sariling DAP ng lote. Libre habang buhay ang Libre. Kasama si Anee at ang mga tool na ito sa Libre plus Anee sa PHP 100 kada buwan, at gumagamit ng AI credits si Anee."
+      "text": "Pagkatapos, lalabas sa [cropping calendar](/features/cropping-calendar) ang bawat gawain mula basal hanggang ani, mula sa sariling DAP ng lote. Kasama sa anee.io si Anee at ang mga tool na ito, at gumagamit ng AI credits si Anee. Nagsisimula ang mga plano sa PHP 195 kada buwan, mula sa dating PHP 500, sa limitadong panahon lang."
     },
     {
       "type": "cta",
       "title": "Simulan ang maisan season sa anee.io",
-      "text": "Magsimula nang libre, saka idagdag ang When to Plant Analysis, NPK Plus at si Anee para sa pagtatanim ng mais.",
+      "text": "Magsimula na, at gamitin ang When to Plant Analysis, NPK Plus at si Anee para sa pagtatanim ng mais.",
       "label": "Gumawa ng libreng account",
       "url": "/signup"
     },

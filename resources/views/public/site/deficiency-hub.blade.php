@@ -246,7 +246,7 @@
                 @include('public.site.partials.content-gate-card', [
                     'here' => '/' . $section,
                     'title' => 'See all ' . $items->count() . ' nutrient deficiencies and the fertilizer for each',
-                    'lead' => 'Register for free to see every deficiency of every crop: the photo, how to tell it from look alikes and how to be sure. What to apply and the fertilizers sold here come with Libre + Anee.',
+                    'lead' => 'See every deficiency of every crop: the photo, how to tell it from look alikes and how to be sure. What to apply and the fertilizers sold here.',
                 ])
             </div>
             @endif
@@ -275,7 +275,7 @@
             <h2 class="mt-2 font-heading text-3xl sm:text-4xl font-bold text-white text-balance">Use the Nutrient Deficiency Finder</h2>
             <p class="mt-4 text-[#cdd8c0] leading-relaxed max-w-2xl mx-auto">In anee.io, pick your crop, where the leaves change first and what they look like. The finder shows the likely deficiency and the fertilizers sold here that fix it, and Anee, the smart farm technician, reads a photo of the leaf in Tagalog or English.</p>
             <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start free</a>
+                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
                 <a href="{{ url('/features/ai-agricultural-technician') }}" class="btn btn-lg btn-on-dark">Meet Anee</a>
             </div>
         </div>

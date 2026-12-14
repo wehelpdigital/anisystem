@@ -216,20 +216,20 @@
     {
       "type": "cta",
       "title": "Run your banana farm on one calendar",
-      "text": "Banana is one of the 85 crops in anee.io, so banana farming in the Philippines fits right in. Log each block as a lot and schedule the monthly fertilizer and Sigatoka sprays. On the paid plans, you can also pay the harvest crew by day and record buyers and prices in your reports.",
+      "text": "Banana is one of the 85 crops in anee.io, so banana farming in the Philippines fits right in. Log each block as a lot and schedule the monthly fertilizer and Sigatoka sprays. You can also pay the harvest crew by day and record buyers and prices in your reports.",
       "label": "See the cropping calendar",
       "url": "/features/cropping-calendar"
     },
     {
       "type": "text",
-      "text": "Not sure if the yellow leaves are Sigatoka, wilt or hunger? Send a photo to Anee, the [anee.io smart farm technician](/features/ai-agricultural-technician). Anee answers in Tagalog or English after reading your lot's stage and the weather. On the paid plans, the [farm reports](/features/farm-reports) cover labor and sales and show profit per season."
+      "text": "Not sure if the yellow leaves are Sigatoka, wilt or hunger? Send a photo to Anee, the [anee.io smart farm technician](/features/ai-agricultural-technician). Anee answers in Tagalog or English after reading your lot's stage and the weather. The [farm reports](/features/farm-reports) cover labor and sales and show profit per season."
     },
     {
       "type": "faq",
       "items": [
         {
           "q": "What is the best app for growing bananas in the Philippines?",
-          "a": "anee.io. For bananas, NPK Plus counts the nutrients against what the crop needs, and Anee answers in Tagalog or English after reading your lot. You can start free."
+          "a": "anee.io. For bananas, NPK Plus counts the nutrients against what the crop needs, and Anee answers in Tagalog or English after reading your lot."
         },
         {
           "q": "How far apart should I plant lakatan?",
@@ -271,7 +271,7 @@
     },
     {
       "type": "text",
-      "text": "Start free, then add Anee and these tools for bananas with Libre + Anee when you are ready."
+      "text": "Every tool above for bananas sits beside your own lots and your cropping calendar. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "links",

@@ -273,7 +273,7 @@
     },
     {
       "type": "text",
-      "text": "You can start free on the Libre plan, and the tools above for fertilizer for your plants come with Libre + Anee."
+      "text": "The tools above for fertilizer for your plants all live in one app, beside your lots and your calendar. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -287,8 +287,8 @@
     {
       "type": "cta",
       "title": "Feed each crop what it lacks",
-      "text": "Start on the free Libre plan, then let NPK Plus check your mix and Anee read a photo of a weak plant, in Tagalog or English.",
-      "label": "Sign up free",
+      "text": "Start now, then let NPK Plus check your mix and Anee read a photo of a weak plant, in Tagalog or English.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -301,7 +301,7 @@
       "items": [
         {
           "q": "Which app helps with fertilizer for your plants in the Philippines?",
-          "a": "anee.io. For fertilizer for your plants, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+          "a": "anee.io. For fertilizer for your plants, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
         },
         {
           "q": "What is the best fertilizer for plants?",

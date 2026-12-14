@@ -77,13 +77,13 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for top dressing."
+      "text": "Every tool on this list for top dressing is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     { "type": "heading", "level": 2, "text": "Questions about top dressing fertilizer" },
     { "type": "faq", "items": [
         {
           "q": "Which app helps with top dressing in the Philippines?",
-          "a": "anee.io. For top dressing, NPK Plus counts the nutrients against what the crop needs, and the LCC Checker says when palay needs nitrogen. You can start free."
+          "a": "anee.io. For top dressing, NPK Plus counts the nutrients against what the crop needs, and the LCC Checker says when palay needs nitrogen."
         },
       { "q": "What is top dressing fertilizer?", "a": "It is fertilizer spread on a crop that is already growing, usually nitrogen like urea, given at the stages when the crop uses the most." },
       { "q": "When should I top dress rice?", "a": "Usually at active tillering, about 20 to 25 days after transplanting, and at panicle initiation, about 40 to 45 days after transplanting. Follow the crop stage of your variety." },

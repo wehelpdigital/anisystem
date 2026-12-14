@@ -16,7 +16,7 @@
     "farm loan",
     "rice season costs"
   ],
-  "excerpt": "To prepare the cash for each week of the cropping season, list every task by its date, put a peso amount on each one, and add them up week by week. That farm cash flow plan shows the heavy weeks before you reach them. anee.io makes the plan smaller and surer: the Crop Protocol Analysis dates every task, NPK Plus counts only the fertilizer each lot needs, and the Market Price Forecast shows the best months to sell. The board then shows the cash for any day.",
+  "excerpt": "To prepare the cash for each week of the cropping season, list every task by its date, put a peso amount on each one, and add them up week by week. That farm cash flow plan shows the heavy weeks before you reach them. anee.io makes the plan smaller and surer: the Protocol Builder dates every task, NPK Plus counts only the fertilizer each lot needs, and the Market Price Forecast shows the best months to sell. The board then shows the cash for any day.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-cash-flow.webp",
     "alt": "Philippine peso banknotes and coins spread on a table, cash prepared for farm expenses",
@@ -155,15 +155,15 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, every fertilizer, spray and task dated, so each cost has its date before the season starts.",
+        "**[Protocol Builder](/features/protocol-builder)** holds the whole season for your crop, every fertilizer, spray and task by day count, so each cost has its date before the season starts.",
         "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to reach your target yield, so you prepare cash only for the fertilizer the crop will use.",
         "**The Market Price Forecast** shows the best months to sell from the price history where you farm, so you know when the money is likely to come back.",
-        "**The Benta o Bilad Calculator** tells you in pesos whether to sell the palay wet now or dry it first, free on every plan."
+        "**The Benta o Bilad Calculator** tells you in pesos whether to sell the palay wet now or dry it first."
       ]
     },
     {
       "type": "text",
-      "text": "Start free on Libre, then add the analyses with Libre plus Anee when you are ready."
+      "text": "The analyses are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -177,8 +177,8 @@
     {
       "type": "cta",
       "title": "Know this week's cash before the week starts",
-      "text": "Sign up free. Date your season with the Crop Protocol Analysis and NPK Plus on Libre plus Anee, then tap any day to see the cash it needs.",
-      "label": "Start free",
+      "text": "Sign up today. Date your season with the Protocol Builder and NPK Plus, then tap any day to see the cash it needs.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -191,7 +191,7 @@
       "items": [
         {
           "q": "Which app helps plan farm cash flow in the Philippines?",
-          "a": "anee.io. The Crop Protocol Analysis dates every task, NPK Plus counts the fertilizer each lot needs, and the Market Price Forecast shows the best months to sell. The board then totals the cash to prepare for any stretch of days. Libre is free forever, and the analyses come with Libre plus Anee."
+          "a": "anee.io. The Protocol Builder dates every task, NPK Plus counts the fertilizer each lot needs, and the Market Price Forecast shows the best months to sell. The board then totals the cash to prepare for any stretch of days. The analyses are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What is farm cash flow?",

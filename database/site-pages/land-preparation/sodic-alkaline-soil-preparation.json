@@ -144,13 +144,13 @@
     },
     {
       "type": "text",
-      "text": "Start free on Libre, then add these tools with Libre + Anee at PHP 100 a month."
+      "text": "These tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Put the reclamation plan on a calendar",
       "text": "The [Land Prep Planner](/features/land-preparation-planner) on anee.io dates the soil test, gypsum spreading, leaching, organic matter and planting back from your planting day, and the cropping calendar keeps them. Ask Anee, the [smart farm technician](/features/ai-agricultural-technician), to read your notes in Tagalog or English.",
-      "label": "Start free",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -188,7 +188,7 @@
       "items": [
         {
           "q": "Which app helps me reclaim a sodic field?",
-          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the Land Prep Planner and the What to Plant Analysis. It also brings NPK Plus for the gypsum and fertilizer, and Satellite Weather."
+          "a": "anee.io. It brings the Land Prep Planner and the What to Plant Analysis. It also brings NPK Plus for the gypsum and fertilizer, and Satellite Weather."
         },
         {
           "q": "What is the difference between sodic and saline soil?",

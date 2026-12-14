@@ -33,7 +33,7 @@
         "Few farm apps are fully in Tagalog. Most mix English screens with Filipino guides or chat.",
         "In anee.io, the menus are in plain English, and Anee answers in Tagalog, Bisaya, Ilocano, Taglish or English.",
         "Some rice guides come in Tagalog, ours included, and several rice apps are described in Filipino.",
-        "Anee uses credits. She comes with Libre + Anee for PHP 100 a month and with every paid plan."
+        "Anee uses credits. She is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
       ]
     },
     {
@@ -195,35 +195,8 @@
       "text": "How much does it cost to ask Anee?"
     },
     {
-      "type": "table",
-      "caption": "Plans that include Anee, in Philippine pesos",
-      "rows": [
-        [
-          "Plan",
-          "Price",
-          "Anee"
-        ],
-        [
-          "Libre",
-          "Free",
-          "Not included. The farm diary, growth stages and the LCC Checker"
-        ],
-        [
-          "Libre + Anee",
-          "PHP 100 a month or PHP 1,000 a year",
-          "Chat, photos, the analyses, NPK Plus and the finders. Buy credit packs when you need more"
-        ],
-        [
-          "Solo Farmer",
-          "PHP 200 a month or PHP 1,800 a year",
-          "30 AI credits each renewal, and you can buy more"
-        ],
-        [
-          "Farm Owner",
-          "See the pricing page",
-          "100 AI credits each renewal, and you can buy more"
-        ]
-      ]
+      "type": "text",
+      "text": "Chat with Anee, with photos, the analyses and NPK Plus are part of anee.io, and the finders come with every plan. Her answers use credits, the higher plans add credits at each renewal, and you can buy packs when you need more. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Anyone can also [ask Anee one free question a week](/ask-anee)."
     },
     {
       "type": "cta",
@@ -254,7 +227,7 @@
         },
         {
           "q": "Is Anee free?",
-          "a": "No. Anee uses credits and comes with Libre + Anee for PHP 100 a month, or with Solo Farmer and Farm Owner, together with the When to Plant Analysis, NPK Plus and the finders. The free Libre plan has the farm diary, growth stages and the LCC Checker, but not Anee."
+          "a": "Inside the app, Anee uses credits and is part of anee.io, together with the When to Plant Analysis, NPK Plus and the finders. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Every plan has the farm diary, growth stages and the finders. Anyone can still ask her one free question a week."
         },
         {
           "q": "Where can I read farm guides in Tagalog?",

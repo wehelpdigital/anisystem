@@ -250,7 +250,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever and includes the LCC Checker. NPK Plus and the other tools come with Libre plus Anee at PHP 100 a month."
+      "text": "The LCC Checker, NPK Plus and the other tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -259,13 +259,13 @@
     },
     {
       "type": "text",
-      "text": "A list gives averages, but your real cost is what you paid, bag by bag. On the Solo Farmer plan, each bag of urea or complete goes into the [farm inventory](/features/farm-inventory-and-expenses) with its unit and price. When you tick a fertilizer task done, the bags leave stock and their cost flows into the [expenses report](/features/expenses-report).\n\nAfter harvest, the [profit report](/features/profit-report) sets your sales against those costs. Before each stretch of work, tap the money on any day to see the cash to prepare, stock to buy included. Next season, you plan from your own numbers."
+      "text": "A list gives averages, but your real cost is what you paid, bag by bag. Each bag of urea or complete goes into the [farm inventory](/features/farm-inventory-and-expenses) with its unit and price. When you tick a fertilizer task done, the bags leave stock and their cost flows into the [expenses report](/features/expenses-report).\n\nAfter harvest, the [profit report](/features/profit-report) sets your sales against those costs. Before each stretch of work, tap the money on any day to see the cash to prepare, stock to buy included. Next season, you plan from your own numbers."
     },
     {
       "type": "cta",
       "title": "Know your real fertilizer cost next season",
-      "text": "Start free, count the bags each lot needs with NPK Plus before you buy, and keep every bag you buy on record.",
-      "label": "Start free",
+      "text": "Start now, count the bags each lot needs with NPK Plus before you buy, and keep every bag you buy on record.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -278,7 +278,7 @@
       "items": [
         {
           "q": "Which app helps me spend less on fertilizer?",
-          "a": "anee.io. NPK Plus counts the bags each lot needs for its target yield before you buy, the LCC Checker says when palay really needs nitrogen, and the Nutrient Deficiency Finder points to the one nutrient a crop is missing. Libre is free forever and includes the LCC Checker, and the other tools come with Libre plus Anee."
+          "a": "anee.io. NPK Plus counts the bags each lot needs for its target yield before you buy, the LCC Checker says when palay really needs nitrogen, and the Nutrient Deficiency Finder points to the one nutrient a crop is missing. The LCC Checker and the other tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "How much is a bag of urea in the Philippines today?",

@@ -824,8 +824,8 @@ def build(v, allv, st):
     # ---- the way into the app
     blocks.append({'type': 'cta', 'title': 'Plan your next %s season' % cw,
                    'text': 'Rank the varieties for your lot, plant in the best weeks, count your fertilizer and name any pest you see. '
-                           'Libre is free forever, and these tools come with Libre + Anee.',
-                   'label': 'Start free', 'url': '/signup'})
+                           'Plans start at PHP 195 a month, down from PHP 500 for a limited time.',
+                   'label': 'Start now', 'url': '/signup'})
 
     # ---- similar varieties
     peers = [x for x in allv if x['crop'] == key and x['slug'] != slug]

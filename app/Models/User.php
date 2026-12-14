@@ -208,10 +208,10 @@ class User extends Authenticatable
             return 'admin';
         }
 
-        // No active subscription IS a tier now: Libre, the free floor.
+        // No active subscription: no plan (2026-12-15, the free Libre plan is gone). RequirePaidPlan sends them to the plans.
         $sub = $this->activeSubscription();
         if (! $sub) {
-            return 'libre';
+            return 'none';
         }
 
         return self::tierForPlan($sub->planKey, $sub->planName);
@@ -223,20 +223,21 @@ class User extends Authenticatable
         $hay = mb_strtolower(($planKey ?? '') . ' ' . ($planName ?? ''));
         foreach (config('tiers', []) as $tier => $cfg) {
             foreach (($cfg['match'] ?? []) as $needle) {
-                if ($needle !== '' && str_contains($hay, $needle)) {
+                // Whole words only: "ani" is inside "anisystem" and "manila".
+                if ($needle !== '' && preg_match('/(?<![a-z])' . preg_quote($needle, '/') . '(?![a-z])/', $hay)) {
                     return $tier;
                 }
             }
         }
 
         // A paid plan that matches nothing maps UP, never down.
-        return 'owner';
+        return 'ani';
     }
 
-    /** The config block for this member's current tier (falls back to libre). */
+    /** The config block for this member's current tier (falls back to no plan). */
     public function tierConfig(): array
     {
-        return config('tiers.' . $this->planTier(), config('tiers.libre', []));
+        return config('tiers.' . $this->planTier(), config('tiers.none', []));
     }
 
     /** Every tier can open the AI — credits gate its use, not the plan. */

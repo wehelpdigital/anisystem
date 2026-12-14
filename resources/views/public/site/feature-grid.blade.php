@@ -11,7 +11,9 @@
 @php
     $S = \App\Support\SitePages::class;
     $HW = \App\Support\HowItWorks::class;
-    $cards = $pages->filter(fn ($p) => ($except ?? null) !== $p->slug)->values();
+    // The tools resting since 2026-12-15 are never offered (their own pages stay, with a resting note).
+    $fgResting = $HW::restingPages();
+    $cards = $pages->filter(fn ($p) => ($except ?? null) !== $p->slug && ! in_array($p->slug, $fgResting, true))->values();
     $fgNew = ['satellite-analysis', 'satellite-weather', 'npk-plus-calculator', 'pest-and-disease-finders', 'the-stash'];
     $fgShot = function ($p) use ($S) {
         $h = is_array($p->heroImage) ? $p->heroImage : [];

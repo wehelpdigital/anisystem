@@ -115,13 +115,13 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply to the planner and the analyses."
+      "text": "These tools are part of anee.io, and AI credits apply to the planner and the analyses. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Date the lime on your calendar",
       "text": "The [Land Prep Planner](/features/land-preparation-planner) on anee.io places the soil test, the liming and the plowing back from your planting date. Then the cropping calendar holds the days, and the [inventory](/features/farm-inventory-and-expenses) tracks the lime and dolomite you buy.",
-      "label": "Start free",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -160,7 +160,7 @@
       "items": [
         {
           "q": "Which app helps with acidic soil preparation?",
-          "a": "anee.io. Libre is free forever, and Libre + Anee at PHP 100 a month adds the Land Prep Planner, which dates the soil test and the liming before plowing, NPK Plus for the lime and basal dose and the What to Plant Analysis for acid ground."
+          "a": "anee.io. It brings the Land Prep Planner, which dates the soil test and the liming before plowing, NPK Plus for the lime and basal dose and the What to Plant Analysis for acid ground."
         },
         {
           "q": "What does the soil test kit measure?",

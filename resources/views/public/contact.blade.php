@@ -15,7 +15,6 @@
     // the checkout reads, so the two never disagree.
     $payCfg = \App\Support\ManualPay::settings();
     $reviewHours = (int) $payCfg['reviewHours'];
-    $aneePrice = \App\Support\Region::priceTag(\App\Support\Region::tierPrice('libreAnee', 'month'));
     $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>';
 @endphp
 
@@ -148,16 +147,16 @@
     {{-- ================= QUICK ANSWERS ================= --}}
     @php
         $quick = [
-            ['Is anee.io free?', 'Yes. The Libre plan is free forever, with one active season. Anee, your smart farm technician, comes with Libre + Anee for ' . $aneePrice . ' a month, and you can upgrade inside the app whenever your farm needs more.'],
+            ['Is anee.io free?', 'No, anee.io is a paid app, paid by the month. ' . \App\Support\Plans::line($ph ? false : true) . ' You can move to a bigger plan inside the app whenever your farm needs more, and anyone can ask Anee one free question a week on the Try and Ask Anee page.'],
             ['How do I pay for a plan?', $ph
                 ? 'Open My Subscription in the app, pick a plan, scan the QR code with any bank or wallet app and pay, then send a screenshot of the receipt on the same screen. '
                     . ($payCfg['aiAutoApprove']
                         ? 'Anee checks that receipt in about a minute and your plan starts right away. Other payments are checked by a person, usually within ' . $reviewHours . ' hours.'
                         : 'A person checks it, usually within ' . $reviewHours . ' hours, and your plan turns on by itself.')
                 : 'Open My Subscription in the app, pick a plan and pay with ' . $pay . ', then send the receipt on the same screen. A person checks it, usually within ' . $reviewHours . ' hours, and your plan turns on by itself.'],
-            ['Can I ask Anee without an account?', 'Yes. If you do not have an account yet, you can ask Anee one free question a week on the Try and Ask Anee page. Members ask her inside the app, where she comes with Libre + Anee and every plan above it.'],
+            ['Can I ask Anee without an account?', 'Yes. If you do not have an account yet, you can ask Anee one free question a week on the Try and Ask Anee page. Members ask her inside the app, where she is part of anee.io.'],
             ['I forgot my password. What do I do?', 'Use "Forgot password" on the login page and we will email you a link to set a new one. If the email does not come, write to us.'],
-            ['Can my workers use anee.io?', 'Yes, on the Solo Farmer plan and up. Add them in Workers and turn on the daily schedule email in the season\'s Settings: every morning at 6 AM, each worker with an email gets their own tasks. On the Farm Owner plan each worker can also have their own login.'],
+            ['Can my workers use anee.io?', 'Yes. Add them in Workers and turn on the daily schedule email in the season\'s Settings: every morning at 6 AM, each worker with an email gets their own tasks. Each worker can also have their own login, with the access you choose.'],
         ];
     @endphp
     <section class="hp-sec bg-white">
@@ -192,14 +191,14 @@
     <section class="ct2-final">
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 hp-sec text-center reveal on-dark" style="z-index:1">
             <img src="{{ $faceLg }}" alt="" class="ct2-final-face">
-            <h2 class="hp-h2">Not a Member Yet? <em>Start Free Today.</em></h2>
+            <h2 class="hp-h2">Not a Member Yet? <em>Start Today.</em></h2>
             <p class="hp-p">Set up your first season in minutes. If you get stuck, we are one email away.</p>
             <div class="hp-cta">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Create your free account {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="{{ $ask }}" class="hp-alt"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
-                <p class="hp-cta-note">Free forever on Libre. No card needed.</p>
+                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
             </div>
         </div>
     </section>

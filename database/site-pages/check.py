@@ -57,7 +57,18 @@ SITE_URLS = {"/", "/features", "/pricing", "/about", "/tutorial", "/contact", "/
              # Southeast Asia (2026-11-28): the app and the software.
              "/top-farming-management-app-southeast-asia", "/best-farming-management-software-southeast-asia",
              # The tools first (2026-12-02): farm yield and the farming app.
-             "/how-to-increase-farm-yield-philippines", "/best-farming-app-philippines", "/farm-app-questions", "/best-app-to-increase-yield-philippines"}
+             "/how-to-increase-farm-yield-philippines", "/best-farming-app-philippines", "/farm-app-questions", "/best-app-to-increase-yield-philippines",
+             # Try and Ask Anee (2026-12-15): one free question a week, the only free thing on anee.io.
+             "/ask-anee"}
+
+# Paid plans only (2026-12-15): no free plan, no yearly plan, no plan names or
+# per plan prices on a public page. Say only Plans::line(): "Plans start at
+# PHP 195 a month, down from PHP 500 for a limited time."
+OLD_PLAN_WORDS = re.compile(r"\bLibre\b|free forever|\bSolo Farmer\b|\bFarm Owner plan\b|\bon Farm Owner\b|\bstart(?:s|ing)? free\b|sign up free"
+                            r"|\bno card\b|PHP 100\b(?!\.\d)|PHP 200 a month|PHP 600\b|PHP 1,000 a year|PHP 1,800|\bpricing/compare\b", re.I)
+# Resting tools (2026-12-15): their own pages stay, nothing else may offer or link them.
+RETIRED = {"/features/crop-protocol-analysis": "Crop Protocol Analysis", "/features/compare-reports": "Compare Reports",
+           "/features/collab-room": "Collab Room", "/features/view-as-protocol": "View as Protocol"}
 
 
 def url_map():
@@ -263,6 +274,19 @@ def check(path, urls, focus_seen):
         i = m.start()
         errs.append("hyphen in text: ...%s..." % blob_no_urls[max(0, i - 25):i + 25].replace("\n", " "))
         break
+
+    # ---- paid plans only, and the resting tools
+    m = OLD_PLAN_WORDS.search(blob)
+    if m:
+        errs.append("old plan words %r: ...%s..." % (m.group(0), blob[max(0, m.start() - 30):m.end() + 30].replace("\n", " ")))
+    own = "/%s/%s" % (sec, slug)
+    for url, name in RETIRED.items():
+        if own in RETIRED:
+            break
+        if url in blob or re.search(r'"url":\s*"%s"' % re.escape(url), json.dumps(page)):
+            errs.append("links the resting page %s" % url)
+        if re.search(r"\b%s\b" % re.escape(name), blob):
+            errs.append("names the resting tool %r" % name)
 
     # ---- SEO basics
     mt, md = page.get("metaTitle", ""), page.get("metaDescription", "")

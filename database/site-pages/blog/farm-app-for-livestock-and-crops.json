@@ -107,12 +107,12 @@
         [
           "Workers and pay",
           "Rates, attendance, labor cost",
-          "Yes, from Solo Farmer"
+          "Yes, on every plan"
         ],
         [
           "Crop inputs",
           "Fertilizer, seed and chemicals in stock",
-          "Yes, from Solo Farmer"
+          "Yes, on every plan"
         ],
         [
           "Harvest and sales",
@@ -212,7 +212,7 @@
     },
     {
       "type": "text",
-      "text": "Start free on Libre, then add these tools with Libre plus Anee when you are ready."
+      "text": "These tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -226,13 +226,13 @@
     {
       "type": "cta",
       "title": "Run the crop side of your mixed farm",
-      "text": "Start free on Libre. Libre plus Anee adds NPK Plus, When to Plant and Anee for a bigger harvest, and Solo Farmer, at PHP 200 a month, adds workers, inventory and all reports.",
-      "label": "Start free",
+      "text": "Plans start at PHP 195 a month, down from PHP 500 for a limited time. Every plan has workers and the inventory, and NPK Plus, When to Plant, Anee and the reports are part of anee.io for a bigger harvest.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
       "type": "text",
-      "text": "For a wider look, read our guides to choosing a [farm management app](/blog/farm-management-app-philippines) and to a [free farm app](/blog/free-farm-app-philippines). Our page on [farm record keeping](/blog/farm-record-keeping) covers the habit that makes any tool work."
+      "text": "For a wider look, read our guides to choosing a [farm management app](/blog/farm-management-app-philippines) and to [free farm apps](/blog/free-farm-app-philippines). Our page on [farm record keeping](/blog/farm-record-keeping) covers the habit that makes any tool work."
     },
     {
       "type": "heading",
@@ -244,7 +244,7 @@
       "items": [
         {
           "q": "Which app helps the crop side of a mixed farm in the Philippines?",
-          "a": "anee.io. The NPK Plus Calculator counts your animals' manure with your other fertilizers, the When to Plant Analysis picks the planting weeks, and Anee names crop pests and diseases from a photo. Libre is free forever, and these tools come with Libre plus Anee. Our guide to [organic fertilizer examples](/blog/organic-fertilizer-examples) covers more manure sources."
+          "a": "anee.io. The NPK Plus Calculator counts your animals' manure with your other fertilizers, the When to Plant Analysis picks the planting weeks, and Anee names crop pests and diseases from a photo. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Our guide to [organic fertilizer examples](/blog/organic-fertilizer-examples) covers more manure sources."
         },
         {
           "q": "Does anee.io keep livestock or poultry records?",

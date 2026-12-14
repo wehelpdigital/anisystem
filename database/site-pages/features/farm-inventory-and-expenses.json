@@ -91,7 +91,7 @@
     },
     {
       "type": "text",
-      "text": "Each move keeps who made it and when. If a count looks wrong, open the item's log and read it line by line. A correction adds a new line instead of rewriting last month's reading, so the history stays honest.\n\nOn the Farm Owner plan, the logs diary also records every change across the season with the person's name. If two people share the shed, you will always know whose hand moved the count."
+      "text": "Each move keeps who made it and when. If a count looks wrong, open the item's log and read it line by line. A correction adds a new line instead of rewriting last month's reading, so the history stays honest.\n\nThe logs diary also records every change across the season with the person's name. If two people share the shed, you will always know whose hand moved the count."
     },
     {
       "type": "heading",
@@ -108,13 +108,13 @@
       "ordered": false,
       "items": [
         "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs, from urea to the micronutrients, to reach your target yield. Set that against what the shed holds and buy only the difference.",
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the season's fertilizer and spray tasks with their dates. Put it on your cropping schedule and the inventory lists the materials the season still needs.",
+        "**[Protocol Builder](/features/protocol-builder)** holds the season's fertilizer and spray tasks with their day counts. Port it to your cropping schedule and the inventory lists the materials the season still needs.",
         "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the missing nutrient, so the next bag you buy is the fix and not more of the wrong fertilizer."
       ]
     },
     {
       "type": "text",
-      "text": "Libre is free forever. NPK Plus and the analyses come with Libre + Anee at PHP 100 a month. The farm inventory comes with Solo Farmer at PHP 200 a month."
+      "text": "The farm inventory comes with every plan, and NPK Plus and the analyses are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -134,8 +134,8 @@
     {
       "type": "cta",
       "title": "Know what is in your shed",
-      "text": "Sign up free, count the bags with NPK Plus on Libre + Anee, then track them in the farm inventory on the Solo Farmer or Farm Owner plan.",
-      "label": "Create a free account",
+      "text": "Sign up, count the bags with NPK Plus, then track them in the farm inventory.",
+      "label": "Get started",
       "url": "/signup"
     },
     {
@@ -164,7 +164,7 @@
         },
         {
           "q": "Which plan includes inventory?",
-          "a": "The farm inventory comes with the Solo Farmer and Farm Owner plans."
+          "a": "The farm inventory comes with every plan."
         }
       ]
     },

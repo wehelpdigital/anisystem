@@ -375,7 +375,7 @@
         @else
         <div class="ht-wadd">
             <p class="ht-wsay">Your farm manager is picked from your Workers, which come with {{ $workersPlan }}. Until then the hatian says "Farm manager".</p>
-            <a class="ht-wgo" href="{{ route('account.subscription') }}">See {{ $workersPlan }}</a>
+            <a class="ht-wgo" href="{{ route('plans.choose', ['to' => \App\Support\Tier::farmUnlocksAt('workers')]) }}">See {{ $workersPlan }}</a>
         </div>
         @endif
     </div>

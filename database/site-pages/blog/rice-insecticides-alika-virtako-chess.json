@@ -161,7 +161,7 @@
       "type": "cta",
       "title": "Know the pest before you pay for the bottle",
       "text": "Snap the insect, ask Anee, and let the cropping calendar remember every spray date and waiting period for each lot.",
-      "label": "Create a free account",
+      "label": "Get started",
       "url": "/signup"
     },
     {
@@ -186,7 +186,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for rice insecticides like Alika, Virtako and Chess."
+      "text": "Every tool on this list for rice insecticides like Alika, Virtako and Chess is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -198,7 +198,7 @@
       "items": [
         {
           "q": "Which app helps me use rice insecticides like Alika, Virtako and Chess the right way?",
-          "a": "anee.io. For rice insecticides like Alika, Virtako and Chess, the Pest and Disease Finders match the problem to registered products, and Anee answers in Tagalog or English after reading your lot. You can start free."
+          "a": "anee.io. For rice insecticides like Alika, Virtako and Chess, the Pest and Disease Finders match the problem to registered products, and Anee answers in Tagalog or English after reading your lot."
         },
         {
           "q": "Is Alika insecticide good for rice bug?",

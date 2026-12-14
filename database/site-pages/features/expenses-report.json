@@ -117,7 +117,7 @@
     },
     {
       "type": "text",
-      "text": "Our guide to [fertilizer calculation](/blog/fertilizer-calculation) shows the arithmetic behind the count. Libre is free forever and includes the LCC Checker. NPK Plus and the finders come with Libre + Anee at PHP 100 a month."
+      "text": "Our guide to [fertilizer calculation](/blog/fertilizer-calculation) shows the arithmetic behind the count. NPK Plus, the LCC Checker and the finders are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -126,7 +126,7 @@
     },
     {
       "type": "text",
-      "text": "The app keeps every expenses report you make on the Saved Reports tab, newest first. Give it a name, a short description and tags, so you find it next year. A filtered report also names what it covers, such as the lots, the day range and the categories.\n\nOpen a saved report and tap Ask Anee. The chat opens with the report attached, so you can ask why one month cost so much or where to cut. Questions to [Anee, the smart farm technician](/features/ai-agricultural-technician), run on credits. Saved reports also feed [Compare Reports](/features/compare-reports), where this season's spending stands beside the last."
+      "text": "The app keeps every expenses report you make on the Saved Reports tab, newest first. Give it a name, a short description and tags, so you find it next year. A filtered report also names what it covers, such as the lots, the day range and the categories.\n\nOpen a saved report and tap Ask Anee. The chat opens with the report attached, so you can ask why one month cost so much or where to cut. Questions to [Anee, the smart farm technician](/features/ai-agricultural-technician), run on credits. Keep each season's report, and next year you can read this season's spending beside the new one."
     },
     {
       "type": "heading",
@@ -135,7 +135,7 @@
     },
     {
       "type": "text",
-      "text": "The expenses report comes with the Solo Farmer and Farm Owner plans. The free Libre plan has the labor report. On Farm Owner, a worker with view access to Reports can read the saved reports, while edit access lets them make new ones."
+      "text": "The expenses report sits with the full report shelf. A worker with view access to Reports can read the saved reports, while edit access lets them make new ones."
     },
     {
       "type": "heading",
@@ -155,8 +155,8 @@
     {
       "type": "cta",
       "title": "See where your season's money went",
-      "text": "Create a free account and keep your season on the board. Open the expenses report when you move to Solo Farmer or Farm Owner.",
-      "label": "Create a free account",
+      "text": "Sign up and keep your season on the board, so the expenses report has every peso to count.",
+      "label": "Get started",
       "url": "/signup"
     },
     {

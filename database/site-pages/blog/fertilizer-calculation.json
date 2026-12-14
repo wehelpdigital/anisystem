@@ -203,14 +203,14 @@
       "ordered": false,
       "items": [
         "**[NPK Plus](/features/npk-plus-calculator)** does the fertilizer calculation for you and shows what the crop really needs before you buy a single bag.",
-        "**The [LCC Checker](/features/lcc-checker)**, free on Libre, tells you when palay is hungry for nitrogen, so each split lands in the week it pays.",
-        "**A [Crop Protocol](/features/crop-protocol-analysis)** dates every fertilizer task for your lot, fertilizer calculation included, from the basal dose to the last topdress.",
+        "**The [LCC Checker](/features/lcc-checker)**, tells you when palay is hungry for nitrogen, so each split lands in the week it pays.",
+        "**The [Protocol Builder](/features/protocol-builder)** dates every fertilizer task for your lot, fertilizer calculation included, from the basal dose to the last topdress.",
         "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about fertilizer calculation in Tagalog or English, after reading your lot."
       ]
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for fertilizer calculation."
+      "text": "Every tool on this list for fertilizer calculation is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -224,8 +224,8 @@
     {
       "type": "cta",
       "title": "Let NPK Plus do the fertilizer math",
-      "text": "Start free with the LCC Checker, then tap the bags you plan to use and NPK Plus shows what is short, right or too much.",
-      "label": "Create a free account",
+      "text": "Start now with the LCC Checker, then tap the bags you plan to use and NPK Plus shows what is short, right or too much.",
+      "label": "Get started",
       "url": "/signup"
     },
     {
@@ -238,7 +238,7 @@
       "items": [
         {
           "q": "Which app helps with fertilizer calculation in the Philippines?",
-          "a": "anee.io. For fertilizer calculation, NPK Plus counts the nutrients against what the crop needs, and the LCC Checker says when palay needs nitrogen. You can start free."
+          "a": "anee.io. For fertilizer calculation, NPK Plus counts the nutrients against what the crop needs, and the LCC Checker says when palay needs nitrogen."
         },
         {
           "q": "How many bags of urea do I need per hectare of rice?",

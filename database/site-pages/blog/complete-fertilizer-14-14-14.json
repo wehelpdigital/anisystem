@@ -162,13 +162,13 @@
       "items": [
         "**[NPK Plus](/features/npk-plus-calculator)** counts the nitrogen, phosphorus and potassium in your plan, complete fertilizer 14 14 14 included, against what the crop needs at each stage.",
         "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** matches leaf signs to the missing nutrient, so you feed what the crop lacks instead of adding more complete fertilizer 14 14 14 by habit.",
-        "**A [Crop Protocol](/features/crop-protocol-analysis)** writes the season for your crop and lot and puts complete fertilizer 14 14 14 on the day it should go on.",
+        "**The [Protocol Builder](/features/protocol-builder)** lays out the season for your crop by days after planting and puts complete fertilizer 14 14 14 on the day it should go on.",
         "Send **[Anee](/features/ai-agricultural-technician)** a photo of your crop and ask about complete fertilizer 14 14 14: she reads your lot, its soil and the crop stage first."
       ]
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for complete fertilizer 14 14 14."
+      "text": "Every tool on this list for complete fertilizer 14 14 14 is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -182,8 +182,8 @@
     {
       "type": "cta",
       "title": "Plan your basal and top dressing for a bigger harvest",
-      "text": "Let NPK Plus count the bags each lot needs for its target yield, then let anee.io date every basal and top dressing task. Sign up free.",
-      "label": "Start free",
+      "text": "Let NPK Plus count the bags each lot needs for its target yield, then let anee.io date every basal and top dressing task. Sign up today.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -196,7 +196,7 @@
       "items": [
         {
           "q": "Which app helps with complete fertilizer 14 14 14 in the Philippines?",
-          "a": "anee.io. For complete fertilizer 14 14 14, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+          "a": "anee.io. For complete fertilizer 14 14 14, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
         },
         {
           "q": "What does 14 14 14 mean on a fertilizer bag?",

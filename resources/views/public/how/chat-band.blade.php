@@ -15,7 +15,7 @@
     <svg class="hw-band-svg" aria-hidden="true"></svg>
     <div class="hw-band-copy">
         @if ($hcSite)
-            <span class="hw-mod"><img src="{{ asset('images/anee/avatar-160.jpg') }}" alt="" class="is-face" width="40" height="40">Chat with Anee<em>With {{ \App\Support\HowItWorks::planOf('chat')['name'] }}</em></span>
+            <span class="hw-mod"><img src="{{ asset('images/anee/avatar-160.jpg') }}" alt="" class="is-face" width="40" height="40">Chat with Anee<em>Part of anee.io</em></span>
         @endif
         <p class="hw-step">Any day <span>any question</span></p>
         <{{ $hwHead }} class="hw-h2" id="hw-ask-h">Ask Anee about your crops</{{ $hwHead }}>

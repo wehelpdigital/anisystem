@@ -161,13 +161,13 @@
       "items": [
         "**[NPK Plus](/features/npk-plus-calculator)** shows how much potash fertilizer the crop really needs before you buy a single bag.",
         "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** matches leaf signs to the missing nutrient, so you feed what the crop truly lacks before you buy more potash fertilizer.",
-        "**A [Crop Protocol](/features/crop-protocol-analysis)** writes the season for your crop and lot and puts potash fertilizer on the day it should go on.",
+        "**The [Protocol Builder](/features/protocol-builder)** lays out the season for your crop by days after planting and puts potash fertilizer on the day it should go on.",
         "Send **[Anee](/features/ai-agricultural-technician)** a photo of your crop and ask about potash fertilizer: she reads your lot, its soil and the crop stage first."
       ]
     },
     {
       "type": "text",
-      "text": "You can start free on the Libre plan, and the tools above for potash fertilizer come with Libre + Anee."
+      "text": "The tools above for potash fertilizer all live in one app, beside your lots and your calendar. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -181,8 +181,8 @@
     {
       "type": "cta",
       "title": "Do not skip the late potash again",
-      "text": "Sign up free and let anee.io date every fertilizer task and count every bag in your shed.",
-      "label": "Start free",
+      "text": "Sign up and let anee.io date every fertilizer task and count every bag in your shed.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -195,7 +195,7 @@
       "items": [
         {
           "q": "Which app helps with potash fertilizer in the Philippines?",
-          "a": "anee.io. For potash fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+          "a": "anee.io. For potash fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
         },
         {
           "q": "What is potash fertilizer?",

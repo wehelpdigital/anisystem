@@ -61,11 +61,8 @@ final class Ads
         if (! $user) {
             return true;
         }
-        if (WorkerContext::inWorkerContext()) {
-            return false;
-        }
-
-        return Tier::of($user) === 'libre';
+        // Every plan is paid since 2026-12-15 (the free plan, Libre, was the only one with ads): no member sees one.
+        return false;
     }
 
     /** @return Collection<int, AsAdUnit> */

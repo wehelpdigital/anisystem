@@ -343,10 +343,15 @@ window.api = async function api(url, { method = 'GET', body = null, headers = {}
     // The field helpers pack on the free plan (2026-10-14): its offer, or its page.
     if (res.status === 403 && json?.packLock) {
         if (window.aneeFieldPack) window.aneeFieldPack();
-        else window.aneeUpgrade?.(json.message, 'libreAnee');
+        else window.aneeUpgrade?.(json.message, 'binhi');
         const err = new Error(json.message || 'The field helpers are an add-on on the free plan.');
         err.tierLock = true;
         throw err;
+    }
+    // No plan at all (2026-12-15, EnsureSubscriptionActive): the plans page, or the farm's ended page for a worker.
+    if (res.status === 402 && json?.paywall) {
+        window.location.href = json.url || '/plans';
+        throw new Error(json.message || 'Choose a plan to open your farm.');
     }
     if (res.status === 403 && json?.locked) {
         window.location.href = '/account/subscription';
@@ -2930,39 +2935,15 @@ window.creditCoin = function creditCoin(text) {
 /* The cards, one per paid rung in config/tiers.php (names and points
    mirror each rung's `name` and `features`). */
 const AU_TIERS = {
-    libreAnee: {
-        name: 'Libre + Anee',
-        price: auRegionTier('libreAnee', 'price', '₱100'), per: '/month', year: auRegionTier('libreAnee', 'year', 'or ₱1,000/year, about ₱83/mo, you save 17%'),
-        points: auRegionPoints('libreAnee', [
-            'Your Libre plan exactly as it is',
-            'Anee AI chat: ask anything, show a photo',
-            'Every AI analysis, the Land Prep Planner and Anee Auto',
-            'The field helpers, Satellite Weather, NPK Plus and Maps',
-            'Buy AI credit packs whenever you need more',
-        ]),
-    },
-    solo: {
-        name: 'Solo Farmer',
-        price: auRegionTier('solo', 'price', '₱200'), per: '/month', year: auRegionTier('solo', 'year', 'or ₱1,800/year, about ₱150/mo, you save 25%'),
-        points: auRegionPoints('solo', [
-            'Everything in Libre + Anee',
-            '3 active seasons, 5 lots each',
-            'Workers (without logins) and inventory',
-            'Full weather, all reports, unlimited maps',
-            'Video and voice, documents, no ads',
-            '30 AI credits every renewal, 6 GB storage',
-        ]),
-    },
-    owner: {
-        name: 'Farm Owner',
-        price: auRegionTier('owner', 'price', '₱600'), per: '/month', year: auRegionTier('owner', 'year', 'or ₱6,480/year, about ₱540/mo, you save 10%'),
-        points: auRegionPoints('owner', [
-            'Everything in Solo Farmer, unlimited',
-            'Worker logins and access levels',
-            'Collab Room: team chat, whiteboard, calls',
-            '100 AI credits every renewal, 15 GB storage',
-        ]),
-    },
+    // The plans since 2026-12-15 (config/tiers.php); the live price and lines come from window.ANEE_REGION.tiers.
+    binhi: { name: 'Binhi', price: auRegionTier('binhi', 'price', '₱195'), per: '/month', year: auRegionTier('binhi', 'year', ''),
+        points: auRegionPoints('binhi', ['How to Plant Library', 'Pest Finder', 'Disease Finder', 'Nutrient Deficiency Finder', 'Weed Helper', 'Latest in Agriculture', 'Variety Finder']) },
+    punla: { name: 'Punla', price: auRegionTier('punla', 'price', '₱245'), per: '/month', year: auRegionTier('punla', 'year', ''),
+        points: auRegionPoints('punla', ['Everything in Binhi', 'What to Plant and When to Plant', 'Market Price Forecast', 'Variety Ranking', 'LCC Checker', 'Nutrient Guides']) },
+    uhay: { name: 'Uhay', price: auRegionTier('uhay', 'price', '₱335'), per: '/month', year: auRegionTier('uhay', 'year', ''),
+        points: auRegionPoints('uhay', ['Everything in Punla', 'Maps and Draw', 'Benta o Bilad and Hatian', 'Protocol Builder', 'Land Prep Planner', 'Satellite Analysis', 'Heat Map Forecast', 'Spray Compatibility Checker']) },
+    ani: { name: 'Ani', price: auRegionTier('ani', 'price', '₱425'), per: '/month', year: auRegionTier('ani', 'year', ''),
+        points: auRegionPoints('ani', ['Everything in Uhay', 'Chat with Anee', 'Worker logins', 'NPK Plus and the Coverage Planner', 'Seed Count and Distance', 'Satellite Weather', 'Every report, the Anee Season Report and Analyze So Far']) },
 };
 
 /* The year of a rung, as the layout's window.ANEE_REGION.tiers says it: its saving and checkout item. */
@@ -2973,7 +2954,8 @@ const auYear = (rung) => {
 /* A rung key as the server may spell it, to the card's key. */
 const auRung = (tier) => {
     const k = String(tier || '').trim();
-    const alias = { 'libre-anee': 'libreAnee', libreanee: 'libreAnee', libre_anee: 'libreAnee', 'farm-owner': 'owner', basic: 'solo' };
+    // The old plans' names read as their new plan (2026-12-15).
+    const alias = { 'libre-anee': 'binhi', libreanee: 'binhi', libre_anee: 'binhi', libre: 'binhi', 'farm-owner': 'ani', owner: 'ani', basic: 'uhay', solo: 'uhay' };
     return alias[k.toLowerCase()] || k;
 };
 /* A rung's display name ('Farm Owner'), and how a sentence names it. */
@@ -2982,7 +2964,7 @@ function auWithPlan(tier) {
     const k = auRung(tier);
     const name = window.aneeTierName(k);
     if (!name) return 'a higher plan';
-    return k === 'libreAnee' ? name : 'the ' + name + ' plan';
+    return 'the ' + name + ' plan';
 }
 
 /* The reader's own face heads the sheet, in a ring with the lock pinned to
@@ -3062,9 +3044,8 @@ window.aneeUpgrade = function aneeUpgrade(message, tier) {
         + '<p class="au-msg">' + esc(message || 'Your current plan does not include this feature. Upgrade to unlock it.') + '</p>'
         + card
         + '<div class="au-acts">'
-        + '<a class="btn btn-accent" href="/account/subscription">' + (t ? 'Upgrade your plan' : 'See the plans') + '</a>'
-        // A year saves at least 10% (2026-10-19, the owner): straight to checkout for the year.
-        + (t && auYear(rung) ? '<a class="btn btn-white au-year" href="/checkout?item=' + encodeURIComponent(rung + ':year') + '">Pay for a year' + (auYear(rung).save > 0 ? ' and save ' + auYear(rung).save + '%' : '') + '</a>' : '')
+        // The plans page, starting at this plan (2026-12-15: by the month only, no yearly).
+        + '<a class="btn btn-accent" href="/plans' + (t ? '?to=' + encodeURIComponent(rung) : '') + '">' + (t ? 'Upgrade to ' + esc(t.name) : 'See the plans') + '</a>'
         + '<button type="button" class="btn btn-white" data-au-close>Not now</button>'
         + '</div></div>';
     box.classList.add('is-open');

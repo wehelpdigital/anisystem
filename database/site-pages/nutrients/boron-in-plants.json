@@ -283,13 +283,13 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply when Anee reads a photo."
+      "text": "These tools are part of anee.io, and AI credits apply when Anee reads a photo. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Have boron in place before the flowers open",
-      "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether boron reaches the stages that need it, and where it runs out. Free to start.",
-      "label": "Start free",
+      "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether boron reaches the stages that need it, and where it runs out. Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -302,7 +302,7 @@
       "items": [
         {
           "q": "Which app helps me manage boron in the Philippines?",
-          "a": "anee.io. Libre is free forever, and Libre + Anee at PHP 100 a month adds NPK Plus to count the boron each lot needs, the Nutrient Deficiency Finder to read the signs, Anee to look at a photo and the Compatibility Checker for your flowering sprays."
+          "a": "anee.io. It brings NPK Plus to count the boron each lot needs, the Nutrient Deficiency Finder to read the signs, Anee to look at a photo and the Compatibility Checker for your flowering sprays."
         },
         {
           "q": "When should I apply boron?",

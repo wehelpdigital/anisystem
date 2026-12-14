@@ -6,7 +6,7 @@
   "category": "Farm Apps",
   "title": "anee.io Review: What Is anee.io, What Does It Do Well, and Who Is It For?",
   "metaTitle": "anee.io Review: Our Own Honest Look at the Farm App",
-  "metaDescription": "Our own anee.io review: yield tools like When to Plant, NPK Plus and Anee, the season records, a free Libre plan, and who the farm app suits best.",
+  "metaDescription": "Our own anee.io review: yield tools like When to Plant, NPK Plus and Anee, the season records, what it costs, and who the farm app suits best.",
   "focusKeyword": "anee.io review",
   "keywords": [
     "anee.io review",
@@ -16,7 +16,7 @@
     "anee.io pricing",
     "anee.io app"
   ],
-  "excerpt": "This anee.io review is our own overview, written by the anee.io team, not an independent test. In short, anee.io is a farm app built for Filipino farmers to plan a bigger harvest and run the season on any phone. Its analyses, such as When to Plant and NPK Plus, set the planting weeks and the fertilizer, and Anee, its smart farm technician, answers in Tagalog, Bisaya, Ilocano, Taglish or English. The records come after. It suits crop farms from one lot to a full team, and it starts free.",
+  "excerpt": "This anee.io review is our own overview, written by the anee.io team, not an independent test. In short, anee.io is a farm app built for Filipino farmers to plan a bigger harvest and run the season on any phone. Its analyses, such as When to Plant and NPK Plus, set the planting weeks and the fertilizer, and Anee, its smart farm technician, answers in Tagalog, Bisaya, Ilocano, Taglish or English. The records come after. It suits crop farms from one lot to a full team, and plans start at PHP 195 a month, down from PHP 500 for a limited time.",
   "heroImage": {
     "src": "/images/site/guides/blog-anee-io-review.webp",
     "alt": "Five anee.io app screens on phones, from Satellite Weather and Growth Stages to the Activities board, the Pest Finder and NPK Plus, the tools this anee.io review covers",
@@ -38,7 +38,7 @@
       "items": [
         "anee.io runs a cropping season from the first plan to the profit report: 50 tools in eight steps, on any phone.",
         "Standouts: Anee, the When to Plant and Variety Ranking analyses, NPK Plus, the pest and disease finders, satellite and typhoon tools, Anee Auto, a calendar that counts days, money reports, offline mode.",
-        "Libre is free. Libre plus Anee, with Anee and every farm tool, costs PHP 100 a month, and Solo Farmer PHP 200.",
+        "Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
         "It is built for crop farms in the Philippines. It is not for livestock, and it is not a marketplace."
       ]
     },
@@ -82,7 +82,7 @@
     },
     {
       "type": "text",
-      "text": "Before the first task, anee.io helps you make the choices that set the harvest. These come with Libre plus Anee."
+      "text": "Before the first task, anee.io helps you make the choices that set the harvest. These are part of anee.io."
     },
     {
       "type": "list",
@@ -90,7 +90,7 @@
       "items": [
         "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather and the El Nino or La Nina outlook, so the crop flowers away from drought and typhoons.",
         "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for your lot by yield and by pest and weather tolerance, before you buy seed.",
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, every fertilizer, spray and task, dated, with a watering schedule for each lot."
+        "**[Protocol Builder](/features/protocol-builder)** holds the whole season for your crop by day count, every fertilizer, spray, watering and task, and puts it on each lot's calendar."
       ]
     },
     {
@@ -100,7 +100,7 @@
     },
     {
       "type": "text",
-      "text": "The field helpers come with Libre plus Anee and the plans above it, and so does the [NPK Plus calculator](/features/npk-plus-calculator). The Pest Finder, Disease Finder and Weed Control Helper name the likely problem and the active ingredients that control it, by group, never by brand. NPK Plus counts the bags each lot needs to reach its target yield, so no sack is wasted. See the [pest and disease finders](/features/pest-and-disease-finders)."
+      "text": "The field helpers come with every plan, and the [NPK Plus calculator](/features/npk-plus-calculator) is part of anee.io too. The Pest Finder, Disease Finder and Weed Control Helper name the likely problem and the active ingredients that control it, by group, never by brand. NPK Plus counts the bags each lot needs to reach its target yield, so no sack is wasted. See the [pest and disease finders](/features/pest-and-disease-finders)."
     },
     {
       "type": "heading",
@@ -150,47 +150,15 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "What is anee.io pricing, plan by plan?"
+      "text": "What is anee.io pricing?"
     },
     {
       "type": "text",
-      "text": "All prices are in Philippine pesos. You pay from any bank or wallet app, and the full list is on the [pricing page](/pricing)."
+      "text": "Plans start at PHP 195 a month, down from PHP 500 for a limited time. You pay by the month from any bank or wallet app, and the [pricing page](/pricing) shows the plan that fits your farm."
     },
     {
-      "type": "table",
-      "caption": "anee.io plans and prices",
-      "rows": [
-        [
-          "Plan",
-          "Price",
-          "Best for",
-          "What it adds"
-        ],
-        [
-          "Libre",
-          "Free, with a few ads",
-          "Building the habit on one lot",
-          "1 active season, activities, notes, tags, growth stages, two days of weather, labor report, 1 GB"
-        ],
-        [
-          "Libre plus Anee",
-          "PHP 100 a month or PHP 1,000 a year",
-          "One lot with Anee beside you",
-          "Anee chat with photos, When to Plant, NPK Plus and the other analyses, Realign by Anee, the finders, credit packs, no ads"
-        ],
-        [
-          "Solo Farmer",
-          "PHP 200 a month or PHP 1,800 a year",
-          "A family farm with hired help",
-          "3 active seasons of up to 5 lots, workers, inventory, full weather, all reports, 30 AI credits each renewal, 6 GB, no ads"
-        ],
-        [
-          "Farm Owner",
-          "See the pricing page",
-          "A farm with a manager and a team",
-          "Everything unlimited, worker logins, Collab Room, 100 AI credits each renewal, 15 GB, no ads"
-        ]
-      ]
+      "type": "text",
+      "text": "Every plan has the How to Plant Library, the Pest, Disease and Nutrient Deficiency Finders, the Weed Helper, the Variety Finder, Latest in Agriculture and Realign by Anee, with your calendar, activities, notes, photos, workers and pay, inventory, expenses, harvest records and offline mode. Chat with Anee, When to Plant, NPK Plus and the other analyses, Satellite Analysis, worker logins and the full reports are part of anee.io too, and the higher plans add AI credits at each renewal."
     },
     {
       "type": "heading",
@@ -206,8 +174,8 @@
       "ordered": false,
       "items": [
         "**Rice, corn and vegetable farmers** who want the right planting weeks, the right fertilizer amount and every spray on its right day.",
-        "**Family farms with hired help** who pay daily wages. Solo Farmer fits them.",
-        "**Owners who live away from the farm**, with a foreman on site. Farm Owner adds worker logins, and our guide to [managing a farm remotely](/blog/manage-a-farm-remotely) shows how.",
+        "**Family farms with hired help** who pay daily wages. anee.io fits them.",
+        "**Owners who live away from the farm**, with a foreman on site. Worker logins let each one open the farm, and our guide to [managing a farm remotely](/blog/manage-a-farm-remotely) shows how.",
         "**Farmers who would rather not plan**, who can hand the season to Anee Auto."
       ]
     },
@@ -225,9 +193,9 @@
       "ordered": false,
       "items": [
         "**Anee needs internet.** The board, notes and records work offline, but her answers wait for a signal.",
-        "**Anee uses credits.** Solo Farmer comes with 30 each renewal and Farm Owner with 100, and you can buy more.",
-        "**Libre shows a few ads and holds one active season** with one lot. Libre plus Anee keeps those limits but has no ads.",
-        "**Workers and inventory start at Solo Farmer.** Worker logins and the Collab Room start at Farm Owner."
+        "**Anee uses credits.** The higher plans add some at each renewal, and you can buy more.",
+        "**There is no free plan.** Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
+        "**Some tools are not on every plan.** Worker logins, the farm reports and Chat with Anee are part of anee.io, and the [pricing page](/pricing) shows the plan that has each one."
       ]
     },
     {
@@ -239,7 +207,7 @@
       "type": "steps",
       "items": [
         {
-          "title": "Sign up free and add one lot",
+          "title": "Sign up and add one lot",
           "text": "Give the lot its crop, variety, size and planting day. Every task you add then counts from that day."
         },
         {
@@ -248,7 +216,7 @@
         },
         {
           "title": "Decide what you need next",
-          "text": "Add Anee and the analyses with Libre plus Anee, or move to Solo Farmer for workers and every report. If Libre does the job, stay on it."
+          "text": "Then use Anee and the analyses on your own lot."
         }
       ]
     },
@@ -256,13 +224,13 @@
       "type": "callout",
       "tone": "info",
       "title": "Looking for anee.io reviews from other farmers?",
-      "text": "This page is ours, so read it as the maker's own description. For your own view, try Libre on one lot for a season and judge it in your own field."
+      "text": "This page is ours, so read it as the maker's own description. For your own view, run one lot on anee.io for a season and judge it in your own field."
     },
     {
       "type": "cta",
-      "title": "Try anee.io free on one lot",
-      "text": "Sign up for Libre and add a lot and its planting day. Then try the When to Plant Analysis and NPK Plus with Libre plus Anee, and see if the app fits the way you farm.",
-      "label": "Start free",
+      "title": "Try anee.io on one lot",
+      "text": "Sign up and add a lot and its planting day. Then try the When to Plant Analysis and NPK Plus, and see if the app fits the way you farm.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -275,15 +243,15 @@
       "items": [
         {
           "q": "Is this an independent anee.io review?",
-          "a": "No. The anee.io team wrote it about our own app, and we say so at the top. It has no ratings, scores or customer quotes. To judge the app yourself, use the free Libre plan on one lot for a season."
+          "a": "No. The anee.io team wrote it about our own app, and we say so at the top. It has no ratings, scores or customer quotes. To judge the app yourself, run it on one lot for a season."
         },
         {
           "q": "Can anee.io increase my yield?",
           "a": "Yes. It raises yield by getting the season's decisions right for each lot. The When to Plant Analysis picks the planting weeks, Variety Ranking the seed, NPK Plus the fertilizer, and Anee and the finders catch pests early. Our answer to [can anee.io increase my yield](/blog/can-anee-io-increase-my-yield) shows how."
         },
         {
-          "q": "Is anee.io free?",
-          "a": "Yes, the Libre plan is free, with a few ads. It covers one active season with the activities board, notes, growth stages and the labor report. Anee starts at Libre plus Anee, for PHP 100 a month."
+          "q": "How much does anee.io cost?",
+          "a": "Plans start at PHP 195 a month, down from PHP 500 for a limited time. It covers one active season with the activities board, notes, growth stages and the labor report. Every plan has the finders and your farm records, and Anee is part of anee.io too."
         },
         {
           "q": "Does the anee.io app need internet?",
@@ -320,7 +288,7 @@
           "url": "/blog/can-anee-io-increase-my-yield"
         },
         {
-          "label": "Best free farm app",
+          "label": "Choosing a farm app",
           "url": "/blog/free-farm-app-philippines"
         },
         {

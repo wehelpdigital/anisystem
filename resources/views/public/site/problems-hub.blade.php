@@ -137,7 +137,7 @@
                 and tells you what it most likely is and what to do. In Tagalog or English.
             </p>
             <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start free</a>
+                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
                 <a href="{{ url('/features/ai-agricultural-technician') }}" class="btn btn-lg btn-on-dark">Meet Anee</a>
             </div>
         </div>

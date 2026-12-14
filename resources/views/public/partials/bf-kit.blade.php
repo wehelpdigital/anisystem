@@ -30,6 +30,7 @@
     .bf-lede { margin-top: 1.1rem; max-width: 38rem; font-size: clamp(1.02rem, 1.6vw, 1.15rem); line-height: 1.7; color: #d7e4cb; }
     .bf-lede b { color: #fff; }
     .bf-ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+    .bf-price-line { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin-top: 1.1rem; font-size: .95rem; font-weight: 700; color: #fff; text-shadow: 0 1px 8px rgb(0 0 0 / .35); }
     .bf-ticks { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin-top: 1.3rem; font-size: .88rem; font-weight: 700; color: #e6efdc; }
     .bf-ticks li { display: inline-flex; align-items: center; gap: .4rem; }
     .bf-ticks svg { width: 1rem; height: 1rem; color: var(--hp-sun); }

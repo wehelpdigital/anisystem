@@ -512,7 +512,7 @@ class SatelliteController extends Controller
         $fields = [];
         foreach ($rows as $r) {
             $u = $users->get($r->userId);
-            if (! $u || $u->planTier() === 'libre') {
+            if (! $u || ! Tier::paid($u)) {
                 continue;   // a paying farm's fields only
             }
             $poly = (json_decode((string) $r->params, true) ?: [])['polygon'] ?? null;

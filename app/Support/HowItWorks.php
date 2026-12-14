@@ -105,24 +105,44 @@ class HowItWorks
      * every plan; Anee reading photos of the leaves needs her).
      */
     public const GATES = [
-        'when' => 'aiAnalyses', 'what' => 'aiAnalyses', 'variety' => 'aiAnalyses', 'cropProtocol' => 'aiAnalyses',
-        'satellite' => 'aiAnalyses', 'landprep' => 'aiAnalyses', 'review' => 'aiAnalyses', 'auto' => 'aiAnalyses',
-        'chat' => 'ai', 'realign' => 'ai',
+        // The plans of 2026-12-15: each tool's own key in config/tiers.php.
+        'when' => 'whenToPlant', 'what' => 'whatToPlant', 'variety' => 'varietyRanking', 'cropProtocol' => 'cropProtocol',
+        'satellite' => 'satellite', 'landprep' => 'landPrep', 'review' => 'protocolBuilder', 'auto' => 'aiAnalyses',
+        'chat' => 'chat', 'realign' => 'realign', 'builder' => 'protocolBuilder', 'draw' => 'draw',
         'maps' => 'maps', 'skyWeather' => 'skyWeather', 'heatMap' => 'heatMap', 'npk' => 'npkPlus', 'bilad' => 'bentaBilad', 'hatian' => 'hatian', 'market' => 'marketPrices', 'seedCount' => 'seedCount', 'howToPlant' => 'howToPlant',
-        'varietyFinder' => 'fieldHelpers', 'pestFinder' => 'fieldHelpers', 'diseaseFinder' => 'fieldHelpers',
-        'nutrientFinder' => 'fieldHelpers', 'weedHelper' => 'fieldHelpers', 'compat' => 'fieldHelpers', 'rangeEffect' => 'fieldHelpers',
+        'varietyFinder' => 'varietyFinder', 'pestFinder' => 'pestFinder', 'diseaseFinder' => 'diseaseFinder',
+        'nutrientFinder' => 'nutrientFinder', 'weedHelper' => 'weedHelper', 'compat' => 'compat', 'rangeEffect' => 'coverage',
+        'lcc' => 'lcc', 'nutrientGuides' => 'nutrientGuides', 'news' => 'news',
         'inventory' => 'inventory', 'stock' => 'inventory',
         'workers' => 'workers', 'globalWorkers' => 'workers',
         'access' => 'workerLogins', 'collab' => 'collab',
-        'sofar' => 'reportsAll', 'expenses' => 'reportsAll', 'profit' => 'reportsAll', 'season' => 'reportsAll',
-        'compare' => 'reportsAll', 'asProtocol' => 'reportsAll',
-        'weather' => [null, 'weatherDays', 'The full forecast'],
-        'lcc' => [null, 'aiAnalyses', 'Anee reading your photos'],
-        'capture' => [null, 'videoRecording', 'Quick Record video'],
-        'documentation' => [null, 'docUploads', 'File uploads'],
-        // The guides open on a free account; how to stop each problem comes with the field helpers' plan (ContentGate, 2026-11-19).
-        'guides' => [null, 'fieldHelpers', 'How to stop each one'],
+        'labor' => 'laborReport', 'sofar' => 'soFar', 'expenses' => 'expensesReport', 'profit' => 'profitReport', 'season' => 'seasonReport',
+        'compare' => 'compareReports', 'asProtocol' => 'viewAsProtocol',
+        'weather' => 'weatherDays',
+        'capture' => 'videoRecording',
+        'documentation' => 'docUploads',
+        'guides' => null,
     ];
+
+    /**
+     * The feature pages of the tools resting for now (config/plans.php 'retired', 2026-12-15): their pages stay at their
+     * addresses with a resting note, but no grid, list or sitemap offers them.
+     *
+     * @return string[] feature page slugs
+     */
+    public static function restingPages(): array
+    {
+        $retired = (array) config('plans.retired', []);
+        $out = [];
+        foreach (self::PAGES as $key => $slug) {
+            $gate = self::GATES[$key] ?? null;
+            if (in_array(is_array($gate) ? $gate[0] : $gate, $retired, true)) {
+                $out[] = $slug;
+            }
+        }
+
+        return $out;
+    }
 
     /**
      * The plan a tool comes with: ['tier' => key, 'name' => plan name,
@@ -134,7 +154,11 @@ class HowItWorks
     {
         $gate = self::GATES[$key] ?? null;
         [$main, $moreKey, $moreWhat] = is_array($gate) ? $gate + [null, null, null] : [$gate, null, null];
-        $plans = array_filter(config('tiers'), fn ($t, $k) => $k !== 'admin', ARRAY_FILTER_USE_BOTH);
+        // The paid plans in their order (2026-12-15): no free plan, no 'none', no 'admin'.
+        $plans = [];
+        foreach (Plans::ladder() as $k) {
+            $plans[$k] = (array) config('tiers.' . $k, []);
+        }
         $keys = array_keys($plans);
         $top = end($keys);
         $first = function (?string $cfg) use ($plans, $keys, $top) {
@@ -152,7 +176,7 @@ class HowItWorks
 
             return $top;
         };
-        $say = fn (string $tier) => $tier === $keys[0] ? 'On every plan, ' . $plans[$tier]['name'] . ' included'
+        $say = fn (string $tier) => $tier === $keys[0] ? 'On every plan'
             : 'Comes with ' . $plans[$tier]['name'] . ($tier === $top ? '' : ' and up');
         $tier = $first($main);
         $out = ['tier' => $tier, 'name' => $plans[$tier]['name'], 'says' => $say($tier), 'more' => null];
@@ -244,7 +268,7 @@ class HowItWorks
                     // The Stash (2026-10-07): partners' resources, read before the season is planned.
                     self::item('stash', 'The Stash', "Partners' magazines and guides, in the app", 'icons/stash.svg', false,
                         "Resources shared by anee.io's partners, read right inside the app. It starts with every issue of the PhilRice Magazine: new varieties, field methods and the farmers who made them work.",
-                        ['Every PhilRice Magazine issue, free to read', 'Search by year, title or topic', 'More partners to come'],
+                        ['Every PhilRice Magazine issue, to read in the app', 'Search by year, title or topic', 'More partners to come'],
                         'the-stash', 'stash.shelf:philrice,e-magazines'),
                 ],
             ],
@@ -597,6 +621,13 @@ class HowItWorks
         }
         unset($st);
 
+        // The tools resting for now (2026-12-15, the owner): out of every list the public pages draw from.
+        $resting = (array) config('plans.retired', []);
+        foreach ($stages as &$st) {
+            $st['items'] = array_values(array_filter($st['items'], fn ($it) => ! in_array(self::GATES[$it['key']] ?? '', $resting, true)));
+        }
+        unset($st);
+
         return $stages;
     }
 
@@ -619,7 +650,7 @@ class HowItWorks
             'initials' => $ph ? 'JD' : 'SR',
             'email' => $ph ? 'juan@bukid.ph' : 'sam@greenacre.farm',
             'hello' => $ph ? 'Magandang umaga' : 'Good morning',
-            'plan' => 'Solo Farmer',
+            'plan' => 'Uhay',
             'daysLeft' => 28,
             'tipTitle' => 'Spraying',
             'tip' => 'Spray before 3 PM today. The rain after that would wash it off.',

@@ -205,7 +205,7 @@
     },
     {
       "type": "text",
-      "text": "anee.io, a farm app built for Filipino farmers, helps you find a problem early and stop it before it costs a picking. These tools come with Libre plus Anee."
+      "text": "anee.io, a farm app built for Filipino farmers, helps you find a problem early and stop it before it costs a picking. These tools are part of anee.io."
     },
     {
       "type": "list",
@@ -230,8 +230,8 @@
     {
       "type": "cta",
       "title": "Catch pests early, bed by bed",
-      "text": "Name a pest with the Pest Finder or a photo to Anee, see stressed lots with Satellite Analysis, and keep each bed's count and notes. Start free.",
-      "label": "Start free",
+      "text": "Name a pest with the Pest Finder or a photo to Anee, see stressed lots with Satellite Analysis, and keep each bed's count and notes. Start now.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -241,7 +241,7 @@
     },
     {
       "type": "text",
-      "text": "The free Libre plan covers one active season with activities, notes, tags and growth stages, and it shows a few ads. Libre plus Anee, at PHP 100 a month, adds the finders, Satellite Analysis, the Coverage Planner and Anee, with no ads. Solo Farmer, at PHP 200 a month or PHP 1800 a year, opens three active seasons with up to 5 lots each, full weather, workers, inventory and all reports. Farm Owner removes the limits. See the [pricing page](/pricing) for all four plans.\n\nNow the limits. anee.io does not count insects for you, and Satellite Analysis shows stress, not the pest behind it. Anee needs internet and uses credits. A finder or a photo answer is a guide, so confirm it in the field before you buy a spray. Our guide to [fertilizer for vegetables](/blog/fertilizer-for-vegetables-philippines) covers the feeding side of the crop."
+      "text": "Every plan covers your seasons with activities, notes, tags and growth stages. The finders come with every plan, and Satellite Analysis, the Coverage Planner and Anee are part of anee.io too. Plans start at PHP 195 a month, down from PHP 500 for a limited time. See the [pricing page](/pricing) for all four plans.\n\nNow the limits. anee.io does not count insects for you, and Satellite Analysis shows stress, not the pest behind it. Anee needs internet and uses credits. A finder or a photo answer is a guide, so confirm it in the field before you buy a spray. Our guide to [fertilizer for vegetables](/blog/fertilizer-for-vegetables-philippines) covers the feeding side of the crop."
     },
     {
       "type": "heading",
@@ -253,7 +253,7 @@
       "items": [
         {
           "q": "Which app helps vegetable farmers catch pests early in the Philippines?",
-          "a": "anee.io. The Pest and Disease Finders and Anee name the problem from what you see or a photo, Satellite Analysis flags a stressed lot, and the Coverage Planner keeps each stage protected. Libre is free forever, and these come with Libre plus Anee for PHP 100 a month. AI credits apply."
+          "a": "anee.io. The Pest and Disease Finders and Anee name the problem from what you see or a photo, Satellite Analysis flags a stressed lot, and the Coverage Planner keeps each stage protected. These are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time. AI credits apply."
         },
         {
           "q": "How often should I check my vegetable crop?",
@@ -273,7 +273,7 @@
         },
         {
           "q": "Can I use anee.io for many vegetable beds?",
-          "a": "Yes. Solo Farmer allows up to 5 lots per season in three active seasons, and Farm Owner has no limit. Each lot keeps its own crop and day count."
+          "a": "Yes. Every plan takes as many lots and seasons as you farm. Each lot keeps its own crop and day count."
         }
       ]
     },

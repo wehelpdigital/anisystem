@@ -53,31 +53,13 @@
                 <a href="{{ route('app.dashboard') }}" class="btn btn-white">Back to dashboard</a>
             </div>
         @else
-            @php
-                /* The rung that opens Anee for this plan -- worked out from
-                   config/tiers.php, the same answer the upgrade sheet gives. */
-                $__rung = \App\Support\Tier::unlocksAt('ai', $tier);
-                $__rungName = \App\Support\Tier::planName($__rung);
-                $__rungPrice = \App\Support\Region::tierPrice($__rung);
-            @endphp
-            <h2 class="text-xl font-bold text-gray-900" style="font-family:var(--font-heading)">Anee comes with {{ $__rungName }}</h2>
+            {{-- Every plan has Anee since 2026-12-15; only a farm with no plan lands here. --}}
+            <h2 class="text-xl font-bold text-gray-900" style="font-family:var(--font-heading)">Anee comes with every plan</h2>
             <p class="text-sm text-gray-500 mt-2">
-                Your <strong>{{ config('tiers.' . $tier . '.name') ?? ucfirst($tier) }}</strong> plan does not include Anee.
-                @if ($__rung === 'libreAnee')
-                    <strong>{{ $__rungName }}</strong> is your plan as it is, plus all of Anee: the chat, the analyses,
-                    Realign and the credit shop{{ $__rungPrice !== null ? ', for ' . \App\Support\Region::priceTag($__rungPrice) . ' a month' : '' }}.
-                @else
-                    <strong>{{ $__rungName }}</strong> brings all of Anee: the chat, the analyses, Realign and the credit shop{{ $__rungPrice !== null ? ', for ' . \App\Support\Region::priceTag($__rungPrice) . ' a month' : '' }}.
-                @endif
-                Every plan above it has Anee too.
+                Your farm has no plan right now. {{ \App\Support\Plans::line(false) }}
             </p>
             <div class="mt-6 flex flex-col sm:flex-row gap-2 justify-center">
-                @if ($__rung === 'libreAnee')
-                    <a href="{{ route('purchase.plans', ['plan' => 'libre-anee']) }}" class="btn btn-primary">Add Anee</a>
-                    <a href="{{ route('account.subscription') }}" class="btn btn-white">See all plans</a>
-                @else
-                    <a href="{{ route('account.subscription') }}" class="btn btn-primary">See {{ $__rungName }}</a>
-                @endif
+                <a href="{{ route('plans.choose') }}" class="btn btn-primary">Choose my plan</a>
                 <a href="{{ route('app.dashboard') }}" class="btn btn-white">Back to dashboard</a>
             </div>
         @endif

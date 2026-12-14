@@ -53,6 +53,62 @@ class TierModuleAccess
         // page and call of both, Anee's readings included. No week pass since 2026-11-18: the plan opens it.
         ['sky.*', 'skyWeather', 'Satellite Weather comes with {plan}. Watch the clouds, rain and typhoon paths over your farm and ask Anee what they mean for your lot.'],
         ['npk.*', 'npkPlus', 'The NPK Plus calculator comes with {plan}. Add up every nutrient in your fertilizer plan and see if it is enough for your crop and the yield you want.'],
+
+        /* The plans of 2026-12-15 (the owner's lists). Binhi's tools need no rule: every plan has them, and a member
+           with no plan never gets past EnsureSubscriptionActive. */
+        // Punla.
+        ['whatp.*', 'whatToPlant', 'What to Plant comes with {plan}. Anee compares the crops that fit your land, water, season and market.'],
+        ['wtp.*', 'whenToPlant', 'When to Plant comes with {plan}. Pick your safest planting week from twenty years of your town\'s weather.'],
+        ['vary.*', 'varietyRanking', 'Variety Ranking comes with {plan}. Anee ranks the varieties for your own lot.'],
+        ['lcc.*', 'lcc', 'The LCC Checker comes with {plan}. Read your palay\'s leaf color and know the week it needs nitrogen.'],
+        ['market.*', 'marketPrices', 'The Market Price Forecast comes with {plan}. See where the price of your crop is heading.'],
+        // Uhay.
+        ['draw.page', 'draw', 'Draw comes with {plan}. Draw your lots, canals and paths and plan the layout of the farm.'],
+        ['sm.draw', 'draw', 'Draw comes with {plan}. Draw your lots, canals and paths and plan the layout of the farm.'],
+        ['sm.draw.*', 'draw', 'Draw comes with {plan}. Draw your lots, canals and paths and plan the layout of the farm.'],
+        ['bilad.*', 'bentaBilad', 'The Benta o Bilad Calculator comes with {plan}. See if selling wet or drying first pays you more.'],
+        ['hatian.*', 'hatian', 'The Hatian Calculator comes with {plan}. Work out the fair share of the owner and the farm manager.'],
+        ['pb.*', 'protocolBuilder', 'The Protocol Builder comes with {plan}. Build your own crop program by days after planting.'],
+        ['landprep.*', 'landPrep', 'The Land Prep Planner comes with {plan}. Plan the plowing, harrowing and leveling for your soil and the weather.'],
+        ['sat.*', 'satellite', 'Satellite Analysis comes with {plan}. See from space which part of your field falls behind.'],
+        ['heatmap.*', 'heatMap', 'The Heat Map Forecast comes with {plan}. See the hot days and the best hours to spray and fertilize.'],
+        ['compat.*', 'compat', 'The Spray Compatibility Checker comes with {plan}. Check which products can share one tank before you mix them.'],
+        // Ani.
+        ['pb.coverage', 'coverage', 'The Coverage Planner comes with {plan}. See how many days each spray and fertilizer keeps working.'],
+        ['pb.coverage.*', 'coverage', 'The Coverage Planner comes with {plan}. See how many days each spray and fertilizer keeps working.'],
+        ['sm.effect', 'coverage', 'The Coverage Planner comes with {plan}. See how many days each spray and fertilizer keeps working.'],
+        ['sm.effect.*', 'coverage', 'The Coverage Planner comes with {plan}. See how many days each spray and fertilizer keeps working.'],
+        ['pb.npk', 'npkPlus', 'The NPK Plus calculator comes with {plan}. Count every bag each lot needs for its target yield.'],
+        ['pb.npk.*', 'npkPlus', 'The NPK Plus calculator comes with {plan}. Count every bag each lot needs for its target yield.'],
+        ['sm.npk', 'npkPlus', 'The NPK Plus calculator comes with {plan}. Count every bag each lot needs for its target yield.'],
+        ['sm.npk.*', 'npkPlus', 'The NPK Plus calculator comes with {plan}. Count every bag each lot needs for its target yield.'],
+        ['seedcalc.*', 'seedCount', 'The Seed Count and Distance Calculator comes with {plan}. Know how much seed to buy and how far apart to plant.'],
+        ['sm.labor.report', 'laborReport', 'The Labor Report comes with {plan}. Every worker\'s days and pay for the season, lot by lot.'],
+        ['ai.index', 'chat', 'Chat with Anee comes with {plan}. Ask your smart farm technician anything and show her a photo of the problem.'],
+        ['ai.home', 'chat', 'Chat with Anee comes with {plan}. Ask your smart farm technician anything and show her a photo of the problem.'],
+        ['ai.ask', 'chat', 'Chat with Anee comes with {plan}. Ask your smart farm technician anything and show her a photo of the problem.'],
+        ['ai.ask.*', 'chat', 'Chat with Anee comes with {plan}. Ask your smart farm technician anything and show her a photo of the problem.'],
+        ['ai.photo', 'chat', 'Chat with Anee comes with {plan}. Ask your smart farm technician anything and show her a photo of the problem.'],
+        ['ai.photo.*', 'chat', 'Chat with Anee comes with {plan}. Ask your smart farm technician anything and show her a photo of the problem.'],
+        ['ai.attach.*', 'chat', 'Chat with Anee comes with {plan}. Ask your smart farm technician anything and show her a photo of the problem.'],
+        ['ai.conversation*', 'chat', 'Chat with Anee comes with {plan}. Ask your smart farm technician anything and show her a photo of the problem.'],
+        ['ai.worker-chats*', 'chat', 'Chat with Anee comes with {plan}. Ask your smart farm technician anything and show her a photo of the problem.'],
+        ['sm.ai', 'chat', 'Chat with Anee comes with {plan}. Ask your smart farm technician anything and show her a photo of the problem.'],
+    ];
+
+    /** Routes a pattern above would catch that every plan keeps: a drawing's thumbnail, the seed count How to Plant uses. */
+    private const EXCEPT = ['sm.draw.thumb', 'seedcalc.count'];
+
+    /**
+     * Retired "for now" (2026-12-15, the owner): Crop Protocol, Compare Reports, the Collab Room and View as Protocol.
+     * Shut for everyone but the admins (Tier::retired), as if they were not there.
+     */
+    private const RETIRED = [
+        ['proto.*', 'cropProtocol'],
+        ['compare.*', 'compareReports'], ['sm.compare.*', 'compareReports'],
+        ['sm.chat', 'collab'], ['sm.chat.*', 'collab'], ['sm.board', 'collab'], ['sm.board.*', 'collab'],
+        ['sm.collab', 'collab'], ['sm.collab.*', 'collab'], ['sm.call.*', 'collab'], ['sm.ai.group.*', 'collab'],
+        ['sm.protocol.*', 'viewAsProtocol'],
     ];
 
     public function handle(Request $request, Closure $next): Response
@@ -63,6 +119,17 @@ class TierModuleAccess
 
         $name = (string) optional($request->route())->getName();
         if ($name === '') {
+            return $next($request);
+        }
+
+        foreach (self::RETIRED as [$pattern, $key]) {
+            if (Str::is($pattern, $name) && Tier::retired($key)) {
+                abort($request->expectsJson() || $request->ajax()
+                    ? response()->json(['success' => false, 'message' => 'This tool is resting for now.'], 404)
+                    : redirect()->route('app.dashboard')->with('error', 'That tool is resting for now.'));
+            }
+        }
+        if (in_array($name, self::EXCEPT, true)) {
             return $next($request);
         }
 

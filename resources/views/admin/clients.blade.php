@@ -380,29 +380,30 @@
             <div class="card p-3.5 space-y-2.5">
                 <p class="font-bold text-sm text-gray-900">Plan and subscription</p>
                 <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                    <span class="ad-badge is-role">plan: ${esc(c.tierName || c.tier || 'Libre')}</span>
+                    <span class="ad-badge is-role">plan: ${esc(c.tierName || c.tier || 'No plan')}</span>
                     ${c.tierExpires ? `<span class="badge badge-gray">until ${esc(c.tierExpires)}</span>` : ''}
                     ${c.storageCapGb !== null ? `<span class="badge badge-gray">storage ${Number(c.storageUsedGb).toLocaleString()} / ${c.storageCapGb} GB</span>` : `<span class="badge badge-gray">storage ${Number(c.storageUsedGb).toLocaleString()} GB</span>`}
                 </div>
                 ${c.subscription ? `
                     <p class="text-xs text-gray-400">${esc(c.subscription.planName || 'Plan')} · ${esc(c.subscription.status)} · ${esc(c.subscription.startsAt || 'no start date')} → ${esc(c.subscription.expiresAt || 'no end date')} · ₱${Number(c.subscription.price).toLocaleString()}</p>`
-                    : '<p class="text-xs text-gray-400">No subscriptions yet. This account is on Libre (free).</p>'}
+                    : '<p class="text-xs text-gray-400">No subscriptions yet. This account has no plan yet.</p>'}
                 {{-- The testing lever: hand-assign a tier and its expiry. A
                      manual row is just another subscription to planTier's
-                     eyes; Libre cancels the active rows instead. --}}
+                     eyes; No plan cancels the active rows instead. --}}
                 <div class="grid grid-cols-2 gap-2">
                     <div><label class="form-label !mb-1 text-xs!">Choose a plan</label>
                         <select id="ceTierSel" class="form-input">
-                            <option value="libre" ${c.tier === 'libre' ? 'selected' : ''}>Libre (free)</option>
-                            <option value="libreAnee" ${c.tier === 'libreAnee' ? 'selected' : ''}>Libre + Anee</option>
-                            <option value="solo" ${c.tier === 'solo' ? 'selected' : ''}>Solo Farmer</option>
-                            <option value="owner" ${c.tier === 'owner' ? 'selected' : ''}>Farm Owner</option>
+                            <option value="none" ${c.tier === 'none' ? 'selected' : ''}>No plan</option>
+                            <option value="binhi" ${c.tier === 'binhi' ? 'selected' : ''}>Binhi</option>
+                            <option value="punla" ${c.tier === 'punla' ? 'selected' : ''}>Punla</option>
+                            <option value="uhay" ${c.tier === 'uhay' ? 'selected' : ''}>Uhay</option>
+                            <option value="ani" ${c.tier === 'ani' ? 'selected' : ''}>Ani</option>
                         </select></div>
                     <div><label class="form-label !mb-1 text-xs!">Ends on (paid plans)</label>
                         <input id="ceTierExp" type="date" class="form-input" value="${esc(c.tierExpires || '')}"></div>
                 </div>
                 <button type="button" class="btn btn-primary btn-sm w-full" id="ceTierSet">Set plan</button>
-                <p class="text-xs text-gray-400">Setting a plan also gives its welcome credits (Libre's starter credits only once). Leave the date empty to set it for 10 years.</p>
+                <p class="text-xs text-gray-400">Setting a plan also gives its welcome credits. No plan cancels the active plan. Leave the date empty to set it for 10 years.</p>
             </div>
 
             ${journeyCard(c.journey)}

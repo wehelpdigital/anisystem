@@ -201,7 +201,7 @@
     {
       "type": "cta",
       "title": "Pick the planting weeks first",
-      "text": "Start free, let the When to Plant Analysis pick the safest weeks with Libre + Anee, then give each lot its own day zero on one board.",
+      "text": "Start now, let the When to Plant Analysis pick the safest weeks, then give each lot its own day zero on one board.",
       "label": "Try When to Plant",
       "url": "/features/when-to-plant-analysis"
     },
@@ -220,13 +220,13 @@
       "ordered": false,
       "items": [
         "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the safest planting weeks for your town from twenty years of weather and the El Nino or La Nina outlook, so no batch flowers in the worst heat or meets a typhoon at harvest.",
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for each crop and lot, every fertilizer, spray and task, dated.",
+        "**[Protocol Builder](/features/protocol-builder)** holds the whole season for each crop, every fertilizer, spray and task, dated.",
         "**[Seed Count and Distance Calculator](/how-to-plant)** tells you how much seed to buy for each batch and how far apart to plant for a full stand."
       ]
     },
     {
       "type": "text",
-      "text": "Then each lot in anee.io keeps its own crop, variety and day zero. Write the plan once in the [Protocol Builder](/features/protocol-builder), then port it into a new season and give each lot its start date. Every task lands on that lot's own count, so DAT 21 is right for all three lots. The builder can also slide extra work to the next free day, so no worker gets two tasks on one day.\n\nDuring the season, the board shows each lot's growth stage on any date. Count the days measures the gap between two dates with each lot's DAT at both ends. Cash to prepare adds up wages and materials for one day or a whole stretch, so the money is ready before the busy week. One honest limit: Libre and Libre plus Anee allow one lot per season, Solo Farmer up to five, and Farm Owner has no limit."
+      "text": "Then each lot in anee.io keeps its own crop, variety and day zero. Write the plan once in the [Protocol Builder](/features/protocol-builder), then port it into a new season and give each lot its start date. Every task lands on that lot's own count, so DAT 21 is right for all three lots. The builder can also slide extra work to the next free day, so no worker gets two tasks on one day.\n\nDuring the season, the board shows each lot's growth stage on any date. Count the days measures the gap between two dates with each lot's DAT at both ends. Cash to prepare adds up wages and materials for one day or a whole stretch, so the money is ready before the busy week. Every plan takes as many lots per season as you farm."
     },
     {
       "type": "heading",
@@ -250,7 +250,7 @@
         },
         {
           "q": "Can one season hold lots with different crops?",
-          "a": "Yes. In anee.io the crop belongs to the lot, so rice in the paddies and corn on the upland block can share one season. You need a plan with more than one lot, such as Solo Farmer or Farm Owner."
+          "a": "Yes. In anee.io the crop belongs to the lot, so rice in the paddies and corn on the upland block can share one season. Every anee.io plan holds more than one lot."
         },
         {
           "q": "What if one lot falls behind?",

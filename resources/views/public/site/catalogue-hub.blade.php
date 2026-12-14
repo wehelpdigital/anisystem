@@ -200,8 +200,8 @@
                     'here' => '/' . $section,
                     'title' => 'See all ' . $items->count() . ' crop ' . $words['nouns'] . ($isPests ? ' and how to stop each one' : ' and how to manage each one'),
                     'lead' => $isPests
-                        ? 'Register for free to see every pest: how to be sure which one you have and the damage it does. How to stop each one and what to spray come with Libre + Anee.'
-                        : 'Register for free to see every disease: how to tell it from look alikes and what makes it spread. What to spray and when comes with Libre + Anee.',
+                        ? 'See every pest: how to be sure which one you have, the damage it does, how to stop each one and what to spray.'
+                        : 'See every disease: how to tell it from look alikes and what makes it spread. What to spray and when.',
                 ])
             </div>
             @endif
@@ -231,7 +231,7 @@
             <h2 class="mt-2 font-heading text-3xl sm:text-4xl font-bold text-white text-balance">{{ $words['bandTitle'] }}</h2>
             <p class="mt-4 text-[#cdd8c0] leading-relaxed max-w-2xl mx-auto">{{ $words['bandText'] }}</p>
             <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start free</a>
+                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
                 <a href="{{ url('/features/ai-agricultural-technician') }}" class="btn btn-lg btn-on-dark">Meet Anee</a>
             </div>
         </div>

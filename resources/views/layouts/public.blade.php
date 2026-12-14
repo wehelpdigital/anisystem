@@ -74,8 +74,8 @@
         }
     @endphp
     <title>{!! $pageTitle !!}</title>
-    {{-- The default says the tools first, the price free first (2026-12-07, the owner: crawled copy must not show anee.io only as a records app). --}}
-    <meta name="description" content="@yield('meta_description', 'anee.io is the smart farm app for ' . \App\Support\Region::t('farmersOf') . ': When to Plant, NPK Plus, pest finders, satellite crop health and Anee, your smart farm technician. Free.')">
+    {{-- The default says the tools first, then where the plans start (2026-12-07, the owner: crawled copy must not show anee.io only as a records app; paid plans only since 2026-12-15). --}}
+    <meta name="description" content="@yield('meta_description', 'anee.io is the smart farm app for ' . \App\Support\Region::t('farmersOf') . ': When to Plant, NPK Plus, pest finders, satellite crop health and Anee, your smart farm technician. ' . \App\Support\Plans::line())">
     {{-- Indexable only once the mother app's switch says so (App\Support\Seo). --}}
     <meta name="robots" content="{{ \App\Support\Seo::robots() }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=anee">
@@ -100,9 +100,9 @@
         </script>
     @endif
     <script>window.ANEE_REGION = @json(\App\Support\Region::js());</script>
-    {{-- resources/js/public.js: the app's core without the Collab Room's realtime libraries (2026-11-18 PageSpeed). --}}
+    {{-- resources/js/public.js: the app's core without the team room's realtime libraries (2026-11-18 PageSpeed). --}}
     @vite(['resources/css/app.css', 'resources/js/public.js'])
-    {{-- Google AdSense, only where the free plan carries ads and only for the
+    {{-- Google AdSense, only where a plan carries ads and only for the
          person who sees them (App\Support\Ads): a paid account never loads it. --}}
     @if (\App\Support\Ads::wantsAdsenseScript())
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ \App\Support\Ads::adsenseClient() }}" crossorigin="anonymous"></script>
@@ -378,11 +378,7 @@
                             <div class="rounded-2xl bg-white shadow-card-lg ring-1 ring-black/5 p-2">
                                 <a href="{{ route('pricing') }}" class="block rounded-xl px-3 py-2.5 hover:bg-brand-50 {{ request()->routeIs('pricing', 'ph.pricing') ? 'bg-brand-50' : '' }}">
                                     <span class="block text-sm font-bold text-gray-900">Plans and prices</span>
-                                    <span class="block text-xs font-medium text-gray-500">Libre is free forever</span>
-                                </a>
-                                <a href="{{ route('pricing.compare') }}" class="block rounded-xl px-3 py-2.5 hover:bg-brand-50 {{ request()->routeIs('pricing.compare', 'ph.pricing.compare') ? 'bg-brand-50' : '' }}">
-                                    <span class="block text-sm font-bold text-gray-900">Compare plans</span>
-                                    <span class="block text-xs font-medium text-gray-500">Every plan side by side</span>
+                                    <span class="block text-xs font-medium text-gray-500">{{ \App\Support\Plans::line(false) }}</span>
                                 </a>
                             </div>
                         </div>
@@ -427,7 +423,6 @@
                 ['how.vs', 'Anee vs Now', 'M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4'],
                 ['features', 'Features', 'M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z'],
                 ['pricing', 'Pricing', 'M7 7h.01M3 12l9-9h8v8l-9 9-8-8z'],
-                ['pricing.compare', 'Compare plans', 'M9 17V7m0 10H5a2 2 0 01-2-2V9a2 2 0 012-2h4m0 10h6m-6-10h6m0 10V7m0 10h4a2 2 0 002-2V9a2 2 0 00-2-2h-4'],
                 ['about', 'About', 'M12 11v6m0-10h.01M12 21a9 9 0 110-18 9 9 0 010 18z'],
                 ['tutorial', 'Tutorial', 'M15 10l4.6-2.3A1 1 0 0121 8.6v6.8a1 1 0 01-1.4.9L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z'],
                 ['contact', 'Contact', 'M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'],
@@ -469,7 +464,7 @@
                 </nav>
 
                 @if (\App\Support\Region::ph())
-                    <p class="pm-label">Free farm guides</p>
+                    <p class="pm-label">Farm guides</p>
                     <div class="pm-guides">
                         @foreach ($pmGuides as $i => [$sec, $lab, $sub, $icon, $hue])
                             <a href="{{ url('/' . $sec) }}" class="pm-guide {{ request()->is($sec, $sec . '/*') ? 'is-on' : '' }}" style="--h: {{ $hue }}; --i: {{ $i + 6 }}">
@@ -540,7 +535,6 @@
                         <li><a href="{{ url('/ask-anee') }}">Ask Anee for free</a></li>
                         <li><a href="{{ url('/questions') }}">Farmers' questions</a></li>
                         <li><a href="{{ route('pricing') }}">Pricing</a></li>
-                        <li><a href="{{ route('pricing.compare') }}">Compare plans</a></li>
                         <li><a href="{{ route('about') }}">About anee.io</a></li>
                         <li><a href="{{ route('tutorial') }}">Tutorial</a></li>
                         <li><a href="{{ route('contact') }}">Contact us</a></li>
@@ -593,8 +587,8 @@
                         ['GDACS', null, 'Typhoon tracks, from the Global Disaster Alert and Coordination System'],
                         ['ISRIC SoilGrids', null, 'Soil maps'],
                         ['OpenStreetMap', 'openstreetmap', 'Place search'],
-                        ['Pusher', 'pusher', 'Live updates: team chat, the whiteboard and the board as it changes'],
-                        ['LiveKit', 'livekit', 'Live video calls and cameras in the Collab Room'],
+                        ['Pusher', 'pusher', 'Live updates: the board as it changes'],
+                        ['LiveKit', 'livekit', 'Live video calls and cameras'],
                         ['Cloudflare', 'cloudflare', 'A fast, safe connection'],
                         ['Laravel Cloud', 'laravel', 'Where anee.io runs: the Laravel framework on Laravel Cloud'],
                     ];
@@ -674,7 +668,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 text-xs text-gray-500 flex flex-col sm:flex-row justify-between gap-2">
                 {{-- The legal pages, reachable before anyone signs up (inside the app
                      they sit in the app footer instead). --}}
-                <span>© {{ date('Y') }} anee.io · <a href="{{ route('legal.show', ['slug' => 'privacy']) }}" class="hover:text-accent-500">Privacy</a> · <a href="{{ route('legal.show', ['slug' => 'terms']) }}" class="hover:text-accent-500">Terms</a> · <a href="{{ route('legal.show', ['slug' => 'eula']) }}" class="hover:text-accent-500">EULA</a> · <a href="{{ route('legal.show', ['slug' => 'cookies']) }}" class="hover:text-accent-500">Cookies</a> · <a href="{{ route('landing') }}" class="hover:text-accent-500">Start free</a></span>
+                <span>© {{ date('Y') }} anee.io · <a href="{{ route('legal.show', ['slug' => 'privacy']) }}" class="hover:text-accent-500">Privacy</a> · <a href="{{ route('legal.show', ['slug' => 'terms']) }}" class="hover:text-accent-500">Terms</a> · <a href="{{ route('legal.show', ['slug' => 'eula']) }}" class="hover:text-accent-500">EULA</a> · <a href="{{ route('legal.show', ['slug' => 'cookies']) }}" class="hover:text-accent-500">Cookies</a> · <a href="{{ route('landing') }}" class="hover:text-accent-500">Get started</a></span>
                 <span class="inline-flex items-center gap-1.5">
                     Helping {{ \App\Support\Region::t('farmersOf') }} reach maximum yield and income
                     <svg class="w-3.5 h-3.5 text-brand-500 footer-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.9-9.6-9A5.6 5.6 0 0 1 12 6.3a5.6 5.6 0 0 1 9.6 5.7C19.5 16.1 12 21 12 21z"/></svg>

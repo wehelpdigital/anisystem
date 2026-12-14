@@ -16,7 +16,7 @@
     "farm payroll app",
     "worker attendance"
   ],
-  "excerpt": "The best farm labor tracking app for a Philippine rice farm records who worked, on which task and lot, and at what rate, then adds those wages into the season's costs by itself, even with no signal. anee.io also helps you waste fewer paid days: the Crop Protocol Analysis dates every task for your lot, and Satellite Weather keeps the spray crew out of the rain. Then its workers roster, attendance and labor report count each day, from PHP 200 a month on Solo Farmer.",
+  "excerpt": "The best farm labor tracking app for a Philippine rice farm records who worked, on which task and lot, and at what rate, then adds those wages into the season's costs by itself, even with no signal. anee.io also helps you waste fewer paid days: the Protocol Builder dates every task for your lot, and Satellite Weather keeps the spray crew out of the rain. Then its workers roster, attendance and labor report count each day. Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-labor-tracking-app.webp",
     "alt": "Farm workers threshing palay beside a mechanical thresher during a rice harvest in Lubao, Pampanga",
@@ -35,7 +35,7 @@
         "**Tie each worker day to a task, a lot and a rate.** Then the labor cost adds itself up and you see which lot ate the most work.",
         "**Handle every way you pay.** Whole days, half days, pakyaw jobs and harvest shares all belong in the count.",
         "**Work without signal.** Attendance gets marked in the field, not at home.",
-        "**Price it per season.** anee.io's Solo Farmer plan costs PHP 1,800 a year, so about PHP 900 a crop if you plant twice a year."
+        "**Price it per season.** Spread a monthly plan over a crop of four months and you have the real cost of each harvest."
       ]
     },
     {
@@ -89,7 +89,7 @@
         [
           "A login for your foreman",
           "The person in the field marks attendance",
-          "Worker logins with none, view or edit per module, on Farm Owner"
+          "Worker logins with none, view or edit per module"
         ]
       ]
     },
@@ -126,16 +126,16 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, every fertilizer, spray and task dated, so you book the crew for the right days instead of a rushed fix after a missed dose.",
+        "**[Protocol Builder](/features/protocol-builder)** holds the whole season for your crop, every fertilizer, spray and task by day count, so you book the crew for the right days instead of a rushed fix after a missed dose.",
         "**[Satellite Weather](/features/satellite-weather)** shows rain radar, clouds and typhoons near the lot, so you do not pay a spray crew on a day the rain washes the work away.",
         "**The [Coverage Planner](/features/residual-effect-calendar)** shows how many days each spray and fertilizer keeps working, so the crew does not spray again while the last one still protects the crop.",
         "**The Compatibility Checker** tells you which fertilizers and sprays can share one tank, so one pass can do the work of two.",
-        "**The Hatian Calculator** works out the farm manager's fair share from the whole harvest, free on every plan."
+        "**The Hatian Calculator** works out the farm manager's fair share from the whole harvest."
       ]
     },
     {
       "type": "text",
-      "text": "Start free on Libre, add the analyses with Libre plus Anee, and the workers roster comes with Solo Farmer."
+      "text": "The workers roster comes with every plan, and the analyses are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -170,7 +170,7 @@
     {
       "type": "cta",
       "title": "Plan the work, then count every worker day",
-      "text": "Date the season's tasks with the Crop Protocol Analysis, then keep your crew, their rates, attendance and payroll days on one board. Try it free.",
+      "text": "Date the season's tasks with the Protocol Builder, then keep your crew, their rates, attendance and payroll days on one board. Start now.",
       "label": "See workers and payroll",
       "url": "/features/farm-workers-and-payroll"
     },
@@ -190,7 +190,7 @@
     },
     {
       "type": "text",
-      "text": "The workers roster, payroll and inventory come with Solo Farmer at PHP 200 a month or PHP 1,800 a year. That plan gives you 3 active seasons with up to 5 lots each, all reports and no ads. Farm Owner adds worker logins, access levels and the Collab Room. You pay from any bank or wallet app, and the plans are on the [pricing page](/pricing).\n\nBe clear about the limits, though. Libre, the free plan, lets you try the board with one active season, but it has ads and no workers module. The app counts wages, but it does not send money to your workers. Anee, the smart farm technician inside anee.io, needs internet and uses credits when you ask her to read your season. For a deeper look at fair pay, read our guide to [farm workers wages](/blog/farm-workers-wages)."
+      "text": "The workers roster, payroll and inventory come with every plan, for as many seasons and lots as you farm. Worker logins, access levels and the reports are part of anee.io too. You pay from any bank or wallet app, and the plans are on the [pricing page](/pricing).\n\nBe clear about the limits, though. Plans start at PHP 195 a month, down from PHP 500 for a limited time. The app counts wages, but it does not send money to your workers. Anee, the smart farm technician inside anee.io, needs internet and uses credits when you ask her to read your season. For a deeper look at fair pay, read our guide to [farm workers wages](/blog/farm-workers-wages)."
     },
     {
       "type": "heading",
@@ -202,11 +202,11 @@
       "items": [
         {
           "q": "Which app helps plan and track farm labor in the Philippines?",
-          "a": "anee.io. The Crop Protocol Analysis dates every task for your lot, Satellite Weather warns you before rain spoils a paid spray day, and the Coverage Planner stops sprays you do not need. Then the workers roster and labor report on Solo Farmer count each day. Libre is free forever, and the analyses come with Libre plus Anee."
+          "a": "anee.io. The Protocol Builder dates every task for your lot, Satellite Weather warns you before rain spoils a paid spray day, and the Coverage Planner stops sprays you do not need. Then the workers roster and labor report count each day. The analyses are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Is there a free farm labor tracking app?",
-          "a": "A notebook or spreadsheet costs nothing, and free rice apps for Android cover rice work and expenses. In anee.io, the free Libre plan covers activities and notes, but the workers roster and payroll start with Solo Farmer at PHP 200 a month."
+          "a": "A notebook or spreadsheet costs nothing, and free rice apps for Android cover rice work and expenses. In anee.io, the workers roster and payroll come with every plan, and plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Does anee.io work without signal in the field?",
@@ -214,7 +214,7 @@
         },
         {
           "q": "Can my foreman mark attendance for me?",
-          "a": "Yes, on the Farm Owner plan. You give the foreman a login and choose, module by module, whether they get none, view or edit access. A diary records every change and who made it."
+          "a": "Yes, with worker logins. You give the foreman a login and choose, module by module, whether they get none, view or edit access. A diary records every change and who made it."
         },
         {
           "q": "How do I record harvesters paid in palay?",

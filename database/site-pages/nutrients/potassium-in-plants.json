@@ -287,13 +287,13 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever and includes the LCC Checker. NPK Plus, the finder and Anee come with Libre + Anee at PHP 100 a month."
+      "text": "The LCC Checker, NPK Plus, the finder and Anee are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Make sure potassium is there when the panicle forms",
-      "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether potassium reaches the stages that need it, and where it runs out. Free to start.",
-      "label": "Start free",
+      "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether potassium reaches the stages that need it, and where it runs out. Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -306,7 +306,7 @@
       "items": [
         {
           "q": "Which app helps me plan potassium and avoid lodging?",
-          "a": "anee.io. Libre is free forever, with the LCC Checker for nitrogen. Libre + Anee at PHP 100 a month adds NPK Plus to count the potash each lot needs, the Nutrient Deficiency Finder and Anee, who reads a photo of the crop."
+          "a": "anee.io. It brings the LCC Checker for nitrogen, NPK Plus to count the potash each lot needs, the Nutrient Deficiency Finder and Anee, who reads a photo of the crop."
         },
         {
           "q": "Is potassium the same as potash?",

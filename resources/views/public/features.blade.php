@@ -19,7 +19,7 @@
           tap shows what changes for them, the few tools that do it, what it costs, and the way in (register).
        2. The season in four stages (the owner's idea): before you plant, planting and growing, protecting the crop,
           harvest and after. Each shows its four headline tools; the rest open on a tap, as short rows.
-       3. Anee Auto, Anee, the plans in one look, the last call.
+       3. Anee Auto, Anee, the price in one line (2026-12-15: no plan cards on public pages), the last call.
      Every tool still comes from How It Works (HowItWorks::stages), with its film and its guide. The Farmer community
      tool stays out while the Community is closed (App\Support\Community). --}}
 @php
@@ -39,9 +39,10 @@
 
         return ! empty($it['url']) ? url($it['url']) : null;
     };
-    $planWord = ['libre' => 'Free', 'libreAnee' => 'Libre + Anee', 'solo' => 'Solo Farmer', 'owner' => 'Farm Owner'];
-    $priceOf = fn (string $tier) => (float) ($R::tierPrice($tier, 'month') ?? 0);
-    $money = fn (string $tier) => $priceOf($tier) > 0 ? $R::money($priceOf($tier), 0) : 'Free';
+    // What a tool comes with, in words that name no plan (2026-12-15): the first plan's tools are on every plan, the
+    // rest are part of anee.io. Only "Every plan" wears a pill.
+    $firstPlan = \App\Support\Plans::ladder()[0] ?? 'binhi';
+    $onEvery = fn (array $it) => ($it['plan']['tier'] ?? null) === $firstPlan;
 
     // 1. What a farmer needs help with. Each: key, emoji, the need, the pain in their words, the promise, what changes,
     //    and the tools that do it (the first is the one shown on the phone).
@@ -49,7 +50,7 @@
         ['plan', '🗓️', 'Plan a better season', 'Not sure when to plant, what to plant or which seed to buy?',
             'Plant on the best week, with the right crop and seed, and the whole season written before day zero.',
             ['The planting window that fits your town\'s weather and the El Niño or La Niña outlook', 'The crop and the variety that suit your land, compared before you buy seed', 'Every task of the season dated from your lot\'s own planting day'],
-            ['when', 'what', 'variety', 'cropProtocol']],
+            ['when', 'what', 'variety', 'protocol']],
         ['pests', '🐛', 'Stop pests, diseases and weeds', 'Spots, holes, worms or weeds, and no idea what to spray?',
             'Know what is attacking your crop the day you see it, and what to put on it, before it spreads.',
             ['Send a photo and Anee names the problem, in Tagalog or English', 'Only products registered for that pest on that crop, with the label to follow', 'How many days each spray keeps working, so nothing slips through'],
@@ -69,7 +70,7 @@
         ['money', '💰', 'Know if you are making money', 'Money goes out all season and the profit is a guess?',
             'Every peso written down, the profit of each lot, and the best time to sell.',
             ['Expenses and labor counted per lot and per season', 'The profit of each lot, and this season beside the last', 'Whether to sell wet or dry it first, and where the price is heading'],
-            ['profit', 'expenses', 'bilad', 'market', 'compare']],
+            ['profit', 'expenses', 'bilad', 'market']],
     ];
 
     // 2. The season in four stages, from How It Works' eight steps.
@@ -105,17 +106,6 @@
     }
     $auto = $tool->get('auto');
 
-    $plans = [];
-    foreach (['libre', 'libreAnee', 'solo', 'owner'] as $t) {
-        $c = config('tiers.' . $t);
-        if ($c) {
-            // The team plan's price lives on the pricing page only (2026-12-02, the owner: AI answers fixed on the
-            // biggest price "instead of the free tier which can scare prospects").
-            $team = $t === 'owner';
-            $plans[] = ['key' => $t, 'name' => \App\Support\Tier::planName($t), 'price' => $team ? 'For teams' : $money($t), 'per' => $team ? 'see pricing' : ($priceOf($t) > 0 ? 'a month' : 'forever'),
-                'points' => array_slice($c['sheet'] ?? $c['features'] ?? [], 0, 3)];
-        }
-    }
     $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>';
     $play = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>';
     // A tool's film button, carrying what the film window says about it.
@@ -213,8 +203,7 @@
     .fx-tchip b { display: block; font-size: .88rem; font-weight: 800; color: #14210c; line-height: 1.25; }
     .fx-tchip small { display: block; font-size: .78rem; line-height: 1.35; color: #6b7280; }
     .fx-tier { display: inline-block; margin-left: .3rem; padding: .05rem .4rem; border-radius: 999px; font-size: .62rem; font-weight: 900; letter-spacing: .03em; vertical-align: .12em; white-space: nowrap; }
-    .fx-tier.is-libre { color: #2f5219; background: #dff0cf; } .fx-tier.is-libreAnee { color: #5b4300; background: #fde68a; }
-    .fx-tier.is-solo { color: #fff; background: #4a7c2a; } .fx-tier.is-owner { color: #fff; background: #2d5016; }
+    .fx-tier.is-every { color: #2f5219; background: #dff0cf; }
     .fx-go { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-top: 1.4rem; }
     .fx-go .btn svg { width: 1.1rem; height: 1.1rem; }
     .fx-go small { font-size: .82rem; color: #6b7280; }
@@ -269,7 +258,11 @@
     @media (min-width: 640px) { .fx-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (min-width: 1024px) { .fx-plans { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .fx-plan { padding: 1.2rem 1.15rem; border-radius: 1.2rem; background: #fff; border: 1px solid #e1ead6; }
-    .fx-plan.is-free { border: 2px solid #f5c518; }
+    .fx-price-line { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; font-size: .95rem; font-weight: 700; color: #eef4e6; }
+    .fx-price-box { margin: 2rem auto 0; max-width: 40rem; padding: 1.4rem 1.3rem; border-radius: 1.2rem; background: #fff; border: 2px solid #f5c518; text-align: center; }
+    .fx-price-box p { font-size: 1.05rem; font-weight: 800; color: #14210c; }
+    .fx-price-box .ofc { margin-top: .7rem; }
+    .fx-price-box small { display: block; margin-top: .8rem; font-size: .88rem; line-height: 1.6; color: #4b5563; }
     .fx-plan h3 { font-weight: 800; color: #14210c; }
     .fx-plan p.fx-price { margin-top: .3rem; } .fx-plan p.fx-price b { font-family: var(--font-heading); font-size: 1.7rem; font-weight: 800; color: #2d5016; } .fx-plan p.fx-price span { margin-left: .3rem; font-size: .82rem; font-weight: 700; color: #6b7280; }
     .fx-plan ul { display: grid; gap: .35rem; margin-top: .7rem; }
@@ -329,9 +322,11 @@
                     <div><b>{{ $ph ? '85' : '100' }}</b><small>crops it knows by stage</small></div>
                 </div>
                 <div class="fx-cta">
-                    <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start free</a>
+                    <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
                     <a href="#need" class="btn btn-lg btn-on-dark">What do you need?</a>
                 </div>
+                {{-- The one price line (2026-12-15), with the offer's clock beside it. --}}
+                <p class="fx-price-line"><span>{{ \App\Support\Plans::line(false) }}</span>@include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'dark'])</p>
             </div>
             <div class="fx-phones" aria-hidden="true">
                 <span class="ph-frame p2"><img src="{{ $HW::shot('pestFinder')[0] ?? asset('images/site/app/board.png') }}" alt="" loading="lazy" width="540" height="1170"></span>
@@ -362,11 +357,11 @@
                     $lead = $keys[0] ?? null;
                     $leadShot = $lead ? $HW::shot($lead) : null;
                     $leadFilm = $lead ? $filmAttrs($lead, $title) : '';
-                    // What it costs, said once: one plan for all of them, or "each shows its plan" when they differ.
-                    $tiers = collect($keys)->map(fn ($k) => $tool[$k]['plan']['tier'] ?? 'libre')->unique()->values();
-                    $costSay = $tiers->count() === 1
-                        ? ($tiers[0] === 'libre' ? 'Free on Libre, no card.' : 'Free to register. These come with ' . ($planWord[$tiers[0]] ?? '') . ' at ' . $money($tiers[0]) . ' a month.')
-                        : ($tiers->contains('libre') ? 'Free to register, and some of these are free on Libre. Each shows the plan it comes with.' : 'Free to register. Each shows the plan it comes with.');
+                    // What it costs, said once and naming no plan (2026-12-15).
+                    $nEvery = collect($keys)->filter(fn ($k) => $onEvery($tool[$k]))->count();
+                    $costSay = ($nEvery === count($keys) ? 'These come with every plan. '
+                        : ($nEvery === 0 ? 'These are part of anee.io. ' : 'The ones marked Every plan come with every plan, and the rest are part of anee.io. '))
+                        . \App\Support\Plans::line(false);
                 @endphp
                 <div class="fx-panel" id="need-{{ $key }}" role="tabpanel" aria-labelledby="need-tab-{{ $key }}" @if ($i !== 0) hidden @endif>
                     <div class="fx-panel-in">
@@ -397,12 +392,12 @@
                                         <span class="fx-tchip">
                                     @endif
                                         <img src="{{ asset('images/' . $it['icon']) }}" alt="" class="{{ str_starts_with($it['icon'], 'anee/') ? 'is-face' : '' }}" loading="lazy" width="36" height="36">
-                                        <span><b>{{ $it['name'] }}<i class="fx-tier is-{{ $it['plan']['tier'] }}" style="font-style:normal">{{ $planWord[$it['plan']['tier']] ?? '' }}</i></b><small>{{ $it['short'] }}</small></span>
+                                        <span><b>{{ $it['name'] }}@if ($onEvery($it))<i class="fx-tier is-every" style="font-style:normal">Every plan</i>@endif</b><small>{{ $it['short'] }}</small></span>
                                     @if ($fa)</button>@elseif ($g)</a>@else</span>@endif
                                 @endforeach
                             </div>
                             <div class="fx-go">
-                                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Register free and start {!! $arrow !!}</a>
+                                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now {!! $arrow !!}</a>
                                 <small>{{ $costSay }}</small>
                             </div>
                         </div>
@@ -454,7 +449,7 @@
                                             @php $it = $tool[$k]; $fa = $filmAttrs($k, $name); $g = $guideOf($it); @endphp
                                             <div class="fx-row">
                                                 <img src="{{ asset('images/' . $it['icon']) }}" alt="" class="{{ str_starts_with($it['icon'], 'anee/') ? 'is-face' : '' }}" loading="lazy" width="32" height="32">
-                                                <span><b>{{ $it['name'] }}<i class="fx-tier is-{{ $it['plan']['tier'] }}" style="font-style:normal">{{ $planWord[$it['plan']['tier']] ?? '' }}</i></b><small>{{ $it['short'] }}</small></span>
+                                                <span><b>{{ $it['name'] }}@if ($onEvery($it))<i class="fx-tier is-every" style="font-style:normal">Every plan</i>@endif</b><small>{{ $it['short'] }}</small></span>
                                                 <span class="fx-row-acts">
                                                     @if ($g)<a href="{{ $g }}" aria-label="Read the guide to {{ $it['name'] }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>@endif
                                                     @if ($fa)<button type="button" {!! $fa !!} aria-label="Watch {{ $it['name'] }} at work">{!! $play !!}</button>@endif
@@ -499,7 +494,7 @@
                     <button type="button" class="fx-step" data-film-step="-1" aria-label="The tool before"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg></button>
                     <button type="button" class="fx-step" data-film-step="1" aria-label="The next tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg></button>
                     <a href="#" id="fxModalGuide" class="fx-guide">Read the guide</a>
-                    <a href="{{ route('signup') }}" class="btn btn-accent btn-sm" style="margin-left:auto">Register free</a>
+                    <a href="{{ route('signup') }}" class="btn btn-accent btn-sm" style="margin-left:auto">Start now</a>
                 </div>
             </div>
         </div>
@@ -521,26 +516,24 @@
         </div>
     </section>
 
-    {{-- ================= PLANS IN ONE LOOK ================= --}}
+    {{-- ================= THE PRICE ================= --}}
+    {{-- One line and the offer's clock (2026-12-15): no plan cards, no plan names and no per plan prices on a public
+         page. The plans themselves are on the pricing page. --}}
     <section class="fx-plans-sec fx-sec">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="fx-head reveal">
-                <p class="fx-k">Plans in {{ $ph ? 'pesos' : 'one look' }}</p>
-                <h2 class="fx-h2">Start Free. <em>Add Only What You Need.</em></h2>
-                <p class="fx-p">Every tool above says which plan it comes with. Most of the season runs on Libre, free forever.</p>
+                <p class="fx-k">The price</p>
+                <h2 class="fx-h2">Paid by the Month. <em>Ready for This Season.</em></h2>
+                <p class="fx-p">Every tool marked Every plan comes with every plan, and the rest of the tools above are part of anee.io.</p>
             </div>
-            <div class="fx-plans">
-                @foreach ($plans as $i => $p)
-                    <article class="fx-plan reveal {{ $p['key'] === 'libre' ? 'is-free' : '' }}" style="--reveal-delay: {{ $i * 0.06 }}s">
-                        <h3>{{ $p['name'] }}</h3>
-                        <p class="fx-price"><b>{{ $p['price'] }}</b><span>{{ $p['per'] }}</span></p>
-                        <ul>@foreach ($p['points'] as $pt)<li>{{ $pt }}</li>@endforeach</ul>
-                    </article>
-                @endforeach
+            <div class="fx-price-box reveal">
+                <p>{{ \App\Support\Plans::line(false) }}</p>
+                @include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'light'])
+                <small>Every plan has the farm calendar, How to Plant, the pest, disease, weed and nutrient finders, the Variety Finder, workers and pay, inventory, expenses, harvest records and offline mode.</small>
             </div>
             <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3 reveal">
-                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Register free</a>
-                <a href="{{ route('pricing.compare') }}" class="btn btn-outline btn-lg">Compare every plan</a>
+                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
+                <a href="{{ route('pricing') }}" class="btn btn-outline btn-lg">See the plans</a>
             </div>
         </div>
     </section>
@@ -549,9 +542,9 @@
     <section class="py-16 sm:py-20 bg-white">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center reveal">
             <h2 class="font-heading text-3xl sm:text-4xl font-bold text-ink text-balance">Bring your next season here</h2>
-            <p class="mt-4 text-gray-600">Start free on Libre, then add Anee the day you need her and plan the season with When to Plant, Variety Ranking and NPK Plus. Your lot, its crop and the whole calendar are set up in minutes.</p>
+            <p class="mt-4 text-gray-600">Plan the season with When to Plant, Variety Ranking and NPK Plus, with Anee, your smart farm technician, beside you. Your lot, its crop and the whole calendar are set up in minutes.</p>
             <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Create your free account</a>
+                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start your season</a>
                 <a href="{{ route('tutorial') }}" class="btn btn-outline btn-lg">Watch the tutorial</a>
             </div>
         </div>

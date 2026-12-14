@@ -33,7 +33,7 @@
     { "type": "callout", "tone": "info", "title": "A guide, not a soil test", "text": "Each part can be switched off. The numbers come from our books, your answers about the lot, or the area's typical soil. A soil test and the label come first." },
     { "type": "heading", "level": 2, "text": "When a product is not in the book" },
     { "type": "text", "text": "Type its name, its active ingredient, or both. Anee, your smart farm technician, looks it up for a few credits: the maker, the active ingredients and how long each keeps working. We keep what she finds, so the next farmer who names that product finds it at once." },
-    { "type": "cta", "title": "See the residual effect of your own plan", "text": "Sign up, choose Libre plus Anee or a bigger plan, and open Range Effect on your season's board.", "label": "Get started", "url": "/signup" },
+    { "type": "cta", "title": "See the residual effect of your own plan", "text": "Sign up and open Range Effect on your season's board. Plans start at PHP 195 a month, down from PHP 500 for a limited time.", "label": "Get started", "url": "/signup" },
     { "type": "heading", "level": 2, "text": "How Range Effect helps you and your farm" },
     { "type": "list", "ordered": false, "items": [
       "**No hidden gaps.** See the days your crop is critical and nothing is covering it, before the yield is lost.",
@@ -43,7 +43,7 @@
     ] },
     { "type": "heading", "level": 2, "text": "Questions about the residual effect calendar" },
     { "type": "faq", "items": [
-      { "q": "Which plan has Range Effect?", "a": "Libre plus Anee and every plan above it. The calendar itself uses no credits. Only Anee looking up a product the book does not know uses credits." },
+      { "q": "Which plan has Range Effect?", "a": "It is part of anee.io, and the [pricing page](/pricing) shows the plan that has it. The calendar itself uses no credits. Only Anee looking up a product the book does not know uses credits." },
       { "q": "How does it know how long a product lasts?", "a": "It reads a book of over 400 active ingredients and every major nutrient by how you apply it, written for hot, rainy tropical fields. When it cannot read a product, it lists it so you can look it up." },
       { "q": "Does it count the amount I put on?", "a": "Yes, for fertilizers. The amount on the task, shared by lot size, sets how strong the coverage is. When it cannot read the amount, it counts one usual dose and says so." },
       { "q": "Can I keep a reading?", "a": "Yes. Save it, and open it again from Saved, or read it again with today's plan." }

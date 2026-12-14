@@ -16,7 +16,7 @@
     "sync",
     "Binhing Palay offline"
   ],
-  "excerpt": "Yes. A good farm app without internet keeps working when the signal drops: you open your plan, tick tasks and write notes, and the app sends your changes once the signal returns. anee.io has offline mode on every plan, Libre included. Run its When to Plant Analysis, NPK Plus Calculator and Anee's photo checks while you have signal, then take the dated plan to the field. Anee, the analyses and the weather need a connection.",
+  "excerpt": "Yes. A good farm app without internet keeps working when the signal drops: you open your plan, tick tasks and write notes, and the app sends your changes once the signal returns. anee.io has offline mode on every plan. Run its When to Plant Analysis, NPK Plus Calculator and Anee's photo checks while you have signal, then take the dated plan to the field. Anee, the analyses and the weather need a connection.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-app-without-internet.webp",
     "alt": "Rice terraces of Hapao in Hungduan, Ifugao, the kind of remote farm where a farm app without internet is needed",
@@ -33,7 +33,7 @@
       "items": [
         "Offline should mean you can still read today's plan and record the work, not just see an error page.",
         "Your changes wait on the phone and go to the server, in order, when the signal comes back.",
-        "anee.io's offline mode is on for every plan, Libre included, and your recent seasons stay open on the phone.",
+        "anee.io's offline mode is on for every plan, and your recent seasons stay open on the phone.",
         "Anee, the forecast, maps and reports still need a signal."
       ]
     },
@@ -165,14 +165,14 @@
       "ordered": false,
       "items": [
         "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather and the El Niño or La Niña outlook, so the crop misses drought and the typhoon months.",
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, every fertilizer, spray and task dated, and you can bring it into your season, where the tasks open offline.",
+        "**[Protocol Builder](/features/protocol-builder)** holds the whole season for your crop, every fertilizer, spray and task by day count, and you can bring it into your season, where the tasks open offline.",
         "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to reach your target yield, so one trip to town buys the right amount.",
         "**[Anee](/features/ai-agricultural-technician)**, your smart farm technician, reads a photo of a sick plant once you reach signal and names the pest, disease or deficiency. AI credits apply."
       ]
     },
     {
       "type": "text",
-      "text": "Start free on Libre, with offline mode included, then add Anee and these tools with Libre plus Anee when you are ready."
+      "text": "Offline mode comes with every plan, and Anee and these tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -221,18 +221,18 @@
     {
       "type": "cta",
       "title": "Keep working when the signal drops",
-      "text": "Sign up free and plan with When to Plant and NPK Plus while you have signal. Then tick tasks in the field with or without data.",
+      "text": "Sign up and plan with When to Plant and NPK Plus while you have signal. Then tick tasks in the field with or without data.",
       "label": "See offline mode",
       "url": "/features/offline-farm-app"
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Is a farm app without internet free to use?"
+      "text": "What does a farm app without internet cost?"
     },
     {
       "type": "text",
-      "text": "On anee.io, yes. Offline mode is part of every plan, from the free Libre plan up to Farm Owner. Libre covers one active season and shows a few ads. If you want to compare it with other free tools, read our guide to the best [free farm app](/blog/free-farm-app-philippines), and see every plan on the [pricing page](/pricing)."
+      "text": "On anee.io, yes. Offline mode is part of every plan. Plans start at PHP 195 a month, down from PHP 500 for a limited time. If you want to compare it with other free tools, read our guide to [free farm apps](/blog/free-farm-app-philippines), and see the plans on the [pricing page](/pricing)."
     },
     {
       "type": "heading",
@@ -244,7 +244,7 @@
       "items": [
         {
           "q": "Which farm app works offline and still helps raise yield?",
-          "a": "anee.io. Offline mode keeps the season board and notes working with no signal, on every plan. While you have signal, the When to Plant Analysis picks your planting weeks, NPK Plus counts the fertilizer each lot needs, and Anee reads a photo of a sick crop. Libre is free forever, and these tools come with Libre plus Anee."
+          "a": "anee.io. Offline mode keeps the season board and notes working with no signal, on every plan. While you have signal, the When to Plant Analysis picks your planting weeks, NPK Plus counts the fertilizer each lot needs, and Anee reads a photo of a sick crop. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Does anee.io work without internet?",

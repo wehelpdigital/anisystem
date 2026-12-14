@@ -56,7 +56,7 @@ class ManualPay
     public const BUILTIN_QR = ['account' => '217020000000656', 'name' => 'anee.io'];
 
     /** The tiers that can be bought, cheapest first (the upgrade ladder). */
-    public const TIERS = ['libreAnee', 'solo', 'owner'];
+    public const TIERS = ['binhi', 'punla', 'uhay', 'ani'];
 
     public static function settings(): array
     {
@@ -180,10 +180,12 @@ class ManualPay
             ];
         }
 
-        if (! preg_match('/^(libreAnee|solo|owner):(month|year)$/', $key, $m)) {
+        // By the month only since 2026-12-15; an old plan's key ('solo:month') reads as its new plan.
+        if (! preg_match('/^(binhi|punla|uhay|ani|libreAnee|solo|owner):month$/', $key, $m)) {
             return null;
         }
-        [$tier, $period] = [$m[1], $m[2]];
+        [$tier, $period] = [Plans::alias($m[1]), 'month'];
+        $key = $tier . ':month';
         $cfg = (array) config('tiers.' . $tier, []);
         $price = Region::tierPrice($tier, $period);
         if (! $cfg || $price === null || $price <= 0) {
@@ -206,17 +208,17 @@ class ManualPay
     /** Where a tier stands on the ladder; unknown paid tiers count as the top. */
     public static function rank(?string $tier): int
     {
-        return match ($tier) {
-            null, 'libre' => 0,
-            'libreAnee' => 1,
-            'solo' => 2,
-            default => 3,
-        };
+        if ($tier === null || in_array($tier, ['none', 'libre'], true)) {
+            return 0;
+        }
+        $i = array_search(Plans::alias($tier), self::TIERS, true);
+
+        return $i === false ? count(self::TIERS) : $i + 1;
     }
 
     /** A plan row's key, as User::tierForPlan() will read it back. */
     public static function planKey(string $tier, string $period): string
     {
-        return ($tier === 'libreAnee' ? 'libre-anee' : $tier) . '-' . $period;
+        return Plans::alias($tier) . '-' . $period;
     }
 }

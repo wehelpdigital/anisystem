@@ -61,12 +61,12 @@
                     Now we are sharing it with {{ $ph ? 'every Filipino farmer' : 'every farmer' }}, with one goal: a higher yield and a better income from the same land.
                 </p>
                 <div class="ab-ctas animate-fade-up" style="animation-delay:.18s">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Create your free account {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="{{ route('how') }}" class="hp-alt">See how it works</a>
                 </div>
                 <ul class="ab-ticks animate-fade-up" style="animation-delay:.24s">
-                    <li>Free forever on Libre</li>
-                    <li>No card needed</li>
+                    <li>{{ \App\Support\Plans::line(false) }}</li>
+                    <li>Paid by the month</li>
                     <li>Works on any phone</li>
                 </ul>
             </div>
@@ -85,7 +85,7 @@
                 <div><dt>{{ $abTools }}</dt><dd>tools for one season</dd></div>
                 <div><dt>{{ $ph ? '85' : '100' }}</dt><dd>crops it knows by stage</dd></div>
                 <div><dt>{{ count($abSteps) }}</dt><dd>steps from plan to harvest</dd></div>
-                <div><dt>{{ \App\Support\Region::money(0, 0) }}</dt><dd>to start, on Libre</dd></div>
+                <div><dt>{{ \App\Support\Plans::money(\App\Support\Plans::startsAt()) }}</dt><dd>a month, to start</dd></div>
             </dl>
         </div>
     </div>
@@ -179,8 +179,8 @@
                     from a phone in the middle of the field.
                 </blockquote>
                 <div class="ab-inline-cta is-dark">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free and grow more {!! $arrow !!}</a>
-                    <span>Free forever on Libre. No card needed.</span>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now and grow more {!! $arrow !!}</a>
+                    <span>{{ \App\Support\Plans::line(false) }}</span>
                 </div>
             </div>
             <ul class="ab-pillars">
@@ -319,13 +319,13 @@
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 hp-sec text-center reveal on-dark" style="z-index:1">
             <img src="{{ $faceLg }}" alt="" class="ab-final-face">
             <h2 class="hp-h2">Reach Your Crop's Full Potential <em>This Season.</em></h2>
-            <p class="hp-p">Start planning with the same system our own technicians use. It is free to start.</p>
+            <p class="hp-p">Start planning with the same system our own technicians use.</p>
             <div class="hp-cta">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Create your free account {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
                     <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
-                <p class="hp-cta-note">Free forever on Libre. No card needed.</p>
+                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
             </div>
         </div>
     </section>

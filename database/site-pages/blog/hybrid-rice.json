@@ -64,11 +64,11 @@
       "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for the hybrid's higher target yield, so the extra vigor is fed and no sack is wasted.",
       "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the planting weeks from twenty years of your town's weather, so a hybrid flowers away from drought and typhoons."
     ] },
-    { "type": "text", "text": "The cropping calendar then dates the seedbed, transplanting and each fertilizer for the variety you pick, and the reports show your cost and yield per lot. Libre is free forever, and these tools come with Libre plus Anee at PHP 100 a month." },
-    { "type": "cta", "title": "Compare hybrid and inbred for your farm", "text": "Start free, then let the Variety Ranking Analysis rank hybrids and inbreds for your town, season and field before you spend on seed.", "label": "See Variety Ranking", "url": "/features/variety-research" },
+    { "type": "text", "text": "The cropping calendar then dates the seedbed, transplanting and each fertilizer for the variety you pick, and the reports show your cost and yield per lot. Plans start at PHP 195 a month, down from PHP 500 for a limited time." },
+    { "type": "cta", "title": "Compare hybrid and inbred for your farm", "text": "Start now, then let the Variety Ranking Analysis rank hybrids and inbreds for your town, season and field before you spend on seed.", "label": "See Variety Ranking", "url": "/features/variety-research" },
     { "type": "heading", "level": 2, "text": "Questions about hybrid rice" },
     { "type": "faq", "items": [
-      { "q": "Which app helps me choose between hybrid and inbred rice?", "a": "anee.io. The Variety Ranking Analysis ranks hybrids and inbreds for your lot by yield and tolerance, the Seed Count and Distance Calculator sizes the seed you buy, and NPK Plus counts the fertilizer for the target yield. Libre is free forever, and these tools come with Libre plus Anee." },
+      { "q": "Which app helps me choose between hybrid and inbred rice?", "a": "anee.io. The Variety Ranking Analysis ranks hybrids and inbreds for your lot by yield and tolerance, the Seed Count and Distance Calculator sizes the seed you buy, and NPK Plus counts the fertilizer for the target yield. Plans start at PHP 195 a month, down from PHP 500 for a limited time." },
       { "q": "What is hybrid rice?", "a": "Rice grown from first generation seed of a cross between two parent lines. It grows with extra vigor and can yield more than inbred rice when well managed." },
       { "q": "Can I replant seed from hybrid rice?", "a": "No. The next generation grows unevenly and yields less. Buy new certified hybrid seed every season." },
       { "q": "How many kilograms of hybrid seed per hectare?", "a": "About 15 to 20 kilograms per hectare for transplanting, compared with about 40 kilograms for inbred seed. Follow the seed company's advice." },

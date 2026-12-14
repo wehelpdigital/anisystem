@@ -179,13 +179,13 @@
     },
     {
       "type": "text",
-      "text": "Every dose above counts from transplanting, so the dates move with each planting. You write the program once in the [Protocol Builder](/features/protocol-builder), each task on its DAT count. Then the [cropping calendar](/features/cropping-calendar) dates every dose from each lot's own day zero.\n\nLibre is free forever and keeps the calendar. NPK Plus, the finders and Anee come with Libre plus Anee at PHP 100 a month."
+      "text": "Every dose above counts from transplanting, so the dates move with each planting. You write the program once in the [Protocol Builder](/features/protocol-builder), each task on its DAT count. Then the [cropping calendar](/features/cropping-calendar) dates every dose from each lot's own day zero.\n\nEvery plan keeps the calendar. NPK Plus, the finders and Anee are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Feed tomatoes for more sound fruit",
-      "text": "Start free with your tomato lots and transplanting days, then add NPK Plus and Anee to check every dose.",
-      "label": "Start free",
+      "text": "Start now with your tomato lots and transplanting days, then add NPK Plus and Anee to check every dose.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -198,7 +198,7 @@
       "items": [
         {
           "q": "Which app helps me fertilize tomatoes in the Philippines?",
-          "a": "anee.io. NPK Plus checks the N, P and K in your plan, the Nutrient Deficiency Finder names what a yellow leaf lacks, and Anee reads a photo of the plant. They come with Libre plus Anee at PHP 100 a month. Libre is free forever and dates every dose."
+          "a": "anee.io. NPK Plus checks the N, P and K in your plan, the Nutrient Deficiency Finder names what a yellow leaf lacks, and Anee reads a photo of the plant. They are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Every plan dates every dose."
         },
         {
           "q": "How often should I fertilize tomatoes?",

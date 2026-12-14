@@ -98,7 +98,7 @@
     },
     {
       "type": "text",
-      "text": "It only needs a season with tasks on it. If every task is already done, it points you to the season report instead. If a lot runs late, ask for [Realign by Anee](/features/realign-by-anee) first, so the stage Anee reads matches the field.\n\nThen act on the list. Put each next step on [today on the board](/features/daily-farm-tasks) so it gets a date and a tick. If a risk names a pest or a disease, our free [crop problem guides](/features/crop-problem-guides) show what to look for before you spray."
+      "text": "It only needs a season with tasks on it. If every task is already done, it points you to the season report instead. If a lot runs late, ask for [Realign by Anee](/features/realign-by-anee) first, so the stage Anee reads matches the field.\n\nThen act on the list. Put each next step on [today on the board](/features/daily-farm-tasks) so it gets a date and a tick. If a risk names a pest or a disease, our [crop problem guides](/features/crop-problem-guides) show what to look for before you spray."
     },
     {
       "type": "callout",
@@ -113,7 +113,7 @@
     },
     {
       "type": "text",
-      "text": "Analyze So Far sits with the full report shelf, so it comes with Solo Farmer and Farm Owner. One report costs 50 credits. The page shows the price and your balance first, and nothing comes off until you press Run. Solo Farmer adds 30 credits at each renewal and Farm Owner adds 100, and credit packs cover the rest.\n\nEvery report lands on the Saved tab, newest first. Rename it, add a description and open it again any time. Tap Ask Anee about it and the chat opens with the report attached. Then ask what a risk means for Lot 2. It is the same chat as [Anee, the smart farm technician](/features/ai-agricultural-technician), with your report already in her hands."
+      "text": "Analyze So Far sits with the full report shelf. One report costs 50 credits. The page shows the price and your balance first, and nothing comes off until you press Run. The higher plans add credits at each renewal, and credit packs cover the rest.\n\nEvery report lands on the Saved tab, newest first. Rename it, add a description and open it again any time. Tap Ask Anee about it and the chat opens with the report attached. Then ask what a risk means for Lot 2. It is the same chat as [Anee, the smart farm technician](/features/ai-agricultural-technician), with your report already in her hands."
     },
     {
       "type": "heading",
@@ -133,7 +133,7 @@
     {
       "type": "cta",
       "title": "Check your season while there is time",
-      "text": "Analyze So Far comes with Solo Farmer and Farm Owner. Compare the plans and pick the one that fits your farm.",
+      "text": "Analyze So Far is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
       "label": "See the plans",
       "url": "/pricing"
     },
@@ -163,7 +163,7 @@
         },
         {
           "q": "Which plans include it?",
-          "a": "Solo Farmer and Farm Owner, because it belongs to the full report shelf. It runs on credits like every report Anee writes."
+          "a": "It belongs to the full report shelf, and the [pricing page](/pricing) shows the plan that has it. It runs on credits like every report Anee writes."
         }
       ]
     },

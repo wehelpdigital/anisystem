@@ -34,9 +34,11 @@
     }
     // The members' gate (2026-10-14): a guest reads the opening of a field
     // guide; the rest is in the page for search engines, blurred for them.
-    $gateSplit = (! ($preview ?? false) && \App\Support\ContentGate::applies($page->section)) ? \App\Support\ContentGate::split($blocks) : null;
+    // A news roundup meets the gate as 'roundups' (2026-12-15, the owner: the roundups are for members).
+    $gateSection = \App\Support\ContentGate::gateSection($page);
+    $gateSplit = (! ($preview ?? false) && \App\Support\ContentGate::applies($gateSection)) ? \App\Support\ContentGate::split($blocks) : null;
     // A member reads it all; a thin marker shows where a guest would stop.
-    $memberSplit = ($gateSplit === null && ! ($preview ?? false) && \App\Support\ContentGate::opensFor($page->section)) ? \App\Support\ContentGate::split($blocks) : null;
+    $memberSplit = ($gateSplit === null && ! ($preview ?? false) && \App\Support\ContentGate::opensFor($gateSection)) ? \App\Support\ContentGate::split($blocks) : null;
     // A free member on a pest, disease, weed or deficiency guide (2026-11-19): it reads in full but its solution part,
     // which is blurred under the module's card (partials/content-solution).
     $solutionRuns = ($gateSplit === null && ! ($preview ?? false) && \App\Support\ContentGate::solutionLocked($page->section)) ? \App\Support\ContentGate::solutionRuns($blocks) : null;
@@ -183,9 +185,10 @@
                     @if ($page->excerpt)<p class="sp-lead mt-4">{!! $S::inline($page->excerpt) !!}</p>@endif
                     @if ($isFeature)
                         <div class="mt-6 flex flex-wrap items-center gap-3">
-                            <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start free</a>
-                            <a href="{{ route('pricing') }}" class="btn btn-outline btn-lg">See plans</a>
-                            <span class="text-sm text-gray-500">Free forever on Libre. No card needed.</span>
+                            <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
+                            <a href="{{ route('pricing') }}" class="btn btn-outline btn-lg">See pricing</a>
+                            <span class="text-sm text-gray-500">{{ \App\Support\Plans::line(false) }}</span>
+                            @if (\App\Support\Offer::active())@include('partials.offer-clock', ['label' => 'This price ends in'])@endif
                         </div>
                     @else
                     <div class="sp-meta mt-4">
@@ -203,13 +206,11 @@
                         @if ($gateSplit !== null)
                             <a href="#spGateCard" class="sp-meta-gate"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V8a4 4 0 018 0v3"/></svg>{{ \App\Support\ContentGate::unconfirmed()
                                 ? ($tl ? 'Kumpirmahin ang email mo para mabasa lahat' : 'Confirm your email to read it all')
-                                : (\App\Support\ContentGate::needsPlus($page->section)
-                                    ? ($tl ? 'Mababasa lahat sa Libre + Anee' : 'Read it all with Libre + Anee')
-                                    : ($tl ? 'Mag-register nang libre para mabasa lahat' : 'Register for free to read it all')) }}</a>
+                                : ($tl ? 'Basahin lahat sa ' . \App\Support\Plans::money(\App\Support\Plans::priceFor(\App\Support\ContentGate::needsTier($gateSection))) . ' kada buwan' : 'Read it all for ' . \App\Support\Plans::money(\App\Support\Plans::priceFor(\App\Support\ContentGate::needsTier($gateSection))) . ' a month') }}</a>
                         @elseif ($solutionRuns !== null)
                             <a href="#spGateCard" class="sp-meta-gate"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V8a4 4 0 018 0v3"/></svg>{{ $tl
-                                ? 'Nasa Libre + Anee ang solusyon'
-                                : ($page->section === 'nutrient-deficiencies' ? 'What to apply comes with Libre + Anee' : 'What to spray comes with Libre + Anee') }}</a>
+                                ? 'Kasama sa plan mo ang solusyon'
+                                : ($page->section === 'nutrient-deficiencies' ? 'What to apply comes with your plan' : 'What to spray comes with your plan') }}</a>
                         @elseif ($memberSplit !== null)
                             <span class="sp-meta-gate is-open"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V8a4 4 0 017.5-2"/></svg>{{ $tl ? 'Gabay ng miyembro, bukas sa iyo' : 'Members\' guide, open for you' }}</span>
                         @endif
@@ -271,7 +272,7 @@
                     @endif
                     @if ($gateSplit !== null)
                         @include('public.site.blocks', ['blocks' => $gateSplit['open']])
-                        @include('public.site.partials.content-gate', ['gated' => $gateSplit['gated']])
+                        @include('public.site.partials.content-gate', ['gated' => $gateSplit['gated'], 'gateSection' => $gateSection])
                     @elseif ($solutionRuns !== null)
                         @php $solFirst = true; @endphp
                         @foreach ($solutionRuns as $run)
@@ -327,9 +328,9 @@
                     <div class="sp-promo">
                         <b>{{ $page->lang === 'tl' ? 'Mas malaking ani, sa isang app' : 'A bigger harvest, in one app' }}</b>
                         <p>{{ $page->lang === 'tl'
-                            ? 'Pinipili ng When to Plant ang tamang linggo ng pagtatanim, binibilang ng NPK Plus ang abono, at si Anee, ang smart farm technician, ang nagsasabi kung anong peste mula sa litrato. Nakatala rin ang kalendaryo, gastos at ani, at libre habambuhay ang Libre.'
-                            : 'When to Plant picks your planting weeks, NPK Plus counts your fertilizer, and Anee, the smart farm technician, names a pest from a photo in Tagalog or English. Your calendar, costs and harvest are kept too, and Libre is free forever.' }}</p>
-                        <a href="{{ route('signup') }}" class="btn btn-accent">{{ $page->lang === 'tl' ? 'Magsimula nang libre' : 'Start free' }}</a>
+                            ? 'Pinipili ng When to Plant ang tamang linggo ng pagtatanim, binibilang ng NPK Plus ang abono, at si Anee, ang smart farm technician, ang nagsasabi kung anong peste mula sa litrato. Nakatala rin ang kalendaryo, gastos at ani. Nagsisimula ang mga plan sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt()) . ' kada buwan.'
+                            : 'When to Plant picks your planting weeks, NPK Plus counts your fertilizer, and Anee, the smart farm technician, names a pest from a photo in Tagalog or English. Your calendar, costs and harvest are kept too. ' . \App\Support\Plans::line(false) }}</p>
+                        <a href="{{ route('signup') }}" class="btn btn-accent">{{ $page->lang === 'tl' ? 'Magsimula na' : 'Start now' }}</a>
                     </div>
                     @if ($related->count())
                         <div class="sp-card sp-keep">

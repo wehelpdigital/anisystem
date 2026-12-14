@@ -155,7 +155,7 @@
             @include('public.site.partials.crop-variety-finder', ['varieties' => $varieties, 'crop' => $crop, 'hubGate' => $hg ? [
                 'here' => '/crop-varieties/' . $crop['slug'],
                 'title' => 'See all ' . $all->count() . ' ' . $lname . ' varieties, and the ones that fit your farm',
-                'lead' => 'Register for free to compare every variety side by side: its yield, its strengths and weaknesses, and how it will do on your farm, in your season and your soil.',
+                'lead' => 'Compare every variety side by side: its yield, its strengths and weaknesses, and how it will do on your farm, in your season and your soil.',
             ] : null])
         </div>
     </section>

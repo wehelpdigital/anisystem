@@ -86,7 +86,7 @@
     },
     {
       "type": "text",
-      "text": "Saved profit reports can stand side by side in [Compare Reports](/features/compare-reports): net profit, money in, money out, margin and profit lot by lot. After the season closes, [Anee's season report](/features/anee-season-report) reads the same figures and tells you the story behind them."
+      "text": "Saved profit reports stay on your shelf season after season: net profit, money in, money out, margin and profit lot by lot. After the season closes, [Anee's season report](/features/anee-season-report) reads the same figures and tells you the story behind them."
     },
     {
       "type": "heading",
@@ -95,7 +95,7 @@
     },
     {
       "type": "text",
-      "text": "A good palay price today does not always mean a good season. A lot can give 100 cavans and still lose money if the fertilizer, the hired harvester and the labor ate it first. Another lot with fewer cavans can earn more because it cost less.\n\nThat is why the profit report keeps the lot cards side by side. When one lot keeps winning, look at what you did there with [View as Protocol](/features/view-as-protocol), then do it again on the others."
+      "text": "A good palay price today does not always mean a good season. A lot can give 100 cavans and still lose money if the fertilizer, the hired harvester and the labor ate it first. Another lot with fewer cavans can earn more because it cost less.\n\nThat is why the profit report keeps the lot cards side by side. When one lot keeps winning, write what you did there into the [Protocol Builder](/features/protocol-builder), then do it again on the others."
     },
     {
       "type": "heading",
@@ -119,7 +119,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and the Benta o Bilad Calculator is free on every plan. The analyses come with Libre + Anee at PHP 100 a month."
+      "text": "The Benta o Bilad Calculator and the analyses are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -139,8 +139,8 @@
     {
       "type": "cta",
       "title": "Know what your harvest really earned",
-      "text": "Sign up free and pick the crop and variety that pay with Anee's analyses. Then open the profit report on the Solo Farmer or Farm Owner plan.",
-      "label": "Create a free account",
+      "text": "Sign up, pick the crop and variety that pay with Anee's analyses, and let the profit report show what each lot earned.",
+      "label": "Get started",
       "url": "/signup"
     },
     {
@@ -169,7 +169,7 @@
         },
         {
           "q": "Which plans include the profit report?",
-          "a": "Solo Farmer and Farm Owner. The free Libre plan has the labor report and Observations, so your harvest records are ready when you upgrade."
+          "a": "It sits on the full report shelf, and the [pricing page](/pricing) shows the plan that has it. Observations come with every plan, so your harvest records are always ready."
         }
       ]
     },
@@ -190,8 +190,8 @@
           "url": "/features/harvest-records"
         },
         {
-          "label": "Compare Reports",
-          "url": "/features/compare-reports"
+          "label": "Labor Report",
+          "url": "/features/labor-report"
         },
         {
           "label": "Anee season report",

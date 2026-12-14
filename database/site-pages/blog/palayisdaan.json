@@ -248,13 +248,13 @@
     },
     {
       "type": "text",
-      "text": "For the records, add the paddy as a [lot](/features/farm-lots) with pins on the trench and gates, put stocking, feeding and draining on the [cropping calendar](/features/cropping-calendar) beside the rice work, and note the rice yield and price in your [harvest records](/features/harvest-records). Libre is free forever, and these tools come with Libre + Anee (AI credits apply when you ask Anee)."
+      "text": "For the records, add the paddy as a [lot](/features/farm-lots) with pins on the trench and gates, put stocking, feeding and draining on the [cropping calendar](/features/cropping-calendar) beside the rice work, and note the rice yield and price in your [harvest records](/features/harvest-records). These tools are part of anee.io, and AI credits apply when you ask Anee. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Plan the rice and the fish together",
-      "text": "Start free, add your paddy as a lot, then add the When to Plant Analysis, the Pest Finder and Anee with Libre + Anee to grow the rice without harming the fish.",
-      "label": "Start free",
+      "text": "Start now, add your paddy as a lot, then add the When to Plant Analysis, the Pest Finder and Anee to grow the rice without harming the fish.",
+      "label": "Start now",
       "url": "/signup"
     },
     {

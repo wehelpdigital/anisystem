@@ -165,7 +165,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and these tools come with Libre plus Anee at PHP 100 a month. The profit report below comes with Solo Farmer."
+      "text": "Plans start at PHP 195 a month, down from PHP 500 for a limited time. The profit report below sits on the full report shelf."
     },
     {
       "type": "image",
@@ -180,13 +180,13 @@
     },
     {
       "type": "text",
-      "text": "In anee.io, the costs collect while you work. Stock leaves the shed when you tick a task done, and wages come from the workers on each task. Services and extra expenses sit on their days. After harvest, you record yield, moisture, price and buyer in Observations.\n\nThe [profit report](/features/profit-report) then sets your harvest sales against everything you spent, so you see the real profit in pesos. [Compare Reports](/features/compare-reports) puts two seasons side by side. Anee, the smart farm technician, can also write an Anee Season Report: a plain story of what went well and what to change. It uses credits."
+      "text": "In anee.io, the costs collect while you work. Stock leaves the shed when you tick a task done, and wages come from the workers on each task. Services and extra expenses sit on their days. After harvest, you record yield, moisture, price and buyer in Observations.\n\nThe [profit report](/features/profit-report) then sets your harvest sales against everything you spent, so you see the real profit in pesos. The [Anee Season Report](/features/anee-season-report) reads each finished season. Anee, the smart farm technician, can also write an Anee Season Report: a plain story of what went well and what to change. It uses credits."
     },
     {
       "type": "cta",
       "title": "See the real profit of your next season",
-      "text": "Start free, count your fertilizer with NPK Plus, plant in the right weeks with the When to Plant Analysis, and let the Profit Report do the math at harvest.",
-      "label": "Start free",
+      "text": "Start now, count your fertilizer with NPK Plus, plant in the right weeks with the When to Plant Analysis, and let the Profit Report do the math at harvest.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -199,7 +199,7 @@
       "items": [
         {
           "q": "Which app helps raise farm profitability in the Philippines?",
-          "a": "anee.io works on the yield and the costs together. NPK Plus counts the fertilizer each lot needs for the target yield, the When to Plant Analysis keeps the crop out of typhoon and drought weeks, and the Market Price Forecast shows the best months to sell. Libre is free forever, these tools come with Libre plus Anee, and the profit report comes with Solo Farmer."
+          "a": "anee.io works on the yield and the costs together. NPK Plus counts the fertilizer each lot needs for the target yield, the When to Plant Analysis keeps the crop out of typhoon and drought weeks, and the Market Price Forecast shows the best months to sell. These tools and the profit report are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What is a good net return per hectare for rice?",
@@ -219,7 +219,7 @@
         },
         {
           "q": "Can anee.io compare two seasons?",
-          "a": "Yes. Compare Reports shows two reports of the same type side by side, line by line, and Anee can explain what changed. Anee's explanations use credits."
+          "a": "Yes. Keep each season's report, read them one after the other, and Anee can explain what changed. Anee's explanations use credits."
         }
       ]
     },

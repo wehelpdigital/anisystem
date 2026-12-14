@@ -63,7 +63,7 @@
         </p>
         @if ($capped)
             {{-- The bar has stopped for a reason, and the reason is said. --}}
-            <p class="rk-me-gate">🔒 You reached the top level for free accounts: Level {{ $freeCap }}.
+            <p class="rk-me-gate">🔒 You reached the top level for accounts without a plan: Level {{ $freeCap }}.
                 <a href="{{ url('/account/subscription') }}">Subscribe</a> to keep climbing. Everything you do still counts, and it all shows the moment you subscribe.</p>
         @elseif ($myNext)
             <div class="rk-bar" role="progressbar" aria-valuemin="{{ $myRank['min'] }}" aria-valuemax="{{ $myNext['min'] }}" aria-valuenow="{{ $myPoints }}">
@@ -195,7 +195,7 @@
         <p class="rk-guide-gift"><span class="rk-gift" aria-hidden="true">🎁</span>
             A <b>mystery prize</b> waits at <b>Level 40</b>, and more at <b>Level 50</b>, <b>60</b>, <b>80</b> and <b>100</b>. Only the one who gets there finds out what is inside.</p>
         @unless ($unlocked)
-            <p class="rk-guide-gate">🔒 Free accounts stop at <b>Level {{ $freeCap }}</b>.
+            <p class="rk-guide-gate">🔒 Accounts without a plan stop at <b>Level {{ $freeCap }}</b>.
                 <a href="{{ url('/account/subscription') }}">Subscribe</a> to climb past it. Every point you keep earning will count the moment you subscribe.</p>
         @endunless
         @foreach ($titles as $arcN => $title)

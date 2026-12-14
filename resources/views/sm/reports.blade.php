@@ -26,7 +26,6 @@
                 'url' => route('sm.labor.report', ['id' => $schedule->id]),
                 'img' => asset('images/icons/tea.png'),
                 'badge' => null,
-                'free' => true,
             ],
             [
                 'label' => 'Expenses Report',
@@ -77,6 +76,10 @@
         ];
         // Every report but View as Protocol is money: a worker kept from the farm's money
         // (MoneyView, 2026-10-22) is offered only that one; the others' addresses refuse anyway.
+        // View as Protocol is resting for now (2026-12-15, the owner).
+        if (\App\Support\Tier::retired('viewAsProtocol')) {
+            $reports = array_values(array_filter($reports, fn ($r) => $r['tl'] !== 'protocol-report'));
+        }
         if (\App\Support\MoneyView::hidden()) {
             $reports = array_values(array_filter($reports, fn ($r) => $r['tl'] === 'protocol-report'));
         }
@@ -84,7 +87,7 @@
     @foreach ($reports as $r)
         @php $rLocked = ! $shelfOpen && empty($r['free']); $rRung = $rLocked ? \App\Support\Tier::scheduleUnlocksAt($schedule, 'reportsAll') : ''; @endphp
         <a href="{{ $r['url'] }}" class="card card-hover block"
-           @if ($rLocked) data-tier-lock="{{ $rRung }}" data-lock-say="The {{ $r['label'] }} comes with {{ \App\Support\Tier::withPlan($rRung) }}. Every plan has the Labor Report." @endif>
+           @if ($rLocked) data-tier-lock="{{ $rRung }}" data-lock-say="The {{ $r['label'] }} comes with {{ \App\Support\Tier::withPlan($rRung) }}. Choose a plan above yours to open it." @endif>
             <div class="p-4 flex items-start gap-3">
                 <div class="w-11 h-11 rounded-xl bg-brand-50 flex items-center justify-center shrink-0 {{ $rLocked ? 'tl-dim' : '' }}">
                     <img src="{{ $r['img'] }}" alt="" class="w-7 h-7" style="object-fit:contain" loading="lazy">

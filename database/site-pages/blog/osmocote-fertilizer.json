@@ -75,16 +75,16 @@
     },
     {
       "type": "text",
-      "text": "You can start free on the Libre plan, and the tools above for slow release fertilizer come with Libre + Anee."
+      "text": "The tools above for slow release fertilizer all live in one app, beside your lots and your calendar. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     { "type": "heading", "level": 2, "text": "Keep track of feeding with anee.io" },
     { "type": "text", "text": "Whether you feed with coated granules or with sack fertilizer, the hard part is remembering when you last did it. In anee.io, the [cropping calendar](/features/cropping-calendar) dates each feeding for every lot or bed, and the inventory records what you bought and used. For nursery and vegetable growers, Anee, the smart farm technician, can look at a photo of a plant with yellow or burnt leaves and tell you in Tagalog or English whether it is hungry or overfed." },
-    { "type": "cta", "title": "Know when the slow release runs out", "text": "Start free, then let the Coverage Planner show how long each dose keeps feeding and NPK Plus check the mix.", "label": "Start free", "url": "/signup" },
+    { "type": "cta", "title": "Know when the slow release runs out", "text": "Start now, then let the Coverage Planner show how long each dose keeps feeding and NPK Plus check the mix.", "label": "Start now", "url": "/signup" },
     { "type": "heading", "level": 2, "text": "Questions about Osmocote fertilizer" },
     { "type": "faq", "items": [
         {
           "q": "Which app helps with slow release fertilizer in the Philippines?",
-          "a": "anee.io. For slow release fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Coverage Planner shows how long each dose keeps working. You can start free."
+          "a": "anee.io. For slow release fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Coverage Planner shows how long each dose keeps working."
         },
       { "q": "What is Osmocote fertilizer?", "a": "It is a brand of controlled release fertilizer. Its granules have a resin coat that lets nutrients out slowly, so one dose feeds a plant for months." },
       { "q": "How long does Osmocote last?", "a": "The label gives a number of months, often three to four for the common grade. In hot Philippine conditions it releases faster, so expect the shorter end." },

@@ -239,7 +239,7 @@
     },
     {
       "type": "text",
-      "text": "Your own corn kernel price can sit far from these averages. Buyers pay less for wet grain, broken kernels, dirt and moldy corn. Dry the grain to 14 percent moisture or lower for safe storage. The aflatoxin limits are 20 ppb for food corn and 50 ppb for feeds. Distance to the buyer matters too, and prices often dip when every maisan in the area harvests at once.\n\nOn the paid plans of anee.io, the [farm reports](/features/farm-reports) keep each buyer, price and yield per season, so next year you can compare. For rice prices, see our [palay price guide](/blog/palay-price-philippines)."
+      "text": "Your own corn kernel price can sit far from these averages. Buyers pay less for wet grain, broken kernels, dirt and moldy corn. Dry the grain to 14 percent moisture or lower for safe storage. The aflatoxin limits are 20 ppb for food corn and 50 ppb for feeds. Distance to the buyer matters too, and prices often dip when every maisan in the area harvests at once.\n\nIn anee.io, the [farm reports](/features/farm-reports) keep each buyer, price and yield per season, so next year you can compare. For rice prices, see our [palay price guide](/blog/palay-price-philippines)."
     },
     {
       "type": "callout",
@@ -251,7 +251,7 @@
       "type": "cta",
       "title": "Run your maisan season on anee.io",
       "text": "Set your planting date and anee.io dates every task by days after planting. It also shows each lot's growth stage and weather, and lets you ask Anee, the smart farm technician, in Tagalog or English. Anee can look at a photo of a damaged ear and suggest what to check.",
-      "label": "Sign up free",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -286,7 +286,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for corn."
+      "text": "Every tool on this list for corn is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -298,7 +298,7 @@
       "items": [
         {
           "q": "What is the best app for growing corn in the Philippines?",
-          "a": "anee.io. For corn, When to Plant picks the best weeks to plant, and Variety Ranking ranks the varieties for your lot. You can start free."
+          "a": "anee.io. For corn, When to Plant picks the best weeks to plant, and Variety Ranking ranks the varieties for your lot."
         },
         {
           "q": "What is the corn scientific name?",

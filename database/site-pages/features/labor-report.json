@@ -6,14 +6,14 @@
   "category": "Money",
   "title": "Labor Report: Worker Days and Labor Cost for the Whole Season",
   "metaTitle": "Labor Report: Farm Worker Days and Labor Cost",
-  "metaDescription": "A labor report built from tasks a Crop Protocol Analysis can write for your lot: worker days and labor cost by month, worker and activity, on anee.io.",
+  "metaDescription": "A labor report built from the tasks on your board: worker days and labor cost by month, worker and activity, for every lot, on anee.io.",
   "focusKeyword": "labor report",
   "keywords": [
     "labor report",
     "pagtatanim ng palay",
     "fertilizer application"
   ],
-  "excerpt": "The labor report in anee.io adds up every worker day and the labor cost of the season from the activities on your board. Those activities can come from a Crop Protocol Analysis written for your lot. Each worker's rate, times the half days and whole days on their tasks, gives the total. There is nothing to type twice, and every report stays on your shelf.",
+  "excerpt": "The labor report in anee.io adds up every worker day and the labor cost of the season from the activities on your board. Those activities can come from your Protocol Builder plan. Each worker's rate, times the half days and whole days on their tasks, gives the total. There is nothing to type twice, and every report stays on your shelf.",
   "heroImage": {
     "src": "/images/site/app/how/labor.webp",
     "alt": "The anee.io labor report on a phone, showing a season's labor cost and worker days",
@@ -125,7 +125,7 @@
     },
     {
       "type": "text",
-      "text": "The labor report opens on every plan, the free Libre plan included. But it counts workers, and the Workers module comes with Solo Farmer and Farm Owner. On Farm Owner, a worker with view access can read the shelf, while only those who can edit make new reports."
+      "text": "The labor report sits on the full report shelf, and it counts the workers you keep in the Workers module, which comes with every plan. A worker with view access can read the shelf, while only those who can edit make new reports."
     },
     {
       "type": "callout",
@@ -147,14 +147,14 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the season's tasks for your lot, so each paid day goes to a job the crop needs at its stage.",
+        "**[Protocol Builder](/features/protocol-builder)** holds the season's tasks by day count, so each paid day goes to a job the crop needs at its stage.",
         "**[Land Prep Planner](/features/land-preparation-planner)** staggers plowing and harrowing across lots, so a hired crew never stands idle waiting for a field.",
         "**[Pest Finder and Disease Finder](/features/pest-and-disease-finders)** name the problem before the crew sprays, so you pay for one right spray instead of two wrong ones."
       ]
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and the labor report opens on it. The analyses come with Libre + Anee at PHP 100 a month."
+      "text": "The labor report and the analyses are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -174,8 +174,8 @@
     {
       "type": "cta",
       "title": "See what your season paid its workers",
-      "text": "Sign up free. The labor report is on every plan, and the Workers module comes with Solo Farmer and Farm Owner.",
-      "label": "Start free",
+      "text": "Sign up and keep your crew in the Workers module, so the labor report has every day to count.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -199,8 +199,8 @@
           "a": "Yes. Pick that worker in the filters before you make the report, or narrow the Breakdown to them."
         },
         {
-          "q": "Is the labor report free?",
-          "a": "It opens on every plan. To put workers on activities you need the Workers module, which comes with Solo Farmer and Farm Owner."
+          "q": "Which tools does the labor report need?",
+          "a": "It needs the workers on your activities, and the Workers module comes with every plan. The report sits on the full report shelf, and the [pricing page](/pricing) shows the plan that has it."
         },
         {
           "q": "Can I keep old reports?",
@@ -229,8 +229,8 @@
           "url": "/features/profit-report"
         },
         {
-          "label": "Compare Reports",
-          "url": "/features/compare-reports"
+          "label": "Anee Season Report",
+          "url": "/features/anee-season-report"
         },
         {
           "label": "Cropping calendar",

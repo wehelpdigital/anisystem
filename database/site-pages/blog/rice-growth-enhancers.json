@@ -191,7 +191,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and the LCC Checker works on it. NPK Plus, the Nutrient Deficiency Finder and the Compatibility Checker come with Libre + Anee at PHP 100 a month."
+      "text": "NPK Plus, the Nutrient Deficiency Finder and the Compatibility Checker are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -200,13 +200,13 @@
     },
     {
       "type": "text",
-      "text": "anee.io keeps a fair test fair. Add each strip as its own [lot](/features/farm-lots) with the same crop, variety and day zero. Put the spray dates on the [cropping calendar](/features/cropping-calendar), and log the product in the [farm inventory](/features/farm-inventory-and-expenses) with its cost.\n\nAt harvest, [Observations](/features/harvest-records) record the yield and moisture of each lot, so the two numbers sit side by side. Run the test again next season, and [Compare Reports](/features/compare-reports) shows the two seasons together, with Anee explaining what changed."
+      "text": "anee.io keeps a fair test fair. Add each strip as its own [lot](/features/farm-lots) with the same crop, variety and day zero. Put the spray dates on the [cropping calendar](/features/cropping-calendar), and log the product in the [farm inventory](/features/farm-inventory-and-expenses) with its cost.\n\nAt harvest, [Observations](/features/harvest-records) record the yield and moisture of each lot, so the two numbers sit side by side. Run the test again next season, and the [Anee Season Report](/features/anee-season-report) reads each one, with Anee explaining what changed."
     },
     {
       "type": "cta",
       "title": "Let the harvest decide",
-      "text": "Start free, check your NPK program with NPK Plus on Libre + Anee, then set up a treated strip and a check strip as two lots and record each harvest.",
-      "label": "Start free",
+      "text": "Start now, check your NPK program with NPK Plus, then set up a treated strip and a check strip as two lots and record each harvest.",
+      "label": "Start now",
       "url": "/signup"
     },
     {

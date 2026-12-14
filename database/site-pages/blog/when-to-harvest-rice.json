@@ -173,7 +173,7 @@
         "**[Realign by Anee](/features/realign-by-anee)** reads a lot's records, notes and weather and names its real growth stage and how many days it runs behind, so the harvest date follows the crop, not the calendar. It uses AI credits.",
         "**[Satellite Weather](/features/satellite-weather)** shows the rain radar and any typhoon near the lot, so you cut in a dry spell and not into a storm.",
         "**Heat Map Forecast** marks the best days and hours to work and dry for your lot, from the forecast and twenty years of weather there.",
-        "**Benta o Bilad Calculator** tells you in pesos whether to sell the palay wet or [dry it first](/blog/palay-drying). It is free on every plan."
+        "**Benta o Bilad Calculator** tells you in pesos whether to sell the palay wet or [dry it first](/blog/palay-drying). It is part of anee.io."
       ]
     },
     {
@@ -183,8 +183,8 @@
     {
       "type": "cta",
       "title": "See your harvest week coming",
-      "text": "Start free with the Benta o Bilad Calculator, then add Satellite Weather and Realign by Anee with Libre + Anee to cut in the right week.",
-      "label": "Start free",
+      "text": "Start now with the Benta o Bilad Calculator, then add Satellite Weather and Realign by Anee to cut in the right week.",
+      "label": "Start now",
       "url": "/signup"
     },
     {

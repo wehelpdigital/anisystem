@@ -125,7 +125,7 @@
         [
           "anee.io",
           "Planting weeks, fertilizer counts and photo diagnosis first, then tasks dated from each lot's day zero, workers, stock, photos and reports for 85 Philippine crops, offline too",
-          "The analyses need Libre plus Anee at PHP 100 a month, and workers, inventory and all reports need Solo Farmer at PHP 200 a month"
+          "A monthly plan. Plans start at PHP 195 a month, down from PHP 500 for a limited time"
         ]
       ]
     },
@@ -204,7 +204,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever. Anee and these tools come with Libre plus Anee when you are ready."
+      "text": "Anee and these tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -218,8 +218,8 @@
     {
       "type": "cta",
       "title": "Keep this season's records in one place",
-      "text": "Start free, plan the season with NPK Plus and the When to Plant Analysis, and let each task you tick become a record you can add up.",
-      "label": "Start free",
+      "text": "Start now, plan the season with NPK Plus and the When to Plant Analysis, and let each task you tick become a record you can add up.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -232,7 +232,7 @@
       "items": [
         {
           "q": "Which app keeps farm records and helps raise the yield in the Philippines?",
-          "a": "anee.io does both. The When to Plant Analysis picks the planting weeks from your town's weather history, NPK Plus counts the fertilizer for your target yield, and Anee reads a photo of a pest or a sick plant. The records then work offline and add up into reports. Libre is free forever, and these tools come with Libre plus Anee."
+          "a": "anee.io does both. The When to Plant Analysis picks the planting weeks from your town's weather history, NPK Plus counts the fertilizer for your target yield, and Anee reads a photo of a pest or a sick plant. The records then work offline and add up into reports. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What are the most important farm records?",

@@ -158,7 +158,7 @@
                     </ul>
                 @endif
                 @php($ctaUrl = trim((string) ($b['url'] ?? '')) ?: '/signup')
-                <a class="btn btn-accent" href="{{ preg_match('#^https?://#', $ctaUrl) ? $ctaUrl : url($ctaUrl) }}">{{ $b['label'] ?? ($tl ? 'Magsimula nang libre' : 'Start free') }}</a>
+                <a class="btn btn-accent" href="{{ preg_match('#^https?://#', $ctaUrl) ? $ctaUrl : url($ctaUrl) }}">{{ $b['label'] ?? ($tl ? 'Magsimula na' : 'Start now') }}</a>
             </div>
             @break
         @case('links')

@@ -592,6 +592,11 @@ Route::get('/ads/go/{id}', [App\Http\Controllers\AdsController::class, 'go'])->w
 |--------------------------------------------------------------------------
 */
 
+// Choosing a plan (2026-12-15): no free plan, so every door of the app leads here without one, and an upgrade
+// starts here too (?to=punla). A guest is sent on to the signup, which is the same choice with the account in it.
+Route::get('/plans', [App\Http\Controllers\PlanController::class, 'choose'])->middleware('no-cache')->name('plans.choose');
+Route::get('/plans/ended', [App\Http\Controllers\PlanController::class, 'ended'])->middleware('no-cache')->name('plans.ended');
+
 // `no-cache` keeps the browser/bfcache from re-serving these forms with a
 // stale CSRF token, which is what produces intermittent 419s on login.
 Route::middleware(['guest', 'no-cache'])->group(function () {
@@ -640,7 +645,10 @@ Route::post('/verify-mine', [App\Http\Controllers\Auth\RegisterController::class
 // A new browser's first page counts once the page has run in it (App\Support\VisitorJourney::confirm, 2026-11-29).
 Route::post('/pv', App\Http\Controllers\PageViewProofController::class)->middleware('throttle:30,1')->name('pv.ok');
 
-Route::middleware('auth')->group(function () {
+// 'subscription' here too since 2026-12-15 (no free plan): the notes, the gallery, the contacts and every other
+// page of the member's own keep shut without a plan; EnsureSubscriptionActive::OPEN keeps the account, checkout,
+// the plans and support open.
+Route::middleware(['auth', 'subscription'])->group(function () {
     // The season shell's module switch, told to the Interests report (App\Support\PageViews::seen, 2026-11-23).
     Route::post('/app/page-seen', App\Http\Controllers\PageSeenController::class)->middleware('throttle:120,1')->name('pageviews.seen');
     // What the page noticed: windows opened, locked doors tapped, its own errors (App\Support\UserActions, 2026-11-26).

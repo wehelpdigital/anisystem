@@ -104,8 +104,8 @@
     {
       "type": "callout",
       "tone": "info",
-      "title": "With Libre plus Anee and up",
-      "text": "The calculator comes with Libre plus Anee, Solo Farmer and Farm Owner, and it uses no credits. On the free Libre plan it is locked, while the nutrient totals on the Activities board and in the Protocol Builder still show on every plan. Anee's readings come with Libre plus Anee and up, and each one shows its price before you start."
+      "title": "Part of anee.io",
+      "text": "The calculator is part of anee.io, and it uses no credits. The [pricing page](/pricing) shows the plan that has it. Anee's readings of your plan use credits, and each one shows its price before you start."
     },
     {
       "type": "heading",
@@ -125,7 +125,7 @@
     {
       "type": "cta",
       "title": "Check your fertilizer plan before you buy",
-      "text": "Sign up, choose Libre plus Anee or a bigger plan, and run NPK Plus as many times as you like.",
+      "text": "Sign up and run NPK Plus as many times as you like. Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
       "label": "Get started",
       "url": "/signup"
     },
@@ -139,7 +139,7 @@
       "items": [
         {
           "q": "Which plan has NPK Plus?",
-          "a": "Libre plus Anee and every plan above it. The calculator has no AI in it and no limit, so the count itself uses no credits. Only Anee's readings of your plan use credits."
+          "a": "It is part of anee.io, and the [pricing page](/pricing) shows the plan that has it. The calculator has no AI in it and no limit, so the count itself uses no credits. Only Anee's readings of your plan use credits."
         },
         {
           "q": "Why does it show both P2O5 and P?",

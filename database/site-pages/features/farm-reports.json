@@ -43,7 +43,7 @@
     },
     {
       "type": "text",
-      "text": "The three agree to the peso because they share one engine. If the labor report says your wages came to a certain figure, the labor line of the expenses report says the same. Costs come from your [farm inventory and expenses](/features/farm-inventory-and-expenses) and from the wages in [farm workers and payroll](/features/farm-workers-and-payroll).\n\nEvery plan has the labor report, including the free Libre plan. The expenses and profit reports come with Solo Farmer and Farm Owner."
+      "text": "The three agree to the peso because they share one engine. If the labor report says your wages came to a certain figure, the labor line of the expenses report says the same. Costs come from your [farm inventory and expenses](/features/farm-inventory-and-expenses) and from the wages in [farm workers and payroll](/features/farm-workers-and-payroll).\n\nThe labor, expenses and profit reports sit together on the full report shelf."
     },
     {
       "type": "heading",
@@ -81,11 +81,11 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Compare Reports, season against season"
+      "text": "Season against season"
     },
     {
       "type": "text",
-      "text": "Pick two saved reports of the same kind, like the profit of this dry season and the last. Compare Reports lays one above the other. If you want, Anee reads the pair and points out the differences that matter. That read runs on credits, and the price shows before you confirm."
+      "text": "Keep a saved report of each season, like the profit of this dry season and the last. Open them one after the other, and attach both to a chat with Anee to hear the differences that matter. Her answers run on credits, and the price shows before you confirm."
     },
     {
       "type": "heading",
@@ -94,7 +94,7 @@
     },
     {
       "type": "text",
-      "text": "Every report you generate stays on the season's shelf. Rename it, add a description and tags, and open it again any time. You can also attach a saved report to a chat with Anee and ask about it directly.\n\nView as Protocol turns a finished lot's done tasks into a clean list on its day count. It is useful when you sit down to write next season's plan."
+      "text": "Every report you generate stays on the season's shelf. Rename it, add a description and tags, and open it again any time. You can also attach a saved report to a chat with Anee and ask about it directly.\n\nWhen you sit down to write next season's plan, the [Protocol Builder](/features/protocol-builder) keeps it on the day count."
     },
     {
       "type": "callout",
@@ -119,12 +119,12 @@
         "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather and the El Niño or La Niña outlook, so the next season misses the dry spell or the typhoon that hurt this one.",
         "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for your lot, so a lot that lagged in the yield report gets a better seed.",
         "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts the bags each lot needs for the yield you aim for, so the fertilizer line shrinks while the harvest does not.",
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the next season for each lot, every fertilizer, spray and task dated."
+        "**[Protocol Builder](/features/protocol-builder)** holds the next season for each lot, every fertilizer, spray and task by day count."
       ]
     },
     {
       "type": "text",
-      "text": "Libre is free forever, with the labor report. The analyses come with Libre + Anee at PHP 100 a month, and the full report shelf with Solo Farmer at PHP 200 a month."
+      "text": "The analyses and the full report shelf are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -144,8 +144,8 @@
     {
       "type": "cta",
       "title": "See your season in numbers",
-      "text": "Sign up free, plan the season with Anee's analyses on Libre + Anee, and keep the records your farm reports will read.",
-      "label": "Create a free account",
+      "text": "Sign up, plan the season with Anee's analyses, and keep the records your farm reports will read.",
+      "label": "Get started",
       "url": "/signup"
     },
     {
@@ -170,11 +170,11 @@
         },
         {
           "q": "Can I compare two seasons?",
-          "a": "Yes. Compare Reports places two saved reports of the same kind one above the other, and Anee can read the difference for you."
+          "a": "Yes. Keep a saved report of each season and open them one after the other. Anee can read the difference for you."
         },
         {
           "q": "Which plans include reports?",
-          "a": "The labor report is on every plan. Expenses, profit and the other reports come with Solo Farmer and Farm Owner, and Anee's reports also use credits."
+          "a": "The labor, expenses and profit reports sit on the full report shelf, and Anee's reports also use credits. The [pricing page](/pricing) shows the plan that has them."
         }
       ]
     },

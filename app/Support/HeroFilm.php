@@ -45,7 +45,7 @@ final class HeroFilm
         return (string) (self::data()['name'] ?? 'anee.io, Every Tool for Your Farm');
     }
 
-    /** What the film shows, said the way the site says it: the tools first, then the safety, then free to start. */
+    /** What the film shows, said the way the site says it: the tools first, then the safety, then the price line. */
     public static function description(): string
     {
         return 'Every tool in anee.io, the smart farm app for Filipino farmers, in one film. Plan the season with the When to '
@@ -53,7 +53,7 @@ final class HeroFilm
             . 'crop with Satellite Analysis, Satellite Weather and the pest, disease and weed finders. Run every task on the '
             . 'Cropping Schedule, sell right with the Benta o Bilad and Harvest Share calculators, and ask Anee, your smart '
             . 'farm technician, anything about your own lot. Grow a bigger harvest and keep it safe from pests, drought, '
-            . 'floods, typhoons and lodging. Free to start.';
+            . 'floods, typhoons and lodging. ' . Plans::line();
     }
 
     /** A file's public address, with its own version so a new cut is never served from an old cache. */
@@ -80,9 +80,27 @@ final class HeroFilm
         return [self::file('.jpg', false), self::file('-16x9.jpg', false)];
     }
 
+    /**
+     * How long the film runs on the site. `until` in its data cuts it short (2026-12-15: the cut's last 36 seconds still
+     * sell the free plan, so the page stops it after "So, is it worth it? Yes." until a new cut replaces it).
+     */
     public static function seconds(): int
     {
-        return (int) round((float) (self::data()['seconds'] ?? 0));
+        return (int) round(self::until());
+    }
+
+    /** Where the site's film ends, in seconds: the cut, or the whole film. */
+    public static function until(): float
+    {
+        $d = self::data();
+
+        return (float) ($d['until'] ?? $d['seconds'] ?? 0);
+    }
+
+    /** The spoken lines inside the part the site plays. */
+    private static function lines(): array
+    {
+        return array_values(array_filter(self::data()['lines'] ?? [], fn ($l) => (float) ($l['t'] ?? 0) < self::until()));
     }
 
     /** 880 -> PT14M40S */
@@ -117,7 +135,7 @@ final class HeroFilm
         foreach ($chapters as $i => $c) {
             $out[$i] = ['t' => (float) $c['t'], 'end' => (float) ($chapters[$i + 1]['t'] ?? self::seconds()), 'name' => (string) $c['name'], 'lines' => []];
         }
-        foreach ($d['lines'] ?? [] as $l) {
+        foreach (self::lines() as $l) {
             $i = (int) ($l['c'] ?? 0);
             if (isset($out[$i])) {
                 $out[$i]['lines'][] = (string) $l['text'];
@@ -129,7 +147,7 @@ final class HeroFilm
 
     public static function transcript(): string
     {
-        return implode(' ', array_map(fn ($l) => (string) $l['text'], self::data()['lines'] ?? []));
+        return implode(' ', array_map(fn ($l) => (string) $l['text'], self::lines()));
     }
 
     /** The homepage at a moment of the film: the page starts the film there (?t=). */

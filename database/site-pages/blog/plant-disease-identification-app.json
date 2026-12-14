@@ -183,33 +183,11 @@
     },
     {
       "type": "text",
-      "text": "Yes, and a free plant disease app is a good first stop. Plantix says on its own site that its photo diagnosis is free. Use a free app for a fast first guess, then check it against a second source.\n\nFor that second look, the [Disease Finder](/features/pest-and-disease-finders) inside anee.io asks your crop and what you see, from spots and wilting to rot and mottled leaves. Then it names the diseases that fit, what to do first and the active ingredients with their FRAC groups, or why no spray helps. The Pest Finder does the same for pests, and the Weed Control Helper covers weeds. You open them from the tools in anee.io, and [pricing](/pricing) shows which plans include them."
+      "text": "Yes, and a free plant disease app is a good first stop. Plantix says on its own site that its photo diagnosis is free. Use a free app for a fast first guess, then check it against a second source.\n\nFor that second look, the [Disease Finder](/features/pest-and-disease-finders) inside anee.io asks your crop and what you see, from spots and wilting to rot and mottled leaves. Then it names the diseases that fit, what to do first and the active ingredients with their FRAC groups, or why no spray helps. The Pest Finder does the same for pests, and the Weed Control Helper covers weeds. You open them from the tools in anee.io, and they come with every plan, as the [pricing](/pricing) page shows."
     },
     {
-      "type": "table",
-      "caption": "What the anee.io tools for a sick plant cost",
-      "rows": [
-        [
-          "Option",
-          "Cost",
-          "What you get"
-        ],
-        [
-          "Libre plan",
-          "Free, with a few ads",
-          "One active season, notes, photos and growth stages"
-        ],
-        [
-          "Libre plus Anee",
-          "PHP 100 a month or PHP 1,000 a year",
-          "Chat with Anee and show her a photo, using credits, plus the field helpers"
-        ],
-        [
-          "Solo Farmer or Farm Owner",
-          "From PHP 200 a month",
-          "Anee with 30 or 100 credits each renewal, the field helpers, no ads"
-        ]
-      ]
+      "type": "text",
+      "text": "Chat with Anee, where you show her a photo of the sick plant, is part of anee.io too, and her answers use credits. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -229,9 +207,9 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Anee needs internet and uses credits, on Libre plus Anee and the paid plans.",
+        "Anee needs internet and uses credits.",
         "She cannot run a lab test, so for a suspected virus she tells you how to confirm it.",
-        "The free Libre plan has no chat, shows a few ads and holds one active season."
+        ""
       ]
     },
     {
@@ -291,7 +269,7 @@
         },
         {
           "q": "Is there a free app to identify plant disease?",
-          "a": "Yes. Some photo apps say their diagnosis is free, and a free plant disease identification app is a fair first check. Treat its answer as a lead, because an app for identifying plant disease knows only the crops it learned. In anee.io, Anee reads your photo with your lot's crop, stage and weather on Libre plus Anee, from PHP 100 a month, and her answers use credits. Any plant app to identify disease needs sharp daylight photos of the leaf, the plant and the patch."
+          "a": "Yes. Some photo apps say their diagnosis is free, and a free plant disease identification app is a fair first check. Treat its answer as a lead, because an app for identifying plant disease knows only the crops it learned. In anee.io, Anee reads your photo with your lot's crop, stage and weather, and her answers use credits. Any plant app to identify disease needs sharp daylight photos of the leaf, the plant and the patch."
         },
         {
           "q": "What is the best free plant disease identification app?",

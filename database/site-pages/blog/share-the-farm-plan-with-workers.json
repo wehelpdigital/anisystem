@@ -16,7 +16,7 @@
     "morning plan email",
     "worker login"
   ],
-  "excerpt": "The simplest way to share the farm plan with workers is to send each day's tasks to their phones the evening before. Use a form they can open without an account. With anee.io, a farm app built for Filipino farmers, the Crop Protocol Analysis writes the season for your lot, and you share a public link to the plan, a day or a task. Your team also gets the day's plan by email at 6 AM.",
+  "excerpt": "The simplest way to share the farm plan with workers is to send each day's tasks to their phones the evening before. Use a form they can open without an account. With anee.io, a farm app built for Filipino farmers, the Protocol Builder holds the season for your crop, and you share a public link to the plan, a day or a task. Your team also gets the day's plan by email at 6 AM.",
   "heroImage": {
     "src": "/images/site/guides/blog-share-the-farm-plan-with-workers.webp",
     "alt": "A crew of farm workers tends a rice field below Mayon Volcano in Albay, the team you reach when you share the farm plan with workers",
@@ -95,13 +95,13 @@
           "Their own login",
           "Data and a login",
           "A foreman, partner or family member",
-          "Team logins with none, view or edit per module (Farm Owner)"
+          "Team logins with none, view or edit per module"
         ],
         [
           "Team chat for the season",
           "Data",
           "Daily talk, photos and voice notes",
-          "Collab Room (Farm Owner), or the chat app you already use"
+          "The chat app you already use"
         ]
       ]
     },
@@ -119,7 +119,7 @@
       "items": [
         {
           "title": "Build the season on the board",
-          "text": "Let the [Crop Protocol Analysis](/features/crop-protocol-analysis) write the season for your crop and lot, every fertilizer, spray and task, so the crew follows a plan built for a bigger harvest. Or add each task to the [cropping calendar](/features/cropping-calendar) yourself. Either way, every task is dated from each lot's own day zero."
+          "text": "Let the [Protocol Builder](/features/protocol-builder) hold the season for your crop, every fertilizer, spray and task, so the crew follows a plan built for a bigger harvest. Or add each task to the [cropping calendar](/features/cropping-calendar) yourself. Either way, every task is dated from each lot's own day zero."
         },
         {
           "title": "Put workers on the tasks",
@@ -171,13 +171,13 @@
     },
     {
       "type": "text",
-      "text": "A public link opens for anyone who has it. So share only what the crew needs: one day or one task instead of the whole season. For people who need more, use [team logins](/features/team-logins) instead. You choose none, view or edit for each module, and a diary records every change and who made it. Worker logins and the Collab Room come with the Farm Owner plan, shown on the [pricing page](/pricing)."
+      "text": "A public link opens for anyone who has it. So share only what the crew needs: one day or one task instead of the whole season. For people who need more, use [team logins](/features/team-logins) instead. You choose none, view or edit for each module, and a diary records every change and who made it. Worker logins are part of anee.io, shown on the [pricing page](/pricing)."
     },
     {
       "type": "cta",
       "title": "Get tomorrow's plan to your crew tonight",
-      "text": "Start free, let the Crop Protocol Analysis write the season with Libre + Anee, and share a day with your workers in a few taps.",
-      "label": "Start free",
+      "text": "Start now, let the Protocol Builder hold the season, and share a day with your workers in a few taps.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -198,7 +198,7 @@
         },
         {
           "q": "Can workers mark tasks done from their phones?",
-          "a": "Yes, if you give them a login on the Farm Owner plan. You decide, module by module, whether each person gets none, view or edit access."
+          "a": "Yes, if you give them a worker login. You decide, module by module, whether each person gets none, view or edit access."
         },
         {
           "q": "Does sharing work without signal?",

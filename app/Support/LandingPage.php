@@ -20,8 +20,10 @@ use App\Models\AsSiteSetting;
  *
  * Tokens in any text: {farmers} (the region's word for its farmers),
  * {crops} (how many crops the catalogue keeps for the country), {pay}
- * (how paid plans are paid), {signupWays} (email, and Google when it is on), {libreAnee} and {solo} (their monthly prices),
- * {tools} (how many tools How It Works lists for the country), {freeTools} (how many of them every plan has),
+ * (how the plans are paid), {signupWays} (email, and Google when it is on), {line} (Plans::line(), where the plans
+ * start; since 2026-12-15 the only price a public page says), {libreAnee} and {solo} (kept for words stored before
+ * then: both read as where the plans start), {tools} (how many tools How It Works lists for the country), {freeTools}
+ * (how many of them every plan has),
  * {cropResearch} and {pesoBasis} (the losses band's source note, by country),
  * so the page cannot drift from the app it sells.
  */
@@ -55,15 +57,15 @@ class LandingPage
     public const DEFAULTS = [
         // The browser tab and the link preview; a blank description is the hero's sub.
         'meta' => [
-            'title' => 'Start Precision Farming on Your Phone, Free',
-            'description' => 'Know the right spray, fertilizer and water for each day, planned around your own field\'s weather. Waste less, lose less and harvest more. Free to start.',
+            'title' => 'Start Precision Farming on Your Phone',
+            'description' => 'Know the right spray, fertilizer and water for each day, planned around your own field\'s weather. Waste less, lose less and harvest more.',
         ],
         'hero' => [
             'kicker' => 'Made for {farmers}',
             'headline' => '*Increase your yield*, even when the weather turns on you and fertilizer and fuel keep going up.',
             'sub' => 'Know the right spray, fertilizer and water for each day, planned around your own field\'s weather. Waste less, lose less, and harvest more.',
-            'cta' => 'Create my free account',
-            'note' => 'Takes 2 minutes. No credit card. Free forever on Libre.',
+            'cta' => 'Start your season',
+            'note' => 'Takes 2 minutes. {line}',
             // Where the hero's words sit beside the phone on a wide screen: left
             // or right (against the phone). On a phone they always read left.
             'align' => 'right',
@@ -185,7 +187,7 @@ class LandingPage
             'kicker' => 'Try it now',
             'headline' => 'Your season, *planned in ten seconds*',
             'sub' => 'Pick your crop and the day you plant. Here\'s a sample of the calendar anee.io builds for every lot, each task on its own day.',
-            'cta' => 'Get my full season plan free',
+            'cta' => 'Get my full season plan',
             'note' => 'A sample from common practice. Your own plan follows your variety, your field and your weather, and moves when they do.',
         ],
         // New this season (2026-10-07; the newest tools since 2026-10-28, the owner: "based on all these new changes,
@@ -200,7 +202,7 @@ class LandingPage
                 ['title' => 'Benta o Bilad Calculator', 'text' => 'Sell it wet, or dry it first? Put in your sacks and the prices and see which way leaves more money in your hand.', 'image' => 'bilad'],
                 ['title' => 'Hatian Calculator', 'text' => 'Your farm manager\'s share from the whole harvest, with your home food set aside, counted the same fair way every time.', 'image' => 'hatian'],
                 ['title' => 'When to Plant Analysis', 'text' => 'Twenty years of your town\'s weather and the El Niño or La Niña outlook, read into the weeks with the safest start and the best price at harvest.', 'image' => 'when'],
-                ['title' => 'Crop Protocol Analysis', 'text' => 'Anee writes the season for your variety and your lots, stage by stage: the fertilizer, the sprays and the water each lot needs.', 'image' => 'cropProtocol'],
+                ['title' => 'Protocol Builder', 'text' => 'Write the season for your variety once, by days after planting: the fertilizer, the sprays and the water, ready for every lot and every season.', 'image' => 'protocol'],
                 ['title' => 'Satellite Analysis', 'text' => 'Draw your field and see its health from space, the weak corner to walk first, and radar that sees through typhoon clouds.', 'image' => 'satellite'],
             ],
         ],
@@ -210,7 +212,7 @@ class LandingPage
         // the app does not have, or miss a new one (2026-10-13).
         'more' => [
             'headline' => '{tools} tools for your whole season, *in one app*',
-            'sub' => 'The planting week, the variety, the fertilizer and the pest that just showed up, all in one app. {freeTools} of them are free forever on Libre. Tap any tool to see how it helps.',
+            'sub' => 'The planting week, the variety, the fertilizer and the pest that just showed up, all in one app. {freeTools} of them come with every plan. Tap any tool to see how it helps.',
             // An uploaded phone screenshot in place of the season's modules (blank: those).
             'image' => '',
         ],
@@ -240,27 +242,27 @@ class LandingPage
         'faq' => [
             'headline' => 'You might be wondering',
             'items' => [
-                ['q' => 'Is it really free?', 'a' => 'Yes. Libre is free forever, with {freeTools} of the {tools} tools: one active season on one lot, the season board, growth stages, notes and photos, weather for today and tomorrow, Benta o Bilad and the Hatian Calculator among them. A few ads keep it free.'],
-                ['q' => 'Who is Anee?', 'a' => 'Anee is the smart farm technician inside anee.io. Send her a photo or ask in Tagalog, Bisaya, Ilocano, Taglish or English, and she answers in seconds, knowing your lot, its stage, your weather and what you already applied. She comes with Libre + Anee, from {libreAnee} a month, and with every paid plan.'],
+                ['q' => 'How much does it cost?', 'a' => '{line} You pay by the month, and every plan has {freeTools} of the {tools} tools: the season board, growth stages, notes and photos, the full weather, workers, inventory and the finders among them. Anyone can also ask Anee one free question a week.'],
+                ['q' => 'Who is Anee?', 'a' => 'Anee is the smart farm technician inside anee.io. Send her a photo or ask in Tagalog, Bisaya, Ilocano, Taglish or English, and she answers in seconds, knowing your lot, its stage, your weather and what you already applied. Chat with Anee is part of anee.io.'],
                 ['q' => 'How is Anee different from ChatGPT or Gemini?', 'a' => 'Anee runs on a top language model too. The difference is what she reads before she answers: your lots and their soil, your crop\'s day count, the forecast for your farm and the El Niño or La Niña outlook, twenty years of your town\'s weather, and the varieties and products registered here. A general chat app answers about farming in general. Anee answers about your field.'],
                 ['q' => 'Why not just ask in a Facebook group?', 'a' => 'People there mean well, but they cannot see your field. Under one real post, twenty comments gave seven different causes for the same palay, and four said to spray right away. Anee reads your lot first, asks for the one sign that tells the causes apart, and gives one answer with what to do.'],
                 ['q' => 'What is Anee Auto?', 'a' => 'The easiest way to use anee.io. Answer a few questions about your farm once, and Anee plans the whole season, tells you each morning what to do, and moves the work herself when the rain comes or a worker cannot. You just follow.'],
                 ['q' => 'Is it hard to use?', 'a' => 'No. If you can send a photo in a chat, you can use anee.io. Add your lot and your crop, and your season plan is there, day by day. The main screens each have a short video that shows how they work.'],
                 ['q' => 'Do I need sensors, drones or special equipment?', 'a' => 'No. Precision agriculture in anee.io runs on what you already have: your phone, your crop\'s growth calendar, the forecast for your field, and your own records.'],
                 ['q' => 'Will it really increase my harvest?', 'a' => 'Yes. Anee raises your harvest by getting the big decisions right for your own lot. Before she answers she weighs your lot and its soil, your variety and its stage, the forecast, the El Niño or La Niña outlook and twenty years of your town\'s weather. Knowing exactly when to apply, what to use, which variety to plant and the best date to plant raises your yield from the very first season and cuts the losses from lodging, pests and bad timing. How much more you harvest depends on how much your field loses now and on the season\'s weather.'],
-                ['q' => 'Do I need a credit card?', 'a' => 'No. You sign up with {signupWays}. Paid plans are paid through {pay}, only if and when you choose one.'],
-                ['q' => 'Can I cancel any time?', 'a' => 'Nothing renews by itself. You pay for a month or a year at a time, and if you stop, your season and your records stay safe and readable.'],
-                ['q' => 'Does it work on my phone, even in the field?', 'a' => 'Yes. anee.io runs in the browser of any phone, tablet or computer, and it is built for the phone first. Solo Farmer and Farm Owner also keep working when the signal drops.'],
+                ['q' => 'Do I need a credit card?', 'a' => 'No. You sign up with {signupWays}, then pay for your plan through {pay}.'],
+                ['q' => 'Can I cancel any time?', 'a' => 'Nothing renews by itself. You pay for one month at a time, and if you stop, your season and your records stay safe and readable.'],
+                ['q' => 'Does it work on my phone, even in the field?', 'a' => 'Yes. anee.io runs in the browser of any phone, tablet or computer, and it is built for the phone first. Every plan also keeps working when the signal drops.'],
                 ['q' => 'Which crops does it know?', 'a' => '{crops} crops grown in the Philippines, each with its own growth stages and day count: rice transplanted or direct seeded, corn, vegetables, fruit trees and more.'],
-                ['q' => 'Can my workers use it too?', 'a' => 'Yes. On Solo Farmer you keep their days and their pay. On Farm Owner they log in themselves, and you choose what each one may see or do.'],
+                ['q' => 'Can my workers use it too?', 'a' => 'Yes. Every plan keeps their days and their pay, and with worker logins they log in themselves, and you choose what each one may see or do.'],
                 ['q' => 'Is my farm data private?', 'a' => 'Yes. Your seasons, notes and money are yours alone unless you choose to share them with your team.'],
             ],
         ],
         'closer' => [
             'headline' => 'Ready for a bigger harvest? *Let\'s plan your season.*',
             'sub' => 'Set up your first lot in two minutes. When to Plant and NPK Plus plan the season, and anee.io keeps the days, the weather and the money, so you can keep your eyes on the harvest.',
-            'cta' => 'Create my free account',
-            'risk' => 'Free forever on Libre · No credit card · Upgrade only when you want',
+            'cta' => 'Start your season',
+            'risk' => 'Pay by the month · Nothing renews by itself · Move up only when you want',
             // An uploaded background in place of the farmer in the palay (blank: that one).
             'image' => '',
         ],
@@ -344,11 +346,12 @@ class LandingPage
             '{pay}' => Region::payMethod(),
             // Google only where its sign-in is switched on.
             '{signupWays}' => filled(config('services.google.client_id')) ? 'your email or your Google account' : 'just your email',
-            '{libreAnee}' => Region::priceTag(Region::tierPrice('libreAnee', 'month')),
+            '{line}' => Plans::line(false),
+            '{libreAnee}' => Plans::money(Plans::startsAt()),
             // The losses band's source note, said for the page's own country.
             '{cropResearch}' => Region::ph() ? 'Philippine rice' : 'crop',
             '{pesoBasis}' => Region::ph() ? '; peso ranges assume a typical palay hectare grossing ₱60,000 to ₱100,000' : '',
-            '{solo}' => Region::priceTag(Region::tierPrice('solo', 'month')),
+            '{solo}' => Plans::money(Plans::startsAt()),
             '{tools}' => (string) $tools->count(),
             '{freeTools}' => (string) $tools->filter(fn ($it) => ($it['plan']['tier'] ?? null) === $free)->count(),
         ];

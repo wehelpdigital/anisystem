@@ -344,7 +344,8 @@ class AppController extends Controller
             'savedIds' => $wallSaved,
             'friendIds' => $friendIds,
             'openTickets' => $openTickets,
-            'canUseAi' => (bool) (\App\Support\Tier::farmLimit('ai') ?? true),
+            // The chat with Anee is the Ani plan's since 2026-12-15.
+            'canUseAi' => \App\Support\Tier::farmCan('chat'),
             // Her name and her face, for the section that introduces her. The
             // name is an admin's to change, so nothing hard-codes "Anee".
             'aiSettings' => \App\Models\AiSetting::current(),

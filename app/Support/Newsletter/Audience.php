@@ -86,7 +86,8 @@ final class Audience
                 ->where('deleteStatus', 1)->where('status', 'active')->where('expiresAt', '>', $now)
                 ->where(fn ($q) => $q->whereNull('startsAt')->orWhere('startsAt', '<=', $now))
                 ->orderByDesc('id')->get(['userId', 'planKey', 'planName']) as $s) {
-                $tier[$s->userId] ??= User::tierForPlan($s->planKey, $s->planName);
+                // The free week that ended the free plan (2026-12-15) is not a paid plan: the free list keeps them.
+                $tier[$s->userId] ??= str_starts_with((string) $s->planKey, 'grace-') ? 'none' : User::tierForPlan($s->planKey, $s->planName);
             }
         }
         [$paid, $credits] = self::buyers($ids);
@@ -96,7 +97,7 @@ final class Audience
             if (self::skip($email)) {
                 continue;
             }
-            $t = (! empty($u->adminUserId) || ! empty($u->panelAdmin)) ? 'admin' : ($tier[$u->id] ?? 'libre');
+            $t = (! empty($u->adminUserId) || ! empty($u->panelAdmin)) ? 'admin' : ($tier[$u->id] ?? 'none');
             $cells = [Seg::ALL, Seg::tierCell($t)];
             if (isset($paid[$u->id])) {
                 $cells[] = Seg::PAID;

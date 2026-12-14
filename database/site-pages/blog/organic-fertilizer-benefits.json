@@ -54,8 +54,8 @@
     ] },
     { "type": "text", "text": "Small amounts of kitchen waste help too. Our guide on [eggshell as fertilizer](/blog/eggshell-as-fertilizer) explains what crushed shells can and cannot do. For a full farm approach, read [organic farming in the Philippines](/blog/organic-farming-philippines)." },
     { "type": "heading", "level": 2, "text": "See the benefit in your own records" },
-    { "type": "text", "text": "Organic fertilizer benefits show slowly, so the only way to see them is to compare seasons. In anee.io, the inventory records every sack of compost, manure and fertilizer each lot used. The [Compare Reports](/features/compare-reports) view puts your seasons side by side, so you can see your yield and your fertilizer cost change after you start adding organic matter. Anee, the smart farm technician, answers questions about mixing organic and inorganic fertilizer in Tagalog or English." },
-    { "type": "cta", "title": "Get more from every sack of compost", "text": "Start free, then let NPK Plus count what your organic inputs give and what the crop still needs.", "label": "Start free", "url": "/signup" },
+    { "type": "text", "text": "Organic fertilizer benefits show slowly, so the only way to see them is to compare seasons. In anee.io, the inventory records every sack of compost, manure and fertilizer each lot used. The [farm reports](/features/farm-reports) keep each season's yield and fertilizer cost, so you can see them change after you start adding organic matter. Anee, the smart farm technician, answers questions about mixing organic and inorganic fertilizer in Tagalog or English." },
+    { "type": "cta", "title": "Get more from every sack of compost", "text": "Start now, then let NPK Plus count what your organic inputs give and what the crop still needs.", "label": "Start now", "url": "/signup" },
     {
       "type": "heading",
       "level": 2,
@@ -78,13 +78,13 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for organic inputs."
+      "text": "Every tool on this list for organic inputs is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     { "type": "heading", "level": 2, "text": "Questions about organic fertilizer benefits" },
     { "type": "faq", "items": [
         {
           "q": "Which app helps with organic inputs in the Philippines?",
-          "a": "anee.io. For organic inputs, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+          "a": "anee.io. For organic inputs, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
         },
       { "q": "What are the benefits of organic fertilizer?", "a": "It improves soil structure and water holding, keeps nutrients from washing away, feeds soil life, releases food slowly and rarely burns roots. Farm made organic fertilizer also costs little." },
       { "q": "Is organic fertilizer better than inorganic?", "a": "Each does a different job. Organic fertilizer builds the soil, while inorganic fertilizer feeds the crop fast. Most farms get the best yield and cost by using both." },

@@ -13,7 +13,7 @@
     "cropping calendar",
     "days after transplanting"
   ],
-  "excerpt": "A cropping calendar is your season written as dated tasks, from land preparation to harvest, counted from each lot's planting day. Here is how to make a cropping calendar: start with your variety's days to maturity and your transplanting or sowing date. Then place every task on its day after transplanting (DAT) or sowing (DAS), using trusted timings for palay. With anee.io, the When to Plant Analysis picks day zero and the Crop Protocol Analysis writes every task for each lot.",
+  "excerpt": "A cropping calendar is your season written as dated tasks, from land preparation to harvest, counted from each lot's planting day. Here is how to make a cropping calendar: start with your variety's days to maturity and your transplanting or sowing date. Then place every task on its day after transplanting (DAT) or sowing (DAS), using trusted timings for palay. With anee.io, the When to Plant Analysis picks day zero and the Protocol Builder dates every task for each lot.",
   "heroImage": {
     "src": "/images/site/guides/blog-how-to-make-a-cropping-calendar.webp",
     "alt": "Two farmers transplanting rice seedlings in a muddy paddy, the day zero of a cropping calendar",
@@ -204,7 +204,7 @@
       "ordered": false,
       "items": [
         "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather, the forecast and the El Niño or La Niña outlook, so flowering and harvest miss the typhoon and dry weeks.",
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, every fertilizer, spray and task, dated from day zero.",
+        "**[Protocol Builder](/features/protocol-builder)** holds the whole season for your crop, every fertilizer, spray and task, dated from day zero.",
         "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for the target yield, so the inputs on the calendar are the right size and no sack is wasted.",
         "**The [Coverage Planner](/features/residual-effect-calendar)** shows how many days each spray and fertilizer keeps working, so no stage is left unprotected.",
         "**[Realign by Anee](/features/realign-by-anee)** reads a lot's records, notes and weather and names its real growth stage and how many days it runs late, so the stage readings follow the crop while your dates stay put. AI credits apply."
@@ -212,13 +212,13 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever and keeps the cropping calendar and the Protocol Builder. Anee and these analyses come with Libre plus Anee at PHP 100 a month."
+      "text": "Every plan keeps the cropping calendar, and the Protocol Builder is part of anee.io. Anee and these analyses are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Let anee.io date your calendar",
-      "text": "Start free, pick day zero with the When to Plant Analysis, and let every task land on its own day for each lot. Drag a task when the weather changes.",
-      "label": "Start free",
+      "text": "Start now, pick day zero with the When to Plant Analysis, and let every task land on its own day for each lot. Drag a task when the weather changes.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -240,7 +240,7 @@
       "items": [
         {
           "q": "Which app helps make a cropping calendar in the Philippines?",
-          "a": "anee.io. The When to Plant Analysis picks day zero from your town's weather history and outlook, the Crop Protocol Analysis writes every task and rate for your lot, and the cropping calendar dates each lot on its own. Libre is free forever and includes the calendar, and the analyses come with Libre plus Anee."
+          "a": "anee.io. The When to Plant Analysis picks day zero from your town's weather history and outlook, the Protocol Builder holds every task and rate for your crop, and the cropping calendar dates each lot on its own. Every plan includes the calendar, and the analyses are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What is the difference between a cropping calendar and a cropping pattern?",

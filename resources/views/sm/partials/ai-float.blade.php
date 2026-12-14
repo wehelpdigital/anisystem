@@ -30,14 +30,15 @@
     // Anee herself is a plan's feature (Libre + Anee and up): on a farm
     // without her the button stays, wears a lock, and opens the upgrade
     // sheet instead of a chat that would refuse the first question.
-    $aiFloatLocked = ! \App\Support\Tier::farmCan('ai');
+    // The chat is the Ani plan's since 2026-12-15 ('chat').
+    $aiFloatLocked = ! \App\Support\Tier::farmCan('chat');
     // The menu's "save onto a task" picker — rendered with the page, since
     // the float already knows its schedule and tasks change rarely enough.
 @endphp
 @if ($aiFloatSettings && $aiFloatSettings->isUsable() && \App\Support\WorkerContext::canUseModule('ai'))
 <div id="aiFloat" class="ai-float{{ request('module') === 'ai' ? ' ai-float-off' : '' }}">
     <button type="button" id="aiFloatFab" class="ai-float-fab{{ $aiFloatLocked ? ' is-locked' : '' }}" aria-label="Ask {{ $aiFloatSettings->assistantName }}" title="Ask {{ $aiFloatSettings->assistantName }}"
-        @if ($aiFloatLocked) data-tier-lock="{{ \App\Support\Tier::farmUnlocksAt('ai') }}" data-lock-say="{{ $aiFloatSettings->assistantName }} comes with {{ \App\Support\Tier::withPlan(\App\Support\Tier::farmUnlocksAt('ai')) }}. You get the chat, the analyses, Realign and the credit shop, on top of your plan." @endif>
+        @if ($aiFloatLocked) data-tier-lock="{{ \App\Support\Tier::farmUnlocksAt('chat') }}" data-lock-say="Chat with {{ $aiFloatSettings->assistantName }} comes with {{ \App\Support\Tier::withPlan(\App\Support\Tier::farmUnlocksAt('chat')) }}. Ask your smart farm technician anything and show her a photo of the problem." @endif>
         <img data-ai-face src="{{ $aiFloatAvatar }}" alt="">
         @if ($aiFloatLocked)<span class="ai-float-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>@endif
     </button>

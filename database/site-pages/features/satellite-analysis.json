@@ -108,7 +108,7 @@
       "type": "callout",
       "tone": "info",
       "title": "Plans and credits",
-      "text": "Satellite Analysis comes with Libre plus Anee, Solo Farmer and Farm Owner. Each run uses credits, and the page shows the price and your balance first. The charge comes only when the report is ready. If neither satellite has passed over your field lately, the run stops and you pay nothing."
+      "text": "Satellite Analysis is part of anee.io. Each run uses credits, and the page shows the price and your balance first. The charge comes only when the report is ready. If neither satellite has passed over your field lately, the run stops and you pay nothing."
     },
     {
       "type": "heading",
@@ -128,8 +128,8 @@
     {
       "type": "cta",
       "title": "See your field from space",
-      "text": "Sign up free, add Anee, and draw your first field for a satellite reading.",
-      "label": "Create a free account",
+      "text": "Sign up and draw your first field for a satellite reading.",
+      "label": "Get started",
       "url": "/signup"
     },
     {

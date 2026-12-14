@@ -415,7 +415,7 @@
                     and tells you and your workers exactly what to do today.
                 </p>
                 <div class="aap-ctas animate-fade-up" style="animation-delay:.2s">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free, then add Anee Auto {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now, then add Anee Auto {!! $arrow !!}</a>
                     <a href="#aap-inside" class="hp-alt is-glass">See how she plans</a>
                 </div>
                 <ul class="aap-skip animate-fade-up" style="animation-delay:.26s" aria-label="What you no longer have to do">
@@ -645,14 +645,14 @@
             <div class="hp-head reveal">
                 <img class="aap-end-face" src="{{ $emo('wink') }}" alt="" width="128" height="128">
                 <h2 class="hp-h2" id="aapEndH" style="margin-top:1.4rem">Let This Be the Season <em>You Just Follow Anee.</em></h2>
-                <p class="hp-p">Start free on Libre, then turn on Anee Auto for your lots when you are ready. It is priced per lot for the whole season, and the app shows the price before you start.</p>
+                <p class="hp-p">Start your season on anee.io, then turn on Anee Auto for your lots when you are ready. It is priced per lot for the whole season, and the app shows the price before you start.</p>
             </div>
             <div class="hp-cta">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Create your free account {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="{{ route('how') }}" class="hp-alt">See all of How It Works</a>
                 </div>
-                <p class="hp-cta-note">Free forever on Libre. No card needed. <a href="{{ route('how.vs') }}">See Anee vs Now</a></p>
+                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }} <a href="{{ route('how.vs') }}">See Anee vs Now</a></p>
             </div>
         </div>
     </section>

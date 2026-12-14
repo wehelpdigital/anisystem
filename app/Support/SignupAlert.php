@@ -139,7 +139,7 @@ final class SignupAlert
             'occupation' => e(User::OCCUPATIONS[$user->occupation] ?? '') ?: 'Not given',
             'signupWay' => $google ? 'Google' : 'the email form',
             'confirmState' => $google ? 'Yes, Google vouched for it' : 'Not yet, the link is in their inbox',
-            'planPicked' => $plan !== '' ? e((string) (config('tiers.' . $plan . '.name') ?: $plan)) : 'None, they start on free Libre',
+            'planPicked' => $plan !== '' ? e((string) (config('tiers.' . $plan . '.name') ?: $plan)) : 'None yet, they choose one before paying',
             'guidePage' => $guide !== '' ? $page($guide) : 'No guide, they came for the app',
             'cameFrom' => e($from),
             'firstPage' => $page($road['landing'] ?? null),

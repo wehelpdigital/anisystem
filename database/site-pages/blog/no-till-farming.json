@@ -164,13 +164,13 @@
     },
     {
       "type": "text",
-      "text": "A fair test also needs two plots and good records. Set up the no till plot and the plowed plot as separate [farm lots](/features/farm-lots). The [cropping calendar](/features/cropping-calendar) then dates the burndown, the planting and every weeding from each lot's own day of planting. At harvest, the full reports on Solo Farmer and Farm Owner show what each lot cost and yielded.\n\nLibre is free forever. Anee and these tools come with Libre plus Anee at PHP 100 a month."
+      "text": "A fair test also needs two plots and good records. Set up the no till plot and the plowed plot as separate [farm lots](/features/farm-lots). The [cropping calendar](/features/cropping-calendar) then dates the burndown, the planting and every weeding from each lot's own day of planting. At harvest, the full reports show what each lot cost and yielded.\n\nAnee and these tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Test no till on one lot this season",
-      "text": "Start free, name your weeds with the Weed Control Helper or a photo to Anee, then plan the burndown, planting and weeding on one calendar.",
-      "label": "Start free",
+      "text": "Start now, name your weeds with the Weed Control Helper or a photo to Anee, then plan the burndown, planting and weeding on one calendar.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -183,7 +183,7 @@
       "items": [
         {
           "q": "Which app helps control weeds in no till farming?",
-          "a": "anee.io. The Weed Control Helper names the weed and the active ingredients that control it at its stage, and Anee reads a photo of a weed you do not know. NPK Plus then counts the feed for each lot. Libre is free forever, and these tools come with Libre plus Anee."
+          "a": "anee.io. The Weed Control Helper names the weed and the active ingredients that control it at its stage, and Anee reads a photo of a weed you do not know. NPK Plus then counts the feed for each lot. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What is no till farming in simple words?",
@@ -203,7 +203,7 @@
         },
         {
           "q": "Can Anee tell me which weeds are in my field?",
-          "a": "Yes. Send Anee a clear photo of the weed and she reads it with your lot's crop and stage, then tells you what it likely is and how to control it. Her answers use credits on Libre plus Anee and the paid plans."
+          "a": "Yes. Send Anee a clear photo of the weed and she reads it with your lot's crop and stage, then tells you what it likely is and how to control it. Her answers use credits."
         }
       ]
     },

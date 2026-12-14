@@ -16,7 +16,7 @@
     "rice nitrogen",
     "leaf color chart rice"
   ],
-  "excerpt": "The LCC Checker in anee.io answers one question every rice farmer asks from the third week on: is it time for nitrogen? Tap your own leaf color chart readings for free, or photograph ten leaves and let Anee, your smart farm technician, read their color. The checker then tells you if urea is due and how many kilos your area needs.",
+  "excerpt": "The LCC Checker in anee.io answers one question every rice farmer asks from the third week on: is it time for nitrogen? Tap your own leaf color chart readings, or photograph ten leaves and let Anee, your smart farm technician, read their color. The checker then tells you if urea is due and how many kilos your area needs.",
   "heroImage": {
     "src": "/images/site/guides/features-lcc-checker.webp",
     "alt": "Young rice plants in a flooded paddy, the leaves an LCC checker reads for nitrogen",
@@ -37,7 +37,7 @@
         },
         {
           "title": "Read the leaves",
-          "text": "Have a chart? Tap the panel each of ten leaves matches, free. No chart? Photograph ten leaves on white paper and Anee reads them for a few credits."
+          "text": "Have a chart? Tap the panel each of ten leaves matches, with no credits. No chart? Photograph ten leaves on white paper and Anee reads them for a few credits."
         },
         {
           "title": "Get the answer",
@@ -114,8 +114,8 @@
     {
       "type": "cta",
       "title": "Check your rice leaves this week",
-      "text": "Sign up free. Reading your own chart is free on every plan. Anee's photo reading comes with Libre plus Anee and up, and uses a few credits.",
-      "label": "Start free",
+      "text": "Sign up. Reading your own chart uses no credits, and Anee's photo reading uses a few.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -127,8 +127,8 @@
       "type": "faq",
       "items": [
         {
-          "q": "Is the LCC checker free?",
-          "a": "Reading your own chart is free on every plan, Libre included. Anee reads your leaf photos on Libre plus Anee and up, for a few credits a check."
+          "q": "Do I need a chart for the LCC checker?",
+          "a": "No. Tap your own chart readings and they use no credits, or let Anee read your leaf photos for a few credits a check."
         },
         {
           "q": "Do I need a leaf color chart?",

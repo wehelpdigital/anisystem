@@ -37,7 +37,7 @@
         "The main rice apps are on Google Play, and their maker's Rice Apps page also offers APK files.",
         "anee.io is not in the Play Store. Open it in Chrome, log in, then choose Install from the menu.",
         "Before you install any farm app, check its permissions, storage, offline use, data use and language.",
-        "anee.io's Libre plan is free forever, with a few ads. Libre plus Anee at PHP 100 a month adds Anee and the yield tools, such as When to Plant and NPK Plus."
+        "anee.io's plans start at PHP 195 a month, down from PHP 500 for a limited time. Anee and the yield tools, such as When to Plant and NPK Plus, are part of it."
       ]
     },
     {
@@ -82,7 +82,7 @@
     },
     {
       "type": "text",
-      "text": "On Google Play, look for a free rice calendar app. A good one dates the season from your variety and planting method, and it keeps your expenses and harvest too. Our guide to the [best free farm app](/blog/free-farm-app-philippines) compares the free tools in more detail."
+      "text": "On Google Play, look for a free rice calendar app. A good one dates the season from your variety and planting method, and it keeps your expenses and harvest too. Our guide to [free farm apps](/blog/free-farm-app-philippines) looks at the free tools in more detail."
     },
     {
       "type": "heading",
@@ -102,7 +102,7 @@
         },
         {
           "title": "Sign up or log in",
-          "text": "Create a free account on the [sign up page](/signup), or log in. The app then opens on your own farm."
+          "text": "Create your account on the [sign up page](/signup), or log in. The app then opens on your own farm."
         },
         {
           "title": "Tap the menu",
@@ -124,7 +124,7 @@
     },
     {
       "type": "text",
-      "text": "Offline mode is on for every plan, the free one too. You tick tasks and write notes in the paddy, and the changes sync when the signal returns. Our guide to a [farm app without internet](/blog/farm-app-without-internet) explains how that works."
+      "text": "Offline mode is on for every plan. You tick tasks and write notes in the paddy, and the changes sync when the signal returns. Our guide to a [farm app without internet](/blog/farm-app-without-internet) explains how that works."
     },
     {
       "type": "callout",
@@ -135,8 +135,8 @@
     {
       "type": "cta",
       "title": "Put anee.io on your home screen",
-      "text": "Sign up free in Chrome, then tap Install. Plan your planting weeks and fertilizer with When to Plant and NPK Plus, and your season opens like any other app, even with no signal.",
-      "label": "Start free",
+      "text": "Sign up in Chrome, then tap Install. Plan your planting weeks and fertilizer with When to Plant and NPK Plus, and your season opens like any other app, even with no signal.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -165,7 +165,7 @@
         [
           "Storage",
           "Room on your phone for the app and its saved data",
-          "No store download, and photos count toward your plan's online storage, 1 GB on Libre"
+          "No store download, and photos count toward your online storage, 10 GB on every plan"
         ],
         [
           "Works offline",
@@ -189,8 +189,8 @@
         ],
         [
           "Price",
-          "Free, with ads, or paid, and how you pay",
-          "Libre is free with a few ads, and paid plans are paid from any bank or wallet app"
+          "What it costs, and how you pay",
+          "Plans start at PHP 195 a month, down from PHP 500 for a limited time, paid from any bank or wallet app"
         ]
       ]
     },
@@ -225,7 +225,7 @@
     },
     {
       "type": "text",
-      "text": "Start free on Libre, then add Anee and these tools with Libre plus Anee when you are ready. They need signal, while the board and notes keep working offline."
+      "text": "Anee and these tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time. They need signal, while the board and notes keep working offline."
     },
     {
       "type": "heading",
@@ -270,7 +270,7 @@
       "items": [
         {
           "q": "Which farm app for Android helps raise yield in the Philippines?",
-          "a": "anee.io, installed from Chrome. The When to Plant Analysis picks your planting weeks, NPK Plus counts the fertilizer each lot needs, Anee names pests and diseases from a photo, and Satellite Weather shows rain and typhoons near your lot. Libre is free forever, and these tools come with Libre plus Anee at PHP 100 a month."
+          "a": "anee.io, installed from Chrome. The When to Plant Analysis picks your planting weeks, NPK Plus counts the fertilizer each lot needs, Anee names pests and diseases from a photo, and Satellite Weather shows rain and typhoons near your lot. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Is anee.io on the Google Play Store?",
@@ -303,7 +303,7 @@
           "url": "/blog/farm-app-without-internet"
         },
         {
-          "label": "Best free farm app for Filipino farmers",
+          "label": "Choosing a farm app for Filipino farmers",
           "url": "/blog/free-farm-app-philippines"
         },
         {

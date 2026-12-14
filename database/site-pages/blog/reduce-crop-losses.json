@@ -170,13 +170,13 @@
     },
     {
       "type": "text",
-      "text": "Then the records show where the losses came from. Every task carries a date from its lot's own day zero, and after harvest, [observations](/features/harvest-records) record each lot's yield, moisture, price and the problems you saw. Anee can write a season report on what went wrong, and Compare Reports holds two seasons side by side, so next season you fix the biggest leak first."
+      "text": "Then the records show where the losses came from. Every task carries a date from its lot's own day zero, and after harvest, [observations](/features/harvest-records) record each lot's yield, moisture, price and the problems you saw. Anee can write a season report on what went wrong, so next season you fix the biggest leak first."
     },
     {
       "type": "cta",
       "title": "Find where your farm loses the most",
-      "text": "Start free, then add the Pest Finder, Disease Finder, Satellite Weather and Anee with Libre + Anee to catch pests and storms before they cost you the harvest.",
-      "label": "Start free",
+      "text": "Start now, then add the Pest Finder, Disease Finder, Satellite Weather and Anee to catch pests and storms before they cost you the harvest.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -186,7 +186,7 @@
     },
     {
       "type": "text",
-      "text": "The free Libre plan covers one active season with activities, notes, growth stages and observations, and it shows a few ads. Anee's season report and her readings run on credits. Anee herself comes with Libre plus Anee, from PHP 100 a month, and so do the finders, Satellite Weather and Satellite Analysis, with no pass to buy. See the [pricing page](/pricing).\n\nanee.io catches pests and storms early, puts the right task on the right day and keeps the numbers honest, so you keep more of what you grow. Our guide on how to [increase rice yield per hectare](/blog/increase-rice-yield-per-hectare) covers the other side of the ledger."
+      "text": "Every plan covers your seasons with activities, notes, growth stages and observations. Anee's season report and her readings run on credits. Anee, Satellite Weather and Satellite Analysis are part of anee.io, with no pass to buy, and the finders come with every plan. Plans start at PHP 195 a month, down from PHP 500 for a limited time. See the [pricing page](/pricing).\n\nanee.io catches pests and storms early, puts the right task on the right day and keeps the numbers honest, so you keep more of what you grow. Our guide on how to [increase rice yield per hectare](/blog/increase-rice-yield-per-hectare) covers the other side of the ledger."
     },
     {
       "type": "heading",

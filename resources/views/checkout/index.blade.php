@@ -187,12 +187,15 @@
             <b>{{ $showName }}</b>
             <small>
                 @if ($isPlan && $item)
-                    @if ($rankNew > $rankNow && $current !== 'libre')
-                        An upgrade from your {{ config('tiers.' . $current . '.name') }} plan. Starts once approved.
+                    @php $coGrace = $user->activeSubscription(); $coGrace = $coGrace && str_starts_with((string) $coGrace->planKey, 'grace-') ? $coGrace : null; @endphp
+                    @if ($coGrace && $rankNew === $rankNow)
+                        Starts when your free week ends on {{ $coGrace->expiresAt?->format('M j') }}.
+                    @elseif ($rankNew > $rankNow && $rankNow > 0)
+                        An upgrade from your {{ \App\Support\Plans::name($current) }} plan. Starts once approved.
                     @elseif ($rankNew === $rankNow)
-                        Adds {{ $item['period'] === 'year' ? 'a year' : '30 days' }} after your current plan ends.
+                        Adds 30 days after your current plan ends.
                     @elseif ($rankNew < $rankNow)
-                        Starts when your current {{ config('tiers.' . $current . '.name') }} plan ends.
+                        Starts when your current {{ \App\Support\Plans::name($current) }} plan ends.
                     @else
                         Starts once approved.
                     @endif
@@ -204,7 +207,9 @@
                 @endif
             </small>
         </div>
-        <span class="amt">{{ $money($showPrice) }}</span>
+        {{-- The plans' regular price (2026-12-15): the offer price shows beside the price it came down from. --}}
+        @php $showWas = $isPlan && $item ? (float) \App\Support\Plans::was($item['tier']) : 0; @endphp
+        <span class="amt">@if ($showWas > $showPrice)<s style="display:block;font-size:.75rem;font-weight:700;color:#9ca3af">{{ $money($showWas) }}</s>@endif{{ $money($showPrice) }}</span>
     </div>
 
     {{-- ============ 1. HOW WILL YOU PAY ============ --}}
@@ -424,7 +429,7 @@
     const START_URL = @json(route('checkout.start'));
     const LINKS = {
         farm: @json(route('app.dashboard')),
-        plans: @json(route('account.subscription')),
+        plans: @json(route('plans.choose')),
         credits: @json(route('ai.credits')),
         helpers: @json(route('fh.page', 'pests')),
         again: @json($item ? route('checkout', ['item' => $item['key']]) : route('account.subscription')),

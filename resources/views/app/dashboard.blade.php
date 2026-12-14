@@ -800,13 +800,10 @@
     $daysRemaining = $subscription?->daysRemaining();
     $isActive = $status === \App\Models\Subscription::STATUS_ACTIVE;
     $expiringSoon = $isActive && $daysRemaining !== null && $daysRemaining <= 7;
-    /* The free plan is a plan too: the tiles say "Libre" and "∞", not a
-       pair of blanks (the owner's call, 2026-09-16). */
-    $isLibre = ! $isSuperAdmin && ! $isActive && \App\Support\Tier::of($user) === 'libre';
     /* The weather and the temperature on the dashboard are for paid plans (2026-11-30, the owner: "to save cost,
        the temperature and weather are only applicable or shows for paid users"). Judged by the farm being worked, so
-       a worker on a paying farm sees them. On Libre the forecast is not even asked for: the greeting keeps the hour. */
-    $wxPaid = $isSuperAdmin || \App\Support\Tier::ofFarm() !== 'libre';
+       a worker on a paying farm sees them. Every plan is paid since 2026-12-15, so only a farm with no plan goes without. */
+    $wxPaid = $isSuperAdmin || \App\Support\Tier::ofFarm() !== 'none';
 
     $scheduleBadge = fn (?string $s) => match ($s) {
         'draft' => ['badge-gray', 'Draft'],
@@ -970,8 +967,9 @@
             <h2 class="dash-hero-h"><span id="dashGreetWord">{{ $__greet }}</span>, {{ \Illuminate\Support\Str::title($user->firstName ?: \App\Support\Region::t('friend')) }}</h2>
             <p class="dash-hero-p">Today is {{ now($__tz)->format('F jS, Y') }}. {{ $scheduleCount === 0 ? 'No active cropping schedules yet.' : 'You have ' . $scheduleCount . ' active cropping ' . \Illuminate\Support\Str::plural('schedule', $scheduleCount) . '.' }}</p>
             @if ($expiringSoon && ! \App\Support\WorkerContext::inWorkerContext())
-                <a href="{{ route('purchase.plans') }}" class="dash-hero-warn">
-                    Renew before your subscription expires
+                @php $__renewTier = \App\Support\Tier::of(); @endphp
+                <a href="{{ in_array($__renewTier, \App\Support\Plans::ladder(), true) ? route('checkout', ['item' => $__renewTier . ':month']) : route('plans.choose') }}" class="dash-hero-warn">
+                    {{ str_starts_with((string) optional(auth()->user()->activeSubscription())->planKey, 'grace-') ? 'Your free week is ending. Choose your plan' : 'Renew before your subscription expires' }}
                     <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                 </a>
             @endif
@@ -1007,7 +1005,7 @@
                      what they can reach is the farm's, and the button would
                      sell them a rung that changes nothing here. --}}
             @else
-                <a href="{{ route('purchase.plans') }}" class="btn btn-primary btn-sm">Upgrade your plan</a>
+                <a href="{{ route('plans.choose') }}" class="btn btn-primary btn-sm">Upgrade your plan</a>
             @endif
         </div>
     </div>
@@ -1494,11 +1492,11 @@
                             {{-- Local weather for this schedule's lot location(s).
                                  Filled by JS from the deduped /app/weather feed. --}}
                             @if (! $wxPaid)
-                                {{-- The weather is for paid plans (2026-11-30). The owner of a Libre farm is told where it is. --}}
+                                {{-- The weather is for paid plans (2026-11-30). The owner of a farm with no plan is told where it is. --}}
                                 @unless (\App\Support\WorkerContext::inWorkerContext())
-                                    <a href="{{ route('purchase.plans', ['plan' => 'libre-anee']) }}" class="dash-wx-up">
+                                    <a href="{{ route('plans.choose') }}" class="dash-wx-up">
                                         <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path stroke-linecap="round" d="M8 10.5V7a4 4 0 018 0v3.5"/></svg>
-                                        The weather and temperature for your lots come with {{ \App\Support\Tier::withPlan('libreAnee') }}
+                                        The weather and temperature for your lots come with every plan
                                     </a>
                                 @endunless
                             @elseif ($scheduleHasLocation[$schedule->id] ?? false)
@@ -1622,7 +1620,7 @@
                     <img class="dash-anee-face" src="{{ $aiSettings->faceUrl() }}" alt="" width="56" height="56">
                     <div class="min-w-0">
                         <h2 class="dash-anee-h" id="dashAneeH">{{ $aneeName }}</h2>
-                        <p class="dash-anee-p">Your smart farm technician. Ask about your crops or send a photo. Anee answers 24/7, so you never wait for a technician. Ask in {{ \App\Support\Region::ph() ? 'English or Tagalog' : 'plain English' }}.{{ $canUseAi ? '' : ' She comes with ' . \App\Support\Tier::withPlan(\App\Support\Tier::farmUnlocksAt('ai')) . '.' }}</p>
+                        <p class="dash-anee-p">Your smart farm technician. Ask about your crops or send a photo. Anee answers 24/7, so you never wait for a technician. Ask in {{ \App\Support\Region::ph() ? 'English or Tagalog' : 'plain English' }}.{{ $canUseAi ? '' : ' The chat comes with ' . \App\Support\Tier::withPlan(\App\Support\Tier::farmUnlocksAt('chat')) . '.' }}</p>
                     </div>
                 </div>
 
@@ -1655,9 +1653,9 @@
                 {{-- A worker is never sent to the shop: if this farm's plan
                      does not carry her, the button says so and stays put. --}}
                 @php $__aneeShop = ! $canUseAi && \App\Support\WorkerContext::inWorkerContext(); @endphp
-                <a href="{{ $canUseAi ? route('ai.home') : ($__aneeShop ? '#' : route('purchase.plans', ['plan' => 'libre-anee'])) }}"
+                <a href="{{ $canUseAi ? route('ai.home') : ($__aneeShop ? '#' : route('plans.choose', ['to' => \App\Support\Tier::farmUnlocksAt('chat')])) }}"
                    class="dash-anee-go sweep-fill sweep-green" style="--sw-t: 13s; --sw-d: -4s"
-                   @if ($__aneeShop) data-tier-lock="{{ \App\Support\Tier::farmUnlocksAt('ai') }}" data-lock-say="{{ $aneeName }} is not part of this farm's plan." @endif>
+                   @if ($__aneeShop) data-tier-lock="{{ \App\Support\Tier::farmUnlocksAt('chat') }}" data-lock-say="Chat with {{ $aneeName }} is not part of this farm's plan." @endif>
                     {{ $canUseAi ? 'Chat with ' . $aneeName : 'Unlock ' . $aneeName }}
                 </a>
 
@@ -2161,7 +2159,7 @@
        and a half seconds is longer than this call has ever taken and short
        enough that nobody is left looking at a gap. */
     setTimeout(showHero, 3500);
-    /* Libre: no forecast is asked for (2026-11-30), so there is nothing to wait for. */
+    /* No plan: no forecast is asked for (2026-11-30), so there is nothing to wait for. */
     if (!@json($wxPaid)) { showHero(); return; }
 
     const slots = Array.from(document.querySelectorAll('[data-weather-for]'));

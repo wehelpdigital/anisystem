@@ -16,7 +16,7 @@
     "free farm advice Philippines",
     "e Extension"
   ],
-  "excerpt": "You can ask an agriculturist online for free through public services: the PhilRice Text Center (0917 111 7423) for rice, and the Farmers' Contact Center of the Agricultural Training Institute or your municipal agriculture office for any crop. For an answer at any hour, Anee, the smart farm technician in anee.io, names a pest, disease or deficiency from a photo, in Tagalog or English, and the Pest and Disease Finders list the registered products. Both come with Libre plus Anee.",
+  "excerpt": "You can ask an agriculturist online for free through public services: the PhilRice Text Center (0917 111 7423) for rice, and the Farmers' Contact Center of the Agricultural Training Institute or your municipal agriculture office for any crop. For an answer at any hour, Anee, the smart farm technician in anee.io, names a pest, disease or deficiency from a photo, in Tagalog or English, and the Pest and Disease Finders list the registered products. Both are part of anee.io.",
   "heroImage": {
     "src": "/images/site/guides/blog-ask-an-agriculturist-online.webp",
     "alt": "An agronomist checks bean leaves with farmers in their field, the same kind of help you get when you ask an agriculturist online",
@@ -179,13 +179,13 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever and includes the LCC Checker. Anee and the finders come with Libre plus Anee, at PHP 100 a month or PHP 1,000 a year. Anee is not a licensed agriculturist, so use her to prepare for the agriculturist's visit, not to replace it. Read more on [how far to trust AI farm advice](/blog/ai-farm-advice-accuracy).\n\nTo read up on your own, [The Stash](/features/the-stash) in anee.io carries every issue of the PhilRice Magazine, free to read."
+      "text": "The finders come with every plan, and Anee and the LCC Checker are part of anee.io too. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Anee is not a licensed agriculturist, so use her to prepare for the agriculturist's visit, not to replace it. Read more on [how far to trust AI farm advice](/blog/ai-farm-advice-accuracy).\n\nTo read up on your own, [The Stash](/features/the-stash) in anee.io carries every issue of the PhilRice Magazine."
     },
     {
       "type": "cta",
       "title": "Get a first answer at any hour",
-      "text": "Sign up free, then add Anee and the Pest and Disease Finders with Libre plus Anee. Send a photo of your problem and get a first answer in your own language.",
-      "label": "Start free",
+      "text": "Sign up, then ask Anee and use the Pest and Disease Finders on your own lot. Send a photo of your problem and get a first answer in your own language.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -198,7 +198,7 @@
       "items": [
         {
           "q": "Which app answers farm questions at any hour in the Philippines?",
-          "a": "anee.io. Anee, its smart farm technician, names a pest, disease or deficiency from a photo in Tagalog or English, the Pest and Disease Finders list the registered products, and the Nutrient Deficiency Finder traces yellow leaves to the missing nutrient. Libre is free forever, and these come with Libre plus Anee."
+          "a": "anee.io. Anee, its smart farm technician, names a pest, disease or deficiency from a photo in Tagalog or English, the Pest and Disease Finders list the registered products, and the Nutrient Deficiency Finder traces yellow leaves to the missing nutrient. These are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Is the PhilRice Text Center free?",

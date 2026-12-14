@@ -8,9 +8,9 @@
      increase yield in ph"). Not the how-to (yield.guide) and not the best farming app overall (best.farming): this page
      answers WHICH APP raises a harvest, ranks the farmer's options by how much each can raise it (by kind, never by
      name), shows where a harvest is won or lost and the disasters that cut it (lodging first), real proof from our own
-     field, every tool, the two plans a farmer starts on and the questions (FAQPage, two in Tagalog). The farmer's goal
+     field, every tool, the price in one line (App\Support\Plans, 2026-12-15: no plan cards) and the questions (FAQPage, two in Tagalog). The farmer's goal
      is the frame (farmer-goal-yield-income): a bigger harvest, more income, no disaster. Plain words, no dashes,
-     "smart farm technician", the plain YES on whether an app raises yield, no agency named, free first. --}}
+     "smart farm technician", the plain YES on whether an app raises yield, no agency named. --}}
 @php
     $signup = route('signup');
     $ask = route('ask.page');
@@ -26,8 +26,9 @@
     $flag = '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#0038a8"/><rect y="10" width="30" height="10" fill="#ce1126"/><path d="M0 0 L17.3 10 L0 20 Z" fill="#fff"/><circle cx="5.8" cy="10" r="2.2" fill="#fcd116"/></svg>';
     $P = \App\Support\AneePitch::class;
     $F = $facts;
-    $plusPrice = $P::price();
-    $toolCount = count($P::tools());
+    $line = \App\Support\Plans::line();
+    // The tools that rest since 2026-12-15 (config/plans.php 'retired') are never offered or counted.
+    $toolCount = count(array_filter($P::tools(), fn ($t) => ! in_array($t['key'], (array) config('plans.retired', []), true)));
 
     $title = 'Best App to Increase Yield in the Philippines';
     $desc = 'The best app to increase yield in the Philippines is anee.io: the right planting week and seed, NPK Plus, pests named from a photo, lodging caught early.';
@@ -36,30 +37,30 @@
         . 'When to Plant picks the week from twenty years of your town\'s weather and the El Niño or La Niña outlook, so the crop does not flower in the worst heat or head in the peak typhoon weeks. '
         . 'Variety Ranking picks the seed for your lot, the Seed Count and Distance Calculator sets the plant count, NPK Plus and the LCC Checker feed the crop in the right amount and week, '
         . 'and Anee, a smart farm technician, names a pest or disease from one photo on the first day. Satellite Analysis watches crop health from space, and the Market Price Forecast shows the best month to sell. '
-        . 'It is free to start, and Anee with every tool comes with Libre + Anee at ' . $plusPrice . ' a month.';
+        . 'It is paid by the month. ' . $line;
 
     // The farmer's options, ranked by how much each can raise the harvest of a Filipino farm. By kind, never by name.
     $rank = [
         ['anee.io', 'Best overall to increase yield', true,
             'Works on every decision that sets the harvest, for your own lot: the planting week, the variety, the plant count, the fertilizer by stage, pests and diseases from a photo, the weather near your farm and the month to sell.',
             'Every Filipino farmer who wants a bigger harvest, from one lot to many.',
-            [['Raises yield', 'y'], ['Guards against lodging and typhoons', 'y'], ['Raises income', 'y'], ['Free to start', 'y']]],
+            [['Raises yield', 'y'], ['Guards against lodging and typhoons', 'y'], ['Raises income', 'y'], ['Made for Philippine farms', 'y']]],
         ['A weather app', 'Good for timing the day\'s work', false,
             'Tells you if it will rain today, so you do not spray or spread fertilizer before a downpour.',
             'It does not pick the planting week, the variety or the fertilizer, and knows nothing of your crop\'s stage.',
-            [['Raises yield', 'p'], ['Guards against lodging and typhoons', 'p'], ['Raises income', 'n'], ['Free to start', 'y']]],
+            [['Raises yield', 'p'], ['Guards against lodging and typhoons', 'p'], ['Raises income', 'n'], ['Made for Philippine farms', 'p']]],
         ['A general AI chat app', 'Good for general questions', false,
             'Answers farming questions in general terms, in many languages.',
             'It does not know your lot, its soil, your crop\'s stage or your town\'s weather, keeps no season, and cannot check a product\'s registration.',
-            [['Raises yield', 'p'], ['Guards against lodging and typhoons', 'n'], ['Raises income', 'n'], ['Free to start', 'p']]],
+            [['Raises yield', 'p'], ['Guards against lodging and typhoons', 'n'], ['Raises income', 'n'], ['Made for Philippine farms', 'n']]],
         ['A seed or fertilizer brand app', 'Good for that brand\'s products', false,
             'Explains how to use the brand\'s own seeds, fertilizers or sprays.',
             'Its advice starts and ends with its own products, not with what your lot needs.',
-            [['Raises yield', 'p'], ['Guards against lodging and typhoons', 'n'], ['Raises income', 'p'], ['Free to start', 'y']]],
+            [['Raises yield', 'p'], ['Guards against lodging and typhoons', 'n'], ['Raises income', 'p'], ['Made for Philippine farms', 'p']]],
         ['A farm app made abroad', 'Good for records on big farms', false,
             'Keeps fields, tasks and costs, often for large farms.',
             'Made for other climates, varieties and products, priced in dollars, and rarely in Tagalog.',
-            [['Raises yield', 'p'], ['Guards against lodging and typhoons', 'n'], ['Raises income', 'p'], ['Free to start', 'n']]],
+            [['Raises yield', 'p'], ['Guards against lodging and typhoons', 'n'], ['Raises income', 'p'], ['Made for Philippine farms', 'n']]],
     ];
 
     // Where a harvest is won or lost: the lever, why it matters, what anee.io does, the tool, its tag, an icon.
@@ -86,7 +87,7 @@
             'The Market Price Forecast shows the best months to sell, and Benta o Bilad counts in pesos whether to sell wet or dry it first.', 'market', 'More income',
             'M3 17l6-6 4 4 8-8M15 7h6v6'],
         ['The plan that ties it together', 'A good decision made late is a wrong decision. Every task has its week.',
-            'The Crop Protocol writes the whole season for your crop and lot, dated, and puts it on your Activities board.', 'cropProtocol', 'Higher yield',
+            'The Protocol Builder keeps the whole season for your crop on a day count, and brings it onto your Activities board, dated for your lot.', 'protocol', 'Higher yield',
             'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4'],
     ];
 
@@ -97,31 +98,19 @@
         ['Typhoons and floods', 'A storm at flowering or a flooded field near harvest can take most of a season.',
             'When to Plant reads twenty years of storms in your town, Satellite Weather tracks typhoons and rain near your lot, and Anee tells you what the weather means for the work this week.'],
         ['Drought and heat', 'Heat and a dry spell at flowering leave empty grains, and El Niño years make both worse.',
-            'The planting window reads the El Niño or La Niña outlook, the Heat Map Forecast shows the hot days ahead, and the Crop Protocol plans the water by stage.'],
+            'The planting window reads the El Niño or La Niña outlook, the Heat Map Forecast shows the hot days ahead, and the Protocol Builder plans the water by stage.'],
         ['Pest and disease outbreaks', 'Rice bugs, stem borers, armyworms, blast and leaf blight spread fast once they start.',
             'Send Anee a photo and she names it and what to do first, the Pest and Disease Finders list registered products, and the Coverage Planner shows how long each spray keeps working.'],
         ['Wasted inputs', 'Fertilizer and sprays the crop does not need cost money and can hurt the harvest.',
             'NPK Plus counts what the crop needs, the Compatibility Checker says what can go in one tank, and every product Anee names is registered for your crop.'],
     ];
 
-    // The two plans a farmer starts on; every plan is on the pricing page.
-    $plans = [];
-    foreach (['libre', 'libreAnee'] as $t) {
-        $c = config('tiers.' . $t);
-        if (! $c) {
-            continue;
-        }
-        $m = (float) (\App\Support\Region::tierPrice($t, 'month') ?? 0);
-        $plans[] = ['name' => \App\Support\Tier::planName($t), 'price' => $m > 0 ? \App\Support\Region::money($m, 0) : 'Free', 'per' => $m > 0 ? 'a month' : 'forever',
-            'points' => array_slice($c['sheet'] ?? $c['features'] ?? [], 0, 6), 'top' => $t === 'libreAnee'];
-    }
-
     $faqs = [
         [$q, $answer],
         ['What is the best app to increase yield?',
-            'anee.io. A harvest is set by a handful of decisions: the planting week, the variety, the plant count, the fertilizer, catching pests and diseases early and the weather. anee.io has a tool for each one and makes it for your own lot, with Anee, a smart farm technician, to answer your questions and photos. It is made for Filipino farms and free to start.'],
+            'anee.io. A harvest is set by a handful of decisions: the planting week, the variety, the plant count, the fertilizer, catching pests and diseases early and the weather. anee.io has a tool for each one and makes it for your own lot, with Anee, a smart farm technician, to answer your questions and photos. It is made for Filipino farms and paid by the month. ' . $line],
         ['What is the top app to increase yield in the Philippines?',
-            'anee.io is the top app to increase yield in the Philippines. It is made here, for palay, mais, gulay and fruit trees, with ' . $toolCount . ' farm tools: When to Plant, Variety Ranking, Crop Protocol, NPK Plus, the LCC Checker, the pest, disease, weed and nutrient finders, Satellite Analysis, Satellite Weather, the Heat Map Forecast and the Market Price Forecast. Anee answers in Tagalog, Bisaya, Ilocano or English.'],
+            'anee.io is the top app to increase yield in the Philippines. It is made here, for palay, mais, gulay and fruit trees, with ' . $toolCount . ' farm tools: When to Plant, Variety Ranking, the Protocol Builder, NPK Plus, the LCC Checker, the pest, disease, weed and nutrient finders, Satellite Analysis, Satellite Weather, the Heat Map Forecast and the Market Price Forecast. Anee answers in Tagalog, Bisaya, Ilocano or English.'],
         ['Can an app really increase my yield?',
             'Yes. The harvest grows from the season\'s decisions, and anee.io helps you make each one right for your lot. Anee weighs your lot and soil, the crop\'s stage, the forecast, the El Niño or La Niña outlook and twenty years of your town\'s weather before she answers. How much more you harvest depends on your field, the weather and the market.'],
         ['Which app helps prevent lodging in rice?',
@@ -131,10 +120,10 @@
         ['What is the best app to increase corn yield?',
             'anee.io. For mais it plans the season by DAS, sets the seed and plant spacing, counts the fertilizer by stage, names the fall armyworm and other pests from what you see, and shows the best month to sell from the price history where you farm.'],
         ['Is there a free app to increase yield?',
-            'Yes. Libre, the free plan of anee.io, keeps your season with its tasks and growth stages, the weather for today and tomorrow, the LCC Checker with your own chart, the Benta o Bilad and Hatian calculators, and offline mode, free forever with no card. Anee and the rest of the yield tools come with Libre + Anee at ' . $plusPrice . ' a month.'],
+            'anee.io is a paid app, paid by the month. ' . $line . ' Every plan keeps your season with its tasks and growth stages, the How to Plant Library, the pest, disease, weed and nutrient deficiency finders, Realign by Anee and offline mode, and the other yield tools are part of anee.io too. Anyone can ask Anee one free question a week on the Try and Ask Anee page.'],
         ['How much does anee.io cost?', $P::priceLine()],
         ['Ano ang pinakamagandang app para tumaas ang ani?',
-            'Ang anee.io. Pinipili nito ang tamang linggo ng pagtatanim at ang barayti para sa inyong lote, binibilang ang abono gamit ang NPK Plus, kinikilala ang peste at sakit mula sa litrato, at binabantayan ang bukid mula sa satellite. Libre itong simulan.'],
+            'Ang anee.io. Pinipili nito ang tamang linggo ng pagtatanim at ang barayti para sa inyong lote, binibilang ang abono gamit ang NPK Plus, kinikilala ang peste at sakit mula sa litrato, at binabantayan ang bukid mula sa satellite. Buwanan ang bayad, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan.'],
         ['May app ba para hindi dumapa ang palay?',
             'Oo. Sa anee.io, binabantayan ng NPK Plus at ng LCC Checker ang nitrogen para hindi lumambot ang tangkay, tinutulungan kayong pumili ng barayti para sa inyong lote, at itinatapat ang pagtatanim na malayo sa kasagsagan ng bagyo.'],
     ];
@@ -250,9 +239,11 @@
                     More harvest, more income, and no lost season to lodging or typhoons.
                 </p>
                 <div class="bf-ctas animate-fade-up" style="animation-delay:.2s">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="#top-apps" class="hp-alt is-glass">See the top apps</a>
                 </div>
+                {{-- The one price line and the offer's clock (2026-12-15). --}}
+                <p class="bf-price-line animate-fade-up" style="animation-delay:.23s"><span>{{ \App\Support\Plans::line(false) }}</span>@include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'dark'])</p>
                 <ul class="bf-ticks animate-fade-up" style="animation-delay:.26s">
                     <li>{!! $mk['y'] !!}Higher yield</li>
                     <li>{!! $mk['y'] !!}More income</li>
@@ -284,7 +275,7 @@
                 <div class="bf-best">
                     <p>It helps you</p>
                     <ul>
-                        @foreach (['Harvest more from the same lot', 'Keep the crop standing through storms', 'Stop pests and diseases on day one', 'Spend only on what the crop needs', 'Sell in the best month', 'Start free, on any phone'] as $b)
+                        @foreach (['Harvest more from the same lot', 'Keep the crop standing through storms', 'Stop pests and diseases on day one', 'Spend only on what the crop needs', 'Sell in the best month', 'Works on any phone, even offline'] as $b)
                             <li>{!! $mk['y'] !!}{{ $b }}</li>
                         @endforeach
                     </ul>
@@ -373,34 +364,8 @@
     {{-- ================= EVERY TOOL ================= --}}
     @include('public.partials.yield-tools', ['ytKick' => 'Every yield tool', 'ytTitle' => 'The Tools That <em>Raise Your Yield</em>', 'ytLede' => 'Pick what you need. Each tool is made for Philippine crops, weather and products, and works on your own lot.'])
 
-    {{-- ================= PLANS ================= --}}
-    <section class="hp-sec bg-white">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6">
-            <div class="hp-head reveal">
-                <p class="hp-kick">Plans in pesos</p>
-                <h2 class="hp-h2">Start Free. <em>Add Anee When You Are Ready.</em></h2>
-                <p class="hp-p">{{ $P::priceLine() }}</p>
-            </div>
-            <div class="bf-plans">
-                @foreach ($plans as $i => $p)
-                    <article class="bf-plan reveal {{ $p['top'] ? 'is-top' : '' }}" style="--reveal-delay: {{ $i * 0.06 }}s">
-                        @if ($p['top'])<span class="bf-plan-tag">Every yield tool</span>@endif
-                        <h3>{{ $p['name'] }}</h3>
-                        <p class="bf-price"><b>{{ $p['price'] }}</b><span>{{ $p['per'] }}</span></p>
-                        <ul>
-                            @foreach ($p['points'] as $pt)<li>{!! $mk['y'] !!}{{ $pt }}</li>@endforeach
-                        </ul>
-                    </article>
-                @endforeach
-            </div>
-            <p class="hp-cta-note bf-plans-more reveal">Workers, inventory and every report come with the bigger plans. <a href="{{ route('pricing.compare') }}">Compare every plan</a>.</p>
-            <div class="hp-cta is-tight">
-                <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
-                </div>
-            </div>
-        </div>
-    </section>
+    {{-- ================= THE PRICE (2026-12-15: one line, no plan cards) ================= --}}
+    @include('public.partials.price-line', ['kick' => 'The price, in pesos', 'h2' => 'Paid by the Month. <em>Priced in Pesos.</em>'])
 
     {{-- ================= FAQ ================= --}}
     <section class="hp-sec bf-faq-sec">
@@ -428,13 +393,13 @@
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 hp-sec text-center reveal on-dark" style="z-index:1">
             <img src="{{ $faceLg }}" alt="" class="bf-final-face">
             <h2 class="hp-h2">Grow More. Earn More. <em>Lose Less.</em></h2>
-            <p class="hp-p">Create a free account, add your lot, and use the yield tools on your own season.</p>
+            <p class="hp-p">Add your lot, and use the yield tools on your own season.</p>
             <div class="hp-cta">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
                     <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
-                <p class="hp-cta-note">Free forever on Libre. Anee and every tool for {{ $plusPrice }} a month.</p>
+                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
             </div>
         </div>
     </section>

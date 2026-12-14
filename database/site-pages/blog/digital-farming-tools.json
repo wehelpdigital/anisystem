@@ -62,7 +62,7 @@
           "Planning and records app",
           "Picks the planting weeks, dates tasks, tracks costs and harvest",
           "A paper notebook works too",
-          "When to Plant Analysis and Crop Protocol Analysis first, then the calendar, workers, inventory and reports"
+          "When to Plant Analysis and the Protocol Builder first, then the calendar, workers, inventory and reports"
         ],
         [
           "Weather and typhoon tracker",
@@ -74,7 +74,7 @@
           "Fertilizer adviser",
           "The right amount at the right time",
           "Rice Crop Manager Advisory Service (RCMAS)",
-          "NPK Plus Calculator from Libre plus Anee, and Crop Protocol Analysis on credits"
+          "NPK Plus Calculator, and the Coverage Planner for how long each dose lasts"
         ],
         [
           "Variety guide",
@@ -135,7 +135,7 @@
         },
         {
           "title": "Start a farm record on one lot",
-          "text": "Write what you did, what you spent and what you harvested. A free app like anee.io's Libre plan or a notebook both work, as long as you keep it up."
+          "text": "Write what you did, what you spent and what you harvested. An app like anee.io or a notebook both work, as long as you keep it up."
         },
         {
           "title": "Ask for fertilizer advice",
@@ -165,8 +165,8 @@
     {
       "type": "cta",
       "title": "Put the whole season on one app",
-      "text": "Start free on one lot. Add When to Plant, NPK Plus and Anee with Libre plus Anee, and keep the plan, the costs and the harvest together.",
-      "label": "Start free",
+      "text": "Start with one lot. Use When to Plant, NPK Plus and Anee, and keep the plan, the costs and the harvest together.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -201,7 +201,7 @@
     },
     {
       "type": "text",
-      "text": "The [cropping calendar](/features/cropping-calendar) then dates every task, the records keep costs and harvest, and the board keeps working without signal. In The Stash, you can read every PhilRice Magazine issue inside the app.\n\nBe clear on the limits too. Anee needs internet and uses credits. Libre is free forever, with ads, one active season and one lot. The analyses, NPK Plus and the finders start at Libre plus Anee, and workers and inventory at Solo Farmer."
+      "text": "The [cropping calendar](/features/cropping-calendar) then dates every task, the records keep costs and harvest, and the board keeps working without signal. In The Stash, you can read every PhilRice Magazine issue inside the app.\n\nBe clear on the limits too. Anee needs internet and uses credits. On anee.io, plans start at PHP 195 a month, down from PHP 500 for a limited time. Every plan has the finders, workers and the inventory, and the analyses and NPK Plus are part of anee.io too."
     },
     {
       "type": "heading",
@@ -213,7 +213,7 @@
       "items": [
         {
           "q": "Which digital farming tools help raise yield in the Philippines?",
-          "a": "Tools that time the planting, count the fertilizer and catch pests early. On anee.io, the When to Plant Analysis picks the planting weeks, NPK Plus counts the bags each lot needs, Satellite Analysis shows stressed parts of a lot, and Anee names a pest from a photo. Libre is free forever, and these tools come with Libre plus Anee."
+          "a": "Tools that time the planting, count the fertilizer and catch pests early. On anee.io, the When to Plant Analysis picks the planting weeks, NPK Plus counts the bags each lot needs, Satellite Analysis shows stressed parts of a lot, and Anee names a pest from a photo. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What is the most important digital tool for a small farmer?",
@@ -221,7 +221,7 @@
         },
         {
           "q": "Are there free digital farming tools in the Philippines?",
-          "a": "Yes. PAGASA Agri Weather, the Rice Crop Manager Advisory Service, the Binhing Palay app and the DA's price monitoring page cost nothing. On anee.io, the Libre plan is free too."
+          "a": "Yes. PAGASA Agri Weather, the Rice Crop Manager Advisory Service, the Binhing Palay app and the DA's price monitoring page cost nothing. On anee.io, plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Do these tools work without internet?",

@@ -15,7 +15,7 @@
     "farm app vs notebook",
     "writing farm records by hand"
   ],
-  "excerpt": "A farm record keeping app beats a notebook once you hire workers, plant more than one lot or want your real profit, because it adds up labor, expenses and sales for you. For one family lot with few inputs, a notebook kept every day is still enough. anee.io goes further than paper: NPK Plus counts the fertilizer for your target yield, the When to Plant Analysis picks the planting weeks, and the records work offline and add up into reports. Libre is free forever.",
+  "excerpt": "A farm record keeping app beats a notebook once you hire workers, plant more than one lot or want your real profit, because it adds up labor, expenses and sales for you. For one family lot with few inputs, a notebook kept every day is still enough. anee.io goes further than paper: NPK Plus counts the fertilizer for your target yield, the When to Plant Analysis picks the planting weeks, and the records work offline and add up into reports.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-record-keeping-app.webp",
     "alt": "A farmer checks a tablet while standing in a soybean field at sunset, the kind of device a farm record keeping app runs on",
@@ -70,7 +70,7 @@
           "Cost to start",
           "A few pesos",
           "Free, if you own a computer or phone",
-          "Free plans exist, paid plans add more"
+          "Plans start at PHP 195 a month, down from PHP 500 for a limited time"
         ],
         [
           "Needs signal or power",
@@ -172,12 +172,12 @@
         "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather and the season outlook, so the crop misses the typhoon and dry weeks.",
         "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for the target yield, so your expense records show less waste each season.",
         "**[Chat with Anee](/features/ai-agricultural-technician)**, your smart farm technician: send a photo of a sick plant and she names the pest, disease or deficiency and what to do first, after reading your lot. AI credits apply.",
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your lot, every fertilizer, spray and task on its date, so the board is ready before the first tick."
+        "**[Protocol Builder](/features/protocol-builder)** holds the whole season for your crop, every fertilizer, spray and task on its day, so the board is ready before the first tick."
       ]
     },
     {
       "type": "text",
-      "text": "Libre is free forever and keeps the board, notes and labor report. Anee and these tools come with Libre plus Anee at PHP 100 a month."
+      "text": "Every plan keeps the board and notes, and Anee and these tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -191,7 +191,7 @@
     },
     {
       "type": "text",
-      "text": "In anee.io, each task on the board carries its lot, date, workers and materials. When you tick it done, the labor cost adds itself up, and on Solo Farmer the shed also takes the fertilizer out of stock. The [labor report](/features/labor-report) comes with the free plan, and Solo Farmer adds the expenses and profit reports. All of them build from those ticks, so you never type a cost twice.\n\nThat sum matters more than it looks. The average cost of producing palay in 2024 was PHP 59,695 per hectare, or PHP 14.52 per kilogram. Your own records show if your farm spends more or less than that, and on what."
+      "text": "In anee.io, each task on the board carries its lot, date, workers and materials. When you tick it done, the labor cost adds itself up, and the shed also takes the fertilizer out of stock. The [labor report](/features/labor-report) sits with the expenses and profit reports on the full report shelf. All of them build from those ticks, so you never type a cost twice.\n\nThat sum matters more than it looks. The average cost of producing palay in 2024 was PHP 59,695 per hectare, or PHP 14.52 per kilogram. Your own records show if your farm spends more or less than that, and on what."
     },
     {
       "type": "heading",
@@ -200,7 +200,7 @@
     },
     {
       "type": "text",
-      "text": "Quick Capture saves a photo, Quick Voice saves what you say as a note, and Quick Record takes a video. Each one lands with the season, so you find it later. Photos come with every plan, while video recording comes with Solo Farmer."
+      "text": "Quick Capture saves a photo, Quick Voice saves what you say as a note, and Quick Record takes a video. Each one lands with the season, so you find it later. Photos and video recording come with every plan."
     },
     {
       "type": "heading",
@@ -209,7 +209,7 @@
     },
     {
       "type": "text",
-      "text": "Offline mode is on for every plan, the free one too. You tick tasks and write notes in the paddy, and the app keeps the changes on the phone until the signal returns. Our guide to a [farm app without internet](/blog/farm-app-without-internet) tells you what to test."
+      "text": "Offline mode is on for every plan. You tick tasks and write notes in the paddy, and the app keeps the changes on the phone until the signal returns. Our guide to a [farm app without internet](/blog/farm-app-without-internet) tells you what to test."
     },
     {
       "type": "heading",
@@ -272,8 +272,8 @@
     {
       "type": "cta",
       "title": "Move this season's records to your phone",
-      "text": "Start free, plan the season with the When to Plant Analysis and NPK Plus, and let each task you tick become a record that adds itself up.",
-      "label": "Start free",
+      "text": "Start now, plan the season with the When to Plant Analysis and NPK Plus, and let each task you tick become a record that adds itself up.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -286,7 +286,7 @@
       "items": [
         {
           "q": "Which farm record keeping app also helps raise the yield?",
-          "a": "anee.io keeps the records and plans the season too. The When to Plant Analysis picks the planting weeks from your town's weather history, NPK Plus counts the fertilizer for your target yield, and Anee reads a photo of a sick plant. Libre is free forever, and these tools come with Libre plus Anee."
+          "a": "anee.io keeps the records and plans the season too. The When to Plant Analysis picks the planting weeks from your town's weather history, NPK Plus counts the fertilizer for your target yield, and Anee reads a photo of a sick plant. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Is a farm app better than writing records by hand?",
@@ -294,7 +294,7 @@
         },
         {
           "q": "Is there free farm record keeping software?",
-          "a": "Yes. The Libre plan of anee.io is free, with the activities board, notes, tags, harvest observations and the labor report, and it works offline. Rice farmers can also find free rice apps on Google Play. A spreadsheet costs nothing if you already own a computer."
+          "a": "Yes. A spreadsheet costs nothing if you already own a computer, and rice farmers can find free rice apps on Google Play. anee.io is a paid app that works offline, and plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What happens to my records if I lose my phone?",
@@ -302,11 +302,11 @@
         },
         {
           "q": "Can my workers keep records in the app too?",
-          "a": "On the Farm Owner plan, each worker or partner gets a login, and you choose none, view or edit for each module. A diary records every change and who made it. On Solo Farmer, you keep workers and their pay, but they do not log in."
+          "a": "With worker logins, each worker or partner gets a login, and you choose none, view or edit for each module. A diary records every change and who made it. Every plan keeps workers and their pay."
         },
         {
           "q": "Do I still need to keep receipts?",
-          "a": "Yes. An app records what you spent, but a receipt proves it to a lender or a buyer. In anee.io, Solo Farmer and Farm Owner let you keep receipts and other files with the season in Documentation."
+          "a": "Yes. An app records what you spent, but a receipt proves it to a lender or a buyer. In anee.io, every plan lets you keep receipts and other files with the season in Documentation."
         }
       ]
     },

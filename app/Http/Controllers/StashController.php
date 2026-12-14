@@ -21,6 +21,10 @@ class StashController extends Controller
     {
         $s = \App\Support\Knowledge::shelf($shelf);
         abort_unless($s, 404);
+        // The Nutrient Guides come with Punla and up (2026-12-15).
+        if ($shelf === 'nutrients' && ! \App\Support\Tier::farmCan('nutrientGuides')) {
+            \App\Support\Tier::farmDenyFor('nutrientGuides', 'The Nutrient Guides come with {plan}. What each nutrient does and when your crop needs it most.');
+        }
 
         return response()->json(['success' => true, 'message' => 'ok', 'data' => ['shelf' => $shelf, 'label' => $s['label'], 'groups' => $s['groups'], 'pages' => \App\Support\Knowledge::pages($shelf)]]);
     }

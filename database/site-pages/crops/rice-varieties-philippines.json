@@ -229,8 +229,8 @@
     {
       "type": "cta",
       "title": "Track every variety you plant",
-      "text": "anee.io keeps each lot's variety, day count and yield, so you can compare one season with the next in the reports on the paid plans. You can also ask Anee in Tagalog or English which variety fits your town.",
-      "label": "Try anee.io free",
+      "text": "anee.io keeps each lot's variety, day count and yield, so you can compare one season with the next in the reports. You can also ask Anee in Tagalog or English which variety fits your town.",
+      "label": "Get started",
       "url": "/signup"
     },
     {
@@ -256,7 +256,7 @@
     },
     {
       "type": "text",
-      "text": "Start free, then add Anee and these tools for rice varieties with Libre + Anee when you are ready."
+      "text": "Every tool above for rice varieties sits beside your own lots and your cropping calendar. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -268,7 +268,7 @@
       "items": [
         {
           "q": "Which app helps me choose rice varieties?",
-          "a": "anee.io. For rice varieties, Variety Ranking ranks the varieties for your lot, and the Variety Finder looks up any registered variety. You can start free."
+          "a": "anee.io. For rice varieties, Variety Ranking ranks the varieties for your lot, and the Variety Finder looks up any registered variety."
         },
         {
           "q": "What is the best rice variety in the Philippines?",

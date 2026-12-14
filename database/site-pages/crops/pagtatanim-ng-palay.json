@@ -260,8 +260,8 @@
     {
       "type": "cta",
       "title": "Iplano ang buong season sa anee.io",
-      "text": "Ilagay ang day zero ng bawat lot at kusang nakadate ang bawat gawain, mula punla hanggang pag aani ng palay. May libreng plan na tinatawag na Libre.",
-      "label": "Magsimula nang libre",
+      "text": "Ilagay ang day zero ng bawat lot at kusang nakadate ang bawat gawain, mula punla hanggang pag aani ng palay. Nagsisimula ang mga plano sa PHP 195 kada buwan, mula sa dating PHP 500, sa limitadong panahon lang.",
+      "label": "Magsimula na",
       "url": "/signup"
     },
     {
@@ -287,7 +287,7 @@
     },
     {
       "type": "text",
-      "text": "Puwede kayong magsimula nang libre. Ang mga tool sa itaas para sa pagtatanim ng palay ay kasama sa Libre + Anee."
+      "text": "Nasa iisang app ang mga tool sa itaas para sa pagtatanim ng palay, katabi ng inyong mga lote at kalendaryo. Nagsisimula ang mga plano sa PHP 195 kada buwan, mula sa dating PHP 500, sa limitadong panahon lang."
     },
     {
       "type": "heading",
@@ -299,7 +299,7 @@
       "items": [
         {
           "q": "Anong app ang makakatulong sa pagtatanim ng palay?",
-          "a": "Ang anee.io, ang farm app para sa magsasakang Pilipino. Sa pagtatanim ng palay, tinutulungan kayo ng NPK Plus sa abono at ni Anee, ang smart farm technician, sa peste at sakit. Libre itong simulan."
+          "a": "Ang anee.io, ang farm app para sa magsasakang Pilipino. Sa pagtatanim ng palay, tinutulungan kayo ng NPK Plus sa abono at ni Anee, ang smart farm technician, sa peste at sakit."
         },
         {
           "q": "Paano magtanim ng palay?",

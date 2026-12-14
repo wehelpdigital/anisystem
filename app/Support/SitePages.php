@@ -205,12 +205,12 @@ class SitePages
         // Every How It Works tool has its own page (2026-10-05).
         'what-to-plant-analysis' => ['What to Plant', 'M12 3c4 4 6 7 6 10a6 6 0 01-12 0c0-3 2-6 6-10zm0 8v7', 'Anee weighs your climate, soil and water and ranks the crops that should do best this season.', 110],
         'variety-research' => ['Variety Ranking', 'M9 5h11M9 12h11M9 19h11M4.5 5h.01M4.5 12h.01M4.5 19h.01', 'Compare seed varieties for your area on yield, maturity and resistance before you buy.', 70],
-        'crop-protocol-analysis' => ['Crop Protocol Analysis', 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4', 'Anee writes the season for your crop and variety, stage by stage, checked against your field.', 140],
+        'crop-protocol-analysis' => ['Crop Protocol Analysis', 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4', 'Resting for now. Write your own crop protocol in the Protocol Builder instead.', 140],
         'farm-drawing' => ['Farm Drawing', 'M15.2 5.2l3.6 3.6M4 20l1-4.6L16.4 4a1.5 1.5 0 012.1 0l1.5 1.5a1.5 1.5 0 010 2.1L8.6 19 4 20z', 'Sketch the seedbed, the water and who works which lot, and keep one plan for the team.', 30],
         'protocol-review-by-anee' => ['Protocol Review by Anee', 'M8 10h8M8 14h5m8-2a8 8 0 01-11.6 7.1L4 20l1-4.2A8 8 0 1121 12z', 'Before you commit, Anee reads your protocol and points out the problems and weak spots.', 160],
         'farm-lots' => ['Farm Lots', 'M9 20l-5-2V6l5 2m0 12l6-2m-6 2V8m6 10l5 2V8l-5-2m0 12V6M9 8l6-2', 'Each field as a lot with its own crop, variety, size, place and day count.', 190],
         'team-logins' => ['Team Logins', 'M15 7a2 2 0 012 2m4 0a6 6 0 01-7.7 5.7L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.6a1 1 0 01.3-.7l6-6A6 6 0 1121 9z', 'Give a worker their own login and decide what they may see and change, module by module.', 220],
-        'collab-room' => ['Collab Room', 'M17 20h5v-2a4 4 0 00-5-3.9M9 20H2v-2a4 4 0 015-3.9m6-4.1a4 4 0 11-8 0 4 4 0 018 0zm6 2a3 3 0 11-6 0 3 3 0 016 0z', 'A room for each season: team chat, a shared whiteboard, live cameras and Anee.', 250],
+        'collab-room' => ['Collab Room', 'M17 20h5v-2a4 4 0 00-5-3.9M9 20H2v-2a4 4 0 015-3.9m6-4.1a4 4 0 11-8 0 4 4 0 018 0zm6 2a3 3 0 11-6 0 3 3 0 016 0z', 'Resting for now. A map linked to a season keeps the whole team on the same lots.', 250],
         'morning-plan-email' => ['Morning Plan Email', 'M3 8l7.9 4.3a2 2 0 002.2 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z', 'The day\'s farm work in every inbox at 6 AM, sent on its own.', 40],
         'automatic-stock-deduction' => ['Automatic Stock Deduction', 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4', 'Tick a fertilizer or spray task done and the shed takes it out of stock.', 20],
         'farm-weather-forecast' => ['Farm Weather Forecast', 'M3 15a4 4 0 004 4h9a5 5 0 10-.1-10A5 5 0 007.2 10.1 4 4 0 003 15z', 'The forecast for each lot, beside the plan, with a reminder when rain falls on a spray day.', 200],
@@ -228,14 +228,14 @@ class SitePages
         'expenses-report' => ['Expenses Report', 'M12 8c-1.7 0-3 .9-3 2s1.3 2 3 2 3 .9 3 2-1.3 2-3 2m0-8c1.1 0 2.1.4 2.6 1M12 8V7m0 1v8m0 0v1m0-1c-1.1 0-2.1-.4-2.6-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z', 'Every peso the season cost in materials, services and labor.', 10],
         'profit-report' => ['Profit Report', 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6', 'What the harvest earned against everything the season spent, lot by lot.', 130],
         'anee-season-report' => ['Anee Season Report', 'M11.5 3.4l2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.3 2.8 1-5.9L3 9.6l5.9-.9z', 'Anee reads your finished season and says what went well, what went wrong and what to change.', 50],
-        'compare-reports' => ['Compare Reports', 'M12 3v18M5 7h14M5 7l-3 7a4 4 0 006 0L5 7zm14 0l-3 7a4 4 0 006 0l-3-7z', 'Two reports side by side, the difference line by line, and Anee on what changed.', 260],
+        'compare-reports' => ['Compare Reports', 'M12 3v18M5 7h14M5 7l-3 7a4 4 0 006 0L5 7zm14 0l-3 7a4 4 0 006 0l-3-7z', 'Resting for now. The Anee Season Report reads each season on its own.', 260],
         'satellite-analysis' => ['Satellite Analysis', 'M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6l2.1-2.1M12 9a3 3 0 100 6 3 3 0 000-6z', 'Draw your field and see its health from space: greenness, weak spots, and radar that sees through clouds.', 160],
         'satellite-weather' => ['Satellite Weather', 'M3 15a4 4 0 004 4h9a5 5 0 10-.9-9.95A5.5 5.5 0 006.5 8 4.5 4.5 0 003 15z', 'Clouds and rain over your farm, played back and forward, with every typhoon\'s path and its distance to you.', 210],
         'npk-plus-calculator' => ['NPK Plus Calculator', 'M6 7h12l-1 13H7L6 7zm3 0V5a3 3 0 016 0v2', 'Every nutrient in your fertilizer plan, checked against what your crop needs, with no credits used.', 35],
         'pest-and-disease-finders' => ['Pest and Disease Finders', 'M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z', 'From the damage you see to the active ingredient to spray, with its group, for every crop, and weed control by the age of your crop.', 0],
         'nutrient-deficiency-finder' => ['Nutrient Deficiency Finder', 'M7 20c0-7 4-13 13-15-1 9-6 14-13 15zm0 0c2-4 5-7 9-10M5 9a2 2 0 104 0c0-1.5-2-4-2-4s-2 2.5-2 4z', 'From the leaves you see to the missing nutrient and the fertilizer sold here that fixes it, for every crop.', 52],
         'the-stash' => ['The Stash', 'M4 7h16M4 7l1 12h14l1-12M4 7l2-3h12l2 3M9 11h6', 'Magazines and guides shared by anee.io\'s partners, starting with every PhilRice Magazine issue.', 45],
-        'view-as-protocol' => ['View as Protocol', 'M9 5h11M9 12h11M9 19h11M4.5 5h.01M4.5 12h.01M4.5 19h.01', 'Your best lot\'s finished season as a step by step recipe for the next one.', 150],
+        'view-as-protocol' => ['View as Protocol', 'M9 5h11M9 12h11M9 19h11M4.5 5h.01M4.5 12h.01M4.5 19h.01', 'Resting for now. Write the season that worked into the Protocol Builder.', 150],
         'lcc-checker' => ['LCC Checker', 'M5 21c0-9 5-15 14-17-1 9-6 15-14 17zm0 0l7-8', 'Read your rice leaves against the leaf color chart, or let Anee read your photos, and know if urea is due and how much.', 95],
         'land-preparation-planner' => ['Land Prep Planner', 'M3 20h18M5 20V10l7-5 7 5v10M9 20v-5h6v5', 'Every step of getting your field ready, dated back from your planting day, for any crop.', 30],
     ];
@@ -562,13 +562,28 @@ class SitePages
     }
 
     /**
+     * The stored price line said as this visitor's price (2026-12-15): the pages were written with the offer's line
+     * ("Plans start at PHP 195 a month, down from PHP 500 for a limited time."), and a visitor whose offer clock has run
+     * out reads the regular price instead (Plans::line()), the one checkout would charge.
+     */
+    public static function priced(?string $text): string
+    {
+        $text = (string) $text;
+        if (! str_contains($text, 'Plans start at PHP ')) {
+            return $text;
+        }
+
+        return (string) preg_replace('/Plans start at PHP [\d,]+ a month, down from PHP [\d,]+ for a limited time\./', Plans::line(true), $text);
+    }
+
+    /**
      * A line of text as safe HTML: escaped first, then **bold** and
      * [label](address) links. An address on this site stays in the tab; one
      * elsewhere opens a new one and passes nothing on.
      */
     public static function inline(?string $text): string
     {
-        $s = e((string) $text);
+        $s = e(self::priced($text));
         $s = preg_replace('/\*\*(.+?)\*\*/s', '<strong>$1</strong>', $s);
 
         return preg_replace_callback('/\[([^\]]+)\]\(([^)\s]+)\)/', function ($m) {
@@ -606,7 +621,7 @@ class SitePages
     /** The same line with the markup taken back out. */
     public static function plain(?string $text): string
     {
-        $s = preg_replace('/\[([^\]]+)\]\([^)]+\)/', '$1', (string) $text);
+        $s = preg_replace('/\[([^\]]+)\]\([^)]+\)/', '$1', self::priced($text));
 
         return str_replace('**', '', $s);
     }

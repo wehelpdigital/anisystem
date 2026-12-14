@@ -136,7 +136,7 @@
     },
     {
       "type": "text",
-      "text": "The Libre plan is free and keeps your season, tasks and notes. Anee comes with Libre plus Anee, at PHP 100 a month or PHP 1,000 a year, together with Satellite Weather, NPK Plus, the Market Price Forecast and the field helpers. Her answers and analyses use credits. The full reports, expenses and profit included, come with Solo Farmer at PHP 200 a month and with Farm Owner. You can pay from any bank or wallet app in the Philippines."
+      "text": "Every plan keeps your season, tasks and notes. Anee is part of anee.io, together with Satellite Weather, NPK Plus, the Market Price Forecast and the field helpers. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Her answers and analyses use credits. The full reports, expenses and profit included, are part of anee.io too. You can pay from any bank or wallet app in the Philippines."
     },
     {
       "type": "callout",
@@ -147,8 +147,8 @@
     {
       "type": "cta",
       "title": "Face the next season with a plan",
-      "text": "Start free, then add the When to Plant Analysis, Satellite Weather, NPK Plus and the finders with Libre + Anee.",
-      "label": "Start free",
+      "text": "Start now, then add the When to Plant Analysis, Satellite Weather, NPK Plus and the finders.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -169,7 +169,7 @@
         },
         {
           "q": "How can technology help with problems in farming?",
-          "a": "Machines ease the labor shortage, and phone tools help with timing and advice. In anee.io, Anee, the smart farm technician, reads a photo of a pest with your lot's crop, stage and weather, and the calendar dates every task. She comes with Libre plus Anee at PHP 100 a month, and her answers use credits."
+          "a": "Machines ease the labor shortage, and phone tools help with timing and advice. In anee.io, Anee, the smart farm technician, reads a photo of a pest with your lot's crop, stage and weather, and the calendar dates every task. She is part of anee.io, and her answers use credits."
         },
         {
           "q": "Is farming in the Philippines still worth it?",

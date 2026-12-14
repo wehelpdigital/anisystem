@@ -157,13 +157,13 @@
     },
     {
       "type": "text",
-      "text": "Behind the tools, [growth stages](/features/growth-stages-and-weather) cover 85 Philippine crops, from palay and mais to gulay and fruit trees. Pick any date, and each lot shows its stage, what to do now and what to watch for. Lots planted on different days each count from their own day zero, and the Count the days tool shows how many days lie between two dates.\n\nLibre is free forever and includes the LCC Checker. Anee and the other tools come with Libre plus Anee at PHP 100 a month."
+      "text": "Behind the tools, [growth stages](/features/growth-stages-and-weather) cover 85 Philippine crops, from palay and mais to gulay and fruit trees. Pick any date, and each lot shows its stage, what to do now and what to watch for. Lots planted on different days each count from their own day zero, and the Count the days tool shows how many days lie between two dates.\n\nThe LCC Checker, Anee and the other tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "See every lot's stage on one screen",
-      "text": "Start free, see which dose is due on each lot, and time it with the LCC Checker, NPK Plus and Realign by Anee.",
-      "label": "Start free",
+      "text": "Start now, see which dose is due on each lot, and time it with the LCC Checker, NPK Plus and Realign by Anee.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -176,7 +176,7 @@
       "items": [
         {
           "q": "Which app helps with fertilizer timing by growth stage?",
-          "a": "anee.io. Realign by Anee names a lot's real growth stage from its records and weather, the LCC Checker says when palay needs nitrogen, and NPK Plus counts the bags for each dose. Libre is free forever and includes the LCC Checker, and the other tools come with Libre plus Anee."
+          "a": "anee.io. Realign by Anee names a lot's real growth stage from its records and weather, the LCC Checker says when palay needs nitrogen, and NPK Plus counts the bags for each dose. The LCC Checker and the other tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "How many days after transplanting is panicle initiation?",

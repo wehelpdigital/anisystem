@@ -8,7 +8,8 @@ Stop X with anee.io" (how_to_stop.py). The fertilizer, pesticide, crop, variety,
 about anee.io as a place to keep records. This adds, before their records section (or before the questions):
 
   an H2 with id "tools": an answer first paragraph naming anee.io and the tools that fit the page, a list of four or
-  five tools each tied to the page's own topic, and a free first closing line with no peso amount;
+  five tools each tied to the page's own topic, and a closing line (2026-12-15: no free plan any more, and a public
+  page names no plan and says only where the plans start, the words of App\Support\Plans::line());
   and, first in the page's FAQ, "Which app helps with X in the Philippines?" answered by the same tools.
 
 The sentences rotate by page (pick) and carry the page's topic, so no two pages share a section word for word.
@@ -25,7 +26,7 @@ ANCHOR = 'tools'
 
 L = {
     'npk': '/features/npk-plus-calculator', 'lcc': '/features/lcc-checker', 'def': '/features/nutrient-deficiency-finder',
-    'proto': '/features/crop-protocol-analysis', 'cover': '/features/residual-effect-calendar', 'find': '/features/pest-and-disease-finders',
+    'proto': '/features/protocol-builder', 'cover': '/features/residual-effect-calendar', 'find': '/features/pest-and-disease-finders',
     'anee': '/features/ai-agricultural-technician', 'when': '/features/when-to-plant-analysis', 'what': '/features/what-to-plant-analysis',
     'variety': '/features/variety-research', 'sat': '/features/satellite-analysis', 'sky': '/features/satellite-weather',
     'landprep': '/features/land-preparation-planner', 'profit': '/features/profit-report', 'rice': '/rice-varieties',
@@ -51,8 +52,8 @@ F = {  # fertilizer pages
             '**The %s** reads the leaf color of your palay and says when it needs nitrogen, so {t} never comes early or late.' % lk('LCC Checker', 'lcc')],
     'def': ['**The %s** traces yellow or odd leaves to the nutrient that is missing, so you know if {t} is the fix.' % lk('Nutrient Deficiency Finder', 'def'),
             '**The %s** matches leaf signs to the missing nutrient, so you feed what the crop lacks instead of guessing with {t}.' % lk('Nutrient Deficiency Finder', 'def')],
-    'proto': ['**A %s** dates every fertilizer task for your lot, {t} included, from the basal dose to the last topdress.' % lk('Crop Protocol', 'proto'),
-              '**A %s** writes the season for your crop and lot and puts {t} on the day it should go on.' % lk('Crop Protocol', 'proto')],
+    'proto': ['**The %s** dates every fertilizer task for your lot, {t} included, from the basal dose to the last topdress.' % lk('Protocol Builder', 'proto'),
+              '**The %s** lays out the season for your crop by days after planting and puts {t} on the day it should go on.' % lk('Protocol Builder', 'proto')],
     'cover': ['**The %s** shows how many days {t} keeps feeding the crop, so the next dose is never late.' % lk('Coverage Planner', 'cover'),
               '**The %s** shows how long {t} keeps working, so there is no hungry gap between feedings.' % lk('Coverage Planner', 'cover')],
     'compat': ['**The Compatibility Checker** tells you which fertilizers and sprays can share one tank with {t}.',
@@ -212,7 +213,7 @@ FAQ_Q = {
     'blog/agricultural-engineer-career': 'Which app helps agricultural engineers and technicians advise farmers?',
 }
 POOLS = {'F': F, 'P': P, 'C': C, 'V': V, 'S': S, 'W': W, 'T': T}
-NAMES = {'npk': 'NPK Plus', 'lcc': 'the LCC Checker', 'def': 'the Nutrient Deficiency Finder', 'proto': 'a Crop Protocol', 'cover': 'the Coverage Planner',
+NAMES = {'npk': 'NPK Plus', 'lcc': 'the LCC Checker', 'def': 'the Nutrient Deficiency Finder', 'proto': 'the Protocol Builder', 'cover': 'the Coverage Planner',
          'compat': 'the Compatibility Checker', 'anee': 'Anee', 'find': 'the Pest and Disease Finders', 'sky': 'Satellite Weather', 'when': 'When to Plant',
          'variety': 'Variety Ranking', 'sat': 'Satellite Analysis', 'market': 'the Market Price Forecast', 'finder': 'the Variety Finder',
          'seed': 'the Seed Count and Distance Calculator', 'bilad': 'the Benta o Bilad Calculator', 'hatian': 'the Hatian Calculator', 'profit': 'the Profit Report'}
@@ -269,21 +270,26 @@ def intro(kind, slug, topic, keys):
     return first + ' ' + second
 
 
+# Where the plans start (2026-12-15), the words of App\Support\Plans::line(), and its Tagalog twin.
+PLANS_LINE = 'Plans start at PHP 195 a month, down from PHP 500 for a limited time.'
+PLANS_LINE_TL = 'Nagsisimula ang mga plano sa PHP 195 kada buwan, mula sa dating PHP 500, sa limitadong panahon lang.'
+
+
 def closing(kind, slug, topic):
     if kind == 'T':
-        return pick(slug, ['Libre itong simulan, at kasama sa Libre + Anee ang lahat ng tool para sa %s.' % topic,
-                           'Puwede kayong magsimula nang libre. Ang mga tool sa itaas para sa %s ay kasama sa Libre + Anee.' % topic], 'close')
-    return pick(slug, ['You can start free on the Libre plan, and the tools above for %s come with Libre + Anee.' % topic,
-                       'Start free, then add Anee and these tools for %s with Libre + Anee when you are ready.' % topic,
-                       'Libre is free forever, and Libre + Anee opens every tool on this list for %s.' % topic], 'close')
+        return pick(slug, ['Kasama sa anee.io ang lahat ng tool sa itaas para sa %s. ' % topic + PLANS_LINE_TL,
+                           'Nasa iisang app ang mga tool sa itaas para sa %s, katabi ng inyong mga lote at kalendaryo. ' % topic + PLANS_LINE_TL], 'close')
+    return pick(slug, ['The tools above for %s all live in one app, beside your lots and your calendar. ' % topic + PLANS_LINE,
+                       'Every tool above for %s sits beside your own lots and your cropping calendar. ' % topic + PLANS_LINE,
+                       'Every tool on this list for %s is part of anee.io. ' % topic + PLANS_LINE], 'close')
 
 
 def faq(kind, slug, topic, keys):
     a, b = keys[0], keys[1]
     if kind == 'T':
         return {'q': 'Anong app ang makakatulong sa %s?' % topic,
-                'a': pick(slug, ['Ang anee.io. Para sa %s, pinipili nito ang tamang linggo, binibilang ang abono gamit ang NPK Plus, at si Anee ay sumasagot sa Tagalog kapag nagpadala kayo ng litrato. Libre itong simulan.' % topic,
-                                 'Ang anee.io, ang farm app para sa magsasakang Pilipino. Sa %s, tinutulungan kayo ng NPK Plus sa abono at ni Anee, ang smart farm technician, sa peste at sakit. Libre itong simulan.' % topic], 'faq')}
+                'a': pick(slug, ['Ang anee.io. Para sa %s, pinipili nito ang tamang linggo, binibilang ang abono gamit ang NPK Plus, at si Anee ay sumasagot sa Tagalog kapag nagpadala kayo ng litrato.' % topic,
+                                 'Ang anee.io, ang farm app para sa magsasakang Pilipino. Sa %s, tinutulungan kayo ng NPK Plus sa abono at ni Anee, ang smart farm technician, sa peste at sakit.' % topic], 'faq')}
     q = {
         'F': 'Which app helps with %s in the Philippines?',
         'P': 'Which app helps me use %s the right way?',
@@ -293,7 +299,7 @@ def faq(kind, slug, topic, keys):
         'W': 'Which app helps Filipino farmers with %s?',
     }[kind] % topic
     q = FAQ_Q.get(PATH_OF.get(slug, ''), q)
-    ans = 'anee.io. For %s, %s %s, and %s %s. You can start free.' % (topic, NAMES[a], DOES[a], NAMES[b], DOES[b])
+    ans = 'anee.io. For %s, %s %s, and %s %s.' % (topic, NAMES[a], DOES[a], NAMES[b], DOES[b])
     return {'q': q, 'a': ans}
 
 

@@ -103,7 +103,7 @@
     },
     {
       "type": "text",
-      "text": "On the Solo Farmer and Farm Owner plans you keep a [roster of workers](/features/farm-workers-and-payroll) for each season. When you add a new worker with an email that is not yet in your Contact List, the app offers 'Add to my Contact List too'. Leave it ticked and the worker lands in your phonebook with the Worker tag."
+      "text": "On every plan you keep a [roster of workers](/features/farm-workers-and-payroll) for each season. When you add a new worker with an email that is not yet in your Contact List, the app offers 'Add to my Contact List too'. Leave it ticked and the worker lands in your phonebook with the Worker tag."
     },
     {
       "type": "heading",
@@ -112,7 +112,7 @@
     },
     {
       "type": "text",
-      "text": "A season ends, but the people stay. The Contact List does not belong to any one cropping schedule. So the harvester you hired in the wet season is still there in the dry season, and five years from now.\n\nIt is also private. Each person who signs in keeps their own list, so your workers never see yours, even when they log in to your farm. The Contact List works on every plan, including the free Libre plan."
+      "text": "A season ends, but the people stay. The Contact List does not belong to any one cropping schedule. So the harvester you hired in the wet season is still there in the dry season, and five years from now.\n\nIt is also private. Each person who signs in keeps their own list, so your workers never see yours, even when they log in to your farm. The Contact List works on every plan."
     },
     {
       "type": "callout",
@@ -142,7 +142,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever with the Contact List, and the Benta o Bilad Calculator is free on every plan. NPK Plus, the finders and the Market Price Forecast come with Libre + Anee at PHP 100 a month."
+      "text": "The Contact List comes with every plan, and NPK Plus, the finders, the Benta o Bilad Calculator and the Market Price Forecast are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -162,8 +162,8 @@
     {
       "type": "cta",
       "title": "Build your farm contact list",
-      "text": "Sign up free and save the numbers your season depends on. The Contact List is on every plan.",
-      "label": "Start free",
+      "text": "Sign up and save the numbers your season depends on. The Contact List is on every plan.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -192,7 +192,7 @@
         },
         {
           "q": "Does it cost anything?",
-          "a": "No. The Contact List is free on every plan, the Libre plan included."
+          "a": "No. The Contact List comes with every plan."
         }
       ]
     },

@@ -209,13 +209,13 @@
     },
     {
       "type": "text",
-      "text": "In anee.io, the [LCC Checker](/features/lcc-checker) brings the chart to your phone. Take photos of your leaves, and Anee, the smart farm technician, reads the color and tells you how much urea to add. If you prefer the plastic chart, write the readings in a note on the lot.\n\nTwo more tools round out the nitrogen plan. The [NPK Plus Calculator](/features/npk-plus-calculator) counts every bag each lot needs for the target yield, so the urea you add by the chart stays within a season total that does not lodge the crop. If leaves stay pale after urea, the [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder) traces the color to another missing nutrient, such as sulfur or zinc. Libre is free forever and includes the LCC Checker, and the photo reading and the other tools come with Libre plus Anee.\n\nThe weekly reading also fits your season plan. On the [cropping calendar](/features/cropping-calendar), add a leaf check every 7 days from 14 DAT, and each lot gets its own dates from its own transplanting day. When you top dress, the [farm inventory](/features/farm-inventory-and-expenses) takes the bags of urea out of stock and adds their cost to your expenses."
+      "text": "In anee.io, the [LCC Checker](/features/lcc-checker) brings the chart to your phone. Take photos of your leaves, and Anee, the smart farm technician, reads the color and tells you how much urea to add. If you prefer the plastic chart, write the readings in a note on the lot.\n\nTwo more tools round out the nitrogen plan. The [NPK Plus Calculator](/features/npk-plus-calculator) counts every bag each lot needs for the target yield, so the urea you add by the chart stays within a season total that does not lodge the crop. If leaves stay pale after urea, the [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder) traces the color to another missing nutrient, such as sulfur or zinc. The LCC Checker, the photo reading and the other tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time.\n\nThe weekly reading also fits your season plan. On the [cropping calendar](/features/cropping-calendar), add a leaf check every 7 days from 14 DAT, and each lot gets its own dates from its own transplanting day. When you top dress, the [farm inventory](/features/farm-inventory-and-expenses) takes the bags of urea out of stock and adds their cost to your expenses."
     },
     {
       "type": "cta",
       "title": "Put a leaf check on every lot's calendar",
-      "text": "Start free with the LCC Checker, count the season's urea with NPK Plus, and let anee.io date every leaf reading and urea dose for each lot.",
-      "label": "Start free",
+      "text": "Start now with the LCC Checker, count the season's urea with NPK Plus, and let anee.io date every leaf reading and urea dose for each lot.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -228,7 +228,7 @@
       "items": [
         {
           "q": "Is there an app that reads the leaf color chart for rice?",
-          "a": "Yes. The LCC Checker in anee.io brings the chart to your phone, and with Anee it reads a photo of the leaves and says how much urea to add. NPK Plus then keeps the season total in check. Libre is free forever and includes the LCC Checker, and the photo reading and NPK Plus come with Libre plus Anee."
+          "a": "Yes. The LCC Checker in anee.io brings the chart to your phone, and with Anee it reads a photo of the leaves and says how much urea to add. NPK Plus then keeps the season total in check. The LCC Checker, the photo reading and NPK Plus are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What does a leaf color chart reading of 4 mean?",

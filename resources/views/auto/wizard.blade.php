@@ -2050,7 +2050,7 @@
         $('auWSub').textContent = (S.canWorkers ? 'Anee gives out the work by who can come, and emails each one their day.' : 'Anee gives out the work by who can come.')
             + ' Tap a day to set it: a whole day, the morning only, the afternoon only, or a day off.';
         $('auWNote').hidden = S.canWorkers;
-        $('auWNote').textContent = 'On your plan the helpers are kept for planning only. Worker cards, their logins and their morning emails come with Solo Farmer.';
+        $('auWNote').textContent = 'On your plan the helpers are kept for planning only. Worker cards, their logins and their morning emails come with ' + @json(\App\Support\Tier::withPlan(\App\Support\Tier::farmUnlocksAt('workerLogins'))) + '.';
         paintGwOpen();
         $('auWorkers').innerHTML = S.crewList.map((w, i) => '<div class="au-w" data-w="' + i + '"><div class="au-w-top"><input type="text" class="form-input" data-wf="name" value="' + esc(w.name) + '" placeholder="Name" maxlength="255">'
             + '<button type="button" class="au-x" data-wx aria-label="Remove">✕</button></div>'

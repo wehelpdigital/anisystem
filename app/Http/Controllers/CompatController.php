@@ -322,7 +322,7 @@ class CompatController extends Controller
             'unlimited' => $credits->unlimited((int) $payer->id),
             'canUse' => Tier::farmCan('aiAnalyses') && $payer->canUseAi() && $settings->isUsable(),
             'tierLocked' => ! Tier::farmCan('aiAnalyses'),
-            'whyNot' => ! Tier::farmCan('aiAnalyses') ? Tier::farmUnlocksAt('aiAnalyses') === 'libreAnee' ? 'Anee checking online comes with Libre + Anee and every plan above it. The checker itself stays yours.' : 'Anee checking online is not on this plan.'
+            'whyNot' => ! Tier::farmCan('aiAnalyses') ? 'Anee checking online comes with ' . Tier::withPlan(Tier::farmUnlocksAt('aiAnalyses')) . ' and every plan above it. The checker itself stays yours.'
                 : (! $payer->canUseAi() ? Tier::aneeNeeds($payer, 'The online check') : (! $settings->isUsable() ? 'Anee is not switched on yet. Please check back soon.' : null)),
         ]);
     }

@@ -6,7 +6,7 @@
   "category": "Records",
   "title": "Harvest Records: Yield, Moisture, Price and Buyer per Lot",
   "metaTitle": "Harvest Records App: Yield, Moisture, Price and Buyer",
-  "metaDescription": "Harvest records per lot: yield, moisture, price and buyer, with the Benta o Bilad Calculator and Market Price Forecast to sell right. Start free on anee.io.",
+  "metaDescription": "Harvest records per lot: yield, moisture, price and buyer, with the Benta o Bilad Calculator and Market Price Forecast to sell right, on anee.io.",
   "focusKeyword": "harvest records",
   "keywords": [
     "harvest records",
@@ -45,7 +45,7 @@
     },
     {
       "type": "text",
-      "text": "Every observation also takes notes, photos and tags, and video clips come with the Solo Farmer and Farm Owner plans. If the season already has the picture, pick it from the [farm photo gallery](/features/farm-photo-gallery) instead of taking it again."
+      "text": "Every observation also takes notes, photos, tags and video clips. If the season already has the picture, pick it from the [farm photo gallery](/features/farm-photo-gallery) instead of taking it again."
     },
     {
       "type": "heading",
@@ -94,7 +94,7 @@
       "items": [
         "The [profit report](/features/profit-report) sets your yield and selling price against what the season spent. It will not run without a yield entry, so it never shows a made up profit.",
         "[Anee's season report](/features/anee-season-report) reads your observations when she writes the story of the season.",
-        "[View as Protocol](/features/view-as-protocol) puts each lot's yield and price under the tasks that produced it.",
+        "The [profit report](/features/profit-report) puts each lot's yield and price beside what it cost.",
         "Your [farm documentation](/features/farm-documentation) keeps the protocol and receipts of the same season."
       ]
     },
@@ -126,7 +126,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and the Benta o Bilad and Hatian calculators are free on every plan. The Market Price Forecast and the analyses come with Libre + Anee at PHP 100 a month."
+      "text": "The Benta o Bilad and Hatian calculators, the Market Price Forecast and the analyses are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -145,9 +145,9 @@
     },
     {
       "type": "cta",
-      "title": "Start your harvest records free",
-      "text": "Observations are on every plan, including the free Libre plan. Sign up and record your next harvest lot by lot.",
-      "label": "Start free",
+      "title": "Start your harvest records today",
+      "text": "Observations are on every plan. Sign up and record your next harvest lot by lot.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -176,7 +176,7 @@
         },
         {
           "q": "Do harvest records cost anything?",
-          "a": "No. Observations are on every plan, the free Libre plan included. Video clips need Solo Farmer or Farm Owner, and Anee's season report runs on credits."
+          "a": "No. Observations and their video clips are on every plan, and Anee's season report runs on credits."
         }
       ]
     },

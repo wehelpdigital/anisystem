@@ -1,10 +1,10 @@
 @extends('layouts.public')
 
-{{-- TUTORIAL. Rewritten 2026-10-07 (audit) to match the app as it is now: an
-     account is confirmed by an emailed link, Libre is free forever so
-     nothing is paid to start, workers and inventory are Solo Farmer and up,
-     Anee is Libre + Anee and up, all reports past Labor are Solo Farmer and
-     up, and a plan is paid from My Subscription (the QR, which any bank or
+{{-- TUTORIAL. Rewritten 2026-10-07 (audit) to match the app as it is now, and
+     again 2026-12-15 (no free plan, monthly only, no plan named on a public
+     page, the one price line): an account is confirmed by an emailed link,
+     workers, inventory and the finders are on every plan, Anee and the
+     reports are part of anee.io, and a plan is paid from My Subscription (the QR, which any bank or
      wallet app pays, or a bank transfer at home; PayPal abroad; a wallet is
      never named, the owner's rule of 2026-10-17) with the receipt checked by
      Anee or by a person. The ten
@@ -19,12 +19,10 @@
     $fast = $ph && $payCfg['aiAutoApprove'];
     $fee = (float) $payCfg['gcashFee'];
     $payWays = $ph ? 'any bank or wallet app' : $pay;
-    $price = fn ($tier) => $R::priceTag($R::tierPrice($tier, 'month'));
-    $tierName = fn ($tier) => config('tiers.' . $tier . '.name');
 @endphp
 
 @section('title', 'anee.io Tutorial: Your First Season, Step by Step')
-@section('meta_description', 'A step by step anee.io tutorial: start free, add your lots, plan with When to Plant and NPK Plus, ask Anee about a pest, and read the harvest reports.')
+@section('meta_description', 'A step by step anee.io tutorial: sign up, add your lots, plan with When to Plant and NPK Plus, ask Anee about a pest, and read the harvest reports.')
 
 @section('content')
 
@@ -40,7 +38,7 @@
                 From Sign Up to Harvest, <span class="bg-gradient-to-r from-accent-300 to-accent-500 bg-clip-text text-transparent">Step by Step</span>
             </h1>
             <p class="mt-5 max-w-2xl mx-auto text-brand-100 text-base sm:text-lg">
-                Your first season on anee.io in ten short steps, from a free account to the reports at the end. Nothing to pay to start.
+                Your first season on anee.io in ten short steps, from sign up to the reports at the end.
             </p>
         </div>
     </section>
@@ -51,8 +49,8 @@
             @php
                 $steps = [
                     [
-                        'title' => 'Create your free account',
-                        'text' => 'Tap "Create your free account" and fill in your name, mobile number, email and a password. We send a link to your email: open it to confirm, and you are in. The Libre plan is free forever, so there is nothing to pay to start.',
+                        'title' => 'Create your account',
+                        'text' => 'Tap "Start now" and fill in your name, mobile number, email and a password. We send a link to your email: open it to confirm. Then pick a plan and pay for the month, the way it is shown under Plans and payment below, and your farm opens.',
                         'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>',
                     ],
                     [
@@ -62,17 +60,17 @@
                     ],
                     [
                         'title' => 'Add your lots',
-                        'text' => 'Add each field as a lot with its name, size, crop and variety, and set its day zero: the day it was sown or planted. Every task then falls on the right date for that lot, even when lots are sown a week apart. Libre has one lot per season, ' . $tierName('solo') . ' five, and ' . $tierName('owner') . ' as many as you need.',
+                        'text' => 'Add each field as a lot with its name, size, crop and variety, and set its day zero: the day it was sown or planted. Every task then falls on the right date for that lot, even when lots are sown a week apart. Each plan keeps its own number of lots per season, and the bigger plans keep more.',
                         'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5-2V6l5 2m0 12l6-2m-6 2V8m6 10l5 2V8l-5-2m0 12V6m0 0L9 8"/>',
                     ],
                     [
                         'title' => 'Plan every task on the board',
-                        'text' => 'This is the heart of anee.io. Add each task on its day and lot: land preparation, sowing, fertilizer, sprays and harvest. Irrigation and hired services, like a tractor or a drone spray, go on the same board. Keep ideas as drafts and save versions to compare two plans. You can also write the whole season first in the Protocol Builder and make the season from it. With ' . $tierName('libreAnee') . ', When to Plant picks the best week, Variety Ranking picks the seed, the Crop Protocol Analysis writes every fertilizer and spray for your lot, and NPK Plus counts the bags before you buy them.',
+                        'text' => 'This is the heart of anee.io. Add each task on its day and lot: land preparation, sowing, fertilizer, sprays and harvest. Irrigation and hired services, like a tractor or a drone spray, go on the same board. Keep ideas as drafts and save versions to compare two plans. You can also write the whole season first in the Protocol Builder and make the season from it. When to Plant picks the best week, Variety Ranking picks the seed, and NPK Plus counts the bags before you buy them.',
                         'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>',
                     ],
                     [
                         'title' => 'Add your workers and materials',
-                        'text' => 'On the ' . $tierName('solo') . ' plan and up, add your workers with their daily rates, and stock the Inventory with your seed, fertilizer and sprays and what they cost. Put people and materials on each task, and the labor and material costs add themselves up.',
+                        'text' => 'Add your workers with their daily rates, and stock the Inventory with your seed, fertilizer and sprays and what they cost. Put people and materials on each task, and the labor and material costs add themselves up.',
                         'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4zm6-2a3 3 0 10-3-3"/>',
                     ],
                     [
@@ -82,12 +80,12 @@
                     ],
                     [
                         'title' => 'Follow the growth stage and the weather',
-                        'text' => 'Each lot shows its growth stage today, what to do now and what to watch for, with the weather for your farm beside it, so a spray is not wasted on the day before the rain. Libre shows the weather for today and tomorrow, and the paid plans show the days after.',
+                        'text' => 'Each lot shows its growth stage today, what to do now and what to watch for, with the weather for your farm beside it, so a spray is not wasted on the day before the rain.',
                         'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>',
                     ],
                     [
                         'title' => 'Ask Anee when something looks wrong',
-                        'text' => 'Send Anee a photo of the sick leaf and ask ' . ($ph ? 'in Tagalog or English' : 'in plain English') . '. She answers with your season in mind: the lot, its stage, the weather and what you already applied. The Pest Finder and Disease Finder list only the products registered for that problem on your crop. Anee and the finders come with ' . $tierName('libreAnee') . ' for ' . $price('libreAnee') . ' a month, and with every plan above it.',
+                        'text' => 'Send Anee a photo of the sick leaf and ask ' . ($ph ? 'in Tagalog or English' : 'in plain English') . '. She answers with your season in mind: the lot, its stage, the weather and what you already applied. The Pest Finder and Disease Finder list only the products registered for that problem on your crop. The finders come with every plan, and Anee is part of anee.io.',
                         'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>',
                     ],
                     [
@@ -97,7 +95,7 @@
                     ],
                     [
                         'title' => 'See what the season earned',
-                        'text' => 'Your records add up on their own. The Labor Report comes with every plan, and the Expenses and Profit reports and Anee\'s Season Report come with ' . $tierName('solo') . ' and up. To share the plan, export it as a document or a presentation for your workers.',
+                        'text' => 'Your records add up on their own in the Labor, Expenses and Profit reports, and Anee\'s Season Report reads the whole season with you. To share the plan, export it as a document or a presentation for your workers.',
                         'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16v-4m5 4V8m5 8v-6"/>',
                     ],
                 ];
@@ -125,22 +123,25 @@
             </ol>
 
             <div class="mt-12 text-center reveal">
-                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Create your free account</a>
-                <p class="mt-3 text-sm text-gray-500">Free forever on Libre. No card needed.</p>
+                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
+                <p class="mt-3 text-sm text-gray-500">{{ \App\Support\Plans::line(false) }}</p>
             </div>
         </div>
     </section>
 
     {{-- ================= PLANS AND PAYMENT ================= --}}
-    {{-- The plans from config/tiers (names and prices never typed twice), then
-         how a plan is paid for, in the order the app asks for it. --}}
+    {{-- The price in one line (App\Support\Plans, 2026-12-15: no plan cards, no plan named), then how a plan is paid
+         for, in the order the app asks for it. --}}
     <style>
         .tu-plans { display: grid; gap: .75rem; margin-top: 2rem; }
         @media (min-width: 640px) { .tu-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } }
         .tu-plan { display: flex; flex-direction: column; gap: .35rem; padding: 1.1rem 1.2rem; border-radius: 1.1rem; background: #fff; border: 1px solid #e5ebdf;
             transition: transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1), border-color .28s cubic-bezier(.22,1,.36,1); }
         .tu-plan:hover { transform: translateY(-3px); border-color: #b9d69a; box-shadow: 0 18px 34px -26px rgb(20 33 12 / .55); }
-        .tu-plan.is-free { border-color: #b9d69a; background: linear-gradient(170deg, #f3f8ec, #fff 70%); }
+        .tu-price { margin-top: 2rem; padding: 1.4rem 1.2rem; border-radius: 1.3rem; background: #fff; border: 2px solid #f5c518; text-align: center; }
+        .tu-price b { display: block; font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: #14210c; }
+        .tu-price .ofc { margin-top: .7rem; }
+        .tu-price p { margin-top: .8rem; font-size: .92rem; line-height: 1.6; color: #4b5563; }
         .tu-plan-top { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
         .tu-plan-top b { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 800; color: #14210c; }
         .tu-plan-top span { flex: none; font-weight: 800; color: #2f5219; }
@@ -162,35 +163,18 @@
         <div class="max-w-3xl mx-auto px-4 sm:px-6">
             <div class="text-center reveal">
                 <p class="text-sm font-bold uppercase tracking-wider text-brand-600">Plans and payment</p>
-                <h2 class="mt-2 font-heading text-3xl sm:text-4xl font-bold text-ink text-balance">Start Free, Upgrade When You Need More</h2>
-                <p class="mt-3 text-gray-600">Every step above works on the free plan, except where it names a paid one.</p>
+                <h2 class="mt-2 font-heading text-3xl sm:text-4xl font-bold text-ink text-balance">Paid by the Month, Ready for This Season</h2>
+                <p class="mt-3 text-gray-600">Every step above works in anee.io. Move to a bigger plan whenever your farm needs more.</p>
             </div>
-            @php
-                $plans = [
-                    ['libre', 'One season with one lot, the LCC Checker, the Benta o Bilad and Hatian calculators, the board, notes, growth stages, weather for today and tomorrow, and the Labor Report.'],
-                    ['libreAnee', 'Everything in Libre, plus Anee and every analysis and calculator: chat with photos, When to Plant, What to Plant, Variety Ranking, NPK Plus, the pest, disease and weed finders, Satellite Analysis and Realign by Anee.'],
-                    ['solo', 'Three active seasons with five lots each, workers, inventory, all the reports and the full weather.'],
-                    ['owner', 'No limit on seasons or lots, a login for each worker, and the Collab Room for your team.'],
-                ];
-            @endphp
-            <div class="tu-plans">
-                @foreach ($plans as $i => [$key, $line])
-                    {{-- The team plan's price lives on the pricing page only (2026-12-02, the owner). --}}
-                    @php $p = $R::tierPrice($key, 'month'); $team = $key === 'owner'; @endphp
-                    <div class="tu-plan reveal {{ ! $p ? 'is-free' : '' }}" style="--reveal-delay: {{ $i * 0.06 }}s">
-                        <div class="tu-plan-top">
-                            <b>{{ $tierName($key) }}</b>
-                            <span>@if ($team)<a href="{{ route('pricing') }}">See pricing</a>@elseif ($p){{ $R::priceTag($p) }} <small>a month</small>@else Free <small>forever</small>@endif</span>
-                        </div>
-                        <p>{{ $line }}</p>
-                    </div>
-                @endforeach
+            <div class="tu-price reveal">
+                <b>{{ \App\Support\Plans::line(false) }}</b>
+                @include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'light'])
+                <p>Every plan has the farm calendar and cropping schedules, the How to Plant Library, the pest, disease, weed and nutrient deficiency finders, workers and pay, inventory, expenses, harvest records and offline mode.</p>
             </div>
-
             <div class="tu-pay reveal">
                 <h3>How to pay for a plan</h3>
                 <ol>
-                    <li>In the app, open <b>My Subscription</b> and pick a plan, by the month or by the year.</li>
+                    <li>In the app, open <b>My Subscription</b> and pick a plan for the month.</li>
                     <li>
                         @if ($ph)
                             Scan the QR code shown and pay from <b>{{ $payWays }}</b>.@if ($fee > 0) A {{ $R::priceTag($fee) }} processing fee is added.@endif
@@ -208,8 +192,7 @@
             </div>
 
             <div class="tu-links reveal">
-                <a href="{{ route('pricing') }}" class="btn btn-accent">See the prices</a>
-                <a href="{{ route('pricing.compare') }}" class="btn btn-outline">Compare every plan</a>
+                <a href="{{ route('pricing') }}" class="btn btn-accent">See the plans</a>
             </div>
         </div>
     </section>
@@ -242,7 +225,7 @@
                     ],
                     [
                         'q' => 'What happens when my plan ends?',
-                        'a' => 'You go back to the free Libre plan. Nothing is deleted: your seasons, lots, workers and records stay exactly where they are. The tools above Libre lock until you renew, and you can renew any time.',
+                        'a' => 'Nothing is deleted: your seasons, lots, workers and records stay exactly where they are. The tools lock until you renew, and you can renew any time.',
                     ],
                     [
                         'q' => 'Is my farm data safe?',
@@ -254,7 +237,7 @@
                     ],
                     [
                         'q' => 'Can I manage more than one farm or season?',
-                        'a' => 'Yes. Each season is its own cropping schedule, and you switch between them any time. Libre keeps one active season, ' . $tierName('solo') . ' three, and ' . $tierName('owner') . ' as many as you need. Closed seasons stay on record so you can look back and compare.',
+                        'a' => 'Yes. Each season is its own cropping schedule, and you switch between them any time. Each plan keeps its own number of active seasons, and the bigger plans keep more. Closed seasons stay on record so you can look back and compare.',
                     ],
                     [
                         'q' => 'What are DAS, DAP and DAT?',
@@ -306,7 +289,7 @@
             </p>
             <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
                 <a href="{{ route('contact') }}" class="btn btn-accent btn-lg">Contact us</a>
-                <a href="{{ route('signup') }}" class="btn btn-lg border-2 border-white/70 text-white bg-white/5 hover:bg-white/15">Create your free account</a>
+                <a href="{{ route('signup') }}" class="btn btn-lg border-2 border-white/70 text-white bg-white/5 hover:bg-white/15">Start now</a>
             </div>
         </div>
     </section>

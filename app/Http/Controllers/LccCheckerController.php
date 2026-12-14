@@ -134,7 +134,7 @@ class LccCheckerController extends Controller
             'canUse' => Tier::farmCan('aiAnalyses') && $payer->canUseAi() && $settings->isUsable(),
             // The plan, not the credits, is what stands in the way: the Anee card opens the upgrade sheet.
             'tierLocked' => ! Tier::farmCan('aiAnalyses'),
-            'whyNot' => ! Tier::farmCan('aiAnalyses') ? 'Anee reading the photos comes with Libre + Anee and every plan above it. Reading your own chart stays free.'
+            'whyNot' => ! Tier::farmCan('aiAnalyses') ? 'Anee reading the photos comes with ' . Tier::withPlan(Tier::farmUnlocksAt('aiAnalyses')) . ' and every plan above it. Reading your own chart stays yours.'
                 : (! $payer->canUseAi() ? Tier::aneeNeeds($payer, 'The photo reading') : (! $settings->isUsable() ? 'Anee is not switched on yet. Please check back soon.' : null)),
             'aneeFace' => $settings->faceUrl(),
             'panels' => self::PANELS,

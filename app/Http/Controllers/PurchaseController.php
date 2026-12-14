@@ -30,14 +30,13 @@ class PurchaseController extends Controller
 
     private function toCheckout(?string $planKey)
     {
-        if (in_array((string) $planKey, ['libre-anee', 'libreAnee'], true)) {
-            return redirect()->route('checkout', ['item' => 'libreAnee:month']);
-        }
-        if (preg_match('/^(solo|owner)(?:[-:](month|year))?$/', (string) $planKey, $m)) {
-            return redirect()->route('checkout', ['item' => $m[1] . ':' . ($m[2] ?? 'month')]);
-        }
+        // Since 2026-12-15 every way to a plan goes through the plans page (each plan above offered once), the old
+        // plans' names read as their new plan: 'libre-anee' as Binhi, 'solo' as Uhay, 'owner' as Ani.
+        $key = preg_replace('/[-:](month|year)$/', '', (string) $planKey);
+        $key = $key === 'libre-anee' ? 'libreAnee' : $key;
+        $to = \App\Support\Plans::alias($key);
 
-        return redirect()->route('account.subscription');
+        return redirect()->route('plans.choose', in_array($to, \App\Support\Plans::ladder(), true) ? ['to' => $to] : []);
     }
 
     /** The old plans page, kept for the record (no route leads here now). */

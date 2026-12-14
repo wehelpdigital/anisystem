@@ -5,7 +5,8 @@
      2026-10-18 (the owner: "they need to purchase libre plus to have access
      to these tools"): the sheet sells the plan. Used as a sheet on the
      dashboard (any tile with [data-field-pack] opens it) and as the body of
-     the locked tool page. $mode: 'sheet' (default) or 'page'. App\Support\FieldPack. --}}
+     the locked tool page. $mode: 'sheet' (default) or 'page'. App\Support\FieldPack.
+     Since 2026-12-15 every paid plan has them (Binhi up), so this shows only where a farm has no plan. --}}
 @php
     $fpMode = $mode ?? 'sheet';
     $fpPlanItem = \App\Support\ManualPay::item(\App\Support\FieldPack::PLAN . ':month');
@@ -86,12 +87,12 @@
                 <p class="fp-or">The farm you work on does not have the field helpers yet. Ask the farm owner to upgrade to <?= e($fpPlanName) ?>.</p>
             <?php else: ?>
                 <?php if ($fpPrice): ?>
-                    <div class="fp-price"><b><?= e($fpPrice) ?></b><span>a month, with Anee too</span></div>
+                    <div class="fp-price"><b><?= e($fpPrice) ?></b><span>a month</span></div>
                 <?php endif; ?>
                 <div class="fp-acts">
-                    <a href="<?= e($fpPlanItem ? route('checkout', ['item' => \App\Support\FieldPack::PLAN . ':month']) : route('account.subscription')) ?>" class="btn btn-lg fp-go">Upgrade to <?= e($fpPlanName) ?><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    <a href="<?= e(route('plans.choose', ['to' => \App\Support\FieldPack::PLAN])) ?>" class="btn btn-lg fp-go">Start <?= e($fpPlanName) ?><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                 </div>
-                <p class="fp-or"><?= e($fpPlanName) ?> keeps everything you have on Libre and adds the field helpers and Anee. <a href="<?= e(route('account.subscription')) ?>">See every plan</a></p>
+                <p class="fp-or">Every plan has the field helpers, from <?= e($fpPlanName) ?> up. <a href="<?= e(route('plans.choose')) ?>">See every plan</a></p>
             <?php endif; ?>
         </div>
         <?php return ob_get_clean();

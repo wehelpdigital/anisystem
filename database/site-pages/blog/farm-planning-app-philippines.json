@@ -6,7 +6,7 @@
   "category": "Farm Apps",
   "title": "What Is the Best Farm Planning App for Small Rice Farmers in the Philippines?",
   "metaTitle": "Farm Planning App for Rice Farmers: What to Look For",
-  "metaDescription": "Choosing a farm planning app for a palay farm? See how anee.io picks the planting weeks, counts the fertilizer and dates every task, starting free.",
+  "metaDescription": "Choosing a farm planning app for a palay farm? See how anee.io picks the planting weeks, counts the fertilizer and dates every task.",
   "focusKeyword": "farm planning app",
   "keywords": [
     "farm planning app",
@@ -15,7 +15,7 @@
     "Rice Crop Manager",
     "Binhing Palay app"
   ],
-  "excerpt": "The best farm planning app for a small rice farm in the Philippines plans the season before it starts, then dates every task from your own transplanting or sowing day. anee.io does both. The When to Plant Analysis picks the best weeks from twenty years of your town's weather, NPK Plus counts the bags for your target yield, and the Crop Protocol Analysis writes every task on its date. It runs on an ordinary phone, and the Libre plan is free forever.",
+  "excerpt": "The best farm planning app for a small rice farm in the Philippines plans the season before it starts, then dates every task from your own transplanting or sowing day. anee.io does both. The When to Plant Analysis picks the best weeks from twenty years of your town's weather, NPK Plus counts the bags for your target yield, and the Protocol Builder puts every task on its date. It runs on an ordinary phone.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-planning-app-philippines.webp",
     "alt": "A farmer prepares a flooded plot for rice planting, the start of the season a farm planning app dates every task from",
@@ -39,7 +39,7 @@
         "It should know palay growth stages and show the forecast beside the plan, so a top dressing or a spray does not land on the day before rain.",
         "It must run on the phone you already have, keep working where the signal is weak, and answer you in Tagalog or English.",
         "The best app also plans before the season: the planting weeks, the variety and the fertilizer bags, so the crop meets good weather and no sack is wasted.",
-        "anee.io meets these checks and starts free. Libre is free forever, and Anee with every analysis and calculator comes with Libre plus Anee at PHP 100 a month, paid from any bank or wallet app."
+        "anee.io meets these checks. Plans start at PHP 195 a month, down from PHP 500 for a limited time. You pay from any bank or wallet app."
       ]
     },
     {
@@ -98,12 +98,12 @@
         [
           "Costs and labor in one place",
           "You only see profit if every peso is written down",
-          "Workers, materials and profit reports on Solo Farmer and up"
+          "Workers, materials and profit reports"
         ],
         [
           "Price in pesos, local payment",
           "A dollar credit card keeps many farmers out",
-          "A free plan, and paid plans you pay from any bank or wallet app"
+          "Monthly plans you pay from any bank or wallet app"
         ],
         [
           "Records you can reuse",
@@ -172,13 +172,13 @@
         "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks to plant from twenty years of your town's weather and the season outlook, so the palay flowers away from typhoons and dry spells.",
         "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for your lot by yield and by pest and weather tolerance, before you buy seed.",
         "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs to reach the target yield, so the crop is fed and no sack is wasted.",
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your lot, every fertilizer, spray and task, dated from day zero.",
+        "**[Protocol Builder](/features/protocol-builder)** holds the whole season for your crop, every fertilizer, spray and task, dated from day zero.",
         "**[Satellite Weather](/features/satellite-weather)** shows rain and typhoons near the lot, so a spray or a top dressing moves before the storm."
       ]
     },
     {
       "type": "text",
-      "text": "Libre is free forever. Add Anee and these tools with Libre plus Anee when you are ready, and AI credits apply to her runs."
+      "text": "Anee and these tools are part of anee.io, and AI credits apply to her runs."
     },
     {
       "type": "heading",
@@ -194,7 +194,7 @@
         },
         {
           "title": "Write or import the plan",
-          "text": "Use the [Protocol Builder](/features/protocol-builder) to put each task on its DAT, with materials and rates. Or ask Anee for a Crop Protocol Analysis, which uses credits."
+          "text": "Use the [Protocol Builder](/features/protocol-builder) to put each task on its DAT, with materials and rates. Or write it in the Protocol Builder and ask Anee to review it, which uses credits."
         },
         {
           "title": "Let the calendar date it",
@@ -223,53 +223,21 @@
     },
     {
       "type": "text",
-      "text": "These are anee.io's own prices in pesos, as shown on the [pricing page](/pricing). You can start on the free plan and move up only when the farm needs it."
-    },
-    {
-      "type": "table",
-      "caption": "anee.io plans for a rice farmer",
-      "rows": [
-        [
-          "Plan",
-          "Price",
-          "Good for",
-          "Limits"
-        ],
-        [
-          "Libre",
-          "Free",
-          "Trying it on one lot",
-          "1 season with 1 lot, 2 days of weather, ads, no Anee"
-        ],
-        [
-          "Libre plus Anee",
-          "PHP 100 a month or PHP 1,000 a year",
-          "Adding Anee and her analyses",
-          "Same farm limits and ads as Libre"
-        ],
-        [
-          "Solo Farmer",
-          "PHP 200 a month or PHP 1,800 a year",
-          "A family farm with hired help",
-          "3 seasons, up to 5 lots each, 30 credits each renewal"
-        ],
-        [
-          "Farm Owner",
-          "See the pricing page",
-          "A farm with a team",
-          "No cap on lots, worker logins, 100 credits each renewal"
-        ]
-      ]
+      "text": "Plans start at PHP 195 a month, down from PHP 500 for a limited time. The [pricing page](/pricing) shows each plan. Start with the plan your farm needs now and move up only when it needs more."
     },
     {
       "type": "text",
-      "text": "Pay from any bank or wallet app. A fair test is one lot on Libre for a full season, then decide if you need more."
+      "text": "Every plan has the cropping calendar, growth stages, the finders, workers, inventory and harvest records, for as many lots as you farm. Anee, the When to Plant Analysis, NPK Plus and the reports are part of anee.io too."
+    },
+    {
+      "type": "text",
+      "text": "Pay from any bank or wallet app. A fair test is one lot for a full season, then decide if you need more."
     },
     {
       "type": "cta",
-      "title": "Plan your next palay season free",
-      "text": "Start free, then let the When to Plant Analysis and NPK Plus plan your lot and anee.io date the whole season for you.",
-      "label": "Start free",
+      "title": "Plan your next palay season",
+      "text": "Start now, let the When to Plant Analysis and NPK Plus plan your lot and anee.io date the whole season for you.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -305,8 +273,8 @@
       "ordered": false,
       "items": [
         "Anee needs internet and uses credits. The board keeps working offline, but her answers and analyses wait for a signal.",
-        "Libre covers one active season with one lot, two days of weather and a few ads.",
-        "Workers, inventory and all the reports start at Solo Farmer. Worker logins and the Collab Room need Farm Owner.",
+        "Every plan has the How to Plant Library, the Pest, Disease and Nutrient Deficiency Finders, the Weed Helper, the Variety Finder and Latest in Agriculture, with your calendar, workers, inventory, expenses and harvest records.",
+        "The reports are part of anee.io too. Worker logins are part of anee.io too.",
         "NPK Plus and the analyses read your lot's soil answers, but anee.io is not a soil laboratory. A soil test or MOET still tells you what your soil lacks."
       ]
     },
@@ -320,11 +288,11 @@
       "items": [
         {
           "q": "Will a farm planning app raise my yield?",
-          "a": "Yes, a good one does, because it plans the season around your own lot. In anee.io the When to Plant Analysis picks the planting weeks from your town's weather history and outlook, the Variety Ranking Analysis ranks the seed for your lot, and NPK Plus counts the fertilizer for your target yield. That raises the harvest and keeps typhoon, drought and pest losses down. Libre is free forever, and these tools come with Libre plus Anee. See [can anee.io increase my yield](/blog/can-anee-io-increase-my-yield) for the details."
+          "a": "Yes, a good one does, because it plans the season around your own lot. In anee.io the When to Plant Analysis picks the planting weeks from your town's weather history and outlook, the Variety Ranking Analysis ranks the seed for your lot, and NPK Plus counts the fertilizer for your target yield. That raises the harvest and keeps typhoon, drought and pest losses down. Plans start at PHP 195 a month, down from PHP 500 for a limited time. See [can anee.io increase my yield](/blog/can-anee-io-increase-my-yield) for the details."
         },
         {
           "q": "Is there a free farm planning app for rice farmers in the Philippines?",
-          "a": "Yes. anee.io has a free Libre plan with one active season, one lot, the activities board, growth stages and two days of weather, with a few ads. Free government tools such as the Binhing Palay app and the Rice Crop Manager Advisory Service also help with varieties and fertilizer."
+          "a": "Yes. Free government tools such as the Binhing Palay app and the Rice Crop Manager Advisory Service help with varieties and fertilizer. anee.io is a paid app, and plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Can I use a farm planning app without internet in the field?",

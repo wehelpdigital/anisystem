@@ -141,36 +141,33 @@
                         <button type="button" @click="fill('kathleen.madriaga@gmail.com', '')" class="btn btn-outline btn-sm shrink-0">Fill</button>
                     </div>
                     {{-- One account per rung of the tier ladder, for walking
-                         the walls: what Libre refuses, Solo unlocks, and
-                         Owner runs with a crew. --}}
+                         the walls. Since 2026-12-15 (no free plan) the old
+                         Libre account has no plan and meets the paywall, and
+                         the old rungs read as Binhi, Uhay and Ani. --}}
                     <div class="flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <p class="text-sm font-semibold text-gray-800">Libre <span class="font-normal text-gray-400">· free tier</span></p>
+                            <p class="text-sm font-semibold text-gray-800">No plan <span class="font-normal text-gray-400">· the paywall</span></p>
                             <p class="text-xs text-gray-500 truncate">libre.tier@anisystem.test · tier1234</p>
                         </div>
                         <button type="button" @click="fill('libre.tier@anisystem.test', 'tier1234')" class="btn btn-outline btn-sm shrink-0">Fill</button>
                     </div>
-                    {{-- Libre with Anee: the same walls as Libre (one season, no
-                         workers, no inventory) with the chat and the analyses
-                         open, so the difference between the two rungs can be
-                         walked side by side. --}}
                     <div class="flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <p class="text-sm font-semibold text-gray-800">Libre + Anee <span class="font-normal text-gray-400">· {{ \App\Support\Region::priceTag(\App\Support\Region::tierPrice('libreAnee')) }}/mo</span></p>
+                            <p class="text-sm font-semibold text-gray-800">Binhi <span class="font-normal text-gray-400">· {{ \App\Support\Region::priceTag(\App\Support\Region::tierPrice('binhi')) }}/mo</span></p>
                             <p class="text-xs text-gray-500 truncate">anee.tier@anisystem.test · tier1234</p>
                         </div>
                         <button type="button" @click="fill('anee.tier@anisystem.test', 'tier1234')" class="btn btn-outline btn-sm shrink-0">Fill</button>
                     </div>
                     <div class="flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <p class="text-sm font-semibold text-gray-800">Solo Farmer <span class="font-normal text-gray-400">· {{ \App\Support\Region::priceTag(\App\Support\Region::tierPrice('solo')) }} tier</span></p>
+                            <p class="text-sm font-semibold text-gray-800">Uhay <span class="font-normal text-gray-400">· {{ \App\Support\Region::priceTag(\App\Support\Region::tierPrice('uhay')) }}/mo</span></p>
                             <p class="text-xs text-gray-500 truncate">solo.tier@anisystem.test · tier1234</p>
                         </div>
                         <button type="button" @click="fill('solo.tier@anisystem.test', 'tier1234')" class="btn btn-outline btn-sm shrink-0">Fill</button>
                     </div>
                     <div class="flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <p class="text-sm font-semibold text-gray-800">Farm Owner <span class="font-normal text-gray-400">· {{ \App\Support\Region::priceTag(\App\Support\Region::tierPrice('owner')) }} tier</span></p>
+                            <p class="text-sm font-semibold text-gray-800">Ani <span class="font-normal text-gray-400">· {{ \App\Support\Region::priceTag(\App\Support\Region::tierPrice('ani')) }}/mo</span></p>
                             <p class="text-xs text-gray-500 truncate">owner.tier@anisystem.test · tier1234</p>
                         </div>
                         <button type="button" @click="fill('owner.tier@anisystem.test', 'tier1234')" class="btn btn-outline btn-sm shrink-0">Fill</button>
@@ -181,7 +178,7 @@
                          layer changes, in one account. --}}
                     <div class="flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <p class="text-sm font-semibold text-gray-800">USA demo <span class="font-normal text-gray-400">· international · Farm Owner</span></p>
+                            <p class="text-sm font-semibold text-gray-800">USA demo <span class="font-normal text-gray-400">· international · Ani</span></p>
                             <p class="text-xs text-gray-500 truncate">usa.demo@anisystem.test · demo1234</p>
                         </div>
                         <button type="button" @click="fill('usa.demo@anisystem.test', 'demo1234')" class="btn btn-outline btn-sm shrink-0">Fill</button>

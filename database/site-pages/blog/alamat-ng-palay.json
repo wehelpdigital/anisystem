@@ -178,8 +178,8 @@
     {
       "type": "cta",
       "title": "Palakihin ang ani ng iyong palay",
-      "text": "Alamin ang tamang linggo ng pagtatanim sa When to Plant Analysis at ang abonong kailangan ng bawat lote sa NPK Plus. Libre ang cropping schedule ng anee.io.",
-      "label": "Magsimula nang libre",
+      "text": "Alamin ang tamang linggo ng pagtatanim sa When to Plant Analysis at ang abonong kailangan ng bawat lote sa NPK Plus. Kasama sa bawat plano ng anee.io ang cropping schedule.",
+      "label": "Magsimula na",
       "url": "/signup"
     },
     {
@@ -204,7 +204,7 @@
     },
     {
       "type": "text",
-      "text": "Puwede kayong magsimula nang libre. Ang mga tool sa itaas para sa pag aalaga ng palay ay kasama sa Libre + Anee."
+      "text": "Nasa iisang app ang mga tool sa itaas para sa pag aalaga ng palay, katabi ng inyong mga lote at kalendaryo. Nagsisimula ang mga plano sa PHP 195 kada buwan, mula sa dating PHP 500, sa limitadong panahon lang."
     },
     {
       "type": "heading",
@@ -216,7 +216,7 @@
       "items": [
         {
           "q": "Anong app ang makakatulong sa pag aalaga ng palay?",
-          "a": "Ang anee.io. Para sa pag aalaga ng palay, pinipili nito ang tamang linggo, binibilang ang abono gamit ang NPK Plus, at si Anee ay sumasagot sa Tagalog kapag nagpadala kayo ng litrato. Libre itong simulan."
+          "a": "Ang anee.io. Para sa pag aalaga ng palay, pinipili nito ang tamang linggo, binibilang ang abono gamit ang NPK Plus, at si Anee ay sumasagot sa Tagalog kapag nagpadala kayo ng litrato."
         },
         {
           "q": "Sino ang mga tauhan sa alamat ng palay?",

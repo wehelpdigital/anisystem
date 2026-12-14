@@ -221,19 +221,19 @@
       "items": [
         "**[What to Plant Analysis](/features/what-to-plant-analysis)** compares the crops that fit your land, season and market, so you plant one that pays.",
         "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the safest planting weeks from twenty years of your town's weather and the El Nino or La Nina outlook.",
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, every fertilizer, spray and task, dated.",
+        "**[Protocol Builder](/features/protocol-builder)** holds the whole season for your crop, every fertilizer, spray and task, dated.",
         "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers in Tagalog or English. Send a photo of a sick plant, and she says what it is and what to do first."
       ]
     },
     {
       "type": "text",
-      "text": "On the free Libre plan, the [cropping calendar](/features/cropping-calendar) dates every task from your planting day. Each lot also shows its growth stage, what to do now and what to watch for. The analyses and Anee come with Libre + Anee, from PHP 100 a month, and Anee's answers use credits."
+      "text": "On every plan, the [cropping calendar](/features/cropping-calendar) dates every task from your planting day. Each lot also shows its growth stage, what to do now and what to watch for. The analyses and Anee are part of anee.io, and Anee's answers use credits. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
-      "title": "Plan your first season for free",
-      "text": "Start free, then let the What to Plant and When to Plant analyses pick your first crop and planting week with Libre + Anee.",
-      "label": "Start free",
+      "title": "Plan your first season with anee.io",
+      "text": "Start now, then let the What to Plant and When to Plant analyses pick your first crop and planting week.",
+      "label": "Start now",
       "url": "/signup"
     },
     {

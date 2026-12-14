@@ -379,18 +379,18 @@ final class Region
     /** A tier's price for this country: pesos from config/tiers, dollars from the USD list. */
     public static function tierPrice(string $tier, string $period = 'month'): ?float
     {
-        $t = (array) config('tiers.' . $tier, []);
-        $peso = $period === 'year' ? ($t['priceYear'] ?? null) : ($t['price'] ?? null);
-        if ($peso === null) {
+        /* Since 2026-12-15 (the owner): four plans by the month only, priced by App\Support\Plans (the offer while
+           its clock runs, the regular price after). No yearly price; the old plans' keys read as their new plan. */
+        $tier = Plans::alias($tier);
+        if ($period !== 'month' || ! in_array($tier, Plans::ladder(), true)) {
             return null;
         }
-        if (self::ph() || (float) $peso == 0.0) {
-            return $period === 'year' && (float) $peso > 0 ? self::yearCap($tier, (float) $peso) : (float) $peso;
+        $peso = (float) Plans::priceFor($tier, \Illuminate\Support\Facades\Auth::user(), request());
+        if (self::ph()) {
+            return $peso;
         }
-        $usd = self::usd()['tiers'][$tier][$period] ?? null;
-        $price = $usd !== null ? (float) $usd : self::roughUsd((float) $peso);
 
-        return $period === 'year' ? self::yearCap($tier, $price) : $price;
+        return self::roughUsd($peso);
     }
 
     /** A yearly price held to at least YEAR_SAVE_MIN off twelve months, in this country's money. */
@@ -664,24 +664,20 @@ final class Region
             'exampleLocation' => $c['exampleLocation'] ?? '',
             'yieldUnits' => $c['yieldUnits'] ?? [],
             'words' => $c['words'] ?? [],
-            // The upgrade sheet's price lines, in this country's money.
-            'tiers' => collect(['libreAnee', 'solo', 'owner'])->mapWithKeys(function ($tier) {
-                $m = self::tierPrice($tier, 'month');
-                $y = self::tierPrice($tier, 'year');
-                if ($m === null) {
-                    return [$tier => null];
-                }
-                $fmt = fn ($n) => self::symbol() . number_format((float) $n, fmod((float) $n, 1.0) > 0 ? 2 : 0);
+            // The upgrade sheet's plans (2026-12-15): the price this member pays now, the regular one, and what each adds.
+            // Members only: a public page names no plan and no price but the starting one (Plans::line()).
+            'tiers' => ! Auth::check() ? [] : collect(Plans::ladder())->mapWithKeys(function ($tier) {
+                $now = Plans::priceFor($tier, Auth::user(), request());
+                $was = Plans::was($tier);
+                $below = Plans::ladder()[array_search($tier, Plans::ladder(), true) - 1] ?? null;
 
                 return [$tier => [
-                    'price' => $fmt($m), 'per' => '/month',
-                    'year' => $y ? 'or ' . $fmt($y) . ' a year (about ' . $fmt(round($y / 12, 2)) . ' a month)' . (self::yearSave($tier) > 0 ? ', you save ' . self::yearSave($tier) . '%' : '') : '',
-                    // The year straight to checkout from the upgrade sheet (2026-10-19).
-                    'yearSave' => self::yearSave($tier), 'yearItem' => $y ? $tier . ':year' : null,
-                    // The sheet's lines, from config/tiers.php `sheet` (2026-10-18), so they follow the plans.
-                    'points' => array_values((array) config('tiers.' . $tier . '.sheet', [])),
+                    'price' => '₱' . number_format($now), 'per' => '/month',
+                    'year' => $now < $was ? 'Regular price ₱' . number_format($was) . ' a month, for a limited time' : 'By the month, stop any month',
+                    'yearSave' => 0, 'yearItem' => null,
+                    'points' => array_merge($below ? ['Everything in ' . Plans::name($below)] : [], array_column(Plans::ADDS[$tier] ?? [], 1)),
                 ]];
-            })->filter()->all(),
+            })->all(),
             'pay' => $c['pay'] ?? [],
         ];
     }

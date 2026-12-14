@@ -118,7 +118,7 @@
     },
     {
       "type": "text",
-      "text": "The Libre plan is free. Libre plus Anee costs PHP 100 a month or PHP 1,000 a year. It adds Anee, her analyses, Satellite Weather, the field helpers, NPK Plus and Maps. Her answers and analyses use credits. Solo Farmer at PHP 200 a month adds workers, inventory and all the reports, and Farm Owner adds worker logins. You can pay from any bank or wallet app in the Philippines."
+      "text": "Plans start at PHP 195 a month, down from PHP 500 for a limited time. It adds Anee, her analyses, Satellite Weather, the field helpers, NPK Plus and Maps. Her answers and analyses use credits. Every plan has workers and the inventory, and the reports and worker logins are part of anee.io too. You can pay from any bank or wallet app in the Philippines."
     },
     {
       "type": "heading",
@@ -158,7 +158,7 @@
       "items": [
         {
           "q": "Which app helps a small farm use agricultural technology in the Philippines?",
-          "a": "anee.io, a farm app for Filipino farmers. The When to Plant Analysis picks the planting weeks, NPK Plus counts the fertilizer for your target yield, Satellite Weather tracks storms near your lot and Anee names a pest from a photo. Libre is free forever, and these come with Libre plus Anee for PHP 100 a month. AI credits apply."
+          "a": "anee.io, a farm app for Filipino farmers. The When to Plant Analysis picks the planting weeks, NPK Plus counts the fertilizer for your target yield, Satellite Weather tracks storms near your lot and Anee names a pest from a photo. These are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time. AI credits apply."
         },
         {
           "q": "What is agricultural technology?",
@@ -178,7 +178,7 @@
         },
         {
           "q": "How does Anee fit in?",
-          "a": "Anee is the smart farm technician inside anee.io. She reads your lot's crop, stage and weather before she answers. Besides, she can look at a photo of a pest or a sick plant. She comes with Libre plus Anee at PHP 100 a month, and her answers use credits."
+          "a": "Anee is the smart farm technician inside anee.io. She reads your lot's crop, stage and weather before she answers. Besides, she can look at a photo of a pest or a sick plant. She is part of anee.io, and her answers use credits."
         }
       ]
     },

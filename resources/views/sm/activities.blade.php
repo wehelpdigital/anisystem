@@ -372,7 +372,7 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             <span class="hidden sm:inline">Notes</span>
         </button>
-        @if (\App\Support\ScheduleTeam::hasTeam($schedule))
+        @if (\App\Support\ScheduleTeam::hasTeam($schedule) && ! \App\Support\Tier::retired('collab'))
         <a href="{{ route('sm.collab', ['id' => $schedule->id]) }}" id="collabRoomBtn" data-collab-open class="btn btn-primary btn-sm toolbar-desktop-action" data-activities-only title="Open the team Collab Room">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18M5 4v11a2 2 0 002 2h10a2 2 0 002-2V4M8 9h8M8 12h5M12 17v4m-3 0h6"/></svg>
             <span class="hidden sm:inline">Collab Room</span>
@@ -428,7 +428,7 @@
 </div>
 
 {{-- Collab Room member picker (only rendered when the team has other members). --}}
-@if (\App\Support\ScheduleTeam::hasTeam($schedule))
+@if (\App\Support\ScheduleTeam::hasTeam($schedule) && ! \App\Support\Tier::retired('collab'))
     @include('sm.partials.collab-enter-modal', ['schedule' => $schedule])
 @endif
 

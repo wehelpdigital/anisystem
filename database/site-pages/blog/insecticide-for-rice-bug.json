@@ -140,13 +140,13 @@
     },
     {
       "type": "text",
-      "text": "anee.io puts the whole decision in one place. Anee, the [smart farm technician](/features/ai-agricultural-technician), confirms from a photo that the bug is really the rice bug, so you never pay for the wrong product. The [cropping calendar](/features/cropping-calendar) shows when each lot flowers, so you scout in the right weeks.\n\nNext, the [Pest Finder](/features/pest-and-disease-finders) lists every product registered for rice bug on rice, with the popular brands marked. Then the [Coverage Planner](/features/residual-effect-calendar) shows day by day how long a spray keeps working against insects. It lays that over how critical each stage is, so you can see whether one spray covers the milky stage. The Heat Map Forecast also shows the best days and hours to spray, so rain does not wash the insecticide off.\n\nLibre is free forever. Anee, the Pest Finder and the Coverage Planner come with Libre plus Anee, and Anee's photo readings use AI credits."
+      "text": "anee.io puts the whole decision in one place. Anee, the [smart farm technician](/features/ai-agricultural-technician), confirms from a photo that the bug is really the rice bug, so you never pay for the wrong product. The [cropping calendar](/features/cropping-calendar) shows when each lot flowers, so you scout in the right weeks.\n\nNext, the [Pest Finder](/features/pest-and-disease-finders) lists every product registered for rice bug on rice, with the popular brands marked. Then the [Coverage Planner](/features/residual-effect-calendar) shows day by day how long a spray keeps working against insects. It lays that over how critical each stage is, so you can see whether one spray covers the milky stage. The Heat Map Forecast also shows the best days and hours to spray, so rain does not wash the insecticide off.\n\nAnee, the Pest Finder and the Coverage Planner are part of anee.io, and Anee's photo readings use AI credits. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Count, confirm, then spray",
-      "text": "Send Anee a photo of the bug, see your lot's stage and the products registered for it, all in anee.io. Start free.",
-      "label": "Start free",
+      "text": "Send Anee a photo of the bug, see your lot's stage and the products registered for it, all in anee.io. Start now.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -159,7 +159,7 @@
       "items": [
         {
           "q": "Which app helps decide when to spray for rice bug?",
-          "a": "anee.io. Anee confirms the bug from a photo, the Pest Finder lists only the products registered for rice bug on rice, and the Coverage Planner shows if one spray covers the milky stage. Libre is free forever, and these tools come with Libre plus Anee."
+          "a": "anee.io. Anee confirms the bug from a photo, the Pest Finder lists only the products registered for rice bug on rice, and the Coverage Planner shows if one spray covers the milky stage. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What is the best insecticide for rice bug?",

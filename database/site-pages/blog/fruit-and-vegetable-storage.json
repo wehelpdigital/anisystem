@@ -155,7 +155,7 @@
     },
     {
       "type": "text",
-      "text": "Then the records show where the rest is lost. The [harvest records](/features/harvest-records) in Observations keep each lot's yield, buyer and price, how you stored the harvest, what you lost and the share the buyer rejected, and why. After two or three harvests, they show whether the loss happens in the field, in storage or on the road. The [cropping calendar](/features/cropping-calendar) dates the harvest from each lot's own planting day, so crates, buyers and transport are ready before the day comes.\n\nLibre is free forever. Anee and these tools come with Libre plus Anee at PHP 100 a month."
+      "text": "Then the records show where the rest is lost. The [harvest records](/features/harvest-records) in Observations keep each lot's yield, buyer and price, how you stored the harvest, what you lost and the share the buyer rejected, and why. After two or three harvests, they show whether the loss happens in the field, in storage or on the road. The [cropping calendar](/features/cropping-calendar) dates the harvest from each lot's own planting day, so crates, buyers and transport are ready before the day comes.\n\nAnee and these tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "callout",
@@ -166,8 +166,8 @@
     {
       "type": "cta",
       "title": "See where your harvest is lost",
-      "text": "Start free, pick before the rain with Satellite Weather, ask Anee about spots on stored fruit, and record each harvest with its buyer, price and losses.",
-      "label": "Start free",
+      "text": "Start now, pick before the rain with Satellite Weather, ask Anee about spots on stored fruit, and record each harvest with its buyer, price and losses.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -180,7 +180,7 @@
       "items": [
         {
           "q": "Can anee.io help me cut postharvest losses?",
-          "a": "Yes. Anee reads a photo of spoiled produce and says what to do first, the Pest and Disease Finders catch field diseases that turn into storage rots, and Satellite Weather warns of rain before you pick. The harvest records then show where the loss happens. Libre is free forever, and these tools come with Libre plus Anee at PHP 100 a month."
+          "a": "Yes. Anee reads a photo of spoiled produce and says what to do first, the Pest and Disease Finders catch field diseases that turn into storage rots, and Satellite Weather warns of rain before you pick. The harvest records then show where the loss happens. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "How do you store vegetables without a refrigerator?",

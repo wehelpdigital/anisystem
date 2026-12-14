@@ -180,13 +180,13 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, with the LCC Checker. The other tools come with Libre + Anee at PHP 100 a month, and AI credits apply when Anee reads a photo."
+      "text": "The LCC Checker and the other tools are part of anee.io, and AI credits apply when Anee reads a photo."
     },
     {
       "type": "cta",
       "title": "See every nutrient on your crop's calendar",
-      "text": "Put your fertilizers on your plan in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, which plant nutrients reach the stages that need them and where they run out. Free to start.",
-      "label": "Start free",
+      "text": "Put your fertilizers on your plan in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, which plant nutrients reach the stages that need them and where they run out. Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -199,7 +199,7 @@
       "items": [
         {
           "q": "Which app helps Filipino farmers manage plant nutrients?",
-          "a": "anee.io. Libre is free forever and includes the LCC Checker for nitrogen. Libre + Anee at PHP 100 a month adds NPK Plus, the Nutrient Deficiency Finder, the Compatibility Checker and Anee, who reads a leaf photo."
+          "a": "anee.io. It brings the LCC Checker for nitrogen, NPK Plus, the Nutrient Deficiency Finder, the Compatibility Checker and Anee, who reads a leaf photo."
         },
         {
           "q": "How many nutrients do plants need?",

@@ -168,13 +168,13 @@
     },
     {
       "type": "text",
-      "text": "Then draw and measure each lot over satellite imagery with [Farm Maps](/features/farm-maps), and add hedgerow pruning, cover crops and canal cleaning to your [cropping calendar](/features/cropping-calendar). After a storm, save photos of rills and gullies in the lot's notes to compare season by season. Libre is free forever, and these tools come with Libre + Anee at PHP 100 a month."
+      "text": "Then draw and measure each lot over satellite imagery with [Farm Maps](/features/farm-maps), and add hedgerow pruning, cover crops and canal cleaning to your [cropping calendar](/features/cropping-calendar). After a storm, save photos of rills and gullies in the lot's notes to compare season by season. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Plan your soil care season by season",
-      "text": "Start free, then add Satellite Weather and the Land Prep Planner with Libre + Anee to plan soil care before the heavy rains come.",
-      "label": "Start free",
+      "text": "Start now, then add Satellite Weather and the Land Prep Planner to plan soil care before the heavy rains come.",
+      "label": "Start now",
       "url": "/signup"
     },
     {

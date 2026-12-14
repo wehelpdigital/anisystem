@@ -208,7 +208,7 @@
                 @include('public.site.partials.content-gate-card', [
                     'here' => '/' . $section,
                     'title' => 'See all ' . $weeds->count() . ' weeds and how to control each one',
-                    'lead' => 'Register for free to see every weed and how to tell it from your crop. What to do and spray at every age of your crop comes with Libre + Anee.',
+                    'lead' => 'See every weed and how to tell it from your crop. What to do and spray at every age of your crop.',
                 ])
             </div>
             @endif
@@ -242,7 +242,7 @@
                 Then anee.io puts the weeding days on your season calendar. In Tagalog or English.
             </p>
             <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start free</a>
+                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
                 <a href="{{ url('/features/ai-agricultural-technician') }}" class="btn btn-lg btn-on-dark">Meet Anee</a>
             </div>
         </div>

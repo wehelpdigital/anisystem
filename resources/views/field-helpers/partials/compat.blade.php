@@ -1176,7 +1176,7 @@
                 b.querySelector('span').textContent = aneeOpt.tierLocked ? 'Unlock Anee' : 'Not available';
                 $('cxAskWhy').querySelector('span').textContent = aneeOpt.whyNot || '';
                 b.disabled = !aneeOpt.tierLocked;
-                if (aneeOpt.tierLocked) b.onclick = () => window.aneeUpgrade?.(aneeOpt.whyNot, 'libreAnee');
+                if (aneeOpt.tierLocked) b.onclick = () => window.aneeUpgrade?.(aneeOpt.whyNot, @json(\App\Support\Tier::farmUnlocksAt('aiAnalyses')));
                 return;
             }
             b.querySelector('span').innerHTML = 'Ask Anee to check online, ' + (window.creditCoin ? window.creditCoin(aneeOpt.price + ' credits') : esc(aneeOpt.price + ' credits'));

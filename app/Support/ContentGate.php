@@ -25,7 +25,9 @@ class ContentGate
     // Crop guides (/crops) stay open to everyone (the owner, 2026-10-14).
     // How to Plant (2026-10-19, the owner): gated, crawlable; it opens on registering (every plan has the tool).
     // Nutrients (2026-10-30, the owner): gated, crawlable; it opens on registering.
-    public const SECTIONS = ['crop-varieties', 'rice-varieties', 'land-preparation', 'pests', 'diseases', 'weeds', 'nutrient-deficiencies', 'how-to-plant', 'nutrients'];
+    // The news roundups (2026-12-15, the owner): the blog's guides stay open, its roundups are for members ('roundups'
+    // is the gate's name for a blog page of kind 'roundup', see gateSection()).
+    public const SECTIONS = ['crop-varieties', 'rice-varieties', 'land-preparation', 'pests', 'diseases', 'weeds', 'nutrient-deficiencies', 'how-to-plant', 'nutrients', 'roundups'];
 
     /**
      * The section front pages that are gated too (2026-10-14, the owner):
@@ -46,7 +48,7 @@ class ContentGate
     public const PLUS_SECTIONS = ['crop-varieties', 'rice-varieties', 'pests', 'diseases', 'weeds', 'nutrient-deficiencies'];
 
     /** The plan that opens them, and its checkout item. */
-    public const PLUS_PLAN = 'libreAnee';
+    public const PLUS_PLAN = 'binhi';
 
     /**
      * Since 2026-11-19 (the owner: "after registration (free), the public gated pages should be readable. however,
@@ -82,6 +84,26 @@ class ContentGate
         return in_array((string) $section, self::SECTIONS, true);
     }
 
+    /** The section the gate reads for a page: a news roundup is 'roundups', every other page its own section. */
+    public static function gateSection(object $page): string
+    {
+        return ($page->kind ?? null) === 'roundup' ? 'roundups' : (string) $page->section;
+    }
+
+    /**
+     * The plan a page of this section needs (2026-12-15): the first plan for every guide, and Punla for the Nutrient
+     * guides, which a member on Binhi meets as an upgrade.
+     */
+    public static function needsTier(?string $section): string
+    {
+        $first = Plans::ladder()[0];
+        if ($section === 'nutrients' && self::member() && ! Tier::farmCan('nutrientGuides')) {
+            return Tier::farmUnlocksAt('nutrientGuides');
+        }
+
+        return $first;
+    }
+
     /**
      * Who the members' guides open for: signed in AND the email confirmed (2026-11-19, the owner: "gated contents
      * should not be accessible if registration email is not verified"). A super admin always. Everyone else signed in
@@ -91,13 +113,17 @@ class ContentGate
     {
         $u = Auth::user();
 
-        return $u !== null && $u->status === 'active' && (! empty($u->emailVerifiedAt) || $u->isSuperAdmin());
+        // And a plan since 2026-12-15 (no free plan): their own, or the farm's they work at.
+        return $u !== null && $u->status === 'active' && (! empty($u->emailVerifiedAt) || $u->isSuperAdmin())
+            && ($u->isSuperAdmin() || Tier::ofFarm() !== 'none');
     }
 
     /** Signed in, but the email is not confirmed yet: the gate asks for the link, not for a signup. */
     public static function unconfirmed(): bool
     {
-        return Auth::check() && ! self::member();
+        $u = Auth::user();
+
+        return $u !== null && ! $u->isSuperAdmin() && ($u->status !== 'active' || empty($u->emailVerifiedAt));
     }
 
     /**
@@ -107,7 +133,7 @@ class ContentGate
      */
     public static function applies(?string $section): bool
     {
-        return self::gatedSection($section) && (! self::member() || self::previewing());
+        return self::gatedSection($section) && (! self::member() || self::previewing() || self::needsTier($section) !== Plans::ladder()[0]);
     }
 
     /** Whether the section's full pages come with Libre + Anee (not with a free account). */
@@ -159,7 +185,7 @@ class ContentGate
     /** A signed in member reading a gated page in full: the marker shows where guests stop. */
     public static function opensFor(?string $section): bool
     {
-        return self::gatedSection($section) && self::member() && ! self::previewing();
+        return self::gatedSection($section) && self::member() && ! self::previewing() && self::needsTier($section) === Plans::ladder()[0];
     }
 
     /** Whether the section's guides have a solution part that comes with Libre + Anee. */

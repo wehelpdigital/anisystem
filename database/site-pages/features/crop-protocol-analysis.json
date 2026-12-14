@@ -102,7 +102,7 @@
     },
     {
       "type": "text",
-      "text": "Each protocol stays on the Saved tab, with a name, description and tags you can search. Tap Attach to Anee to ask her about any stage. The totals give the bags for the whole field, amounts only, so you can price them with your dealer.\n\nBefore this tool, pick the crop with the [What to Plant Analysis](/features/what-to-plant-analysis) and the seed with [Variety Ranking](/features/variety-research). The Crop Protocol Analysis runs on credits with Libre plus Anee, Solo Farmer or Farm Owner."
+      "text": "Each protocol stays on the Saved tab, with a name, description and tags you can search. Tap Attach to Anee to ask her about any stage. The totals give the bags for the whole field, amounts only, so you can price them with your dealer.\n\nBefore this tool, pick the crop with the [What to Plant Analysis](/features/what-to-plant-analysis) and the seed with [Variety Ranking](/features/variety-research). The Crop Protocol Analysis is resting for now. Write your plan in the [Protocol Builder](/features/protocol-builder) meanwhile."
     },
     {
       "type": "heading",
@@ -122,8 +122,8 @@
     {
       "type": "cta",
       "title": "Get a season plan for your variety",
-      "text": "Sign up free, add Anee, and let her write your first crop protocol by growth stage.",
-      "label": "Create a free account",
+      "text": "Sign up and write your first crop protocol by growth stage in the Protocol Builder.",
+      "label": "Get started",
       "url": "/signup"
     },
     {
@@ -152,7 +152,7 @@
         },
         {
           "q": "Which plans include it?",
-          "a": "Libre plus Anee, Solo Farmer and Farm Owner. Each run uses credits."
+          "a": "Each run uses credits. The [pricing page](/pricing) shows the plan that has it."
         }
       ]
     },

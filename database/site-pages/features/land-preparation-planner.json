@@ -118,7 +118,7 @@
     {
       "type": "cta",
       "title": "Plan your next land preparation",
-      "text": "The planner comes with Libre plus Anee and every plan above it. Each plan uses Anee credits.",
+      "text": "The planner is part of anee.io. Each plan Anee writes uses credits.",
       "label": "Sign up",
       "url": "/signup"
     },
@@ -132,7 +132,7 @@
       "items": [
         {
           "q": "Which plans have the land preparation planner?",
-          "a": "Libre plus Anee and every plan above it. Each plan Anee writes uses credits, and you see the price before she starts."
+          "a": "It is part of anee.io, and the [pricing page](/pricing) shows the plan that has it. Each plan Anee writes uses credits, and you see the price before she starts."
         },
         {
           "q": "Can I plan several lots at once?",

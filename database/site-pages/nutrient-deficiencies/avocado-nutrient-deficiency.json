@@ -484,19 +484,19 @@
     },
     {
      "title": "See whether it worked",
-     "text": "Photograph the same spot every week in a [note](/features/notes-photos-and-voice). Then compare this season with the last in [Compare Reports](/features/compare-reports)."
+     "text": "Photograph the same spot every week in a [note](/features/notes-photos-and-voice). Then lay this season's photos beside the last in the [photo gallery](/features/farm-photo-gallery)."
     }
    ]
   },
   {
    "type": "text",
-   "text": "You can start free. The calendar, growth stages and notes are on Libre. The finders, NPK Plus and Anee come with Libre + Anee at PHP 100 a month."
+   "text": "The finders and the cropping calendar come with every plan, and NPK Plus, the Coverage Planner and Anee are part of anee.io too. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
   },
   {
    "type": "cta",
    "title": "Find the missing nutrient in anee.io",
    "text": "Open the Nutrient Deficiency Finder, pick abukado, say where the leaves changed first and what you see, and get the fertilizers sold here that fix it.\nAnee, the smart farm technician, reads a photo of the leaf\nThe cropping calendar dates every fertilizer application of your season",
-   "label": "Start free",
+   "label": "Start now",
    "url": "/signup"
   },
   {
@@ -513,7 +513,7 @@
     },
     {
      "q": "Which app helps find nutrient deficiency in avocado?",
-     "a": "anee.io. Its Nutrient Deficiency Finder works from the leaves you see, and Anee reads a photo. NPK Plus totals the nutrients in your plan. The cropping calendar keeps every application on time. Libre is free, and the finders and Anee come with Libre + Anee."
+     "a": "anee.io. Its Nutrient Deficiency Finder works from the leaves you see, and Anee reads a photo. NPK Plus totals the nutrients in your plan. The cropping calendar keeps every application on time. The finder comes with every anee.io plan."
     },
     {
      "q": "Why are my abukado leaves turning yellow?",

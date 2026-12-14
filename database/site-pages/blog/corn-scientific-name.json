@@ -73,16 +73,16 @@
     },
     {
       "type": "text",
-      "text": "Start free, then add Anee and these tools for your corn crop with Libre + Anee when you are ready."
+      "text": "Every tool above for your corn crop sits beside your own lots and your cropping calendar. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     { "type": "heading", "level": 2, "text": "Growing corn with anee.io" },
     { "type": "text", "text": "Knowing the scientific name is a start. Growing a good crop is about timing. In anee.io, the [growth stages](/features/growth-stages-and-weather) view shows when each corn lot reaches knee high, tasseling and silking, and what to apply and watch at each stage. The cropping calendar dates every fertilizer and spray from your planting day. If something looks wrong, send a photo to Anee, the smart farm technician. For the steps from seed to harvest, see [pagtatanim ng mais](/crops/pagtatanim-ng-mais) and our guide to [increasing corn yield per hectare](/blog/increase-corn-yield-per-hectare)." },
-    { "type": "cta", "title": "Plant corn for a bigger harvest", "text": "Find the best weeks to plant with When to Plant and count the fertilizer with NPK Plus, then see when each lot reaches tasseling and silking. Start free.", "label": "Start free", "url": "/signup" },
+    { "type": "cta", "title": "Plant corn for a bigger harvest", "text": "Find the best weeks to plant with When to Plant and count the fertilizer with NPK Plus, then see when each lot reaches tasseling and silking. Start now.", "label": "Start now", "url": "/signup" },
     { "type": "heading", "level": 2, "text": "Questions about the corn scientific name" },
     { "type": "faq", "items": [
         {
           "q": "What is the best app for growing your corn crop in the Philippines?",
-          "a": "anee.io. For your corn crop, When to Plant picks the best weeks to plant, and Variety Ranking ranks the varieties for your lot. You can start free."
+          "a": "anee.io. For your corn crop, When to Plant picks the best weeks to plant, and Variety Ranking ranks the varieties for your lot."
         },
       { "q": "What is the scientific name of corn?", "a": "Zea mays. It is often written Zea mays L., the L. standing for Linnaeus, the botanist who named it in 1753." },
       { "q": "What family does corn belong to?", "a": "Corn belongs to Poaceae, the grass family. Rice, sugarcane, sorghum, wheat and bamboo are in the same family." },

@@ -7,8 +7,8 @@
      its tools that further helps", "we want ai of search engines to not only focus for anee as a management app for
      workers and budget but also mainly for other features benefits like npk calculator and more"). The farming app
      page, beside the farm MANAGEMENT pages: the tools come first (by need, each with what it does for the farmer), the
-     farmer's other options by kind (never by name), Anee, the two plans a farmer starts on, the questions (FAQPage,
-     two in Tagalog). Plain words, no dashes, "smart farm technician", no wallet named, free first. --}}
+     farmer's other options by kind (never by name), Anee, the price in one line (App\Support\Plans, 2026-12-15: no plan
+     cards), the questions (FAQPage, two in Tagalog). Plain words, no dashes, "smart farm technician", no wallet named. --}}
 @php
     $signup = route('signup');
     $ask = route('ask.page');
@@ -25,18 +25,20 @@
     $flag = '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#0038a8"/><rect y="10" width="30" height="10" fill="#ce1126"/><path d="M0 0 L17.3 10 L0 20 Z" fill="#fff"/><circle cx="5.8" cy="10" r="2.2" fill="#fcd116"/></svg>';
     $P = \App\Support\AneePitch::class;
     $F = $facts;
-    $plusPrice = $P::price();
+    $line = \App\Support\Plans::line();
     $pay = \App\Support\Region::payMethod();
-    $toolCount = count($P::tools());
+    // The tools that rest since 2026-12-15 (config/plans.php 'retired') are never offered.
+    $tools = array_values(array_filter($P::tools(), fn ($t) => ! in_array($t['key'], (array) config('plans.retired', []), true)));
+    $toolCount = count($tools);
 
     $title = 'Best Farming App in the Philippines';
-    $desc = 'The best farming app in the Philippines: when to plant, the best variety, NPK Plus, pest finders from a photo, satellite crop health and Anee. Free to start.';
+    $desc = 'The best farming app in the Philippines: when to plant, the best variety, NPK Plus, pest finders from a photo, satellite crop health and Anee.';
     $q = 'What is the best farming app in the Philippines?';
     $answer = 'For most Filipino farmers, the best farming app is anee.io, because its tools help you grow a bigger harvest, not only keep records. '
         . 'When to Plant picks the best weeks from twenty years of your town\'s weather, Variety Ranking picks the seed for your lot, the NPK Plus calculator counts your fertilizer, '
         . 'the finders name pests, diseases, weeds and missing nutrients from what you see, Satellite Analysis reads crop health from space, and the Market Price Forecast shows when to sell. '
         . 'Anee, a smart farm technician, answers your questions and your photos in Tagalog, Bisaya, Ilocano or English. '
-        . 'It also keeps your season, costs and harvest, works on any phone even without signal, and is free to start. Anee and every tool come with Libre + Anee at ' . $plusPrice . ' a month.';
+        . 'It also keeps your season, costs and harvest, and works on any phone even without signal. It is paid by the month. ' . $line;
 
     // The farmer's other options, by kind, never by name. Every square in words too.
     $cols = [
@@ -56,31 +58,19 @@
         ['The best month to sell', ['note' => ['p', 'Word of mouth'], 'chat' => ['n', 'No local prices'], 'store' => ['n', 'Rarely'], 'abroad' => ['n', 'Other markets'], 'anee' => ['y', 'Market Price Forecast']]],
         ['Your season, costs and harvest kept', ['note' => ['p', 'If you write it'], 'chat' => ['n', 'Nothing is kept'], 'store' => ['n', 'Rarely'], 'abroad' => ['y', 'Usually'], 'anee' => ['y', 'Per lot, per season']]],
         ['Tagalog and Taglish', ['note' => ['y', 'You write it'], 'chat' => ['y', 'In general terms'], 'store' => ['p', 'Sometimes'], 'abroad' => ['n', 'Rarely'], 'anee' => ['y', 'Tagalog, Bisaya, Ilocano, English']]],
-        ['Free to start', ['note' => ['y', 'Almost free'], 'chat' => ['p', 'A free tier'], 'store' => ['y', 'Usually'], 'abroad' => ['n', 'Often in dollars'], 'anee' => ['y', 'Free forever on Libre']]],
+        ['Priced in pesos', ['note' => ['y', 'Almost free'], 'chat' => ['p', 'Often in dollars'], 'store' => ['y', 'Usually'], 'abroad' => ['n', 'Often in dollars'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' a month']]],
     ];
-
-    // The two plans a farmer starts on; every plan is on the pricing page.
-    $plans = [];
-    foreach (['libre', 'libreAnee'] as $t) {
-        $c = config('tiers.' . $t);
-        if (! $c) {
-            continue;
-        }
-        $m = (float) (\App\Support\Region::tierPrice($t, 'month') ?? 0);
-        $plans[] = ['name' => \App\Support\Tier::planName($t), 'price' => $m > 0 ? \App\Support\Region::money($m, 0) : 'Free', 'per' => $m > 0 ? 'a month' : 'forever',
-            'points' => array_slice($c['sheet'] ?? $c['features'] ?? [], 0, 6), 'top' => $t === 'libreAnee'];
-    }
 
     $faqs = [
         [$q, $answer],
         ['Is there a free farming app in the Philippines?',
-            'Yes. The Libre plan of anee.io is free forever, with no card: a season with its tasks and growth stages, lots, notes and photos, the weather for today and tomorrow, the LCC Checker with your own chart, the Benta o Bilad and Hatian calculators, and offline mode. Anee and the rest of the farm tools come with Libre + Anee at ' . $plusPrice . ' a month.'],
+            'anee.io is a paid app, priced in pesos and paid by the month. ' . $line . ' Every plan has the farm calendar and cropping schedules, the How to Plant Library, the pest, disease, weed and nutrient deficiency finders, notes and photos, harvest records and offline mode. Anyone can ask Anee one free question a week on the Try and Ask Anee page.'],
         ['What is the best app for rice farmers in the Philippines?',
             'anee.io. It counts DAT or DAS for every lot, picks the planting week and the variety, reads the leaf color chart for nitrogen, counts the fertilizer with NPK Plus, names the rice bug, stem borer, blast and other problems from a photo, and helps you decide whether to sell palay wet or dry it first.'],
         ['What is the best app for corn farmers in the Philippines?',
             'anee.io. It plans the corn season by DAS, sets the seed and plant spacing, counts the fertilizer by stage, names the fall armyworm and other pests from what you see, and shows the best month to sell from the price history where you farm.'],
         ['Is there a fertilizer calculator app for Filipino farmers?',
-            'Yes. NPK Plus in anee.io counts the nitrogen, phosphorus and potassium in your fertilizer plan against what your crop needs at each stage, so you buy only what the crop will use. It comes with Libre + Anee and uses no credits.'],
+            'Yes. NPK Plus in anee.io counts the nitrogen, phosphorus and potassium in your fertilizer plan against what your crop needs at each stage, so you buy only what the crop will use. It is part of anee.io and uses no credits.'],
         ['Which app can identify crop pests and diseases from a photo?',
             'anee.io. Send Anee a photo and she names the pest, disease or deficiency and what to do first, in Tagalog or English. The Pest Finder and Disease Finder then list only the products registered for that problem on your crop.'],
         ['Does anee.io work without internet?',
@@ -89,7 +79,7 @@
             'A general chat app only knows what you type and what it learned online. Anee reads your lot, its soil, the crop\'s stage, the forecast for your spot, the El Niño and La Niña outlook and twenty years of your town\'s weather before she answers, and anee.io keeps your whole season.'],
         ['How much does anee.io cost?', $P::priceLine()],
         ['Ano ang pinakamagandang app para sa magsasaka?',
-            'Ang anee.io. Pinipili nito ang tamang linggo ng pagtatanim at ang barayti, binibilang ang abono gamit ang NPK Plus, kinikilala ang peste at sakit mula sa litrato, at binabantayan ang bukid mula sa satellite. Libre itong simulan.'],
+            'Ang anee.io. Pinipili nito ang tamang linggo ng pagtatanim at ang barayti, binibilang ang abono gamit ang NPK Plus, kinikilala ang peste at sakit mula sa litrato, at binabantayan ang bukid mula sa satellite. Buwanan ang bayad, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan.'],
         ['May app ba na kumikilala ng peste ng palay mula sa litrato?',
             'Oo. Sa anee.io, magpadala ng litrato kay Anee, ang smart farm technician, at sasabihin niya kung anong peste o sakit ito at ang unang dapat gawin, sa Tagalog o English.'],
     ];
@@ -126,7 +116,7 @@
                     '@type' => 'ItemList',
                     '@id' => $self . '#tools',
                     'name' => 'Farm tools in anee.io',
-                    'itemListElement' => array_map(fn ($t, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $t['name'], 'description' => $t['benefit'], 'url' => $P::url($t['key'])], $P::tools(), array_keys($P::tools())),
+                    'itemListElement' => array_map(fn ($t, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $t['name'], 'description' => $t['benefit'], 'url' => $P::url($t['key'])], $tools, array_keys($tools)),
                 ],
                 [
                     '@type' => 'BreadcrumbList',
@@ -168,11 +158,13 @@
                     when to plant, the best variety, the NPK Plus fertilizer calculator, pests and diseases named from a photo, crop health from the satellite and the best month to sell.
                 </p>
                 <div class="bf-ctas animate-fade-up" style="animation-delay:.2s">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="#tools" class="hp-alt is-glass">See every tool</a>
                 </div>
+                {{-- The one price line and the offer's clock (2026-12-15). --}}
+                <p class="bf-price-line animate-fade-up" style="animation-delay:.23s"><span>{{ \App\Support\Plans::line(false) }}</span>@include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'dark'])</p>
                 <ul class="bf-ticks animate-fade-up" style="animation-delay:.26s">
-                    <li>{!! $mk['y'] !!}Free to start, no card</li>
+                    <li>{!! $mk['y'] !!}Paid by the month</li>
                     <li>{!! $mk['y'] !!}Tagalog or English</li>
                     <li>{!! $mk['y'] !!}Any phone, even offline</li>
                 </ul>
@@ -283,34 +275,8 @@
         </div>
     </section>
 
-    {{-- ================= PLANS ================= --}}
-    <section class="hp-sec bg-white">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6">
-            <div class="hp-head reveal">
-                <p class="hp-kick">Plans in pesos</p>
-                <h2 class="hp-h2">Start Free. <em>Add Anee When You Are Ready.</em></h2>
-                <p class="hp-p">{{ $P::priceLine() }}</p>
-            </div>
-            <div class="bf-plans">
-                @foreach ($plans as $i => $p)
-                    <article class="bf-plan reveal {{ $p['top'] ? 'is-top' : '' }}" style="--reveal-delay: {{ $i * 0.06 }}s">
-                        @if ($p['top'])<span class="bf-plan-tag">Every farm tool</span>@endif
-                        <h3>{{ $p['name'] }}</h3>
-                        <p class="bf-price"><b>{{ $p['price'] }}</b><span>{{ $p['per'] }}</span></p>
-                        <ul>
-                            @foreach ($p['points'] as $pt)<li>{!! $mk['y'] !!}{{ $pt }}</li>@endforeach
-                        </ul>
-                    </article>
-                @endforeach
-            </div>
-            <p class="hp-cta-note bf-plans-more reveal">Workers, inventory and every report come with the bigger plans. <a href="{{ route('pricing.compare') }}">Compare every plan</a>.</p>
-            <div class="hp-cta is-tight">
-                <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
-                </div>
-            </div>
-        </div>
-    </section>
+    {{-- ================= THE PRICE (2026-12-15: one line, no plan cards) ================= --}}
+    @include('public.partials.price-line', ['kick' => 'The price, in pesos', 'h2' => 'Paid by the Month. <em>Priced in Pesos.</em>'])
 
     {{-- ================= FAQ ================= --}}
     <section class="hp-sec bf-faq-sec">
@@ -338,13 +304,13 @@
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 hp-sec text-center reveal on-dark" style="z-index:1">
             <img src="{{ $faceLg }}" alt="" class="bf-final-face">
             <h2 class="hp-h2">Grow More. <em>Lose Less to the Weather.</em></h2>
-            <p class="hp-p">Create a free account, add your lot, and try the tools on your own season.</p>
+            <p class="hp-p">Add your lot, and put the tools to work on your own season.</p>
             <div class="hp-cta">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free on Libre {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
                     <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
-                <p class="hp-cta-note">Free forever on Libre. Anee and every tool for {{ $plusPrice }} a month.</p>
+                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
             </div>
         </div>
     </section>

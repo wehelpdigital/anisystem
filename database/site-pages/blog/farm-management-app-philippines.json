@@ -19,7 +19,7 @@
     "profit report",
     "team logins"
   ],
-  "excerpt": "The best farm management app in the Philippines helps you harvest more, not only keep records. anee.io picks your planting weeks with the When to Plant Analysis, counts the fertilizer each lot needs with the NPK Plus Calculator, names pests from a photo with Anee, your smart farm technician, and watches your lot by satellite. Then it keeps the calendar, workers, stock and money. It works on any phone, answers in Tagalog, and Libre is free forever.",
+  "excerpt": "The best farm management app in the Philippines helps you harvest more, not only keep records. anee.io picks your planting weeks with the When to Plant Analysis, counts the fertilizer each lot needs with the NPK Plus Calculator, names pests from a photo with Anee, your smart farm technician, and watches your lot by satellite. Then it keeps the calendar, workers, stock and money. It works on any phone and answers in Tagalog.",
   "heroImage": {
     "src": "/images/site/photos/farmer-hijab.jpg",
     "alt": "Smiling farmer looking at her phone in the middle of a green rice field",
@@ -43,7 +43,7 @@
         "Then it should keep the plan, the workers, the inputs and the money in one place.",
         "Your team should see only what you allow, and every change should leave a trace.",
         "It must work on ordinary phones, offline in the field, and in Filipino languages.",
-        "Libre is free forever. Libre plus Anee at PHP 100 a month adds Anee with the analyses and calculators, and Solo Farmer at PHP 200 a month adds workers, inventory and all reports."
+        "Plans start at PHP 195 a month, down from PHP 500 for a limited time. Anee, the analyses, the calculators and the reports are part of anee.io."
       ]
     },
     {
@@ -69,7 +69,7 @@
     },
     {
       "type": "text",
-      "text": "Start free on Libre, then add Anee and these tools with Libre plus Anee when you are ready. The records side of the app, from the calendar to payroll, comes next."
+      "text": "Anee and these tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time. The records side of the app, from the calendar to payroll, comes next."
     },
     {
       "type": "heading",
@@ -88,7 +88,7 @@
         [
           "Plan a bigger harvest",
           "Best planting weeks, the right variety, a dated season",
-          "When to Plant Analysis, Variety Ranking Analysis and Crop Protocol Analysis"
+          "When to Plant Analysis, Variety Ranking Analysis and the Protocol Builder"
         ],
         [
           "Feed the crop right",
@@ -166,11 +166,11 @@
       "items": [
         {
           "title": "Plan",
-          "text": "Pick the planting weeks with the [When to Plant Analysis](/features/when-to-plant-analysis), then let the [Crop Protocol Analysis](/features/crop-protocol-analysis) date every fertilizer, spray and task for your lot. Or write your own season in the [Protocol Builder](/features/protocol-builder), and Anee can review it before you commit, using credits."
+          "text": "Pick the planting weeks with the [When to Plant Analysis](/features/when-to-plant-analysis), then write the season in the [Protocol Builder](/features/protocol-builder), which dates every fertilizer, spray and task for your lot, and Anee can review it before you commit, using credits."
         },
         {
           "title": "Set up",
-          "text": "Add lots, stock the shed and add your workers once with their daily rates. On Farm Owner, give the foreman and partners their own logins."
+          "text": "Add lots, stock the shed and add your workers once with their daily rates. With worker logins, give the foreman and partners their own."
         },
         {
           "title": "Run",
@@ -198,40 +198,8 @@
       "text": "Which anee.io plan fits your farm?"
     },
     {
-      "type": "table",
-      "caption": "anee.io plans by farm size (prices in pesos)",
-      "rows": [
-        [
-          "Your farm",
-          "Plan",
-          "Price",
-          "What it adds"
-        ],
-        [
-          "One lot, trying it out",
-          "Libre",
-          "Free, with a few ads",
-          "Activities, notes, growth stages, harvest records, labor report"
-        ],
-        [
-          "One lot, wants Anee",
-          "Libre plus Anee",
-          "PHP 100 a month or PHP 1,000 a year",
-          "Anee, the analyses and calculators such as When to Plant, NPK Plus and Satellite Analysis, with the same limits as Libre"
-        ],
-        [
-          "Family farm with hired help",
-          "Solo Farmer",
-          "PHP 200 a month or PHP 1,800 a year",
-          "3 active seasons, up to 5 lots each, workers, inventory, all reports, no ads"
-        ],
-        [
-          "Farm with a manager and team",
-          "Farm Owner",
-          "See the pricing page",
-          "No cap on lots, worker logins, Collab Room, 100 AI credits each renewal"
-        ]
-      ]
+      "type": "text",
+      "text": "Every plan fits one lot or many, with activities, notes, growth stages, harvest records, workers and pay, the inventory and the finders. Anee, the analyses and calculators such as When to Plant, NPK Plus and Satellite Analysis, worker logins and the full reports are part of anee.io too. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "text",
@@ -240,8 +208,8 @@
     {
       "type": "cta",
       "title": "Plan a bigger harvest, then run the farm",
-      "text": "Start free on one lot. Add the When to Plant Analysis, NPK Plus and Anee with Libre plus Anee, then workers, inventory and reports as the farm grows.",
-      "label": "Start free",
+      "text": "Start with one lot. Use the When to Plant Analysis, NPK Plus and Anee, then the workers, inventory and reports as the farm grows.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -254,7 +222,7 @@
       "ordered": false,
       "items": [
         "Anee needs internet and uses credits. The board keeps working offline, but her answers wait for a signal.",
-        "Libre has ads, one active season and one lot. Workers and inventory start at Solo Farmer, and worker logins at Farm Owner.",
+        "Every plan has workers and the inventory, and worker logins are part of anee.io too.",
         "It keeps farm costs and sales, but it is not bookkeeping software for taxes.",
         "It does not buy your harvest or sell inputs. It only helps you keep track of who you sold to and at what price."
       ]
@@ -269,19 +237,19 @@
       "items": [
         {
           "q": "Which farm management app helps raise yield in the Philippines?",
-          "a": "anee.io. The When to Plant Analysis picks your planting weeks, the NPK Plus Calculator counts the fertilizer each lot needs, Anee names pests and diseases from a photo, and Satellite Analysis shows the stressed parts of a lot. Libre is free forever, and these tools come with Libre plus Anee at PHP 100 a month."
+          "a": "anee.io. The When to Plant Analysis picks your planting weeks, the NPK Plus Calculator counts the fertilizer each lot needs, Anee names pests and diseases from a photo, and Satellite Analysis shows the stressed parts of a lot. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Is there a free farm management app in the Philippines?",
-          "a": "Yes. anee.io's Libre plan is free, with one active season, one lot, the activities board, growth stages, harvest records and the labor report. It shows a few ads, and it does not include Anee, workers or inventory."
+          "a": "Yes, a notebook or a free rice app can keep the basics. anee.io is a paid app, and plans start at PHP 195 a month, down from PHP 500 for a limited time. Every plan has the How to Plant Library, the Pest, Disease and Nutrient Deficiency Finders, the Weed Helper, the Variety Finder and Latest in Agriculture, with your calendar, workers, inventory, expenses and harvest records."
         },
         {
           "q": "Can my workers use the app too?",
-          "a": "On Farm Owner, each worker or partner gets a login, and you set none, view or edit for each module. A diary records every change and who made it. On Solo Farmer you can keep workers and their pay, but without logins."
+          "a": "With worker logins, each worker or partner gets a login, and you set none, view or edit for each module. A diary records every change and who made it. Every plan keeps workers and their pay."
         },
         {
           "q": "Does the app track fertilizer and pesticide stock?",
-          "a": "Yes, on Solo Farmer and Farm Owner. When you tick a fertilizer or spray task done, the stock goes down, and undoing the tick puts it back. The cost then flows into the expenses report."
+          "a": "Yes, on every plan. When you tick a fertilizer or spray task done, the stock goes down, and undoing the tick puts it back. The cost then flows into the expenses report."
         },
         {
           "q": "Can the app show if my farm made money?",

@@ -389,7 +389,7 @@
     }
     let pollT = null;
     async function check() {
-        if (S.preview.locked) { window.aneeUpgrade?.('Anee\'s check comes with a plan with Anee.', 'libreAnee'); return; }
+        if (S.preview.locked) { window.aneeUpgrade?.('Anee\'s check comes with ' + @json(\App\Support\Tier::withPlan(\App\Support\Tier::farmUnlocksAt('aiAnalyses'))) + ' and every plan above it.', @json(\App\Support\Tier::farmUnlocksAt('aiAnalyses'))); return; }
         if (!S.preview.aiUsable) { toast('Anee is not available right now.', 'error'); return; }
         // The wait shows at once: on a server that cannot answer before the work is done, the request itself is the wait.
         pane('wait');

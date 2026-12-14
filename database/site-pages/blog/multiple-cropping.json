@@ -220,7 +220,7 @@
         [
           "Several seasons",
           "The next crop starts while the last one's records stay",
-          "Libre 1 active season, Solo Farmer 3, Farm Owner unlimited"
+          "As many as you farm, on every plan"
         ],
         [
           "Busy weeks in view",
@@ -230,7 +230,7 @@
         [
           "Costs per crop",
           "To see which crop pays",
-          "Expenses and profit reports, from Solo Farmer"
+          "Expenses and profit reports"
         ]
       ]
     },
@@ -256,7 +256,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever. These analyses come with Libre plus Anee at PHP 100 a month, and AI credits apply. Our guide on [what crop to plant this season](/blog/what-crop-to-plant-this-season) covers the same checks by hand."
+      "text": "These analyses are part of anee.io, and AI credits apply. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Our guide on [what crop to plant this season](/blog/what-crop-to-plant-this-season) covers the same checks by hand."
     },
     {
       "type": "heading",
@@ -265,13 +265,13 @@
     },
     {
       "type": "text",
-      "text": "On the records side, the crop belongs to the lot, not the season. So one season can carry palay in the paddies and mais on the upland block, each on its own growth stages. Every task on the [cropping calendar](/features/cropping-calendar) falls on that lot's own count.\n\nChoose the crop with care, because a lot's crop and day count cannot change after you save. For munggo after palay on the same field, open the next season and add the field again as a new lot with the new crop. You can attach the same field map to it.\n\nLots planted on different days work the same way, as our guide to a [staggered planting schedule](/blog/staggered-planting-schedule) shows.\n\nKnow the plan limits. Libre and Libre plus Anee allow one lot per season. Solo Farmer allows up to five lots and three active seasons, and Farm Owner has no limit."
+      "text": "On the records side, the crop belongs to the lot, not the season. So one season can carry palay in the paddies and mais on the upland block, each on its own growth stages. Every task on the [cropping calendar](/features/cropping-calendar) falls on that lot's own count.\n\nChoose the crop with care, because a lot's crop and day count cannot change after you save. For munggo after palay on the same field, open the next season and add the field again as a new lot with the new crop. You can attach the same field map to it.\n\nLots planted on different days work the same way, as our guide to a [staggered planting schedule](/blog/staggered-planting-schedule) shows.\n\nEvery plan takes as many lots per season as you farm."
     },
     {
       "type": "cta",
       "title": "Give every lot its own crop and day zero",
-      "text": "Start free, rank the crops for each window with the What to Plant Analysis, and let the calendar date every task for each lot.",
-      "label": "Start free",
+      "text": "Start now, rank the crops for each window with the What to Plant Analysis, and let the calendar date every task for each lot.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -284,7 +284,7 @@
       "items": [
         {
           "q": "Which app helps plan multiple cropping in the Philippines?",
-          "a": "anee.io. The What to Plant Analysis ranks the crops that fit the window after palay, the When to Plant Analysis picks the weeks for each crop, and each lot keeps its own crop and day count on the calendar. Libre is free forever, and the analyses come with Libre plus Anee."
+          "a": "anee.io. The What to Plant Analysis ranks the crops that fit the window after palay, the When to Plant Analysis picks the weeks for each crop, and each lot keeps its own crop and day count on the calendar. The analyses are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What is the difference between multiple cropping and crop rotation?",

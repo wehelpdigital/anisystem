@@ -798,7 +798,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> <span>Write a note</span>
                 </button>
                 <button type="button" class="pbt-add" id="pbFileBtn"
-                    @unless ($options['canUpload']) data-tier-lock="libreAnee" data-lock-say="Adding files, like labels, leaflets or a soil test, comes with Libre + Anee. Writing rules and notes is free on every plan." @endunless>
+                    @unless ($options['canUpload']) data-tier-lock="{{ \App\Support\Tier::unlocksAt('docUploads') }}" data-lock-say="Adding files, like labels, leaflets or a soil test, comes with every plan." @endunless>
                     <svg @unless ($options['canUpload']) class="tl-dim" @endunless viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg> <span @unless ($options['canUpload']) class="tl-dim" @endunless>Upload a file</span>
                     @unless ($options['canUpload'])<span class="tl-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>@endunless
                 </button>

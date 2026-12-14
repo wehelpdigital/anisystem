@@ -6,7 +6,7 @@
   "category": "Workers",
   "title": "Farm Payroll and Workers: Rates, Attendance and Labor Cost",
   "metaTitle": "Farm Payroll App: Workers, Daily Rates and Attendance",
-  "metaDescription": "Farm payroll on anee.io: a Crop Protocol Analysis writes the season's tasks, then rates, attendance and labor cost add up live. Start free today.",
+  "metaDescription": "Farm payroll on anee.io: the Protocol Builder lays out the season's tasks, then rates, attendance and labor cost add up live as you work.",
   "focusKeyword": "farm payroll",
   "keywords": [
     "farm payroll",
@@ -17,7 +17,7 @@
     "worker login",
     "labor report"
   ],
-  "excerpt": "Farm payroll in anee.io lives on the same board as the work, and the work itself can come from Anee's analyses. A Crop Protocol Analysis writes the season's tasks for your lot and the Land Prep Planner dates the plowing around your crew. Then you put the right hands on each task, tick who came, and the labor cost adds itself up in pesos as the season runs.",
+  "excerpt": "Farm payroll in anee.io lives on the same board as the work, and the work itself can come from Anee's analyses. The Protocol Builder lays out the season's tasks for your lot and the Land Prep Planner dates the plowing around your crew. Then you put the right hands on each task, tick who came, and the labor cost adds itself up in pesos as the season runs.",
   "heroImage": {
     "src": "/images/site/guides/features-farm-workers-and-payroll.webp",
     "alt": "A crew of farm workers cutting rice by sickle, the people a farm payroll keeps track of",
@@ -31,7 +31,7 @@
     },
     {
       "type": "text",
-      "text": "Each worker has a card with a name, contact details, a rate per half day and the skills they bring. A whole day counts as two halves, so one rate covers both. Skills like spraying, broadcasting granulars, operating a machine or harrowing (pagsusuyod) help you pick the right person. You can also mark each worker's days off.\n\nThe Workers module comes with the Solo Farmer and Farm Owner plans."
+      "text": "Each worker has a card with a name, contact details, a rate per half day and the skills they bring. A whole day counts as two halves, so one rate covers both. Skills like spraying, broadcasting granulars, operating a machine or harrowing (pagsusuyod) help you pick the right person. You can also mark each worker's days off.\n\nThe Workers module comes with every plan."
     },
     {
       "type": "heading",
@@ -64,7 +64,7 @@
     },
     {
       "type": "text",
-      "text": "On the Farm Owner plan, a worker can have a login of their own. You decide, module by module, what each one may do: none, view or edit. A foreman might edit the board and the inventory, while a new hand only views the day's tasks."
+      "text": "With worker logins, a worker can have a login of their own. You decide, module by module, what each one may do: none, view or edit. A foreman might edit the board and the inventory, while a new hand only views the day's tasks."
     },
     {
       "type": "heading",
@@ -82,7 +82,7 @@
     },
     {
       "type": "text",
-      "text": "The Farm Owner plan also keeps a logs diary. It records every change to the season with the name of the person who made it and the time, and for many edits the old and new values too. When a date moved and nobody remembers why, the diary tells you."
+      "text": "Every season also keeps a logs diary. It records every change to the season with the name of the person who made it and the time, and for many edits the old and new values too. When a date moved and nobody remembers why, the diary tells you."
     },
     {
       "type": "heading",
@@ -91,7 +91,7 @@
     },
     {
       "type": "text",
-      "text": "At any point in the season, open the labor report. It totals wages by activity type, by lot and by date range, down to each worker's pay. It also agrees to the peso with the expenses and profit reports, because all three read the same records.\n\nSee [farm reports](/features/farm-reports) for the rest of the money side, and [farm inventory and expenses](/features/farm-inventory-and-expenses) for what your inputs cost. If the crew works in a Collab Room, the [farmer community](/features/farmer-community) page shows how the team chat and whiteboard work."
+      "text": "At any point in the season, open the labor report. It totals wages by activity type, by lot and by date range, down to each worker's pay. It also agrees to the peso with the expenses and profit reports, because all three read the same records.\n\nSee [farm reports](/features/farm-reports) for the rest of the money side, and [farm inventory and expenses](/features/farm-inventory-and-expenses) for what your inputs cost. [Team logins](/features/team-logins) show how each worker opens the board on their own phone."
     },
     {
       "type": "list",
@@ -117,14 +117,14 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes every fertilizer, spray and field task of the season for your crop and lot. Put it on the cropping schedule and it can place the work on your crew's free days, so paid hands go where the yield is decided.",
+        "**[Protocol Builder](/features/protocol-builder)** holds every fertilizer, spray and field task of the season for your crop. Port it to the cropping schedule and it can slide the work onto your crew's open days, so paid hands go where the yield is decided.",
         "**[Land Prep Planner](/features/land-preparation-planner)** dates plowing, harrowing and leveling for each lot and never books one crew on two lots on the same day.",
         "**[Satellite Weather](/features/satellite-weather)** shows rain and typhoons near the lot, so you do not pay a spray crew for a day the rain would wash out."
       ]
     },
     {
       "type": "text",
-      "text": "Libre is free forever. The analyses come with Libre + Anee at PHP 100 a month, and workers and payroll with Solo Farmer at PHP 200 a month."
+      "text": "Workers and payroll come with every plan, and the analyses are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -144,8 +144,8 @@
     {
       "type": "cta",
       "title": "Put your crew on the board",
-      "text": "Sign up free and let a Crop Protocol Analysis plan the season's work. Then add workers on the Solo Farmer plan, or give them logins on Farm Owner.",
-      "label": "Create a free account",
+      "text": "Sign up, plan the season's work in the Protocol Builder, then add your workers and give them logins.",
+      "label": "Get started",
       "url": "/signup"
     },
     {
@@ -162,7 +162,7 @@
         },
         {
           "q": "Can workers see their schedule?",
-          "a": "Yes, on the Farm Owner plan. Give a worker a login and choose none, view or edit for each module. The morning email also tells them what is on today and tomorrow."
+          "a": "Yes, with worker logins. Give a worker a login and choose none, view or edit for each module. The morning email also tells them what is on today and tomorrow."
         },
         {
           "q": "Do workers need a smartphone?",
@@ -170,11 +170,11 @@
         },
         {
           "q": "Can I see who changed a date?",
-          "a": "The logs diary on the Farm Owner plan lists every change, who made it and when."
+          "a": "The logs diary lists every change, who made it and when."
         },
         {
           "q": "Which plan do I need for workers?",
-          "a": "Solo Farmer includes the worker roster, payroll days and labor cost. Worker logins, the logs diary and the Collab Room come with Farm Owner."
+          "a": "Every plan has the worker roster, payroll days, labor cost and the logs diary. Worker logins are part of anee.io too, and the [pricing page](/pricing) shows the plan that has them."
         }
       ]
     },

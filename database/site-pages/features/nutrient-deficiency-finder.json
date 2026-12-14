@@ -103,7 +103,7 @@
    "type": "cta",
    "title": "Find the missing nutrient before you buy",
    "text": "Sign up, add your season, and keep the nutrient deficiency finder one tap away.\nEvery crop of Philippine farms, with photos\nFertilizers registered with the FPA, sold here\nAnee reads a photo of the leaf",
-   "label": "Start free",
+   "label": "Start now",
    "url": "/signup"
   },
   {
@@ -116,7 +116,7 @@
    "items": [
     {
      "q": "Do I need an account?",
-     "a": "Yes. The finder lives inside anee.io and comes with Libre plus Anee and every plan above it, like the other field helpers. On the free Libre plan, it is locked."
+     "a": "Yes. The finder lives inside anee.io and comes with every plan, like the other field helpers."
     },
     {
      "q": "Which crops does it cover?",

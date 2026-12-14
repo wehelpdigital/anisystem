@@ -173,7 +173,7 @@
     },
     {
       "type": "text",
-      "text": "Start free on Libre and add these tools with Libre plus Anee. The inventory itself comes with Solo Farmer."
+      "text": "These tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time. The inventory itself comes with every plan."
     },
     {
       "type": "heading",
@@ -187,7 +187,7 @@
     {
       "type": "cta",
       "title": "Let the shed count itself",
-      "text": "Count what to buy with NPK Plus on Libre plus Anee. Then Solo Farmer, at PHP 200 a month, takes each bag out of stock when a task is ticked done.",
+      "text": "Count what to buy with NPK Plus. Then the inventory takes each bag out of stock when a task is ticked done.",
       "label": "See automatic stock deduction",
       "url": "/features/automatic-stock-deduction"
     },
@@ -201,7 +201,7 @@
       "items": [
         {
           "q": "Which app helps plan and track farm inventory in the Philippines?",
-          "a": "anee.io. The NPK Plus Calculator counts the fertilizer each lot needs before you buy, the Pest and Disease Finders name the right registered product, and the inventory on Solo Farmer takes stock out by itself when a task is done. Libre is free forever, and NPK Plus comes with Libre plus Anee at PHP 100 a month."
+          "a": "anee.io. The NPK Plus Calculator counts the fertilizer each lot needs before you buy, the Pest and Disease Finders name the right registered product, and the inventory takes stock out by itself when a task is done. NPK Plus is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What is first in, first out?",
@@ -221,7 +221,7 @@
         },
         {
           "q": "Which anee.io plan includes inventory?",
-          "a": "Inventory and workers start with Solo Farmer at PHP 200 a month or PHP 1,800 a year. Farm Owner adds worker logins."
+          "a": "Inventory and workers come with every plan, and worker logins are part of anee.io too."
         }
       ]
     },

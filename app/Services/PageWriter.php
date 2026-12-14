@@ -219,7 +219,7 @@ class PageWriter
     /** The pages a writer may link to, "url — title", from the live site. */
     public static function urlMap(int $cap = 240): string
     {
-        $lines = ['/ — home', '/features — every feature', '/pricing — plans and prices', '/signup — create a free account',
+        $lines = ['/ — home', '/features — every feature', '/pricing — plans and prices', '/signup — choose a plan and create an account',
             '/ask-anee — ask Anee a free farming question', '/questions — farmers\' questions answered by Anee'];
         try {
             foreach (AsSitePage::live()->orderBy('section')->orderBy('sortOrder')->limit($cap)->get(['section', 'slug', 'title']) as $p) {
@@ -331,7 +331,7 @@ class PageWriter
 
     public static function honestRules(): string
     {
-        return "\n--- anee.io, honestly ---\nOnly claim what anee.io really does: a cropping calendar that dates every task from each lot's own day zero (DAS, DAT or DAP), Anee the smart farm technician who answers in Tagalog or English and can look at a photo of a pest or a sick plant, growth stages for 85 Philippine crops with the weather forecast per lot, When to Plant and What to Plant analyses, Variety Ranking, Crop Protocol Analysis, the Protocol Builder, workers and payroll, inventory that tracks fertilizer and chemicals, labor, expenses and profit reports, notes with photos and voice, farm maps, a farmer community. Free to start (Libre), paid plans for more.\n"
+        return "\n--- anee.io, honestly ---\nOnly claim what anee.io really does: a cropping calendar that dates every task from each lot's own day zero (DAS, DAT or DAP), Anee the smart farm technician who answers in Tagalog or English and can look at a photo of a pest or a sick plant, growth stages for 85 Philippine crops with the weather forecast per lot, When to Plant and What to Plant analyses, Variety Ranking, the Protocol Builder, workers and payroll, inventory that tracks fertilizer and chemicals, labor, expenses and profit reports, notes with photos and voice, farm maps. Four plans by the month, no free plan. " . \App\Support\Plans::line() . "\n"
             // The owner, 2026-10-17: what a source says goes on the page in our own words.
             . "\n--- Our own words ---\nEvery sentence is ours. Take the facts from the research notes, the stories or the pages you read and say them your way, in plain words: never copy a sentence, and never repeat a stretch of " . CopyCheck::RUN . " words or more from a source. Names (crops, varieties, pests, products, active ingredients, people, places), numbers, rates, prices, dates and standard terms stay exact. A part that copies a source is sent back to be rewritten.\n";
     }

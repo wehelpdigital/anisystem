@@ -67,7 +67,7 @@ class UserHats
             'title' => 'My own farm',
             'detail' => $ownSchedules > 0
                 ? $ownSchedules . ' ' . str('schedule')->plural($ownSchedules) . ' of your own'
-                : 'Your own free account. Start your first cropping schedule.',
+                : 'Your own account. Start your first cropping schedule.',
             'count' => $ownSchedules,
             'bossId' => null,
             'url' => null,

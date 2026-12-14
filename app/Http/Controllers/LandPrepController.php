@@ -141,7 +141,7 @@ class LandPrepController extends Controller
             'canUse' => $canUse,
             'creditsUrl' => \Illuminate\Support\Facades\Route::has('ai.credits') ? route('ai.credits') : null,
             'aneeFace' => $settings->faceUrl(),
-            'whyNot' => $canUse ? null : (! Tier::farmCan('aiAnalyses') ? 'The Land Prep Planner comes with Libre + Anee and every plan above it.'
+            'whyNot' => $canUse ? null : (! Tier::farmCan('aiAnalyses') ? 'The Land Prep Planner comes with ' . Tier::withPlan(Tier::farmUnlocksAt('aiAnalyses')) . ' and every plan above it.'
                 : (! $payer->canUseAi() ? Tier::aneeNeeds($payer, 'The Land Prep Planner') : 'Anee is not switched on yet. Please check back soon.')),
         ]);
     }

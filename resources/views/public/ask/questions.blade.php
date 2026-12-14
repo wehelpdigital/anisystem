@@ -7,7 +7,6 @@
 
 @php
     $S = \App\Support\SitePages::class;
-    $aneePrice = \App\Support\Region::priceTag(\App\Support\Region::tierPrice('libreAnee', 'month'));
 @endphp
 
 @section('title_full', $meta['metaTitle'] . ' | anee.io')
@@ -101,10 +100,10 @@
         <h2 class="mt-2 font-heading text-3xl sm:text-4xl font-bold text-white text-balance">Your whole season in one app</h2>
         <p class="mt-4 text-[#cdd8c0] leading-relaxed max-w-2xl mx-auto">
             When to Plant picks your planting weeks, NPK Plus counts your fertilizer, and Anee, the smart farm technician, answers in Tagalog or English. Your calendar and costs are kept too.
-            The app is free to start, and Anee joins your farm with Libre + Anee for {{ $aneePrice }} a month.
+            {{ \App\Support\Plans::line(false) }}
         </p>
         <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-            <a href="{{ route('signup') }}?utm_source=questions" class="btn btn-accent btn-lg">Try it for free</a>
+            <a href="{{ route('signup') }}?utm_source=questions" class="btn btn-accent btn-lg">Start now</a>
             <a href="{{ route('features') }}" class="btn btn-lg btn-on-dark">See every feature</a>
         </div>
     </div>

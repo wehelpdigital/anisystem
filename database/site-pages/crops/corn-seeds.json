@@ -147,8 +147,8 @@
     {
       "type": "cta",
       "title": "Plan your corn season before you buy seed",
-      "text": "Create a free anee.io cropping schedule, add your lots and planting date, and every task from basal fertilizer to harvest lands on the calendar. On Solo Farmer and Farm Owner, Inventory also tracks your seed and fertilizer as you use them.",
-      "label": "Create a free account",
+      "text": "Create an anee.io cropping schedule, add your lots and planting date, and every task from basal fertilizer to harvest lands on the calendar. Inventory also tracks your seed and fertilizer as you use them.",
+      "label": "Get started",
       "url": "/signup"
     },
     {
@@ -183,7 +183,7 @@
     },
     {
       "type": "text",
-      "text": "You can start free on the Libre plan, and the tools above for corn varieties come with Libre + Anee."
+      "text": "The tools above for corn varieties all live in one app, beside your lots and your calendar. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -195,7 +195,7 @@
       "items": [
         {
           "q": "Which app helps me choose corn varieties?",
-          "a": "anee.io. For corn varieties, Variety Ranking ranks the varieties for your lot, and the Variety Finder looks up any registered variety. You can start free."
+          "a": "anee.io. For corn varieties, Variety Ranking ranks the varieties for your lot, and the Variety Finder looks up any registered variety."
         },
         {
           "q": "How many kilos of corn seeds do I need per hectare?",

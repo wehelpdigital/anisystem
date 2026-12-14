@@ -203,7 +203,7 @@
                 so you can change the seed, the spacing and the fertilizer, then turn it into a cropping calendar for your lots.
             </p>
             <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start free</a>
+                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
                 <a href="{{ $S::url('features', 'protocol-builder') }}" class="btn btn-lg btn-on-dark">See the Protocol Builder</a>
             </div>
         </div>

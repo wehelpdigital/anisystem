@@ -5,11 +5,11 @@
 
 @section('title', 'Smart Farm Management App for ' . \App\Support\Region::t('farmersOfTitle'))
 @section('meta_description', \App\Support\Region::ph()
-    ? 'The smart farm app for Filipino farmers: the best week for pagtatanim ng palay and mais, NPK Plus for fertilizer, pests from a photo and Anee. Free to start.'
-    : 'The smart farm app for farmers: the best planting window, a fertilizer calculator, pests named from a photo, your field from space, and Anee to ask. Free.')
+    ? 'The smart farm app for Filipino farmers: the best week for pagtatanim ng palay and mais, NPK Plus for fertilizer, pests from a photo, and Anee to ask.'
+    : 'The smart farm app for farmers: the best planting window, a fertilizer calculator, pests named from a photo, your field from space, and Anee to ask.')
 
-{{-- What anee.io is, for search engines and AI assistants (2026-12-02): the tools first, the price free first
-     (App\Support\AneePitch). The landing pages share the same node (@id home#app). --}}
+{{-- What anee.io is, for search engines and AI assistants (2026-12-02): the tools first, then the one starting price
+     (App\Support\AneePitch, 2026-12-15). The landing pages share the same node (@id home#app). --}}
 @push('head')
     @php
         $hpApp = ['@context' => 'https://schema.org'] + \App\Support\AneePitch::appSchema();
@@ -58,7 +58,9 @@
         $v = $HW::video($key);
         return $v ? ['key' => $key, 'src' => $v[0], 'poster' => $v[1], 'name' => $name ?? ($tools[$key]['name'] ?? '')] : null;
     };
-    $aneePrice = $R::priceTag($R::tierPrice('libreAnee', 'month'));
+    // What a tool comes with, in words that name no plan (2026-12-15): the first plan's tools are on every plan.
+    $firstPlan = \App\Support\Plans::ladder()[0] ?? 'binhi';
+    $planSays = fn (array $it) => (($it['plan']['tier'] ?? null) === $firstPlan) ? 'On every plan' : 'Part of anee.io';
     $face = asset('images/anee/avatar-160.jpg');
     $faceLg = asset('images/anee/avatar-512.jpg');
     $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>';
@@ -93,7 +95,7 @@
             @if ($HF::ready())
                 <figure class="hp-hero-film animate-fade-up" id="film" data-hero-film style="animation-delay:.1s">
                     <div class="hp-hf-frame">
-                        <video class="hp-hf-video" muted loop playsinline preload="none" width="720" height="1280"
+                        <video class="hp-hf-video" muted loop playsinline preload="none" width="720" height="1280" data-until="{{ $HF::until() }}"
                                data-late-poster="{{ $HF::poster() }}" title="{{ $HF::name() }}" aria-label="{{ $HF::name() }}, a {{ intdiv($HF::seconds(), 60) }} minute film">
                             <source src="{{ $HF::src() }}" type="video/mp4">
                             <track kind="captions" srclang="en" label="English" src="{{ $HF::captions() }}">
@@ -145,11 +147,16 @@
                 <div class="hp-hero-acts animate-fade-up" style="animation-delay:.18s">
                     {{-- One call here (2026-10-30, the owner: "remove the watch the tour and ask anee a free question from the
                          top section of the homepage"); the free question is still offered further down the page. --}}
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Create your free account {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                 </div>
+                {{-- The one price line (2026-12-15), with the offer's clock beside it. --}}
+                <p class="hp-hero-price animate-fade-up" style="animation-delay:.21s">
+                    <span>{{ \App\Support\Plans::line(false) }}</span>
+                    @include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'dark'])
+                </p>
                 <ul class="hp-trust animate-fade-up" style="animation-delay:.24s">
-                    <li>{!! $tick !!}Free forever on Libre</li>
-                    <li>{!! $tick !!}No card needed</li>
+                    <li>{!! $tick !!}Paid by the month</li>
+                    <li>{!! $tick !!}Tagalog and English</li>
                     <li>{!! $tick !!}Set up in minutes</li>
                 </ul>
             </div>
@@ -273,10 +280,10 @@
 
             <div class="hp-cta reveal">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start precision farming, free {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
                     <a href="{{ route('how') }}" class="hp-alt">See how it works</a>
                 </div>
-                <p class="hp-cta-note">Free forever on Libre. No card needed.</p>
+                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
             </div>
         </div>
     </section>
@@ -347,10 +354,10 @@
 
             <div class="hp-cta reveal">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free and stop the losses {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now and stop the losses {!! $arrow !!}</a>
                     <a href="{{ $ask }}" class="hp-alt"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee about your crop</a>
                 </div>
-                <p class="hp-cta-note">The daily task list, the growth stages and the labor report are free.</p>
+                <p class="hp-cta-note">The daily task list, the growth stages and your labor costs come with every plan.</p>
             </div>
         </div>
     </section>
@@ -464,7 +471,7 @@
                      'Labor, materials and services add up as you go, ' . $peso . ' by ' . $peso . ', so you know the cost before you spend.',
                      '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'],
                     ['Fertilizer costs more every season.', 'A bag too many is money left in the soil. A bag too few is yield you never harvest.',
-                     'NPK Plus counts every nutrient in your fertilizer plan against what your crop needs, so you buy only what is missing. ' . $HW::planOf('npk')['says'] . '.',
+                     'NPK Plus counts every nutrient in your fertilizer plan against what your crop needs, so you buy only what is missing. NPK Plus is part of anee.io.',
                      '<path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l-1 13H7L6 7zm3 0V5a3 3 0 016 0v2M9.5 12.5h5M12 10v5"/>'],
                 ] as $i => [$t, $w, $a, $ico])
                     <div class="hp-prec-row reveal" style="--reveal-delay: {{ $i * 0.08 }}s; --i: {{ $i }}">
@@ -490,9 +497,9 @@
 
             <div class="hp-cta reveal">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free and farm with precision {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Get started {!! $arrow !!}</a>
                 </div>
-                <p class="hp-cta-note">Your first season plan is free, and it moves when the weather does.</p>
+                <p class="hp-cta-note">Your season plan moves when the weather does.</p>
             </div>
         </div>
     </section>
@@ -589,8 +596,8 @@
                                             @if (! empty($it['helps']))
                                                 <div class="hp-info-help"><p>How it helps your crops and your farm</p><ul>@foreach ($it['helps'] as $h)<li>{!! $HW::helpHtml($h) !!}</li>@endforeach</ul></div>
                                             @endif
-                                            {{-- The plan it comes with, read off config/tiers.php (HowItWorks::planOf, 2026-10-18). --}}
-                                            <p class="hp-info-plan is-{{ $it['plan']['tier'] }}"><i aria-hidden="true"></i><span>{{ $it['plan']['says'] }}@if ($it['plan']['more'])<small>{{ $it['plan']['more'] }}</small>@endif</span></p>
+                                            {{-- What it comes with (HowItWorks::planOf, 2026-10-18), said without a plan's name since 2026-12-15. --}}
+                                            <p class="hp-info-plan is-{{ $planSays($it) === 'On every plan' ? 'every' : 'part' }}"><i aria-hidden="true"></i><span>{{ $planSays($it) }}</span></p>
                                             @php $wf = $filmOf($it['key']); @endphp
                                             @if ($wf)
                                                 {{-- On a phone the film is not beside the words (there is no room), so it opens over the page. --}}
@@ -657,10 +664,10 @@
 
             <div class="hp-cta reveal">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your first season free {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
                     <a href="{{ route('how') }}" class="hp-alt">See all {{ $tools->count() }} tools step by step</a>
                 </div>
-                <p class="hp-cta-note">Each tool says the plan it comes with. The season board, your lots, the growth stages, notes and the labor report are on every plan, Libre included.</p>
+                <p class="hp-cta-note">The season board, your lots, the growth stages, notes, workers and pay are on every plan, and the rest is part of anee.io.</p>
             </div>
         </div>
     </section>
@@ -794,7 +801,7 @@
                 <div class="hp-cta is-left hp-anee-cta reveal">
                     <div class="hp-cta-row">
                         <a href="{{ $ask }}" class="btn btn-accent btn-lg hp-go">Ask Anee a free question {!! $arrow !!}</a>
-                        <a href="{{ $signup }}" class="hp-alt">Create your free account</a>
+                        <a href="{{ $signup }}" class="hp-alt">Start now</a>
                     </div>
                 </div>
             </div>
@@ -847,16 +854,15 @@
          tasks done, notes, photos, reports, weather, growth stages, deep farm
          knowledge and online research) circling her, and five of the tools
          that turn it into answers, each a tab with a small moving picture:
-         Realign by Anee, Analyze So Far, the Season Report, Compare Reports
-         and a report or analysis attached to a chat. All five are in the
-         app (HowItWorks: realign, sofar, season, compare, and the attach chip
-         on Anee's chat). --}}
+         Realign by Anee, Analyze So Far, the Season Report and a report or
+         analysis attached to a chat. All four are in the app (HowItWorks:
+         realign, sofar, season, and the attach chip on Anee's chat). Compare
+         Reports rests since 2026-12-15, so its tab is gone. --}}
     @php
         $akTools = [
             ['realign', 'Realign growth stages', 'When a crop runs ahead or behind, Anee reads the lot and finds the stage it is truly in.', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.1 15a7.5 7.5 0 0013.4 1.5M18.9 9A7.5 7.5 0 005.5 7.5"/></svg>'],
             ['sofar', 'Analyze So Far', 'Halfway through the season, she checks each lot, the risks ahead and what to do next.', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l3-8 4 16 3-8h4"/></svg>'],
             ['season', 'Season Report', 'After harvest, a plain story of your season: what went well, what went wrong, what to change.', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.5a.56.56 0 011.04 0l2.13 5.11 5.52.44a.56.56 0 01.32.99l-4.2 3.6 1.28 5.38a.56.56 0 01-.84.61L12 16.77l-4.73 2.86a.56.56 0 01-.84-.61l1.28-5.38-4.2-3.6a.56.56 0 01.32-.99l5.52-.44 2.13-5.11z"/></svg>'],
-            ['compare', 'Compare Reports', 'Two seasons side by side, line by line, and Anee explains what changed and why.', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 006 0L5 7zm14 0l-3 7a4 4 0 006 0l-3-7z"/></svg>'],
             ['attach', 'Attach to a chat', 'Attach any report or analysis to a chat and ask Anee about it in your own words.', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>'],
         ];
     @endphp
@@ -960,7 +966,7 @@
             <div class="hp-cta reveal">
                 <div class="hp-cta-row">
                     <a href="{{ $ask }}" class="btn btn-accent btn-lg hp-go">Ask Anee a free question {!! $arrow !!}</a>
-                    <a href="{{ $signup }}" class="hp-alt">Create your free account</a>
+                    <a href="{{ $signup }}" class="hp-alt">Start now</a>
                 </div>
             </div>
         </div>
@@ -1081,7 +1087,7 @@
                  beside the pictures, on a desk. --}}
             <div class="hp-cta is-left reveal hp-biz-cta">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free and upgrade your farm {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now and upgrade your farm {!! $arrow !!}</a>
                     <a href="{{ route('about') }}" class="hp-alt">Read our story</a>
                 </div>
             </div>
@@ -1092,8 +1098,8 @@
     {{-- ================= YOUR TEAM IN THE FIELD, YOUR FARM FROM SPACE ================= --}}
     {{-- For the farm owner (2026-10-06): be in the field without being in
          it. A feed of the day as the workers send it in (a tick, photos, a
-         voice note, a note written with no signal, Anee in the Collab
-         Room), the six team tools that make it happen, and the field health
+         voice note, a note written with no signal, a word from Anee), the
+         six team tools that make it happen, and the field health
          maps from space, with a satellite over the paddies and radar rings
          passing through the clouds.
 
@@ -1108,8 +1114,8 @@
                 <p class="hp-p">
                     Your workers carry the farm in their pocket. They tick each job as it gets done, snap photos, record short
                     videos and leave voice notes, even at the far lot with no signal. You see every update from wherever you
-                    are, plan with them on maps and drawings, and talk it through in the Collab Room, where they have their own
-                    accounts, share cameras and locations, call as a team and tick off their tasks. <b>It feels like you are
+                    are, plan with them on maps and drawings, and give each worker a login of their own that shows only what you
+                    allow. <b>It feels like you are
                     standing in your field, even when you are far away.</b>
                 </p>
             </div>
@@ -1164,7 +1170,7 @@
                         <li class="hp-feed-item is-anee">
                             <img class="hp-feed-av" src="{{ $face }}" alt="">
                             <div class="hp-feed-tx">
-                                <p><b>Anee</b> <span>in the Collab Room</span><time>11:31 AM</time></p>
+                                <p><b>Anee</b> <span>on your season</span><time>11:31 AM</time></p>
                                 <p>Rain after 3 PM. Spray Lot 1 this morning.</p>
                             </div>
                         </li>
@@ -1173,7 +1179,7 @@
 
                 <div class="hp-team-cards" data-swipe>
                     @foreach ([
-                        ['Collab Room', 'A room for each season: chat with photos and voice notes, a shared whiteboard, live cameras, and Anee answering your whole team.', 'M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z'],
+                        ['Workers and pay', 'Each day\'s attendance and rate add up to the payroll by themselves, so pay day takes minutes.', 'M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z'],
                         ['Plan on the map', 'Trace each field on a satellite view, measure it, and pin the pump, the gate or the spot that floods.', 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7'],
                         ['Draw it together', 'Sketch the plan over a photo of the field, so every worker follows the same picture.', 'M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z'],
                         ['Offline mode', 'No signal at the far lot? Your workers keep ticking tasks and writing notes offline, and it all comes in once the signal is back.', 'M3 3l18 18M8.5 16.5a5 5 0 017 0M5 12.86a10 10 0 015.17-2.69M19 12.86a10 10 0 00-2.07-1.55M2 8.82a15 15 0 014.17-2.65M22 8.82a15 15 0 00-11.29-3.76M12 20h.01'],
@@ -1185,214 +1191,6 @@
                             <div><h3>{{ $ct }}</h3><p>{{ $cp }}</p></div>
                         </div>
                     @endforeach
-                </div>
-            </div>
-
-            {{-- The Collab Room, in a window of its own (2026-10-06): its seven
-                 tools as tabs that take turns on a loop, each with a small
-                 moving picture of what it does. Every tool here is in the
-                 app's room (sm/collab: chat, call, cameras, where we are,
-                 activities, drawing) or the team logins. --}}
-            @php
-                $rooms = [
-                    ['accounts', 'Worker accounts', 'Each worker gets a login and sees only what you allow.', 'M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z'],
-                    ['chat', 'Group chat', 'One chat per season, with photos, videos and voice notes.', 'M8 12h.01M12 12h.01M16 12h.01M21 12a8 8 0 01-11.6 7.1L3 20l1-5.5A8 8 0 1121 12z'],
-                    ['call', 'Group call', 'Call the whole team at once, right from the room.', 'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z'],
-                    ['cameras', 'Camera sharing', 'A worker points the phone, and you see the field live.', 'M15 10l4.55-2.28A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.9L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z'],
-                    ['location', 'Location sharing', 'See who is near which lot, live on one map.', 'M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z'],
-                    ['tasks', 'Team tasks', 'Give each job to a worker and watch it get ticked done.', 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4'],
-                    ['board', 'Whiteboard', 'Draw the plan together, on a blank board or a photo.', 'M15.232 5.232l3.536 3.536M9 11l6-6 3 3-6 6H9v-3zM4 20h16'],
-                ];
-            @endphp
-            <div class="hp-room reveal" data-room>
-                <div class="hp-room-copy">
-                    <p class="hp-kick">The Collab Room</p>
-                    <h3 class="hp-room-h">Your Whole Team <em>in One Room.</em></h3>
-                    <p class="hp-room-p">
-                        Every season gets its own room. Your workers sign in with their own accounts, and the team talks,
-                        calls, shares cameras and locations, and runs the day's tasks in one place. Anee sits in the room
-                        too, so anyone can ask her while the work goes on.
-                    </p>
-                    <div class="hp-room-tabs" role="tablist" aria-label="What the Collab Room does">
-                        @foreach ($rooms as $i => [$rk, $rt, $rd, $ri])
-                            <button type="button" role="tab" class="hp-room-tab{{ $i === 0 ? ' is-on' : '' }}" data-room-tab="{{ $rk }}"
-                                    aria-selected="{{ $i === 0 ? 'true' : 'false' }}" aria-controls="hpRoom-{{ $rk }}">
-                                <span class="hp-room-ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $ri }}"/></svg></span>
-                                <span><b>{{ $rt }}</b><small>{{ $rd }}</small></span>
-                                <i class="hp-room-bar" aria-hidden="true"></i>
-                            </button>
-                        @endforeach
-                    </div>
-                </div>
-
-                {{-- The room itself: a window with a pane per tool. --}}
-                <div class="hp-room-win" aria-hidden="true">
-                    <div class="hp-room-top">
-                        <span class="hp-room-dots"><i></i><i></i><i></i></span>
-                        <b>Collab Room</b><small>Wet season palay 2026</small>
-                        <span class="hp-room-on"><i class="hp-live"></i>4 online</span>
-                    </div>
-                    <div class="hp-room-panes">
-                        {{-- Worker accounts --}}
-                        <div class="hp-room-pane is-on" id="hpRoom-accounts" data-room-pane="accounts">
-                            <p class="hp-room-ph">Team logins</p>
-                            @foreach ([['JD', 205, 'Juan', 'Foreman', ['Activities' => 'Edit', 'Inventory' => 'View']], ['MS', 330, 'Maria', 'Worker', ['Activities' => 'Edit', 'Reports' => 'None']], ['PR', 30, 'Pedro', 'Worker', ['Activities' => 'View', 'Notes' => 'Edit']]] as $k => [$ia, $ih, $in, $ir, $perm])
-                                <div class="hp-acc" style="--k: {{ $k }}">
-                                    <span class="hp-feed-av" style="--h: {{ $ih }}">{{ $ia }}</span>
-                                    <span class="hp-acc-who"><b>{{ $in }}</b><small>{{ $ir }}</small></span>
-                                    <span class="hp-acc-perms">@foreach ($perm as $pm => $pv)<i class="is-{{ strtolower($pv) }}">{{ $pm }}: {{ $pv }}</i>@endforeach</span>
-                                </div>
-                            @endforeach
-                        </div>
-                        {{-- Group chat --}}
-                        <div class="hp-room-pane" id="hpRoom-chat" data-room-pane="chat">
-                            <div class="hp-rc is-them" style="--k: 0"><span class="hp-feed-av" style="--h: 330">MS</span><p>Good morning po. The water in Lot 2 is low near the gate.</p></div>
-                            <div class="hp-rc is-me" style="--k: 1"><p>Thanks Maria. I will open the canal at 7.</p></div>
-                            <div class="hp-rc is-them" style="--k: 2"><span class="hp-feed-av" style="--h: 30">PR</span><p class="hp-rc-voice">{!! '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>' !!}<span class="hp-feed-wave">@for ($w = 0; $w < 12; $w++)<i style="--w: {{ [6, 11, 8, 14, 9, 12, 5, 13, 7, 10, 6, 9][$w] }}; --d: {{ $w * 0.08 }}s"></i>@endfor</span><b>0:12</b></p></div>
-                            <div class="hp-rc is-them" style="--k: 3"><span class="hp-feed-av" style="--h: 205">JD</span><p>Canal is open po. Lot 2 is filling up now.</p></div>
-                        </div>
-                        {{-- Group call: drawn Filipino farmers, not real people (2026-10-13,
-                             the owner): the owner in a cap, Juan in a salakot, Maria in a
-                             straw sun hat, Pedro with a bandana and a bimpo on his shoulder. --}}
-                        @php
-                            $farmer = function (array $o): string {
-                                $sk = $o['skin']; $sd = $o['skinDark']; $hr = $o['hair'];
-                                $svg = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="' . $o['bg'] . '"/>';
-                                if (($o['hat'] ?? '') === 'sun') {
-                                    $svg .= '<path d="M19.5 30c0-9 5.5-14 12.5-14s12.5 5 12.5 14v13c-3 2-6 2.6-8.5 2.2V32H28v13.2c-2.5.4-5.5-.2-8.5-2.2z" fill="' . $hr . '"/>';
-                                }
-                                $svg .= '<path d="M8 64c1-11 11-18 24-18s23 7 24 18z" fill="' . $o['shirt'] . '"/>'
-                                    . '<path d="M26 46.5l6 7 6-7" fill="none" stroke="' . $o['shirtDark'] . '" stroke-width="1.6" stroke-linejoin="round"/>'
-                                    . '<path d="M27 38h10v8.5c0 2-2.2 3.5-5 3.5s-5-1.5-5-3.5z" fill="' . $sd . '"/>'
-                                    . '<circle cx="20.6" cy="31" r="2.6" fill="' . $sd . '"/><circle cx="43.4" cy="31" r="2.6" fill="' . $sd . '"/>'
-                                    . '<ellipse cx="32" cy="30" rx="11.5" ry="13" fill="' . $sk . '"/>';
-                                if (($o['hat'] ?? '') !== 'salakot') {
-                                    $svg .= '<path d="M20.5 29c-.6-9 4.8-14.5 11.5-14.5S44.2 20 43.5 29c-1.6-4.6-4.3-7.6-11.5-7.6S22.1 24.4 20.5 29z" fill="' . $hr . '"/>';
-                                }
-                                $svg .= '<path d="M25.6 27.8q2-1.2 4 0M34.4 27.8q2-1.2 4 0" fill="none" stroke="' . $hr . '" stroke-width="1.3" stroke-linecap="round"/>'
-                                    . '<ellipse cx="27.6" cy="31.4" rx="1.35" ry="1.6" fill="#24170f"/><ellipse cx="36.4" cy="31.4" rx="1.35" ry="1.6" fill="#24170f"/>'
-                                    . '<circle cx="25.4" cy="35.2" r="1.9" fill="#e07b5a" opacity=".3"/><circle cx="38.6" cy="35.2" r="1.9" fill="#e07b5a" opacity=".3"/>'
-                                    . '<path d="M28.6 36.8q3.4 2.6 6.8 0" fill="none" stroke="#6e3220" stroke-width="1.5" stroke-linecap="round"/>';
-                                if (! empty($o['mustache'])) {
-                                    $svg .= '<path d="M27.8 35q4.2-2 8.4 0q-1.3 1.1-4.2 1t-4.2-1z" fill="' . $hr . '"/>';
-                                }
-                                switch ($o['hat'] ?? '') {
-                                    case 'salakot':
-                                        $svg .= '<path d="M4 23 32 5l28 18c-6.5 3.3-16.5 4.8-28 4.8S10.5 26.3 4 23z" fill="#d8b46a"/>'
-                                            . '<path d="M32 5v22.6M18 14.2l14 5.2M46 14.2 32 19.4M11 19l21 4.6M53 19 32 23.6" stroke="#b48d45" stroke-width=".9" fill="none"/>'
-                                            . '<path d="M4 23c6.5 3.3 16.5 4.8 28 4.8S53.5 26.3 60 23" fill="none" stroke="#97743a" stroke-width="1.4"/>';
-                                        break;
-                                    case 'cap':
-                                        $svg .= '<path d="M20.4 24.6c0-7.6 5-12.1 11.6-12.1s11.6 4.5 11.6 12.1z" fill="' . $o['cap'] . '"/>'
-                                            . '<path d="M18.6 24h26.8c1.4 0 2.2 1.5 1.3 2.6-.7.8-1.6 1.2-2.6 1.2H19.9c-1 0-1.9-.4-2.6-1.2-.9-1.1-.1-2.6 1.3-2.6z" fill="' . $o['capDark'] . '"/>'
-                                            . '<circle cx="32" cy="19" r="2.3" fill="#f5c518"/>';
-                                        break;
-                                    case 'sun':
-                                        $svg .= '<ellipse cx="32" cy="21.8" rx="20.5" ry="4.8" fill="#d2a95c"/>'
-                                            . '<path d="M22.2 21.6c0-6.6 4.4-10.6 9.8-10.6s9.8 4 9.8 10.6z" fill="#e4c47c"/>'
-                                            . '<path d="M22.3 19.2h19.4v2.4H22.3z" fill="' . $o['ribbon'] . '"/>';
-                                        break;
-                                    case 'bandana':
-                                        $svg .= '<path d="M20.4 24.2c3.1-3.1 7.1-4.6 11.6-4.6s8.5 1.5 11.6 4.6l-.7 3.1c-3-2.6-6.7-3.9-10.9-3.9s-7.9 1.3-10.9 3.9z" fill="#c2412d"/>'
-                                            . '<path d="M42.6 23.6l4.6-1.6-1.2 3.4 2.4 2.8-4.9-.6z" fill="#a8341f"/>';
-                                        break;
-                                }
-                                if (! empty($o['towel'])) {
-                                    $svg .= '<path d="M13.4 53.5c4-4.3 9-6.6 13.4-6.9l-1.6 6.1c-4 .7-7.7 2.6-10.8 5.3z" fill="#f4efe2"/><path d="M15 55.6l10.9-6.4" stroke="#d9d1bd" stroke-width=".9"/>';
-                                }
-
-                                return $svg . '</svg>';
-                            };
-                            $callers = [
-                                ['You', 120, ['bg' => '#d9ecc7', 'skin' => '#c68f63', 'skinDark' => '#b07a50', 'hair' => '#2b1d16', 'shirt' => '#4a7c2a', 'shirtDark' => '#2f5219', 'hat' => 'cap', 'cap' => '#2f5219', 'capDark' => '#24400f']],
-                                ['Juan', 205, ['bg' => '#cfe3f3', 'skin' => '#a8714b', 'skinDark' => '#935f3c', 'hair' => '#3b2c22', 'shirt' => '#3b6ea8', 'shirtDark' => '#284f7c', 'hat' => 'salakot', 'mustache' => true]],
-                                ['Maria', 330, ['bg' => '#f6d6e0', 'skin' => '#b9825a', 'skinDark' => '#a26e48', 'hair' => '#1f1510', 'shirt' => '#d65a7e', 'shirtDark' => '#a8405f', 'hat' => 'sun', 'ribbon' => '#4a7c2a']],
-                                ['Pedro', 30, ['bg' => '#f8e2c4', 'skin' => '#9a6440', 'skinDark' => '#855332', 'hair' => '#20150f', 'shirt' => '#e59a2f', 'shirtDark' => '#b8761b', 'hat' => 'bandana', 'towel' => true]],
-                            ];
-                        @endphp
-                        <div class="hp-room-pane" id="hpRoom-call" data-room-pane="call">
-                            <div class="hp-call">
-                                @foreach ($callers as $k => [$cn, $ch, $look])
-                                    <div class="hp-call-tile{{ $k === 2 ? ' is-talking' : '' }}" style="--h: {{ $ch }}">
-                                        <span class="hp-call-av is-drawn">{!! $farmer($look) !!}</span><small>{{ $cn }}</small>
-                                    </div>
-                                @endforeach
-                            </div>
-                            <div class="hp-call-bar"><span><i class="hp-live"></i>Team call</span><b data-call-clock>00:42</b><span class="hp-call-end">End</span></div>
-                        </div>
-                        {{-- Camera sharing --}}
-                        <div class="hp-room-pane" id="hpRoom-cameras" data-room-pane="cameras">
-                            <div class="hp-cams">
-                                <figure class="hp-cam"><img src="{{ asset('images/site/home-team/cam-1.webp') }}" alt="" width="480" height="360" loading="lazy"><figcaption><i></i>LIVE · Pedro at Lot 2</figcaption></figure>
-                                <figure class="hp-cam"><img src="{{ asset('images/site/home-team/cam-2.webp') }}" alt="" width="480" height="360" loading="lazy"><figcaption><i></i>LIVE · Maria at Lot 1</figcaption></figure>
-                            </div>
-                        </div>
-                        {{-- Location sharing --}}
-                        <div class="hp-room-pane" id="hpRoom-location" data-room-pane="location">
-                            {{-- A satellite view of the farm, the way the app's map shows it. --}}
-                            <div class="hp-loc">
-                                <img class="hp-loc-map" src="{{ asset('images/site/home-team/sat.webp') }}" alt="" width="880" height="440" loading="lazy">
-                                <span class="hp-loc-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.4-2.7A1 1 0 013 16.4V5.6a1 1 0 011.4-.9L9 7m0 13l6-3m-6 3V7m6 10l4.6 2.3a1 1 0 001.4-.9V7.6a1 1 0 00-.6-.9L15 4m0 13V4m0 0L9 7"/></svg>Satellite</span>
-                                <span class="hp-loc-zoom"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" d="M12 6v12M6 12h12"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" d="M6 12h12"/></svg></i></span>
-                                <span class="hp-loc-tag" style="left: 13%; top: 62%">Lot 1</span>
-                                <span class="hp-loc-tag" style="left: 85%; top: 74%">Lot 2</span>
-                                <span class="hp-loc-scale"><i></i>50 m</span>
-                                <span class="hp-loc-pin is-a" style="--h: 205">JD</span>
-                                <span class="hp-loc-pin is-b" style="--h: 330">MS</span>
-                                <span class="hp-loc-pin is-c" style="--h: 30">PR</span>
-                            </div>
-                            <p class="hp-loc-say"><i class="hp-live"></i>Pedro is near the gate of Lot 2</p>
-                        </div>
-                        {{-- Team tasks --}}
-                        <div class="hp-room-pane" id="hpRoom-tasks" data-room-pane="tasks">
-                            {{-- The Activities board: the day, its stage and weather, then each task card. --}}
-                            <div class="hp-act-day">
-                                <span class="hp-act-dow">SAT</span><b>Oct 3</b>
-                                <span class="hp-act-n">3</span>
-                                <span class="hp-act-chip is-stage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-9m0 0C12 7 8 5 4 5c0 4 3 7 8 7zm0 0c0-4 3-7 8-7 0 4-4 7-8 7z"/></svg>Active tillering</span>
-                                <span class="hp-act-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.9-9.95A5.5 5.5 0 006.5 8 4.5 4.5 0 003 15z"/></svg>31°</span>
-                            </div>
-                            @foreach ([['Top dress urea', 'Lot 2', 'DAT+25', 'High', 'Fertilizer', [['JD', 205]], 'is-done'], ['Hand weeding', 'Lot 1', 'DAT+22', 'Medium', 'Weeding', [['MS', 330], ['PR', 30]], 'is-done2'], ['Scout for rice bug', 'Lot 1', 'DAT+22', 'Low', 'Monitoring', [['JD', 205]], '']] as $k => [$tt, $tl, $td, $tp, $ty, $tw, $tst])
-                                <div class="hp-act {{ $tst }}" style="--k: {{ $k }}">
-                                    <div class="hp-act-top">
-                                        <span class="hp-act-box">{!! $tick !!}</span>
-                                        <b class="hp-act-t">{{ $tt }}</b>
-                                        <span class="hp-act-who">@foreach ($tw as [$wi, $wh])<span class="hp-feed-av" style="--h: {{ $wh }}">{{ $wi }}</span>@endforeach</span>
-                                    </div>
-                                    <div class="hp-act-meta">
-                                        <span class="hp-act-lot">{!! $pin !!}{{ $tl }}<i></i>{{ $td }}</span>
-                                        <span class="hp-act-pr is-{{ strtolower($tp) }}">{{ strtoupper($tp) }}</span>
-                                        <span class="hp-act-ty">{{ $ty }}</span>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                        {{-- Whiteboard --}}
-                        <div class="hp-room-pane" id="hpRoom-board" data-room-pane="board">
-                            {{-- A sketch of the farm, drawn stroke by stroke as a teammate
-                                 would: crooked paddies with overshooting corners, rice tufts,
-                                 the canal and an arrow, a scribbled seedbed, a tree, the shed. --}}
-                            <svg class="hp-wb" viewBox="0 0 300 150">
-                                <path class="hp-wb-ink is-lot" style="--o: 0" pathLength="1" d="M15 31 Q 66 23 117 16 M113 13 Q 120 44 127 75 M129 72 Q 79 80 25 87 M28 90 Q 21 59 18 27"/>
-                                <path class="hp-wb-ink is-lot" style="--o: 1.3" pathLength="1" d="M137 24 Q 182 14 229 15 M226 12 Q 233 36 239 59 M241 56 Q 229 76 214 95 M217 93 Q 182 90 147 91 M150 93 Q 144 57 140 20"/>
-                                <path class="hp-wb-ink is-tuft" style="--o: 2.7" pathLength="1" d="M34 74 l 3 -7 l 3 7 M92 66 l 3 -7 l 3 7 M98 36 l 3 -7 l 3 7 M156 80 l 3 -7 l 3 7 M204 36 l 3 -7 l 3 7 M211 76 l 3 -7 l 3 7"/>
-                                <path class="hp-wb-ink is-canal" style="--o: 3.1" pathLength="1" d="M266 6 C 257 38, 273 68, 262 98 S 255 128, 269 148"/>
-                                <path class="hp-wb-ink is-canal is-thin" style="--o: 3.6" pathLength="1" d="M273 30 q 4 -4 8 0 M270 120 q 4 -4 8 0"/>
-                                <path class="hp-wb-ink is-arrow" style="--o: 4" pathLength="1" d="M261 84 C 251 83, 243 76, 237 66 M237 66 L 236 77 M237 66 L 246 71"/>
-                                <path class="hp-wb-ink is-seed" style="--o: 4.8" pathLength="1" d="M34 113 c 7 -10 30 -10 37 1 c 4 10 -10 17 -22 16 c -14 -1 -21 -8 -15 -17 c 4 -5 12 -7 20 -6"/>
-                                <path class="hp-wb-ink is-seed is-thin" style="--o: 5.3" pathLength="1" d="M42 120 l 9 -8 M47 126 l 14 -12 M58 126 l 8 -7"/>
-                                <path class="hp-wb-ink is-tree" style="--o: 6" pathLength="1" d="M148 142 L 148 127 M148 127 c -10 1 -13 -10 -5 -13 c -1 -9 11 -12 14 -4 c 9 -2 12 9 4 12 c 1 6 -7 9 -13 5"/>
-                                <path class="hp-wb-ink is-shed" style="--o: 6.5" pathLength="1" d="M182 142 L 182 122 L 194 111 L 206 122 L 206 142 Z M190 142 L 190 131 L 198 131 L 198 142"/>
-                                <g class="hp-wb-hand">
-                                    <text x="48" y="54" style="--o: 1.1">Lot 1</text>
-                                    <text x="168" y="58" style="--o: 2.4">Lot 2</text>
-                                    <text x="80" y="128" style="--o: 5.6">Seedbed</text>
-                                    <text x="222" y="126" style="--o: 4.4">canal</text>
-                                </g>
-                            </svg>
-                            <span class="hp-wb-note">Water goes in from the east canal</span>
-                        </div>
-                    </div>
                 </div>
             </div>
 
@@ -1539,9 +1337,9 @@
 
             <div class="hp-cta reveal">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start free and bring your team in {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now and bring your team in {!! $arrow !!}</a>
                 </div>
-                <p class="hp-cta-note">Workers come with Solo Farmer. Worker logins and the Collab Room come with Farm Owner. Offline mode is on every plan.</p>
+                <p class="hp-cta-note">Workers, pay and offline mode are on every plan, and worker logins are part of anee.io.</p>
             </div>
         </div>
     </section>
@@ -1560,7 +1358,7 @@
             <div class="reveal" style="--reveal-delay:.08s">
                 <p class="hp-kick">Level Up Farmers</p>
                 <h2 class="hp-h2">You Are Not Farming <em>Alone.</em></h2>
-                <p class="hp-p">Join Level Up Farmers, the free Facebook group of anee.io. Ask with a photo, learn from farmers who have seen it before, and get tips from our own technicians.</p>
+                <p class="hp-p">Join Level Up Farmers, the Facebook group of anee.io. Ask with a photo, learn from farmers who have seen it before, and get tips from our own technicians.</p>
                 <ul class="hp-lu-list">
                     <li>{!! $tick !!}Answers from farmers who have been there</li>
                     <li>{!! $tick !!}Tips from the technicians who built anee.io on our own farms</li>
@@ -1569,9 +1367,9 @@
                 <div class="hp-cta is-left">
                     <div class="hp-cta-row">
                         <a href="{{ \App\Support\GroupInvite::URL }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg hp-go">Join Level Up Farmers {!! $arrow !!}</a>
-                        <a href="{{ $signup }}" class="hp-alt">Create your free account</a>
+                        <a href="{{ $signup }}" class="hp-alt">Start now</a>
                     </div>
-                    <p class="hp-cta-note">Free to join. Tagalog and English.</p>
+                    <p class="hp-cta-note">Open to every farmer. Tagalog and English.</p>
                 </div>
             </div>
         </div>
@@ -1671,9 +1469,9 @@
 
             <div class="hp-cta reveal">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Join the community free {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Join the community {!! $arrow !!}</a>
                 </div>
-                <p class="hp-cta-note">Every plan joins the community, Libre included. Starting your own discussion room comes with Farm Owner.</p>
+                <p class="hp-cta-note">Every plan joins the community.</p>
             </div>
         </div>
     </section>
@@ -1794,7 +1592,7 @@
 
             <div class="hp-cta reveal">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start planning the anee.io way, free {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start planning the anee.io way {!! $arrow !!}</a>
                 </div>
                 <p class="hp-cta-note">Your notebook can retire gently.</p>
             </div>
@@ -1837,12 +1635,13 @@
                     </div>
                 @endforeach
             </div>
-            <p class="hp-ws-close">The distance between the two is <b>one free account.</b></p>
+            <p class="hp-ws-close">The distance between the two is <b>one season on anee.io.</b></p>
             <div class="hp-cta">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Create your free account {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
+                    @include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'light'])
                 </div>
-                <p class="hp-cta-note">Free forever on Libre. No card needed. <a href="{{ route('contact') }}">Talk to us</a> if you have a question for a person.</p>
+                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }} <a href="{{ route('contact') }}">Talk to us</a> if you have a question for a person.</p>
             </div>
         </div>
     </section>
@@ -1895,7 +1694,7 @@
             </div>
             <div class="hp-cta reveal">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Plan your crop free {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Plan your crop {!! $arrow !!}</a>
                 </div>
                 <p class="hp-cta-note">Pick your crop when you add a lot. The day counts and the growth stages follow.</p>
             </div>
@@ -1912,9 +1711,8 @@
             <div class="hp-head reveal">
                 <p class="hp-kick">Farm guides</p>
                 <h2 class="hp-h2">Read Guides Made <em>for Filipino Farmers.</em></h2>
-                {{-- Since 2026-11-19 every guide opens on a free account; what to spray or apply comes with
-                     Libre + Anee (App\Support\ContentGate::SOLUTION_SECTIONS). --}}
-                <p class="hp-p">How to plant palay and mais, what to do about the rice bug and the rice black bug, and how much fertilizer a hectare needs. Written for Philippine farms. The crop guides and the farm news are free to read, the guides to pests, diseases, weeds, nutrients and varieties open when you register for free, and what to spray or apply comes with {{ config('tiers.' . \App\Support\ContentGate::PLUS_PLAN . '.name') }}.</p>
+                {{-- Since 2026-12-15 every guide opens in full on every plan (App\Support\ContentGate). --}}
+                <p class="hp-p">How to plant palay and mais, what to do about the rice bug and the rice black bug, and how much fertilizer a hectare needs. Written for Philippine farms. The crop guides are open to everyone, and the guides to pests, diseases, weeds, nutrients and varieties, with what to spray or apply, open in full on every plan.</p>
             </div>
             {{-- What farmers search for most, each a link to the guide that answers it. --}}
             <div class="hp-topics reveal">
@@ -2003,7 +1801,7 @@
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Put the guide on your calendar {!! $arrow !!}</a>
                 </div>
-                <p class="hp-cta-note">The crop guides are free to read, and planning your season with them is free on Libre.</p>
+                <p class="hp-cta-note">The crop guides are open to everyone, and every plan puts them on your season calendar.</p>
             </div>
         </div>
     </section>
@@ -2025,13 +1823,13 @@
             ['Does it work for mais, gulay and fruit trees?',
              'Yes. anee.io knows 85 Philippine crops, from palay and mais to vegetables, coconut, banana and fruit trees, each with its own stages, pests and products, so NPK Plus, the finders and Anee work on every one. Trees and other perennials count their age in months.'],
             ['Can Anee answer in Tagalog?',
-             'Yes. Anee answers in Tagalog or English. She reads your schedule, growth stages and weather first, and she can look at a photo of a pest or a sick leaf. She comes with the Libre + Anee plan and up, and anyone can ask her one free question a week on the Try and Ask Anee page.'],
+             'Yes. Anee answers in Tagalog or English. She reads your schedule, growth stages and weather first, and she can look at a photo of a pest or a sick leaf. She is part of anee.io, and anyone can ask her one free question a week on the Try and Ask Anee page.'],
             ['Is anee.io free?',
-             'Yes. The Libre plan is free forever, with one active cropping schedule, the LCC Checker and the Benta o Bilad and Hatian calculators. Libre + Anee adds Anee, the smart farm technician, and every analysis and calculator for ' . $aneePrice . ' a month, and the Solo Farmer and Farm Owner plans add workers, inventory and all reports. Offline mode comes with every plan.'],
+             'No, anee.io is a paid app, paid by the month. ' . \App\Support\Plans::line() . ' Every plan has the farm calendar, the pest, disease, weed and nutrient finders, workers and pay, inventory, expenses and offline mode, and Anee, the smart farm technician, is part of anee.io too. Anyone can ask Anee one free question a week on the Try and Ask Anee page.'],
             ['Do I need a computer?',
              'No. anee.io runs in the browser of any phone, so you plan and tick tasks right in the field. On every plan it keeps working where there is no signal and syncs when the signal returns.'],
             ['Can my workers use it too?',
-             'Yes. Every morning at 6 AM the team gets the day\'s plan by email. On the Farm Owner plan each worker can have their own login, and you decide what they may see and change.'],
+             'Yes. Every morning at 6 AM the team gets the day\'s plan by email, and each worker can have their own login, where you decide what they may see and change.'],
             ['Can anee.io help with the rice bug, thrips and fall armyworm?',
              'Yes. Take a photo and Anee tells you what the pest or disease is and what to do, including when a fungicide or insecticide is needed. The Pest Finder lists only the products registered for it on your crop, and your season board reminds you when to check for the rice bug and other pests at each growth stage.'],
             ['Where can I read about fertilizer and pests?',
@@ -2068,7 +1866,7 @@
             </div>
             <div class="hp-cta reveal">
                 <div class="hp-cta-row">
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Create your free account {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Get started {!! $arrow !!}</a>
                 </div>
             </div>
         </div>
@@ -2086,7 +1884,7 @@
 @endsection
 
 @push('head')
-{{-- The Collab Room whiteboard's handwriting: only the letters it writes. --}}
+{{-- The handwriting of the old season room's whiteboard (resting since 2026-12-15): only the letters it wrote. --}}
 {{-- From anee.io itself (2026-11-18 PageSpeed: a third party font with a one day cache, and two more connections):
      Google's own Caveat 700 subset for just these letters, SIL Open Font License, in public/fonts. --}}
 <style>@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/caveat-board.woff2?v=1') format('woff2'); unicode-range: U+20, U+31-32, U+4c, U+53, U+61-65, U+6e-6f, U+74; }</style>
@@ -2163,6 +1961,7 @@
     .hp-lede-tools { font-weight: 800; color: #fff; text-shadow: 0 1px 12px rgb(245 197 24 / .3); }
     .hp-lede-tools span { font-size: 1.08em; color: #f5c518; }
     .hp-hero-acts { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .8rem; }
+    .hp-hero-price { margin-top: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; font-size: .98rem; font-weight: 700; color: #fff; text-shadow: 0 1px 8px rgb(0 0 0 / .35); }
     .hp-trust { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; font-size: .9rem; font-weight: 700; color: #e6eddd; }
     .hp-trust li { display: inline-flex; align-items: center; gap: .4rem; }
     .hp-trust svg { width: 1rem; height: 1rem; color: #a8cc7e; }
@@ -2413,8 +2212,16 @@
     if (heroFilm) {
         const fv = heroFilm.querySelector('video'), sound = heroFilm.querySelector('[data-hf-sound]');
         const saveData = !!(navigator.connection && navigator.connection.saveData);
-        const asked = Math.max(0, parseInt(new URLSearchParams(location.search).get('t') || '0', 10) || 0);
+        const asked = Math.min(Math.max(0, parseInt(new URLSearchParams(location.search).get('t') || '0', 10) || 0), Math.max(0, (parseFloat(heroFilm.querySelector('video')?.dataset.until || '0') || 1e9) - 5));
         let loud = false, started = false;
+        // The site's film ends early (HeroFilm::until, 2026-12-15): a muted loop starts over there, a film with sound stops there.
+        const until = parseFloat(fv.dataset.until || '0') || 0;
+        if (until > 0) {
+            fv.addEventListener('timeupdate', () => {
+                if (fv.currentTime < until) return;
+                if (loud) { fv.pause(); try { fv.currentTime = until; } catch (_) {} } else { try { fv.currentTime = 0; } catch (_) {} }
+            });
+        }
         const from = (t) => { try { fv.currentTime = t; } catch (_) { fv.addEventListener('loadedmetadata', () => { fv.currentTime = t; }, { once: true }); } };
         const withSound = (t) => {
             loud = true;
@@ -2628,8 +2435,8 @@
         else seen(feed, (v) => { on = v; clearTimeout(t); if (v) { reset(); step(); } }, { threshold: 0.3 });
     }
 
-    /* The Collab Room's tools take turns while it is on screen, until the
-       visitor picks one. The call's clock runs while its pane is open. */
+    /* The season room's tools took turns while it was on screen. The room
+       rests since 2026-12-15 and is not drawn, so this finds nothing. */
     const room = document.querySelector('[data-room]');
     if (room) {
         const tabs = [...room.querySelectorAll('[data-room-tab]')];

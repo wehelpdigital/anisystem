@@ -6,7 +6,7 @@
   "category": "Workers",
   "title": "Collab Room: Team Chat, Whiteboard and Calls for Each Season",
   "metaTitle": "Collab Room: Farm Team Chat, Whiteboard and Calls",
-  "metaDescription": "The Collab Room gives each season's crew one place to chat, draw on a shared whiteboard, call, share cameras and ask Anee together. On the Farm Owner plan.",
+  "metaDescription": "The Collab Room gives each season's crew one place to chat, draw on a shared whiteboard, call, share cameras and ask Anee together. Resting for now.",
   "focusKeyword": "collab room",
   "keywords": [
     "collab room",
@@ -28,7 +28,7 @@
     },
     {
       "type": "text",
-      "text": "Each season on the Farm Owner plan has a room of its own. Its members are the owner and the workers who have a [team login](/features/team-logins) to your farm. So the room opens once your crew has logins, and nobody outside that team can read it.\n\nBefore you walk in, a short list asks who is joining. Everyone starts ticked, and you untick anyone who should sit this one out. Inside, the members' faces sit at the top with a green dot for whoever is online."
+      "text": "Each season had a room of its own. Its members are the owner and the workers who have a [team login](/features/team-logins) to your farm. So the room opens once your crew has logins, and nobody outside that team can read it.\n\nBefore you walk in, a short list asks who is joining. Everyone starts ticked, and you untick anyone who should sit this one out. Inside, the members' faces sit at the top with a green dot for whoever is online."
     },
     {
       "type": "heading",
@@ -126,7 +126,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, while the Collab Room itself comes with the Farm Owner plan."
+      "text": "These tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -146,7 +146,7 @@
     {
       "type": "cta",
       "title": "Open a room for your crew",
-      "text": "The Collab Room comes with the Farm Owner plan, along with worker logins and the logs diary.",
+      "text": "The Collab Room is resting for now. Worker logins and the logs diary are part of anee.io.",
       "label": "See the plans",
       "url": "/pricing"
     },
@@ -159,8 +159,8 @@
       "type": "faq",
       "items": [
         {
-          "q": "Which plan has the Collab Room?",
-          "a": "The Farm Owner plan. Its members are the owner and the workers who have a team login to the farm."
+          "q": "Who could join the Collab Room?",
+          "a": "The owner and the workers who have a team login to the farm."
         },
         {
           "q": "Can I talk to one worker privately?",

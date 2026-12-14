@@ -245,7 +245,8 @@ class AdminPanelController extends Controller
     {
         $u = User::active()->findOrFail($id);
         $data = $request->validate([
-            'tier' => 'required|in:libre,libreAnee,solo,owner',
+            // The plans since 2026-12-15; 'none' takes the plan away (no free plan any more).
+            'tier' => 'required|in:none,binhi,punla,uhay,ani',
             'expiresAt' => 'nullable|date|after:today',
         ]);
 
@@ -256,15 +257,8 @@ class AdminPanelController extends Controller
             ->update(['status' => Subscription::STATUS_CANCELLED, 'cancelledAt' => now('Asia/Manila')]);
 
         $granted = 0;
-        if ($data['tier'] === 'libre') {
-            // The starter credits, once in an account's lifetime.
-            $had = DB::table('anisystem_ai_credit_ledger')
-                ->where('userId', $u->id)->where('source', 'tier-grant')
-                ->where('reason', 'like', 'Libre starter%')->exists();
-            if (! $had) {
-                $granted = (int) config('tiers.libre.creditsOnGrant', 0);
-                app(AiCreditService::class)->grant($u->id, $granted, 'Libre starter credits', 'tier-grant', (int) auth()->id());
-            }
+        if ($data['tier'] === 'none') {
+            // No plan: the active rows above are cancelled, and that is all.
         } else {
             $cfg = config('tiers.' . $data['tier']);
             $expires = ! empty($data['expiresAt'])
@@ -293,7 +287,7 @@ class AdminPanelController extends Controller
         \App\Support\Newsletter\Audience::touchUser((int) $u->id);
 
         return response()->json(['success' => true,
-            'message' => 'Plan set to ' . (config('tiers.' . $data['tier'] . '.name') ?? $data['tier'])
+            'message' => $data['tier'] === 'none' ? 'Plan removed. The account waits on the plans page until it pays.' : 'Plan set to ' . (config('tiers.' . $data['tier'] . '.name') ?? $data['tier'])
                 . ($granted ? '. ' . $granted . ' credits given.' : '.'),
         ]);
     }

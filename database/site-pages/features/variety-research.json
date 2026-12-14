@@ -104,7 +104,7 @@
     },
     {
       "type": "text",
-      "text": "Each research you run stays on the Saved tab, where you can rename it, describe it, tag it and search it. Tap Attach to Anee to ask her more, for example how the top pick handles a late typhoon. That chat works like any talk with [Anee, the smart farm technician](/features/ai-agricultural-technician).\n\nNot sure of the crop yet? Start with the [What to Plant Analysis](/features/what-to-plant-analysis). Once you have the variety, the [Crop Protocol Analysis](/features/crop-protocol-analysis) writes a season plan for it. Then, when you plant, set it as the variety of your [lot](/features/farm-lots).\n\nVariety Ranking runs on credits and comes with Libre plus Anee, Solo Farmer and Farm Owner. The price shows before you press Run, and a failed run costs nothing."
+      "text": "Each research you run stays on the Saved tab, where you can rename it, describe it, tag it and search it. Tap Attach to Anee to ask her more, for example how the top pick handles a late typhoon. That chat works like any talk with [Anee, the smart farm technician](/features/ai-agricultural-technician).\n\nNot sure of the crop yet? Start with the [What to Plant Analysis](/features/what-to-plant-analysis). Once you have the variety, write its season in the [Protocol Builder](/features/protocol-builder). Then, when you plant, set it as the variety of your [lot](/features/farm-lots).\n\nVariety Ranking runs on credits and is part of anee.io. The price shows before you press Run, and a failed run costs nothing."
     },
     {
       "type": "heading",
@@ -124,8 +124,8 @@
     {
       "type": "cta",
       "title": "Compare varieties before you buy seed",
-      "text": "Sign up free, add Anee, and run your first Variety Ranking for your own field.",
-      "label": "Create a free account",
+      "text": "Sign up and run your first Variety Ranking for your own field.",
+      "label": "Get started",
       "url": "/signup"
     },
     {
@@ -154,7 +154,7 @@
         },
         {
           "q": "Which plans include it?",
-          "a": "Libre plus Anee, Solo Farmer and Farm Owner. Each run uses credits."
+          "a": "Each run uses credits. The [pricing page](/pricing) shows the plan that has it."
         }
       ]
     },
@@ -175,8 +175,8 @@
           "url": "/features/what-to-plant-analysis"
         },
         {
-          "label": "Crop protocol analysis",
-          "url": "/features/crop-protocol-analysis"
+          "label": "Protocol Builder",
+          "url": "/features/protocol-builder"
         },
         {
           "label": "When to plant analysis",

@@ -41,11 +41,11 @@
 @endphp
 <div class="bg-gray-50 py-10 md:py-16 px-4 min-h-[70vh] flex items-start justify-center">
     <div class="w-full max-w-md">
-        @include('auth.partials.signup-steps', ['at' => 3, 'reading' => true])
+        @include('auth.partials.signup-steps', ['at' => 4, 'reading' => true])
 
         <div class="text-center wc-hello">
             <h1 class="text-2xl font-bold text-gray-900">Welcome to anee.io{{ $first !== '' ? ', ' . $first : '' }}!</h1>
-            <p class="text-sm text-gray-600 mt-1.5">Your free Libre account is ready. Where would you like to go now?</p>
+            <p class="text-sm text-gray-600 mt-1.5">Your farm is open. Where would you like to go now?</p>
         </div>
 
         <div class="wc-picks">
@@ -54,9 +54,7 @@
                 <span class="min-w-0 flex-1">
                     <span class="wc-k block">Keep reading</span>
                     <span class="wc-t block">{{ $reading['title'] }}</span>
-                    <span class="wc-s block">{{ $plusOnly
-                        ? 'The whole guide is open to you now. How to stop it and what to spray come with ' . \App\Support\Tier::planName(\App\Support\ContentGate::PLUS_PLAN) . '.'
-                        : 'The whole guide is open to you now.' }}</span>
+                    <span class="wc-s block">The whole guide is open to you now.</span>
                     <span class="wc-go">Back to the guide</span>
                 </span>
             </a>

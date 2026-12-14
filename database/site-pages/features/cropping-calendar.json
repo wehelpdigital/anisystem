@@ -6,7 +6,7 @@
   "category": "Planning",
   "title": "A Cropping Calendar That Dates Every Task From Day Zero",
   "metaTitle": "Cropping Calendar App: Plan Every Farm Task by Day Count",
-  "metaDescription": "A cropping calendar for Filipino farms: the When to Plant Analysis picks the weeks, a Crop Protocol fills the tasks, each dated by DAS, DAT or DAP.",
+  "metaDescription": "A cropping calendar for Filipino farms: When to Plant picks the weeks, the Protocol Builder fills the tasks, each dated by DAS, DAT or DAP.",
   "focusKeyword": "cropping calendar",
   "keywords": [
     "cropping calendar",
@@ -17,7 +17,7 @@
     "pagtatanim ng palay",
     "fertilizer for rice"
   ],
-  "excerpt": "The anee.io cropping calendar holds your whole season on one board, from land preparation to harvest. The When to Plant Analysis picks the best weeks to plant, and a Crop Protocol Analysis can fill the board with every fertilizer, spray and task. Each task is dated from the lot's own day zero, so a lot sown a week late keeps its own timing. When the weather moves your plan, you drag the task and the calendar follows.",
+  "excerpt": "The anee.io cropping calendar holds your whole season on one board, from land preparation to harvest. The When to Plant Analysis picks the best weeks to plant, and the Protocol Builder can fill the board with every fertilizer, spray and task. Each task is dated from the lot's own day zero, so a lot sown a week late keeps its own timing. When the weather moves your plan, you drag the task and the calendar follows.",
   "heroImage": {
     "src": "/images/site/app/board.png",
     "alt": "The anee.io cropping calendar on a phone, showing a week of farm activities with growth stage and labor cost chips",
@@ -40,9 +40,9 @@
         "Tasks: land preparation, sowing, transplanting, fertilizer, spraying, weeding and harvest",
         "Irrigation days, placed by crop stage",
         "Hired services like the tractor, the harvester or the thresher, with their cost",
-        "Payroll days for your [workers and their pay](/features/farm-workers-and-payroll), on Solo Farmer and Farm Owner",
+        "Payroll days for your [workers and their pay](/features/farm-workers-and-payroll)",
         "Reminders and checklists for the small things that slip",
-        "Day notes with photos and voice notes, plus video clips on Solo Farmer and Farm Owner"
+        "Day notes with photos, voice notes and video clips"
       ]
     },
     {
@@ -110,7 +110,7 @@
     },
     {
       "type": "text",
-      "text": "anee.io is a web app that runs in any phone browser, so the board goes wherever you go. On every plan, offline mode keeps your recent seasons on the phone. Tick tasks done, move dates, write day notes and take photos where there is no signal. Your changes sync when the connection comes back.\n\nWorkers can follow the board too. On the Farm Owner plan each worker gets a login, and you decide if they may view or edit the plan."
+      "text": "anee.io is a web app that runs in any phone browser, so the board goes wherever you go. On every plan, offline mode keeps your recent seasons on the phone. Tick tasks done, move dates, write day notes and take photos where there is no signal. Your changes sync when the connection comes back.\n\nWorkers can follow the board too. With worker logins, each worker gets their own, and you decide if they may view or edit the plan."
     },
     {
       "type": "callout",
@@ -133,14 +133,14 @@
       "ordered": false,
       "items": [
         "**[When to Plant Analysis](/features/when-to-plant-analysis)** finds the best weeks to plant from twenty years of your town's weather, the forecast and the El Niño or La Niña outlook, read with your lot's soil and water. Use its week as the lot's day zero.",
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the whole season for your crop and lot, every fertilizer, spray and task, and puts it on the board dated from that day zero.",
+        "**[Protocol Builder](/features/protocol-builder)** holds the whole season for your crop, every fertilizer, spray and task by day count, and puts it on the board dated from each lot's day zero.",
         "**[Land Prep Planner](/features/land-preparation-planner)** dates plowing, harrowing and leveling back from planting day, and its plan goes on the board the same way.",
         "**[Satellite Weather](/features/satellite-weather)** shows rain and typhoons near the lot, so you drag a spray before the storm and not after it."
       ]
     },
     {
       "type": "text",
-      "text": "Libre is free forever and holds the board for one season. Anee and these analyses come with Libre + Anee at PHP 100 a month, and AI credits apply."
+      "text": "The board comes with every plan. Anee and these analyses are part of anee.io, and AI credits apply. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -160,8 +160,8 @@
     {
       "type": "cta",
       "title": "Plan your next season on one board",
-      "text": "Sign up free and build your first cropping schedule on the Libre plan. Add Libre + Anee when you want the When to Plant Analysis and a Crop Protocol to fill it.",
-      "label": "Start free",
+      "text": "Sign up and build your first cropping schedule. Then let the When to Plant Analysis pick the weeks and the Protocol Builder fill the tasks.",
+      "label": "Start now",
       "url": "/signup"
     },
     {

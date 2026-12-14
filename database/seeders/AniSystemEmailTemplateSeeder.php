@@ -123,8 +123,8 @@ class AniSystemEmailTemplateSeeder extends Seeder
                 'tags' => '{{firstName}}, {{verifyUrl}}, {{thanks}}, {{siteName}}',
                 'body' => S::wrap(
                     '<p>Hi {{firstName}},</p>'
-                    . '<p>{{thanks}} for signing up! One tap and your free anee.io account opens — your cropping '
-                    . 'schedules, the activities board, and Anee, your smart farm technician, are waiting on the other side.</p>'
+                    . '<p>{{thanks}} for signing up! One tap and your anee.io account opens. Then choose your plan, and your cropping '
+                    . 'schedules, the activities board and Anee, your smart farm technician, are waiting on the other side.</p>'
                     . S::button('Confirm my email', '{{verifyUrl}}')
                     . S::note('The link works for 3 days. If you did not sign up for anee.io, you can ignore this email and nothing will happen.'),
                     'Confirm your email',
@@ -150,7 +150,7 @@ class AniSystemEmailTemplateSeeder extends Seeder
                     . '<p>Baka natabunan lang ng ibang email ang una kong padala. Nangyayari yan. (lalo na kung puno ng promo ang inbox, haha)</p>'
                     . '<p><strong>Isang tap lang sa button, at bukas na ang account mo.</strong></p>'
                     . S::button('Confirm ang email ko', '{{verifyUrl}}')
-                    . S::panel(S::label('Naghihintay sa loob, libre') . S::ticks([
+                    . S::panel(S::label('Naghihintay sa loob') . S::ticks([
                         '<b>Cropping calendar.</b> Ang bawat gawain ng season mo, lalabas sa tamang araw.',
                         '<b>Global Lots.</b> Sariling notes, photos at drawing ang bawat lote mo.',
                         '<b>Weather ngayon at bukas,</b> para alam mo kung tuloy ang spray.',
@@ -206,7 +206,7 @@ class AniSystemEmailTemplateSeeder extends Seeder
                         '<b>Ang weather</b> ngayon at bukas para sa lugar mo.',
                         '<b>Ang Protocol Builder at LCC Checker</b> para sa plano ng abono.',
                     ], 'lock')
-                    . '<p style="margin-top:16px;"><strong>Libre ito, walang card, at walang trial na nauubos.</strong> Isang tap lang ang kulang.</p>'
+                    . '<p style="margin-top:16px;"><strong>Isang tap lang ang kulang.</strong> Pagkatapos, piliin mo ang plan mo, by the month at pwedeng huminto kahit anong buwan.</p>'
                     . S::button('Buksan na ang account ko', '{{verifyUrl}}')
                     . S::note('Kung hindi ka na interesado, ayos lang. Wala ka nang ibang matatanggap na paalala. Kung hindi ikaw ang nag sign up, huwag mo na itong pansinin.')
                     . '<p>' . Voice::signOffHtml('huling katok sa pinto') . '</p>',
@@ -219,8 +219,9 @@ class AniSystemEmailTemplateSeeder extends Seeder
             /* The welcome (2026-11-16, the owner: "make sure have the email content to explain what is
              * anee.io, make it welcoming, persuasive"). Written as Anee in the newsletter's voice
              * (App\Support\Newsletter\Voice): Taglish, short paragraphs, one column, no dashes, signed
-             * "Rooting for you, Anee". It says what Libre opens and what Libre + Anee adds; the price comes
-             * in as {{plusPrice}} (NewMemberWelcome), so a price change never needs this text changed. */
+             * "Rooting for you, Anee". It says what every plan opens and that the chat is on Ani (2026-12-15: no
+             * free plan, a new member chooses a plan after confirming); the lowest plan's price comes in as
+             * {{plusPrice}} (NewMemberWelcome), so a price change never needs this text changed. */
             'registration_welcome' => [
                 'name' => 'Sign-up — welcome, after confirming',
                 'subject' => 'Welcome sa anee.io, {{firstName}}! Ganito ito gumagana',
@@ -228,25 +229,25 @@ class AniSystemEmailTemplateSeeder extends Seeder
                 'body' => S::wrap(
                     '<p>Hi {{firstName}},</p>'
                     . '<p>Welcome sa anee.io! Ako si Anee. Oo, ako yung kumakaway sa taas. (haha)</p>'
-                    . '<p>Bukas na ang account mo. Libre ito, walang card, at walang trial na nauubos.</p>'
+                    . '<p>Confirmed na ang account mo. Isang hakbang na lang: piliin ang plan mo para mabuksan ang bukid mo. Nagsisimula ito sa {{plusPrice}} lang kada buwan, at pwede kang huminto kahit anong buwan.</p>'
                     . '<p>Kaya diretsahan na tayo. Ano ba talaga ang anee.io?</p>'
                     . '<p>Isipin mo ang notebook mo sa bukid. Yung may petsa ng tanim, listahan ng abono at mga gastos. Halos lahat ng magsasaka may ganyan, diba?</p>'
                     . '<p>Ngayon, isipin mo na yung notebook na yan ay marunong magpaalala. Alam niya kung ilang araw na ang tanim mo. Sinasabi niya kung kailan mag aabono, kailan babantayan ang peste, at magkano na ang nagastos mo.</p>'
                     . '<p><strong>Yan ang anee.io: ang buong season mo, nakaayos araw araw, sa phone mo.</strong></p>'
-                    . S::panel(S::label('Bukas na sa Libre account mo') . '<ul style="margin:6px 0 0 18px;padding:0;"><li style="margin:0 0 6px;"><b>Cropping calendar.</b> Piliin ang tanim at ang petsa ng tanim, at lalabas ang bawat gawain sa tamang araw.</li><li style="margin:0 0 6px;"><b>Global Lots.</b> Bawat lote mo may sariling notes, photos at drawing.</li><li style="margin:0 0 6px;"><b>Weather ngayon at bukas,</b> para alam mo kung tuloy ang spray.</li><li style="margin:0 0 6px;"><b>Protocol Builder at LCC Checker</b> para sa plano ng abono.</li><li style="margin:0;"><b>Observations, labor report, Community at farm news,</b> pati offline mode kahit walang signal.</li></ul>')
+                    . S::panel(S::label('Kasama sa bawat plan') . '<ul style="margin:6px 0 0 18px;padding:0;"><li style="margin:0 0 6px;"><b>Cropping calendar.</b> Piliin ang tanim at ang petsa ng tanim, at lalabas ang bawat gawain sa tamang araw.</li><li style="margin:0 0 6px;"><b>Global Lots.</b> Bawat lote mo may sariling notes, photos at drawing.</li><li style="margin:0 0 6px;"><b>Weather ngayon at bukas,</b> para alam mo kung tuloy ang spray.</li><li style="margin:0 0 6px;"><b>How to Plant at ang mga finder</b> para sa peste, sakit, damo at kakulangan sa sustansya.</li><li style="margin:0;"><b>Observations, gastos at farm news,</b> pati offline mode kahit walang signal.</li></ul>')
                     . '<p>Pero aaminin ko na. Ang hinahanap ng karamihan sa anee.io ay ako. (pasensya na, kailangan ko lang sabihin)</p>'
                     . '<p>Ako ang smart farm technician ng anee.io. Pwede mo akong tanungin kahit alas dos ng madaling araw. Kunan mo ng litrato ang dahon na may batik, at sasabihin ko kung ano ito at ano ang gagawin mo.</p>'
                     . '<p>Hindi ako basta sumasagot. Tinitingnan ko muna ang lupa ng lote mo, ang panahon sa lugar mo at ang variety mo.</p>'
                     . '<p>Kasama rin dito ang buong gabay namin sa peste, sakit, damo, binhi at kakulangan sa sustansya, at ang mga field helper na tumutulong pumili ng tamang gamot.</p>'
                     . '<p>Kaya ba ng anee.io na pataasin ang ani mo? <strong>Oo.</strong> Hindi dahil sa magic. Kundi dahil wala nang gawain na nakakalimutan, at may basehan ang bawat desisyon. <a href="https://anee.io/blog/can-anee-io-increase-my-yield" style="color:#3d6b22;font-weight:700;">Basahin kung paano</a>.</p>'
-                    . '<p>Kasama ako sa <strong>Libre + Anee</strong>, {{plusPrice}} lang kada buwan. Nandoon pa rin lahat ng nasa Libre mo.</p>'
+                    . '<p>Ang chat ko ay kasama sa <strong>Ani</strong> plan. Ang mga gabay at finder ay kasama na sa bawat plan, mula {{plusPrice}} lang kada buwan.</p>'
                     . S::button('Buksan ang anee.io', '{{loginUrl}}', false)
-                    . S::panel(S::label('Ang unang gagawin mo, tatlong minuto lang') . '<ol style="margin:6px 0 0 18px;padding:0;"><li style="margin:0 0 6px;">Gumawa ng unang season: ang tanim at ang petsa ng tanim.</li><li style="margin:0 0 6px;">Idagdag ang lote mo, para may sariling tala ang bawat isa.</li><li style="margin:0;">Silipin ang gawain mo para bukas.</li></ol>', 'gold')
+                    . S::panel(S::label('Ang unang gagawin mo, tatlong minuto lang') . '<ol style="margin:6px 0 0 18px;padding:0;"><li style="margin:0 0 6px;">Piliin ang plan mo, para mabuksan ang bukid mo.</li><li style="margin:0 0 6px;">Gumawa ng unang season: ang tanim at ang petsa ng tanim.</li><li style="margin:0 0 6px;">Idagdag ang lote mo, para may sariling tala ang bawat isa.</li><li style="margin:0;">Silipin ang gawain mo para bukas.</li></ol>', 'gold')
                     . '<p>Ayan. Hindi mo kailangang matutunan lahat ngayon. Isang season lang muna.</p>'
                     . '<p>' . Voice::signOffHtml('ang notebook na marunong magpaalala') . '</p>'
                     . '<p>P.S. May tanong ka? Sumulat ka lang sa <a href="mailto:support@anee.io" style="color:#3d6b22;font-weight:700;">support@anee.io</a>. Totoong tao ang sasagot.</p>',
                     'Welcome sa anee.io, {{firstName}}',
-                    ['face' => 'wave', 'eyebrow' => 'Bukas na ang account mo', 'preheader' => 'Ano ang anee.io, ano ang bukas sa Libre mo, at ang unang gagawin mo.']
+                    ['face' => 'wave', 'eyebrow' => 'Confirmed na ang account mo', 'preheader' => 'Ano ang anee.io, ano ang kasama sa plan mo, at ang unang gagawin mo.']
                 ),
             ],
 
@@ -264,7 +265,7 @@ class AniSystemEmailTemplateSeeder extends Seeder
                     . S::panel(S::label('Ano ang makikita mo sa loob') . '<ul style="margin:6px 0 0 18px;padding:0;"><li style="margin:0 0 6px;">Ang mga season na binuksan ni {{bossName}} para sa iyo, at ang mga gawain sa bawat araw.</li><li style="margin:0 0 6px;">Depende sa ibinigay sa iyo, pwede mo ring markahan na tapos ang gawain at maglagay ng notes at photos, para alam agad ng may ari.</li><li style="margin:0;">Ang weather ngayon at bukas, at ang Community ng mga magsasaka.</li></ul>')
                     . S::button('Buksan ang anee.io', '{{loginUrl}}', false)
                     . '<p>Isa pa. May sarili ka bang lupa, kahit maliit?</p>'
-                    . '<p>May sarili ring bukid ang account mo, libre. Pwede kang gumawa ng sarili mong season sa parehong login, at hiwalay ito sa bukid ni {{bossName}}. Pagbukas mo ng anee.io, pipiliin mo lang kung aling bukid ang titingnan.</p>'
+                    . '<p>May sarili ring bukid ang account mo. Pwede kang gumawa ng sarili mong season sa parehong login kapag pumili ka ng plan, at hiwalay ito sa bukid ni {{bossName}}. Pagbukas mo ng anee.io, pipiliin mo lang kung aling bukid ang titingnan.</p>'
                     . '<p>' . Voice::signOffHtml('isang team, isang kalendaryo') . '</p>'
                     . '<p>P.S. Hindi mo alam kung saan magsisimula? Itanong mo kay {{bossName}} kung aling season ang sa iyo, o sumulat sa <a href="mailto:support@anee.io" style="color:#3d6b22;font-weight:700;">support@anee.io</a>.</p>',
                     'Welcome sa team, {{firstName}}',
@@ -686,8 +687,8 @@ class AniSystemEmailTemplateSeeder extends Seeder
                     . S::button('See my answer', '{{answerUrl}}')
                     . S::panel('<strong style="display:block;margin-bottom:4px;">Want me on your farm every day?</strong>'
                         . 'anee.io plans your whole season day by day, shows the growth stage and the weather for every lot, '
-                        . 'and lets you ask me anytime, even with a photo of a sick plant. Free to start.', 'gold')
-                    . S::button('Try anee.io for free', '{{signupUrl}}', false),
+                        . 'and lets you ask me anytime, even with a photo of a sick plant. By the month, and you can stop any month.', 'gold')
+                    . S::button('Start with anee.io', '{{signupUrl}}', false),
                     'Your answer is ready',
                     ['face' => 'happy', 'eyebrow' => 'Try and Ask Anee', 'preheader' => 'Tap the button to read the answer Anee wrote for your farm.',
                      'why' => 'You are getting this because this address was entered on anee.io to receive an answer from Anee.']

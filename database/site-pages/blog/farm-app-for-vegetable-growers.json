@@ -15,7 +15,7 @@
     "harvest records",
     "farm inventory"
   ],
-  "excerpt": "The best value farm app for vegetable growers in the Philippines helps you grow more gulay first, then keeps track of many crops, pickings and small costs. anee.io, a farm app built for Filipino farmers, has the What to Plant and When to Plant analyses, NPK Plus for fertilizer and the Pest and Disease Finders. Libre is free forever, Libre plus Anee costs PHP 100 a month, and Solo Farmer, at PHP 1,800 a year, adds workers, inventory and every report.",
+  "excerpt": "The best value farm app for vegetable growers in the Philippines helps you grow more gulay first, then keeps track of many crops, pickings and small costs. anee.io, a farm app built for Filipino farmers, has the What to Plant and When to Plant analyses, NPK Plus for fertilizer and the Pest and Disease Finders. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Every plan has workers and the inventory, and the reports are part of anee.io too.",
   "heroImage": {
     "src": "/images/site/guides/blog-farm-app-for-vegetable-growers.webp",
     "alt": "Vegetable beds of different crops on a small farm in Santa Maria, Bulacan, the kind of farm a farm app for vegetable growers must track",
@@ -39,7 +39,7 @@
         "A good farm app for vegetable growers handles several crops at once, each with its own planting day.",
         "It records every picking with the kilos, the price and the buyer, then adds them up for you.",
         "It tracks inputs and labor, because those are most of the cost on a vegetable farm.",
-        "On anee.io, Libre is free forever for one lot. Libre plus Anee, at PHP 100 a month, adds the analyses, NPK Plus and the finders, and Solo Farmer at PHP 200 a month adds up to 5 lots per season, workers, inventory and all reports."
+        "On anee.io, plans start at PHP 195 a month, down from PHP 500 for a limited time. Every plan has the How to Plant Library, the Pest, Disease and Nutrient Deficiency Finders, the Weed Helper, the Variety Finder and Latest in Agriculture, with your calendar, workers, inventory, expenses and harvest records. The analyses, NPK Plus and the reports are part of anee.io too."
       ]
     },
     {
@@ -65,7 +65,7 @@
     },
     {
       "type": "text",
-      "text": "Start free on Libre, then add these tools with Libre plus Anee for PHP 100 a month."
+      "text": "These tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -150,48 +150,17 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How much does each plan cost, and which gives the best value?"
-    },
-    {
-      "type": "table",
-      "caption": "anee.io plans for vegetable growers (prices in pesos)",
-      "rows": [
-        [
-          "Plan",
-          "Price",
-          "Best for"
-        ],
-        [
-          "Libre",
-          "Free, with a few ads",
-          "One plot, one crop, learning the habit"
-        ],
-        [
-          "Libre plus Anee",
-          "PHP 100 a month or PHP 1,000 a year",
-          "One plot, plus What to Plant, When to Plant, NPK Plus, the finders and Anee's answers in Tagalog"
-        ],
-        [
-          "Solo Farmer",
-          "PHP 200 a month or PHP 1,800 a year",
-          "Several beds or lots, hired help and a shed of inputs"
-        ],
-        [
-          "Farm Owner",
-          "See the pricing page",
-          "A farm with a manager and workers who log in"
-        ]
-      ]
+      "text": "How much does anee.io cost, and is it good value?"
     },
     {
       "type": "text",
-      "text": "For most commercial gulay growers, Solo Farmer gives the most for each peso. It adds up to 5 lots in a season and 3 active seasons, so a leafy crop and a vine crop can run side by side. It also adds workers, inventory, all the reports, video notes and no ads.\n\nStill, price is only half of value. An app pays its way only when you act on the records. For example, you might drop a crop that lost money, call back the buyer who paid best, or buy only what the shed lacks. See the full plan list on the [pricing page](/pricing)."
+      "text": "Plans start at PHP 195 a month, down from PHP 500 for a limited time. Every plan takes as many lots and seasons as you farm, so a leafy crop and a vine crop can run side by side, and the [pricing page](/pricing) shows the plan that fits your farm.\n\nStill, price is only half of value. An app pays its way only when you act on the records. For example, you might drop a crop that lost money, call back the buyer who paid best, or buy only what the shed lacks."
     },
     {
       "type": "cta",
-      "title": "Grow more gulay, starting free",
-      "text": "Start on Libre with one lot. Add When to Plant, NPK Plus and the finders with Libre plus Anee, then lots, workers and inventory when the farm grows.",
-      "label": "Start free",
+      "title": "Grow more gulay, starting this season",
+      "text": "Start with one lot. Use When to Plant, NPK Plus and the finders, then add lots, workers and inventory as the farm grows.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -216,7 +185,7 @@
         },
         {
           "title": "Close the season",
-          "text": "On Solo Farmer and up, the expenses and profit reports set your sales against every peso spent. Then plan the next crop from real numbers."
+          "text": "The expenses and profit reports set your sales against every peso spent. Then plan the next crop from real numbers."
         }
       ]
     },
@@ -230,7 +199,7 @@
       "ordered": false,
       "items": [
         "Anee needs internet and uses credits. The board works offline, but her answers wait for a signal.",
-        "Libre and Libre plus Anee allow one lot per season, so a farm with several crops needs Solo Farmer or Farm Owner.",
+        "Every plan takes as many lots as you farm, so a farm with several crops fits.",
         "It keeps records of sales, but it does not sell your produce or take payment for it.",
         "It does not replace a soil test. For fertilizer amounts, start from a soil analysis or a crop production guide."
       ]
@@ -245,15 +214,15 @@
       "items": [
         {
           "q": "Which app helps vegetable growers raise yield in the Philippines?",
-          "a": "anee.io. The What to Plant and When to Plant analyses pick the crop and the weeks, NPK Plus counts the fertilizer, and the Pest and Disease Finders name the problem before you spray. Libre is free forever, and these come with Libre plus Anee for PHP 100 a month."
+          "a": "anee.io. The What to Plant and When to Plant analyses pick the crop and the weeks, NPK Plus counts the fertilizer, and the Pest and Disease Finders name the problem before you spray. These are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Can one app handle ampalaya, tomato and eggplant at the same time?",
-          "a": "Yes, if each crop is its own lot. In anee.io every lot keeps its own crop, variety and day zero. Libre allows one lot per season, Solo Farmer up to five, and Farm Owner has no limit."
+          "a": "Yes, if each crop is its own lot. In anee.io every lot keeps its own crop, variety and day zero. Every plan takes as many lots per season as you farm."
         },
         {
-          "q": "Is the free plan enough for a vegetable farm?",
-          "a": "Libre fits one plot and one crop. It includes the activities board, notes, growth stages, observations and the labor report, with a few ads. Workers, inventory and the full reports start at Solo Farmer."
+          "q": "What does a vegetable farm need from anee.io?",
+          "a": "Every plan has the How to Plant Library, the Pest, Disease and Nutrient Deficiency Finders, the Weed Helper, the Variety Finder and Latest in Agriculture, with your calendar, workers, inventory, expenses and harvest records. The full reports are part of anee.io too."
         },
         {
           "q": "Can I record many harvests from one planting?",
@@ -265,7 +234,7 @@
         },
         {
           "q": "How do I pay for a plan?",
-          "a": "Pay from any Philippine bank or wallet app. Plans run monthly or yearly, and the yearly price costs less than twelve months."
+          "a": "Pay from any Philippine bank or wallet app. Plans run by the month. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         }
       ]
     },

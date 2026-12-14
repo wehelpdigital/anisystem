@@ -50,7 +50,7 @@
       { "title": "Place it well", "text": "Basal, broadcast, banded or foliar each suit a different job. Our guide on [fertilizer application methods](/blog/fertilizer-application-methods) explains them." },
       { "title": "Keep a record", "text": "Write down what went on, when, and what you harvested. Then next season you know what paid off." }
     ] },
-    { "type": "text", "text": "anee.io does the remembering for you. The [cropping calendar](/features/cropping-calendar) dates every fertilizer task from each lot's own planting day. The inventory tracks every bag you buy and use. With Libre plus Anee at PHP 100 a month, the NPK Plus calculator works out how much each lot needs, and Anee, the smart farm technician, answers your questions in Tagalog or English." },
+    { "type": "text", "text": "anee.io does the remembering for you. The [cropping calendar](/features/cropping-calendar) dates every fertilizer task from each lot's own planting day. The inventory tracks every bag you buy and use. With anee.io, the NPK Plus calculator works out how much each lot needs, and Anee, the smart farm technician, answers your questions in Tagalog or English." },
     { "type": "cta", "title": "Put the right fertilizer on the right day", "text": "Let anee.io date every fertilizer application from your planting day, and track every bag in the inventory.", "label": "See the NPK Plus calculator", "url": "/features/npk-plus-calculator" },
     {
       "type": "heading",
@@ -74,13 +74,13 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for fertilizer."
+      "text": "Every tool on this list for fertilizer is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     { "type": "heading", "level": 2, "text": "Questions about why fertilizer is important" },
     { "type": "faq", "items": [
         {
           "q": "Which app helps with fertilizer in the Philippines?",
-          "a": "anee.io. For fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+          "a": "anee.io. For fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
         },
       { "q": "Why is fertilizer important to plants?", "a": "Plants need nitrogen, phosphorus and potassium to grow, and most soils cannot supply enough for a high yield. Fertilizer adds what the soil lacks and replaces what each harvest takes away." },
       { "q": "What are the three main nutrients in fertilizer?", "a": "Nitrogen (N) for leaves and growth, phosphorus (P) for roots and flowers, and potassium (K) for strong stems, grain filling and disease resistance." },

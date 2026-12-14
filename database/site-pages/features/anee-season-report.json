@@ -121,7 +121,7 @@
     },
     {
       "type": "text",
-      "text": "Each season report stays on the Saved tab. Rename it, then add a description and tags. Tap Ask Anee about it to open a chat with the report attached, and ask about any part, like why the timing score came out low. Each question in the chat also runs on credits.\n\nWhen the next season closes, put the two reports side by side in [Compare Reports](/features/compare-reports). It lines up the scores and the money, and Anee can explain what changed. To carry the good parts forward, write them into your next plan in the [Protocol Builder](/features/protocol-builder)."
+      "text": "Each season report stays on the Saved tab. Rename it, then add a description and tags. Tap Ask Anee about it to open a chat with the report attached, and ask about any part, like why the timing score came out low. Each question in the chat also runs on credits.\n\nWhen the next season closes, read the two reports one after the other and ask Anee what changed. To carry the good parts forward, write them into your next plan in the [Protocol Builder](/features/protocol-builder)."
     },
     {
       "type": "heading",
@@ -130,7 +130,7 @@
     },
     {
       "type": "text",
-      "text": "The season report comes with Solo Farmer and Farm Owner, the plans with the full report shelf and Anee. Both plans add credits at each renewal, and you can buy more whenever you need them."
+      "text": "The season report sits with the full report shelf and Anee. Plans start at PHP 195 a month, down from PHP 500 for a limited time. You can buy more credits whenever you need them."
     },
     {
       "type": "heading",
@@ -150,8 +150,8 @@
     {
       "type": "cta",
       "title": "Let Anee read your season",
-      "text": "Sign up free and keep this season on the board. When it closes, Anee can write its story.",
-      "label": "Start free",
+      "text": "Sign up and keep this season on the board. When it closes, Anee can write its story.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -180,7 +180,7 @@
         },
         {
           "q": "Which plans include it?",
-          "a": "Solo Farmer and Farm Owner. The free Libre plan has the labor report, and Libre plus Anee adds the chat but not the season report."
+          "a": "The season report is part of anee.io, with the full report shelf. The [pricing page](/pricing) shows the plan that has it."
         }
       ]
     },
@@ -201,8 +201,8 @@
           "url": "/features/analyze-so-far"
         },
         {
-          "label": "Compare Reports",
-          "url": "/features/compare-reports"
+          "label": "Expenses Report",
+          "url": "/features/expenses-report"
         },
         {
           "label": "Profit report",

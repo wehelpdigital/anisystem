@@ -157,13 +157,13 @@
     },
     {
       "type": "text",
-      "text": "Then anee.io counts every task from each lot's own transplanting day. While the seedlings are in the seedbed, a transplanted lot counts days after sowing. On its transplanting day, the count starts again at DAT 0. From then on, every task takes its date from that day. Two lots transplanted a week apart each get their own dates on the [cropping calendar](/features/cropping-calendar).\n\nWhen the crew runs late, drag the task to its new day. The delay counter shows any lot that runs behind. The [growth stages](/features/growth-stages-and-weather) read the same count, so you see each lot's stage and what to watch for. Anee, the smart farm technician, also reads each lot's day count and stage before she answers in Tagalog or English. She comes with Libre plus Anee at PHP 100 a month, and her answers use credits."
+      "text": "Then anee.io counts every task from each lot's own transplanting day. While the seedlings are in the seedbed, a transplanted lot counts days after sowing. On its transplanting day, the count starts again at DAT 0. From then on, every task takes its date from that day. Two lots transplanted a week apart each get their own dates on the [cropping calendar](/features/cropping-calendar).\n\nWhen the crew runs late, drag the task to its new day. The delay counter shows any lot that runs behind. The [growth stages](/features/growth-stages-and-weather) read the same count, so you see each lot's stage and what to watch for. Anee, the smart farm technician, also reads each lot's day count and stage before she answers in Tagalog or English. She is part of anee.io, and her answers use credits."
     },
     {
       "type": "cta",
       "title": "Date every task from transplanting day",
-      "text": "Start free with the LCC Checker and a calendar that counts DAT for each lot, then add the When to Plant Analysis with Libre + Anee.",
-      "label": "Start free",
+      "text": "Start now with the LCC Checker and a calendar that counts DAT for each lot, then add the When to Plant Analysis.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -192,7 +192,7 @@
         },
         {
           "q": "Does Anee know how many days after transplanting my lot is?",
-          "a": "Yes. Anee reads each lot's day count and growth stage before she answers. So her advice on fertilizer or pests fits that day. She comes with Libre plus Anee and the paid plans, and her answers use credits."
+          "a": "Yes. Anee reads each lot's day count and growth stage before she answers. So her advice on fertilizer or pests fits that day. She is part of anee.io, and her answers use credits."
         }
       ]
     },

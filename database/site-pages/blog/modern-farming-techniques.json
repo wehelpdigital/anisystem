@@ -193,13 +193,13 @@
     },
     {
       "type": "text",
-      "text": "Then your own farm becomes the classroom. The [Protocol Builder](/features/protocol-builder) lets you write the new method task by task, with materials and rates, and keep it as a version beside your old one. Each lot keeps its own day zero, so a test plot and a normal plot each follow their own dates on the [cropping calendar](/features/cropping-calendar). At harvest, the harvest records keep the yield and moisture per lot. Then [Compare Reports](/features/compare-reports) puts two seasons side by side, and Anee explains what changed.\n\nLibre is free forever and includes the LCC Checker and the Protocol Builder. Anee and the other tools come with Libre plus Anee at PHP 100 a month, and Anee's explanations use credits."
+      "text": "Then your own farm becomes the classroom. The [Protocol Builder](/features/protocol-builder) lets you write the new method task by task, with materials and rates, and keep it as a version beside your old one. Each lot keeps its own day zero, so a test plot and a normal plot each follow their own dates on the [cropping calendar](/features/cropping-calendar). At harvest, the harvest records keep the yield and moisture per lot. Then the [Anee Season Report](/features/anee-season-report) reads each season, and Anee explains what changed.\n\nThe LCC Checker and the Protocol Builder are part of anee.io. Anee and the other tools are part of anee.io, and Anee's explanations use credits. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Try modern techniques on your own lot",
-      "text": "Start free with the LCC Checker, add NPK Plus and Satellite Analysis with Libre plus Anee, and compare the new way with your usual way at harvest.",
-      "label": "Start free",
+      "text": "Start now with the LCC Checker, add NPK Plus and Satellite Analysis, and compare the new way with your usual way at harvest.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -212,7 +212,7 @@
       "items": [
         {
           "q": "Can an app teach modern farming techniques?",
-          "a": "An app cannot replace a field school, but it can put the techniques in your hands. anee.io has NPK Plus for fertilizer by need, the LCC Checker for leaf color, the When to Plant Analysis for planting by the weather and Satellite Analysis for crop health from space. It also records each task, input and cost per lot, so you can compare a new technique with your usual way. Libre is free forever, and the tools come with Libre plus Anee."
+          "a": "An app cannot replace a field school, but it can put the techniques in your hands. anee.io has NPK Plus for fertilizer by need, the LCC Checker for leaf color, the When to Plant Analysis for planting by the weather and Satellite Analysis for crop health from space. It also records each task, input and cost per lot, so you can compare a new technique with your usual way. The tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What are examples of modern farming techniques in the Philippines?",

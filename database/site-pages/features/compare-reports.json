@@ -113,7 +113,7 @@
     },
     {
       "type": "text",
-      "text": "Every comparison lands on the Saved tab, newest first. Search it by name, rename it and add a note on what you wanted to learn. If you delete a comparison, the two reports stay where they were.\n\nCompare Reports comes with the Solo Farmer and Farm Owner plans. On Farm Owner, a worker with view access to Reports can read the farm's comparisons, while edit access lets them make new ones. For the whole family of reports, start with [farm reports](/features/farm-reports)."
+      "text": "Every comparison lands on the Saved tab, newest first. Search it by name, rename it and add a note on what you wanted to learn. If you delete a comparison, the two reports stay where they were.\n\nCompare Reports is resting for now. A worker with view access to Reports can read the farm's saved reports, while edit access lets them make new ones. For the whole family of reports, start with [farm reports](/features/farm-reports)."
     },
     {
       "type": "heading",
@@ -136,7 +136,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, and Compare Reports with Solo Farmer at PHP 200 a month."
+      "text": "These tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -156,8 +156,8 @@
     {
       "type": "cta",
       "title": "See which season did better",
-      "text": "Sign up free and save a report each season. Then compare them on the Solo Farmer or Farm Owner plan.",
-      "label": "Create a free account",
+      "text": "Sign up and save a report each season.",
+      "label": "Get started",
       "url": "/signup"
     },
     {
@@ -170,7 +170,7 @@
       "items": [
         {
           "q": "Does it cost credits to compare reports?",
-          "a": "No. Putting two reports side by side is free and instant. Only Anee's read costs credits, and you see the price before you confirm."
+          "a": "No. Putting two reports side by side is instant. Only Anee's read costs credits, and you see the price before you confirm."
         },
         {
           "q": "Can I compare a profit report with an expenses report?",
@@ -215,8 +215,8 @@
           "url": "/features/anee-season-report"
         },
         {
-          "label": "View as Protocol",
-          "url": "/features/view-as-protocol"
+          "label": "Protocol Builder",
+          "url": "/features/protocol-builder"
         }
       ]
     }

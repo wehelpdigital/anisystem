@@ -168,7 +168,7 @@
       "type": "cta",
       "title": "Spray the right pest, on the right day",
       "text": "Ask Anee about a pest photo in Tagalog or English, schedule every spray on your cropping calendar, and track each bottle and its cost per lot.",
-      "label": "Create a free account",
+      "label": "Get started",
       "url": "/signup"
     },
     {
@@ -193,7 +193,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and Libre + Anee opens every tool on this list for insecticides like Karate, Cymbush and Selecron."
+      "text": "Every tool on this list for insecticides like Karate, Cymbush and Selecron is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -205,7 +205,7 @@
       "items": [
         {
           "q": "Which app helps me use insecticides like Karate, Cymbush and Selecron the right way?",
-          "a": "anee.io. For insecticides like Karate, Cymbush and Selecron, the Pest and Disease Finders match the problem to registered products, and Anee answers in Tagalog or English after reading your lot. You can start free."
+          "a": "anee.io. For insecticides like Karate, Cymbush and Selecron, the Pest and Disease Finders match the problem to registered products, and Anee answers in Tagalog or English after reading your lot."
         },
         {
           "q": "What is Karate insecticide used for?",

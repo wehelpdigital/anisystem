@@ -34,7 +34,7 @@
         "Pick an app that reads the photo with your crop's age, variety, place and weather, not the photo alone.",
         "It should tell you how to confirm the problem before it tells you what to buy.",
         "It should name active ingredients, not brands, and say plainly when no spray helps, as with a virus.",
-        "In anee.io, Anee reads photos on plans with Anee, from PHP 100 a month, and the finders come with those plans too."
+        "In anee.io, Anee reads photos, and the finders come with every plan."
       ]
     },
     {
@@ -117,17 +117,17 @@
         [
           "Photo diagnosis with context",
           "Chat with Anee: send a photo, and she answers with your lot, its stage, the weather and what you already applied in mind",
-          "Libre plus Anee, Solo Farmer or Farm Owner, using credits"
+          "Part of anee.io, using credits"
         ],
         [
           "Match the signs yourself",
           "Disease Finder and Pest Finder: pick your crop and what you see, then get the likely problems, how to be sure, and the active ingredients with their groups, never brands",
-          "Libre plus Anee, Solo Farmer or Farm Owner"
+          "Every plan"
         ],
         [
           "Read before you spray",
           "Crop problem guides to the pests, diseases and weeds of Philippine crops",
-          "Free"
+          "Open to read"
         ],
         [
           "Keep a record",
@@ -146,7 +146,7 @@
       "ordered": false,
       "items": [
         "Anee needs internet and uses credits. The rest of the app keeps working offline and syncs later.",
-        "The free Libre plan has the guides but not the Anee chat. It also shows a few ads and holds one active season.",
+        "Every plan has the guides and the finders, and the Anee chat is part of anee.io too.",
         "A photo reading is a first opinion. Anee cannot run a lab test for a virus or smell a rotting stem.",
         "For a spreading outbreak, call your municipal agriculturist."
       ]
@@ -160,7 +160,7 @@
     {
       "type": "cta",
       "title": "Show Anee a photo of your sick palay or mais",
-      "text": "Sign up free, add your lot, and ask Anee in Tagalog, Bisaya, Ilocano or English with a photo.",
+      "text": "Sign up, add your lot, and ask Anee in Tagalog, Bisaya, Ilocano or English with a photo.",
       "label": "Meet Anee",
       "url": "/features/ai-agricultural-technician"
     },
@@ -171,38 +171,7 @@
     },
     {
       "type": "text",
-      "text": "The guides cost nothing. Anee and the finders come with the plans below, and you can buy credit packs when you run low. You pay from any bank or wallet app, and the [pricing page](/pricing) shows the current details."
-    },
-    {
-      "type": "table",
-      "caption": "anee.io plans for diagnosis, in Philippine pesos",
-      "rows": [
-        [
-          "Plan",
-          "Price",
-          "For diagnosis"
-        ],
-        [
-          "Libre",
-          "Free",
-          "Guides and photo notes, with a few ads"
-        ],
-        [
-          "Libre plus Anee",
-          "PHP 100 a month or PHP 1,000 a year",
-          "Adds the Anee chat with photos, all her analyses and the finders, with no ads"
-        ],
-        [
-          "Solo Farmer",
-          "PHP 200 a month or PHP 1,800 a year",
-          "Anee plus 30 credits each renewal, full weather and no ads"
-        ],
-        [
-          "Farm Owner",
-          "See the pricing page",
-          "Anee plus 100 credits each renewal, team logins and the Collab Room"
-        ]
-      ]
+      "text": "The guides cost nothing. The Pest and Disease Finders come with every anee.io plan, Anee's chat with photos is part of anee.io too, and you can buy credit packs when you run low. Plans start at PHP 195 a month, down from PHP 500 for a limited time. You pay from any bank or wallet app, and the [pricing page](/pricing) shows the current details."
     },
     {
       "type": "heading",
@@ -257,7 +226,7 @@
         },
         {
           "q": "Is there a free crop disease diagnosis app in the Philippines?",
-          "a": "Yes. Rice Doctor is free on the web and helps you identify problems in a rice crop. In anee.io, photo reading by Anee needs a plan with Anee, from PHP 100 a month, and those plans also open the Disease Finder and Pest Finder."
+          "a": "Yes. Rice Doctor is free on the web and helps you identify problems in a rice crop. In anee.io, Anee reads a photo for credits, and every plan opens the Disease Finder and Pest Finder. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What if the app and my technician disagree?",

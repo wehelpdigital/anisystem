@@ -34,12 +34,12 @@ class CheckoutController extends Controller
         $itemKey = $order?->itemKey ?? (string) $request->query('item', '');
         $item = ManualPay::item($itemKey);
         if (! $order && ! $item) {
-            return redirect()->route('account.subscription')->with('error', 'That plan or pack is not on sale.');
+            return redirect()->route('plans.choose')->with('error', 'That plan or pack is not on sale.');
         }
         if (! $order && $item['kind'] === 'credits' && ! $user->canUseAi()) {
             return redirect()->route('ai.credits', ['tab' => 'buy']);
         }
-        // The field helpers come with every plan above Libre: nothing to buy.
+        // The field helpers come with every plan: nothing to buy.
         if (! $order && $item['kind'] === 'addon' && \App\Support\FieldPack::inPlan($user)) {
             return redirect()->route('app.dashboard')->with('success', 'Your plan already has the field helpers.');
         }
@@ -115,7 +115,7 @@ class CheckoutController extends Controller
             return response()->json(['success' => false, 'message' => 'That plan or pack is not on sale.'], 422);
         }
         if ($item['kind'] === 'credits' && ! $request->user()->canUseAi()) {
-            return response()->json(['success' => false, 'message' => 'Credits are spent with Anee, who comes with Libre + Anee and every plan above it.'], 422);
+            return response()->json(['success' => false, 'message' => 'Credits are spent with Anee, who comes with every plan.'], 422);
         }
         if (! isset($methods[$data['method']]) || ! $methods[$data['method']]['ready']) {
             return response()->json(['success' => false, 'message' => 'That way of paying is not available yet.'], 422);

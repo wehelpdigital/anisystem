@@ -6,7 +6,7 @@
   "category": "Planning",
   "title": "Farm Map: Draw, Measure and Pin Your Fields Over a Satellite View",
   "metaTitle": "Farm Map App: Draw and Measure Your Fields",
-  "metaDescription": "Draw your farm map over satellite imagery and measure each field. NPK Plus counts its bags and Satellite Analysis reads its health. From Libre + Anee.",
+  "metaDescription": "Draw your farm map over satellite imagery and measure each field. NPK Plus counts its bags and Satellite Analysis reads its health. On anee.io.",
   "focusKeyword": "farm map",
   "keywords": [
     "farm map",
@@ -58,16 +58,16 @@
     },
     {
       "type": "text",
-      "text": "A saved map belongs to you, not to one season. Draw the farm once, then use it again next wet season and the dry season after that. Inside a season, attach a map to a lot so the lot carries its own outline. You can also tag a map in a note or on an activity, so the spray plan points to the exact block it covers.\n\nMaps come with Libre + Anee, which keeps up to three maps. Solo Farmer and Farm Owner have no map limit."
+      "text": "A saved map belongs to you, not to one season. Draw the farm once, then use it again next wet season and the dry season after that. Inside a season, attach a map to a lot so the lot carries its own outline. You can also tag a map in a note or on an activity, so the spray plan points to the exact block it covers.\n\nThere is no limit to the maps you keep."
     },
     {
       "type": "heading",
       "level": 3,
-      "text": "The team map in the Collab Room"
+      "text": "The team map on a season"
     },
     {
       "type": "text",
-      "text": "On the Farm Owner plan, each season has a Collab Room with a shared team map. Everyone working the season can draw on it and see the others' changes, so the owner in town and the foreman in the field look at the same picture. Save it as a map and it joins the season's maps. The [farmer community](/features/farmer-community) page explains the rest of the Collab Room."
+      "text": "Link a map to a season, and every worker with Maps access on it sees the same outline, so the owner in town and the foreman in the field look at the same picture. [Team logins](/features/team-logins) set who may view the maps and who may edit them."
     },
     {
       "type": "heading",
@@ -100,7 +100,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever. Maps and these tools come with Libre + Anee at PHP 100 a month."
+      "text": "Maps and these tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "table",
@@ -151,7 +151,7 @@
     {
       "type": "cta",
       "title": "Put your farm on the map",
-      "text": "Choose Libre + Anee or a bigger plan and draw your first farm map today. Libre + Anee keeps up to three maps.",
+      "text": "Sign up and draw your first farm map today. Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
       "label": "See the plans",
       "url": "/pricing"
     },
@@ -173,15 +173,15 @@
         },
         {
           "q": "Can my workers see the map?",
-          "a": "Workers with Maps access on a season can view or edit the maps linked to it, depending on what you allow. Only the owner can delete a map. Worker logins come with Farm Owner."
+          "a": "Workers with Maps access on a season can view or edit the maps linked to it, depending on what you allow. Only the owner can delete a map. Worker logins are part of anee.io."
         },
         {
           "q": "What is the team map?",
-          "a": "It is a shared map for everyone on a season, part of the Collab Room on the Farm Owner plan. Changes show for the whole team."
+          "a": "A map linked to a season shows for everyone with Maps access on it, so the whole team sees the same lots."
         },
         {
           "q": "How many maps can I save?",
-          "a": "Up to three on Libre + Anee, and as many as you need on Solo Farmer and Farm Owner. The free Libre plan does not include maps."
+          "a": "As many as you need. The [pricing page](/pricing) shows the plan that has Maps."
         }
       ]
     },

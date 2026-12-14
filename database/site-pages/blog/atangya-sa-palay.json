@@ -179,13 +179,13 @@
     },
     {
       "type": "text",
-      "text": "Habambuhay na libre ang Libre plan, at kasama ang mga tool na ito sa Libre plus Anee. Binibilang din ng [cropping calendar](/features/cropping-calendar) ang araw ng bawat lote mula sa pagtatanim, kaya alam mo kung kailan mamumulaklak at gagatas ang butil ng bawat palayan."
+      "text": "Kasama sa anee.io ang mga tool na ito. Nagsisimula ang mga plano sa PHP 195 kada buwan, mula sa dating PHP 500, sa limitadong panahon lang. Binibilang din ng [cropping calendar](/features/cropping-calendar) ang araw ng bawat lote mula sa pagtatanim, kaya alam mo kung kailan mamumulaklak at gagatas ang butil ng bawat palayan."
     },
     {
       "type": "cta",
       "title": "Kilalanin agad ang atangya",
-      "text": "Mag sign up nang libre at ilagay ang araw ng pagtatanim ng bawat lote. Sa Libre plus Anee, ipadala kay Anee ang litrato ng insekto at tingnan sa Pest Finder ang tamang produkto.",
-      "label": "Magsimula nang libre",
+      "text": "Mag sign up at ilagay ang araw ng pagtatanim ng bawat lote. Sa anee.io, ipadala kay Anee ang litrato ng insekto at tingnan sa Pest Finder ang tamang produkto.",
+      "label": "Magsimula na",
       "url": "/signup"
     },
     {
@@ -198,7 +198,7 @@
       "items": [
         {
           "q": "Anong app ang makakatulong sa akin laban sa atangya?",
-          "a": "Ang anee.io. Sinasagot ni Anee sa Tagalog kung atangya ba ang insektong nasa litrato mo at kung dapat nang kumilos, at inililista ng Pest Finder ang mga produktong rehistrado para dito. Habambuhay na libre ang Libre plan, at kasama ang mga ito sa Libre plus Anee."
+          "a": "Ang anee.io. Sinasagot ni Anee sa Tagalog kung atangya ba ang insektong nasa litrato mo at kung dapat nang kumilos, at inililista ng Pest Finder ang mga produktong rehistrado para dito. Kasama ang mga ito sa anee.io. Nagsisimula ang mga plano sa PHP 195 kada buwan, mula sa dating PHP 500, sa limitadong panahon lang."
         },
         {
           "q": "Ano ang atangya sa English?",

@@ -45,7 +45,7 @@
     { "type": "text", "text": "In very acid soils, phosphorus binds with iron and aluminum and becomes hard for roots to take. Very alkaline soils tie it up with calcium. So you can apply plenty and the crop still runs short.\n\nLiming acid soil helps free it, and so does organic matter. Our guide on [acidic soil preparation](/land-preparation/acidic-soil-preparation) explains how to lime a field. Placing the fertilizer in a band near the roots also helps, because less of it touches the soil that locks it up." },
     { "type": "callout", "tone": "warn", "title": "More is not better", "text": "Heavy phosphorus year after year builds up in the soil and can make zinc harder for the crop to take up, especially in flooded rice. Apply what the soil test calls for, and watch for zinc deficiency on fields with a long history of heavy phosphorus." },
     { "type": "heading", "level": 2, "text": "Put the right phosphorus in at the right time" },
-    { "type": "text", "text": "Getting phosphorus right means the right grade, the right amount and the right day. In anee.io, the [NPK Plus calculator](/features/npk-plus-calculator) works out how much of each grade a lot needs from its crop, soil and target yield. The cropping calendar puts the basal application on planting day, and the inventory tracks every bag. NPK Plus and Anee come with Libre plus Anee at PHP 100 a month." },
+    { "type": "text", "text": "Getting phosphorus right means the right grade, the right amount and the right day. In anee.io, the [NPK Plus calculator](/features/npk-plus-calculator) works out how much of each grade a lot needs from its crop, soil and target yield. The cropping calendar puts the basal application on planting day, and the inventory tracks every bag. NPK Plus and Anee are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time." },
     { "type": "cta", "title": "Work out your fertilizer, bag by bag", "text": "Let the NPK Plus calculator turn your lot's needs into bags of the grades you can buy.", "label": "See the NPK Plus calculator", "url": "/features/npk-plus-calculator" },
     {
       "type": "heading",
@@ -63,19 +63,19 @@
       "items": [
         "**[NPK Plus](/features/npk-plus-calculator)** counts the nitrogen, phosphorus and potassium in your plan, phosphorus fertilizer included, against what the crop needs at each stage.",
         "**The [Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces yellow or odd leaves to the nutrient that is missing, so you know if phosphorus fertilizer is the fix.",
-        "**A [Crop Protocol](/features/crop-protocol-analysis)** writes the season for your crop and lot and puts phosphorus fertilizer on the day it should go on.",
+        "**The [Protocol Builder](/features/protocol-builder)** lays out the season for your crop by days after planting and puts phosphorus fertilizer on the day it should go on.",
         "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about phosphorus fertilizer in Tagalog or English, after reading your lot."
       ]
     },
     {
       "type": "text",
-      "text": "Start free, then add Anee and these tools for phosphorus fertilizer with Libre + Anee when you are ready."
+      "text": "Every tool above for phosphorus fertilizer sits beside your own lots and your cropping calendar. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     { "type": "heading", "level": 2, "text": "Questions about fertilizer high in phosphorus" },
     { "type": "faq", "items": [
         {
           "q": "Which app helps with phosphorus fertilizer in the Philippines?",
-          "a": "anee.io. For phosphorus fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient. You can start free."
+          "a": "anee.io. For phosphorus fertilizer, NPK Plus counts the nutrients against what the crop needs, and the Nutrient Deficiency Finder traces odd leaves to the missing nutrient."
         },
       { "q": "Which fertilizer is high in phosphorus?", "a": "Grades with a big middle number: 16 20 0, 18 46 0, 11 52 0, 0 18 0 and 0 46 0. Diammonium phosphate (18 46 0) and monoammonium phosphate (11 52 0) carry the most." },
       { "q": "Is 16 20 0 a fertilizer with phosphorus?", "a": "Yes. It has 20 percent phosphate and 16 percent nitrogen, and it is a common basal fertilizer for palay and corn." },

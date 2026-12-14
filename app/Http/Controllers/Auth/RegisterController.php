@@ -27,6 +27,8 @@ class RegisterController extends Controller
 
         return view('auth.signup', [
             'plan' => $request->query('plan'),
+            // The plan the signup offers first: a locked tool's own (?to=uhay), else the lowest (2026-12-15).
+            'start' => (string) ($request->query('to') ?: $request->query('plan') ?: 'binhi'),
             // The guide they left, named on the form: they come back to it after the email link (WelcomeController).
             'reading' => \App\Support\ContentGate::waiting(),
         ]);
@@ -245,9 +247,14 @@ class RegisterController extends Controller
         }
         $done = $fresh ? 'Your registration is complete. Welcome to anee.io!' : 'Email confirmed. Thank you!';
 
-        if ($plan) {
-            return redirect()->route('purchase.plans', ['plan' => $plan])
-                ->with('success', $done . ' Pick a plan, or start free.');
+        // No free plan since 2026-12-15: the plan chosen on the signup is paid for next; without one, it is chosen.
+        $tier = \App\Support\Plans::alias((string) $plan);
+        if (in_array($tier, \App\Support\Plans::ladder(), true) && ! \App\Support\Tier::paid($user)) {
+            return redirect()->route('checkout', ['item' => $tier . ':month'])
+                ->with('success', $done . ' One last step: pay for your plan and your farm opens.');
+        }
+        if ($fresh && ! \App\Support\Tier::paid($user)) {
+            return redirect()->route('plans.choose')->with('success', $done . ' Choose your plan to open your farm.');
         }
 
         // They signed up on a members' guide: they choose where to go, the guide first (2026-11-16).
@@ -262,7 +269,7 @@ class RegisterController extends Controller
         }
 
         return redirect()->route('app.dashboard')
-            ->with('success', $fresh ? $done . ' You are on the free Libre plan.' : $done);
+            ->with('success', $done);
     }
 
     /**

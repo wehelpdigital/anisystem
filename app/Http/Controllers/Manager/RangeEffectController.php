@@ -49,7 +49,7 @@ class RangeEffectController extends BaseScheduleController
     {
         if (FieldPack::lockedHere()) {
             abort(response()->json(['success' => false, 'packLock' => true,
-                'message' => 'The Coverage Planner comes with Libre + Anee and every plan above it. Upgrade to see how long every product you apply keeps working.'], 403));
+                'message' => 'The Coverage Planner comes with ' . Tier::withPlan(Tier::farmUnlocksAt('coverage')) . '. Upgrade to see how long every product you apply keeps working.'], 403));
         }
     }
 
@@ -393,7 +393,7 @@ class RangeEffectController extends BaseScheduleController
         $can = Tier::farmCan('aiAnalyses') && $payer->canUseAi() && $settings && $settings->isUsable();
 
         return ['price' => $price, 'balance' => round((float) $credits->balance($payer->id), 2), 'unlimited' => $credits->unlimited((int) $payer->id), 'canUse' => $can,
-            'whyNot' => $can ? null : (! Tier::farmCan('aiAnalyses') ? 'Anee looking a product up comes with Libre + Anee and every plan above it.'
+            'whyNot' => $can ? null : (! Tier::farmCan('aiAnalyses') ? 'Anee looking a product up comes with ' . Tier::withPlan(Tier::farmUnlocksAt('aiAnalyses')) . ' and every plan above it.'
                 : (! $payer->canUseAi() ? Tier::aneeNeeds($payer, 'Looking a product up') : 'Anee is not switched on yet. Please check back soon.'))];
     }
 

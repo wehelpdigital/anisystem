@@ -115,13 +115,13 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply."
+      "text": "These tools are part of anee.io, and AI credits apply. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Plan around the tides and the weather",
       "text": "The [Land Prep Planner](/features/land-preparation-planner) on anee.io dates leaching, drainage and planting back from your planting day, and [Satellite Weather](/features/satellite-weather) shows rain and typhoons near your lot. Anee, your smart farm technician, can help you plan the dates.",
-      "label": "Start free",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -159,7 +159,7 @@
       "items": [
         {
           "q": "Which app helps me prepare a salty field?",
-          "a": "anee.io. Libre is free forever. Libre + Anee at PHP 100 a month adds the Land Prep Planner, which puts flushing and draining before the plowing. It also brings Satellite Weather, the What to Plant Analysis and NPK Plus."
+          "a": "anee.io. It brings the Land Prep Planner, which puts flushing and draining before the plowing. It also brings Satellite Weather, the What to Plant Analysis and NPK Plus."
         },
         {
           "q": "How do I know my soil is saline?",

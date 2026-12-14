@@ -110,7 +110,7 @@ def page(n):
     if n.get('source_list'):
         blocks.append({'type': 'list', 'ordered': False, 'items': n['source_list']})
     blocks.append({'type': 'callout', 'tone': 'warn', 'title': n['much_t'], 'text': n['much']})
-    blocks.append({'type': 'cta', 'title': n['cta_t'], 'text': n['cta'], 'label': 'Start free', 'url': '/signup'})
+    blocks.append({'type': 'cta', 'title': n['cta_t'], 'text': n['cta'], 'label': 'Start now', 'url': '/signup'})
     H('%s questions' % n['name'])
     blocks.append({'type': 'faq', 'items': [{'q': q, 'a': a} for q, a in n['faq']]})
     blocks.append({'type': 'links', 'title': 'Related pages', 'items': [{'label': l, 'url': u} for l, u in n['links']]})
@@ -125,7 +125,7 @@ def hero(src, alt, credit=''):
     return {'src': src, 'alt': alt, 'credit': credit}
 
 
-CTA_PLAN = 'Put your fertilizers on your crop\'s calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether %s reaches the stages that need it, and where it runs out. Free to start.'
+CTA_PLAN = 'Put your fertilizers on your crop\'s calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, whether %s reaches the stages that need it, and where it runs out. Plans start at PHP 195 a month, down from PHP 500 for a limited time.'
 
 N = []
 
@@ -684,7 +684,7 @@ N.append(dict(
     much_t='Too much nickel is toxic',
     much='Soils on certain rocks and land near mines can hold enough nickel to stunt crops. Never add nickel unless a soil or leaf test shows a shortage.',
     cta_t='Know which nutrients your field really needs',
-    cta='Put your fertilizers on your crop\'s calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, which nutrients reach the stages that need them, and where they run out. Free to start.',
+    cta='Put your fertilizers on your crop\'s calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, which nutrients reach the stages that need them, and where they run out. Plans start at PHP 195 a month, down from PHP 500 for a limited time.',
     faq=[('Is nickel a plant nutrient?', 'Yes. It is the newest essential micronutrient, needed in traces for the enzyme that breaks down urea.'),
          ('Do I need nickel fertilizer?', 'Almost never. Farm soils, manure and seed give enough for nearly every crop.'),
          ('Why does nickel matter for urea?', 'Nickel is part of urease, the enzyme that turns urea into a form the plant can use.'),
@@ -768,7 +768,7 @@ def overview():
     H('How plant nutrients get lost or locked up')
     T('A nutrient in the soil is not always a nutrient the crop can use. Some wash away with heavy rain, like nitrate, sulfate and boron. Some escape as gas, like the nitrogen in urea left on wet soil. Many lock up in the wrong pH: phosphorus, iron, manganese and zinc on alkaline soil, phosphorus and molybdenum on very acid soil.\n\nSo the same bag of fertilizer gives more on a field kept near pH 6 to 7, rich in organic matter, and fed in split doses at the stages that need it. Our guide to [balanced fertilization for rice](/blog/balanced-fertilization-for-rice) puts these together for palay.')
     blocks.append({'type': 'callout', 'tone': 'tip', 'title': 'Return the straw', 'text': 'Rice straw holds most of the potassium and silicon a crop took, and much of its sulfur. Working it back into the field returns them for free. Burning it sends part up in smoke and leaves the rest to wash away.'})
-    blocks.append({'type': 'cta', 'title': 'See every nutrient on your crop\'s calendar', 'text': 'Put your fertilizers on your plan in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, which plant nutrients reach the stages that need them and where they run out. Free to start.', 'label': 'Start free', 'url': '/signup'})
+    blocks.append({'type': 'cta', 'title': 'See every nutrient on your crop\'s calendar', 'text': 'Put your fertilizers on your plan in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, which plant nutrients reach the stages that need them and where they run out. Plans start at PHP 195 a month, down from PHP 500 for a limited time.', 'label': 'Start now', 'url': '/signup'})
     H('Plant nutrient questions')
     blocks.append({'type': 'faq', 'items': [
         {'q': 'How many nutrients do plants need?', 'a': 'Seventeen are essential: carbon, hydrogen and oxygen from air and water, and fourteen minerals from the soil. Silicon and a few others help some crops without being essential.'},

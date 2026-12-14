@@ -222,13 +222,13 @@
     },
     {
       "type": "text",
-      "text": "Then the plan keeps its dates and costs. The [Protocol Builder](/features/protocol-builder) puts each task on its day: the straw, the compost, the basal dose and each top dressing. The [farm inventory](/features/farm-inventory-and-expenses) records each sack of urea or manure with its cost, and next season [Compare Reports](/features/compare-reports) puts two seasons side by side.\n\nLibre is free forever and includes the LCC Checker. NPK Plus and the other tools come with Libre plus Anee at PHP 100 a month."
+      "text": "Then the plan keeps its dates and costs. The [Protocol Builder](/features/protocol-builder) puts each task on its day: the straw, the compost, the basal dose and each top dressing. The [farm inventory](/features/farm-inventory-and-expenses) records each sack of urea or manure with its cost, and the [Anee Season Report](/features/anee-season-report) reads each finished season.\n\nThe LCC Checker, NPK Plus and the other tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Plan straw, manure and urea on one calendar",
-      "text": "Start free, count both kinds of fertilizer with NPK Plus, and let anee.io date every fertilizer task, organic or inorganic.",
-      "label": "Start free",
+      "text": "Start now, count both kinds of fertilizer with NPK Plus, and let anee.io date every fertilizer task, organic or inorganic.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -241,7 +241,7 @@
       "items": [
         {
           "q": "Which app helps balance organic and inorganic fertilizer?",
-          "a": "anee.io. NPK Plus adds up the nutrients from your manure, compost and bags against what the crop needs, the Coverage Planner shows how long each one keeps working, and the LCC Checker says when palay needs more nitrogen. Libre is free forever and includes the LCC Checker, and the other tools come with Libre plus Anee."
+          "a": "anee.io. NPK Plus adds up the nutrients from your manure, compost and bags against what the crop needs, the Coverage Planner shows how long each one keeps working, and the LCC Checker says when palay needs more nitrogen. The LCC Checker and the other tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Does inorganic fertilizer ruin the soil?",

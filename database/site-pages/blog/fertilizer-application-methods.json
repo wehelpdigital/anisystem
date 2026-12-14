@@ -258,21 +258,21 @@
     },
     {
       "type": "text",
-      "text": "anee.io is the farming app that turns each fertilizer application into a plan for your own lot. For each fertilizer application, NPK Plus counts the nutrients against what the crop needs, while a Crop Protocol dates every dose for your lot."
+      "text": "anee.io is the farming app that turns each fertilizer application into a plan for your own lot. For each fertilizer application, NPK Plus counts the nutrients against what the crop needs, while the Protocol Builder dates every dose for your lot."
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
         "**[NPK Plus](/features/npk-plus-calculator)** shows how much each fertilizer application the crop really needs before you buy a single bag.",
-        "**A [Crop Protocol](/features/crop-protocol-analysis)** writes the season for your crop and lot and puts each fertilizer application on the day it should go on.",
+        "**The [Protocol Builder](/features/protocol-builder)** lays out the season for your crop by days after planting and puts each fertilizer application on the day it should go on.",
         "**The [Coverage Planner](/features/residual-effect-calendar)** shows how long each fertilizer application keeps working, so there is no hungry gap between feedings.",
         "**[Anee](/features/ai-agricultural-technician)**, the smart farm technician, answers your questions about each fertilizer application in Tagalog or English, after reading your lot."
       ]
     },
     {
       "type": "text",
-      "text": "You can start free on the Libre plan, and the tools above for each fertilizer application come with Libre + Anee."
+      "text": "The tools above for each fertilizer application all live in one app, beside your lots and your calendar. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -286,8 +286,8 @@
     {
       "type": "cta",
       "title": "Put each dose where it pays",
-      "text": "Start free, then let NPK Plus count the bags and a Crop Protocol put each fertilizer application on its day.",
-      "label": "Start free",
+      "text": "Start now, then let NPK Plus count the bags and a Crop Protocol put each fertilizer application on its day.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -300,7 +300,7 @@
       "items": [
         {
           "q": "Which app helps with each fertilizer application in the Philippines?",
-          "a": "anee.io. For each fertilizer application, NPK Plus counts the nutrients against what the crop needs, and a Crop Protocol dates every dose for your lot. You can start free."
+          "a": "anee.io. For each fertilizer application, NPK Plus counts the nutrients against what the crop needs, and the Protocol Builder dates every dose for your lot."
         },
         {
           "q": "What is the best method of fertilizer application for rice?",

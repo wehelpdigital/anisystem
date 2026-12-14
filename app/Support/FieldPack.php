@@ -33,8 +33,8 @@ final class FieldPack
 
     public const NAMES = ['Weed Control Helper', 'Pest Finder', 'Disease Finder', 'Nutrient Deficiency Finder', 'Variety Finder', 'Compatibility Checker'];
 
-    /** The plan that opens them (the first one above Libre). */
-    public const PLAN = 'libreAnee';
+    /** The plan that opens them (every plan since 2026-12-15, so the first: Binhi). */
+    public const PLAN = 'binhi';
 
     /** One purchase opens the pack for a month (a calendar month; DAYS is its length for the per day line). */
     public const DAYS = 30;
@@ -60,7 +60,7 @@ final class FieldPack
         return 'less than ' . (int) ceil($day * 100) . ' cents a day';
     }
 
-    /** True when the plan itself carries the helpers (every plan above Libre). */
+    /** True when the plan itself carries the helpers (every paid plan). */
     public static function inPlan(?User $user): bool
     {
         return $user !== null && (bool) (Tier::limits($user->planTier())['fieldHelpers'] ?? true);

@@ -1394,7 +1394,7 @@
     }
     // On a plan without Anee the card offers the upgrade instead of a photo step that cannot read.
     $('lcWayAnee').addEventListener('click', () => {
-        if (OPT && OPT.tierLocked && window.aneeUpgrade) { window.aneeUpgrade(OPT.whyNot, 'libreAnee'); return; }
+        if (OPT && OPT.tierLocked && window.aneeUpgrade) { window.aneeUpgrade(OPT.whyNot, @json(\App\Support\Tier::farmUnlocksAt('aiAnalyses'))); return; }
         go('3a');
     });
     $('lcWayChart').addEventListener('click', () => go('3b'));

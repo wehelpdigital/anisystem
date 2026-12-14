@@ -61,7 +61,7 @@
           "Your fields",
           "Name, size, crop, variety and place of each lot",
           "Lots, with a map traced over the satellite view",
-          "Lots on every plan, maps from Libre plus Anee"
+          "Lots on every plan, maps part of anee.io"
         ],
         [
           "Past harvests",
@@ -73,13 +73,13 @@
           "Past costs",
           "Season totals for seed, fertilizer, labor and services",
           "A note now, while this season's costs build from the board",
-          "Expenses report on Solo Farmer"
+          "Part of anee.io"
         ],
         [
           "Workers",
           "Name, pay rate, skills and days off",
           "Global Workers, added once for every season",
-          "Solo Farmer"
+          "Every plan"
         ],
         [
           "Buyers and suppliers",
@@ -91,19 +91,19 @@
           "Stock in the shed",
           "What is there now, in bags, liters or kilos",
           "Inventory, as your opening stock",
-          "Solo Farmer"
+          "Every plan"
         ],
         [
           "Your usual way of farming",
           "The tasks and rates you repeat each season",
           "Protocol Builder, one version for wet season and one for dry",
-          "Every plan"
+          "Part of anee.io"
         ],
         [
           "Receipts and papers",
           "Photos or files",
           "A gallery album, or files in Documentation",
-          "Files from Solo Farmer"
+          "Every plan"
         ]
       ]
     },
@@ -121,7 +121,7 @@
         },
         {
           "title": "Set up the farm once",
-          "text": "Add your lots and your buyers and suppliers in the Contact List. On Solo Farmer, add your workers and the stock in the shed too. Your contacts and your worker roster carry over to every season."
+          "text": "Add your lots and your buyers and suppliers in the Contact List. Add your workers and the stock in the shed too. Your contacts and your worker roster carry over to every season."
         },
         {
           "title": "Start the current season",
@@ -148,7 +148,7 @@
     },
     {
       "type": "text",
-      "text": "anee.io has no spreadsheet import, so plan to type the numbers you need. If your spreadsheet holds a few season totals, those fit in one note. Keep the file itself as your archive.\n\nOn a paid plan, you can also send Anee a photo of an old page or the spreadsheet file in the chat. Ask her to sum up the yield, the costs and the buyers of each season. It uses credits, and her reading of messy handwriting can be wrong, so check her numbers against the page before you type them in."
+      "text": "anee.io has no spreadsheet import, so plan to type the numbers you need. If your spreadsheet holds a few season totals, those fit in one note. Keep the file itself as your archive.\n\nYou can also send Anee a photo of an old page or the spreadsheet file in the chat. Ask her to sum up the yield, the costs and the buyers of each season. It uses credits, and her reading of messy handwriting can be wrong, so check her numbers against the page before you type them in."
     },
     {
       "type": "callout",
@@ -158,9 +158,9 @@
     },
     {
       "type": "cta",
-      "title": "Start this season's records free",
-      "text": "Sign up for Libre and add your lot and its planting day. Plan the season with When to Plant and NPK Plus on Libre plus Anee, and let each task you tick become a record that adds itself up.",
-      "label": "Start free",
+      "title": "Start this season's records today",
+      "text": "Sign up and add your lot and its planting day. Plan the season with When to Plant and NPK Plus, and let each task you tick become a record that adds itself up.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -185,7 +185,7 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever, and these tools come with Libre plus Anee when you are ready."
+      "text": "These tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -221,9 +221,9 @@
           "Rice only, on Android"
         ],
         [
-          "Subscription farm app, such as anee.io",
+          "Paid farm app, such as anee.io",
           "Planting, fertilizer and pest analyses first, then tasks per lot, workers, stock, photos and reports, offline too",
-          "A monthly or yearly fee for the analyses, workers, stock and all reports"
+          "A monthly fee for the analyses, workers, stock and all reports"
         ],
         [
           "Accounting app",
@@ -243,8 +243,8 @@
       "items": [
         "Can I bring my old records in, and how? In anee.io you type them, or have Anee read a photo.",
         "Does it work without signal? anee.io's offline mode is on for every plan.",
-        "Can my foreman record too? On Farm Owner, each worker gets a login with view or edit per module.",
-        "What happens to my records if I stop paying? In anee.io, your account returns to Libre and you can still read them.",
+        "Can my foreman record too? With worker logins, each worker gets a login with view or edit per module.",
+        "What happens to my records if I stop paying? In anee.io, nothing of yours is deleted, and your records open again when you pay.",
         "What does it cost in pesos, and how do I pay? See our guide to [farm management software cost](/blog/farm-management-software-cost)."
       ]
     },
@@ -257,10 +257,10 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "There is no spreadsheet import. Old records go in by hand or through Anee, who needs a paid plan and credits.",
-        "Libre holds one active season with one lot, plus one archived season, so old seasons fit better on Solo Farmer.",
-        "Workers, inventory and file uploads in Documentation start at Solo Farmer.",
-        "Your data stays yours. anee.io never sells your content, and you keep it even if you go back to Libre."
+        "There is no spreadsheet import. Old records go in by hand or through Anee, who uses credits.",
+        "Every plan keeps as many seasons as you need, active or archived.",
+        "Workers, inventory and file uploads in Documentation come with every plan.",
+        "Your data stays yours. anee.io never sells your content, and nothing of yours is deleted if a payment is late."
       ]
     },
     {
@@ -273,11 +273,11 @@
       "items": [
         {
           "q": "Which app turns farm records into a better harvest in the Philippines?",
-          "a": "anee.io. Once your lots are in, the When to Plant Analysis picks the planting weeks from each lot and twenty years of weather, NPK Plus counts the fertilizer each lot needs, and Anee answers after reading your season. Libre is free forever, and these tools come with Libre plus Anee."
+          "a": "anee.io. Once your lots are in, the When to Plant Analysis picks the planting weeks from each lot and twenty years of weather, NPK Plus counts the fertilizer each lot needs, and Anee answers after reading your season. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Can I import my spreadsheet into anee.io?",
-          "a": "No. anee.io has no spreadsheet import, so you type the totals you need into a note or a season. On a paid plan, Anee can read a photo of the sheet in the chat and sum it up for you, using credits. Check her numbers before you type them in."
+          "a": "No. anee.io has no spreadsheet import, so you type the totals you need into a note or a season. Anee can read a photo of the sheet in the chat and sum it up for you, using credits. Check her numbers before you type them in."
         },
         {
           "q": "Should I type in all my old notebooks?",

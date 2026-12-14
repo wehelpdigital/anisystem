@@ -132,13 +132,13 @@
     },
     {
       "type": "text",
-      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month, and AI credits apply when Anee reads a photo."
+      "text": "These tools are part of anee.io, and AI credits apply when Anee reads a photo. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "cta",
       "title": "Know which nutrients your field really needs",
-      "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, which nutrients reach the stages that need them, and where they run out. Free to start.",
-      "label": "Start free",
+      "text": "Put your fertilizers on your crop's calendar in anee.io and the [Coverage Planner](/features/residual-effect-calendar) shows, day by day, which nutrients reach the stages that need them, and where they run out. Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -151,7 +151,7 @@
       "items": [
         {
           "q": "Which app tells me which nutrients my crop really needs?",
-          "a": "anee.io. Libre is free forever, and Libre + Anee at PHP 100 a month adds NPK Plus, which counts the nutrients each lot needs for its target yield, the Nutrient Deficiency Finder and Anee, who reads a photo of the leaves."
+          "a": "anee.io. It brings NPK Plus, which counts the nutrients each lot needs for its target yield, the Nutrient Deficiency Finder and Anee, who reads a photo of the leaves."
         },
         {
           "q": "Is nickel a plant nutrient?",

@@ -140,7 +140,7 @@
       "type": "cta",
       "title": "Run your own palayan on anee.io",
       "text": "Map each paddy, date every task from its own planting day, and ask Anee in Tagalog or English when something looks wrong.",
-      "label": "Start free",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -165,7 +165,7 @@
     },
     {
       "type": "text",
-      "text": "You can start free on the Libre plan, and the tools above for palayan farming come with Libre + Anee."
+      "text": "The tools above for palayan farming all live in one app, beside your lots and your calendar. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -177,7 +177,7 @@
       "items": [
         {
           "q": "Which app helps palay farmers in Nueva Ecija?",
-          "a": "anee.io. For palayan farming, When to Plant picks the best weeks to plant, and NPK Plus counts the nutrients against what the crop needs. You can start free."
+          "a": "anee.io. For palayan farming, When to Plant picks the best weeks to plant, and NPK Plus counts the nutrients against what the crop needs."
         },
         {
           "q": "What is palayan in English?",

@@ -167,7 +167,7 @@
             @include('public.site.partials.variety-finder', ['varieties' => $varieties, 'hubGate' => $hg ? [
                 'here' => '/' . $section,
                 'title' => 'See all ' . $all->count() . ' rice varieties, and the ones that fit your farm',
-                'lead' => 'Register for free to compare every variety side by side: its yield, its strengths and weaknesses, and how it will do on your farm, in your season and your soil.',
+                'lead' => 'Compare every variety side by side: its yield, its strengths and weaknesses, and how it will do on your farm, in your season and your soil.',
             ] : null])
 
             @if ($popular->count())

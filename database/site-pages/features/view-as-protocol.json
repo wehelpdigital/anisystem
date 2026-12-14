@@ -6,7 +6,7 @@
   "category": "Planning",
   "title": "View as Protocol: Turn Your Best Lot Into Next Season's Recipe",
   "metaTitle": "View as Protocol: Your Best Lot as Next Season's Recipe",
-  "metaDescription": "View as Protocol writes one lot's finished season as a recipe by DAS, DAT or DAP day. Check it against a Crop Protocol Analysis and NPK Plus on anee.io.",
+  "metaDescription": "View as Protocol writes one lot's finished season as a recipe by DAS, DAT or DAP day. Check it against your Protocol Builder plan and NPK Plus.",
   "focusKeyword": "view as protocol",
   "keywords": [
     "view as protocol",
@@ -17,7 +17,7 @@
     "pagtatanim ng palay",
     "ani"
   ],
-  "excerpt": "View as Protocol turns one lot's finished season into a step by step recipe. It lists the work you really did, in order by the lot's own day count, with the materials and the crew. At the bottom sits what the recipe produced, so you can tell a protocol worth keeping from one to fix. Hold it up against a Crop Protocol Analysis and NPK Plus, and you see which step to change for a bigger harvest.",
+  "excerpt": "View as Protocol turns one lot's finished season into a step by step recipe. It lists the work you really did, in order by the lot's own day count, with the materials and the crew. At the bottom sits what the recipe produced, so you can tell a protocol worth keeping from one to fix. Hold it up against your Protocol Builder plan and NPK Plus, and you see which step to change for a bigger harvest.",
   "heroImage": {
     "src": "/images/site/app/how/asProtocol.webp",
     "alt": "View as Protocol in anee.io on a phone, listing one lot's finished farm tasks in order by day count with their materials",
@@ -82,7 +82,7 @@
     },
     {
       "type": "text",
-      "text": "The app saves every protocol on the spot, on the Saved tab, newest first. Give it a name, a description and tags, like 'best wet season lot'. Tap Ask Anee and the chat opens with the protocol attached, so you can ask what to change. Questions in the chat run on credits.\n\nTwo protocols also compare well. In [Compare Reports](/features/compare-reports) they line up day by day, each step on its own day count. You also see the yield, the harvest value, the steps done and the crew days of each. It is the clearest way to see why one lot beat another."
+      "text": "The app saves every protocol on the spot, on the Saved tab, newest first. Give it a name, a description and tags, like 'best wet season lot'. Tap Ask Anee and the chat opens with the protocol attached, so you can ask what to change. Questions in the chat run on credits."
     },
     {
       "type": "callout",
@@ -92,7 +92,7 @@
     },
     {
       "type": "text",
-      "text": "View as Protocol comes with the Solo Farmer and Farm Owner plans, along with the other reports beyond the labor report. See the whole family on the [farm reports](/features/farm-reports) page."
+      "text": "View as Protocol is resting for now. See the whole family on the [farm reports](/features/farm-reports) page."
     },
     {
       "type": "heading",
@@ -108,14 +108,14 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**[Crop Protocol Analysis](/features/crop-protocol-analysis)** writes the season Anee would run on the same lot, every fertilizer, spray and task dated. Set it beside your recipe and the late or missing step stands out.",
+        "**[Protocol Review by Anee](/features/protocol-review-by-anee)** reads a protocol task by task and points out the late or missing step.",
         "**[NPK Plus Calculator](/features/npk-plus-calculator)** adds up the nutrients your recipe gave against what the crop needs for its target yield, so you see what ran short and what was wasted.",
         "**[Coverage Planner](/features/residual-effect-calendar)** shows how many days each spray and fertilizer kept working, so a stage left unprotected shows up before it costs you again."
       ]
     },
     {
       "type": "text",
-      "text": "Libre is free forever. These tools come with Libre + Anee at PHP 100 a month."
+      "text": "These tools are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -135,8 +135,8 @@
     {
       "type": "cta",
       "title": "Write down what worked",
-      "text": "Sign up free and run your season on the board. Then turn your best lot into a protocol on Solo Farmer or Farm Owner.",
-      "label": "Start free",
+      "text": "Sign up and run your season on the board.",
+      "label": "Start now",
       "url": "/signup"
     },
     {
@@ -165,7 +165,7 @@
         },
         {
           "q": "Can I make one for the whole farm?",
-          "a": "Each protocol covers one lot, plus the whole farm tasks that touched it. Make one per lot, then compare two of them in Compare Reports."
+          "a": "Each protocol covers one lot, plus the whole farm tasks that touched it. Make one per lot."
         }
       ]
     },
@@ -178,8 +178,8 @@
           "url": "/features/protocol-builder"
         },
         {
-          "label": "Compare Reports",
-          "url": "/features/compare-reports"
+          "label": "Profit Report",
+          "url": "/features/profit-report"
         },
         {
           "label": "Anee season report",
