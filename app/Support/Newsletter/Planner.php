@@ -108,6 +108,10 @@ final class Planner
             if ($e->isTimed() || ! in_array($e->status, AsNlEmail::LIVE, true)) {
                 return false;
             }
+            // The old list's emails go one by one from their own sender (Onboard), never in a broadcast.
+            if ($e->priority === Onboard::PRIORITY) {
+                return false;
+            }
             // A day between the send days: only what is bound to this very day.
             if ($rest) {
                 return $e->priority !== 'news' && $e->sendOn && $e->sendOn->toDateString() === $d;

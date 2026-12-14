@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Support\Newsletter\Funnel;
+use App\Support\Newsletter\Onboard;
 use App\Support\Newsletter\Tracker;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -11,13 +12,20 @@ use Illuminate\Support\Facades\Auth;
  * The funnel email's own doors (2026-12-03): the open pixel, the counted
  * links, the unsubscribe page (and the inbox's one click unsubscribe), and
  * the email in the browser. Each answers to the email's token only.
+ *
+ * The old list's onboarding emails (Onboard, 2026-12-14) use the same doors:
+ * a token the funnel does not know is looked up there.
  */
 class NlTrackController extends Controller
 {
     public function open(string $token)
     {
         try {
-            Funnel::opened($token);
+            if (! Onboard::owns($token)) {
+                Funnel::opened($token);
+            } else {
+                Onboard::opened($token);
+            }
         } catch (\Throwable $e) {
             report($e);
         }
@@ -29,7 +37,7 @@ class NlTrackController extends Controller
     {
         $url = null;
         try {
-            $url = Funnel::clicked($token, $n, (string) $request->userAgent());
+            $url = Funnel::clicked($token, $n, (string) $request->userAgent()) ?? Onboard::clicked($token, $n, (string) $request->userAgent());
         } catch (\Throwable $e) {
             report($e);
         }
@@ -50,7 +58,14 @@ class NlTrackController extends Controller
 
     public function unsubscribePage(string $token)
     {
-        return view('newsletter.unsubscribe', ['token' => $token, 'done' => null]);
+        $cold = false;
+        try {
+            $cold = Onboard::owns($token);
+        } catch (\Throwable $e) {
+            report($e);
+        }
+
+        return view('newsletter.unsubscribe', ['token' => $token, 'done' => null, 'cold' => $cold]);
     }
 
     /** The button on the page, and the inbox's own one click (List-Unsubscribe-Post). */
@@ -58,7 +73,7 @@ class NlTrackController extends Controller
     {
         $r = null;
         try {
-            $r = Funnel::unsubscribe($token);
+            $r = Funnel::unsubscribe($token) ?? Onboard::unsubscribe($token);
         } catch (\Throwable $e) {
             report($e);
         }
@@ -66,14 +81,14 @@ class NlTrackController extends Controller
             return response()->json(['ok' => (bool) $r]);
         }
 
-        return view('newsletter.unsubscribe', ['token' => $token, 'done' => $r ?: false]);
+        return view('newsletter.unsubscribe', ['token' => $token, 'done' => $r ?: false, 'cold' => (bool) ($r['cold'] ?? false)]);
     }
 
     public function web(string $token)
     {
         $html = null;
         try {
-            $html = Funnel::webView($token);
+            $html = Funnel::webView($token) ?? Onboard::webView($token);
         } catch (\Throwable $e) {
             report($e);
         }

@@ -89,6 +89,36 @@ All outbound email uses the SMTP settings + templates from **Ani-Senso → Mail 
 mother app (group **AniSystem**). Until SMTP is configured & activated there, emails are written to
 `storage/logs/laravel.log` (log fallback) so flows never fail in development.
 
+### Newsletter: onboarding an old list (2026-12-14)
+
+The newsletter kit (`public/nl-kit/`, shown at `/admin/newsletter` and in the mother app's
+AniSenso → Newsletter) has a third tab, **Onboard an old list**, for a cold list of farmers:
+
+- **Import** a CSV or pasted list (name, email, optional farm / crop / location). Each address is
+  checked (spelling, role boxes, throwaway or misspelled domains, a domain that takes mail) and
+  skipped if it is already a member, a subscriber, or unsubscribed. Optional per-address check with
+  the existing email checker (`REOON`, off by default, costs credits).
+- **Sends slowly**: one person at a time through Resend from its own sender, a few on day one
+  (default 15), about 15% more each sending day, up to a daily cap, at random minutes inside the
+  sending hours (Philippine time), weekdays only by default. `newsletter:tick` (every 10 minutes)
+  sends what is due and reads Resend's delivery events.
+- **Pauses by itself** past the bounce / spam-mark / unsubscribe limits, and says why.
+- **A short sequence** (three Taglish starter emails, waits of 4 and 6 days) edited in the same email
+  builder. A click joins the person to the newsletter (`as_nl_audience`); a reply (marked by hand),
+  an unsubscribe, a bounce or a spam mark ends their emails. Every email has an unsubscribe link,
+  List-Unsubscribe headers, a plain text part, the why-line and the postal address.
+
+Code: `app/Support/Newsletter/Onboard.php` (pace, sending, safety, page), `OnboardImport.php`,
+`OnboardTemplates.php`; tables `as_nl_onboard_people`, `as_nl_onboard_steps`, `as_nl_onboard_sends`
+(migration `2026_12_14_190000_newsletter_old_list_onboarding.php`).
+
+Before starting it: set the From address in the tab's Settings to an address on a domain verified in
+Resend (best its own, e.g. a `mail.` subdomain, with SPF on `send.<domain>`, DKIM `resend._domainkey`
+and a DMARC record), a reply-to mailbox someone reads, and the postal address.
+
+Tests (in-memory SQLite, mail keys forced empty; never run the default suite, `.env` is the shared
+production database): `vendor/bin/phpunit -c phpunit.newsletter.xml`.
+
 ## Mother-app additions (in the btc-check codebase)
 
 - **Ani-Senso → Clients** (`/anisenso-clients`): all AniSystem clients + latest subscription,

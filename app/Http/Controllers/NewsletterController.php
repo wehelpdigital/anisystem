@@ -13,6 +13,9 @@ use App\Support\Newsletter\Flow;
 use App\Support\Newsletter\Funnel;
 use App\Support\Newsletter\NewsEmail;
 use App\Support\Newsletter\NlSettings;
+use App\Support\Newsletter\Onboard;
+use App\Support\Newsletter\OnboardImport;
+use App\Support\Newsletter\OnboardTemplates;
 use App\Support\Newsletter\Planner;
 use App\Support\Newsletter\Renderer;
 use App\Support\Newsletter\Seg;
@@ -108,6 +111,8 @@ class NewsletterController extends Controller
                 $m === 'POST' && $path === 'upload' => $this->upload($request),
                 // The nurture funnel (2026-12-03): its charts, its steps, its people.
                 str_starts_with($path, 'funnel') => $this->funnel($request, $m, $path, $who, $whoEmail),
+                // The old list's slow onboarding (2026-12-14): its own sender, pace, sequence and people.
+                str_starts_with($path, 'onboard') => $this->onboard($request, $m, $path, $who, $whoEmail),
                 default => $this->fail('No such thing here.', 404),
             };
         } catch (\RuntimeException $e) {
@@ -138,6 +143,7 @@ class NewsletterController extends Controller
         return $this->ok([
             'settings' => array_diff_key(NlSettings::all(), ['theme' => 1]) + ['newsAuto' => NewsEmail::auto(), 'newsEmails' => NewsEmail::emailing()],
             'funnel' => Funnel::ready() ? ['enabled' => Funnel::on()] : null,
+            'onboard' => Onboard::ready() ? ['enabled' => Onboard::settings()['enabled']] : null,
             'theme' => Theme::get(),
             'themeDefaults' => Theme::DEFAULTS,
             'fonts' => array_map(fn ($f) => $f[0], Theme::FONTS),
@@ -278,6 +284,13 @@ class NewsletterController extends Controller
         $in = (array) $request->input('email', []);
         $e = ! empty($in['id']) ? AsNlEmail::active()->findOrFail((int) $in['id']) : new AsNlEmail(['deleteStatus' => 1, 'createdBy' => $who, 'status' => 'draft']);
         $priority = in_array($in['priority'] ?? '', AsNlEmail::PRIORITIES, true) ? $in['priority'] : ($e->priority ?: 'regular');
+        // The old list's emails (Onboard) stay theirs: never in the line, never another priority.
+        $onboard = $e->exists ? $e->priority === Onboard::PRIORITY : ($in['priority'] ?? '') === Onboard::PRIORITY;
+        if ($onboard) {
+            $priority = Onboard::PRIORITY;
+        } elseif ($priority === Onboard::PRIORITY) {
+            $priority = 'regular';
+        }
         if ($e->exists && $e->isTimed() && $e->status === 'sent') {
             throw new \RuntimeException('This one is already with Acumbamail for its time, so it can no longer change. Duplicate it to send something else.');
         }
@@ -289,7 +302,9 @@ class NewsletterController extends Controller
         $sendOn = $this->date($in['sendOn'] ?? null);
         $sendAt = $this->dateTime($in['sendAt'] ?? null);
         $newsDate = $this->date($in['newsDate'] ?? null);
-        if ($priority === 'news') {
+        if ($onboard) {
+            [$sendOn, $sendAt, $newsDate] = [null, null, null];
+        } elseif ($priority === 'news') {
             $sendOn = null;
             $sendAt = null;
             $newsDate = $newsDate ?: $today;
@@ -302,7 +317,10 @@ class NewsletterController extends Controller
                 $sendOn = null;
             }
         }
-        $status = in_array($in['status'] ?? '', ['draft', 'queued'], true) ? $in['status'] : ($e->status ?: 'draft');
+        $status = $onboard ? 'draft' : (in_array($in['status'] ?? '', ['draft', 'queued'], true) ? $in['status'] : ($e->status ?: 'draft'));
+        if ($onboard && $kind !== 'builder') {
+            throw new \RuntimeException('The old list\'s emails are written here, in the builder.');
+        }
         if ($status === 'queued') {
             if ($kind === 'builder' && $subject === '') {
                 throw new \RuntimeException('Give it a subject line before it joins the line.');
@@ -352,12 +370,15 @@ class NewsletterController extends Controller
             // A check that cannot run never stops a save; the list checks it later.
         }
 
-        return $this->ok(['email' => $this->row($e->fresh()) + ['content' => Renderer::clean($e->blocks ?? [])]], $status === 'draft' ? 'Saved as a draft.' : 'Saved. It is in the line.');
+        return $this->ok(['email' => $this->row($e->fresh()) + ['content' => Renderer::clean($e->blocks ?? [])]], $onboard ? 'Saved.' : ($status === 'draft' ? 'Saved as a draft.' : 'Saved. It is in the line.'));
     }
 
     private function act(Request $request, int $id, string $what, string $who, string $whoEmail)
     {
         $e = AsNlEmail::active()->findOrFail($id);
+        if ($e->priority === Onboard::PRIORITY && $what !== 'test') {
+            throw new \RuntimeException('This email belongs to the old list\'s onboarding: change it there (remove its step to remove it).');
+        }
         switch ($what) {
             case 'delete':
                 $e->update(['deleteStatus' => 0, 'updatedBy' => $who]);
@@ -415,6 +436,12 @@ class NewsletterController extends Controller
         }
         // The merge fields as this tester would see them: their own first name, their address.
         $first = trim((string) strtok(trim(preg_replace('~^mother:\s*~', '', $who) ?? ''), ' ')) ?: 'Juan';
+        if ($e->priority === Onboard::PRIORITY) {
+            // From the old list's own sender, with its footer and consent line, exactly as a person gets it.
+            Onboard::test($e, $to, $first, $content);
+
+            return $this->ok(['to' => $to], 'Test sent to ' . $to . ' from ' . Onboard::settings()['fromEmail'] . '.');
+        }
         $sample = ['NAME' => $first, 'GREET' => $first, 'EMAIL' => $to];
         $subject = '[Test] ' . MergeTags::fillText(trim((string) $e->subject) ?: $e->title, $sample);
 
@@ -490,6 +517,12 @@ class NewsletterController extends Controller
     private function preview(Request $request)
     {
         $in = (array) $request->input('email', []);
+        if ($request->input('context') === Onboard::PRIORITY && Onboard::ready()) {
+            $html = Onboard::preview(['subject' => (string) ($in['subject'] ?? ''), 'preheader' => (string) ($in['preheader'] ?? ''), 'content' => $in['content'] ?? []],
+                (string) $request->input('scheme', 'light'));
+
+            return $this->ok(['html' => $html, 'text' => $request->boolean('withText') ? Renderer::text($html) : null]);
+        }
         $theme = $request->has('theme') ? Theme::clean(array_merge(Theme::get(), (array) $request->input('theme'))) : Theme::get();
         $html = Renderer::html([
             'subject' => (string) ($in['subject'] ?? ''),
@@ -519,7 +552,7 @@ class NewsletterController extends Controller
             'preheader' => mb_substr(trim(strip_tags((string) ($in['preheader'] ?? ''))), 0, 250),
             'content' => $in['content'] ?? [],
             'kind' => ($in['kind'] ?? '') === 'acumba' ? 'acumba' : 'builder',
-        ])]);
+        ], $request->input('context') === Onboard::PRIORITY && Onboard::ready() ? Onboard::spamContext() : null)]);
     }
 
     private function settings(Request $request)
@@ -605,6 +638,107 @@ class NewsletterController extends Controller
                 return $this->ok(['added' => $n, 'dashboard' => Funnel::dashboard()], $n ? $n . ' people put in the funnel. They start at the Start block today.' : 'Everyone on the lists is in the funnel already.');
             })(),
             $m === 'POST' && $path === 'funnel/run' => $this->ok(['run' => Funnel::run(40), 'dashboard' => Funnel::dashboard()], 'Checked: whoever was due moved on.'),
+            default => $this->fail('No such thing here.', 404),
+        };
+    }
+
+    /**
+     * The old list's door (2026-12-14): the page (GET onboard), its people, the import, the settings and the switch,
+     * the steps of its sequence, a test and a pass of the clock. Reached from the mother app through its generic proxy.
+     */
+    private function onboard(Request $request, string $m, string $path, string $who, string $whoEmail)
+    {
+        if (! Onboard::ready()) {
+            return $this->fail('The old list\'s tables are not on this database yet (the migration runs on deploy).', 503);
+        }
+        $pid = preg_match('~^onboard/person/(\d+)/(replied|stop)$~', $path, $x) ? (int) $x[1] : 0;
+        $sid = preg_match('~^onboard/step/(\d+)/delete$~', $path, $y) ? (int) $y[1] : 0;
+        $tester = trim((string) strtok(trim(preg_replace('~^mother:\s*~', '', $who) ?? ''), ' ')) ?: 'Juan';
+        $page = fn (string $say = 'ok', array $more = []) => $this->ok($more + ['dashboard' => Onboard::dashboard()], $say);
+
+        return match (true) {
+            $m === 'GET' && $path === 'onboard' => $this->ok(Onboard::dashboard()),
+            $m === 'GET' && $path === 'onboard/people' => $this->ok(Onboard::people(mb_substr(trim((string) $request->query('q', '')), 0, 120),
+                (string) $request->query('status', ''), max(1, (int) $request->query('page', 1)))),
+            $m === 'POST' && $path === 'onboard/import' => (function () use ($request, $who, $page) {
+                $r = OnboardImport::run((string) $request->input('text', ''), $who);
+                $say = $r['added'] . ' ready for the emails' . ($r['skipped'] ? ', ' . $r['skipped'] . ' skipped' : '')
+                    . ($r['duplicates'] ? ', ' . $r['duplicates'] . ' repeated in the list' : '') . ($r['already'] ? ', ' . $r['already'] . ' imported before' : '') . '.';
+
+                return $page($say, ['import' => $r + ['reasonWords' => OnboardImport::REASONS]]);
+            })(),
+            $m === 'POST' && $path === 'onboard/settings' => $page(Onboard::saveSettings((array) $request->input('settings', []))),
+            $m === 'POST' && $path === 'onboard/start' => $page(Onboard::start()),
+            $m === 'POST' && $path === 'onboard/pause' => (function () use ($page) {
+                Onboard::pause('');
+
+                return $page('Paused. Nobody gets an email until you start it again; everyone keeps their place.');
+            })(),
+            $m === 'POST' && $path === 'onboard/step' => (function () use ($request, $who, $page) {
+                $r = Onboard::addStep($request->filled('emailId') ? (int) $request->input('emailId') : null, (int) $request->input('waitDays', 3), $who);
+
+                return $page('Email added.', $r);
+            })(),
+            $m === 'POST' && $path === 'onboard/steps' => (function () use ($request, $who, $page) {
+                Onboard::saveSteps(array_values(array_filter((array) $request->input('steps', []), 'is_array')), $who);
+
+                return $page('Saved.');
+            })(),
+            $m === 'POST' && $sid > 0 => (function () use ($sid, $who, $page) {
+                Onboard::deleteStep($sid, $who);
+
+                return $page('Removed from the sequence.');
+            })(),
+            $m === 'POST' && $path === 'onboard/templates' => (function () use ($who, $page) {
+                $n = OnboardTemplates::add($who);
+
+                return $page($n . ' starter emails added. Read each one and make it yours before you start.');
+            })(),
+            $m === 'POST' && $pid > 0 && $x[2] === 'replied' => (function () use ($pid, $page) {
+                return $page(Onboard::markReplied([$pid]) ? 'Marked as replied: no more emails for them from here.' : 'They are not getting these emails anyway.');
+            })(),
+            $m === 'POST' && $pid > 0 && $x[2] === 'stop' => (function () use ($pid, $page) {
+                Onboard::stop($pid);
+
+                return $page('Stopped: no more emails for them from here.');
+            })(),
+            $m === 'POST' && $path === 'onboard/replied' => (function () use ($request, $page) {
+                $n = Onboard::markReplied([], mb_substr((string) $request->input('text', ''), 0, 200000));
+
+                return $page($n ? $n . ' marked as replied.' : 'None of those addresses is getting these emails.');
+            })(),
+            $m === 'POST' && $path === 'onboard/remove' => (function () use ($request, $page) {
+                $n = Onboard::removeUnsent((string) $request->input('which', 'both'));
+
+                return $page($n . ' taken out of the list.');
+            })(),
+            $m === 'POST' && $path === 'onboard/preview' => (function () use ($request) {
+                $e = AsNlEmail::active()->where('priority', Onboard::PRIORITY)->findOrFail((int) $request->input('emailId'));
+
+                return $this->ok(['html' => Onboard::preview(['subject' => $e->subject, 'preheader' => $e->preheader, 'content' => $e->blocks ?? []])]);
+            })(),
+            $m === 'POST' && $path === 'onboard/test' => (function () use ($request, $whoEmail, $tester) {
+                $e = AsNlEmail::active()->where('priority', Onboard::PRIORITY)->findOrFail((int) $request->input('emailId'));
+                $to = trim((string) $request->input('to', '')) ?: (NlSettings::testTo() ?: $whoEmail);
+                if (! filter_var($to, FILTER_VALIDATE_EMAIL)) {
+                    throw new \RuntimeException('Type the address the test should go to.');
+                }
+                Onboard::test($e, $to, $tester);
+
+                return $this->ok(['to' => $to], 'Test sent to ' . $to . '.');
+            })(),
+            $m === 'POST' && $path === 'onboard/run' => (function () use ($page) {
+                $r = Onboard::run();
+                $say = match ($r['status']) {
+                    'done' => ($r['sent'] ? $r['sent'] . ' sent' : 'Nothing sent') . ($r['failed'] ? ', ' . $r['failed'] . ' refused' : '') . '.',
+                    'nothing due' => 'Nothing is due this minute: the next email waits for its time.',
+                    'paused' => 'It is paused. See why at the top.',
+                    'busy' => 'Another pass is sending right now.',
+                    default => 'It is off. Start it first.',
+                };
+
+                return $page($say, ['run' => $r]);
+            })(),
             default => $this->fail('No such thing here.', 404),
         };
     }

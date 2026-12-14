@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The newsletter's own tests, on an in-memory SQLite database.
+
+    Run:  vendor/bin/phpunit -c phpunit.newsletter.xml
+
+    .env points at the PRODUCTION database (the one the mother app shares),
+    so every setting that could reach it, or send real mail, is FORCED here:
+    force="true" wins over .env and over the machine's environment. The
+    database host is a dead address on purpose, and the base test case
+    (tests/Feature/Newsletter/NewsletterTestCase.php) refuses to run unless
+    the connection really is SQLite in memory. Never run the default suite
+    (phpunit.xml) on this machine: it does not force these.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Newsletter">
+            <directory>tests/Feature/Newsletter</directory>
+        </testsuite>
+    </testsuites>
+    <php>
+        <env name="APP_ENV" value="testing" force="true"/>
+        <env name="APP_URL" value="https://anee.test" force="true"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file" force="true"/>
+        <env name="BCRYPT_ROUNDS" value="4" force="true"/>
+        <env name="BROADCAST_CONNECTION" value="null" force="true"/>
+        <env name="CACHE_STORE" value="array" force="true"/>
+        <env name="DB_CONNECTION" value="sqlite" force="true"/>
+        <env name="DB_DATABASE" value=":memory:" force="true"/>
+        <env name="DB_URL" value="" force="true"/>
+        <env name="DB_HOST" value="127.0.0.254" force="true"/>
+        <env name="DB_PORT" value="1" force="true"/>
+        <env name="DB_USERNAME" value="nobody" force="true"/>
+        <env name="DB_PASSWORD" value="" force="true"/>
+        <env name="MAIL_MAILER" value="array" force="true"/>
+        <env name="MAIL_HOST" value="127.0.0.254" force="true"/>
+        <env name="QUEUE_CONNECTION" value="sync" force="true"/>
+        <env name="SESSION_DRIVER" value="array" force="true"/>
+        <env name="RESEND_KEY" value="" force="true"/>
+        <env name="RESEND_API_KEY" value="" force="true"/>
+        <env name="ACUMBAMAIL_TOKEN" value="" force="true"/>
+        <env name="ACUMBAMAIL_LIST_ID" value="" force="true"/>
+        <env name="REOON" value="" force="true"/>
+        <env name="MOTHER_APP_URL" value="" force="true"/>
+        <env name="ANISYSTEM_MEDIA_TOKEN" value="" force="true"/>
+        <env name="ANISYSTEM_AI_KEY_SECRET" value="" force="true"/>
+        <env name="PULSE_ENABLED" value="false" force="true"/>
+        <env name="TELESCOPE_ENABLED" value="false" force="true"/>
+        <env name="NIGHTWATCH_ENABLED" value="false" force="true"/>
+    </php>
+</phpunit>

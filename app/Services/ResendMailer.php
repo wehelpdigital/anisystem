@@ -113,4 +113,25 @@ class ResendMailer
             return null;
         }
     }
+
+    /**
+     * What last happened to a message Resend took: "delivered", "bounced",
+     * "complained", "opened" and so on (their `last_event`), or null when it
+     * cannot be told just now. The old list's onboarding (Onboard) reads its
+     * bounces and spam complaints back this way, with no webhook to set up.
+     */
+    public function lastEvent(string $id): ?string
+    {
+        $key = (string) config('services.resend.key');
+        if ($key === '' || ! preg_match('~^[A-Za-z0-9-]{8,80}$~', $id)) {
+            return null;
+        }
+        try {
+            $res = Http::withToken($key)->acceptJson()->timeout(15)->get('https://api.resend.com/emails/' . $id);
+
+            return $res->successful() && is_string($res->json('last_event')) ? strtolower($res->json('last_event')) : null;
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
 }

@@ -40,7 +40,11 @@
     <div class="body">
       @if ($done === null)
         <h1>Ayaw mo na bang makatanggap ng email?</h1>
-        <p>Kung mag-unsubscribe ka, hindi ka na makakatanggap ng mga email ni Anee mula sa anee.io (pati ang mga pagbati sa holiday). Hindi nito binubura ang account mo.</p>
+        @if (! empty($cold))
+          <p>Kung mag-unsubscribe ka, hindi ka na makakatanggap ng kahit anong email mula sa anee.io. Isang pindot lang, at tapos na.</p>
+        @else
+          <p>Kung mag-unsubscribe ka, hindi ka na makakatanggap ng mga email ni Anee mula sa anee.io (pati ang mga pagbati sa holiday). Hindi nito binubura ang account mo.</p>
+        @endif
         <form method="post" action="{{ url('/nl/u/' . $token) }}" class="acts">
           <button type="submit" class="btn btn-gold">Oo, i-unsubscribe ako</button>
           <a href="https://anee.io" class="btn btn-ghost">Hindi, babalik ako</a>
@@ -48,7 +52,9 @@
       @elseif ($done)
         <h1>Tapos na. Hindi ka na namin iistorbohin.</h1>
         <p>Hindi na makakatanggap ng email mula kay Anee ang <b>{{ $done['email'] }}</b>. Salamat sa pagbabasa hanggang dito.</p>
-        <p>Nandiyan pa rin ang account mo at ang mga gamit sa anee.io kahit kailan mo kailangan.</p>
+        @if (empty($cold))
+          <p>Nandiyan pa rin ang account mo at ang mga gamit sa anee.io kahit kailan mo kailangan.</p>
+        @endif
         <div class="acts"><a href="https://anee.io" class="btn btn-gold">Pumunta sa anee.io</a></div>
       @else
         <h1>Hindi namin nakita ang link na ito.</h1>

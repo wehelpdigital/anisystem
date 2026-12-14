@@ -24,7 +24,7 @@
     let portal = null;
     let openLayers = 0;
     const S = { boot: null, tab: 'high', scope: 'line', q: '', rows: [], loading: false, seq: 0, mode: 'funnel' };
-    try { S.mode = localStorage.getItem('nlk.mode') === 'emails' ? 'emails' : 'funnel'; } catch (e) { /* private window */ }
+    try { const m = localStorage.getItem('nlk.mode'); S.mode = m === 'emails' || m === 'onboard' ? m : 'funnel'; } catch (e) { /* private window */ }
 
     /* ================================================================ utils */
 
@@ -149,6 +149,7 @@
         high: { name: 'High priority', short: 'High', line: 'Goes on the next daily send, first' },
         news: { name: 'Today\'s news', short: 'News', line: 'The farm news, only on its own day' },
         regular: { name: 'Regular', short: 'Regular', line: 'The library the funnel sends from' },
+        onboard: { name: 'Old list email', short: 'Old list', line: 'Sent slowly to the old list, from its own sender' },
     };
     const STATUS = { draft: 'Draft', queued: 'In line', partial: 'Partly sent', sent: 'Sent', expired: 'Expired' };
     const SPAM_WORDS = { good: 'Looks good', fair: 'Worth a look', poor: 'Likely spam' };
@@ -196,8 +197,9 @@
             '    <button type="button" class="nlk-btn is-icon" data-open="settings" title="Settings">' + ic('gear') + '</button>' +
             '  </div>' +
             '</div>' +
-            '<div class="nlk-modes" role="tablist"><span class="nlk-modes-thumb"></span><button type="button" role="tab" data-mode="funnel">' + ic('people') + '<b>Nurture funnel</b><small>Steps, people, opens and clicks</small></button><button type="button" role="tab" data-mode="emails">' + ic('mail') + '<b>Email library</b><small>Every email, the daily broadcast</small></button></div>' +
+            '<div class="nlk-modes" role="tablist"><span class="nlk-modes-thumb"></span><button type="button" role="tab" data-mode="funnel">' + ic('people') + '<b>Nurture funnel</b><small>Steps, people, opens and clicks</small></button><button type="button" role="tab" data-mode="emails">' + ic('mail') + '<b>Email library</b><small>Every email, the daily broadcast</small></button><button type="button" role="tab" data-mode="onboard" class="nlk-hide">' + ic('upload') + '<b>Onboard an old list</b><small>Slowly, from its own sender</small></button></div>' +
             '<div class="nlf" data-funnel></div>' +
+            '<div class="nlf nlo nlk-hide" data-onboard></div>' +
             '<div data-emails-view>' +
             '<section class="nlk-today" data-today><div class="nlk-skel" style="height:220px;border-radius:0"></div></section>' +
             '<nav class="nlk-tabs" role="tablist">' +
@@ -233,13 +235,15 @@
     }
 
     function setMode(m, first) {
-        S.mode = m === 'emails' ? 'emails' : 'funnel';
+        S.mode = m === 'emails' || m === 'onboard' ? m : 'funnel';
         try { localStorage.setItem('nlk.mode', S.mode); } catch (e) { /* private window */ }
         $('[data-funnel]').classList.toggle('nlk-hide', S.mode !== 'funnel');
         $('[data-emails-view]').classList.toggle('nlk-hide', S.mode !== 'emails');
+        $('[data-onboard]').classList.toggle('nlk-hide', S.mode !== 'onboard');
         placeModeThumb();
         if (S.mode === 'funnel' && !first) loadFunnel(!!F.data);
         if (S.mode === 'emails') placeThumb();
+        if (S.mode === 'onboard' && !first) loadOnboard(!!O.data);
     }
 
     function placeModeThumb() {
@@ -276,8 +280,14 @@
             if (dl) dl.innerHTML = (S.boot.mergeTags || []).filter((t) => t.kind === 'link').map((t) => '<option value="' + h(t.tag) + '">' + h(t.label) + '</option>').join('');
             paintTop();
             paintToday();
+            // The old list's tab shows once its tables are there (the migration runs on deploy).
+            const ob = $('[data-mode="onboard"]');
+            if (ob) ob.classList.toggle('nlk-hide', !S.boot.onboard);
+            if (!S.boot.onboard && S.mode === 'onboard') setMode('funnel', true);
+            placeModeThumb();
             if (withList) loadList();
             if (withList && S.mode === 'funnel') loadFunnel(false);
+            if (withList && S.mode === 'onboard') loadOnboard(false);
         } catch (e) {
             $('[data-today]').innerHTML = '<div class="nlk-errline" style="margin:12px">' + h(e.message) + '</div>';
         }
@@ -779,19 +789,22 @@
         let scheme = appDark() ? 'dark' : 'light';
         const isAcumba = E.kind === 'acumba';
         const locked = !!(E.sendAt && E.status === 'sent');
+        // An email of the old list's onboarding (2026-12-14): the same editor, its own sender and footer, never in the line.
+        const onb = E.priority === 'onboard';
+        const ctx = onb ? 'onboard' : undefined;
 
         const L = layer('is-full', '<div class="nlk-bld" role="dialog" aria-modal="true">' +
             '<div class="nlk-bld-top">' +
             '  <button type="button" class="nlk-btn is-icon" data-back title="Back">' + ic('back') + '</button>' +
             '  <div class="nlk-bld-title"><input data-title placeholder="Name this email (only you see it)" value="' + h(E.title) + '"><small data-sub></small></div>' +
             '  <div class="nlk-seg nlk-mob-switch" data-mob><button type="button" data-v="edit" class="is-on">Edit</button><button type="button" data-v="view">Preview</button></div>' +
-            '  <label class="nlk-line" style="gap:8px;font-weight:800;font-size:13px" title="In line: the scheduler can send it. Draft: kept out."><button type="button" class="nlk-switch' + (['queued', 'partial'].indexOf(E.status) >= 0 ? ' is-on' : '') + '" data-inline></button><span class="nlk-hide-sm" data-inline-words></span></label>' +
+            '  <label class="nlk-line' + (onb ? ' nlk-hide' : '') + '" style="gap:8px;font-weight:800;font-size:13px" title="In line: the scheduler can send it. Draft: kept out."><button type="button" class="nlk-switch' + (['queued', 'partial'].indexOf(E.status) >= 0 ? ' is-on' : '') + '" data-inline></button><span class="nlk-hide-sm" data-inline-words></span></label>' +
             '  <button type="button" class="nlk-btn" data-test>' + ic('send') + '<span class="nlk-hide-sm">Test</span></button>' +
             '  <button type="button" class="nlk-btn is-gold" data-save>Save</button>' +
             '</div>' +
             '<div class="nlk-bld-body" data-show="edit">' +
             '  <aside class="nlk-bld-side">' +
-            '    <div class="nlk-side-tabs"><button type="button" data-side="blocks" class="is-on">' + (isAcumba ? 'The email' : 'Blocks') + '</button><button type="button" data-side="settings">Who and when</button></div>' +
+            '    <div class="nlk-side-tabs"><button type="button" data-side="blocks" class="is-on">' + (isAcumba ? 'The email' : 'Blocks') + '</button><button type="button" data-side="settings">' + (onb ? 'Subject' : 'Who and when') + '</button></div>' +
             '    <div class="nlk-side-pane" data-pane="blocks"></div>' +
             '    <div class="nlk-side-pane nlk-hide" data-pane="settings"></div>' +
             '  </aside>' +
@@ -815,7 +828,8 @@
         const mark = () => { dirty = true; $('[data-save]', L).textContent = 'Save'; $('[data-save]', L).classList.add('is-gold'); };
         const sub = () => {
             const s = $('[data-sub]', L);
-            s.textContent = PRI[E.priority].name + ' · ' + STATUS[E.status] + (E.id ? '' : ' · not saved yet') + (locked ? ' · with Acumbamail for its time, locked' : '');
+            s.textContent = onb ? 'Old list email · goes one by one from the old list\'s own sender' + (E.id ? '' : ' · not saved yet')
+                : PRI[E.priority].name + ' · ' + STATUS[E.status] + (E.id ? '' : ' · not saved yet') + (locked ? ' · with Acumbamail for its time, locked' : '');
             const live = $('[data-inline]', L).classList.contains('is-on');
             $('[data-inline-words]', L).textContent = live ? 'In line' : 'Draft';
         };
@@ -829,7 +843,7 @@
             const my = ++sv;
             spamChip.classList.add('is-wait');
             try {
-                const r = await call('spamcheck', { body: { email: { subject: E.subject, preheader: E.preheader, content: E.content, kind: E.kind } } });
+                const r = await call('spamcheck', { body: { email: { subject: E.subject, preheader: E.preheader, content: E.content, kind: E.kind }, context: ctx } });
                 if (my !== sv) return;
                 spamRep = r.data.report;
                 spamChip.dataset.level = spamRep.level;
@@ -858,7 +872,7 @@
             if (isAcumba) return;
             const my = ++pv;
             try {
-                const r = await call('preview', { body: { email: { subject: E.subject, preheader: E.preheader, content: E.content }, withText: textView, scheme } });
+                const r = await call('preview', { body: { email: { subject: E.subject, preheader: E.preheader, content: E.content }, withText: textView, scheme, context: ctx } });
                 if (my !== pv) return;
                 if (textView) { $('[data-textv]', L).textContent = r.data.text || ''; return; }
                 let y = 0;
@@ -1088,6 +1102,7 @@
 
         /* ------------------------------------------------ settings pane */
         function paintSettings() {
+            if (onb) { paintOnboardSettings(); return; }
             const segs = S.boot.segments;
             const tiers = segs.filter((s) => s.group === 'tier');
             const flags = segs.filter((s) => s.group === 'flag');
@@ -1142,6 +1157,25 @@
                 try { await call('email/' + E.id + '/delete', { body: {} }); dirty = false; toast('Removed.'); close(true); } catch (e) { toast(e.message, true); }
             });
             paintWhen();
+        }
+
+        /* The old list's email: only its inbox line and a note. Who gets it and when is the Old list tab's. */
+        function paintOnboardSettings() {
+            setPane.innerHTML =
+                '<div class="nlk-box"><h4>The inbox line</h4>' +
+                '  <div class="nlk-field"><span>Subject <em data-cnt></em></span><div class="nlk-line"><input class="nlk-in nlk-grow" data-f="subject" value="' + h(E.subject) + '" placeholder="What the inbox shows first"><button type="button" class="nlk-btn is-sm" data-ins="subject" title="Insert a field">' + ic('field') + 'Field</button></div></div>' +
+                '  <div class="nlk-field"><span>Preview line <em>(the grey words after the subject)</em></span><div class="nlk-line"><input class="nlk-in nlk-grow" data-f="preheader" value="' + h(E.preheader || '') + '" placeholder="One more sentence to make them open it"><button type="button" class="nlk-btn is-sm" data-ins="preheader" title="Insert a field">' + ic('field') + 'Field</button></div></div>' +
+                '  <small class="nlk-hint" style="margin:0">A field like <b>*|GREET|*</b> becomes each person\'s first name (or "kaibigan"). The preview and tests show a sample.</small>' +
+                '</div>' +
+                '<div class="nlk-box"><h4>Who gets it, and when</h4><small class="nlk-hint" style="margin:0">The old list, one person at a time, from the old list\'s own sender, in the order and with the waits set on the <b>Onboard an old list</b> tab. The footer says why they got it, with your postal address, and the line above it says a click joins the newsletter. Change those words in that tab\'s Settings.</small></div>' +
+                '<div class="nlk-box"><h4>A note for the team</h4><textarea class="nlk-in" data-f="note" rows="3" placeholder="Only you see this">' + h(E.note || '') + '</textarea></div>';
+            $$('[data-ins]', setPane).forEach((b) => b.addEventListener('click', () => {
+                const input = $('[data-f="' + b.dataset.ins + '"]', setPane);
+                fieldMenu(b, ['text'], (t) => insertAt(input, t.tag));
+            }));
+            const cnt = () => { $('[data-cnt]', setPane).textContent = '(' + (E.subject || '').length + ' letters' + ((E.subject || '').length > 60 ? ', long for a phone' : '') + ')'; };
+            cnt();
+            $$('[data-f]', setPane).forEach((i) => i.addEventListener('input', () => { E[i.dataset.f] = i.value; if (i.dataset.f === 'subject') cnt(); mark(); if (i.dataset.f !== 'note') preview(); }));
         }
 
         function paintWhen() {
@@ -1227,7 +1261,7 @@
         async function save(silent) {
             if (locked) { toast('This one is already with Acumbamail for its time, so it can no longer change.', true); return false; }
             const btn = $('[data-save]', L);
-            const status = $('[data-inline]', L).classList.contains('is-on') ? 'queued' : 'draft';
+            const status = !onb && $('[data-inline]', L).classList.contains('is-on') ? 'queued' : 'draft';
             const body = { email: Object.assign({}, E, { status, content: isAcumba ? undefined : E.content, campaigns: undefined }) };
             const ok = await busy(btn, async () => {
                 const r = await call('email', { body });
@@ -2484,17 +2518,20 @@
             case 'sequence': {
                 const items = n.items || [];
                 const ist = FB.stats.items || {};
+                // Each email opens in the full editor (2026-12-14, the owner: "in the sequences i can't edit the emails"),
+                // and the emails can be dragged into another order: they trade places, the days stay where they are.
                 return '<label class="nlk-field"><span>Name</span><input class="nlk-in" data-title value="' + h(n.title || '') + '" placeholder="Week 1"></label>' +
-                    '<div class="nlk-line"><h4 class="nlk-grow">' + items.length + (items.length === 1 ? ' email' : ' emails') + '</h4><button type="button" class="nlk-btn is-sm is-gold" data-iadd>' + ic('plus') + '<span>Add an email</span></button></div>' +
-                    '<small class="nlf-muted">Day 0 goes when someone enters this block; day 3 goes three days later at ' + h(sendTime) + '. One email a day at most.</small>' +
-                    '<div class="nlfb-items">' + (items.length ? items.map((it, i) => {
+                    '<div class="nlk-line" style="flex-wrap:wrap;gap:6px"><h4 class="nlk-grow">' + items.length + (items.length === 1 ? ' email' : ' emails') + '</h4><button type="button" class="nlk-btn is-sm" data-inew>' + ic('pen') + '<span>Write a new one</span></button><button type="button" class="nlk-btn is-sm is-gold" data-iadd>' + ic('plus') + '<span>Add from the library</span></button></div>' +
+                    '<small class="nlf-muted">Day 0 goes when someone enters this block; day 3 goes three days later at ' + h(sendTime) + '. One email a day at most. Tap an email to edit it' + (items.length > 1 ? '; drag ' + ic('grip', 'nlfb-inline-ic') + ' to change the order' : '') + '.</small>' +
+                    '<div class="nlfb-items" data-ilist>' + (items.length ? items.map((it, i) => {
                         const e = FB.emails[it.emailId] || {}, s = ist[it.id] || {};
-                        return '<div class="nlfb-item' + (it.active ? '' : ' is-off') + '" data-i="' + i + '"><label class="nlfb-day"><small>Day</small><input type="number" min="0" max="3650" value="' + it.day + '" data-iday></label>' +
-                            '<button type="button" class="nlfb-item-t" data-iprev title="Preview"><b>' + h(e.title || ('Email #' + it.emailId)) + '</b><small>' + (s.sent ? nf(s.sent) + ' sent · ' + pctWords(pct(s.opened || 0, s.sent)) + ' opened' : h(e.gone ? 'Removed from the library' : e.subject || '')) + '</small></button>' +
+                        return '<div class="nlfb-item' + (it.active ? '' : ' is-off') + '" data-i="' + i + '"><span class="nlfb-grip" title="Drag to change the order">' + ic('grip') + '</span><label class="nlfb-day"><small>Day</small><input type="number" min="0" max="3650" value="' + it.day + '" data-iday></label>' +
+                            '<div class="nlfb-item-main"><button type="button" class="nlfb-item-t" data-iedit title="Edit this email"><b>' + h(e.title || ('Email #' + it.emailId)) + '</b><small>' + (s.sent ? nf(s.sent) + ' sent · ' + pctWords(pct(s.opened || 0, s.sent)) + ' opened' : h(e.gone ? 'Removed from the library' : e.subject || '')) + '</small></button>' +
+                            '<div class="nlfb-item-acts"><button type="button" data-iedit>' + ic('pen') + 'Edit</button><button type="button" data-iprev title="Preview" aria-label="Preview">' + ic('eye') + '</button><button type="button" data-itest title="Send a test" aria-label="Send a test">' + ic('send') + '</button>' +
                             '<button type="button" class="nlf-chip' + (it.withNews ? ' is-on' : '') + '" data-inews title="News card at the bottom">' + ic('news') + '</button>' +
                             '<button type="button" class="nlk-switch' + (it.active ? ' is-on' : '') + '" data-ion title="' + (it.active ? 'On' : 'Off: skipped') + '"></button>' +
-                            '<button type="button" class="nlk-btn is-icon is-sm is-ghost" data-idel title="Take it out">' + ic('close') + '</button></div>';
-                    }).join('') : '<div class="nlk-empty"><b>No emails yet</b>Add the first one: it goes on day 0.</div>') + '</div>';
+                            '<button type="button" class="nlk-btn is-icon is-sm is-ghost" data-idel title="Take it out">' + ic('close') + '</button></div></div></div>';
+                    }).join('') : '<div class="nlk-empty"><b>No emails yet</b>Write one, or add one from the library: the first goes on day 0.</div>') + '</div>';
             }
             case 'wait':
                 return '<h4>How long</h4><div class="nlk-line" style="gap:8px"><input type="number" class="nlk-in" style="width:96px" min="0" max="' + (n.unit === 'hours' ? 720 : 365) + '" value="' + n.amount + '" data-amount><div class="nlk-seg" data-unit><button type="button" data-v="days"' + (n.unit === 'days' ? ' class="is-on"' : '') + '>Days</button><button type="button" data-v="hours"' + (n.unit === 'hours' ? ' class="is-on"' : '') + '>Hours</button></div></div>' +
@@ -2533,16 +2570,44 @@
         $$('[data-unit] button', box).forEach((b) => b.addEventListener('click', () => { set(() => { n.unit = b.dataset.v; n.amount = Math.min(n.amount, n.unit === 'hours' ? 720 : 365); }); paintPanel(); }));
         on('[data-days]', 'change', (e) => set(() => { n.days = Math.max(1, Math.min(365, parseInt(e.target.value, 10) || 1)); }));
         // A sequence's emails.
-        on('[data-iadd]', 'click', () => pickEmail('Add an email to "' + (n.title || 'the sequence') + '"', (e) => {
+        const addItem = (e) => {
             FB.emails[e.id] = { title: e.title, subject: e.subject };
             const last = (n.items || []).reduce((m, i) => Math.max(m, i.day), -1);
             set(() => { n.items = (n.items || []).concat([{ id: 'i' + uid(), emailId: e.id, day: last + 1, withNews: true, active: true }]); });
             paintPanel();
-        }));
+        };
+        on('[data-iadd]', 'click', () => pickEmail('Add an email to "' + (n.title || 'the sequence') + '"', addItem));
+        on('[data-inew]', 'click', () => {
+            let done = false;
+            openBuilder(null, 'regular', { onSaved: (e) => { if (done || !e || !e.id) return; done = true; addItem({ id: e.id, title: e.title, subject: e.subject }); } });
+        });
+        // Dragged into another order: the emails take the days in the order they now stand.
+        const list = $('[data-ilist]', box);
+        if (list && (n.items || []).length > 1) {
+            loadSortable().then((Sortable) => {
+                if (!list.isConnected) return;
+                Sortable.create(list, {
+                    handle: '.nlfb-grip', animation: 160, ghostClass: 'nlk-ghost',
+                    onEnd: (ev) => {
+                        if (ev.oldIndex === ev.newIndex) return;
+                        const days = n.items.map((x) => x.day);
+                        const moved = n.items.slice();
+                        moved.splice(ev.newIndex, 0, moved.splice(ev.oldIndex, 1)[0]);
+                        set(() => { n.items = moved.map((x, k) => Object.assign(x, { day: days[k] })); });
+                        paintPanel();
+                    },
+                });
+            }).catch(() => { /* no dragging without the helper; the day numbers still order them */ });
+        }
         $$('[data-i]', box).forEach((row) => {
             const it = n.items[+row.dataset.i];
             $('[data-iday]', row).addEventListener('change', (e) => { set(() => { it.day = Math.max(0, Math.min(3650, parseInt(e.target.value, 10) || 0)); n.items.sort((a, b) => a.day - b.day); }); paintPanel(); });
+            $$('[data-iedit]', row).forEach((b) => b.addEventListener('click', () => {
+                if ((FB.emails[it.emailId] || {}).gone) { toast('This email was removed from the library. Take it out and add another.', true); return; }
+                openBuilder(it.emailId, null, { onSaved: (e) => { FB.emails[e.id] = { title: e.title, subject: e.subject }; renderNode(n.id); paintPanel(); } });
+            }));
             $('[data-iprev]', row).addEventListener('click', () => previewEmail(it.emailId, it.withNews, (FB.emails[it.emailId] || {}).title));
+            $('[data-itest]', row).addEventListener('click', () => testEmail(it.emailId, it.withNews));
             $('[data-inews]', row).addEventListener('click', (e) => { set(() => { it.withNews = !it.withNews; }); e.currentTarget.classList.toggle('is-on', it.withNews); });
             $('[data-ion]', row).addEventListener('click', (e) => { set(() => { it.active = !it.active; }); e.currentTarget.classList.toggle('is-on', it.active); row.classList.toggle('is-off', !it.active); });
             $('[data-idel]', row).addEventListener('click', () => { set(() => { n.items = n.items.filter((x) => x !== it); }); paintPanel(); });
@@ -2573,6 +2638,421 @@
                 (p.note ? '<div class="nlk-errline">' + h(p.note) + '</div>' : '') +
                 '<div class="nlk-box"><h4>Their path through the flow</h4><div class="nlf-timeline">' + (tl || '<small class="nlf-muted">No email yet.</small>') + now + '</div></div>';
         } catch (e) { $('[data-pb]', L).innerHTML = '<div class="nlk-errline">' + h(e.message) + '</div>'; }
+    }
+
+    /* ======================================================= the old list
+       Onboard an old list (2026-12-14, the owner: "i have an old email list of
+       farmers ... we can't blast them an email all at once since this is a new
+       email account"). Imported people get a short sequence of the kit's own
+       emails, one person at a time from the old list's own sender: a few on the
+       first day, a few more each sending day, at random minutes in the day. A
+       click joins them to the newsletter; a reply, an unsubscribe, a bounce or a
+       spam mark ends their emails; too many of those pause it by itself. */
+
+    Object.assign(I, {
+        pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z"/>',
+        reply: '<path d="M9 17l-5-5 5-5"/><path d="M4 12h11a5 5 0 015 5v2"/>',
+        pause: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+    });
+
+    const O = { data: null, people: { q: '', status: '', page: 1 }, seq: 0, timer: null };
+    const O_TONE = { waiting: '', active: 'is-ok', done: 'is-gold', joined: 'is-ok', replied: 'is-ok', unsubscribed: 'is-bad', bounced: 'is-bad', complained: 'is-bad', stopped: 'is-bad', skipped: '' };
+    const O_OPEN = ['waiting', 'active', 'done'];
+
+    /** Someone is typing on the tab: the minute's refresh waits. */
+    const onbTyping = () => { const a = document.activeElement, b = $('[data-onboard]'); return !!(a && b && b.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); };
+
+    async function loadOnboard(quiet) {
+        const box = $('[data-onboard]');
+        if (!box) return;
+        const my = ++O.seq;
+        if (!quiet && !O.data) box.innerHTML = '<div class="nlk-skel" style="height:150px"></div><div class="nlk-skel" style="height:420px"></div>';
+        try {
+            const r = await call('onboard');
+            if (my !== O.seq) return;
+            O.data = r.data;
+            paintOnboard(!quiet);
+        } catch (e) {
+            if (my === O.seq && !O.data) box.innerHTML = '<div class="nlk-errline" style="margin:12px 0">' + h(e.message) + '</div>';
+        }
+        clearTimeout(O.timer);
+        O.timer = setTimeout(function tick() {
+            if (S.mode === 'onboard' && document.visibilityState === 'visible' && !openLayers && !onbTyping()) loadOnboard(true);
+            else O.timer = setTimeout(tick, 30000);
+        }, 60000);
+    }
+
+    /** After a change: the server's fresh page. */
+    function onbFresh(r) {
+        if (r && r.data && r.data.dashboard) { O.data = r.data.dashboard; paintOnboard(false); }
+    }
+
+    const hoursWords = (s) => timeWords(s.hoursFrom) + ' to ' + timeWords(s.hoursTo);
+    const limitRing = (rate, max) => ring(Math.min(100, max ? (100 * (rate || 0)) / max : 0), (rate || 0) >= max ? '#b42318' : (rate || 0) >= max / 2 ? '#E8BE1C' : '#87B84C');
+
+    function onbHeroHtml() {
+        const d = O.data, s = d.settings, on = d.state === 'on', paused = d.state === 'paused';
+        const nSteps = d.steps.filter((x) => x.active && !x.missing).length;
+        const state = on ? 'Sending slowly' : paused ? 'Paused' : 'Off';
+        return '<section class="nlf-hero ' + (on ? 'is-on' : 'is-off') + '">' +
+            '  <div class="nlf-hero-l"><span class="nlf-state"><i></i>' + state + '</span>' +
+            '    <h2>Bring an old list in slowly, so the new address stays out of spam.</h2>' +
+            '    <p>Each person gets a short set of your emails, one person at a time' + (s.fromEmail ? ', from <b>' + h(s.fromEmail) + '</b>' : '') + '. It starts with ' + nf(s.startPerDay) + ' emails on the first day and adds about ' + nf(s.growPct) + '% each sending day, up to ' + nf(s.dailyCap) + ' a day, only from ' + h(hoursWords(s)) + (s.weekdaysOnly ? ', Monday to Friday' : '') + '. A click on a link joins them to the newsletter. A reply, an unsubscribe, a bounce or a spam mark ends their emails, and too many of those pause it by itself.</p>' +
+            '    <div class="nlf-hero-tags"><span>' + ic('people') + nf(d.people) + (d.people === 1 ? ' person' : ' people') + ' imported</span><span>' + ic('mail') + nf(nSteps) + (nSteps === 1 ? ' email' : ' emails') + ' each</span><span>' + ic('clock') + h(hoursWords(s)) + '</span><span>' + ic('send') + 'Through ' + h(d.provider.name) + ', not the newsletter\'s lists</span></div></div>' +
+            '  <div class="nlf-hero-r"><button type="button" class="nlf-power' + (on ? ' is-on' : '') + '" data-opower title="Start or pause the sending"><span class="nlf-power-knob"></span><b>' + (on ? 'ON' : 'OFF') + '</b></button>' +
+            '    <div class="nlf-hero-acts"><button type="button" class="nlk-btn is-sm" data-oset>' + ic('gear') + '<span>Settings</span></button>' +
+            '<button type="button" class="nlk-btn is-sm" data-oimport>' + ic('upload') + '<span>Import people</span></button>' +
+            (on ? '<button type="button" class="nlk-btn is-sm is-ghost" data-orun title="Send whoever is due now, instead of waiting for the next ten minute pass">' + ic('bolt') + '<span>Send what is due</span></button>' : '') + '</div></div></section>';
+    }
+
+    function onbAlertsHtml() {
+        const d = O.data, s = d.settings;
+        let out = '';
+        if (d.state === 'paused' && s.pausedReason) {
+            out += '<div class="nlo-alert is-bad">' + ic('pause') + '<div><b>' + (/^Paused by itself/i.test(s.pausedReason) ? 'It paused by itself' : 'Paused') + (s.pausedAt ? ' on ' + h(whenWords(s.pausedAt)) : '') + '</b><p>' + h(s.pausedReason.replace(/^Paused by itself:\s*/i, '')) + '</p><small>Everyone keeps their place. Start it again with the switch when you are ready.</small></div></div>';
+        }
+        if (d.problems.length) {
+            out += '<div class="nlo-alert is-warn">' + ic('warn') + '<div><b>' + (d.state === 'on' ? 'Fix this, or it pauses itself at the next pass' : 'Before it can start') + '</b><ul>' + d.problems.map((p) => '<li>' + h(p) + '</li>').join('') + '</ul></div></div>';
+        }
+        if (d.warnings.length) {
+            out += '<div class="nlo-alert">' + ic('shield') + '<div><b>Worth a look</b><ul>' + d.warnings.map((p) => '<li>' + h(p) + '</li>').join('') + '</ul></div></div>';
+        }
+        return out;
+    }
+
+    function onbKpisHtml(animate) {
+        const d = O.data, t = d.totals, c = d.counts, s = d.settings, r = d.rates;
+        const reached = d.people - c.waiting - c.skipped;
+        return [
+            ['people', 'Still to get emails', nf(d.peopleLeft), nf(d.people) + ' imported · ' + nf(c.skipped) + ' skipped', ring(pct(Math.max(0, reached), Math.max(1, d.people - c.skipped)), '#5b8def')],
+            ['send', 'Emails sent', nf(t.sent), nf(d.left) + ' left' + (d.finish ? ' · done about ' + d.finish.words : ''), ring(pct(t.sent, t.sent + d.left), '#87B84C')],
+            ['eye', 'Opened', pctWords(r.opened), nf(t.opened) + ' opened', ring(r.opened, '#3d6b22')],
+            ['link', 'Clicked', pctWords(r.clicked), nf(c.joined) + ' joined the newsletter', ring(r.clicked, '#E8BE1C')],
+            ['reply', 'Replied', nf(c.replied), 'Marked by you', ring(pct(c.replied, Math.max(1, reached)), '#2B3A1C')],
+            ['close', 'Unsubscribed', pctWords(r.unsub), nf(t.unsub) + ' · pauses at ' + s.unsubMax + '%', limitRing(r.unsub, s.unsubMax)],
+            ['warn', 'Bounced', pctWords(r.bounced), nf(t.bounced) + ' · pauses at ' + s.bounceMax + '%', limitRing(r.bounced, s.bounceMax)],
+            ['shield', 'Marked as spam', pctWords(r.complained), nf(t.complained) + ' · pauses at ' + s.complaintMax + '%', limitRing(r.complained, s.complaintMax)],
+        ].map((x, i) => '<div class="nlf-kpi' + (animate ? ' nlk-rise' : '') + '" style="animation-delay:' + i * 40 + 'ms"><div class="nlf-kpi-top"><span class="nlf-kpi-ic">' + ic(x[0]) + '</span><span class="nlf-kpi-label">' + h(x[1]) + '</span></div><div class="nlf-kpi-mid"><b class="nlf-count" data-count="' + h(String(x[2]).replace(/[^0-9.]/g, '')) + '" data-suffix="' + (String(x[2]).includes('%') ? '%' : '') + '">' + h(x[2]) + '</b>' + x[4] + '</div><small title="' + h(x[3]) + '">' + h(x[3]) + '</small></div>').join('');
+    }
+
+    function onbPaceHtml() {
+        const d = O.data, s = d.settings, t = d.today, on = d.state === 'on';
+        let line;
+        if (!on) line = 'Nothing goes while it is ' + (d.state === 'paused' ? 'paused' : 'off') + '.';
+        else if (!t.sendDay) line = 'Not a sending day. It goes on from the next weekday at ' + h(timeWords(s.hoursFrom)) + '.';
+        else if (t.before) line = 'Starts at ' + h(timeWords(s.hoursFrom)) + (t.nextWords ? '; the first one about ' + h(t.nextWords) : '') + '.';
+        else if (t.over || (t.sent >= t.quota && !t.due)) line = 'Done for today. More tomorrow' + (s.weekdaysOnly ? ' (or the next weekday)' : '') + '.';
+        else line = t.due ? nf(t.due) + ' due now: they go within ten minutes.' : (t.nextWords ? 'The next one about ' + h(t.nextWords) + '.' : 'The rest of today\'s go as their minutes come.');
+        const cap = Math.max(1, ...d.ramp.map((x) => x.quota));
+        const bars = d.ramp.map((x) => {
+            const dd = parseDay(x.date);
+            return '<div class="nlo-rbar" title="' + h(dayWords(x.date) + ': up to ' + x.quota) + '"><b>' + nf(x.quota) + '</b><span style="--h:' + Math.max(4, (100 * x.quota) / cap) + '%"></span><small>' + (dd ? DAYS[dd.getDay()] : '') + '</small></div>';
+        }).join('');
+        const share = t.quota ? Math.min(100, (100 * t.sent) / t.quota) : 0;
+        return '<section class="nlf-card"><div class="nlf-card-head"><div><b>The pace</b><small>A few more each sending day, at random minutes, the way a person writes</small></div><span class="nlf-st">Day ' + nf(t.rampDay) + ' of sending</span></div>' +
+            '<div class="nlo-today"><div class="nlo-today-top"><b>' + nf(t.sent) + '</b><span>' + (t.sent > t.quota ? 'sent today (the limit is now ' + nf(t.quota) + ')' : 'of ' + nf(t.quota) + ' today') + '</span></div><div class="nlo-meter"><span style="width:' + share + '%"></span></div><small>' + line + '</small></div>' +
+            '<div class="nlo-ramp-head"><small>The next sending days</small><small>Most in a day: ' + nf(s.dailyCap) + '</small></div><div class="nlo-ramp">' + bars + '</div>' +
+            '<p class="nlo-finish">' + (d.finish ? ic('cal') + '<span>At this pace the last email goes about <b>' + h(d.finish.words) + '</b> (in ' + nf(d.finish.days) + (d.finish.days === 1 ? ' day' : ' days') + '), counting the waits between the emails.</span>' : ic('cal') + '<span>' + (d.people ? 'Nothing left to send.' : 'Import people to see when it would be done.') + '</span>') + '</p></section>';
+    }
+
+    function onbSafetyHtml() {
+        const d = O.data, s = d.settings, t = d.totals, r = d.rates;
+        const meter = (label, rate, n, max, min, what) => {
+            const share = Math.min(100, max ? (100 * (rate || 0)) / max : 0);
+            const tone = (rate || 0) >= max ? 'is-bad' : share >= 50 ? 'is-warn' : 'is-ok';
+            return '<div class="nlo-limit ' + tone + '"><div class="nlo-limit-top"><b>' + h(label) + '</b><span>' + pctWords(rate || 0) + ' <small>of ' + max + '%</small></span></div><div class="nlo-meter"><span style="width:' + Math.max(share, rate ? 3 : 0) + '%"></span></div><small>' + nf(n) + ' ' + h(what) + '. Pauses past ' + max + '% once at least ' + min + ' ' + (min === 1 ? 'has' : 'have') + ' happened.</small></div>';
+        };
+        return '<section class="nlf-card"><div class="nlf-card-head"><div><b>The safety limits</b><small>Mail services judge a new address by these. Past a limit it pauses by itself and says why.</small></div></div>' +
+            '<div class="nlo-limits">' + meter('Bounced', r.bounced, t.bounced, s.bounceMax, 3, t.bounced === 1 ? 'address did not exist' : 'addresses did not exist') +
+            meter('Marked as spam', r.complained, t.complained, s.complaintMax, 1, t.complained === 1 ? 'person pressed spam' : 'people pressed spam') +
+            meter('Unsubscribed', r.unsub, t.unsub, s.unsubMax, 5, t.unsub === 1 ? 'person left' : 'people left') + '</div>' +
+            (t.failed ? '<small class="nlk-bad">' + nf(t.failed) + ' refused by the mail service (see Just sent).</small>' : '') + '</section>';
+    }
+
+    function onbStepsHtml() {
+        const d = O.data, st = d.steps;
+        const rows = st.map((x, i) => {
+            const stats = x.sent ? nf(x.sent) + ' sent · ' + pctWords(pct(x.opened, x.sent)) + ' opened · ' + nf(x.clicked) + ' clicked' : 'Not sent yet';
+            return '<div class="nlo-step' + (x.active ? '' : ' is-off') + (x.missing ? ' is-missing' : '') + '" data-sid="' + x.id + '">' +
+                '<span class="nlfb-grip" title="Drag to change the order">' + ic('grip') + '</span>' +
+                '<span class="nlo-step-day"><small>Day</small><b>' + (x.active ? nf(x.day) : '–') + '</b></span>' +
+                '<div class="nlo-step-main"><button type="button" class="nlo-step-t" data-oedit title="Edit this email"><b>' + h(x.title) + '</b><small>' + h(x.missing ? 'This email was deleted. Take it out of the list.' : (x.subject || 'No subject yet')) + '</small></button>' +
+                '<div class="nlo-step-meta">' + (x.missing ? '' : x.spam ? spamPill({ kind: 'builder', spam: x.spam }).replace('data-spam-pill', 'data-ospam') : '<button type="button" class="nlk-pill sp-wait" data-ospam title="Check this email for spam signs">' + ic('shield') + 'Check for spam</button>') + '<span>' + h(stats) + '</span></div></div>' +
+                (i === 0 ? '<span class="nlo-wait is-first"><small>First email</small><b>right away</b></span>' : '<label class="nlo-wait"><small>Wait</small><span><input type="number" min="1" max="60" value="' + x.waitDays + '" data-owait> days</span></label>') +
+                '<div class="nlo-step-acts"><button type="button" class="nlk-btn is-icon is-sm is-ghost" data-oedit title="Edit">' + ic('pen') + '</button><button type="button" class="nlk-btn is-icon is-sm is-ghost" data-oprev title="Preview"' + (x.missing ? ' disabled' : '') + '>' + ic('eye') + '</button><button type="button" class="nlk-btn is-icon is-sm is-ghost" data-otest title="Send a test"' + (x.missing ? ' disabled' : '') + '>' + ic('send') + '</button>' +
+                '<button type="button" class="nlk-switch' + (x.active ? ' is-on' : '') + '" data-oon title="' + (x.active ? 'On' : 'Off: skipped') + '"></button><button type="button" class="nlk-btn is-icon is-sm is-ghost" data-odel title="Take it out">' + ic('trash') + '</button></div></div>';
+        }).join('');
+        return '<section class="nlf-card"><div class="nlf-card-head"><div><b>The emails</b><small>Everyone gets these in this order. Each wait counts from the email before. Tap an email to open it in the full editor' + (st.length > 1 ? '; drag ' + ic('grip', 'nlfb-inline-ic') + ' to change the order' : '') + '.</small></div>' +
+            '<div class="nlf-steps-acts">' + (st.length < 3 ? '<button type="button" class="nlk-btn is-sm" data-otpl>' + ic('plus') + '<span>Add the starter emails</span></button>' : '') + '<button type="button" class="nlk-btn is-sm is-gold" data-onew>' + ic('pen') + '<span>Write a new one</span></button></div></div>' +
+            (st.length ? '<div class="nlo-steps" data-osteps>' + rows + '</div>' : '<div class="nlk-empty"><b>No emails yet</b>Add the three starter emails (Taglish, ready to change) or write your own.<br><button type="button" class="nlk-btn is-gold" data-otpl>' + ic('plus') + '<span>Add the starter emails</span></button></div>') + '</section>';
+    }
+
+    function onbPeopleHtml() {
+        const d = O.data, c = d.counts, P = O.people;
+        const opts = [['', 'Everyone (' + nf(d.people) + ')']].concat(Object.keys(c).map((k) => [k, ({ waiting: 'Not started', active: 'Getting the emails', done: 'Got every email', joined: 'Joined the newsletter', replied: 'Replied', unsubscribed: 'Unsubscribed', bounced: 'Bounced', complained: 'Marked as spam', stopped: 'Stopped', skipped: 'Skipped' })[k] + ' (' + nf(c[k]) + ')']));
+        return '<section class="nlf-card"><div class="nlf-card-head"><div><b>The people</b><small>Everyone imported, where they stand, and why some were skipped</small></div>' +
+            '<div class="nlf-steps-acts"><label class="nlk-search">' + ic('search') + '<input type="search" placeholder="Find a person, farm or place" data-opq value="' + h(P.q) + '"></label>' +
+            '<select class="nlk-in nlo-sel" data-ops>' + opts.map((o) => '<option value="' + o[0] + '"' + (P.status === o[0] ? ' selected' : '') + '>' + h(o[1]) + '</option>').join('') + '</select></div></div>' +
+            '<div class="nlo-tools"><button type="button" class="nlk-btn is-sm" data-oimport>' + ic('upload') + '<span>Import people</span></button><button type="button" class="nlk-btn is-sm" data-oreplied>' + ic('reply') + '<span>Who replied</span></button>' +
+            ((c.waiting || c.skipped) ? '<button type="button" class="nlk-btn is-sm is-ghost is-danger" data-oremove>' + ic('trash') + '<span>Take out the ones not started</span></button>' : '') + '</div>' +
+            '<div data-opeople><div class="nlk-skel"></div></div></section>';
+    }
+
+    function onbSideHtml() {
+        const d = O.data, p = d.provider;
+        const EV = { opened: 'opened', clicked: 'clicked a link', unsubscribed: 'unsubscribed', bounced: 'bounced', complained: 'marked it as spam' };
+        const recent = d.recent.length ? d.recent.map((x) => {
+            const bad = x.status === 'failed' || x.event === 'bounced' || x.event === 'complained' || x.event === 'unsubscribed';
+            const what = x.status === 'failed' ? 'was not sent' + (x.error ? ': ' + x.error : '') : x.status === 'sending' ? 'is being sent' : (x.event ? EV[x.event] : 'got it');
+            return '<div class="nlf-ev ' + (bad ? 'is-fail' : x.event === 'clicked' ? 'is-click' : x.event === 'opened' ? 'is-open' : 'is-sent') + '"><span class="nlf-ev-ic">' + ic(bad ? 'close' : x.event === 'clicked' ? 'link' : x.event === 'opened' ? 'eye' : 'send') + '</span><span class="nlf-ev-w"><b>' + h(x.email) + '</b> ' + h(what) + ' <em>' + h(x.subject || '') + '</em></span><small>' + h(ago(x.at)) + '</small></div>';
+        }).join('') : '<div class="nlk-empty"><b>Nothing sent yet</b>Each email shows here as it goes.</div>';
+        return '<aside class="nlf-side">' +
+            '<section class="nlf-card"><div class="nlf-card-head"><div><b>Just sent</b><small>The last twelve, newest first</small></div></div><div class="nlf-feed">' + recent + '</div></section>' +
+            '<section class="nlf-card"><div class="nlf-card-head"><div><b>How it sends</b><small>Separate from the daily newsletter</small></div></div><div class="nlo-how">' +
+            '<div><span>From</span><b>' + (p.from ? h(p.from) : '<em class="nlk-bad">Not set yet (Settings)</em>') + '</b></div>' +
+            '<div><span>Replies go to</span><b>' + (p.replyTo ? h(p.replyTo) : '–') + '</b></div>' +
+            '<div><span>Mail service</span><b>' + h(p.name) + (p.ready ? '' : ' <em class="nlk-bad">(no key on the server)</em>') + '</b></div>' +
+            '<div><span>The clock</span><b>' + (d.tickAlive ? 'Running, every ten minutes' : '<em class="nlk-bad">Not seen in the last 25 minutes</em>') + '</b></div>' +
+            '<small>One email per person, each with its own unsubscribe link, the unsubscribe headers Gmail and Yahoo ask for, a plain text copy, and your postal address. The newsletter\'s Acumbamail lists are not used, so their good name is not at risk.</small></div></section>' +
+            '</aside>';
+    }
+
+    function paintOnboard(animate) {
+        const box = $('[data-onboard]');
+        if (!box || !O.data) return;
+        box.innerHTML = onbHeroHtml() + onbAlertsHtml() +
+            '<div class="nlf-kpis nlo-kpis" data-okpis>' + onbKpisHtml(animate) + '</div>' +
+            '<div class="nlf-row nlo-row">' + onbPaceHtml() + onbSafetyHtml() + '</div>' +
+            onbStepsHtml() +
+            '<div class="nlf-row nlf-row-wide">' + onbPeopleHtml() + onbSideHtml() + '</div>';
+        if (animate) countUp($('[data-okpis]', box));
+        wireOnboard(box);
+        loadOnbPeople();
+    }
+
+    function wireOnboard(box) {
+        const on = (sel, ev, fn) => $$(sel, box).forEach((b) => b.addEventListener(ev, fn));
+        on('[data-opower]', 'click', (e) => onbPower(e.currentTarget));
+        on('[data-oset]', 'click', openOnbSettings);
+        on('[data-oimport]', 'click', openOnbImport);
+        on('[data-oreplied]', 'click', openOnbReplied);
+        on('[data-orun]', 'click', (e) => busy(e.currentTarget, async () => { const r = await call('onboard/run', { body: {} }); toast(r.message); onbFresh(r); }));
+        on('[data-otpl]', 'click', (e) => busy(e.currentTarget, async () => { const r = await call('onboard/templates', { body: {} }); toast(r.message); onbFresh(r); }));
+        on('[data-onew]', 'click', (e) => busy(e.currentTarget, async () => {
+            const r = await call('onboard/step', { body: { waitDays: 3 } });
+            onbFresh(r);
+            openBuilder(r.data.emailId, null, { onSaved: () => loadOnboard(true) });
+        }));
+        on('[data-oremove]', 'click', async (e) => {
+            const n = (O.data.counts.waiting || 0) + (O.data.counts.skipped || 0);
+            if (!(await confirmBox('Take out the ones not started?', 'The ' + n + ' people who have had no email yet (not started or skipped) leave the list, to undo an import. Nobody who got an email is touched.', 'Take them out', true))) return;
+            busy(e.currentTarget, async () => { const r = await call('onboard/remove', { body: { which: 'both' } }); toast(r.message); onbFresh(r); });
+        });
+
+        // The emails: order, waits, switches, edit, preview, test, take out.
+        const saveSteps = (rows) => call('onboard/steps', { body: { steps: rows } }).then((r) => { toast(r.message); onbFresh(r); }).catch((err) => { toast(err.message, true); loadOnboard(true); });
+        const order = () => $$('[data-sid]', box).map((row) => ({ id: +row.dataset.sid }));
+        $$('[data-sid]', box).forEach((row) => {
+            const st = O.data.steps.find((x) => x.id === +row.dataset.sid);
+            if (!st) return;
+            $$('[data-oedit]', row).forEach((b) => b.addEventListener('click', () => {
+                if (st.missing) { toast('This email was deleted. Take it out of the list and add another.', true); return; }
+                openBuilder(st.emailId, null, { onSaved: () => loadOnboard(true) });
+            }));
+            $('[data-oprev]', row).addEventListener('click', (e) => busy(e.currentTarget, async () => { const r = await call('onboard/preview', { body: { emailId: st.emailId } }); previewSheet(st.title, r.data.html); }));
+            $('[data-otest]', row).addEventListener('click', async () => {
+                const to = await askText('Send a test', 'Send it to', (S.boot && S.boot.settings.testTo) || C.userEmail || '', 'you@example.com');
+                if (!to) return;
+                try { const r = await call('onboard/test', { body: { emailId: st.emailId, to } }); toast(r.message); } catch (err) { toast(err.message, true); }
+            });
+            const wait = $('[data-owait]', row);
+            if (wait) wait.addEventListener('change', () => {
+                const v = Math.max(1, Math.min(60, parseInt(wait.value, 10) || 1));
+                wait.value = v;
+                saveSteps(order().map((x) => (x.id === st.id ? Object.assign(x, { waitDays: v }) : x)));
+            });
+            $('[data-oon]', row).addEventListener('click', () => saveSteps(order().map((x) => (x.id === st.id ? Object.assign(x, { active: !st.active }) : x))));
+            $('[data-odel]', row).addEventListener('click', async (e) => {
+                if (!(await confirmBox('Take this email out?', '"' + st.title + '" leaves the list. People who already got it keep it in their inbox; the others will not get it.', 'Take it out', true))) return;
+                busy(e.currentTarget, async () => { const r = await call('onboard/step/' + st.id + '/delete', { body: {} }); toast(r.message); onbFresh(r); });
+            });
+            const pill = $('[data-ospam]', row);
+            if (pill && pill.tagName === 'BUTTON') pill.addEventListener('click', () => busy(pill, async () => { const r = await call('spamcheck', { body: { id: st.emailId } }); spamSheet(r.data.report, st.title); if (!st.spam) loadOnboard(true); }));
+        });
+        const list = $('[data-osteps]', box);
+        if (list && O.data.steps.length > 1) {
+            loadSortable().then((Sortable) => {
+                if (!list.isConnected) return;
+                Sortable.create(list, { handle: '.nlfb-grip', animation: 160, ghostClass: 'nlk-ghost', onEnd: (ev) => { if (ev.oldIndex !== ev.newIndex) saveSteps(order()); } });
+            }).catch(() => { /* no dragging without the helper */ });
+        }
+
+        const q = $('[data-opq]', box);
+        q.addEventListener('input', debounce(() => { O.people.q = q.value.trim(); O.people.page = 1; loadOnbPeople(); }, 300));
+        $('[data-ops]', box).addEventListener('change', (e) => { O.people.status = e.target.value; O.people.page = 1; loadOnbPeople(); });
+    }
+
+    async function loadOnbPeople() {
+        const box = $('[data-opeople]');
+        if (!box) return;
+        const P = O.people;
+        try {
+            const r = await call('onboard/people?q=' + encodeURIComponent(P.q) + '&status=' + encodeURIComponent(P.status) + '&page=' + P.page);
+            const d = r.data;
+            if (!d.rows.length) {
+                box.innerHTML = '<div class="nlk-empty"><b>Nobody here' + (P.q || P.status ? ' with that' : ' yet') + '</b>' + (P.q || P.status ? 'Clear the search or the filter.' : 'Import the old list: paste it or pick a CSV file.') + (P.q || P.status ? '' : '<br><button type="button" class="nlk-btn is-gold" data-oimp2>' + ic('upload') + '<span>Import people</span></button>') + '</div>';
+                const b = $('[data-oimp2]', box);
+                if (b) b.addEventListener('click', openOnbImport);
+                return;
+            }
+            box.innerHTML = '<div class="nlo-table"><div class="nlo-tr nlo-th"><span>Person</span><span>Farm</span><span>Emails</span><span>Status</span><span></span></div>' +
+                d.rows.map((x) => {
+                    const farm = [x.farm, x.crop, x.location].filter(Boolean);
+                    const next = x.status === 'active' && x.nextAt ? 'next ' + until(x.nextAt) : x.lastSentAt ? 'last ' + ago(x.lastSentAt) : '';
+                    const did = [x.openedAt ? 'opened' : '', x.clickedAt ? 'clicked' : ''].filter(Boolean).join(', ');
+                    const why = x.reason || x.checkNote;
+                    return '<div class="nlo-tr" data-pid="' + x.id + '"><span class="nlf-who"><i class="nlf-av">' + h(initials(x.name || x.email)) + '</i><span><b>' + h(x.name || x.email) + '</b><small>' + h(x.email) + '</small></span></span>' +
+                        '<span><b>' + h(farm[0] || '–') + '</b><small>' + h(farm.slice(1).join(' · ')) + '</small></span>' +
+                        '<span><b>' + nf(x.sent) + (did ? ' · ' + h(did) : '') + '</b><small>' + h(next) + '</small></span>' +
+                        '<span><span class="nlf-st ' + (O_TONE[x.status] || '') + '">' + h(x.statusWords) + '</span>' + (why ? '<small title="' + h(why) + '">' + h(why) + '</small>' : '') + '</span>' +
+                        '<span class="nlo-acts">' + (O_OPEN.includes(x.status) ? '<button type="button" class="nlk-btn is-sm is-ghost" data-prep title="They wrote back: no more emails from here">' + ic('reply') + '<span>Replied</span></button><button type="button" class="nlk-btn is-sm is-ghost" data-pstop title="No more emails for this person">' + ic('stop') + '<span>Stop</span></button>' : '') + '</span></div>';
+                }).join('') + '</div>' +
+                (d.pages > 1 ? '<div class="nlf-pager"><button type="button" class="nlk-btn is-sm" data-pp' + (d.page <= 1 ? ' disabled' : '') + '>Back</button><small>Page ' + d.page + ' of ' + d.pages + ' · ' + nf(d.total) + ' people</small><button type="button" class="nlk-btn is-sm" data-pn' + (d.page >= d.pages ? ' disabled' : '') + '>Next</button></div>' : '<small class="nlf-muted">' + nf(d.total) + (d.total === 1 ? ' person' : ' people') + '</small>');
+            $$('[data-pid]', box).forEach((row) => {
+                const id = +row.dataset.pid, x = d.rows.find((y) => y.id === id);
+                const rep = $('[data-prep]', row), stop = $('[data-pstop]', row);
+                if (rep) rep.addEventListener('click', (e) => busy(e.currentTarget, async () => { const r = await call('onboard/person/' + id + '/replied', { body: {} }); toast(r.message); onbFresh(r); }));
+                if (stop) stop.addEventListener('click', async (e) => {
+                    if (!(await confirmBox('Stop the emails for ' + (x.name || x.email) + '?', 'They get nothing more from this list. They stay on it, marked Stopped.', 'Stop', true))) return;
+                    busy(e.currentTarget, async () => { const r = await call('onboard/person/' + id + '/stop', { body: {} }); toast(r.message); onbFresh(r); });
+                });
+            });
+            const pp = $('[data-pp]', box), pn = $('[data-pn]', box);
+            if (pp) pp.addEventListener('click', () => { O.people.page--; loadOnbPeople(); });
+            if (pn) pn.addEventListener('click', () => { O.people.page++; loadOnbPeople(); });
+        } catch (e) { box.innerHTML = '<div class="nlk-errline">' + h(e.message) + '</div>'; }
+    }
+
+    async function onbPower(btn) {
+        const d = O.data, s = d.settings;
+        if (d.state !== 'on') {
+            if (d.problems.length) { toast('Not yet: ' + d.problems[0], true); return; }
+            if (!(await confirmBox('Start sending to the old list?', 'The first emails go from ' + (s.fromEmail || 'the sender') + ', ' + s.startPerDay + ' on the first sending day, spread from ' + hoursWords(s) + '. A few more go each day after. It pauses by itself if too many bounce, unsubscribe or mark it as spam.', 'Start'))) return;
+            await busy(btn, async () => { const r = await call('onboard/start', { body: {} }); toast(r.message); onbFresh(r); });
+        } else {
+            if (!(await confirmBox('Pause the sending?', 'Nobody gets an email while it is paused. Everyone keeps their place and goes on when you start it again.', 'Pause', true))) return;
+            await busy(btn, async () => { const r = await call('onboard/pause', { body: {} }); toast(r.message); onbFresh(r); });
+        }
+    }
+
+    /** The settings: who it is from, the pace, the limits, the footer. */
+    function openOnbSettings() {
+        const d = O.data, st = clone(d.settings);
+        const num = (k, label, min, max, step, unit) => '<label class="nlk-field"><span>' + h(label) + '</span><span class="nlo-num"><input type="number" class="nlk-in" data-n="' + k + '" min="' + min + '" max="' + max + '" step="' + (step || 1) + '" value="' + h(st[k]) + '"><em>' + h(unit || '') + '</em></span></label>';
+        const L = sheet('Old list settings',
+            '<div class="nlk-box"><h4>Who it is from</h4><div class="nlk-row2"><label class="nlk-field"><span>Name</span><input class="nlk-in" data-s="fromName" value="' + h(st.fromName) + '" maxlength="80"></label>' +
+            '<label class="nlk-field"><span>Email</span><input type="email" class="nlk-in" data-s="fromEmail" value="' + h(st.fromEmail) + '" placeholder="hello@mail.anee.io"></label></div>' +
+            '<label class="nlk-field"><span>Replies go to <em>(empty: the email above)</em></span><input type="email" class="nlk-in" data-s="replyTo" value="' + h(st.replyTo) + '" placeholder="A mailbox you read"></label>' +
+            '<small>Use an address on a domain set up in Resend (anee.io\'s mail service), best its own, like hello@mail.anee.io, so a bad day here does not touch the newsletter. Not a Gmail or Yahoo address: those are refused.</small></div>' +
+            '<div class="nlk-box"><h4>The pace</h4><div class="nlo-grid3">' + num('startPerDay', 'First day', 1, 500, 1, 'emails') + num('growPct', 'More each sending day', 0, 100, 1, '%') + num('dailyCap', 'Never more than', 1, 2000, 1, 'a day') + '</div>' +
+            '<small class="nlo-preview" data-ramp></small>' +
+            '<div class="nlk-row2"><label class="nlk-field"><span>From (Philippine time)</span><input type="time" class="nlk-in" data-s="hoursFrom" value="' + h(st.hoursFrom) + '"></label><label class="nlk-field"><span>Until</span><input type="time" class="nlk-in" data-s="hoursTo" value="' + h(st.hoursTo) + '"></label></div>' +
+            '<div class="nlk-line"><div class="nlk-grow"><b>Weekdays only</b><br><small>Monday to Friday, when people read work mail</small></div><button type="button" class="nlk-switch' + (st.weekdaysOnly ? ' is-on' : '') + '" data-sw="weekdaysOnly"></button></div>' +
+            '<small>New addresses are trusted slowly. Start with 10 to 20 a day and grow 10 to 20% a day. Each email goes at a random minute inside these hours, one at a time.</small></div>' +
+            '<div class="nlk-box"><h4>The safety limits</h4><div class="nlo-grid3">' + num('bounceMax', 'Bounced', 0.5, 20, 0.1, '%') + num('complaintMax', 'Marked as spam', 0.01, 5, 0.01, '%') + num('unsubMax', 'Unsubscribed', 0.5, 50, 0.5, '%') + '</div>' +
+            '<small>Out of the emails sent. Past one of these it pauses by itself and says why. Gmail and Yahoo start sending mail to spam when spam marks pass 0.3%, so keep that one low.</small></div>' +
+            '<div class="nlk-box"><h4>Check addresses first</h4>' + (d.verifyAvailable
+                ? '<div class="nlk-line"><div class="nlk-grow"><b>Check each address before its first email</b><br><small>With the email checker anee.io already uses. It costs a check per person, and an old list has many dead boxes, so it is worth it.</small></div><button type="button" class="nlk-switch' + (st.verify ? ' is-on' : '') + '" data-sw="verify"></button></div>'
+                : '<small>The email checker is not set up on anee.io, so each address is checked only for spelling, role boxes (info@, admin@), throwaway domains, and whether its domain takes mail.</small>') + '</div>' +
+            '<div class="nlk-box"><h4>The footer</h4>' +
+            '<label class="nlk-field"><span>Why they got it</span><textarea class="nlk-in" rows="3" data-s="footer" maxlength="400">' + h(st.footer) + '</textarea></label>' +
+            '<label class="nlk-field"><span>Postal address <em>(the law asks for it)</em></span><textarea class="nlk-in" rows="2" data-s="address" maxlength="300" placeholder="Street or P.O. box, town, province, Philippines">' + h(st.address) + '</textarea></label>' +
+            '<label class="nlk-field"><span>The line about joining <em>(above the footer)</em></span><textarea class="nlk-in" rows="3" data-s="consent" maxlength="400">' + h(st.consent) + '</textarea></label>' +
+            '<small>Every email also gets an Unsubscribe link and a link to see it on the web. Say it the way you would to a farmer who forgot they signed up.</small></div>',
+            '<button type="button" class="nlk-btn" data-x2>Close</button><button type="button" class="nlk-btn is-gold" data-save>Save settings</button>');
+        $('[data-x2]', L).addEventListener('click', () => L._close());
+        $$('[data-sw]', L).forEach((b) => b.addEventListener('click', () => { const on = !b.classList.contains('is-on'); b.classList.toggle('is-on', on); st[b.dataset.sw] = on; }));
+        const ramp = () => {
+            const a = Math.max(1, parseInt($('[data-n="startPerDay"]', L).value, 10) || 1), g = Math.max(0, parseInt($('[data-n="growPct"]', L).value, 10) || 0) / 100, cap = Math.max(1, parseInt($('[data-n="dailyCap"]', L).value, 10) || 1);
+            const q = (day) => Math.max(1, Math.min(cap, Math.round(a * Math.pow(1 + g, day - 1))));
+            let top = 0;
+            for (let i = 1; i <= 400; i++) { if (q(i) >= cap) { top = i; break; } }
+            $('[data-ramp]', L).textContent = 'Day 1: ' + q(1) + ', day 2: ' + q(2) + ', day 3: ' + q(3) + ', day 5: ' + q(5) + ', day 10: ' + q(10) + '. ' + (top ? 'Reaches ' + cap + ' a day on sending day ' + top + '.' : 'Stays under ' + cap + ' a day.');
+        };
+        $$('[data-n]', L).forEach((i) => i.addEventListener('input', ramp));
+        ramp();
+        const save = () => busy($('[data-save]', L), async () => {
+            const out = {};
+            $$('[data-s]', L).forEach((i) => { out[i.dataset.s] = i.value.trim(); });
+            $$('[data-n]', L).forEach((i) => { out[i.dataset.n] = parseFloat(i.value); });
+            out.weekdaysOnly = !!st.weekdaysOnly;
+            if (d.verifyAvailable) out.verify = !!st.verify;
+            const r = await call('onboard/settings', { body: { settings: out } });
+            toast(r.message);
+            L._close();
+            onbFresh(r);
+        });
+        L._save = save;
+        $('[data-save]', L).addEventListener('click', save);
+    }
+
+    /** Bring the old list in: pasted, or a CSV / text file read here and sent as text. */
+    function openOnbImport() {
+        let fileText = '', fileName = '';
+        const L = sheet('Import people',
+            '<div class="nlk-box"><h4>Paste the list, or pick a file</h4>' +
+            '<textarea class="nlk-in nlo-paste" rows="9" data-itext placeholder="Name, Email, Farm, Crop, Location&#10;Juan Dela Cruz, juan@gmail.com, Bukid ni Juan, palay, Nueva Ecija&#10;maria.santos@yahoo.com"></textarea>' +
+            '<div class="nlk-line" style="flex-wrap:wrap;gap:8px"><label class="nlk-btn is-sm" style="cursor:pointer">' + ic('upload') + '<span>Pick a CSV or text file</span><input type="file" accept=".csv,.txt,.tsv,text/csv,text/plain" data-ifile hidden></label><small data-iname></small></div>' +
+            '<small>One person a line. A spreadsheet saved as CSV works best, with a top row naming the columns: Name, Email, and if you have them Farm, Crop and Location (Pangalan, Tanim and Probinsya work too). Up to 20,000 people at a time.</small></div>' +
+            '<div class="nlk-box"><h4>What is checked</h4><small>Each address is checked before it is added: written right, a person\'s own box (not info@ or noreply@), not a throwaway or misspelled domain, a domain that takes mail, and not already a member, a subscriber, or someone who unsubscribed. Repeats are added once. Nobody gets an email until you start the sending.</small></div>' +
+            '<div data-ires></div>',
+            '<button type="button" class="nlk-btn" data-x2>Close</button><button type="button" class="nlk-btn is-gold" data-igo>' + ic('upload') + '<span>Check and add</span></button>');
+        $('[data-x2]', L).addEventListener('click', () => L._close());
+        $('[data-ifile]', L).addEventListener('change', (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            if (f.size > 3 * 1024 * 1024) { toast('That file is over 3 MB. Split it into smaller files, or keep only the name and email columns.', true); e.target.value = ''; return; }
+            const rd = new FileReader();
+            rd.onload = () => { fileText = String(rd.result || ''); fileName = f.name; $('[data-iname]', L).textContent = f.name + ' · ' + nf(fileText.split(/\r?\n/).filter((x) => x.trim()).length) + ' lines'; $('[data-itext]', L).value = ''; $('[data-itext]', L).placeholder = 'Using ' + f.name + '. Paste here instead to use pasted text.'; };
+            rd.onerror = () => toast('That file could not be read.', true);
+            rd.readAsText(f);
+        });
+        $('[data-itext]', L).addEventListener('input', () => { if ($('[data-itext]', L).value.trim() && fileText) { fileText = ''; fileName = ''; $('[data-iname]', L).textContent = ''; } });
+        $('[data-igo]', L).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+            const text = $('[data-itext]', L).value.trim() || fileText;
+            if (!text.trim()) { toast('Paste the list or pick a file first.', true); return; }
+            $('[data-ires]', L).innerHTML = '<div class="nlk-skel"></div><small class="nlk-hint">Checking each address' + (fileName ? ' in ' + h(fileName) : '') + '. A big list takes up to a minute.</small>';
+            let r;
+            try { r = await call('onboard/import', { body: { text } }); } catch (err) { $('[data-ires]', L).innerHTML = '<div class="nlk-errline">' + h(err.message) + '</div>'; return; }
+            toast(r.message);
+            onbFresh(r);
+            const x = r.data.import, words = x.reasonWords || {};
+            const reasons = Object.keys(x.reasons || {}).filter((k) => x.reasons[k]).map((k) => '<div class="nlo-reason"><b>' + nf(x.reasons[k]) + '</b><div><span>' + h(words[k] || k) + '</span>' + ((x.examples || {})[k] || []).map((m) => '<small>' + h(m) + '</small>').join('') + '</div></div>').join('');
+            $('[data-ires]', L).innerHTML = '<div class="nlk-box nlo-result"><h4>Done</h4><div class="nlo-res">' +
+                '<div class="is-ok"><b>' + nf(x.added) + '</b><small>ready for the emails</small></div><div><b>' + nf(x.skipped) + '</b><small>skipped</small></div><div><b>' + nf(x.duplicates) + '</b><small>repeated in the list</small></div><div><b>' + nf(x.already) + '</b><small>imported before</small></div></div>' +
+                (reasons ? '<div class="nlo-reasons">' + reasons + '</div>' : '') +
+                (x.unchecked ? '<small>' + nf(x.unchecked) + ' domains could not be checked in time; their people were added and a bounce will tell.</small>' : '') +
+                '<small>Skipped people stay on the list (filter: Skipped) with the reason, and never get an email.</small></div>';
+            $('[data-itext]', L).value = '';
+            fileText = '';
+        }));
+    }
+
+    /** Replies land in the sender's inbox, not here: paste who wrote back and they get nothing more. */
+    function openOnbReplied() {
+        const L = sheet('Who replied',
+            '<div class="nlk-box"><h4>Paste their addresses</h4><textarea class="nlk-in" rows="8" data-rtext placeholder="juan@gmail.com&#10;maria.santos@yahoo.com"></textarea>' +
+            '<small>Replies go to ' + h(O.data.provider.replyTo || 'the sender\'s inbox') + '. Copy the addresses of the people who wrote back (or whole emails: the addresses are picked out) and they get no more emails from this list. Answer them yourself; a reply is the best sign there is.</small></div>',
+            '<button type="button" class="nlk-btn" data-x2>Close</button><button type="button" class="nlk-btn is-gold" data-rgo>' + ic('reply') + '<span>Mark as replied</span></button>');
+        $('[data-x2]', L).addEventListener('click', () => L._close());
+        $('[data-rgo]', L).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+            const text = $('[data-rtext]', L).value.trim();
+            if (!text) { toast('Paste at least one address.', true); return; }
+            const r = await call('onboard/replied', { body: { text } });
+            toast(r.message);
+            L._close();
+            onbFresh(r);
+        }));
     }
 
     /* ============================================================== sheets */

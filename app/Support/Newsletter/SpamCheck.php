@@ -111,14 +111,17 @@ class SpamCheck
      * The check of one email as it would be sent.
      *
      * @param  array{subject?:string, preheader?:string, content?:mixed, kind?:string}  $email
+     * @param  array|null  $ctx  another way out than the newsletter's (Onboard::spamContext, 2026-12-14): its own
+     *         sender through Resend, its own footer and consent line, anee.io's own unsubscribe link
      */
-    public static function check(array $email): array
+    public static function check(array $email, ?array $ctx = null): array
     {
         $subject = trim((string) ($email['subject'] ?? ''));
         $preheader = trim((string) ($email['preheader'] ?? ''));
-        $acumba = ($email['kind'] ?? '') === 'acumba';
-        $fromName = NlSettings::fromName();
-        $fromEmail = NlSettings::fromEmail();
+        $acumba = ($email['kind'] ?? '') === 'acumba' && ! $ctx;
+        $fromName = $ctx['fromName'] ?? NlSettings::fromName();
+        $fromEmail = $ctx['fromEmail'] ?? NlSettings::fromEmail();
+        $theme = $ctx['theme'] ?? Theme::get();
         $sample = ['NAME' => 'Juan', 'GREET' => 'Juan', 'EMAIL' => 'juan@example.com'];
 
         $content = [];
@@ -129,11 +132,15 @@ class SpamCheck
                 $subject !== '' ? 'Present.' : 'There is no subject line.', 'Gmail and Yahoo bulk sender guidelines');
         } else {
             $parts = ['subject' => $subject, 'preheader' => $preheader, 'content' => $email['content'] ?? []];
-            $live = Renderer::html($parts, Theme::get(), 'live', '', 'auto');
-            $read = Renderer::html($parts, Theme::get(), 'test', '', 'auto', $sample);
+            if ($ctx) {
+                // Sent one by one: its own unsubscribe and web links in the footer, the consent line above it.
+                $parts += ['after' => (string) ($ctx['after'] ?? ''), 'footLinks' => ['unsub' => Tracker::unsubUrl(str_repeat('x', 32)), 'web' => Tracker::webUrl(str_repeat('x', 32))]];
+            }
+            $live = Renderer::html($parts, $theme, $ctx ? 'personal' : 'live', '', 'auto', $ctx ? $sample : []);
+            $read = Renderer::html($parts, $theme, 'test', '', 'auto', $sample);
             $text = Renderer::text($read);
             $assassin = self::assassin(self::message($fromName, $fromEmail, MergeTags::fillText($subject, $sample), $read, $text));
-            $content = self::contentChecks($subject, $live, $read);
+            $content = self::contentChecks($subject, $live, $read, (bool) $ctx);
         }
 
         $score = $assassin['available'] ? (float) $assassin['score'] : null;
@@ -152,7 +159,7 @@ class SpamCheck
             'spamAt' => self::SPAM_AT,
             'assassin' => $assassin,
             'content' => $content,
-            'sender' => [...self::senderChecks($fromEmail), self::addressCheck()],
+            'sender' => [...self::senderChecks($fromEmail, $ctx['provider'] ?? 'acumbamail'), self::addressCheck($ctx['footer'] ?? null)],
             'from' => $fromName . ' <' . $fromEmail . '>',
             'checkedAt' => now()->format('Y-m-d H:i'),
         ];
@@ -161,7 +168,8 @@ class SpamCheck
     /** The check of a saved email, kept on it (meta.spam) for the list's badge. */
     public static function forSaved(AsNlEmail $e): array
     {
-        $report = self::check(['subject' => $e->subject, 'preheader' => $e->preheader, 'content' => $e->blocks ?? [], 'kind' => $e->kind]);
+        $report = self::check(['subject' => $e->subject, 'preheader' => $e->preheader, 'content' => $e->blocks ?? [], 'kind' => $e->kind],
+            $e->priority === Onboard::PRIORITY ? Onboard::spamContext() : null);
         $meta = (array) ($e->meta ?? []);
         $meta['spam'] = ['score' => $report['score'], 'level' => $report['level'], 'at' => $report['checkedAt'], 'sig' => self::sig($e)];
         // Not a change of the email itself: its "last changed" stays as it was.
@@ -211,7 +219,19 @@ class SpamCheck
 
     private static function sig(AsNlEmail $e): string
     {
+        if ($e->priority === Onboard::PRIORITY) {
+            $c = Onboard::spamContext();
+
+            return md5(json_encode([$e->kind, $e->subject, $e->preheader, $e->blocks, $c['fromEmail'], $c['fromName'], $c['footer'], $c['after']]));
+        }
+
         return md5(json_encode([$e->kind, $e->subject, $e->preheader, $e->blocks, $e->acumbaTemplateId, NlSettings::fromEmail(), NlSettings::fromName()]));
+    }
+
+    /** The link shorteners an email's HTML uses (the old list's onboarding will not start with one). @return list<string> */
+    public static function shortenersIn(string $html): array
+    {
+        return self::links($html)[0];
     }
 
     /* ======================================================== SpamAssassin */
@@ -299,15 +319,16 @@ class SpamCheck
 
     /* ============================================================ content */
 
-    private static function contentChecks(string $subject, string $live, string $read): array
+    private static function contentChecks(string $subject, string $live, string $read, bool $own = false): array
     {
         $out = [];
         $out[] = self::row('subject', 'Subject line', $subject !== '' ? 'ok' : 'fail',
             $subject !== '' ? 'Present (' . mb_strlen($subject) . ' characters).' : 'There is no subject line.', 'Gmail and Yahoo bulk sender guidelines');
 
-        $hasUnsub = (bool) preg_match('/href="\*\|UNSUBSCRIBE_URL\|\*"/i', $live);
+        $hasUnsub = $own ? (bool) preg_match('~href="[^"]*/nl/u/~i', $live) : (bool) preg_match('/href="\*\|UNSUBSCRIBE_URL\|\*"/i', $live);
         $out[] = self::row('unsubscribe', 'Unsubscribe link', $hasUnsub ? 'ok' : 'fail',
-            $hasUnsub ? 'In the footer; Acumbamail fills it for each person.' : 'The email has no unsubscribe link.', 'Gmail and Yahoo bulk sender guidelines; CAN-SPAM Act');
+            $hasUnsub ? ($own ? 'In the footer, with the inbox\'s one-click unsubscribe header; anee.io keeps it for each person.' : 'In the footer; Acumbamail fills it for each person.')
+                : 'The email has no unsubscribe link.', 'Gmail and Yahoo bulk sender guidelines; CAN-SPAM Act');
 
         $size = strlen($live);
         $out[] = self::row('size', 'Size (Gmail clips over 102 KB)', $size > self::GMAIL_CLIP ? 'fail' : ($size > 90 * 1024 ? 'warn' : 'ok'),
@@ -378,33 +399,42 @@ class SpamCheck
 
     /* ============================================================= sender */
 
-    /** The From domain's published setup, checked once an hour. */
-    private static function senderChecks(string $fromEmail): array
+    /**
+     * The From domain's published setup, checked once an hour. The newsletter goes through Acumbamail; the old
+     * list's onboarding (Onboard) through Resend, which signs with resend._domainkey and bounces to send.<domain>.
+     */
+    private static function senderChecks(string $fromEmail, string $provider = 'acumbamail'): array
     {
         $domain = strtolower(Str::after($fromEmail, '@'));
+        $resend = $provider === 'resend';
 
-        return Cache::remember('nl:spam:dns:' . $domain, 3600, function () use ($domain) {
+        return Cache::remember('nl:spam:dns:' . ($resend ? 'resend:' : '') . $domain, 3600, function () use ($domain, $resend) {
             $out = [];
             $free = in_array($domain, self::FREEMAIL, true);
             $out[] = self::row('own_domain', 'Sent from your own domain', $free ? 'fail' : 'ok',
-                $free ? $domain . ' is a free mailbox: its DMARC rejects mail sent in its name through Acumbamail. Send from anee.io.' : 'From ' . $domain . '.',
+                $free ? $domain . ' is a free mailbox: its DMARC rejects mail sent in its name through ' . ($resend ? 'Resend' : 'Acumbamail') . '. Send from your own domain.' : 'From ' . $domain . '.',
                 'Gmail and Yahoo bulk sender guidelines');
             if ($free) {
                 return $out;
             }
 
             $txt = fn (string $host) => array_map(fn ($r) => (string) ($r['txt'] ?? implode('', (array) ($r['entries'] ?? []))), @dns_get_record($host, DNS_TXT) ?: []);
-            $spf = array_values(array_filter($txt($domain), fn ($t) => stripos($t, 'v=spf1') === 0));
-            $out[] = self::row('spf', 'SPF record', count($spf) === 1 ? 'ok' : 'fail',
-                count($spf) === 1 ? Str::limit($spf[0], 140) : (count($spf) ? 'There are ' . count($spf) . ' SPF records; a domain may have only one (RFC 7208).' : 'No SPF record on ' . $domain . '.'),
+            // Resend sends with a return path on send.<domain>: that is where its SPF lives.
+            $spfHost = $resend ? 'send.' . $domain : $domain;
+            $spf = array_values(array_filter($txt($spfHost), fn ($t) => stripos($t, 'v=spf1') === 0));
+            $out[] = self::row('spf', $resend ? 'SPF record for Resend (send.' . $domain . ')' : 'SPF record', count($spf) === 1 ? 'ok' : 'fail',
+                count($spf) === 1 ? Str::limit($spf[0], 140) : (count($spf) ? 'There are ' . count($spf) . ' SPF records; a domain may have only one (RFC 7208).'
+                    : 'No SPF record on ' . $spfHost . '.' . ($resend ? ' Add the records Resend shows for ' . $domain . ' under Domains.' : '')),
                 'Gmail and Yahoo bulk sender guidelines; RFC 7208');
 
-            $dkim = @dns_get_record('acumbamail._domainkey.' . $domain, DNS_CNAME) ?: [];
-            $dkimTxt = $txt('acumbamail._domainkey.' . $domain);
+            $selector = $resend ? 'resend' : 'acumbamail';
+            $dkim = @dns_get_record($selector . '._domainkey.' . $domain, DNS_CNAME) ?: [];
+            $dkimTxt = $txt($selector . '._domainkey.' . $domain);
             $hasDkim = $dkim || array_filter($dkimTxt, fn ($t) => stripos($t, 'p=') !== false);
-            $out[] = self::row('dkim', 'DKIM signing for Acumbamail', $hasDkim ? 'ok' : 'fail',
-                $hasDkim ? 'acumbamail._domainkey.' . $domain . ' is set' . ($dkim ? ' (points to ' . ($dkim[0]['target'] ?? 'Acumbamail') . ')' : '') . ', so Acumbamail signs as ' . $domain . '.'
-                    : 'acumbamail._domainkey.' . $domain . ' is not set, so mail is not signed as ' . $domain . '. Add the record Acumbamail gives under its sender domains.',
+            $service = $resend ? 'Resend' : 'Acumbamail';
+            $out[] = self::row('dkim', 'DKIM signing for ' . $service, $hasDkim ? 'ok' : 'fail',
+                $hasDkim ? $selector . '._domainkey.' . $domain . ' is set' . ($dkim ? ' (points to ' . ($dkim[0]['target'] ?? $service) . ')' : '') . ', so ' . $service . ' signs as ' . $domain . '.'
+                    : $selector . '._domainkey.' . $domain . ' is not set, so mail is not signed as ' . $domain . '. Add the record ' . $service . ' gives under its ' . ($resend ? 'Domains page.' : 'sender domains.'),
                 'Gmail and Yahoo bulk sender guidelines');
 
             $dmarc = array_values(array_filter($txt('_dmarc.' . $domain), fn ($t) => stripos(ltrim($t), 'v=DMARC1') === 0));
@@ -423,14 +453,15 @@ class SpamCheck
         });
     }
 
-    /** The footer every email wears (the theme's line): does it carry a postal address? */
-    private static function addressCheck(): array
+    /** The footer every email wears (the theme's line, or the old list's own): does it carry a postal address? */
+    private static function addressCheck(?string $footer = null): array
     {
-        $line = Str::lower((string) (Theme::get()['footer'] ?? ''));
-        $has = (bool) preg_match('/\b(street|st\.|avenue|ave\.|road|rd\.|barangay|brgy\.?|city|province|philippines|p\.?o\.? box)\b.{0,80}\b\d{4}\b|\b\d{4}\b.{0,40}\b(philippines|city)\b/u', $line);
+        $line = Str::lower((string) ($footer ?? (Theme::get()['footer'] ?? '')));
+        $has = (bool) preg_match('/\b(street|st\.|avenue|ave\.|road|rd\.|barangay|brgy\.?|city|province|philippines|p\.?o\.? box)\b.{0,80}\b\d{4}\b|\b\d{4}\b.{0,40}\b(philippines|city)\b/su', $line);
 
         return self::row('address', 'Postal address in the footer', $has ? 'ok' : 'warn',
-            $has ? 'The theme\'s footer line has one.' : 'The footer has no postal address. The US CAN-SPAM Act requires one in marketing email, and some filters look for it. Add it to the footer line in the theme.',
+            $has ? 'The footer has one.' : 'The footer has no postal address. The US CAN-SPAM Act requires one in marketing email, and some filters look for it. '
+                . ($footer !== null ? 'Add it in the old list\'s Settings (street, barangay or city, and the 4-digit ZIP code).' : 'Add it to the footer line in the theme.'),
             'CAN-SPAM Act');
     }
 

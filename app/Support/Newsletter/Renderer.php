@@ -359,7 +359,8 @@ HTML;
         return '<tr><td class="nl-foot" align="center" style="padding:20px 24px 0;font-family:' . $font . ';font-size:12px;line-height:1.75;color:' . $t['muted'] . ';">'
             . ($social ? implode(' &nbsp;&middot;&nbsp; ', $social) . '<br>' : '')
             . '<a href="' . $site . '" ' . $a . '>anee.io</a> &nbsp;&middot;&nbsp; Questions? <a href="mailto:support@anee.io" ' . $a . '>support@anee.io</a><br>'
-            . ($t['footer'] !== '' ? '<span style="display:inline-block;margin-top:6px;">' . e($t['footer']) . '</span><br>' : '')
+            // A line break in the footer is kept (the old list's footer puts the postal address on its own line).
+            . ($t['footer'] !== '' ? '<span style="display:inline-block;margin-top:6px;">' . nl2br(e($t['footer']), false) . '</span><br>' : '')
             . '<a href="' . $web . '" ' . $a . '>Buksan sa browser</a> &nbsp;&middot;&nbsp; <a href="' . $unsub . '" ' . $a . '>Unsubscribe</a>'
             . ' &nbsp;&middot;&nbsp; <a href="https://anee.io/legal/privacy" ' . $a . '>Privacy</a>'
             . '</td></tr>';
