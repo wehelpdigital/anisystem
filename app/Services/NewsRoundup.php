@@ -779,7 +779,7 @@ class NewsRoundup
             . PageWriter::seoRules('', '900 to 1500', $keywords)
             . "\n--- Links ---\nInternal links go only in the links list (url from these pages):\n" . PageWriter::urlMap() . "\n"
             . PageWriter::honestRules()
-            . "The cta: a title and a text of one sentence then two or three short benefit lines, each on its own line, on how anee.io helps a farmer act on news like this (the season calendar, Anee the smart farm technician, the weather per lot).\n"
+            . "The cta: a title and a text of one sentence then two or three short benefit lines, each on its own line, on how anee.io helps a farmer act on news like this (the season calendar, Anee the smart farm technician, the weather per lot). anee.io has no free plan, so never call it free and never name a plan.\n"
             . "\n--- Answer ---\nReturn ONLY this JSON object, no fences, no commentary. Use the story ids exactly as given:\n"
             . '{"title": "...", "slug": "words-of-the-keyphrase", "metaTitle": "...", "metaDescription": "...", "focusKeyword": "...", "mainKeywords": ["1 or 2"], "keywordsUsed": ["..."], '
             . '"excerpt": "...", "intro": "...", "themes": [{"heading": "...", "stories": [{"id": 0, "headline": "...", "summary": "...", "soWhat": "...", "soWhatTl": "..."}]}], '
@@ -970,7 +970,7 @@ class NewsRoundup
         $cta = (array) ($d['cta'] ?? []);
         $blocks[] = ['type' => 'cta', 'title' => $c($cta['title'] ?? 'Act on the news before it reaches your field'),
             'text' => $c($cta['text'] ?? "anee.io keeps your season, your weather and Anee in one place.\nEvery task dated from each lot's own day zero\nThe weather forecast for every lot\nAnee, the smart farm technician, in Tagalog or English"),
-            'label' => 'Try it for free', 'url' => '/signup'];
+            'label' => 'Start now', 'url' => '/signup'];
         $faq = array_values(array_filter((array) ($d['faq'] ?? []), fn ($f) => is_array($f) && trim((string) ($f['q'] ?? '')) !== '' && trim((string) ($f['a'] ?? '')) !== ''));
         if ($faq) {
             $blocks[] = ['type' => 'heading', 'level' => 2, 'text' => $c($d['faqHeading'] ?? 'Questions About This Week\'s Farm News')];

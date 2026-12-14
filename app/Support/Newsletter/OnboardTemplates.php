@@ -9,13 +9,14 @@ use Illuminate\Support\Facades\DB;
  * The old list's starter emails (2026-12-14): three short emails over about
  * ten days, in Anee's easy Taglish, for farmers who have not heard from us in
  * a long time. Each says who is writing and why they got it, shows one real
- * thing anee.io does for free, has one clear button, and an easy way out.
+ * thing anee.io does, has one clear button, and an easy way out.
  *
- * Only what anee.io really has (config/tiers.php, the public site's pages):
- * the Libre plan is free with no card; it keeps a season's activities and
- * notes, the weather for today and tomorrow, and the Benta o Bilad and Hatian
- * calculators; the crop, pest and disease guides and Ask Anee are on the
- * public site. No numbers, no prices, no promises. The owner edits every word
+ * Only what anee.io really has (config/tiers.php, the public site's pages).
+ * Since 2026-12-15 there is no free plan: four plans by the month, Binhi
+ * first. Binhi keeps a season's activities and notes, the weather now, and
+ * the guides and finders for pests, diseases and weeds; Benta o Bilad and
+ * Hatian come with Uhay. No numbers, no prices (the offer clock is per
+ * visitor, an email cannot know it), no promises. The owner edits every word
  * in the builder before anything goes.
  */
 final class OnboardTemplates
@@ -52,23 +53,23 @@ final class OnboardTemplates
             [
                 'wait' => 0,
                 'title' => 'Old list 1: Kumusta, at ano ang anee.io',
-                'subject' => 'Isang libreng farm app, para sa bukid mo',
+                'subject' => 'Isang farm app, para sa bukid mo',
                 'preheader' => 'Anee ito, mula sa anee.io. Maikli lang ito, promise.',
-                'note' => 'The first email to the old list: who is writing, why they got it, what anee.io is, one button to sign up free. Read it as a stranger would.',
+                'note' => 'The first email to the old list: who is writing, why they got it, what anee.io is, one button to choose a plan. Read it as a stranger would.',
                 'content' => [
                     'kicker' => '', 'headline' => '', 'face' => '', 'hero' => ['src' => '', 'alt' => '', 'link' => ''],
                     'blocks' => [
                         ['type' => 'text', 'html' => '<p>Kumusta, *|GREET|*?</p>'
                             . '<p>Anee ito, mula sa anee.io. Sinusulatan kita dahil nasa dati naming listahan ng mga magsasaka ang email mo. Matagal na tayong hindi nagkakausap, kaya diretsahan na ako.</p>'
-                            . '<p>Gumawa kami ng farm app para sa magsasakang Pilipino: ang <b>anee.io</b>. May <b>Libre</b> plan ito. Libre habang buhay, at walang credit card na kailangan.</p>'],
-                        ['type' => 'heading', 'text' => 'Ano ang magagawa mo sa Libre', 'size' => 'md'],
+                            . '<p>Gumawa kami ng farm app para sa magsasakang Pilipino: ang <b>anee.io</b>. Buwan buwan ang bayad, at ikaw ang pipili ng plan na bagay sa bukid mo.</p>'],
+                        ['type' => 'heading', 'text' => 'Ano ang kasama sa Binhi, ang unang plan', 'size' => 'md'],
                         ['type' => 'list', 'style' => 'check', 'items' => [
                             'Isang talaan ng season mo: mga gawain, notes at yugto ng tanim',
-                            'Ang lagay ng panahon ngayong araw at bukas',
-                            '<b>Benta o Bilad</b>: alin ang mas kikita, ibenta ang palay nang basa o patuyuin muna',
-                            '<b>Hatian</b>: ang hatian ng ani ng may-ari at ng katiwala, sa sako at sa kilo',
+                            'Ang lagay ng panahon ngayon sa bukid mo',
+                            'Mga gabay sa pagtatanim ng bawat pananim',
+                            'Panghanap ng peste, sakit at damo sa tanim mo',
                         ]],
-                        ['type' => 'button', 'label' => 'Gumawa ng libreng account', 'url' => 'https://anee.io/signup', 'align' => 'center', 'style' => 'solid'],
+                        ['type' => 'button', 'label' => 'Piliin ang plan mo', 'url' => 'https://anee.io/signup', 'align' => 'center', 'style' => 'solid'],
                         ['type' => 'text', 'html' => '<p>Kung ayaw mo nang makatanggap ng email mula sa amin, pindutin mo lang ang Unsubscribe sa pinakababa. Hindi ka na namin susulatan, walang tanong.</p>'],
                         $sign('isang season, isang talaan'),
                     ],
@@ -78,8 +79,8 @@ final class OnboardTemplates
                 'wait' => 4,
                 'title' => 'Old list 2: Basa o tuyo',
                 'subject' => 'Basa o tuyo: alin ang mas kikita?',
-                'preheader' => 'Isang libreng kwentahan para sa susunod mong ani.',
-                'note' => 'The second email, 4 days later: one real free tool (Benta o Bilad), one button.',
+                'preheader' => 'Isang kwentahan para sa susunod mong ani.',
+                'note' => 'The second email, 4 days later: one real tool (Benta o Bilad, on Uhay and Ani), one button.',
                 'content' => [
                     'kicker' => '', 'headline' => '', 'face' => '', 'hero' => ['src' => '', 'alt' => '', 'link' => ''],
                     'blocks' => [
@@ -87,7 +88,7 @@ final class OnboardTemplates
                             . '<p>Anee ulit. Noong isang araw, ipinakilala ko ang anee.io. Ngayon, isang bagay lang ang ipapakita ko.</p>'
                             . '<p>Tuwing anihan, may tanong na paulit-ulit: ibebenta ko na ba ang palay nang basa, diretso mula sa harvester? O patutuyuin ko muna?</p>'],
                         ['type' => 'callout', 'tone' => 'leaf', 'title' => 'Benta o Bilad', 'html' => '<p>Ilagay mo ang dami ng sako, ang hati ng harvester, ang gastos sa pagpapatuyo, at ang presyo ng basa at ng tuyo. Ipapakita nito kung alin ang mas malaki ang maiuuwi mo.</p>'],
-                        ['type' => 'text', 'html' => '<p>Kasama ito sa bawat plan, pati sa Libre.</p>'],
+                        ['type' => 'text', 'html' => '<p>Kasama ito sa Uhay at Ani plan.</p>'],
                         ['type' => 'button', 'label' => 'Subukan sa anee.io', 'url' => 'https://anee.io/signup', 'align' => 'center', 'style' => 'solid'],
                         ['type' => 'text', 'size' => 'sm', 'html' => '<p>Kung hindi ito para sa\'yo, ayos lang. Nasa ibaba ang Unsubscribe.</p>'],
                         $sign('kwenta muna bago benta'),
@@ -105,7 +106,7 @@ final class OnboardTemplates
                     'blocks' => [
                         ['type' => 'text', 'html' => '<p>*|GREET|*, huling sulat ko na ito.</p>'
                             . '<p>Ayokong mapuno ang inbox mo ng email na hindi mo hiningi. Kaya eto ang usapan: kung gusto mo pang makatanggap ng farm tips ni Anee, pindutin mo lang ang kahit anong link dito. Kung hindi, wala kang kailangang gawin. Hindi ka na namin susulatan.</p>'],
-                        ['type' => 'heading', 'text' => 'Libreng basahin, kahit walang account', 'size' => 'md'],
+                        ['type' => 'heading', 'text' => 'Mababasa sa anee.io', 'size' => 'md'],
                         ['type' => 'list', 'style' => 'dot', 'items' => [
                             '<a href="https://anee.io/crops">Mga gabay sa pananim</a>',
                             'Mga <a href="https://anee.io/pests">peste</a> at <a href="https://anee.io/diseases">sakit ng halaman</a>',

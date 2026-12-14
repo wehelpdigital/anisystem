@@ -111,7 +111,7 @@ final class NewsGlimpse
             . '<tr><td style="padding:0 0 14px;font-family:' . $font . ';font-size:20px;line-height:1.3;font-weight:800;" class="nl-ink"><a href="' . $url . '" target="_blank" class="nl-ink" style="color:' . $t['text'] . ';text-decoration:none;">' . e($news['title']) . '</a></td></tr>'
             . $pic . $list
             . '<tr><td style="padding:6px 0 0;">' . $btn . '</td></tr>'
-            . '<tr><td class="nl-muted" style="padding:12px 0 0;font-family:' . $font . ';font-size:12.5px;line-height:1.5;color:' . $t['muted'] . ';">Bubukas ito sa loob ng anee.io app. Kung hindi ka pa naka-login, mag-login muna (o gumawa ng libreng account) para mabasa.</td></tr>'
+            . '<tr><td class="nl-muted" style="padding:12px 0 0;font-family:' . $font . ';font-size:12.5px;line-height:1.5;color:' . $t['muted'] . ';">Bubukas ito sa loob ng anee.io app. Kung hindi ka pa naka-login, mag-login muna (o pumili ng plan at gumawa ng account) para mabasa.</td></tr>'
             . '</table></td></tr>';
     }
 

@@ -17,7 +17,7 @@ use Illuminate\Support\Str;
  * (database/site-pages/STYLE.md): a Filipino agriculturist's plain voice, the
  * Yoast checks, keywords from as_seo_keywords woven in only where they read
  * naturally, links only to pages that exist, and an honest word about what
- * anee.io does for this exact topic with a "Try it for free" call. Research
+ * anee.io does for this exact topic with a "Start now" call. Research
  * first when asked (the web is read, then the page is written from the
  * notes: AiClient::researchThenJson), and the words are cleaned of dashes
  * and banned phrases afterwards (ArticleStyle), because a model still slips.
@@ -285,7 +285,7 @@ class PageWriter
             . self::seoRules($focus, $words, $keywords)
             . self::linkRules()
             . self::honestRules()
-            . "Mention once in the body how anee.io helps with this exact topic, and include one cta block that promotes it for this topic (higher yield, lower cost, less guesswork), with \"label\": \"Try it for free\" and \"url\": \"/signup\". Its text: one sentence, then two or three short benefit lines, each on its own line (separated by a single newline).\n"
+            . "Mention once in the body how anee.io helps with this exact topic, and include one cta block that promotes it for this topic (higher yield, lower cost, less guesswork), with \"label\": \"Start now\" and \"url\": \"/signup\". Its text: one sentence, then two or three short benefit lines, each on its own line (separated by a single newline).\n"
             . "\n--- Blocks ---\nThe page body is a list of blocks, exactly these kinds:\n"
             . "heading {level: 2 or 3, text} | text {text: paragraphs separated by a blank line, inline [label](/url) and **bold** only} | list {ordered: true/false, items: [strings]} | steps {items: [{title, text}]} | table {caption, rows: [[header cells], [cells]...]} | callout {tone: tip, warn or info, title, text} | quote {text, cite} | faq {items: [{q, a}]} (3 to 6 questions people really ask) | cta {title, text, label, url} | links {title, items: [{label, url}]} (3 to 6 related pages from the list) | sources {items: [{label, url}]} | divider {}\n"
             . "A good shape: 1 or 2 text blocks, then H2 sections with text, lists, tables or steps as the content needs, a callout, the cta about two thirds down, a faq, a links block, a sources block last. The excerpt is the first paragraph (shown under the title): do not repeat it as the first text block.\n"
@@ -383,7 +383,9 @@ class PageWriter
                 continue;   // pictures are chosen by the site, never invented
             }
             if ($blk['type'] === 'cta') {
-                $blk['label'] = trim((string) ($blk['label'] ?? '')) ?: 'Try it for free';
+                // No free plan since 2026-12-15: a label that still says free is the house label.
+                $label = trim((string) ($blk['label'] ?? ''));
+                $blk['label'] = $label === '' || preg_match('/\b(free|libre(ng)?)\b/i', $label) ? 'Start now' : $label;
                 $u = (string) ($blk['url'] ?? '/signup');
                 $blk['url'] = str_starts_with($u, '/') && in_array(rtrim(strtok($u, '#?'), '/') ?: '/', $known, true) ? $u : '/signup';
             }
@@ -415,7 +417,7 @@ class PageWriter
                 'type' => 'cta',
                 'title' => 'Grow it with a plan, not a guess',
                 'text' => "anee.io dates every task on your cropping calendar and lets you ask Anee when something looks wrong.\nKnow what to do on each day of the season\nSee the growth stage and the weather for every lot\nKeep every peso of fertilizer and labor on record",
-                'label' => 'Try it for free',
+                'label' => 'Start now',
                 'url' => '/signup',
             ]]);
         }
