@@ -71,11 +71,13 @@
                     <span class="pw-if-on">only {{ Plans::money($moreOffer) }} more</span><span class="pw-if-over">{{ Plans::money($moreWas) }} more</span>
                     a month
                 </h2>
-                <p class="pw-eq" aria-label="{{ $below }} with {{ $pwCount[$prev] }} tools, plus {{ count($adds) }} new tools, makes {{ $nameT }} with {{ $pwCount[$t] }} tools">
-                    <span class="pw-eq-a">{{ $below }} <small>({{ $pwCount[$prev] }} tools)</small></span>
-                    <span class="pw-eq-g"><b class="pw-eq-op" aria-hidden="true">+</b><span class="pw-eq-b">{{ count($adds) }} New Tools</span></span>
-                    <span class="pw-eq-g"><b class="pw-eq-op" aria-hidden="true">=</b><span class="pw-eq-c">{{ $nameT }} <small>({{ $pwCount[$t] }} tools)</small></span></span>
-                </p>
+                {{-- The sum as three rows, one per line on every screen (2026-12-16, the owner: the one line version broke
+                     onto the next line with the longer plan names "depending on where are you at in the upsells"). --}}
+                <div class="pw-eq" role="img" aria-label="{{ $below }} with {{ $pwCount[$prev] }} tools, plus {{ count($adds) }} new tools, makes {{ $nameT }} with {{ $pwCount[$t] }} tools">
+                    <div class="pw-eq-row pw-eq-a"><b class="pw-eq-op"></b><span class="pw-eq-n">{{ $below }}</span><span class="pw-eq-k">{{ $pwCount[$prev] }} tools</span></div>
+                    <div class="pw-eq-row pw-eq-b"><b class="pw-eq-op">+</b><span class="pw-eq-n">New tools</span><span class="pw-eq-k">{{ count($adds) }} tools</span></div>
+                    <div class="pw-eq-row pw-eq-c"><b class="pw-eq-op">=</b><span class="pw-eq-n">{{ $nameT }}</span><span class="pw-eq-k">{{ $pwCount[$t] }} tools</span></div>
+                </div>
                 <p class="pw-tag">{{ Plans::row($t)['tagline'] ?? '' }}</p>
             @endif
 
@@ -213,14 +215,25 @@
     .pw-ico img { width: 1.8rem; height: 1.8rem; object-fit: contain; pointer-events: none; }
     .pw-card-t { font-size: .98rem; color: #14210c; line-height: 1.25; }
     .pw-card-l { font-size: .85rem; color: #4b5563; line-height: 1.45; }
-    .pw-eq { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .35rem 0 .55rem; font-size: .9rem; font-weight: 800; }
-    .pw-eq-g { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
-    .pw-eq-a, .pw-eq-b, .pw-eq-c { display: inline-flex; align-items: baseline; gap: .3rem; padding: .32rem .7rem; border-radius: 999px; animation: pwCard .4s cubic-bezier(.22, 1, .36, 1) both; }
-    .pw-eq small { font-size: .78rem; font-weight: 700; opacity: .8; }
-    .pw-eq-a { background: #f1f6ea; color: #2d5016; box-shadow: inset 0 0 0 1px #d6e4c4; }
-    .pw-eq-b { background: #f5c518; color: #3b2f00; box-shadow: 0 4px 12px rgba(245, 197, 24, .35); animation-delay: 90ms !important; }
-    .pw-eq-c { background: #14210c; color: #fff; animation-delay: 180ms !important; }
-    .pw-eq-op { color: #9ca3af; font-size: 1.05rem; line-height: 1; }
+    .pw-eq { display: flex; flex-direction: column; gap: .2rem; max-width: 26rem; margin: .5rem 0 .65rem; padding: .3rem; border-radius: 1rem; background: #f6f9f1; box-shadow: inset 0 0 0 1px #e1ead5; font-size: .92rem; font-weight: 800; }
+    .pw-eq-row { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr) auto; align-items: center; gap: .55rem; padding: .48rem .75rem; border-radius: .75rem; line-height: 1.25; animation: pwCard .4s cubic-bezier(.22, 1, .36, 1) both; }
+    .pw-eq-op { color: #9ca3af; font-size: 1.1rem; line-height: 1; text-align: center; }
+    .pw-eq-n { min-width: 0; overflow-wrap: anywhere; }
+    .pw-eq-k { white-space: nowrap; font-size: .82rem; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+    .pw-eq-a { color: #2d5016; }
+    .pw-eq-a .pw-eq-k { color: #5b6b4c; }
+    .pw-eq-b { color: #3b2f00; animation-delay: 90ms; }
+    .pw-eq-b .pw-eq-k { padding: .18rem .55rem; border-radius: 999px; background: #f5c518; color: #3b2f00; box-shadow: 0 3px 10px rgba(245, 197, 24, .35); }
+    .pw-eq-c { background: #14210c; color: #fff; animation-delay: 180ms; }
+    .pw-eq-c .pw-eq-op { color: #f5c518; }
+    .pw-eq-c .pw-eq-k { color: #d9e8c8; }
+    /* Small phones: tighter rows so "Successful Farmer" stays on one line beside its count. */
+    @media (max-width: 360px) {
+        .pw-eq { font-size: .86rem; }
+        .pw-eq-row { grid-template-columns: .9rem minmax(0, 1fr) auto; gap: .4rem; padding: .45rem .55rem; }
+        .pw-eq-k { font-size: .76rem; }
+        .pw-eq-b .pw-eq-k { padding: .15rem .45rem; }
+    }
     .pw-crnote { display: flex; gap: .5rem; align-items: flex-start; margin: -.25rem 0 1rem; padding: .6rem .8rem; border-radius: .8rem; background: #fffaeb; border: 1px solid #f5e3a6; color: #5c4400; font-size: .84rem; line-height: 1.45; animation: pwCard .4s cubic-bezier(.22, 1, .36, 1) both; }
     .pw-crnote svg { flex: none; width: 1.1rem; height: 1.1rem; margin-top: .1rem; color: #b07d00; }
     .pw-arrow { position: absolute; top: calc(50% - 1.4rem); z-index: 2; width: 2.3rem; height: 2.3rem; border-radius: 999px; display: grid; place-items: center; background: #fff; color: #14210c; border: 1px solid #e5e7eb; box-shadow: 0 4px 12px rgba(0, 0, 0, .1); cursor: pointer; transition: opacity .2s ease, transform .2s ease; }
@@ -245,10 +258,14 @@
     html.dark .pw-tag, html.dark .pw-card-l { color: #cbd5e1; }
     html.dark .pw-price { background: #0f1a0a; border-color: #23361a; }
     html.dark .pw-card, html.dark .pw-arrow { background: #1f2937; border-color: #374151; color: #f3f4f6; }
-    html.dark .pw-eq-a { background: #16240d; color: #c5e1a5; box-shadow: inset 0 0 0 1px #2e4a1b; }
+    html.dark .pw-eq { background: #16240d; box-shadow: inset 0 0 0 1px #2e4a1b; }
+    html.dark .pw-eq-a, html.dark .pw-eq-a .pw-eq-k { color: #c5e1a5; }
+    html.dark .pw-eq-b { color: #fde68a; }
     html.dark .pw-eq-c { background: #f3f4f6; color: #14210c; }
+    html.dark .pw-eq-c .pw-eq-op { color: #8a6d00; }
+    html.dark .pw-eq-c .pw-eq-k { color: #2d5016; }
     html.dark .pw-crnote { background: #231c05; border-color: #4a3b0c; color: #f1dfa4; }
-    @media (prefers-reduced-motion: reduce) { .pw-step.is-in, .pw-card, .pw-go svg, .pw-eq-a, .pw-eq-b, .pw-eq-c { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .pw-step.is-in, .pw-card, .pw-go svg, .pw-eq-row { animation: none; } }
 </style>
 <script>
 (function () {
