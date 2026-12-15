@@ -133,86 +133,189 @@ class AniSystemEmailTemplateSeeder extends Seeder
                 ),
             ],
 
+            /* The 3 digit code (2026-12-15, the owner: "user pays first before registration ... have a code entered
+             * in the verification, not link"). Mailed after the payment, typed on the anee.io page to finish the
+             * registration; also asked of an older account that never confirmed its address. App\Support\EmailConfirm
+             * ::sendCode fills {{code}}. */
+            'email_code' => [
+                'name' => 'Sign-up — your 3 digit code',
+                'subject' => 'Your anee.io code: {{code}}',
+                'tags' => '{{firstName}}, {{code}}, {{thanks}}, {{siteName}}',
+                'body' => S::wrap(
+                    '<p>Hi {{firstName}},</p>'
+                    . '<p>Here is your code. Type it on the anee.io page to confirm your email and finish your registration.</p>'
+                    . S::code('{{code}}')
+                    . '<p>Then your farm opens: your cropping calendar, your lots and the tools of your plan.</p>'
+                    . S::note('The code works for 24 hours. If you asked for more than one, use the newest. If you did not sign up for anee.io, you can ignore this email and nothing will happen.'),
+                    'Your code',
+                    ['face' => 'happy', 'eyebrow' => 'Last step', 'preheader' => 'Your anee.io code is {{code}}. Type it on the page to finish.',
+                     'why' => 'You are getting this because this address was used to sign up at anee.io.']
+                ),
+            ],
+
             /* Three reminders for an address that was never confirmed (2026-12-01, the owner: "emailed when failed
              * to or did not confirm email, up to 3 times, with fomo like last chance mo na in the third").
              * App\Support\ConfirmReminders sends them a day, three days and six days after the first ask, each
              * with a fresh link. Anee's voice, as in the welcome. The last one is honest FOMO: it is the last
              * reminder and the link lasts 3 days; nothing is said to be deleted, because nothing is. */
             'confirm_reminder_1' => [
-                'name' => 'Sign-up — reminder 1 of 3, confirm your email',
-                'subject' => '{{firstName}}, isang tap na lang para mabuksan ang anee.io mo',
-                'tags' => '{{firstName}}, {{verifyUrl}}, {{siteName}}',
+                'name' => 'Sign-up — reminder 1 of 3, type your code',
+                'subject' => '{{firstName}}, ang code mo para matapos ang anee.io account mo',
+                'tags' => '{{firstName}}, {{code}}, {{verifyUrl}}, {{siteName}}',
                 'body' => S::wrap(
                     S::steps(1, 3, 'Paalala 1 ng 3')
                     . '<p>Hi {{firstName}},</p>'
                     . '<p>Si Anee ito, mula sa anee.io.</p>'
-                    . '<p>Nag sign up ka sa amin, salamat! Pero may isang hakbang pang naiwan: hindi pa confirmed ang email mo.</p>'
+                    . '<p>Salamat sa pag sign up! May isang hakbang pang naiwan: hindi pa verified ang account mo.</p>'
                     . '<p>Baka natabunan lang ng ibang email ang una kong padala. Nangyayari yan. (lalo na kung puno ng promo ang inbox, haha)</p>'
-                    . '<p><strong>Isang tap lang sa button, at bukas na ang account mo.</strong></p>'
-                    . S::button('Confirm ang email ko', '{{verifyUrl}}')
+                    . '<p><strong>Ito ang bago mong code. Mag-log in sa anee.io at i-type ito, at tapos na.</strong></p>'
+                    . S::code('{{code}}', 'Ang code mo')
+                    . S::button('Mag-log in at i-type ang code', '{{verifyUrl}}')
                     . S::panel(S::label('Naghihintay sa loob') . S::ticks([
                         '<b>Cropping calendar.</b> Ang bawat gawain ng season mo, lalabas sa tamang araw.',
                         '<b>Global Lots.</b> Sariling notes, photos at drawing ang bawat lote mo.',
                         '<b>Weather ngayon at bukas,</b> para alam mo kung tuloy ang spray.',
-                        '<b>Ang buong gabay</b> sa peste, sakit, damo at kakulangan sa sustansya.',
+                        '<b>Level Up Farmers,</b> ang exclusive na Facebook group namin.',
                     ]))
-                    . S::note('Gagana ang link sa loob ng 3 araw. Kung hindi ikaw ang nag sign up, huwag mo na itong pansinin at walang mangyayari.')
-                    . '<p>' . Voice::signOffHtml('isang tap na lang') . '</p>',
+                    . S::note('Gagana ang code sa loob ng 24 oras. Kung lumipas na, mag-log in ka lang at magpapadala kami ng bago. Kung hindi ikaw ang nag sign up, huwag mo na itong pansinin at walang mangyayari.')
+                    . '<p>' . Voice::signOffHtml('isang code na lang') . '</p>',
                     'Naiwan mo ang isang hakbang',
-                    ['face' => 'wave', 'eyebrow' => 'Isang hakbang na lang', 'preheader' => 'Hindi pa confirmed ang email mo. Isang tap lang at bukas na ang account mo.',
-                     'why' => 'You are getting this because this address was used to sign up at anee.io and is not confirmed yet. We send three reminders at most, then we stop.']
+                    ['face' => 'wave', 'eyebrow' => 'Isang hakbang na lang', 'preheader' => 'Ang code mo ay {{code}}. I-type ito sa anee.io at tapos na ang account mo.',
+                     'why' => 'You are getting this because this address was used to sign up at anee.io and is not verified yet. We send three reminders at most, then we stop.']
                 ),
             ],
 
             'confirm_reminder_2' => [
                 'name' => 'Sign-up — reminder 2 of 3, account on hold',
                 'subject' => 'Naka hold pa ang anee.io account mo, {{firstName}}',
-                'tags' => '{{firstName}}, {{verifyUrl}}, {{siteName}}',
+                'tags' => '{{firstName}}, {{code}}, {{verifyUrl}}, {{siteName}}',
                 'body' => S::wrap(
                     S::steps(2, 3, 'Paalala 2 ng 3')
                     . '<p>Hi {{firstName}},</p>'
                     . '<p>Isipin mo ang binhi na nabili mo na. Bayad na, maganda ang klase, pero nasa sako pa rin sa bodega. (halimbawa lang ito)</p>'
                     . '<p>Walang tutubo hangga\'t hindi naitatanim, diba?</p>'
-                    . '<p>Ganyan ang anee.io account mo ngayon. Nagawa mo na, pero naka hold pa, kasi hindi pa confirmed ang email mo.</p>'
+                    . '<p>Ganyan ang anee.io account mo ngayon. Nagawa mo na, pero naka hold pa, kasi hindi pa verified ang email mo.</p>'
                     . '<p>Bakit namin ito hinihingi? Para ikaw lang ang makapasok sa account mo, at para siguradong umabot sa iyo ang mga paalala ng season mo.</p>'
-                    . S::button('Confirm ang email ko', '{{verifyUrl}}')
-                    . S::panel(S::label('Pag confirm mo, tatlong minuto lang ang unang gagawin') . '<ol style="margin:6px 0 0 18px;padding:0;">'
+                    . S::code('{{code}}', 'Ang code mo')
+                    . S::button('Mag-log in at i-type ang code', '{{verifyUrl}}')
+                    . S::panel(S::label('Pag verified ka na, tatlong minuto lang ang unang gagawin') . '<ol style="margin:6px 0 0 18px;padding:0;">'
                         . '<li style="margin:0 0 6px;">Piliin ang tanim at ang petsa ng tanim.</li>'
                         . '<li style="margin:0 0 6px;">Idagdag ang lote mo, para may sariling tala ang bawat isa.</li>'
                         . '<li style="margin:0;">Silipin ang gawain mo para bukas.</li></ol>', 'gold')
-                    . S::note('Gagana ang link sa loob ng 3 araw. Kung hindi ikaw ang nag sign up, huwag mo na itong pansinin.')
+                    . S::note('Gagana ang code sa loob ng 24 oras. Kung lumipas na, mag-log in ka lang at magpapadala kami ng bago. Kung hindi ikaw ang nag sign up, huwag mo na itong pansinin.')
                     . '<p>' . Voice::signOffHtml('itanim na natin ang binhi') . '</p>'
-                    . '<p>P.S. Mali ba ang email na nagamit mo? Sumulat ka sa <a href="mailto:support@anee.io" style="color:#3d6b22;font-weight:700;">support@anee.io</a> at aayusin namin.</p>',
+                    . '<p>P.S. Mali ba ang email na nagamit mo? Mag-log in ka at palitan ito sa pahina ng code, o sumulat sa <a href="mailto:support@anee.io" style="color:#3d6b22;font-weight:700;">support@anee.io</a> at aayusin namin.</p>',
                     'Nakaabang pa ang account mo',
-                    ['face' => 'thinking', 'eyebrow' => 'Naka hold pa', 'preheader' => 'Nandiyan na ang lahat. Isang confirm na lang ang kulang.',
-                     'why' => 'You are getting this because this address was used to sign up at anee.io and is not confirmed yet. We send three reminders at most, then we stop.']
+                    ['face' => 'thinking', 'eyebrow' => 'Naka hold pa', 'preheader' => 'Nandiyan na ang lahat. Isang code na lang ang kulang: {{code}}.',
+                     'why' => 'You are getting this because this address was used to sign up at anee.io and is not verified yet. We send three reminders at most, then we stop.']
                 ),
             ],
 
             'confirm_reminder_3' => [
                 'name' => 'Sign-up — reminder 3 of 3, last chance',
                 'subject' => 'Last chance mo na, {{firstName}}',
-                'tags' => '{{firstName}}, {{verifyUrl}}, {{siteName}}',
+                'tags' => '{{firstName}}, {{code}}, {{verifyUrl}}, {{siteName}}',
                 'body' => S::wrap(
                     S::steps(3, 3, 'Paalala 3 ng 3, ang huli')
                     . '<p>Hi {{firstName}},</p>'
                     . '<p>Diretsahan na ako. Ito na ang huling email ko tungkol dito.</p>'
-                    . '<p>Hindi pa rin confirmed ang email mo, kaya sarado pa rin ang anee.io account mo. Pagkatapos nito, hindi na kita kukulitin. (promise)</p>'
-                    . S::countdown('3', 'araw', '<strong>na lang gagana ang link na ito.</strong><br>Pag lumampas, wala ka nang matatanggap na paalala mula sa amin.')
+                    . '<p>Hindi pa rin verified ang account mo, kaya sarado pa rin ang anee.io mo. Pagkatapos nito, hindi na kita kukulitin. (promise)</p>'
+                    . S::countdown('24', 'oras', '<strong>na lang gagana ang code sa ibaba.</strong><br>Pag lumampas, mag-log in ka lang at magpapadala kami ng bago.')
+                    . S::code('{{code}}', 'Ang code mo')
                     . '<p>Habang sarado ang account mo, ito ang hindi mo pa nagagamit:</p>'
                     . S::ticks([
                         '<b>Ang cropping calendar</b> na nagsasabi ng gawain mo araw araw.',
-                        '<b>Ang buong gabay</b> sa peste, sakit, damo at kakulangan sa sustansya. Bukas lang ito sa confirmed na account.',
+                        '<b>Ang buong gabay</b> sa peste, sakit, damo at kakulangan sa sustansya.',
                         '<b>Ang weather</b> ngayon at bukas para sa lugar mo.',
-                        '<b>Ang Protocol Builder at LCC Checker</b> para sa plano ng abono.',
+                        '<b>Level Up Farmers,</b> ang exclusive na Facebook group namin.',
                     ], 'lock')
-                    . '<p style="margin-top:16px;"><strong>Isang tap lang ang kulang.</strong> Pagkatapos, piliin mo ang plan mo, by the month at pwedeng huminto kahit anong buwan.</p>'
                     . S::button('Buksan na ang account ko', '{{verifyUrl}}')
-                    . S::note('Kung hindi ka na interesado, ayos lang. Wala ka nang ibang matatanggap na paalala. Kung hindi ikaw ang nag sign up, huwag mo na itong pansinin.')
+                    . S::note('Kung hindi ka na interesado, ayos lang. Wala ka nang ibang matatanggap na paalala tungkol dito. Kung hindi ikaw ang nag sign up, huwag mo na itong pansinin.')
                     . '<p>' . Voice::signOffHtml('huling katok sa pinto') . '</p>',
                     'Last chance mo na',
-                    ['face' => 'worried', 'eyebrow' => 'Huling paalala', 'preheader' => 'Huling paalala ko na ito. Isang tap lang at bukas na ang anee.io mo.',
-                     'why' => 'You are getting this because this address was used to sign up at anee.io and is not confirmed yet. This is the last of three reminders.']
+                    ['face' => 'worried', 'eyebrow' => 'Huling paalala', 'preheader' => 'Huling paalala ko na ito. Ang code mo ay {{code}}.',
+                     'why' => 'You are getting this because this address was used to sign up at anee.io and is not verified yet. This is the last of three reminders.']
+                ),
+            ],
+
+            /* A signup that stopped before paying (2026-12-15, the owner: "will send abandonment emails if client did
+             * not continue to pay or so. note that these emails of abandonment should also be setup in the mother
+             * software"). App\Support\SignupReminders sends them 2 hours, a day and three days after the signup;
+             * paying stops them. Anee's voice, as in the confirm reminders. Honest: the account stays saved, and
+             * nothing is said to be deleted, because nothing is. */
+            'signup_pay_reminder_1' => [
+                'name' => 'Sign-up — payment reminder 1 of 3, your account is saved',
+                'subject' => '{{firstName}}, naka-save na ang anee.io account mo',
+                'tags' => '{{firstName}}, {{planName}}, {{finishUrl}}, {{siteName}}',
+                'body' => S::wrap(
+                    S::steps(1, 3, 'Paalala 1 ng 3')
+                    . '<p>Hi {{firstName}},</p>'
+                    . '<p>Si Anee ito, mula sa anee.io.</p>'
+                    . '<p>Salamat sa pag sign up! Naka-save na ang account mo at ang plan na pinili mo, <strong>{{planName}}</strong>. Pero hindi pa tapos ang registration mo, kasi wala pang bayad.</p>'
+                    . '<p>Baka naputol lang ang signal, o may tinapos ka muna. Nangyayari yan.</p>'
+                    . S::panel(S::label('Dalawang hakbang na lang') . '<ol style="margin:6px 0 0 18px;padding:0;">'
+                        . '<li style="margin:0 0 6px;">Mag-log in at bayaran ang plan mo. I-scan ang QR code gamit ang kahit anong bank o wallet app, tapos i-upload ang resibo at ang reference number.</li>'
+                        . '<li style="margin:0;">I-type ang 3 digit code na ipapadala namin sa email mo.</li></ol>', 'gold')
+                    . S::button('Tapusin ang sign up ko', '{{finishUrl}}')
+                    . S::panel(S::label('Naghihintay sa loob') . S::ticks([
+                        '<b>Cropping calendar.</b> Ang bawat gawain ng season mo, lalabas sa tamang araw.',
+                        '<b>Weather para sa bukid mo,</b> para alam mo kung tuloy ang spray.',
+                        '<b>Workers, gastos at ani,</b> nakatala lote por lote.',
+                        '<b>Level Up Farmers,</b> ang exclusive na Facebook group namin.',
+                    ]))
+                    . S::note('May tanong ka sa pagbabayad? Sumulat sa <a href="mailto:support@anee.io" style="color:#3d6b22;font-weight:700;">support@anee.io</a> at isang tao ang sasagot. Kung hindi ikaw ang nag sign up, huwag mo na itong pansinin.')
+                    . '<p>' . Voice::signOffHtml('isang bayad na lang') . '</p>',
+                    'Naka-save na ang account mo',
+                    ['face' => 'wave', 'eyebrow' => 'Isang hakbang na lang', 'preheader' => 'Naka-save na ang {{planName}} mo. Bayaran lang at i-type ang code, at bukas na ang bukid mo.',
+                     'why' => 'You are getting this because this address was used to sign up at anee.io and the sign up is not finished. We send three reminders at most, then we stop.']
+                ),
+            ],
+
+            'signup_pay_reminder_2' => [
+                'name' => 'Sign-up — payment reminder 2 of 3, your plan is waiting',
+                'subject' => 'Nakaabang pa ang {{planName}} mo, {{firstName}}',
+                'tags' => '{{firstName}}, {{planName}}, {{finishUrl}}, {{siteName}}',
+                'body' => S::wrap(
+                    S::steps(2, 3, 'Paalala 2 ng 3')
+                    . '<p>Hi {{firstName}},</p>'
+                    . '<p>Kahapon ka nag sign up sa anee.io. Naka-save pa rin ang account mo at ang <strong>{{planName}}</strong> na pinili mo, naghihintay lang ng bayad.</p>'
+                    . '<p>Alam ko, maraming app ang nangangako. Kaya ito ang totoo: ang anee.io ang nagsasabi kung ano ang gagawin sa bawat lote mo, at kailan. Mula sa paghahanda ng lupa hanggang sa ani.</p>'
+                    . S::panel(S::label('Ang unang linggo mo sa anee.io') . S::ticks([
+                        '<b>Unang araw.</b> Ilagay ang tanim at ang petsa ng tanim. Lalabas ang buong kalendaryo ng season.',
+                        '<b>Araw araw.</b> Ang gawain ngayon at ang weather sa lugar mo, bago ka mag spray o mag abono.',
+                        '<b>Bawat linggo.</b> Ang gastos at ang trabaho ng workers, nakatala na, hindi na hula.',
+                    ]))
+                    . S::button('Bayaran at simulan na', '{{finishUrl}}')
+                    . S::note('By the month ang bayad, at pwede kang huminto kahit anong buwan. Kung may tanong ka, sumulat sa <a href="mailto:support@anee.io" style="color:#3d6b22;font-weight:700;">support@anee.io</a>.')
+                    . '<p>' . Voice::signOffHtml('itanim na natin') . '</p>',
+                    'Nakaabang pa ang plan mo',
+                    ['face' => 'thinking', 'eyebrow' => 'Naka-save pa', 'preheader' => 'Naka-save pa rin ang account mo. Bayaran lang at bukas na ang bukid mo.',
+                     'why' => 'You are getting this because this address was used to sign up at anee.io and the sign up is not finished. We send three reminders at most, then we stop.']
+                ),
+            ],
+
+            'signup_pay_reminder_3' => [
+                'name' => 'Sign-up — payment reminder 3 of 3, last reminder',
+                'subject' => 'Huling paalala ko na ito, {{firstName}}',
+                'tags' => '{{firstName}}, {{planName}}, {{finishUrl}}, {{siteName}}',
+                'body' => S::wrap(
+                    S::steps(3, 3, 'Paalala 3 ng 3, ang huli')
+                    . '<p>Hi {{firstName}},</p>'
+                    . '<p>Diretsahan na ako. Ito na ang huling email ko tungkol sa sign up mo.</p>'
+                    . '<p>Naka-save pa rin ang account mo at ang <strong>{{planName}}</strong>. Pero hangga\'t walang bayad, sarado ito. Pagkatapos nito, hindi na kita kukulitin. (promise)</p>'
+                    . '<p>Habang sarado ang account mo, ito ang hindi mo pa nagagamit:</p>'
+                    . S::ticks([
+                        '<b>Ang cropping calendar</b> na nagsasabi ng gawain mo araw araw.',
+                        '<b>Ang buong gabay</b> sa peste, sakit, damo at kakulangan sa sustansya.',
+                        '<b>Ang weather</b> ngayon at bukas para sa lugar mo.',
+                        '<b>Level Up Farmers,</b> ang exclusive na Facebook group namin.',
+                    ], 'lock')
+                    . S::button('Tapusin na ang sign up ko', '{{finishUrl}}')
+                    . S::note('Kung hindi ka na interesado, ayos lang. Wala ka nang ibang matatanggap na paalala tungkol dito. Kung hindi ikaw ang nag sign up, huwag mo na itong pansinin.')
+                    . '<p>' . Voice::signOffHtml('huling katok sa pinto') . '</p>',
+                    'Huling paalala',
+                    ['face' => 'worried', 'eyebrow' => 'Huling paalala', 'preheader' => 'Naka-save pa rin ang account mo. Ito na ang huling paalala ko.',
+                     'why' => 'You are getting this because this address was used to sign up at anee.io and the sign up is not finished. This is the last of three reminders.']
                 ),
             ],
 
@@ -723,21 +826,21 @@ class AniSystemEmailTemplateSeeder extends Seeder
             'team_new_signup' => [
                 'name' => 'Team — someone new signed up',
                 'subject' => 'New sign up: {{memberName}}, with {{signupWay}}',
-                'tags' => '{{memberName}}, {{memberEmail}}, {{memberPhone}}, {{occupation}}, {{signupWay}}, {{confirmState}}, {{planPicked}}, '
+                'tags' => '{{memberName}}, {{memberEmail}}, {{memberPhone}}, {{occupation}}, {{aboutThem}}, {{heardFrom}}, {{signupWay}}, {{confirmState}}, {{planPicked}}, '
                     . '{{guidePage}}, {{cameFrom}}, {{firstPage}}, {{beforeSignup}}, {{device}}, {{signedAt}}, {{todayCount}}, {{monthCount}}, '
                     . '{{membersCount}}, {{clientUrl}}, {{siteName}}',
                 'body' => S::wrap(
                     '<p>Someone new just signed up for anee.io with {{signupWay}}.</p>'
                     . S::facts(['Name' => '{{memberName}}', 'Email' => '{{memberEmail}}', 'Mobile' => '{{memberPhone}}',
-                        'Who they are' => '{{occupation}}', 'Email confirmed' => '{{confirmState}}', 'Plan picked' => '{{planPicked}}',
+                        'Who they are' => '{{occupation}}', 'About them' => '{{aboutThem}}', 'Email confirmed' => '{{confirmState}}', 'Plan picked' => '{{planPicked}}',
                         'Signed up' => '{{signedAt}}'])
                     . S::label('How they found us')
-                    . S::facts(['Came from' => '{{cameFrom}}', 'First page' => '{{firstPage}}', 'Wanted to read' => '{{guidePage}}',
+                    . S::facts(['They said' => '{{heardFrom}}', 'Came from' => '{{cameFrom}}', 'First page' => '{{firstPage}}', 'Wanted to read' => '{{guidePage}}',
                         'Before signing up' => '{{beforeSignup}}', 'Device' => '{{device}}'])
                     . S::stats(['Today' => '{{todayCount}}', 'This month' => '{{monthCount}}', 'Members' => '{{membersCount}}'])
                     . S::button('Open their client sheet', '{{clientUrl}}', false)
                     . S::note('Today and This month count every sign up; Members counts confirmed accounts only. '
-                        . 'An email sign up that is still waiting gets up to three reminders to confirm.'),
+                        . 'An email sign up that is still waiting gets up to three reminders to pay, then up to three to type its code.'),
                     'Someone new signed up',
                     ['face' => 'cheer', 'eyebrow' => 'New sign up', 'preheader' => '{{memberName}} signed up with {{signupWay}}, {{signedAt}}.',
                      'why' => 'You are getting this because this address gets the anee.io team alerts. '

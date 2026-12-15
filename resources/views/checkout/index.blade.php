@@ -3,7 +3,7 @@
 @section('title', 'Checkout')
 @section('page-title', 'Checkout')
 @section('page-subtitle', $order ? 'Order ' . $order->orderNumber : ($item['name'] ?? ''))
-@section('back', ($item['kind'] ?? $order?->kind) === 'credits' ? route('ai.credits', ['tab' => 'buy']) : (($item['kind'] ?? $order?->kind) === 'addon' ? route('app.dashboard') : route('account.subscription')))
+@section('back', ! empty($signup) ? route('plans.choose') : (($item['kind'] ?? $order?->kind) === 'credits' ? route('ai.credits', ['tab' => 'buy']) : (($item['kind'] ?? $order?->kind) === 'addon' ? route('app.dashboard') : route('account.subscription'))))
 
 @php
     /* Orders paid by hand (2026-09-30): one page, four steps -- how to pay,
@@ -50,7 +50,13 @@
         background: #fff; border: 2px solid #e5ebdf; transition: border-color .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1), transform .28s cubic-bezier(.22,1,.36,1); }
     .co-method:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 26px -20px rgb(20 33 12 / .5); }
     .co-method.is-picked { border-color: #4a7c2a; box-shadow: 0 0 0 4px rgb(74 124 42 / .12); }
-    .co-method:disabled { opacity: .55; cursor: not-allowed; }
+    .co-method:disabled { opacity: .6; cursor: not-allowed; background: #f9fafb; }
+    .co-method:disabled .logo { filter: grayscale(1); opacity: .7; }
+    .co-lock { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: .25rem; padding: .2rem .55rem; border-radius: 999px;
+        background: #f3f4f6; border: 1px solid #e5e7eb; color: #6b7280; font-size: .7rem; font-weight: 800; letter-spacing: .02em; }
+    .co-lock svg { width: .8rem; height: .8rem; }
+    html.dark .co-method:disabled { background: #111827; }
+    html.dark .co-lock { background: #1f2937; border-color: #374151; color: #9ca3af; }
     .co-method .logo { flex: none; width: 2.8rem; height: 2.8rem; border-radius: .85rem; display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 1.15rem; }
     .co-method .logo.gcash { background: #1f6f8b; }
     .co-method .logo.bank { background: #2d5016; }
@@ -174,6 +180,11 @@
 
 @section('content')
 <div class="co" id="co">
+    {{-- A signup not finished yet (2026-12-15, the owner: "user pays first before registration"): this is its third
+         step, the code to the email is the last. --}}
+    @if (! empty($signup))
+        @include('auth.partials.signup-steps', ['at' => 3, 'reading' => null])
+    @endif
     <div class="co-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
     {{-- What is being bought, always in view. --}}
@@ -228,7 +239,7 @@
                             <b>{{ $m['label'] }}</b>
                             <small>
                                 @if (! $m['ready'])
-                                    Not available yet. Please use {{ $isPh ? 'the QR code' : 'another way' }} for now.
+                                    Locked for now. Please use {{ $isPh ? 'the QR code, any bank or wallet app scans it' : 'another way' }}.
                                 @elseif (! empty($m['online']))
                                     {{-- PayPal paid on the spot (2026-12-02): no receipt, nobody checking by hand. --}}
                                     Your PayPal account, or a debit or credit card. {{ $isPlan ? 'Your plan starts' : ($isAddon ? 'They open' : 'Your credits land') }} the moment it goes through.
@@ -242,7 +253,12 @@
                                 @endif
                             </small>
                         </span>
-                        <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                        @if ($m['ready'])
+                            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                        @else
+                            {{-- Not set up yet (2026-12-15, the owner: "if it is not yet setup (bank and paypal) then just lock it"). --}}
+                            <span class="co-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V8a4 4 0 018 0v3"/></svg>Soon</span>
+                        @endif
                     </button>
                 @endforeach
             </div>
@@ -434,7 +450,11 @@
         credits: @json(route('ai.credits')),
         helpers: @json(route('fh.page', 'pests')),
         again: @json($item ? route('checkout', ['item' => $item['key']]) : route('account.subscription')),
+        next: @json(route('verify.notice')),
     };
+    // A signup not finished yet: once the receipt is in, the last step is the code to the email.
+    const SIGNUP = @json(! empty($signup));
+    const toCode = () => SIGNUP && order && order.kind === 'plan' && ['review', 'approved'].includes(order.status);
     const money = (n) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: @json($order->currency ?? ($item['currency'] ?? 'PHP')), minimumFractionDigits: 2 }).format(n);
     const $ = (s, r = document) => r.querySelector(s);
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -561,6 +581,7 @@
                                 ? { title: 'Payment confirmed', line: IS_PLAN ? 'Your plan is ready.' : 'It is in your account.' }
                                 : { title: 'Payment received', line: 'A person will check it.' });
                         }
+                        if (toCode()) { location.href = LINKS.next; return; }
                         paintOutcome();
                         show(4);
                     } catch (e) {
@@ -695,9 +716,10 @@
             order = res.data;
             if (willCheck && window.aneeWait) {
                 await window.aneeWait.done(order.status === 'approved'
-                    ? { title: 'Payment confirmed', line: 'Your plan is ready.' }
-                    : { title: 'Received', line: 'A person will check it.' });
+                    ? { title: 'Payment confirmed', line: SIGNUP ? 'Last step: verify your account.' : 'Your plan is ready.' }
+                    : { title: 'Received', line: SIGNUP ? 'Last step: verify your account.' : 'A person will check it.' });
             }
+            if (toCode()) { location.href = LINKS.next; return; }
             paintOutcome();
             show(4);
         } catch (err) {
@@ -719,6 +741,7 @@
     function facts(rows) {
         return '<div class="co-facts">' + rows.filter((r) => r[1]).map((r) => `<div><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('') + '</div>';
     }
+    const NEXT_BTN = `<div class="co-actions"><a class="btn btn-accent btn-lg" href="${LINKS.next}">Last step: verify your account</a></div>`;
     function paintOutcome() {
         const o = order;
         const box = $('#coOut');
@@ -736,13 +759,13 @@
                 <p>${plan ? (o.queued ? 'It starts ' + esc(o.startsAt) + ', right after your current plan ends.' : 'Your plan is open now until ' + esc(o.expiresAt) + '.') : 'They are in your account now and never expire.'}
                 ${o.decidedByAi ? ' Anee checked your receipt.' : ''}</p>
                 ${facts(base.concat(plan ? [['Active until', o.expiresAt]] : []))}
-                <div class="co-actions"><a class="btn btn-primary btn-lg" href="${plan ? LINKS.farm : LINKS.credits}">${plan ? 'Open my farm' : 'See my credits'}</a></div>`;
+                ${toCode() ? NEXT_BTN : `<div class="co-actions"><a class="btn btn-primary btn-lg" href="${plan ? LINKS.farm : LINKS.credits}">${plan ? 'Open my farm' : 'See my credits'}</a></div>`}`;
         } else if (o.status === 'review') {
             html = `<div class="co-badge wait">${ICON.wait}</div>
                 <h2>${o.online ? 'PayPal is finishing your payment' : 'We are checking your payment'}</h2>
                 <p>${o.online ? 'PayPal holds some payments for a short check. ' : ''}A person checks it, usually within {{ $pay['reviewHours'] }} hours. We will email and notify you once it is approved. It turns on by itself.</p>
                 ${facts(base.concat([['Sent', o.submittedAt]]))}
-                <div class="co-actions"><a class="btn btn-white btn-lg" href="${o.kind === 'plan' ? LINKS.plans : (o.kind === 'addon' ? LINKS.farm : LINKS.credits)}">Done</a></div>`;
+                ${toCode() ? NEXT_BTN : `<div class="co-actions"><a class="btn btn-white btn-lg" href="${o.kind === 'plan' ? LINKS.plans : (o.kind === 'addon' ? LINKS.farm : LINKS.credits)}">Done</a></div>`}`;
             startPoll();
         } else if (o.status === 'rejected' || o.status === 'revoked') {
             html = `<div class="co-badge no">${ICON.no}</div>

@@ -72,8 +72,17 @@ class ManualPay
     public static function bankReady(): bool
     {
         $s = self::settings();
+        $name = trim($s['bankName']);
+        $number = trim($s['bankAccountNumber']);
+        $holder = trim($s['bankAccountName']);
+        if ($name === '' || $number === '' || $holder === '') {
+            return false;
+        }
 
-        return trim($s['bankName']) !== '' && trim($s['bankAccountNumber']) !== '' && trim($s['bankAccountName']) !== '';
+        // The sample account the settings start with ("BDO Unibank (sample)", 0000 0000 0000) is not a way to pay: the
+        // option stays locked until the owner puts the real one in (2026-12-15, the owner: "if it is not yet setup
+        // (bank and paypal) then just lock it in the payment options step").
+        return ! preg_match('/\bsample\b/i', $name . ' ' . $holder) && preg_match('/[1-9]/', $number) === 1;
     }
 
     public static function qrUrl(): string
@@ -132,11 +141,12 @@ class ManualPay
     {
         $online = PaypalPay::active() ? ['label' => 'PayPal or card', 'ready' => true, 'online' => true] : null;
         if (Region::ph()) {
-            return array_filter([
+            // Every way shows; one not set up yet is locked, not hidden (2026-12-15, the owner).
+            return [
                 'gcash' => ['label' => 'QR code', 'ready' => true, 'online' => false],
-                'paypal' => $online,
+                'paypal' => $online ?? ['label' => 'PayPal or card', 'ready' => false, 'online' => false],
                 'bank' => ['label' => 'Bank transfer', 'ready' => self::bankReady(), 'online' => false],
-            ]);
+            ];
         }
         if ($online) {
             return ['paypal' => $online];

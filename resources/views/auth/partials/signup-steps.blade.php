@@ -1,10 +1,11 @@
-{{-- The three steps of a signup, on the form, the "check your inbox" page and the welcome page (2026-11-16, the
-     owner: "make the registration page experience better"). $at: 1, 2 or 3, the step this page is. $reading: they
+{{-- The steps of a signup, on the form, the checkout and the code page (2026-11-16, the owner: "make the
+     registration page experience better"). $at: 1 to 4, the step this page is. $reading: they
      came from a members' guide, so the last step is going back to it. --}}
 @php
     $at = (int) ($at ?? 1);
-    // Four since 2026-12-15 (no free plan): the plan, the account, the email link, the payment.
-    $labels = ['Your plan', 'Your details', 'Confirm your email', 'Pay and start'];
+    // Four since 2026-12-15 (no free plan): the plan, the account, the payment, then the code to the email (the
+    // owner, same day: "user pays first before registration").
+    $labels = ['Your plan', 'Your details', 'Pay', 'Verify your account'];
 @endphp
 @once
     <style>

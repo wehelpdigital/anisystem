@@ -52,32 +52,10 @@ class LoginController extends Controller
             ]);
         }
 
-        if ($user->status === 'pending') {
-            // Right person, right password — the address just hasn't been
-            // proven yet. Park the email so the notice page can resend.
-            $request->session()->put('signup.email', $user->email);
-
-            return redirect()->route('verify.notice')
-                ->with('error', 'Your registration is not complete yet. Tap the link we emailed you to finish it.');
-        }
-
-        if ($user->status !== 'active') {
+        if (! in_array($user->status, ['pending', 'active'], true)) {
             throw ValidationException::withMessages([
                 'email' => 'Your account is disabled.',
             ]);
-        }
-
-        // An active account whose address was never proven confirms it first, like a new signup (2026-11-19).
-        if (\App\Support\EmailConfirm::needed($user)) {
-            $request->session()->put('signup.email', $user->email);
-            try {
-                \App\Support\EmailConfirm::send($user);
-            } catch (\Throwable $e) {
-                // The inbox page offers a fresh link.
-            }
-
-            return redirect()->route('verify.notice')
-                ->with('error', 'Please confirm your email first. We sent a link to your inbox.');
         }
 
         // A day of idleness ends the session; "Keep me logged in" adds the
@@ -89,6 +67,26 @@ class LoginController extends Controller
         // Claim the single active-session slot for this login (see
         // EnforceSingleSession) — any other open session is superseded.
         $user->forceFill(['currentSessionId' => $request->session()->getId()])->saveQuietly();
+
+        // Right person, right password, but the signup is not finished (2026-12-15): the payment first, then the
+        // 3 digit code. Signed in, they reach only those (EnsureEmailConfirmed).
+        if ($user->status === 'pending') {
+            $request->session()->put('signup.email', $user->email);
+            $paid = \App\Support\SignupFlow::paid($user);
+
+            return redirect()->to(\App\Support\SignupFlow::next($user, $request))
+                ->with('error', $paid
+                    ? 'Your registration is not complete yet. Verify your account with the 3 digit code we email you.'
+                    : 'Your registration is not complete yet. Pay for your plan, then verify your account to finish it.');
+        }
+
+        // An active account whose address was never proven confirms it first, with a code (2026-11-19, 2026-12-15).
+        if (\App\Support\EmailConfirm::needed($user)) {
+            $request->session()->put('signup.email', $user->email);
+
+            return redirect()->route('verify.notice')
+                ->with('error', 'Please confirm your email first. We sent a 3 digit code to your inbox.');
+        }
 
         // More than one way to use this account — ask which, rather than
         // guessing and making them undo it.

@@ -5,7 +5,7 @@
      PHP 195 a month", the regular price beside it while the visitor's offer clock runs (App\Support\Offer), and the
      tools that come with it, each with what it does. Four readers:
        a guest: the offer, then the signup with the page waiting (?read=);
-       signed in, the email not confirmed: the link again;
+       signed in, the signup or the email not finished: the code page (the payment first for a new signup);
        signed in with no plan: the same offer, to the plans page;
        on a plan that does not open this page (the Nutrient guides are Punla's): the upgrade to that plan. --}}
 @php
@@ -41,17 +41,18 @@
     <h2>{{ $title }}</h2>
 
     @if ($unconfirmed)
-        <p>{{ $tl
-            ? 'Hindi pa tapos ang pag-register mo hangga\'t hindi mo napipindot ang link na ipapadala namin sa email mo. Pindutin ito, piliin ang plan mo, at bubukas ang pahina.'
-            : 'Your registration is not complete until you tap the link we email you. Tap it, choose your plan, and the page opens.' }}</p>
+        {{-- A signup not finished (the payment, then the 3 digit code, 2026-12-15), or an older account asked for its
+             code: the code page takes them to whichever step is next, and back here after. --}}
+        @php $gPending = auth()->user()->status === 'pending'; @endphp
+        <p>{{ $gPending
+            ? ($tl ? 'Hindi pa tapos ang pag-register mo. Bayaran ang plan mo, tapos i-type ang 3 digit code na ipapadala namin sa email mo. Bubukas ang pahina pagkatapos.'
+                   : 'Your registration is not complete yet. Pay for your plan, then type the 3 digit code we email you, and the page opens.')
+            : ($tl ? 'I-type ang 3 digit code na ipapadala namin sa email mo, at bubukas ang pahina.'
+                   : 'Type the 3 digit code we email you, and the page opens.') }}</p>
         <div class="sp-gate-acts">
-            <form method="POST" action="{{ route('verify.mine') }}">
-                @csrf
-                <input type="hidden" name="read" value="{{ $here }}">
-                <button type="submit" class="btn btn-accent">{{ $tl ? 'Ipadala ang link' : 'Send me the link' }}</button>
-            </form>
+            <a href="{{ route('verify.notice', ['read' => $here]) }}" class="btn btn-accent">{{ $gPending ? ($tl ? 'Tapusin ang sign up' : 'Finish my sign up') : ($tl ? 'Ipadala ang code' : 'Send me the code') }}</a>
         </div>
-        <p class="sp-gate-free" aria-live="polite">{{ session('gate.sent') ?: (($tl ? 'Ipapadala sa ' : 'It goes to ') . auth()->user()->email . '.') }}</p>
+        <p class="sp-gate-free">{{ ($tl ? 'Ipapadala sa ' : 'It goes to ') . auth()->user()->email . '.' }}</p>
     @else
         @if (! empty($lead))<p>{{ $lead }}</p>@endif
         <div class="sp-gate-price">

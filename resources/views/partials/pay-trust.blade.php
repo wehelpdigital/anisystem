@@ -1,7 +1,7 @@
 {{-- How a buyer can pay, and that it is safe (2026-12-15, the owner: "add some things like secured purchase icon, gcash
      logo, and PayPal logo, and bank accepted"). Under the plan wizard's buttons and on the checkout's first step.
-     The GCash QR is a QR Ph code, so any bank app that scans QR pays it too. PayPal's logo shows only while PayPal is
-     switched on in the mother (App\Support\PaypalPay::active()): a buyer who sees it must find it at checkout.
+     The GCash QR is a QR Ph code, so any bank app that scans QR pays it too. The PayPal logo always shows (the owner,
+     same day: "add PayPal and remove the any qr wallet"); until PayPal is set up, the checkout shows it locked.
      @include('partials.pay-trust') --}}
 <div class="ptr">
     <p class="ptr-sec">
@@ -10,16 +10,10 @@
     </p>
     <ul class="ptr-row" aria-label="Ways to pay">
         <li class="ptr-logo"><img src="{{ asset('images/pay/gcash.svg') }}" alt="GCash" width="88" height="21" loading="lazy"></li>
-        @if (\App\Support\PaypalPay::active())
-            <li class="ptr-logo"><img src="{{ asset('images/pay/paypal.svg') }}" alt="PayPal" width="79" height="21" loading="lazy"></li>
-        @endif
+        <li class="ptr-logo"><img src="{{ asset('images/pay/paypal.svg') }}" alt="PayPal" width="79" height="21" loading="lazy"></li>
         <li class="ptr-chip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9.5L12 4l9 5.5M5 10v7m4.7-7v7m4.6-7v7M19 10v7M3.5 20h17"/></svg>
             Banks accepted
-        </li>
-        <li class="ptr-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path stroke-linecap="round" d="M14 14h2.5v2.5M20 14v.01M14 20h.01M17 20h3v-3"/></svg>
-            Any QR wallet
         </li>
     </ul>
 </div>

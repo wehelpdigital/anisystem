@@ -138,7 +138,10 @@ final class SignupAlert
             'memberPhone' => e((string) $user->phone) ?: 'Not given',
             'occupation' => e(User::OCCUPATIONS[$user->occupation] ?? '') ?: 'Not given',
             'signupWay' => $google ? 'Google' : 'the email form',
-            'confirmState' => $google ? 'Yes, Google vouched for it' : 'Not yet, the link is in their inbox',
+            // The farm, the study or the reason, and where they say they heard of us (SignupAnswers, 2026-12-15).
+            'aboutThem' => e(SignupAnswers::about(SignupAnswers::of((int) $user->id))),
+            'heardFrom' => e(SignupAnswers::heard(SignupAnswers::of((int) $user->id))),
+            'confirmState' => $google ? 'Yes, Google vouched for it' : 'Not yet: they pay first, then type the code we email them',
             'planPicked' => $plan !== '' ? e((string) (config('tiers.' . $plan . '.name') ?: $plan)) : 'None yet, they choose one before paying',
             'guidePage' => $guide !== '' ? $page($guide) : 'No guide, they came for the app',
             'cameFrom' => e($from),

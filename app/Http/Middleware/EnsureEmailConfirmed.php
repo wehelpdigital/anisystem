@@ -3,65 +3,73 @@
 namespace App\Http\Middleware;
 
 use App\Support\EmailConfirm;
+use App\Support\SignupFlow;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * A signed in account whose email was never confirmed (App\Support\EmailConfirm::needed) goes no further
- * (2026-11-19, the owner: "they should be verified first, we need to verify the emails"). The login already
- * refuses one; this catches a session that was open before the rule, or kept by "keep me logged in". The
- * account is signed out, a link goes to its inbox, and it lands on the "check your inbox" page, exactly as a new
- * signup does. Every page, the members' guides included: a guide opens in full only to a confirmed member.
- * An admin looking through a client's eyes (impersonation) is never stopped.
+ * A signed in account that is not finished goes no further than its next step.
+ *
+ * Two kinds: a signup still 'pending' (2026-12-15, the owner: the payment first, then the email, "so that user pays
+ * first before registration"), which reaches the checkout, the plans and the code page; and an older active account
+ * whose email was never confirmed (App\Support\EmailConfirm::needed, 2026-11-19, the owner: "they should be verified
+ * first"), which reaches the code page. Every other page of the app sends them to that step; the public site stays
+ * open. An admin looking through a client's eyes (impersonation) is never stopped.
  */
 class EnsureEmailConfirmed
 {
-    /** The way out, untouched. */
-    private const OPEN = ['logout', 'admin.return'];
+    /** The way out, and the code page with its buttons and the old emailed link. */
+    private const OPEN = ['logout', 'admin.return', 'verify.*'];
 
-    /**
-     * The inbox page, its buttons and the link the mail carries are guest doors: an account still signed in there
-     * (a phone that kept its login taps the link) is signed out and the door opens as for a guest, so the link it
-     * tapped still works instead of being bounced away.
-     */
-    private const INBOX = ['verify.notice', 'verify.status', 'verify.resend', 'verify.email'];
+    /** What a pending signup may also reach: paying, choosing the plan, and the app page's own housekeeping calls. */
+    private const PAYING = [
+        'checkout', 'checkout.*', 'plans.choose', 'pageviews.seen', 'track',
+        'notifications.count', 'notifications.seen', 'tutorial.dismiss', 'review.dismiss',
+    ];
 
     public function handle(Request $request, Closure $next): Response
     {
         $user = Auth::user();
-        if (! $user || ! $request->hasSession() || $request->session()->has('admin_impersonator') || ! EmailConfirm::needed($user)) {
+        if (! $user || ! $request->hasSession() || $request->session()->has('admin_impersonator')) {
+            return $next($request);
+        }
+        $pending = $user->status === 'pending';
+        if (! $pending && ! EmailConfirm::needed($user)) {
             return $next($request);
         }
         $door = (string) optional($request->route())->getName();
-        if (in_array($door, self::OPEN, true)) {
-            return $next($request);
-        }
-        $email = (string) $user->email;
-        if (in_array($door, self::INBOX, true)) {
-            Auth::guard('web')->logout();
-            $request->session()->migrate(true);
-            $request->session()->put('signup.email', $email);
-
+        if (($door !== '' && Str::is(self::OPEN, $door)) || ($pending && $door !== '' && Str::is(self::PAYING, $door))
+            || ! $this->membersOnly($request)) {
             return $next($request);
         }
 
-        try {
-            EmailConfirm::send($user);
-        } catch (\Throwable $e) {
-            // The page still says what to do and offers a fresh link.
-        }
-        Auth::guard('web')->logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-        $request->session()->put('signup.email', $email);
-
-        $say = 'Please confirm your email first. We sent a link to your inbox.';
-        if ($request->expectsJson()) {
-            return response()->json(['success' => false, 'message' => $say, 'needConfirm' => true], 401);
+        $to = SignupFlow::next($user, $request);
+        $say = $pending && $to !== route('verify.notice')
+            ? 'Your registration is not complete yet. Pay for your plan, then verify your account.'
+            : 'Please confirm your email first. Type the 3 digit code we send to your inbox.';
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json(['success' => false, 'message' => $say, 'needConfirm' => true, 'url' => $to], 401);
         }
 
-        return redirect()->route('verify.notice')->with('error', $say);
+        return redirect()->to($to)->with('error', $say);
+    }
+
+    /** Whether the page is the app's (behind the login), not the public site's. */
+    private function membersOnly(Request $request): bool
+    {
+        $route = $request->route();
+        if (! $route) {
+            return false;
+        }
+        foreach ($route->gatherMiddleware() as $m) {
+            if (is_string($m) && ($m === 'auth' || str_starts_with($m, 'auth:'))) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

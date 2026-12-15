@@ -25,6 +25,11 @@ class CheckoutController extends Controller
     {
         $user = $request->user();
         $this->orders->expireStale($user);
+        // A signup not finished yet (2026-12-15): the payment is its third step. Once a receipt is in, the code is next.
+        $signup = $user->status === 'pending';
+        if ($signup && ! $request->filled('order') && \App\Support\SignupFlow::paid($user)) {
+            return redirect()->route('verify.notice');
+        }
 
         $order = null;
         if ($request->filled('order')) {
@@ -68,6 +73,7 @@ class CheckoutController extends Controller
             'fees' => array_map(fn ($k) => ManualPay::fee($k, $price), array_combine(array_keys($methods), array_keys($methods))),
             'isPh' => Region::ph(),
             'current' => $user->planTier(),
+            'signup' => $signup,
         ]);
     }
 
@@ -98,6 +104,8 @@ class CheckoutController extends Controller
         } catch (RuntimeException $e) {
             return response()->json(['success' => false, 'message' => $e->getMessage()], 409);
         }
+
+        \App\Support\SignupFlow::afterPayment($request->user(), $request);
 
         return response()->json(['success' => true, 'restart' => ! empty($done['restart']), 'data' => $this->payload($done['order'])]);
     }
@@ -173,6 +181,9 @@ class CheckoutController extends Controller
                 }
             });
         }
+
+        // A signup whose address was proven before the payment (Google, an old emailed link) is finished by it.
+        \App\Support\SignupFlow::afterPayment($request->user(), $request);
 
         return response()->json(['success' => true, 'data' => $this->payload($order->fresh())]);
     }

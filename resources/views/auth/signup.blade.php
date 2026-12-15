@@ -92,6 +92,26 @@
         html.dark .su-who-o { background: #111827; border-color: #4b5563; color: #e5e7eb; }
         html.dark .su-who-o.is-on { background: #142010; border-color: #a8cc7e; color: #d9ebc4; box-shadow: 0 0 0 3px rgb(168 204 126 / .18); }
         @media (prefers-reduced-motion: reduce) { .su-who-o, .su-who-i { transition: none; } .su-who-o.is-on .su-who-i { transform: none; } }
+        /* The chosen one's own questions (2026-12-15): a soft panel under the three choices. */
+        .su-more { display: grid; gap: 1rem; padding: .95rem .95rem 1rem; border-radius: 1rem; background: #f6f9f1; border: 1px solid #dfe9d2; }
+        .su-more[hidden], [data-show-when][hidden] { display: none; }
+        .su-opt { font-weight: 600; font-size: .78rem; color: #6b7280; }
+        .su-ha { display: flex; align-items: center; gap: .6rem; }
+        .su-ha .form-input { max-width: 9rem; }
+        .su-ha span { font-size: .9rem; font-weight: 700; color: #4b5563; }
+        .su-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+        .su-chip { position: relative; display: flex; align-items: center; gap: .55rem; padding: .65rem .75rem; border-radius: .85rem; border: 1.5px solid #d1d5db; background: #fff;
+            font-size: .86rem; font-weight: 700; color: #374151; cursor: pointer;
+            transition: border-color .28s cubic-bezier(.22,1,.36,1), background .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1), color .28s cubic-bezier(.22,1,.36,1); }
+        .su-chip input { flex: none; width: 1.05rem; height: 1.05rem; margin: 0; accent-color: #4a7c2a; }
+        .su-chip:hover { border-color: #9cbf7a; }
+        .su-chip:has(input:checked) { border-color: #4a7c2a; background: #f3f8ec; color: #2d5016; box-shadow: 0 0 0 3px rgb(74 124 42 / .14); }
+        .su-chips:has(input[aria-invalid="true"]) .su-chip { border-color: #f87171; }
+        html.dark .su-more { background: #0f1a0a; border-color: #23361a; }
+        html.dark .su-chip { background: #111827; border-color: #4b5563; color: #e5e7eb; }
+        html.dark .su-chip:has(input:checked) { background: #142010; border-color: #a8cc7e; color: #d9ebc4; }
+        html.dark .su-ha span { color: #d1d5db; }
+        @media (prefers-reduced-motion: reduce) { .su-chip { transition: none; } }
         @media (prefers-reduced-motion: reduce) { .su-sum, .su-read, .su-mean, .su-form .form-error { animation: none; } .su-go .su-spin { animation-duration: 2.4s; } }
     </style>
 @endpush
@@ -122,7 +142,8 @@
         @include('auth.partials.signup-steps', ['at' => $suAccountFirst ? 2 : 1, 'reading' => $reading])
 
         {{-- Registering is buying (2026-12-15, the owner: "registration is payment process as well"): the plan first,
-             each plan above it offered once, then the account, the email link and the payment (CheckoutController). --}}
+             each plan above it offered once, then the account, the payment (CheckoutController) and last the 3 digit
+             code to the email (the owner, same day: "user pays first before registration"). --}}
         <div id="suPlanStep" @if ($suAccountFirst) hidden @endif>
             @include('partials.plan-wizard', ['pwStart' => $start, 'pwMode' => 'signup', 'pwSkip' => request('from') === 'pricing'])
         </div>
@@ -140,7 +161,7 @@
                 <div class="min-w-0">
                     <p class="su-read-k">You were reading</p>
                     <p class="su-read-t">{{ $reading['title'] }}</p>
-                    <p class="su-read-s">Make your account, confirm your email and pay for your plan. We bring you right back to this guide.</p>
+                    <p class="su-read-s">Make your account, pay for your plan and verify your account. We bring you right back to this guide.</p>
                 </div>
             </div>
         @endif
@@ -188,6 +209,86 @@
                         @endforeach
                     </fieldset>
                     @error('occupation') <p class="form-error" id="whoErr" data-server-err>{{ $message }}</p> @enderror
+                </div>
+
+                {{-- The questions of the one they chose (2026-12-15, the owner: a farmer's province, hectares and crops; a
+                     student's purpose, with a box for "Others"; anyone else's reason for joining). Kept in
+                     as_signup_answers (App\Support\SignupAnswers); a hidden panel's fields are not sent. --}}
+                @php
+                    $A = \App\Support\SignupAnswers::class;
+                    $suCrops = array_map('strval', (array) old('crops', []));
+                @endphp
+                <div class="su-more" data-who-panel="farmer" @if ($suWho !== 'farmer') hidden @endif>
+                    <div data-field>
+                        <label for="farmProvince" class="form-label">Where is your farm?</label>
+                        <select id="farmProvince" name="farmProvince" class="form-input" autocomplete="address-level1" @error('farmProvince') aria-invalid="true" @enderror
+                            data-need="Please choose the province where your farm is.">
+                            <option value="">Choose the province</option>
+                            @foreach ($A::PROVINCES as $prov)
+                                <option value="{{ $prov }}" @selected(old('farmProvince') === $prov)>{{ $prov }}</option>
+                            @endforeach
+                        </select>
+                        @error('farmProvince') <p class="form-error" data-server-err>{{ $message }}</p> @enderror
+                    </div>
+                    <div data-field>
+                        <label for="farmHectares" class="form-label">How many hectares do you plant?</label>
+                        <div class="su-ha">
+                            <input id="farmHectares" name="farmHectares" type="number" inputmode="decimal" step="0.01" min="0.01" max="100000" value="{{ old('farmHectares') }}"
+                                class="form-input" placeholder="1.5" @error('farmHectares') aria-invalid="true" @enderror
+                                data-need="Please enter how many hectares you plant." data-min="0.01">
+                            <span aria-hidden="true">hectares</span>
+                        </div>
+                        <p class="form-hint">A rough number is fine. Half a hectare is 0.5.</p>
+                        @error('farmHectares') <p class="form-error" data-server-err>{{ $message }}</p> @enderror
+                    </div>
+                    <div data-field>
+                        <p class="form-label" id="cropsLabel">What do you plant? <span class="su-opt">Tick all that apply</span></p>
+                        <div class="su-chips" role="group" aria-labelledby="cropsLabel">
+                            @foreach ($A::CROPS as $k => $label)
+                                <label class="su-chip">
+                                    <input type="checkbox" name="crops[]" value="{{ $k }}" @checked(in_array($k, $suCrops, true))
+                                        @if ($loop->first) data-need="Please tick at least one crop you plant." data-group @endif
+                                        @error('crops') aria-invalid="true" @enderror>
+                                    <span>{{ $label }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                        @error('crops') <p class="form-error" data-server-err>{{ $message }}</p> @enderror
+                    </div>
+                </div>
+
+                <div class="su-more" data-who-panel="student" @if ($suWho !== 'student') hidden @endif>
+                    <div data-field>
+                        <p class="form-label" id="purposeLabel">What is it for?</p>
+                        <div class="su-chips" role="radiogroup" aria-labelledby="purposeLabel">
+                            @foreach ($A::STUDENT_PURPOSES as $k => $label)
+                                <label class="su-chip">
+                                    <input type="radio" name="studentPurpose" value="{{ $k }}" @checked(old('studentPurpose') === $k)
+                                        @if ($loop->first) data-need="Please choose what it is for." @endif
+                                        @error('studentPurpose') aria-invalid="true" @enderror>
+                                    <span>{{ $label }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                        @error('studentPurpose') <p class="form-error" data-server-err>{{ $message }}</p> @enderror
+                    </div>
+                    <div data-field data-show-when="studentPurpose=others" @if (old('studentPurpose') !== 'others') hidden @endif>
+                        <label for="purposeText" class="form-label">Tell us what it is for</label>
+                        <input id="purposeText" name="purposeText" type="text" maxlength="300" value="{{ old('purposeText') }}" class="form-input"
+                            placeholder="A farm plan for our school garden" @error('purposeText') aria-invalid="true" @enderror
+                            data-need="Please tell us what it is for.">
+                        @error('purposeText') <p class="form-error" data-server-err>{{ $message }}</p> @enderror
+                    </div>
+                </div>
+
+                <div class="su-more" data-who-panel="other" @if ($suWho !== 'other') hidden @endif>
+                    <div data-field>
+                        <label for="joinPurpose" class="form-label">Why are you joining anee.io?</label>
+                        <input id="joinPurpose" name="joinPurpose" type="text" maxlength="300" value="{{ old('joinPurpose') }}" class="form-input"
+                            placeholder="I run my family's farm from the city" @error('joinPurpose') aria-invalid="true" @enderror
+                            data-need="Please tell us why you are joining.">
+                        @error('joinPurpose') <p class="form-error" data-server-err>{{ $message }}</p> @enderror
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -266,6 +367,33 @@
                     @error('password') <p class="form-error" id="passwordErr" data-server-err>{{ $message }}</p> @enderror
                 </div>
 
+                {{-- Typed twice (2026-12-15, the owner: "also add a confirm password field in that page"). --}}
+                <div data-field>
+                    <label for="password_confirmation" class="form-label">Confirm password</label>
+                    <input id="password_confirmation" name="password_confirmation" type="password" class="form-input" required autocomplete="new-password"
+                        data-need="Please type your password again." data-same="password">
+                </div>
+
+                {{-- Where they heard of us (2026-12-15, the owner), with a box for "Others". --}}
+                <div data-field>
+                    <label for="heardFrom" class="form-label">Where did you hear about us?</label>
+                    <select id="heardFrom" name="heardFrom" class="form-input" @error('heardFrom') aria-invalid="true" @enderror
+                        data-need="Please tell us where you heard about us.">
+                        <option value="">Choose one</option>
+                        @foreach ($A::HEARD as $k => $label)
+                            <option value="{{ $k }}" @selected(old('heardFrom') === $k)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                    @error('heardFrom') <p class="form-error" data-server-err>{{ $message }}</p> @enderror
+                </div>
+                <div data-field data-show-when="heardFrom=others" @if (old('heardFrom') !== 'others') hidden @endif>
+                    <label for="heardText" class="form-label">Tell us where</label>
+                    <input id="heardText" name="heardText" type="text" maxlength="150" value="{{ old('heardText') }}" class="form-input"
+                        placeholder="A radio show, a seminar, a poster" @error('heardText') aria-invalid="true" @enderror
+                        data-need="Please tell us where you heard about us.">
+                    @error('heardText') <p class="form-error" data-server-err>{{ $message }}</p> @enderror
+                </div>
+
                 {{-- The agreement (2026-10-28, the owner: "in the registration of anee.io, add a eula"): ticked, and kept
                      with its version (App\Support\Legal). --}}
                 <div data-field>
@@ -279,9 +407,9 @@
 
                 <button type="submit" class="btn btn-accent btn-lg w-full su-go" id="suGo">
                     <span class="su-spin" aria-hidden="true"></span>
-                    <span id="suGoText">Create my account</span>
+                    <span id="suGoText">Continue to payment</span>
                 </button>
-                <p class="text-center text-sm text-gray-500">We will email you a link. Tap it, then pay for your plan, and your farm opens.</p>
+                <p class="text-center text-sm text-gray-500">Your account is saved when you tap this. Next you pay for your plan. Last, you verify your account with a 3 digit code we email you, and your farm opens.</p>
             </form>
         </div>
         </div>
@@ -324,12 +452,17 @@
 
         // ---- the checks, as they type (the server still has the last word) ----
         const wrong = (f) => {
+            // A question of another choice, or a box for "Others" not asked for: nothing to check.
+            if (f.disabled || f.closest('[hidden]')) return '';
+            if (f.type === 'checkbox' && 'group' in f.dataset) return form.querySelector('[name="' + f.name + '"]:checked') ? '' : f.dataset.need;
             if (f.type === 'checkbox') return f.checked ? '' : f.dataset.need;
             if (f.type === 'radio') return form.querySelector('[name="' + f.name + '"]:checked') ? '' : f.dataset.need;
             const v = f.value.trim();
             if (!v) return f.dataset.need || '';
             if (f === email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'That email address does not look right. Please check it.';
             if (f === pw && f.value.length < 8) return 'Your password needs at least 8 characters.';
+            if (f.dataset.same && v !== ($(f.dataset.same)?.value || '').trim()) return 'The two passwords do not match. Please type the same one twice.';
+            if (f.dataset.min && !(parseFloat(v) >= parseFloat(f.dataset.min))) return f.dataset.need;
             if (f === phone && f.dataset.rule) {
                 try { if (!new RegExp(f.dataset.rule).test(v.replace(/[\s\-().]+/g, ''))) return f.dataset.ruleSays || 'Please check your mobile number.'; } catch (e) {}
             }
@@ -382,6 +515,43 @@
         who.forEach((r) => r.addEventListener('change', paintWho));
         paintWho();
 
+        // ---- the chosen one's questions: its panel slides in, the others go and are not sent ----
+        const panels = [...form.querySelectorAll('[data-who-panel]')];
+        const lock = (box, off) => box.querySelectorAll('input, select, textarea').forEach((i) => { i.disabled = off; });
+        const showBox = (box, on, animate) => {
+            const was = !box.hidden;
+            box.hidden = !on;
+            lock(box, !on);
+            if (on && !was && animate) { box.classList.remove('su-in'); void box.offsetWidth; box.classList.add('su-in'); }
+        };
+        // "Others" opens its own box (the student's purpose, where they heard of us).
+        const whens = [...form.querySelectorAll('[data-show-when]')];
+        const paintWhens = (animate) => whens.forEach((box) => {
+            const [name, value] = box.dataset.showWhen.split('=');
+            const picked = form.querySelector('[name="' + name + '"]:checked') || form.querySelector('select[name="' + name + '"]');
+            const inPanel = box.closest('[data-who-panel]');
+            showBox(box, !!picked && picked.value === value && !(inPanel && inPanel.hidden), animate);
+        });
+        const paintPanels = (animate) => {
+            const on = who.find((r) => r.checked)?.value || '';
+            panels.forEach((p) => showBox(p, p.dataset.whoPanel === on, animate));
+            paintWhens(animate);
+        };
+        who.forEach((r) => r.addEventListener('change', () => paintPanels(true)));
+        form.addEventListener('change', (e) => {
+            if (e.target.name === 'studentPurpose' || e.target.name === 'heardFrom') {
+                paintWhens(true);
+                const box = form.querySelector('[data-show-when="' + e.target.name + '=others"]');
+                if (box && !box.hidden && e.target.value === 'others') setTimeout(() => box.querySelector('input')?.focus({ preventScroll: true }), 60);
+            }
+            // A ticked crop or a chosen purpose clears the group's error.
+            const f = fields.find((x) => x.name === e.target.name);
+            if (f && f !== e.target && f.getAttribute('aria-invalid') === 'true') say(f, wrong(f));
+        });
+        paintPanels(false);
+        // The second password is judged again while the first changes.
+        pw?.addEventListener('input', () => { const c = $('password_confirmation'); if (c && c.getAttribute('aria-invalid') === 'true') say(c, wrong(c)); });
+
         // ---- the password counts down to eight ----
         const count = $('pwCount'), countText = $('pwCountText');
         const paintCount = () => {
@@ -396,10 +566,12 @@
             b.setAttribute('aria-pressed', on ? 'true' : 'false');
             b.setAttribute('aria-label', on ? 'Hide the password' : 'Show the password');
             pw.type = on ? 'text' : 'password';
+            const c = $('password_confirmation');
+            if (c) c.type = pw.type;
             pw.focus({ preventScroll: true });
         });
 
-        // ---- "Did you mean juan@gmail.com?": a typo in the address loses the link ----
+        // ---- "Did you mean juan@gmail.com?": a typo in the address loses the code ----
         // Real mail homes, so mail.com is never "corrected" to gmail.com.
         const HOMES = ['gmail.com', 'yahoo.com', 'yahoo.com.ph', 'ymail.com', 'outlook.com', 'outlook.ph', 'hotmail.com', 'live.com', 'icloud.com', 'me.com',
             'rocketmail.com', 'mail.com', 'email.com', 'aol.com', 'gmx.com', 'proton.me', 'protonmail.com', 'zoho.com', 'yandex.com', 'deped.gov.ph', 'up.edu.ph'];
@@ -457,7 +629,7 @@
             goText.textContent = 'Making your account…';
         });
         // Back from the next page (the browser's own copy): the button works again.
-        window.addEventListener('pageshow', () => { sent = false; go.classList.remove('is-busy'); go.removeAttribute('aria-disabled'); goText.textContent = 'Create my account'; });
+        window.addEventListener('pageshow', () => { sent = false; go.classList.remove('is-busy'); go.removeAttribute('aria-disabled'); goText.textContent = 'Continue to payment'; });
 
         // After a refused try, the first field to fix gets the caret.
         const bad = form.querySelector('[aria-invalid="true"]');

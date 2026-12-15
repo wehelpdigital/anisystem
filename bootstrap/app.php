@@ -168,6 +168,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // Up to three "confirm your email" reminders (2026-12-01): hourly, so each lands near the hour its
         // person signed up; the class itself keeps to 7 in the morning until 9 at night, Manila.
         $schedule->command('verify:remind')->hourlyAt(25)->withoutOverlapping(30)->runInBackground();
+        // A signup that stopped before paying (2026-12-15): up to three emails, hourly, 7 in the morning to 9 at night.
+        $schedule->command('signup:remind')->hourlyAt(35)->withoutOverlapping(30)->runInBackground();
         // The newsletter (2026-10-17): lists kept in step, timed emails at their
         // hour, and the day's campaigns once, after the send time (6:00 in the
         // morning, Philippine time, the owner) and the morning's news roundup

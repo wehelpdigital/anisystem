@@ -22,7 +22,7 @@ use Illuminate\Support\Carbon;
  * alone: a reminder out of nowhere a month later reads as spam. Sent between 7 in the morning and 9 at night, Manila.
  *
  * HOW. Templates confirm_reminder_1..3 (AniSystemEmailTemplateSeeder, edited in the mother app), each with a fresh
- * 3 day link. The mail book row (relatedType user, relatedId the account) is the record that a reminder was sent; a
+ * 3 digit code and the login button (since 2026-12-15; a fresh 3 day link before). The mail book row (relatedType user, relatedId the account) is the record that a reminder was sent; a
  * failed row is retried by the queue, never sent twice. Confirming stops the run at once: emailVerifiedAt is set.
  */
 final class ConfirmReminders
@@ -82,7 +82,9 @@ final class ConfirmReminders
                     return EmailConfirm::needed($u);
                 }
 
-                return ! $u->isSuperAdmin() && EmailConfirm::reachable($u);
+                // Since 2026-12-15 the payment comes first: a signup that has not paid gets the payment reminders
+                // (SignupReminders), and only one that paid and never typed its code gets these.
+                return ! $u->isSuperAdmin() && EmailConfirm::reachable($u) && SignupFlow::paid($u);
             })
             ->values();
     }
@@ -91,7 +93,8 @@ final class ConfirmReminders
     public static function dueStep(User $user, Carbon $now): ?int
     {
         $email = trim((string) $user->email);
-        $firstAsk = AsEmailTask::where('toEmail', $email)->where('templateKey', 'email_verification')->min('created_at');
+        // The first ask: the link, or since 2026-12-15 the 3 digit code (mailed after the payment).
+        $firstAsk = AsEmailTask::where('toEmail', $email)->whereIn('templateKey', ['email_verification', 'email_code'])->min('created_at');
         $anchor = $firstAsk ? Carbon::parse($firstAsk) : $user->created_at;
         if (! $anchor || $anchor->lt($now->copy()->subDays(self::WINDOW_DAYS))) {
             return null;
@@ -108,7 +111,7 @@ final class ConfirmReminders
         if ($last && $now->lt(Carbon::parse($last)->addHours(self::GAP_HOURS))) {
             return null;
         }
-        $lastAsk = AsEmailTask::where('toEmail', $email)->where('templateKey', 'email_verification')->max('created_at');
+        $lastAsk = AsEmailTask::where('toEmail', $email)->whereIn('templateKey', ['email_verification', 'email_code'])->max('created_at');
         if ($lastAsk && $now->lt(Carbon::parse($lastAsk)->addHours(20))) {
             return null;
         }
@@ -125,7 +128,9 @@ final class ConfirmReminders
             return false;
         }
 
-        return $mail->sendTemplateToUser($key, $user, ['verifyUrl' => EmailConfirm::link($user)], [
+        // A fresh 3 digit code, and the way in to type it (2026-12-15: a code, not a link). The tag keeps its old
+        // name, so a template edited in the mother app still has a working button.
+        return $mail->sendTemplateToUser($key, $user, ['verifyUrl' => route('login'), 'code' => EmailConfirm::newCode($user)], [
             'relatedType' => 'user',
             'relatedId' => $user->id,
         ]);

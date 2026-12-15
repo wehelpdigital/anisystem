@@ -606,16 +606,6 @@ Route::middleware(['guest', 'no-cache'])->group(function () {
     Route::get('/signup', [App\Http\Controllers\Auth\RegisterController::class, 'show'])->name('signup');
     Route::post('/signup', [App\Http\Controllers\Auth\RegisterController::class, 'register'])->name('signup.attempt');
 
-    // Email confirmation: the notice page, the resend button, and the signed
-    // link the mail carries. Guests only — a logged-in member has no business
-    // here, and the verify link itself logs the person in.
-    Route::get('/verify-notice', [App\Http\Controllers\Auth\RegisterController::class, 'notice'])->name('verify.notice');
-    // The notice page asks whether its address was confirmed in another browser (2026-11-16).
-    Route::get('/verify-status', [App\Http\Controllers\Auth\RegisterController::class, 'status'])
-        ->name('verify.status')->middleware('throttle:40,10');
-    Route::post('/verify-resend', [App\Http\Controllers\Auth\RegisterController::class, 'resend'])
-        ->name('verify.resend')->middleware('throttle:5,10');
-
     // "Continue with Google" — the buttons render only when configured.
     Route::get('/auth/google', [App\Http\Controllers\Auth\GoogleAuthController::class, 'redirect'])->name('google.redirect');
     Route::get('/auth/google/callback', [App\Http\Controllers\Auth\GoogleAuthController::class, 'callback'])->name('google.callback');
@@ -627,6 +617,21 @@ Route::middleware(['guest', 'no-cache'])->group(function () {
 });
 
 Route::post('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout')->middleware('auth');
+
+// The code page, the last step of a signup (2026-12-15, the owner: the payment first, then "a code entered in the
+// verification, not link ... 3 digit code"). Not guest doors: the person on them is signed in as the account that is
+// not finished (EnsureEmailConfirmed keeps it to its next step), which is how a typed code is tied to a password.
+Route::middleware('no-cache')->group(function () {
+    Route::get('/verify-notice', [App\Http\Controllers\Auth\RegisterController::class, 'notice'])->name('verify.notice');
+    Route::get('/verify-status', [App\Http\Controllers\Auth\RegisterController::class, 'status'])
+        ->name('verify.status')->middleware('throttle:40,10');
+    Route::post('/verify-resend', [App\Http\Controllers\Auth\RegisterController::class, 'resend'])
+        ->name('verify.resend')->middleware('throttle:6,10');
+    Route::post('/verify-code', [App\Http\Controllers\Auth\RegisterController::class, 'code'])
+        ->name('verify.code')->middleware(['auth', 'throttle:20,10']);
+    Route::post('/verify-change', [App\Http\Controllers\Auth\RegisterController::class, 'change'])
+        ->name('verify.change')->middleware(['auth', 'throttle:5,10']);
+});
 
 // The link a confirmation mail carries. Not a guest door since 2026-11-19: a signed in account whose email was never
 // confirmed (a crew login asked by a members' guide) taps it too, and it logs the person in either way.

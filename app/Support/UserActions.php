@@ -53,7 +53,7 @@ final class UserActions
 
     /** The deeds outside a season, said plainly (the season's own are the Logs diary's words). */
     private const SAYS = [
-        'signup.attempt' => 'Signed up', 'login.attempt' => 'Logged in', 'verify.resend' => 'Asked for the confirmation email again',
+        'signup.attempt' => 'Signed up', 'login.attempt' => 'Logged in', 'verify.resend' => 'Asked for a new email code', 'verify.code' => 'Typed the email code', 'verify.change' => 'Changed the signup email',
         'password.email' => 'Asked for a password reset', 'password.update' => 'Set a new password',
         'account.password.update' => 'Changed their password', 'account.profile.update' => 'Updated their profile',
         'account.avatar' => 'Changed their photo', 'account.choose.apply' => 'Chose how they use the app',

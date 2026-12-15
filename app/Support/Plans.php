@@ -96,6 +96,8 @@ final class Plans
      * BASIC, one card a feature: [key, name, line, icon under public/images].
      */
     public const BASIC_CARDS = [
+        // The owner, 2026-12-15: "add in the feature of binhi the exclusive fb group" (App\Support\GroupInvite).
+        ['group', 'Level Up Farmers group', 'Our exclusive Facebook group, where members ask, share and learn with other farmers.', 'united.png'],
         ['schedule', 'Cropping schedules', 'Every season and lot, each task dated from the lot\'s own planting day.', 'icons/calendar.png'],
         ['lots', 'Lots', 'Each field with its own crop, variety and day count.', 'treasure-map.png'],
         ['today', 'Today\'s work', 'What each lot needs today, with its growth stage.', 'icons/soil-restoration.png'],
@@ -126,6 +128,7 @@ final class Plans
         'Workers and pay, inventory and expenses, observations and the harvest',
         'Realign by Anee: the true growth stage of a lot, on credits sold separately',
         'Works offline, on any phone',
+        'Level Up Farmers, our exclusive Facebook group',
     ];
 
     /** The old plans' keys, read as the plan that has what they had (Libre's price is Binhi's now). */

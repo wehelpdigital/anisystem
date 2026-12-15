@@ -216,9 +216,10 @@
     @if (\App\Support\Ads::wantsAdsenseScript())
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ \App\Support\Ads::adsenseClient() }}" crossorigin="anonymous"></script>
     @endif
-    {{-- The page right after the confirmation link (or a first Google login): the registration is finished, the ads hear it. --}}
-    @if (session('signup.done'))
-        @include('partials.ad-tags', ['registered' => true])
+    {{-- The page right after the signup form (the payment since 2026-12-15): a lead. The page right after the code
+         (or a first Google login): the registration is finished. The ads hear both. --}}
+    @if (session('signup.done') || session('signup.fresh'))
+        @include('partials.ad-tags', ['registered' => (bool) session('signup.done'), 'signedUp' => (bool) session('signup.fresh')])
     @endif
     @stack('head')
     {{-- Five pages pushed their whole stylesheet to a stack nobody rendered,

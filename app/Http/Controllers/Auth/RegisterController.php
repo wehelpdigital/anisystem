@@ -5,11 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\MailService;
-use App\Support\NewMemberWelcome;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\URL;
 use App\Support\SignIn;
 
 class RegisterController extends Controller
@@ -35,10 +31,9 @@ class RegisterController extends Controller
     }
 
     /**
-     * Email signup: the account is born 'pending' and nobody is logged in —
-     * the door opens from the link in the verification email. Until that
-     * click the address is unproven, and an unproven address gets no
-     * credits, no welcome mail, no session.
+     * Email signup: the account is born 'pending' and signed in, but it reaches only the payment and the code page
+     * (2026-12-15, the owner: the payment first, then the email, "so that user pays first before registration").
+     * The 3 digit code finishes it (SignupFlow); until then there is no welcome mail and no member.
      */
     public function register(Request $request)
     {
@@ -58,25 +53,35 @@ class RegisterController extends Controller
             'country' => $country,
         ]);
 
-        // A pending account holding this address is not a rival — it is this
-        // same person coming back before their link arrived (or after it
-        // expired). Resend instead of refusing.
+        // A pending account holding this address is this same person coming back before they finished. With its
+        // password they carry on where they stopped (the payment, then the code); without it, the login asks for it.
         $pending = User::active()
             ->whereRaw('LOWER(email) = ?', [mb_strtolower((string) $request->input('email'))])
             ->where('status', 'pending')
             ->first();
 
         if ($pending) {
-            // Their answer to "which best describes you" may have changed since the first try.
-            if (array_key_exists((string) $request->input('occupation'), User::OCCUPATIONS)) {
-                $pending->forceFill(['occupation' => (string) $request->input('occupation')])->saveQuietly();
+            if (! \Illuminate\Support\Facades\Hash::check((string) $request->input('password'), (string) $pending->password)) {
+                return back()->withInput($request->except('password'))->withErrors([
+                    'email' => 'This email already started a sign up. Log in with its password to finish it.',
+                ]);
             }
-            $this->sendVerification($pending);
+            // Their answers may have changed since the first try.
+            $occ = (string) $request->input('occupation');
+            $request->validate(['occupation' => ['required', 'in:' . implode(',', array_keys(User::OCCUPATIONS))]]
+                + \App\Support\SignupAnswers::rules($occ), \App\Support\SignupAnswers::MESSAGES + [
+                    'occupation.required' => 'Please choose the one that fits you best.',
+                ]);
+            $pending->forceFill(['occupation' => $occ])->saveQuietly();
+            \App\Support\SignupAnswers::record((int) $pending->id, $occ, $request);
             WelcomeController::keep((int) $pending->id, $request);
-            $request->session()->put('signup.email', $pending->email);
+            if ($request->filled('plan')) {
+                $request->session()->put('signup.plan', $request->input('plan'));
+            }
+            $this->signIn($pending, $request);
 
-            return redirect()->route('verify.notice')
-                ->with('success', 'Your registration is not complete yet: that email still waits to be confirmed. We sent you a new link.');
+            return redirect()->to(\App\Support\SignupFlow::next($pending, $request))
+                ->with('success', 'Welcome back. Your registration is not complete yet: pay for your plan, then verify your account.');
         }
 
         $data = $request->validate([
@@ -97,13 +102,14 @@ class RegisterController extends Controller
                     }
                 },
             ],
-            // One box with a show button (2026-11-16): typing it twice cost signups and caught nothing the reset link does not.
-            'password' => ['required', 'string', 'min:8'],
+            // Typed twice again since 2026-12-15 (the owner: "also add a confirm password field in that page").
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
             // The End User License Agreement (2026-10-28), ticked.
             'eula' => ['accepted'],
             // Who they are (2026-11-19, the owner): farmer, student or other, for the newsletter's segments.
             'occupation' => ['required', 'in:' . implode(',', array_keys(User::OCCUPATIONS))],
-        ], [
+        // What the farmer, the student or anyone else tells us, and where they heard of us (2026-12-15).
+        ] + \App\Support\SignupAnswers::rules((string) $request->input('occupation')), \App\Support\SignupAnswers::MESSAGES + [
             'eula.accepted' => 'Please read and tick the agreement to create your account.',
             'occupation.required' => 'Please choose the one that fits you best.',
             'occupation.in' => 'Please choose the one that fits you best.',
@@ -115,6 +121,7 @@ class RegisterController extends Controller
             'email.email' => 'That email address does not look right. Please check it.',
             'password.required' => 'Please choose a password.',
             'password.min' => 'Your password needs at least 8 characters.',
+            'password.confirmed' => 'The two passwords do not match. Please type the same one twice.',
         ]);
 
         $user = User::create([
@@ -129,8 +136,12 @@ class RegisterController extends Controller
             'deleteStatus' => 1,
         ]);
 
-        $this->sendVerification($user);
+        // Nothing is mailed yet: the payment comes first, then the 3 digit code (2026-12-15, the owner).
+        \App\Support\SignupAnswers::record((int) $user->id, $data['occupation'], $request);
         \App\Support\SignupSource::record($user, $request);
+        // On the newsletter from this moment (the owner: "clicking next from here will still save and create the
+        // account to our general nurture newsletter"): all and not members yet, until the registration is finished.
+        rescue(fn () => \App\Support\Newsletter\Audience::touchUser((int) $user->id), null, true);
         \App\Support\Legal::record((int) $user->id, 'eula', \App\Support\Legal::EULA_VERSION, null, $request);
         \App\Support\SiteAnalytics::signedUp((int) $user->id, $request, 'email');
         // The pages they read on the way here, now theirs (the admin panel's client sheet shows them).
@@ -139,72 +150,163 @@ class RegisterController extends Controller
         // The team hears of every new account (2026-12-01), after this page has answered.
         \App\Support\SignupAlert::later($user, $request, 'email');
 
+        // Signed in as a pending account: it reaches the payment and the code page, nothing else (EnsureEmailConfirmed).
+        $this->signIn($user, $request);
         $request->session()->put('signup.email', $user->email);
-        // One page view long: the inbox page reports the signup to the ads.
+        // One page view long: the next page reports the signup to the ads.
         $request->session()->flash('signup.fresh', true);
         if ($request->filled('plan')) {
             $request->session()->put('signup.plan', $request->input('plan'));
         }
 
-        return redirect()->route('verify.notice');
-    }
-
-    /** The "check your inbox" page shown right after email signup. */
-    public function notice(Request $request)
-    {
-        $email = $request->session()->get('signup.email');
-        $owner = $email ? User::active()->whereRaw('LOWER(email) = ?', [mb_strtolower((string) $email)])->first(['id', 'status']) : null;
-
-        return view('auth.verify-notice', [
-            'email' => $email,
-            'reading' => \App\Support\ContentGate::waiting(),
-            // An account that already had a login and is asked to confirm its address (2026-11-19), not a new signup.
-            'existing' => $owner && $owner->status === 'active',
-        ]);
+        return redirect()->to(\App\Support\SignupFlow::next($user, $request))
+            ->with('success', 'Your account is saved. Next, pay for your plan. Last, verify your account with the 3 digit code we email you.');
     }
 
     /**
-     * Whether the address on the "check your inbox" page was confirmed, maybe in another browser: the page asks every
-     * few seconds and then offers the login. Only for the address this session signed up with, and only yes or no.
+     * The code page, the last step of a signup (2026-12-15): "type the 3 digit code we sent". Also where an older
+     * account that never confirmed its address is asked for it. A code goes out when the page opens without a live
+     * one; a pending account that has not paid yet is sent to the payment first.
      */
+    public function notice(Request $request)
+    {
+        \App\Support\ContentGate::remember($request->query('read'));
+        $user = $request->user();
+        if ($user && ! $this->unproven($user)) {
+            // Finished already (a payment after Google or an old link finished it): the ads hear of it on the next page.
+            $request->session()->reflash();
+
+            return \App\Support\SignupFlow::landing($user, $request, (bool) $request->session()->get('signup.done'));
+        }
+        if ($user && $user->status === 'pending' && ! \App\Support\SignupFlow::paid($user)) {
+            return redirect()->to(\App\Support\SignupFlow::next($user, $request))
+                ->with('success', 'Pay for your plan first. Then you verify your account with a code we email you.');
+        }
+        $sent = false;
+        if ($user && ! \App\Support\EmailConfirm::codeLive($user)) {
+            try {
+                $sent = \App\Support\EmailConfirm::sendCode($user);
+            } catch (\Throwable $e) {
+                // The page offers a new code.
+            }
+        }
+        $order = $user ? \App\Models\AsOrder::where('userId', $user->id)->where('kind', 'plan')
+            ->whereIn('status', [\App\Models\AsOrder::REVIEW, \App\Models\AsOrder::APPROVED])->latest('id')->first() : null;
+
+        return view('auth.verify-notice', [
+            'user' => $user,
+            'email' => $user?->email ?: $request->session()->get('signup.email'),
+            'reading' => \App\Support\ContentGate::waiting(),
+            // An account that already had a login and is asked to confirm its address (2026-11-19), not a new signup.
+            'existing' => $user && $user->status === 'active',
+            'order' => $order,
+            'justSent' => $sent || (bool) session('vn.sent'),
+            'reachable' => $user ? \App\Support\EmailConfirm::reachable($user) : true,
+        ]);
+    }
+
+    /** Whether the address on this signed in account is still to be proven (or its signup to be finished). */
+    private function unproven(User $user): bool
+    {
+        return $user->status === 'pending' || (empty($user->emailVerifiedAt) && ! $user->isSuperAdmin());
+    }
+
+    /** Whether this browser's account is finished, for a page left open elsewhere. Only yes or no. */
     public function status(Request $request)
     {
-        $email = (string) $request->session()->get('signup.email');
-        $user = $email === '' ? null : User::active()->whereRaw('LOWER(email) = ?', [mb_strtolower($email)])->first();
+        $user = $request->user();
 
-        // Confirmed means the address is proven now, not only that the account is active (2026-11-19).
-        return response()->json(['confirmed' => (bool) ($user && $user->status === 'active' && ! \App\Support\EmailConfirm::needed($user))])
+        return response()->json(['confirmed' => (bool) ($user && ! $this->unproven($user))])
             ->header('Cache-Control', 'no-store');
     }
 
-    /** Resend the confirmation link — one a minute per address, tops. */
+    /** A new code: one a minute per account, tops. */
     public function resend(Request $request)
     {
-        $email = trim((string) ($request->input('email') ?: $request->session()->get('signup.email')));
-
-        if ($email === '') {
-            return redirect()->route('signup');
+        $user = $request->user();
+        if (! $user) {
+            return redirect()->route('login')->with('error', 'Log in to get your code.');
         }
-
-        $user = User::active()
-            ->whereRaw('LOWER(email) = ?', [mb_strtolower($email)])
-            ->whereIn('status', ['pending', 'active'])
-            ->first();
-        // A new signup, or an account asked to confirm the address it already has (2026-11-19).
-        if ($user && $user->status === 'active' && ! \App\Support\EmailConfirm::needed($user)) {
-            $user = null;
+        if (! $this->unproven($user)) {
+            return redirect()->route('verify.notice');
         }
-
-        // Same words whether or not the address exists — this page must not
-        // double as an address directory.
-        if ($user && Cache::add('verify-resend:'.$user->id, 1, 60)) {
-            $this->sendVerification($user);
-        }
-
-        $request->session()->put('signup.email', $email);
+        $sent = \App\Support\EmailConfirm::sendCode($user);
 
         return redirect()->route('verify.notice')
-            ->with('success', 'If that address has a pending account, a fresh link is on its way.');
+            ->with($sent ? 'vn.sent' : 'vn.rest', true)
+            ->with('success', $sent ? 'A new code is on its way to ' . $user->email . '.' : 'A code went out less than a minute ago. Look in your inbox, or ask again in a minute.');
+    }
+
+    /**
+     * The code, typed. Right: a pending account that has paid is a member now (the registration is finished); an
+     * older account is confirmed. Wrong: the page says how many tries are left.
+     */
+    public function code(Request $request)
+    {
+        $user = $request->user();
+        if (! $this->unproven($user)) {
+            return redirect()->route('verify.notice');
+        }
+        if ($user->status === 'pending' && ! \App\Support\SignupFlow::paid($user)) {
+            return redirect()->to(\App\Support\SignupFlow::next($user, $request));
+        }
+        $result = \App\Support\EmailConfirm::checkCode($user, (string) $request->input('code'));
+        if ($result !== 'ok') {
+            $left = \App\Support\EmailConfirm::triesLeft($user);
+            $say = match ($result) {
+                'wrong' => 'That code is not right. Check the newest email from anee.io. ' . ($left === 1 ? 'One try left.' : $left . ' tries left.'),
+                'locked' => 'Too many tries. Tap "Send a new code" and use the new one.',
+                default => 'That code has run out. Tap "Send a new code" and use the new one.',
+            };
+
+            return redirect()->route('verify.notice')->withErrors(['code' => $say]);
+        }
+
+        $fresh = $user->status === 'pending';
+        if ($fresh) {
+            \App\Support\SignupFlow::complete($user, $request, 'email');
+        } else {
+            // An account that had a login but never proved its address: proven now (2026-11-19).
+            $user->forceFill(['emailVerifiedAt' => now()])->saveQuietly();
+        }
+        $request->session()->regenerate();
+        $user->forceFill(['currentSessionId' => $request->session()->getId()])->saveQuietly();
+
+        return \App\Support\SignupFlow::landing($user->fresh(), $request, $fresh);
+    }
+
+    /** A typo in the address of a signup not finished yet: fixed here, and the code goes to the new one. */
+    public function change(Request $request)
+    {
+        $user = $request->user();
+        if ($user->status !== 'pending') {
+            return redirect()->route('verify.notice');
+        }
+        $request->merge(['email' => trim((string) $request->input('email'))]);
+        $data = $request->validate([
+            'email' => [
+                'required', 'email', 'max:255',
+                function ($attribute, $value, $fail) use ($user) {
+                    $taken = User::active()->whereRaw('LOWER(email) = ?', [mb_strtolower((string) $value)])
+                        ->where('id', '!=', $user->id)->exists();
+                    if ($taken) {
+                        $fail('An account with this email already exists.');
+                    }
+                },
+            ],
+        ], [
+            'email.required' => 'Please enter your email address.',
+            'email.email' => 'That email address does not look right. Please check it.',
+        ]);
+        if (mb_strtolower($data['email']) !== mb_strtolower((string) $user->email)) {
+            \App\Support\EmailConfirm::forgetCode($user);
+            $user->forceFill(['email' => $data['email']])->saveQuietly();
+            $request->session()->put('signup.email', $user->email);
+        }
+        $sent = \App\Support\EmailConfirm::sendCode($user, true);
+
+        return redirect()->route('verify.notice')->with('vn.sent', $sent)
+            ->with('success', 'We sent a new code to ' . $user->email . '.');
     }
 
     /**
@@ -220,82 +322,49 @@ class RegisterController extends Controller
             return redirect()->route('signup')
                 ->with('error', 'That confirmation link is not valid. Sign up again to get a fresh one.');
         }
-
-        $fresh = $user->status === 'pending';
-        if ($fresh) {
-            NewMemberWelcome::activate($user);
-            \App\Support\SiteAnalytics::confirmed((int) $user->id, $request, 'email');
-            \App\Support\VisitorJourney::confirmed((int) $user->id);
-        } elseif ($user->status !== 'active') {
+        if (! in_array($user->status, ['pending', 'active'], true)) {
             return redirect()->route('login')->with('error', 'Your account is disabled.');
-        } elseif (empty($user->emailVerifiedAt)) {
-            // An account that had a login but never proved its address: proven now (2026-11-19).
+        }
+
+        // The address is proven by the tap. Since 2026-12-15 the payment comes first: a pending account that has not
+        // paid yet keeps the proof and is sent to pay; one that has is finished here (SignupFlow).
+        $fresh = $user->status === 'pending';
+        if (empty($user->emailVerifiedAt)) {
             $user->forceFill(['emailVerifiedAt' => now()])->saveQuietly();
         }
+        $this->signIn($user, $request);
+        \App\Support\EmailConfirm::forgetCode($user);
 
-        SignIn::user($user, true); // no box to tick at this door: kept for ten days
-        $request->session()->regenerate();
-        $user->forceFill(['currentSessionId' => $request->session()->getId()])->saveQuietly();
-
-        // The link is often opened in another browser than the form (the mail app's own): the guide and the plan
-        // the form was opened for come back from the account.
-        $plan = WelcomeController::restore((int) $user->id, $request);
-        $request->session()->forget('signup.email');
-        // The registration is finished at this link, not at the form (2026-11-19): the next page tells the ads so.
+        if ($fresh && ! \App\Support\SignupFlow::paid($user)) {
+            return redirect()->to(\App\Support\SignupFlow::next($user, $request))
+                ->with('success', 'Email confirmed. Pay for your plan to finish your registration.');
+        }
         if ($fresh) {
-            $request->session()->flash('signup.done', true);
-        }
-        $done = $fresh ? 'Your registration is complete. Welcome to anee.io!' : 'Email confirmed. Thank you!';
-
-        // No free plan since 2026-12-15: the plan chosen on the signup is paid for next; without one, it is chosen.
-        $tier = \App\Support\Plans::alias((string) $plan);
-        if (in_array($tier, \App\Support\Plans::ladder(), true) && ! \App\Support\Tier::paid($user)) {
-            return redirect()->route('checkout', ['item' => $tier . ':month'])
-                ->with('success', $done . ' One last step: pay for your plan and your farm opens.');
-        }
-        if ($fresh && ! \App\Support\Tier::paid($user)) {
-            return redirect()->route('plans.choose')->with('success', $done . ' Choose your plan to open your farm.');
+            \App\Support\SignupFlow::complete($user, $request, 'email');
         }
 
-        // They signed up on a members' guide: they choose where to go, the guide first (2026-11-16).
-        if ($fresh && \App\Support\ContentGate::waiting()) {
-            return redirect()->route('signup.welcome');
-        }
-        // An account that asked for its link from a members' guide (verify.mine): straight back to that guide.
-        if (! $fresh && ($w = \App\Support\ContentGate::waiting())) {
-            $request->session()->forget('gate.read');
-
-            return redirect()->to($w['url'])->with('success', $done);
-        }
-
-        return redirect()->route('app.dashboard')
-            ->with('success', $done);
+        return \App\Support\SignupFlow::landing($user->fresh(), $request, $fresh);
     }
 
     /**
-     * A signed in account whose email is not confirmed asks for its link from a members' guide (2026-11-19: the
-     * guides open to a confirmed email only). The guide is kept, so the link brings them back to it.
+     * A signed in account whose email is not confirmed asks for its code from a members' guide (2026-11-19: the
+     * guides open to a confirmed email). The guide is kept, so the code brings them back to it.
      */
     public function sendMine(Request $request)
     {
-        $user = $request->user();
         \App\Support\ContentGate::remember((string) $request->input('read'));
-        if (! empty($user->emailVerifiedAt)) {
+        if (! $this->unproven($request->user())) {
             return back()->with('success', 'Your email is confirmed already.');
         }
-        if (! \App\Support\EmailConfirm::reachable($user)) {
-            return back()->with('gate.sent', 'This address cannot receive our mail. Tell us on the contact page and we fix it.');
-        }
-        $sent = \App\Support\EmailConfirm::send($user);
 
-        return back()->with('gate.sent', $sent
-            ? 'Sent. Look in your inbox for a mail from anee.io and tap the link.'
-            : 'A link went out a minute ago. Look in your inbox, or ask again in a minute.');
+        return redirect()->route('verify.notice');
     }
 
-    private function sendVerification(User $user): void
+    /** Signed in at a signup door: no box to tick here, so kept for ten days, and this browser holds the one session. */
+    private function signIn(User $user, Request $request): void
     {
-        // One helper for every door that mails the link (App\Support\EmailConfirm, 2026-11-19).
-        \App\Support\EmailConfirm::send($user, true);
+        SignIn::user($user, true);
+        $request->session()->regenerate();
+        $user->forceFill(['currentSessionId' => $request->session()->getId()])->saveQuietly();
     }
 }

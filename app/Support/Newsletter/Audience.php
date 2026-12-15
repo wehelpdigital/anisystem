@@ -74,9 +74,17 @@ final class Audience
 
         $who = self::occupationKept();
         $users = DB::table('anisystem_users')
-            ->where('deleteStatus', 1)->where('status', 'active')
+            // A signup not finished yet is on the general lists from the form on (2026-12-15, the owner: "clicking next
+            // from here will still save and create the account to our general nurture newsletter").
+            ->where('deleteStatus', 1)->whereIn('status', ['active', 'pending'])
             ->when($only !== null, fn ($q) => $q->whereIn(DB::raw('LOWER(email)'), $only ?: ['-']))
-            ->get(array_merge(['id', 'email', 'firstName', 'lastName', 'adminUserId', 'panelAdmin'], $who ? ['occupation'] : []));
+            ->get(array_merge(['id', 'email', 'firstName', 'lastName', 'adminUserId', 'panelAdmin', 'status'], $who ? ['occupation'] : []));
+        // Only the pending signups of the new form (it keeps their answers): the older ones never proved their
+        // address, and a list of unproven addresses spends the sender's name on bounces.
+        $pendingIds = $users->where('status', 'pending')->pluck('id')->all();
+        $answered = $pendingIds && Schema::hasTable('as_signup_answers')
+            ? array_flip(DB::table('as_signup_answers')->whereIn('userId', $pendingIds)->pluck('userId')->all()) : [];
+        $users = $users->filter(fn ($u) => $u->status !== 'pending' || isset($answered[$u->id]))->values();
         $ids = $users->pluck('id')->all();
 
         // The plan in force, per member, read in one go (User::activeSubscription's rules).
@@ -98,7 +106,8 @@ final class Audience
                 continue;
             }
             $t = (! empty($u->adminUserId) || ! empty($u->panelAdmin)) ? 'admin' : ($tier[$u->id] ?? 'none');
-            $cells = [Seg::ALL, Seg::tierCell($t)];
+            // Pending: all, and "not members yet" until the code finishes the registration.
+            $cells = $u->status === 'pending' ? [Seg::ALL, Seg::NONUSERS] : [Seg::ALL, Seg::tierCell($t)];
             if (isset($paid[$u->id])) {
                 $cells[] = Seg::PAID;
             }

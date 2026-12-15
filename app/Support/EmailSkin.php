@@ -343,6 +343,20 @@ HTML;
     }
 
     /**
+     * A short code to type, big and spaced, on the gold panel (the signup's 3 digit code, 2026-12-15). The code may
+     * be a template tag ("{{code}}"): it is filled after this is built.
+     */
+    public static function code(string $code, string $label = 'Your code'): string
+    {
+        return '<table role="presentation" class="ae-panel ae-panel-gold" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fdf6dc" '
+            . 'style="background:#fdf6dc;border:1px solid #efd98a;border-radius:14px;border-collapse:separate;margin:18px 0;"><tr>'
+            . '<td align="center" style="padding:18px 14px 20px;">'
+            . '<div class="ae-muted" style="font-size:11.5px;line-height:1.3;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5f6b55;">' . e($label) . '</div>'
+            . '<div class="ae-ink" style="margin-top:8px;font-size:46px;line-height:1;font-weight:800;letter-spacing:.32em;padding-left:.32em;color:#2B3A1C;font-family:Consolas,Menlo,monospace;">' . e($code) . '</div>'
+            . '</td></tr></table>';
+    }
+
+    /**
      * A list with a round mark before each line: a green tick for what is
      * waiting, a lock for what stays shut. Items are HTML.
      *
