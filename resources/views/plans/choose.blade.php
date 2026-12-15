@@ -41,7 +41,7 @@
         @else
             <div class="pl-head">
                 <h1 class="pl-h1">You are on {{ $nowName }}</h1>
-                <p class="pl-lead">Upgrade to open more tools. You pay only for the plan you choose, by the month.</p>
+                <p class="pl-lead">Upgrade to open more tools. You pay only for the plan you choose.</p>
             </div>
         @endif
 
@@ -60,7 +60,7 @@
         @include('partials.plan-wizard', ['pwStart' => $start, 'pwMode' => 'member', 'pwCurrent' => $now])
 
         <p class="pl-foot">
-            Monthly, no contract. Questions? <a href="{{ route('support.index') }}">Ask our team</a> or see <a href="{{ route('account.subscription') }}">your subscription</a>.
+            No contract, and nothing renews by itself. Questions? <a href="{{ route('support.index') }}">Ask our team</a> or see <a href="{{ route('account.subscription') }}">your subscription</a>.
         </p>
         <form method="POST" action="{{ route('logout') }}" class="pl-out">@csrf<button type="submit">Log out</button></form>
     </div>

@@ -205,7 +205,8 @@ class ManualPay
 
         return [
             'key' => $key, 'kind' => 'plan',
-            'name' => ($cfg['name'] ?? ucfirst($tier)) . ' (' . ($period === 'year' ? 'yearly' : 'monthly') . ')',
+            // "Binhi plan": no month in the name since 2026-12-16 (the owner: "clear the in-app pages too"); AsOrder::shownName() reads older orders the same way.
+            'name' => ($cfg['name'] ?? ucfirst($tier)) . ' plan',
             'short' => $cfg['name'] ?? ucfirst($tier),
             'tier' => $tier, 'period' => $period, 'days' => $period === 'year' ? 365 : 30, 'months' => $months,
             'packId' => null,

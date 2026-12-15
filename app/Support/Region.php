@@ -672,8 +672,9 @@ final class Region
                 $below = Plans::ladder()[array_search($tier, Plans::ladder(), true) - 1] ?? null;
 
                 return [$tier => [
-                    'price' => '₱' . number_format($now), 'per' => '/month',
-                    'year' => $now < $was ? 'Regular price ₱' . number_format($was) . ' a month, for a limited time' : 'By the month, stop any month',
+                    // No month in the sheet since 2026-12-16 (the owner: "clear the in-app pages too").
+                    'price' => '₱' . number_format($now), 'per' => '',
+                    'year' => $now < $was ? 'Down from ₱' . number_format($was) . ' for a limited time' : 'Nothing renews by itself',
                     'yearSave' => 0, 'yearItem' => null,
                     'points' => array_merge($below ? ['Everything in ' . Plans::name($below)] : [], array_column(Plans::ADDS[$tier] ?? [], 1)),
                 ]];

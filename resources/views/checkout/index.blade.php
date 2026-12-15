@@ -189,7 +189,7 @@
 
     {{-- What is being bought, always in view. --}}
     @php
-        $showName = $order?->itemName ?? $item['name'];
+        $showName = $order?->shownName() ?? $item['name'];
         $showPrice = $order ? (float) $order->price : (float) $item['price'];
     @endphp
     <div class="card co-sum" id="coSum">
@@ -212,7 +212,7 @@
                     @endif
                     @if (($item['credits'] ?? 0) > 0) Comes with {{ number_format($item['credits']) }} AI credits. @else AI credits are sold separately. @endif
                 @elseif ($isAddon)
-                    The Weed Control Helper, Pest Finder, Disease Finder, Nutrient Deficiency Finder and Variety Finder for one month. That is {{ \App\Support\FieldPack::perDay() }}.
+                    The Weed Control Helper, Pest Finder, Disease Finder, Nutrient Deficiency Finder and Variety Finder for 30 days. That is {{ \App\Support\FieldPack::perDay() }}.
                 @elseif ($item)
                     AI credits never expire.
                 @endif
@@ -263,7 +263,7 @@
                 @endforeach
             </div>
             <div class="co-lines">
-                <div><span>{{ $isPlan ? 'Plan' : ($isAddon ? 'Field helpers, 1 month' : 'Credits') }}</span><span>{{ $money($showPrice) }}</span></div>
+                <div><span>{{ $isPlan ? 'Plan' : ($isAddon ? 'Field helpers, 30 days' : 'Credits') }}</span><span>{{ $money($showPrice) }}</span></div>
                 <div id="coFeeLine" hidden><span>Processing fee</span><span id="coFeeAmt">{{ $money($gcashFee) }}</span></div>
                 <div class="tot"><span>You pay</span><span id="coTotal">{{ $money($showPrice) }}</span></div>
             </div>

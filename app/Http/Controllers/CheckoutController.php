@@ -216,7 +216,7 @@ class CheckoutController extends Controller
             'status' => $o->status,
             'statusLabel' => $o->statusLabel(),
             'kind' => $o->kind,
-            'itemName' => $o->itemName,
+            'itemName' => $o->shownName(),
             'method' => $o->method,
             'methodLabel' => $o->methodLabel(),
             'currency' => $o->currency,

@@ -515,8 +515,8 @@ class OrderService
 
         return [
             'orderNumber' => $o->orderNumber,
-            'itemName' => $o->itemName,
-            'planName' => $o->itemName,
+            'itemName' => $o->shownName(),
+            'planName' => $o->shownName(),
             'price' => number_format((float) $o->total, 2),
             'currency' => $sym,
             'method' => $o->methodLabel(),

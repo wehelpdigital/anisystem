@@ -95,7 +95,7 @@
     @if ($reviewPlan)
         <a href="{{ route('checkout', ['order' => $reviewPlan->orderNumber]) }}" class="sp-note is-wait block">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span><b>We are checking your payment for {{ $reviewPlan->itemName }}.</b> Usually done within {{ ManualPay::settings()['reviewHours'] }} hours. Your plan turns on once approved. Tap to see the order.</span>
+            <span><b>We are checking your payment for {{ $reviewPlan->shownName() }}.</b> Usually done within {{ ManualPay::settings()['reviewHours'] }} hours. Your plan turns on once approved. Tap to see the order.</span>
         </a>
     @endif
 
@@ -161,8 +161,8 @@
     </div>
 
     {{-- ============ RENEW, AND THE PLAN ABOVE ============ --}}
-    {{-- No pricing tables since 2026-12-15 (the owner): your own plan, renewed by the month, and the plan above it,
-         chosen on /plans where its tools slide past. Monthly only. --}}
+    {{-- No pricing tables since 2026-12-15 (the owner): your own plan, renewed for thirty days, and the plan above it,
+         chosen on /plans where its tools slide past. No month named since 2026-12-16 (the owner: "clear the in-app pages too"). --}}
     @php
         $Plans = \App\Support\Plans::class;
         $paidNow = $rankNow > 0 && ! $isAdmin;
@@ -178,7 +178,7 @@
         <div>
             <div class="mb-3 px-1">
                 <h2 class="text-base font-bold text-gray-900">{{ $paidNow ? 'Keep your farm open' : 'Choose your plan' }}</h2>
-                <p class="text-sm text-gray-500">{{ Region::ph() ? 'Pay from any bank or wallet app.' : 'Pay by PayPal.' }} By the month, nothing renews by itself.</p>
+                <p class="text-sm text-gray-500">{{ Region::ph() ? 'Pay from any bank or wallet app.' : 'Pay by PayPal.' }} Nothing renews by itself.</p>
             </div>
             @if ($isWorker)
                 <div class="card sp-card"><p class="text-sm text-gray-600">You work on someone else's farm. Only the owner can buy a plan.</p></div>
@@ -193,8 +193,8 @@
                         @endphp
                         <div class="card sp-card">
                             <span class="font-bold text-gray-900" style="font-family:var(--font-heading)">{{ $rVerb . $Plans::name($currentTier) }}</span>
-                            <div class="price"><b>{{ $Plans::money($rNow) }}</b><small>a month</small>@if ($rWas)<s>{{ $Plans::money($rWas) }}</s>@endif</div>
-                            <p class="text-xs text-gray-500 mt-1">{{ $onGrace ? 'Pay now and your first month starts when the free week ends.' : 'Thirty more days of everything you have now.' }}</p>
+                            <div class="price"><b>{{ $Plans::money($rNow) }}</b>@if ($rWas)<s>{{ $Plans::money($rWas) }}</s>@endif</div>
+                            <p class="text-xs text-gray-500 mt-1">{{ $onGrace ? 'Pay now and your plan starts when the free week ends.' : 'Thirty more days of everything you have now.' }}</p>
                             <div class="sp-buy">
                                 @if ($reviewPlan)
                                     <button type="button" class="btn btn-outline" disabled>Payment being checked</button>
@@ -212,7 +212,7 @@
                         @endphp
                         <div class="card sp-card">
                             <span class="font-bold text-gray-900" style="font-family:var(--font-heading)">{{ $paidNow ? 'Upgrade to ' : 'Start with ' }}{{ $Plans::name($nextTier) }}</span>
-                            <div class="price"><b>{{ $Plans::money($nNow) }}</b><small>a month</small>@if ($nWas)<s>{{ $Plans::money($nWas) }}</s>@endif</div>
+                            <div class="price"><b>{{ $Plans::money($nNow) }}</b>@if ($nWas)<s>{{ $Plans::money($nWas) }}</s>@endif</div>
                             @if ($nWas)<div class="mt-1">@include('partials.offer-clock', ['label' => 'This price ends in'])</div>@endif
                             <ul class="sp-adds">
                                 @foreach (array_slice($nAdds, 0, 5) as $t)
@@ -244,7 +244,7 @@
                 @foreach ($orders as $o)
                     <a href="{{ route('checkout', ['order' => $o->orderNumber]) }}" class="sp-order">
                         <div class="min-w-0 grow">
-                            <p class="font-semibold text-gray-900 truncate">{{ $o->itemName }}</p>
+                            <p class="font-semibold text-gray-900 truncate">{{ $o->shownName() }}</p>
                             <p class="text-xs text-gray-500 mt-0.5">{{ $o->orderNumber }} · {{ $o->methodLabel() }} · {{ $o->created_at?->timezone('Asia/Manila')->format('M j, Y') }}</p>
                         </div>
                         <div class="text-right shrink-0">

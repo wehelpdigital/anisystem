@@ -87,7 +87,7 @@
                 <p class="fp-or">The farm you work on does not have the field helpers yet. Ask the farm owner to upgrade to <?= e($fpPlanName) ?>.</p>
             <?php else: ?>
                 <?php if ($fpPrice): ?>
-                    <div class="fp-price"><b><?= e($fpPrice) ?></b><span>a month</span></div>
+                    <div class="fp-price"><b><?= e($fpPrice) ?></b></div>
                 <?php endif; ?>
                 <div class="fp-acts">
                     <a href="<?= e(route('plans.choose', ['to' => \App\Support\FieldPack::PLAN])) ?>" class="btn btn-lg fp-go">Start <?= e($fpPlanName) ?><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
