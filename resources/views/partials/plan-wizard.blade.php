@@ -28,6 +28,14 @@
     // A member who already pays the offer price for a plan keeps it: their prices are the offer's either way.
     $pwKeep = fn (string $t) => auth()->check() && Plans::keepsOffer(auth()->user(), $t);
     $pwBasic = Plans::BASIC;
+    // How many tools each plan has in all, its own and the plans' below (2026-12-15, the owner: "in punla say Binhi
+    // (x tools) + 6 New Tools"): the upgrade steps read as a sum.
+    $pwCount = [];
+    $pwRun = 0;
+    foreach ($pwLadder as $k) {
+        $pwRun += count(Plans::adds($k));
+        $pwCount[$k] = $pwRun;
+    }
 @endphp
 <div class="pw {{ $pwOn ? '' : 'pw-over' }}" data-pw data-mode="{{ $pwMode }}" data-start="{{ $pwStart }}" data-skip="{{ $pwSkip ? 1 : 0 }}"
      data-checkout="{{ $pwMode === 'member' ? route('checkout') : '' }}">
@@ -61,7 +69,12 @@
                     <span class="pw-if-on">only {{ Plans::money($moreOffer) }} more</span><span class="pw-if-over">{{ Plans::money($moreWas) }} more</span>
                     a month
                 </h2>
-                <p class="pw-tag">Everything in {{ $below }}, plus {{ count($adds) }} tools. {{ Plans::row($t)['tagline'] ?? '' }}</p>
+                <p class="pw-eq" aria-label="{{ $below }} with {{ $pwCount[$prev] }} tools, plus {{ count($adds) }} new tools, makes {{ $nameT }} with {{ $pwCount[$t] }} tools">
+                    <span class="pw-eq-a">{{ $below }} <small>({{ $pwCount[$prev] }} tools)</small></span>
+                    <span class="pw-eq-g"><b class="pw-eq-op" aria-hidden="true">+</b><span class="pw-eq-b">{{ count($adds) }} New Tools</span></span>
+                    <span class="pw-eq-g"><b class="pw-eq-op" aria-hidden="true">=</b><span class="pw-eq-c">{{ $nameT }} <small>({{ $pwCount[$t] }} tools)</small></span></span>
+                </p>
+                <p class="pw-tag">{{ Plans::row($t)['tagline'] ?? '' }}</p>
             @endif
 
             <div class="pw-price">
@@ -82,7 +95,7 @@
                 <div class="pw-clock pw-if-on">@include('partials.offer-clock', ['label' => $i === 0 ? 'This price ends in' : 'This offer ends in'])</div>
             </div>
 
-            <h3 class="pw-sub">{{ $i === 0 ? 'What ' . $nameT . ' opens for you' : 'What ' . $nameT . ' adds' }} <span>{{ count($adds) }} tools</span></h3>
+            <h3 class="pw-sub">{{ $i === 0 ? 'What ' . $nameT . ' opens for you' : 'The ' . count($adds) . ' new tools in ' . $nameT }} <span>{{ $i === 0 ? count($adds) . ' tools' : 'swipe' }}</span></h3>
             <div class="pw-slider" data-pw-slider>
                 <button type="button" class="pw-arrow pw-prev" data-pw-dir="-1" aria-label="Previous tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg></button>
                 <ul class="pw-track" data-pw-track tabindex="0" aria-label="{{ $nameT }} tools, swipe left or right">
@@ -90,7 +103,6 @@
                         <li class="pw-card" style="--d: {{ $n }}">
                             <span class="pw-ico"><img src="{{ $tool['icon'] }}" alt="" loading="lazy" width="40" height="40"></span>
                             <b class="pw-card-t">{{ $tool['name'] }}</b>
-                            @if ($tool['credits'])<span class="pw-cr">Uses credits</span>@endif
                             <span class="pw-card-l">{{ $tool['line'] }}</span>
                         </li>
                     @endforeach
@@ -133,6 +145,7 @@
                     <button type="button" class="pw-back" data-pw-back>Back</button>
                 @endif
             </div>
+            @include('partials.pay-trust')
         </section>
     @endforeach
 
@@ -152,6 +165,7 @@
                 </a>
                 <button type="button" class="pw-back" data-pw-back>Change my plan</button>
             </div>
+            @include('partials.pay-trust')
         </section>
     @endif
 </div>
@@ -170,12 +184,13 @@
     .pw-h { font-family: var(--font-heading, inherit); font-size: 1.6rem; line-height: 1.2; font-weight: 800; color: #14210c; margin: .2rem 0 .3rem; }
     .pw-tag { color: #4b5563; font-size: .95rem; line-height: 1.5; margin: 0 0 1rem; }
     .pw-price { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .9rem 1rem; border-radius: 1rem; background: #f6f9f1; border: 1px solid #e2ebd5; margin-bottom: 1.1rem; }
-    .pw-price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; }
+    .pw-price-row { flex: 1 1 11rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; }
     .pw-was { color: #9ca3af; font-size: 1.05rem; font-weight: 700; }
     .pw-now { font-size: 2rem; font-weight: 900; color: #14210c; line-height: 1; }
     .pw-price small { color: #6b7280; font-weight: 600; }
     .pw-save { flex-basis: 100%; font-size: .8rem; font-weight: 800; color: #2f6b12; }
-    .pw-clock { margin-left: auto; }
+    .pw-clock { flex: none; margin-left: auto; }
+    @media (max-width: 479.98px) { .pw-clock { margin: 0 auto; } }
     .pw.pw-over .pw-if-on { display: none !important; }
     .pw:not(.pw-over) .pw-if-over { display: none !important; }
     .pw-sub { display: flex; align-items: center; justify-content: space-between; font-size: 1rem; font-weight: 800; color: #14210c; margin: 0 0 .6rem; }
@@ -192,7 +207,14 @@
     .pw-ico img { width: 1.8rem; height: 1.8rem; object-fit: contain; pointer-events: none; }
     .pw-card-t { font-size: .98rem; color: #14210c; line-height: 1.25; }
     .pw-card-l { font-size: .85rem; color: #4b5563; line-height: 1.45; }
-    .pw-cr { align-self: flex-start; font-size: .7rem; font-weight: 800; color: #8a5a00; background: #fff4d6; border: 1px solid #f5dc8a; padding: .1rem .5rem; border-radius: 999px; }
+    .pw-eq { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .35rem 0 .55rem; font-size: .9rem; font-weight: 800; }
+    .pw-eq-g { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
+    .pw-eq-a, .pw-eq-b, .pw-eq-c { display: inline-flex; align-items: baseline; gap: .3rem; padding: .32rem .7rem; border-radius: 999px; animation: pwCard .4s cubic-bezier(.22, 1, .36, 1) both; }
+    .pw-eq small { font-size: .78rem; font-weight: 700; opacity: .8; }
+    .pw-eq-a { background: #f1f6ea; color: #2d5016; box-shadow: inset 0 0 0 1px #d6e4c4; }
+    .pw-eq-b { background: #f5c518; color: #3b2f00; box-shadow: 0 4px 12px rgba(245, 197, 24, .35); animation-delay: 90ms !important; }
+    .pw-eq-c { background: #14210c; color: #fff; animation-delay: 180ms !important; }
+    .pw-eq-op { color: #9ca3af; font-size: 1.05rem; line-height: 1; }
     .pw-crnote { display: flex; gap: .5rem; align-items: flex-start; margin: -.25rem 0 1rem; padding: .6rem .8rem; border-radius: .8rem; background: #fffaeb; border: 1px solid #f5e3a6; color: #5c4400; font-size: .84rem; line-height: 1.45; animation: pwCard .4s cubic-bezier(.22, 1, .36, 1) both; }
     .pw-crnote svg { flex: none; width: 1.1rem; height: 1.1rem; margin-top: .1rem; color: #b07d00; }
     .pw-arrow { position: absolute; top: calc(50% - 1.4rem); z-index: 2; width: 2.3rem; height: 2.3rem; border-radius: 999px; display: grid; place-items: center; background: #fff; color: #14210c; border: 1px solid #e5e7eb; box-shadow: 0 4px 12px rgba(0, 0, 0, .1); cursor: pointer; transition: opacity .2s ease, transform .2s ease; }
@@ -222,10 +244,11 @@
     html.dark .pw-price { background: #0f1a0a; border-color: #23361a; }
     html.dark .pw-card, html.dark .pw-arrow { background: #1f2937; border-color: #374151; color: #f3f4f6; }
     html.dark .pw-basic { background: #0b1220; border-color: #1f2937; }
-    html.dark .pw-cr { background: #3a2e05; border-color: #6b5410; color: #f5d77a; }
+    html.dark .pw-eq-a { background: #16240d; color: #c5e1a5; box-shadow: inset 0 0 0 1px #2e4a1b; }
+    html.dark .pw-eq-c { background: #f3f4f6; color: #14210c; }
     html.dark .pw-crnote { background: #231c05; border-color: #4a3b0c; color: #f1dfa4; }
     html.dark .pw-basic summary { color: #a8cc7e; }
-    @media (prefers-reduced-motion: reduce) { .pw-step.is-in, .pw-card, .pw-go svg { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .pw-step.is-in, .pw-card, .pw-go svg, .pw-eq-a, .pw-eq-b, .pw-eq-c { animation: none; } }
 </style>
 <script>
 (function () {

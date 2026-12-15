@@ -199,7 +199,7 @@ class SitePageController extends Controller
         }
         $urls = array_map(fn ($p) => ['loc' => url($p), 'lastmod' => null], $static);
         // The homepage carries the film at its top (2026-12-06, App\Support\HeroFilm): a video sitemap entry for it.
-        if (\App\Support\HeroFilm::ready()) {
+        if (\App\Support\HeroFilm::shown()) {
             $urls[0]['video'] = \App\Support\HeroFilm::sitemap();
         }
         $written = [];
@@ -313,7 +313,7 @@ class SitePageController extends Controller
             '- Price: ' . \App\Support\AneePitch::priceLine(true) . ' Paid by the month from any bank or wallet app. The one free thing is Try and Ask Anee, one free question a week: ' . url('/ask-anee'), '',
         ];
         // The film at the top of the homepage (2026-12-06): what it shows, and where each chapter starts.
-        if (\App\Support\HeroFilm::ready()) {
+        if (\App\Support\HeroFilm::shown()) {
             $F = \App\Support\HeroFilm::class;
             $out = array_merge($out, ['## Watch: ' . $F::name() . ' (' . $F::clock($F::seconds()) . ')', '',
                 '- ' . $F::description() . ' Film: ' . $F::contentUrl() . ' On the homepage: ' . rtrim(url('/'), '/') . '/#film'], array_map(

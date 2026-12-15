@@ -254,6 +254,7 @@
             <div class="co-actions">
                 <button type="button" class="btn btn-primary btn-lg" id="coStart" disabled>Continue</button>
             </div>
+            @include('partials.pay-trust')
         </div>
     </section>
 

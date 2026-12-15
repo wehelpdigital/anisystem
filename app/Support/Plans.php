@@ -64,15 +64,16 @@ final class Plans
     ];
 
     /**
-     * The tools whose result runs on AI credits (AiPricing kinds), marked "Uses credits" on the plan cards. The Protocol
-     * Builder and NPK Plus are left unmarked: they work without credits, only their Anee extras cost. No plan comes with
-     * credits (2026-12-15, the owner: "remove all free credits just ask the user to pay", "add credits sold separately
-     * note"): the member buys packs when they want to run one.
+     * The tools whose result runs on AI credits (AiPricing kinds). A plan's list that has one says CREDITS_NOTE once
+     * under it, with no tag on each tool (2026-12-15, the owner: "just say some of these tools uses AI credits, ai
+     * credits sold separately ... remove those taglike texts"). The Protocol Builder and NPK Plus are left out: they work
+     * without credits, only their Anee extras cost. No plan comes with credits (the owner: "remove all free credits just
+     * ask the user to pay"): the member buys packs when they want to run one.
      */
     public const CREDIT_TOOLS = ['what', 'when', 'variety', 'lcc', 'landprep', 'satellite', 'compat', 'rangeEffect', 'skyWeather', 'chat', 'seasonReport', 'soFar'];
 
     /** The one line the plan cards and pages say about credits. */
-    public const CREDITS_NOTE = 'Credits sold separately. Tools marked Uses credits run on AI credits you buy in packs, only when you need them.';
+    public const CREDITS_NOTE = 'Some of these tools use AI credits. AI credits are sold separately.';
 
     /** Each tool's picture on the plan cards (public/images). */
     public const ICONS = [

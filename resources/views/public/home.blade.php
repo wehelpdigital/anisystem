@@ -18,7 +18,7 @@
     {{-- The film at the top (2026-12-06, the owner: "make sure the video has SEO tags in it and highly crawlable"): a
          VideoObject with its thumbnails, length, file, transcript and every chapter as a key moment (?t= starts the
          film there), the og:video tags for shares, and an entry in the video sitemap (SitePageController::sitemap). --}}
-    @if (\App\Support\HeroFilm::ready())
+    @if (\App\Support\HeroFilm::shown())
         @php $hpFilm = ['@context' => 'https://schema.org'] + \App\Support\HeroFilm::schema(); @endphp
         <script type="application/ld+json">{!! json_encode($hpFilm, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
         <meta property="og:video" content="{{ \App\Support\HeroFilm::contentUrl() }}">
@@ -92,7 +92,51 @@
                  words on wide screens, beside them on a laptop, under them on a phone and a tablet. No tag under it since
                  2026-12-06 (the owner: "remove the reality part below the video"). --}}
             @php $HF = \App\Support\HeroFilm::class; @endphp
-            @if ($HF::ready())
+            {{-- The tools in slides, where the film was (2026-12-15, the owner: "for the video on the homepage hero, just make
+                 it a slider for now of the features and its benefits", "make it look good"). Each slide is the tool's own
+                 phone screen, slowly scrolling, with what it does for the farm over it. They turn by themselves like
+                 stories, rest while the hero is off screen, the tab is hidden or a hand is on them, and never move by
+                 themselves for a visitor who asked for less motion. Tap the left or right side, swipe or use the arrow keys.
+                 The film comes back with HeroFilm::ON_HOME. --}}
+            @php
+                $hpSlides = collect([
+                    ['when', 'Plant in the safest week', 'Twenty years of your town\'s weather and the season\'s outlook pick the week that misses the heat and the typhoons.'],
+                    ['what', 'Grow the crop that pays', 'Anee weighs your soil, water, season and market, and ranks the crops that should do best on your land.'],
+                    ['npk', 'Every sack of fertilizer counted', 'What each lot needs for its target yield, split by growth stage, so no sack goes to waste.'],
+                    ['pestFinder', 'Stop pests before they spread', 'Name the pest from the damage you see, and get the registered products that stop it.'],
+                    ['satellite', 'See the weak spot from space', 'Satellite readings show which part of your field falls behind, even through clouds, before your eyes can.'],
+                    ['heatMap', 'Spray at the right hour', 'The hot days and the best hours to spray and fertilize, for every lot on the map.'],
+                    ['market', 'Sell in the best month', 'See where the price of your crop is heading, so you sell when it pays the most.'],
+                    ['chat', 'Ask your smart farm technician', 'Anee answers in Tagalog or English at any hour, and reads a photo of the problem.'],
+                ])->map(function ($r) use ($HW, $tools, $toolUrl) {
+                    $it = $tools[$r[0]] ?? null;
+                    $shot = $HW::shot($r[0]);
+                    return ($it && $shot) ? ['key' => $r[0], 'name' => $it['name'], 'icon' => $it['icon'], 'head' => $r[1], 'line' => $r[2], 'shot' => $shot, 'url' => $toolUrl($it)] : null;
+                })->filter()->values();
+            @endphp
+            @if (! $HF::shown() && $hpSlides->count() > 1)
+                <figure class="hp-hero-film hp-slides animate-fade-up" id="tools-slides" data-hero-slides style="animation-delay:.1s" aria-roledescription="carousel" aria-label="What anee.io does for your farm">
+                    <div class="hp-hf-frame">
+                        <div class="hp-sl-bars" aria-hidden="true">
+                            @foreach ($hpSlides as $n => $sl)<i class="{{ $n === 0 ? 'is-on' : '' }}"><b></b></i>@endforeach
+                        </div>
+                        @foreach ($hpSlides as $n => $sl)
+                            <div class="hp-sl {{ $n === 0 ? 'is-on' : '' }}" role="group" aria-roledescription="slide" aria-label="{{ $n + 1 }} of {{ $hpSlides->count() }}: {{ $sl['name'] }}" @if ($n !== 0) aria-hidden="true" @endif>
+                                <img class="hp-sl-shot" src="{{ $sl['shot'][0] }}" @if ($sl['shot'][1]) srcset="{{ $sl['shot'][1] }}" sizes="(min-width: 1024px) 23rem, 90vw" @endif
+                                     alt="{{ $sl['name'] }} in the anee.io app" width="540" height="1169" loading="{{ $n === 0 ? 'eager' : 'lazy' }}" decoding="async">
+                                <div class="hp-sl-cap">
+                                    <span class="hp-sl-tool"><img src="{{ asset('images/' . $sl['icon']) }}" alt="" width="20" height="20">{{ $sl['name'] }}</span>
+                                    <b class="hp-sl-head">{{ $sl['head'] }}</b>
+                                    <span class="hp-sl-line">{{ $sl['line'] }}</span>
+                                    <a class="hp-sl-go" href="{{ $sl['url'] }}" @if ($n !== 0) tabindex="-1" @endif>See how it works {!! $arrow !!}</a>
+                                </div>
+                            </div>
+                        @endforeach
+                        <button type="button" class="hp-sl-nav hp-sl-prev" data-sl="-1" aria-label="Previous tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg></button>
+                        <button type="button" class="hp-sl-nav hp-sl-next" data-sl="1" aria-label="Next tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg></button>
+                    </div>
+                </figure>
+            @elseif ($HF::shown())
                 <figure class="hp-hero-film animate-fade-up" id="film" data-hero-film style="animation-delay:.1s">
                     <div class="hp-hf-frame">
                         <video class="hp-hf-video" muted loop playsinline preload="none" width="720" height="1280" data-until="{{ $HF::until() }}"
@@ -1926,6 +1970,58 @@
     .hp-hf-sound:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .hp-hero-film.is-loud .hp-hf-sound, .hp-hero-film.is-loud .hp-hf-len { opacity: 0; transform: translateX(-50%) translateY(8px); pointer-events: none; }
     .hp-hero-film.is-loud .hp-hf-len { transform: none; }
+    /* The tools in slides, in the film's frame (2026-12-15): the tool's own screen slowly scrolling, what it does for
+       the farm over it, and story bars on top that fill while a slide is on. */
+    .hp-slides .hp-hf-frame { isolation: isolate; cursor: pointer; user-select: none; -webkit-user-select: none; }
+    .hp-sl { position: absolute; inset: .42rem; border-radius: 1.5rem; overflow: hidden; background: #0b1207; opacity: 0; visibility: hidden;
+        transform: scale(1.05); transition: opacity .7s var(--hp-ease), transform 1s var(--hp-ease), visibility 0s linear .7s; }
+    .hp-sl.is-on { z-index: 1; opacity: 1; visibility: visible; transform: none; transition: opacity .7s var(--hp-ease), transform 1s var(--hp-ease), visibility 0s; }
+    .hp-sl::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background: linear-gradient(180deg, rgb(8 14 5 / .55), transparent 16%, transparent 34%, rgb(8 14 5 / .6) 54%, rgb(8 14 5 / .95) 80%); }
+    .hp-sl-shot { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; }
+    .hp-sl.is-on .hp-sl-shot { animation: hpSlScroll var(--sl-t, 6.5s) linear both; }
+    @keyframes hpSlScroll { from { transform: translateY(0); } to { transform: translateY(-11%); } }
+    .hp-sl-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem 1.15rem 1.3rem; color: #fff; cursor: auto; }
+    .hp-sl-cap > * { opacity: 0; }
+    .hp-sl.is-on .hp-sl-cap > * { animation: hpSlUp .6s var(--hp-ease) .15s both; }
+    .hp-sl.is-on .hp-sl-cap > :nth-child(2) { animation-delay: .24s; }
+    .hp-sl.is-on .hp-sl-cap > :nth-child(3) { animation-delay: .33s; }
+    .hp-sl.is-on .hp-sl-cap > :nth-child(4) { animation-delay: .42s; }
+    @keyframes hpSlUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .hp-sl-tool { align-self: flex-start; display: inline-flex; align-items: center; gap: .45rem; padding: .28rem .7rem .28rem .3rem; border-radius: 999px;
+        font-size: .74rem; font-weight: 800; letter-spacing: .01em; background: rgb(255 255 255 / .14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .24); backdrop-filter: blur(8px); }
+    .hp-sl-tool img { width: 1.35rem; height: 1.35rem; padding: .14rem; border-radius: 999px; background: #fff; object-fit: contain; }
+    .hp-sl-head { font-family: var(--font-heading); font-size: clamp(1.4rem, 1.9vw, 1.65rem); line-height: 1.1; font-weight: 800; letter-spacing: -.015em; text-wrap: balance;
+        text-shadow: 0 2px 14px rgb(0 0 0 / .45); }
+    .hp-sl-line { font-size: .86rem; line-height: 1.45; color: #dde6d4; }
+    .hp-sl-go { align-self: flex-start; display: inline-flex; align-items: center; gap: .35rem; margin-top: .25rem; padding: .52rem .9rem; border-radius: 999px;
+        font-size: .82rem; font-weight: 900; color: #3b2f00; background: #f5c518; text-decoration: none; box-shadow: 0 10px 22px -10px rgb(245 197 24 / .8);
+        transition: background .2s var(--hp-ease), transform .2s var(--hp-ease); }
+    .hp-sl-go svg { width: 1rem; height: 1rem; transition: transform .2s var(--hp-ease); }
+    .hp-sl-go:hover { background: #ffd23f; color: #3b2f00; transform: translateY(-1px); }
+    .hp-sl-go:hover svg { transform: translateX(3px); }
+    .hp-sl-go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .hp-sl-bars { position: absolute; z-index: 3; top: 1.05rem; left: 1.2rem; right: 1.2rem; display: flex; gap: .3rem; pointer-events: none; }
+    .hp-sl-bars i { flex: 1; height: 3px; border-radius: 999px; overflow: hidden; background: rgb(255 255 255 / .28); }
+    .hp-sl-bars b { display: block; width: 100%; height: 100%; background: #f5c518; transform: scaleX(0); transform-origin: left center; }
+    .hp-sl-bars i.is-done b { transform: scaleX(1); }
+    .hp-sl-bars i.is-on b { animation: hpSlBar var(--sl-t, 6.5s) linear both; }
+    @keyframes hpSlBar { to { transform: scaleX(1); } }
+    .hp-slides.is-paused .hp-sl-bars i.is-on b, .hp-slides.is-paused .hp-sl.is-on .hp-sl-shot { animation-play-state: paused; }
+    .hp-sl-nav { position: absolute; z-index: 4; top: 38%; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 999px; color: #fff; cursor: pointer;
+        background: rgb(8 14 5 / .5); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28); backdrop-filter: blur(6px); opacity: 0;
+        transition: opacity .25s var(--hp-ease), transform .25s var(--hp-ease), background .2s var(--hp-ease); }
+    .hp-sl-nav svg { width: 1.15rem; height: 1.15rem; }
+    .hp-sl-prev { left: .95rem; } .hp-sl-next { right: .95rem; }
+    .hp-slides:hover .hp-sl-nav, .hp-sl-nav:focus-visible { opacity: 1; }
+    .hp-sl-nav:hover { background: rgb(8 14 5 / .75); transform: scale(1.06); }
+    .hp-sl-nav:focus-visible { outline: 3px solid #f5c518; outline-offset: 2px; }
+    @media (hover: none) { .hp-sl-nav { opacity: .9; width: 2.15rem; height: 2.15rem; } }
+    @media (prefers-reduced-motion: reduce) {
+        .hp-sl, .hp-sl.is-on { transition: none; transform: none; }
+        .hp-sl.is-on .hp-sl-shot, .hp-sl.is-on .hp-sl-cap > * { animation: none; opacity: 1; }
+        .hp-sl-bars i.is-on b { animation: none; transform: scaleX(1); }
+    }
     @media (min-width: 1024px) and (max-width: 1279.98px) {
         .hp-hero .hp-hero-in { grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 3rem; row-gap: 1rem; }
         .hp-hero-copy { grid-column: 1; grid-row: 1; }
@@ -2165,6 +2261,35 @@
             return px;
         };
         const settle = () => { rot.style.width = widthOf(el.textContent) + 'px'; };
+        // The heading keeps one shape whatever the word (2026-12-15, the owner: "starting Steady Yield it becomes 3
+        // lines. please fix"): with the widest word in place, the heading may wrap to no more lines than with the
+        // narrowest. Where it would, the type steps down a little until the widest word fits. Measured with the
+        // motion off, then put back as it was; again on every resize.
+        const h1 = rot.closest('h1');
+        const fit = () => {
+            if (!h1) return;
+            const keepText = el.textContent, keepWidth = rot.style.width, keepTr = rot.style.transition;
+            rot.style.transition = 'none';
+            h1.style.fontSize = '';
+            const lines = () => Math.round(h1.getBoundingClientRect().height / (parseFloat(getComputedStyle(h1).lineHeight) || 1));
+            const linesWith = (w) => { el.textContent = w; rot.style.width = widthOf(w) + 'px'; return lines(); };
+            const byWidth = words.map((w) => [w, widthOf(w)]).sort((a, b) => a[1] - b[1]);
+            const narrow = byWidth[0][0], wide = byWidth[byWidth.length - 1][0];
+            const want = linesWith(narrow);
+            let size = parseFloat(getComputedStyle(h1).fontSize);
+            for (let i = 0; i < 14 && linesWith(wide) > want; i++) {
+                size *= 0.97;
+                h1.style.fontSize = size.toFixed(2) + 'px';
+            }
+            el.textContent = keepText;
+            rot.style.width = keepWidth ? widthOf(keepText) + 'px' : '';
+            void rot.offsetWidth;
+            rot.style.transition = keepTr;
+        };
+        fit();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+        let fitT = null;
+        window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fit, 120); });
         const turn = () => {
             if (!visible || document.hidden) return;
             n = (n + 1) % words.length;
@@ -2202,6 +2327,63 @@
             stage.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
         });
         stage.addEventListener('pointerleave', () => { stage.style.setProperty('--ry', '0deg'); stage.style.setProperty('--rx', '0deg'); });
+    }
+
+    /* The tools in slides at the top (2026-12-15). The bar of the slide on fills, and when it is full the next slide
+       comes in, so a pause is only the bar's own animation stopping: while the pointer is on the slides, a key is in
+       them, the hero is off screen or the tab is hidden. A tap on the left side goes back, anywhere else forward; a
+       swipe and the arrow keys work too. With less motion asked for, the bars stand still and nothing turns by itself. */
+    const slides = document.querySelector('[data-hero-slides]');
+    if (slides) {
+        const items = [...slides.querySelectorAll('.hp-sl')], bars = [...slides.querySelectorAll('.hp-sl-bars i')];
+        const frame = slides.querySelector('.hp-hf-frame');
+        const held = new Set();
+        let at = 0;
+        const hold = (why, on) => { if (on) held.add(why); else held.delete(why); slides.classList.toggle('is-paused', held.size > 0); };
+        const warm = (n) => { const img = items[(n + items.length) % items.length].querySelector('.hp-sl-shot'); if (img) img.loading = 'eager'; };
+        const show = (to) => {
+            const n = (to + items.length) % items.length;
+            if (n === at) return;
+            items.forEach((s, i) => {
+                const on = i === n;
+                s.classList.toggle('is-on', on);
+                if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+                const go = s.querySelector('.hp-sl-go');
+                if (go) go.tabIndex = on ? 0 : -1;
+            });
+            bars.forEach((b, i) => { b.classList.remove('is-on'); b.classList.toggle('is-done', i < n); });
+            void bars[n].offsetWidth;
+            bars[n].classList.add('is-on');
+            at = n;
+            warm(n + 1);
+        };
+        warm(1);
+        bars.forEach((b, i) => b.querySelector('b').addEventListener('animationend', () => { if (i === at && !reduce) show(at + 1); }));
+        slides.querySelectorAll('[data-sl]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); show(at + Number(b.dataset.sl)); }));
+        frame.addEventListener('click', (e) => {
+            if (e.target.closest('a, button')) return;
+            const r = frame.getBoundingClientRect();
+            show(at + ((e.clientX - r.left) < r.width * 0.35 ? -1 : 1));
+        });
+        let x0 = null, y0 = null;
+        frame.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; hold('touch', true); }, { passive: true });
+        frame.addEventListener('touchend', (e) => {
+            hold('touch', false);
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+            x0 = null;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); show(at + (dx < 0 ? 1 : -1)); }
+        });
+        slides.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+        });
+        slides.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold('hover', true); });
+        slides.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hold('hover', false); });
+        slides.addEventListener('focusin', () => hold('focus', true));
+        slides.addEventListener('focusout', (e) => { if (!slides.contains(e.relatedTarget)) hold('focus', false); });
+        document.addEventListener('visibilitychange', () => hold('tab', document.hidden));
+        seen(slides, (on) => hold('away', !on), { threshold: 0.25 });
     }
 
     /* The film at the top (App\Support\HeroFilm). Muted, it plays only while it is seen (never on Save Data or reduced

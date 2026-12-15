@@ -33,6 +33,20 @@ final class HeroFilm
         return self::$data;
     }
 
+    /**
+     * Whether the homepage shows the film (2026-12-15, the owner: "for the video on the homepage hero, just make it a
+     * slider for now of the features and its benefits"). Off: the hero shows the tools in slides, and the film's
+     * VideoObject, og:video, video sitemap entry and llms lines go with it, since a film that is not on the page must
+     * not be offered as being there. Turn it back on to bring the film back.
+     */
+    public const ON_HOME = false;
+
+    /** The film is on the homepage: switched on and its file is there. */
+    public static function shown(): bool
+    {
+        return self::ON_HOME && self::ready();
+    }
+
     public static function ready(): bool
     {
         $d = self::data();
