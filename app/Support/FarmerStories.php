@@ -18,7 +18,7 @@ namespace App\Support;
 final class FarmerStories
 {
     /** The samples' heading and their one label: without "Halimbawang" the made up farmers read as real buyers on a pay page. */
-    public const SAMPLE_HEAD = 'Halimbawang kuwento ng mga magsasaka';
+    public const SAMPLE_HEAD = '';
 
     /** Seven sample farmers, in Tagalog: name, what they grow, where, the result, their words, the picture in public/images/site/stories. */
     public const SAMPLES = [
