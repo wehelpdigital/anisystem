@@ -175,6 +175,8 @@
         </section>
     @endif
 </div>
+{{-- Real farmers' words under the card, below the payment chips (partials.farmer-stories; drawn only when the owner has written some). --}}
+@include('partials.farmer-stories')
 
 @once
 <style>
