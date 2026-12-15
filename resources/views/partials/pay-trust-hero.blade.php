@@ -1,6 +1,6 @@
 {{-- How to pay, on a dark hero (2026-12-15, the owner: "below the paid by the month, tagalog and english, etc. add the
      icons of gcash, bank, paypal, secured payment"). One row under the hero's ticks: Secure payment, the GCash and
-     PayPal logos on white, and Banks accepted. The light version for cards is partials/pay-trust.
+     PayPal logos on white, Banks accepted, and the refund guarantee under them. The light version for cards is partials/pay-trust.
      @include('partials.pay-trust-hero', ['delay' => '.28s']) --}}
 <div class="ptx animate-fade-up" style="animation-delay: {{ $delay ?? '.28s' }}">
     <span class="ptx-sec">
@@ -15,6 +15,12 @@
             Banks accepted
         </li>
     </ul>
+    {{-- The refund guarantee under them (the owner, same day: "below the secure payment add a refund guarantee"), in the
+         words of the Terms' Refunds section. --}}
+    <p class="ptx-ref">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.2 13.5A8 8 0 1 0 6 6.4"/><path stroke-linecap="round" stroke-linejoin="round" d="M5.6 2.8v3.9h3.9"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.4l2.1 2.1 4-4.2"/></svg>
+        <span><b>Refund guarantee.</b> Money back if we cannot turn on your plan. <a href="{{ url('/legal/terms') }}#refunds">How refunds work</a></span>
+    </p>
 </div>
 @once
 <style>
@@ -31,6 +37,11 @@
     .ptx-row li:hover { transform: translateY(-1px); }
     .ptx-logo:hover { box-shadow: 0 10px 22px -10px rgb(0 0 0 / .7); }
     .ptx-chip:hover { background: rgb(255 255 255 / .16); }
+    .ptx-ref { flex-basis: 100%; display: flex; align-items: flex-start; gap: .45rem; margin: .1rem 0 0; font-size: .82rem; line-height: 1.4; color: #dfe8d5; }
+    .ptx-ref svg { flex: none; width: 1.2rem; height: 1.2rem; margin-top: -.05rem; color: #a8cc7e; }
+    .ptx-ref b { color: #fff; font-weight: 800; }
+    .ptx-ref a { color: #f5c518; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+    .ptx-ref a:hover { color: #ffd23f; }
     .has-center .ptx, .ptx.is-center { justify-content: center; }
     @media (prefers-reduced-motion: reduce) { .ptx-sec, .ptx-row li { transition: none; } }
 </style>
