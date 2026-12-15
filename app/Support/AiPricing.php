@@ -329,8 +329,8 @@ final class AiPricing
 
     /**
      * Every way a credit is bought, in pesos per credit, and whether it
-     * counts toward the floor today. Free credits (sign up, Libre starter,
-     * admin grants) are listed for the owner but never set the floor: no
+     * counts toward the floor today. Free credits (admin grants, and the sign
+     * up gift while it was on) are listed for the owner but never set the floor: no
      * margin holds on a credit given away.
      *
      * @return array<int, array{channel:string, pesoPerCredit:float, counts:bool, note:string}>
@@ -371,12 +371,8 @@ final class AiPricing
                     'pesoPerCredit' => round((float) $t['price'] / $m, 4), 'counts' => false, 'note' => 'Bundled with the plan, valued at the whole plan price'];
             }
         }
-        try {
-            $signup = (int) AiSetting::current()->freeCreditsOnSignup;
-        } catch (\Throwable $e) {
-            $signup = 0;
-        }
-        $out[] = ['channel' => 'Sign up gift (' . $signup . ' credits), admin grants',
+        // No plan and no sign up brings credits since 2026-12-15: only an admin can give them.
+        $out[] = ['channel' => 'Admin grants',
             'pesoPerCredit' => 0.0, 'counts' => false, 'note' => 'Free, so no margin can hold on them'];
 
         return $out;

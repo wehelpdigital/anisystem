@@ -63,6 +63,17 @@ final class Plans
         ],
     ];
 
+    /**
+     * The tools whose result runs on AI credits (AiPricing kinds), marked "Uses credits" on the plan cards. The Protocol
+     * Builder and NPK Plus are left unmarked: they work without credits, only their Anee extras cost. No plan comes with
+     * credits (2026-12-15, the owner: "remove all free credits just ask the user to pay", "add credits sold separately
+     * note"): the member buys packs when they want to run one.
+     */
+    public const CREDIT_TOOLS = ['what', 'when', 'variety', 'lcc', 'landprep', 'satellite', 'compat', 'rangeEffect', 'skyWeather', 'chat', 'seasonReport', 'soFar'];
+
+    /** The one line the plan cards and pages say about credits. */
+    public const CREDITS_NOTE = 'Credits sold separately. Tools marked Uses credits run on AI credits you buy in packs, only when you need them.';
+
     /** Each tool's picture on the plan cards (public/images). */
     public const ICONS = [
         'howToPlant' => 'icons/how-to-plant.svg', 'pestFinder' => 'icons/pest.svg', 'diseaseFinder' => 'icons/disease.svg',
@@ -84,7 +95,7 @@ final class Plans
         'Today\'s work for every lot, with the growth stage and the weather forecast',
         'Activities, notes, photos and voice notes, tags and documents',
         'Workers and pay, inventory and expenses, observations and the harvest',
-        'Realign by Anee: the true growth stage of a lot',
+        'Realign by Anee: the true growth stage of a lot, on credits sold separately',
         'Works offline, on any phone',
     ];
 
@@ -173,7 +184,7 @@ final class Plans
     public static function adds(string $tier): array
     {
         return array_map(fn ($t) => [
-            'key' => $t[0], 'name' => $t[1], 'line' => $t[2], 'url' => self::url($t[0]),
+            'key' => $t[0], 'name' => $t[1], 'line' => $t[2], 'url' => self::url($t[0]), 'credits' => in_array($t[0], self::CREDIT_TOOLS, true),
             'icon' => asset('images/' . (self::ICONS[$t[0]] ?? 'icons/tool-box.png')),
         ], self::ADDS[$tier] ?? []);
     }

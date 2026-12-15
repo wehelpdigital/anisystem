@@ -701,7 +701,7 @@
         ];
         $aneeVs = [
             ['Time', 'clock', 'Days of waiting for a visit, if one is free.', 'An answer in seconds, day or night.', true],
-            ['Cost', 'peso', 'A visit fee, plus travel and a day away from the field.', 'Comes with your plan. Each answer uses a few credits.', false],
+            ['Cost', 'peso', 'A visit fee, plus travel and a day away from the field.', 'Each answer uses a few credits, sold separately in packs.', false],
             ['Precision', 'target', 'General advice from a short look at the field, without your records.', 'Built on your lot, its stage, the weather and what you already applied.', false],
             ['Efficiency', 'bolt', 'The problem keeps spreading while you wait.', 'Act today, while the problem is still small.', false],
             ['Knows your farm', 'user', 'Starts from zero at every visit.', 'Knows your lots, your plan and your past seasons.', false],

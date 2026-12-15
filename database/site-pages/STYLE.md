@@ -275,7 +275,7 @@ season (a "cropping schedule"). It has:
   Forecast, the Spray Compatibility Checker, worker logins, NPK Plus, the
   Coverage Planner, the Seed Count and Distance Calculator, Satellite Weather,
   Chat with Anee, the labor, expenses and profit reports, the Anee Season
-  Report and Analyze So Far. The higher plans add AI credits at each renewal.
+  Report and Analyze So Far. AI credits are sold separately.
 - Resting for now (2026-12-15), never offer or link them: Crop Protocol
   Analysis, Compare Reports, the Collab Room and View as Protocol. The
   Protocol Builder stays.

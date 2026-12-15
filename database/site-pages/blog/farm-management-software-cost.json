@@ -102,7 +102,7 @@
     },
     {
       "type": "text",
-      "text": "There is no fair typical price to quote. Some platforms charge by area, and some give a price only after a demo, so one tool can cost two farms very different amounts. Before any demo, ask for the full yearly price in pesos for your hectares and your team.\n\nIn anee.io, the analytics side runs on credits. Each analysis, such as What to Plant or Satellite Analysis, shows its price in credits before it runs. The higher plans add AI credits at each renewal, and you can buy more. Credits do not expire."
+      "text": "There is no fair typical price to quote. Some platforms charge by area, and some give a price only after a demo, so one tool can cost two farms very different amounts. Before any demo, ask for the full yearly price in pesos for your hectares and your team.\n\nIn anee.io, the analytics side runs on credits. Each analysis, such as What to Plant or Satellite Analysis, shows its price in credits before it runs. Credits are sold separately in packs. Credits do not expire."
     },
     {
       "type": "heading",
@@ -154,7 +154,7 @@
         "**A phone that can run it.** anee.io works in the browser of any phone, tablet or computer.",
         "**Mobile data.** Ticks and notes use little, while photos and video use the most.",
         "**Storage.** Ask what happens when the space runs out. Every plan holds 10 GB.",
-        "**AI credits beyond the ones included.** Check the price shown before each analysis.",
+        "**AI credits, sold separately.** Check the price shown before each analysis.",
         "**Your time.** Plan a few evenings to set up lots, workers and stock.",
         "**Leaving later.** Moving records between programs takes work, so read how to [digitize farm records](/blog/digitize-farm-records) before you start."
       ]

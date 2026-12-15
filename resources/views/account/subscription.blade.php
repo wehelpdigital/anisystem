@@ -50,6 +50,8 @@
     .sp-adds { margin-top: .75rem; display: grid; gap: .45rem; }
     .sp-adds li { display: flex; align-items: center; gap: .55rem; font-size: .82rem; color: #374151; line-height: 1.35; }
     .sp-adds img { flex: none; width: 1.7rem; height: 1.7rem; object-fit: contain; }
+    .sp-cr { margin-left: .3rem; font-style: normal; font-size: .66rem; font-weight: 800; color: #8a5a00; background: #fff4d6; border: 1px solid #f5dc8a; padding: 0 .4rem; border-radius: 999px; white-space: nowrap; }
+    .sp-crnote { margin-top: .6rem; font-size: .76rem; color: #6b5b2a; line-height: 1.4; }
     .sp-buy { margin-top: auto; padding-top: 1rem; }
     .sp-buy .btn { width: 100%; }
     .sp-buy .btn.sp-go { background: #f5c518; border-color: #f5c518; color: #3b2f00; font-weight: 900; }
@@ -64,6 +66,8 @@
     html.dark .sp-card .price b { color: #f3f4f6; }
     html.dark .sp-order:hover { background: #1b2616; }
     html.dark .sp-adds li { color: #d1d5db; }
+    html.dark .sp-cr { background: #3a2e05; border-color: #6b5410; color: #f5d77a; }
+    html.dark .sp-crnote { color: #e8d79c; }
     html.dark .sp-order + .sp-order { border-color: #2d3a27; }
     @media (prefers-reduced-motion: reduce) { .sp-card { animation: none; } .sp-order { transition: none; } }
 
@@ -214,10 +218,11 @@
                             @if ($nWas)<div class="mt-1">@include('partials.offer-clock', ['label' => 'This price ends in'])</div>@endif
                             <ul class="sp-adds">
                                 @foreach (array_slice($nAdds, 0, 5) as $t)
-                                    <li><img src="{{ $t['icon'] }}" alt="" loading="lazy"><span><b>{{ $t['name'] }}</b></span></li>
+                                    <li><img src="{{ $t['icon'] }}" alt="" loading="lazy"><span><b>{{ $t['name'] }}</b>@if ($t['credits']) <em class="sp-cr">Uses credits</em>@endif</span></li>
                                 @endforeach
                                 @if (count($nAdds) > 5)<li class="text-gray-500">and {{ count($nAdds) - 5 }} more {{ count($nAdds) - 5 === 1 ? 'tool' : 'tools' }}</li>@endif
                             </ul>
+                            @if (collect($nAdds)->contains('credits', true))<p class="sp-crnote">{{ $Plans::CREDITS_NOTE }}</p>@endif
                             <div class="sp-buy">
                                 @if ($reviewPlan)
                                     <button type="button" class="btn btn-outline" disabled>Payment being checked</button>

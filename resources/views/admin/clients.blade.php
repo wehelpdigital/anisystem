@@ -403,7 +403,7 @@
                         <input id="ceTierExp" type="date" class="form-input" value="${esc(c.tierExpires || '')}"></div>
                 </div>
                 <button type="button" class="btn btn-primary btn-sm w-full" id="ceTierSet">Set plan</button>
-                <p class="text-xs text-gray-400">Setting a plan also gives its welcome credits. No plan cancels the active plan. Leave the date empty to set it for 10 years.</p>
+                <p class="text-xs text-gray-400">Setting a plan gives no credits: credits are sold separately. No plan cancels the active plan. Leave the date empty to set it for 10 years.</p>
             </div>
 
             ${journeyCard(c.journey)}

@@ -741,7 +741,7 @@
                     <span class="avn-meter-bar" aria-hidden="true"><b data-pb></b></span>
                 </div>
             </div>
-            <p class="avn-fine reveal">The bigger plans bring credits every month, and a pack adds more whenever you need them. A deep analysis, like When to Plant or Variety Ranking, shows its own price before it runs.</p>
+            <p class="avn-fine reveal">Credits are sold separately in packs, so you buy them only when you need them. A deep analysis, like When to Plant or Variety Ranking, shows its own price before it runs.</p>
         </div>
     </section>
     @endif

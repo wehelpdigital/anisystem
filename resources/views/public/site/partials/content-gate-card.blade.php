@@ -76,10 +76,15 @@
             @foreach ($tools as $tool)
                 <li>
                     <span class="sp-gate-ti"><img src="{{ $tool['icon'] }}" alt="" loading="lazy" width="28" height="28"></span>
-                    <span><b>{{ $tool['name'] }}</b> {{ $tool['line'] }}</span>
+                    <span><b>{{ $tool['name'] }}</b>@if ($tool['credits']) <em class="sp-gate-cr">{{ $tl ? 'Gumagamit ng credits' : 'Uses credits' }}</em>@endif {{ $tool['line'] }}</span>
                 </li>
             @endforeach
         </ul>
+        @if (collect($tools)->contains('credits', true))
+            <p class="sp-gate-crnote">{{ $tl
+                ? 'Hiwalay ang bayad sa credits. Ang mga tool na gumagamit ng credits ay tumatakbo sa AI credits na binibili mo kapag kailangan mo lang.'
+                : Plans::CREDITS_NOTE }}</p>
+        @endif
         <div class="sp-gate-acts">
             {{-- nofollow (2026-11-18): every guide's card links its own /signup?read= and /login?read= address, and
                  robots.txt shuts both, so a crawler that followed them logged thousands of "blocked" pages. --}}
@@ -107,9 +112,13 @@
     .sp-gate-tools b { color: #14210c; }
     .sp-gate-ti { flex: none; width: 2rem; height: 2rem; border-radius: .6rem; background: #fff; display: grid; place-items: center; }
     .sp-gate-ti img { width: 1.3rem; height: 1.3rem; object-fit: contain; }
+    .sp-gate-cr { display: inline-block; margin: 0 .2rem; font-style: normal; font-size: .68rem; font-weight: 800; color: #8a5a00; background: #fff4d6; border: 1px solid #f5dc8a; padding: 0 .45rem; border-radius: 999px; vertical-align: .1em; }
+    .sp-gate-crnote { max-width: 34rem; margin: .6rem auto 0 !important; font-size: .8rem !important; color: #6b5b2a !important; line-height: 1.45; }
     .sp-gate-go { background: #f5c518 !important; color: #3b2f00 !important; border-color: #f5c518 !important; font-weight: 900; }
     .sp-gate-go:hover { background: #ffd23f !important; }
     html.dark .sp-gate-tools li { background: #0f1a0a; border-color: #23361a; color: #cbd5e1; }
+    html.dark .sp-gate-cr { background: #3a2e05; border-color: #6b5410; color: #f5d77a; }
+    html.dark .sp-gate-crnote { color: #e8d79c !important; }
     html.dark .sp-gate-tools b, html.dark .sp-gate-plus { color: #f3f4f6 !important; }
     html.dark .sp-gate-price { background: rgba(245, 197, 24, .12); border-color: rgba(245, 197, 24, .4); }
     html.dark .sp-gate-price-t { color: #ffe08a; }

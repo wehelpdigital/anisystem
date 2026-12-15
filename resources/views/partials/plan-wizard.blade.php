@@ -90,6 +90,7 @@
                         <li class="pw-card" style="--d: {{ $n }}">
                             <span class="pw-ico"><img src="{{ $tool['icon'] }}" alt="" loading="lazy" width="40" height="40"></span>
                             <b class="pw-card-t">{{ $tool['name'] }}</b>
+                            @if ($tool['credits'])<span class="pw-cr">Uses credits</span>@endif
                             <span class="pw-card-l">{{ $tool['line'] }}</span>
                         </li>
                     @endforeach
@@ -97,6 +98,12 @@
                 <button type="button" class="pw-arrow pw-next" data-pw-dir="1" aria-label="Next tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg></button>
                 <div class="pw-dots" aria-hidden="true">@foreach ($adds as $n => $tool)<i class="{{ $n === 0 ? 'is-on' : '' }}"></i>@endforeach</div>
             </div>
+            @if (collect($adds)->contains('credits', true))
+                <p class="pw-crnote">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path stroke-linecap="round" d="M12 7.5v9M9.5 10a2.5 2 0 012.5-1.5c1.4 0 2.5.7 2.5 1.7S13.4 11.8 12 12s-2.5.8-2.5 1.8 1.1 1.7 2.5 1.7a2.5 2 0 002.5-1.5"/></svg>
+                    <span>{{ Plans::CREDITS_NOTE }}</span>
+                </p>
+            @endif
 
             @if ($i === 0)
                 <details class="pw-basic">
@@ -185,6 +192,9 @@
     .pw-ico img { width: 1.8rem; height: 1.8rem; object-fit: contain; pointer-events: none; }
     .pw-card-t { font-size: .98rem; color: #14210c; line-height: 1.25; }
     .pw-card-l { font-size: .85rem; color: #4b5563; line-height: 1.45; }
+    .pw-cr { align-self: flex-start; font-size: .7rem; font-weight: 800; color: #8a5a00; background: #fff4d6; border: 1px solid #f5dc8a; padding: .1rem .5rem; border-radius: 999px; }
+    .pw-crnote { display: flex; gap: .5rem; align-items: flex-start; margin: -.25rem 0 1rem; padding: .6rem .8rem; border-radius: .8rem; background: #fffaeb; border: 1px solid #f5e3a6; color: #5c4400; font-size: .84rem; line-height: 1.45; animation: pwCard .4s cubic-bezier(.22, 1, .36, 1) both; }
+    .pw-crnote svg { flex: none; width: 1.1rem; height: 1.1rem; margin-top: .1rem; color: #b07d00; }
     .pw-arrow { position: absolute; top: calc(50% - 1.4rem); z-index: 2; width: 2.3rem; height: 2.3rem; border-radius: 999px; display: grid; place-items: center; background: #fff; color: #14210c; border: 1px solid #e5e7eb; box-shadow: 0 4px 12px rgba(0, 0, 0, .1); cursor: pointer; transition: opacity .2s ease, transform .2s ease; }
     .pw-arrow svg { width: 1.1rem; height: 1.1rem; }
     .pw-arrow:hover { transform: scale(1.06); }
@@ -212,6 +222,8 @@
     html.dark .pw-price { background: #0f1a0a; border-color: #23361a; }
     html.dark .pw-card, html.dark .pw-arrow { background: #1f2937; border-color: #374151; color: #f3f4f6; }
     html.dark .pw-basic { background: #0b1220; border-color: #1f2937; }
+    html.dark .pw-cr { background: #3a2e05; border-color: #6b5410; color: #f5d77a; }
+    html.dark .pw-crnote { background: #231c05; border-color: #4a3b0c; color: #f1dfa4; }
     html.dark .pw-basic summary { color: #a8cc7e; }
     @media (prefers-reduced-motion: reduce) { .pw-step.is-in, .pw-card, .pw-go svg { animation: none; } }
 </style>

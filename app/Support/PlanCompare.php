@@ -66,16 +66,14 @@ class PlanCompare
             ]],
             ['Every day', 'M12 4v1.5M12 18.5V20M4 12h1.5M18.5 12H20M6.3 6.3l1.1 1.1M16.6 16.6l1.1 1.1M6.3 17.7l1.1-1.1M16.6 7.4l1.1-1.1M15.5 12a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0z', array_values(array_filter([
                 ['Chat with Anee', 'Ask anything about your farm, even with a photo', $gate('ai'), 'anee'],
-                // What a paid month brings (ManualPay grants creditsMonthly for
-                // every month bought); a plan with Anee but none buys packs.
-                ['AI credits included', 'Added for every month you pay for', fn (array $t) => empty($t['ai']) ? false
-                    : (! empty($t['creditsMonthly']) ? $t['creditsMonthly'] . ' a month' : 'Buy packs'), 'credits'],
+                // No plan comes with credits (2026-12-15): every plan with Anee buys packs.
+                ['AI credits', 'Sold separately in packs', fn (array $t) => empty($t['ai']) ? false : 'Sold separately', 'credits'],
                 ['Weather forecast', null, fn (array $t) => $t['weatherDays'] === null ? 'Full forecast' : 'Today and tomorrow', 'forecast'],
                 ['Weather right now', 'Shown on your dashboard', $gate('weatherNow')],
                 $ph ? ['Latest in Agriculture', 'The farm news every few days, with what it means for your farm in Taglish and English', $all()] : null,
                 // Not sold while its doors are shut (AutoLock::DOORS, 2026-11-30).
                 AutoLock::doorsShown() ? ['Anee Auto', 'Anee plans the whole season and keeps it on track', $gate('aiAnalyses'), 'anee-auto'] : null,
-            ])), 'Anee works on AI credits, and every chat and analysis shows its price before it runs. The higher plans add credits for every month you pay for, and any plan with Anee can buy more packs inside the app.'],
+            ])), 'Anee works on AI credits, and every chat and analysis shows its price before it runs. Credits are sold separately in packs inside the app, and no plan comes with them.'],
             ['Planning', 'M9 4.5H7a2 2 0 00-2 2V19a2 2 0 002 2h10a2 2 0 002-2V6.5a2 2 0 00-2-2h-2M9 4.5V3.6c0-.6.5-1.1 1.1-1.1h3.8c.6 0 1.1.5 1.1 1.1v.9M9 4.5h6M8.6 11.2l1.5 1.5 2.7-2.9M8.6 16.3h6.8', [
                 ['When to Plant', 'Your safest planting window, from twenty years of your town\'s weather and the El Niño or La Niña outlook', $gate('aiAnalyses'), 'when-to-plant'],
                 ['What to Plant', 'The crops that fit your lot, your season and your market', $gate('aiAnalyses'), 'what-to-plant'],

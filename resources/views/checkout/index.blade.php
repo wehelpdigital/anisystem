@@ -199,7 +199,7 @@
                     @else
                         Starts once approved.
                     @endif
-                    @if (($item['credits'] ?? 0) > 0) Comes with {{ number_format($item['credits']) }} AI credits. @endif
+                    @if (($item['credits'] ?? 0) > 0) Comes with {{ number_format($item['credits']) }} AI credits. @else AI credits are sold separately. @endif
                 @elseif ($isAddon)
                     The Weed Control Helper, Pest Finder, Disease Finder, Nutrient Deficiency Finder and Variety Finder for one month. That is {{ \App\Support\FieldPack::perDay() }}.
                 @elseif ($item)

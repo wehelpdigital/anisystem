@@ -383,7 +383,7 @@ class SitePageController extends Controller
             '## Plans', '',
             '- ' . \App\Support\Plans::line() . ' Paid by the month from any bank or wallet app in the Philippines, with no yearly plan and no setup fee: ' . url('/pricing'),
             '- Every plan has the How to Plant Library, the Pest, Disease and Nutrient Deficiency Finders, the Weed Helper, Latest in Agriculture, the Variety Finder, the farm calendar and cropping schedules, activities, notes, photos, voice notes, tags, documents, workers and pay, inventory, expenses, observations, harvest records, Realign by Anee and offline mode.',
-            '- When to Plant, What to Plant, Variety Ranking, the Market Price Forecast, the LCC Checker, Maps, the Protocol Builder, the Land Prep Planner, Satellite Analysis, Satellite Weather, NPK Plus, the Coverage Planner, worker logins, Chat with Anee and the farm reports are part of anee.io too. The higher plans add AI credits at each renewal.',
+            '- When to Plant, What to Plant, Variety Ranking, the Market Price Forecast, the LCC Checker, Maps, the Protocol Builder, the Land Prep Planner, Satellite Analysis, Satellite Weather, NPK Plus, the Coverage Planner, worker logins, Chat with Anee and the farm reports are part of anee.io too. AI credits are sold separately.',
             '- The one free thing: Try and Ask Anee, one free question a week for everyone: ' . url('/ask-anee'),
             '']);
         $out[] = '## How the season works, step by step (' . \App\Support\HowItWorks::stepWord() . ' steps)';

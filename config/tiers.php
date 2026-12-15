@@ -71,6 +71,8 @@ $basic = [
     'communityVideo'    => true,
     'communityVoice'    => true,
     'storageGb'         => 10,
+    // No plan comes with credits (2026-12-15, the owner: "remove all free credits just ask the user to pay"):
+    // Anee's chat and analyses run on credits sold separately in packs (Plans::CREDIT_TOOLS marks them).
     'creditsOnGrant'    => 0,
     'creditsMonthly'    => 0,
     // Anee's spending (the credit shop, Realign by Anee, the analyses' runs) is every plan's; the chat is Ani's.
@@ -96,14 +98,11 @@ $plans = [
     ],
     'uhay' => [
         'name' => 'Uhay', 'price' => 335, 'was' => 950, 'period' => 'month',
-        // Anee's monthly credits as the old plans had them: Solo Farmer's 30, Farm Owner's 100.
-        'creditsOnGrant' => 30, 'creditsMonthly' => 30,
         'match' => ['uhay', 'solo', 'basic'],
         'tagline' => 'Map the field, prepare the land, watch it from space.',
     ],
     'ani' => [
         'name' => 'Ani', 'price' => 425, 'was' => 1250, 'period' => 'month',
-        'creditsOnGrant' => 100, 'creditsMonthly' => 100,
         'match' => ['ani', 'owner', 'farm owner', 'boss', 'lifetime', 'life time'],
         'tagline' => 'Everything, with Anee to talk to and every report.',
     ],
