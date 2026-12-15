@@ -58,7 +58,7 @@
                  data-offer="{{ $offer }}" data-was="{{ $was }}" data-keep="{{ $keep ? 1 : 0 }}" @if ($i !== $pwFirst) hidden @endif
                  aria-labelledby="pwH_{{ $t }}">
             @if ($i === 0)
-                <p class="pw-kick">{{ $pwMode === 'teaser' ? 'Where every farm starts' : ($pwMode === 'signup' ? 'Your plan' : ($pwCurrent !== 'none' ? 'Upgrade your plan' : 'Choose your plan')) }}</p>
+                <p class="pw-kick">{{ $pwMode === 'teaser' ? 'Where every successful farmer starts' : ($pwMode === 'signup' ? 'Your plan' : ($pwCurrent !== 'none' ? 'Upgrade your plan' : 'Choose your plan')) }}</p>
                 <h2 class="pw-h" id="pwH_{{ $t }}">{{ $nameT }}</h2>
                 <p class="pw-tag">{{ Plans::row($t)['tagline'] ?? '' }}</p>
             @else
@@ -111,7 +111,7 @@
                 $pwCredits = collect($pwGroups)->flatMap(fn ($g) => $g['cards'])->contains('credits', true);
             @endphp
             @foreach ($pwGroups as $g)
-                <h3 class="pw-sub">{{ $g['h'] }} <span class="{{ $i === 0 ? 'pw-sub-n' : '' }}">{{ $g['n'] }}</span></h3>
+                <h3 class="pw-sub {{ $i === 0 ? 'pw-sub-wrap' : '' }}">{{ $g['h'] }} <span class="{{ $i === 0 ? 'pw-sub-n' : '' }}">{{ $g['n'] }}</span></h3>
                 <div class="pw-slider" data-pw-slider>
                     <button type="button" class="pw-arrow pw-prev" data-pw-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg></button>
                     <ul class="pw-track" data-pw-track tabindex="0" aria-label="{{ $g['label'] }}, swipe left or right">
@@ -184,7 +184,7 @@
     .pw-step.is-in.is-back { animation-name: pwInBack; }
     @keyframes pwIn { from { opacity: 0; transform: translateX(28px) scale(.98); } to { opacity: 1; transform: none; } }
     @keyframes pwInBack { from { opacity: 0; transform: translateX(-28px) scale(.98); } to { opacity: 1; transform: none; } }
-    .pw-kick { display: inline-flex; align-items: center; gap: .35rem; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #4a7c2a; margin: 0 0 .35rem; }
+    .pw-kick { display: inline-flex; align-items: center; gap: .35rem; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #4a7c2a; margin: 0 0 .35rem; text-wrap: balance; }
     .pw-kick svg { width: .95rem; height: .95rem; }
     .pw-kick-up { color: #9a6a00; background: #fff4d6; padding: .25rem .6rem; border-radius: 999px; }
     .pw-h { font-family: var(--font-heading, inherit); font-size: 1.6rem; line-height: 1.2; font-weight: 800; color: #14210c; margin: .2rem 0 .3rem; }
@@ -200,7 +200,9 @@
     .pw.pw-over .pw-if-on { display: none !important; }
     .pw:not(.pw-over) .pw-if-over { display: none !important; }
     .pw-sub { display: flex; align-items: center; justify-content: space-between; font-size: 1rem; font-weight: 800; color: #14210c; margin: 0 0 .6rem; }
-    .pw-sub { gap: .6rem; }
+    /* The count pill drops under the heading when both do not fit (the plan names grew 2026-12-16), never squeezing it. */
+    .pw-sub { gap: .35rem .6rem; text-wrap: balance; }
+    .pw-sub-wrap { flex-wrap: wrap; }
     .pw-sub span { flex: none; white-space: nowrap; font-size: .75rem; font-weight: 700; color: #6b7280; }
     .pw-sub .pw-sub-n { color: #2f6b12; background: #eef6e6; padding: .2rem .55rem; border-radius: 999px; }
     .pw-slider { position: relative; margin: 0 -1.25rem 1rem; }
