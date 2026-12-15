@@ -221,7 +221,7 @@
     } };
 
     SC.npk = { h: '#9ad16b', f: () => {
-        let o = card(40, 10, 240, 218) + tx(58, 36, 'Yield it can feed', { z: 11, c: MUTE }) + num(262, 38, 6.2, { f: 1, suf: ' t/ha', z: 17, a: 'end', d: 1.5, c: GREEN });
+        let o = card(40, 10, 240, 218) + tx(58, 36, 'Yield it can feed', { z: 11, c: MUTE }) + num(262, 38, 10, { suf: ' t/ha', z: 17, a: 'end', d: 1.5, c: GREEN });
         [['N', GREEN, 0.9, '120 kg'], ['P', ORG, 0.83, '40 kg'], ['K', PUR, 0.86, '60 kg']].forEach(([l, c, v, kg], i) => {
             const cx = 96 + i * 64, top = 56, h = 122;
             o += rc(cx - 20, top, 40, h, 14, SOFT) + `<rect x="${cx - 20}" y="${(top + h * (1 - v)).toFixed(1)}" width="40" height="${(h * v).toFixed(1)}" rx="14" fill="${c}" class="k-gy"${sty({ d: 0.4 + i * 0.25, t: 1.3 })}/>`;
@@ -229,7 +229,7 @@
             o += tx(cx, 198, l, { z: 16, w: 900, c, a: 'middle' }) + tx(cx, 214, kg, { z: 10, c: MUTE, a: 'middle' });
         });
         o += an('k-f', { d: 1.7 }, ln(66, 77, 238, 77, YDK, 1.6, ' stroke-dasharray="5 4" opacity=".55"') + tx(244, 81, 'Need', { z: 9.5, c: MUTE, w: 800 }));
-        return o + res('Feeds a 6.2 ton harvest', 2.6);
+        return o + res('Feeds a 10 ton harvest', 2.6);
     } };
 
     SC.pestFinder = { h: ORG, f: () => {
@@ -331,10 +331,10 @@
 
     SC.variety = { h: LEAF, f: () => {
         let o = '';
-        [['A', 5.4, '118 days', 1], ['B', 6.3, '110 days', 3], ['C', 5.9, '125 days', 2]].forEach(([n, y, dd, sh], i) => {
+        [['A', 8.8, '118 days', 1], ['B', 10, '110 days', 3], ['C', 9.3, '125 days', 2]].forEach(([n, y, dd, sh], i) => {
             const x = 22 + i * 94, cx = x + 44, win = i === 1, top = win ? 20 : 32;
             let c = card(x, top, 88, 178, { ex: win ? ` stroke="${YEL}" stroke-width="3"` : '' }) + tx(cx, top + 24, 'Variety ' + n, { z: 11.5, w: 800, a: 'middle' });
-            c += num(cx, top + 60, y, { f: 1, suf: ' t', z: 21, w: 900, a: 'middle', d: 0.8 + i * 0.15, c: win ? GREEN : INK }) + tx(cx, top + 76, 'yield a ha', { z: 9.5, c: MUTE, a: 'middle' });
+            c += num(cx, top + 60, y, { f: Number.isInteger(y) ? 0 : 1, suf: ' t', z: 21, w: 900, a: 'middle', d: 0.8 + i * 0.15, c: win ? GREEN : INK }) + tx(cx, top + 76, 'yield a ha', { z: 9.5, c: MUTE, a: 'middle' });
             c += ln(x + 12, top + 90, x + 76, top + 90, LINE, 1.5) + tx(cx, top + 108, 'Ready in', { z: 9.5, c: MUTE, a: 'middle' }) + tx(cx, top + 125, dd, { z: 12.5, w: 800, a: 'middle' });
             c += tx(cx, top + 148, 'Resists', { z: 9.5, c: MUTE, a: 'middle' });
             for (let s = 0; s < 3; s++) c += an('k-p', { d: 1.4 + i * 0.1 + s * 0.1 }, ic('shield', cx - 27 + s * 18, top + 152, 18, s < sh ? GREEN : LINE, 2.4));
@@ -351,7 +351,7 @@
             o += an('k-p', { d: 0.4 + i * 0.3 }, chip(cx, 22, s, { bg: GREEN, fg: WHITE, z: 10.5 }));
         });
         o += card(26, 44, 268, 182);
-        [['A', 105, 6.1, 1], ['B', 122, 6.4, 0], ['C', 108, 5.8, 1], ['D', 98, 4.9, 0], ['E', 110, 6.0, 1]].forEach(([n, dd, y, fit], r) => {
+        [['A', 105, 10, 1], ['B', 122, 9.4, 0], ['C', 108, 10, 1], ['D', 98, 8.1, 0], ['E', 110, 10, 1]].forEach(([n, dd, y, fit], r) => {
             const yy = 52 + r * 34;
             let row = tile('sprout', 50, yy + 14, 11, '#e9f4df', GREEN, 2.6) + tx(70, yy + 18, 'Variety ' + n, { z: 12, w: 800 }) + tx(160, yy + 18, dd + ' days', { z: 10.5, c: MUTE }) + tx(214, yy + 18, y + ' t/ha', { z: 10.5, c: MUTE });
             if (r < 4) row += ln(40, yy + 31, 280, yy + 31, '#eef2ea', 1);
@@ -861,7 +861,7 @@
         let o = an('k-p', { d: 0.2 }, an('k-sw', {}, [-18, -9, 0, 9, 18].map((dx) => stk(`M70 120Q${70 + dx * 0.4} 80 ${70 + dx} 40`, '#d9a400', 3)).join('') + [-18, 0, 18].map((dx) => `<ellipse cx="${70 + dx}" cy="38" rx="5" ry="9" fill="#e2b33c"/>`).join('') + rc(60, 92, 20, 8, 3, '#7a5230')));
         o += an('k-dn', { d: 0.5 }, sack(22, 180, 44, 48, '#e7d3a8', '', '')) + an('k-dn', { d: 0.7 }, sack(72, 180, 44, 48, '#e7d3a8', '', '')) + an('k-dn', { d: 0.95 }, sack(47, 136, 44, 48, '#ead9b4', '', ''));
         o += card(132, 8, 166, 224);
-        [['Yield', '5.6 t/ha'], ['Moisture', '14%'], ['Price', '₱22 a kilo'], ['Buyer', 'Mang Ben']].forEach(([l, v], i) => {
+        [['Yield', '10 t/ha'], ['Moisture', '14%'], ['Price', '₱22 a kilo'], ['Buyer', 'Mang Ben']].forEach(([l, v], i) => {
             const y = 34 + i * 50;
             o += tx(148, y, l, { z: 9.5, c: MUTE, w: 800 }) + rc(148, y + 6, 134, 28, 8, SOFT) + an('k-f', { d: 1.0 + i * 0.35 }, tx(158, y + 25, v, { z: 13, w: 900 })) + ok(268, y + 20, 8, 1.2 + i * 0.35);
         });
@@ -972,6 +972,7 @@
     /* ---------- the moves, scoped to the slide that is on ---------- */
     const CSS = `
 .hs{position:absolute;inset:0;width:100%;height:100%;overflow:visible;font-family:inherit}
+.hs-fit *{animation:none!important}
 .hs .k-p,.hs .k-u,.hs .k-dn,.hs .k-gy,.hs .k-gx,.hs .k-gxl,.hs .k-gxr,.hs .k-mv,.hs .k-mvl,.hs .k-sweep,.hs .k-wipe,.hs .k-flip,.hs .k-rot,.hs .k-rot2,.hs .k-bin,.hs .k-lid,.hs .k-pl,.hs .k-rg,.hs .k-rc,.hs .k-fl,.hs .k-tn,.hs .k-sw,.hs .k-sh,.hs .k-wv,.hs .k-fall,.hs .k-bub,.hs .k-pour,.hs .k-gone,.hs .k-up{transform-box:fill-box;transform-origin:center}
 .hs .k-gy,.hs .k-sw{transform-origin:50% 100%}
 .hs .k-gx,.hs .k-gxl{transform-origin:0 50%}
@@ -1085,7 +1086,15 @@
         let body = '';
         try { body = sc.f(); } catch (_) { body = SC._.f(); }
         slide.style.setProperty('--hs-hue', sc.h);
-        stage.innerHTML = `<svg class="hs" viewBox="8 0 304 280" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${body}</svg>`;
+        stage.innerHTML = `<svg class="hs hs-fit" viewBox="8 0 304 280" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${body}</svg>`;
+        // Fitted to what is drawn (each picture leaves a different margin), so it fills the slide's width: measured in
+        // its finished state with the moves held, before the first frame shows anything.
+        const svg = stage.firstElementChild;
+        try {
+            const b = svg.getBBox(), pad = 5;
+            if (b.width > 60 && b.height > 60) svg.setAttribute('viewBox', [b.x - pad, b.y - pad, b.width + pad * 2, b.height + pad * 2].map((v) => v.toFixed(1)).join(' '));
+        } catch (_) { /* not drawn yet: the plain box stays */ }
+        svg.classList.remove('hs-fit');
         slide.dataset.hsDone = '1';
         if (slide.classList.contains('is-on')) count(slide);
     };

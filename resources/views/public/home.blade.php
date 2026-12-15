@@ -2037,7 +2037,11 @@
                     radial-gradient(rgb(255 255 255 / .06) 1px, transparent 1.4px) 0 0 / 14px 14px, linear-gradient(180deg, #13200d, #0b1207 70%);
         transition: opacity .6s ease, visibility 0s linear .6s; }
     .hp-sl.is-on { z-index: 1; opacity: 1; visibility: visible; transition: opacity .6s ease, visibility 0s; }
-    .hs-stage { position: relative; flex: 1 1 auto; min-height: 0; margin: .8rem .3rem 0; }
+    .hs-stage { position: relative; flex: 1 1 auto; min-height: 0; margin: .75rem .1rem 0; }
+    /* The slides' frame is a little wider than the film's (the owner, 2026-12-15: "make the drawing bigger in the
+       slider"): the drawings are as wide as the frame lets them be, so a wider frame of the same height draws them
+       bigger. */
+    .hp-slides .hp-hf-frame { aspect-ratio: 10 / 16; }
     .hp-sl-cap { position: relative; z-index: 2; flex: none; display: flex; flex-direction: column; gap: .5rem; padding: .55rem 1.15rem 1.3rem; color: #fff; cursor: auto; }
     .hp-sl-tool { align-self: flex-start; display: inline-flex; align-items: center; gap: .45rem; padding: .28rem .7rem .28rem .3rem; border-radius: 999px;
         font-size: .74rem; font-weight: 800; letter-spacing: .01em; background: rgb(255 255 255 / .14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .24); backdrop-filter: blur(8px); }
@@ -2082,9 +2086,11 @@
        left as tall as the screen allows (it never runs past the first screen), the words beside it at full size; on a
        phone and a tablet the film is nearly the screen's width. */
     .hp-hero.is-filmed .hp-hero-film { width: min(23rem, 90vw); }
+    .hp-hero.is-filmed .hp-hero-film.hp-slides { width: min(24.5rem, 100%); }
     @media (min-width: 1024px) {
         .hp-hero.is-filmed .hp-hero-in { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(2.5rem, 5vw, 4.5rem); }
         .hp-hero.is-filmed .hp-hero-film { order: 0; grid-column: 1; grid-row: 1; width: clamp(16rem, calc((100svh - 14rem) * .5625), 23.5rem); }
+        .hp-hero.is-filmed .hp-hero-film.hp-slides { width: clamp(17rem, calc((100svh - 14rem) * .625), 26rem); }
         .hp-hero.is-filmed .hp-hero-copy { grid-column: 2; grid-row: 1; }
         .hp-hero.is-filmed .hp-h1 { font-size: clamp(3rem, 5vw, 4.4rem); }
         .hp-hero.is-filmed .hp-lede { font-size: clamp(1.02rem, 1.4vw, 1.15rem); }
