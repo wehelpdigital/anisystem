@@ -541,7 +541,7 @@
                     <a href="#avn-jobs" class="hp-alt is-glass">See the nine jobs</a>
                 </div>
                 {{-- The one price line and the offer's clock (2026-12-15). --}}
-                <p class="avn-price animate-fade-up" style="animation-delay:.22s"><span>{{ \App\Support\Plans::line(false) }}</span>@include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'dark'])</p>
+                <div class="avn-price animate-fade-up has-promo" style="animation-delay:.22s">@include('partials.promo-price', ['tone' => 'dark'])</div>
             </div>
             <div class="animate-fade-up" style="animation-delay:.14s">
                 {{-- Drag the handle (or use the arrow keys on it): the farm now on the left, with Anee on the right. --}}

@@ -218,7 +218,7 @@
                     <a href="{{ route('pricing') }}" class="hp-alt is-glass">See the plans</a>
                 </div>
                 {{-- The one price line and the offer's clock (2026-12-15). --}}
-                <p class="bf-price-line animate-fade-up" style="animation-delay:.23s"><span>{{ \App\Support\Plans::line(false) }}</span>@include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'dark'])</p>
+                <div class="bf-price-line animate-fade-up has-promo" style="animation-delay:.23s">@include('partials.promo-price', ['tone' => 'dark'])</div>
                 <ul class="bf-ticks animate-fade-up" style="animation-delay:.26s">
                     <li>{!! $mk['y'] !!}Phone, tablet or computer</li>
                     <li>{!! $mk['y'] !!}No setup fee, priced in pesos</li>

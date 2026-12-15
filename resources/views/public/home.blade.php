@@ -198,10 +198,7 @@
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                 </div>
                 {{-- The one price line (2026-12-15), with the offer's clock beside it. --}}
-                <p class="hp-hero-price animate-fade-up" style="animation-delay:.21s">
-                    <span>{{ \App\Support\Plans::line(false) }}</span>
-                    @include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'dark'])
-                </p>
+                <div class="hp-hero-price animate-fade-up has-promo" style="animation-delay:.21s">@include('partials.promo-price', ['tone' => 'dark'])</div>
                 <ul class="hp-trust animate-fade-up" style="animation-delay:.24s">
                     <li>{!! $tick !!}Paid by the month</li>
                     <li>{!! $tick !!}Tagalog and English</li>

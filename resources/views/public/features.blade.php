@@ -326,7 +326,7 @@
                     <a href="#need" class="btn btn-lg btn-on-dark">What do you need?</a>
                 </div>
                 {{-- The one price line (2026-12-15), with the offer's clock beside it. --}}
-                <p class="fx-price-line"><span>{{ \App\Support\Plans::line(false) }}</span>@include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'dark'])</p>
+                <div class="fx-price-line has-promo">@include('partials.promo-price', ['tone' => 'dark'])</div>
             </div>
             <div class="fx-phones" aria-hidden="true">
                 <span class="ph-frame p2"><img src="{{ $HW::shot('pestFinder')[0] ?? asset('images/site/app/board.png') }}" alt="" loading="lazy" width="540" height="1170"></span>
