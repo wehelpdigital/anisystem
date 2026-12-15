@@ -96,7 +96,7 @@
                  it a slider for now of the features and its benefits", "make it look good"). Every tool since the same day
                  (the owner: "put all the features in there, and make the description direct to the point on the purpose of
                  each feature. also just use fade in fade out"): the strongest eight first, then the rest in the order of the
-                 season, each with what it is for in one line. Anee Auto stays out while it is locked. Each slide is drawn,
+                 season, each with what it is for in one line (no button since 2026-12-15, the owner: "remove the see how it works button in the slider"). Anee Auto stays out while it is locked. Each slide is drawn,
                  not photographed (the owner, same day: "instead of a screenshot for each feature, have a better animated
                  representation of each feature"): resources/js/hero-scenes.js paints a small moving picture of what the
                  tool does into the empty .hs-stage, the slide on screen and the next one only, and each picture ends on
@@ -166,9 +166,9 @@
                     ['expenses', 'See where every peso went', 'Every cost of the season in one report, built from your records.'],
                     ['profit', 'Know your real profit', 'Your harvest sales against everything you spent.'],
                     ['season', 'Learn from your season', 'Anee reads your finished season and shows what to keep and what to change.'],
-                ])->map(function ($r) use ($tools, $toolUrl) {
+                ])->map(function ($r) use ($tools) {
                     $it = $tools[$r[0]] ?? null;
-                    return $it ? ['key' => $r[0], 'name' => $it['name'], 'icon' => $it['icon'], 'head' => $r[1], 'line' => $r[2], 'url' => $toolUrl($it)] : null;
+                    return $it ? ['key' => $r[0], 'name' => $it['name'], 'icon' => $it['icon'], 'head' => $r[1], 'line' => $r[2]] : null;
                 })->filter()->values();
             @endphp
             @if (! $HF::shown() && $hpSlides->count() > 1)
@@ -181,7 +181,6 @@
                                     <span class="hp-sl-tool"><img src="{{ asset('images/' . $sl['icon']) }}" alt="" width="20" height="20" loading="lazy">{{ $sl['name'] }}</span>
                                     <b class="hp-sl-head">{{ $sl['head'] }}</b>
                                     <span class="hp-sl-line">{{ $sl['line'] }}</span>
-                                    <a class="hp-sl-go" href="{{ $sl['url'] }}" @if ($n !== 0) tabindex="-1" @endif>See how it works {!! $arrow !!}</a>
                                 </div>
                             </div>
                         @endforeach
@@ -2046,13 +2045,6 @@
     .hp-sl-head { font-family: var(--font-heading); font-size: clamp(1.4rem, 1.9vw, 1.65rem); line-height: 1.1; font-weight: 800; letter-spacing: -.015em; text-wrap: balance;
         text-shadow: 0 2px 14px rgb(0 0 0 / .45); }
     .hp-sl-line { font-size: .9rem; line-height: 1.45; color: #e6eddf; }
-    .hp-sl-go { align-self: flex-start; display: inline-flex; align-items: center; gap: .35rem; margin-top: .25rem; padding: .52rem .9rem; border-radius: 999px;
-        font-size: .82rem; font-weight: 900; color: #3b2f00; background: #f5c518; text-decoration: none; box-shadow: 0 10px 22px -10px rgb(245 197 24 / .8);
-        transition: background .2s var(--hp-ease), transform .2s var(--hp-ease); }
-    .hp-sl-go svg { width: 1rem; height: 1rem; transition: transform .2s var(--hp-ease); }
-    .hp-sl-go:hover { background: #ffd23f; color: #3b2f00; transform: translateY(-1px); }
-    .hp-sl-go:hover svg { transform: translateX(3px); }
-    .hp-sl-go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .hp-sl-meter { display: flex; align-items: center; gap: .75rem; width: min(15rem, 82%); margin: 1.05rem auto 0; }
     .hp-sl-count { flex: none; font-size: .78rem; font-weight: 700; color: rgb(255 255 255 / .78); font-variant-numeric: tabular-nums; }
     .hp-sl-count b { color: #fff; font-weight: 900; }
@@ -2408,8 +2400,6 @@
                 const on = i === n;
                 s.classList.toggle('is-on', on);
                 if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
-                const go = s.querySelector('.hp-sl-go');
-                if (go) go.tabIndex = on ? 0 : -1;
             });
             if (count) count.textContent = String(n + 1);
             if (bar) { bar.classList.remove('is-run'); void bar.offsetWidth; bar.classList.add('is-run'); }
