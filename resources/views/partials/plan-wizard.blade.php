@@ -27,7 +27,7 @@
     $pwOn = \App\Support\Offer::active();
     // A member who already pays the offer price for a plan keeps it: their prices are the offer's either way.
     $pwKeep = fn (string $t) => auth()->check() && Plans::keepsOffer(auth()->user(), $t);
-    $pwBasic = Plans::BASIC;
+    $pwBasic = Plans::basics();
     // How many tools each plan has in all, its own and the plans' below (2026-12-15, the owner: "in punla say Binhi
     // (x tools) + 6 New Tools"): the upgrade steps read as a sum.
     $pwCount = [];
@@ -95,37 +95,40 @@
                 <div class="pw-clock pw-if-on">@include('partials.offer-clock', ['label' => $i === 0 ? 'This price ends in' : 'This offer ends in'])</div>
             </div>
 
-            <h3 class="pw-sub">{{ $i === 0 ? 'What ' . $nameT . ' opens for you' : 'The ' . count($adds) . ' new tools in ' . $nameT }} <span>{{ $i === 0 ? count($adds) . ' tools' : 'swipe' }}</span></h3>
-            <div class="pw-slider" data-pw-slider>
-                <button type="button" class="pw-arrow pw-prev" data-pw-dir="-1" aria-label="Previous tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg></button>
-                <ul class="pw-track" data-pw-track tabindex="0" aria-label="{{ $nameT }} tools, swipe left or right">
-                    @foreach ($adds as $n => $tool)
-                        <li class="pw-card" style="--d: {{ $n }}">
-                            <span class="pw-ico"><img src="{{ $tool['icon'] }}" alt="" loading="lazy" width="40" height="40"></span>
-                            <b class="pw-card-t">{{ $tool['name'] }}</b>
-                            <span class="pw-card-l">{{ $tool['line'] }}</span>
-                        </li>
-                    @endforeach
-                </ul>
-                <button type="button" class="pw-arrow pw-next" data-pw-dir="1" aria-label="Next tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg></button>
-                <div class="pw-dots" aria-hidden="true">@foreach ($adds as $n => $tool)<i class="{{ $n === 0 ? 'is-on' : '' }}"></i>@endforeach</div>
-            </div>
-            @if (collect($adds)->contains('credits', true))
+            @php
+                // The step's sliders: the plan's own tools, and on the first step what every plan has (2026-12-15).
+                $pwGroups = [[
+                    'h' => $i === 0 ? 'What ' . $nameT . ' opens for you' : 'The ' . count($adds) . ' new tools in ' . $nameT,
+                    'n' => $i === 0 ? count($adds) . ' tools' : 'swipe',
+                    'cards' => $adds, 'label' => $nameT . ' tools',
+                ]];
+                if ($i === 0) {
+                    $pwGroups[] = ['h' => 'And what every plan has', 'n' => count($pwBasic) . ' tools and features', 'cards' => $pwBasic, 'label' => 'What every plan has', 'basic' => true];
+                }
+                $pwCredits = collect($pwGroups)->flatMap(fn ($g) => $g['cards'])->contains('credits', true);
+            @endphp
+            @foreach ($pwGroups as $g)
+                <h3 class="pw-sub {{ ! empty($g['basic']) ? 'pw-sub-basic' : '' }}">{{ $g['h'] }} <span>{{ $g['n'] }}</span></h3>
+                <div class="pw-slider {{ ! empty($g['basic']) ? 'pw-slider-basic' : '' }}" data-pw-slider>
+                    <button type="button" class="pw-arrow pw-prev" data-pw-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg></button>
+                    <ul class="pw-track" data-pw-track tabindex="0" aria-label="{{ $g['label'] }}, swipe left or right">
+                        @foreach ($g['cards'] as $n => $tool)
+                            <li class="pw-card" style="--d: {{ $n }}">
+                                <span class="pw-ico"><img src="{{ $tool['icon'] }}" alt="" loading="lazy" width="40" height="40"></span>
+                                <b class="pw-card-t">{{ $tool['name'] }}</b>
+                                <span class="pw-card-l">{{ $tool['line'] }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                    <button type="button" class="pw-arrow pw-next" data-pw-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg></button>
+                    <div class="pw-dots" aria-hidden="true">@foreach ($g['cards'] as $n => $tool)<i class="{{ $n === 0 ? 'is-on' : '' }}"></i>@endforeach</div>
+                </div>
+            @endforeach
+            @if ($pwCredits)
                 <p class="pw-crnote">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path stroke-linecap="round" d="M12 7.5v9M9.5 10a2.5 2 0 012.5-1.5c1.4 0 2.5.7 2.5 1.7S13.4 11.8 12 12s-2.5.8-2.5 1.8 1.1 1.7 2.5 1.7a2.5 2 0 002.5-1.5"/></svg>
                     <span>{{ Plans::CREDITS_NOTE }}</span>
                 </p>
-            @endif
-
-            @if ($i === 0)
-                <details class="pw-basic">
-                    <summary>And what every plan has</summary>
-                    <ul>
-                        @foreach ($pwBasic as $b)
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{ $b }}</li>
-                        @endforeach
-                    </ul>
-                </details>
             @endif
 
             <div class="pw-acts">
@@ -194,7 +197,12 @@
     .pw.pw-over .pw-if-on { display: none !important; }
     .pw:not(.pw-over) .pw-if-over { display: none !important; }
     .pw-sub { display: flex; align-items: center; justify-content: space-between; font-size: 1rem; font-weight: 800; color: #14210c; margin: 0 0 .6rem; }
-    .pw-sub span { font-size: .75rem; font-weight: 700; color: #6b7280; }
+    .pw-sub { gap: .6rem; }
+    .pw-sub span { flex: none; white-space: nowrap; font-size: .75rem; font-weight: 700; color: #6b7280; }
+    .pw-sub-basic { margin-top: .4rem; padding-top: 1rem; border-top: 1px dashed #e2e6da; }
+    .pw-sub-basic span { color: #2f6b12; background: #eef6e6; padding: .2rem .55rem; border-radius: 999px; }
+    .pw-slider-basic .pw-card { background: #fafcf7; border-color: #e6eddc; }
+    .pw-slider-basic .pw-ico { background: #fff; box-shadow: inset 0 0 0 1px #e2ebd5; }
     .pw-slider { position: relative; margin: 0 -1.25rem 1rem; }
     .pw-track { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 1.25rem; padding: .25rem 1.25rem .6rem; margin: 0; list-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; cursor: grab; }
     .pw-track::-webkit-scrollbar { display: none; }
@@ -225,11 +233,6 @@
     .pw-dots { display: flex; justify-content: center; gap: .35rem; }
     .pw-dots i { width: .45rem; height: .45rem; border-radius: 999px; background: #d1d5db; transition: width .25s ease, background .25s ease; }
     .pw-dots i.is-on { width: 1.2rem; background: #4a7c2a; }
-    .pw-basic { margin: 0 0 1rem; border-radius: .9rem; background: #fafaf7; border: 1px solid #eceee6; padding: .7rem .9rem; }
-    .pw-basic summary { cursor: pointer; font-weight: 800; font-size: .9rem; color: #2d5016; }
-    .pw-basic ul { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .4rem; }
-    .pw-basic li { display: flex; gap: .45rem; font-size: .86rem; color: #374151; line-height: 1.4; }
-    .pw-basic svg { flex: none; width: 1rem; height: 1rem; color: #4a7c2a; margin-top: .1rem; }
     .pw-acts { display: flex; flex-direction: column; align-items: stretch; gap: .55rem; }
     .pw-go { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.2rem; padding: .8rem 1.2rem; border-radius: .9rem; border: 0; background: #f5c518; color: #3b2f00; font-weight: 900; font-size: 1.05rem; text-decoration: none; cursor: pointer; box-shadow: 0 6px 18px rgba(245, 197, 24, .4); transition: background .2s ease, transform .2s ease; }
     .pw-go:hover { background: #ffd23f; transform: translateY(-1px); color: #3b2f00; }
@@ -239,15 +242,16 @@
     .pw-back { align-self: center; background: none; border: 0; color: #6b7280; font-size: .82rem; cursor: pointer; padding: .25rem .5rem; }
     @media (min-width: 640px) { .pw-step { padding: 1.8rem 1.75rem 1.5rem; } .pw-slider { margin: 0 -1.75rem 1rem; } .pw-track { padding: .25rem 1.75rem .6rem; scroll-padding: 0 1.75rem; } .pw-card { flex-basis: 15rem; } .pw-h { font-size: 1.8rem; } }
     html.dark .pw-step { background: #111827; border-color: #1f2937; }
+    html.dark .pw-sub-basic { border-top-color: #2a3a22; }
+    html.dark .pw-sub-basic span { background: #16240d; color: #a8cc7e; }
+    html.dark .pw-slider-basic .pw-card { background: #172033; }
     html.dark .pw-h, html.dark .pw-sub, html.dark .pw-now, html.dark .pw-card-t { color: #f3f4f6; }
-    html.dark .pw-tag, html.dark .pw-card-l, html.dark .pw-basic li { color: #cbd5e1; }
+    html.dark .pw-tag, html.dark .pw-card-l { color: #cbd5e1; }
     html.dark .pw-price { background: #0f1a0a; border-color: #23361a; }
     html.dark .pw-card, html.dark .pw-arrow { background: #1f2937; border-color: #374151; color: #f3f4f6; }
-    html.dark .pw-basic { background: #0b1220; border-color: #1f2937; }
     html.dark .pw-eq-a { background: #16240d; color: #c5e1a5; box-shadow: inset 0 0 0 1px #2e4a1b; }
     html.dark .pw-eq-c { background: #f3f4f6; color: #14210c; }
     html.dark .pw-crnote { background: #231c05; border-color: #4a3b0c; color: #f1dfa4; }
-    html.dark .pw-basic summary { color: #a8cc7e; }
     @media (prefers-reduced-motion: reduce) { .pw-step.is-in, .pw-card, .pw-go svg, .pw-eq-a, .pw-eq-b, .pw-eq-c { animation: none; } }
 </style>
 <script>

@@ -90,6 +90,34 @@ final class Plans
         'profitReport' => 'icons/profit.png', 'seasonReport' => 'pie-chart.png', 'soFar' => 'icons/daycount.svg',
     ];
 
+    /**
+     * What every plan has, as cards for the plan wizard's slider (2026-12-15, the owner: "in And what every plan has,
+     * make it a slider as well to look good and just say how many tools and features it includes"). The same ground as
+     * BASIC, one card a feature: [key, name, line, icon under public/images].
+     */
+    public const BASIC_CARDS = [
+        ['schedule', 'Cropping schedules', 'Every season and lot, each task dated from the lot\'s own planting day.', 'icons/calendar.png'],
+        ['lots', 'Lots', 'Each field with its own crop, variety and day count.', 'treasure-map.png'],
+        ['today', 'Today\'s work', 'What each lot needs today, with its growth stage.', 'icons/soil-restoration.png'],
+        ['weather', 'Weather for your farm', 'The forecast where your field is, before you spray or fertilize.', 'weather.png'],
+        ['notes', 'Notes from the field', 'Activities, notes, photos and voice notes, in Tagalog or English.', 'voice-recorder.png'],
+        ['workers', 'Workers and payroll', 'Rates, attendance and pay days, with the labor cost added up.', 'tractor.png'],
+        ['inventory', 'Materials and inventory', 'What is in the bodega, and what to buy before you need it.', 'sack.png'],
+        ['expenses', 'Expenses', 'Every peso spent on the season, lot by lot.', 'icons/cash.svg'],
+        ['observations', 'Observations and harvest', 'Problems, moisture, yield and price, and the harvest itself.', 'pencil.png'],
+        ['tags', 'Tags and documents', 'Tie tasks, notes and contacts together, and keep the receipts.', 'label.png'],
+        ['realign', 'Realign by Anee', 'The true growth stage of a lot when it runs ahead or behind.', 'user-refresh.png'],
+        ['offline', 'Works without signal', 'Keep recording at the far lot, and it syncs when you are back.', 'icons/offline.png'],
+    ];
+
+    /** BASIC_CARDS in the shape adds() gives (Realign runs on credits). */
+    public static function basics(): array
+    {
+        return array_map(fn ($t) => [
+            'key' => $t[0], 'name' => $t[1], 'line' => $t[2], 'credits' => $t[0] === 'realign', 'icon' => asset('images/' . $t[3]),
+        ], self::BASIC_CARDS);
+    }
+
     /** What every plan has (the basic). */
     public const BASIC = [
         'Cropping schedules for every season and lot, each task dated from the lot\'s own planting day',
