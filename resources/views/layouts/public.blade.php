@@ -398,7 +398,10 @@
                 </div>
 
                 <div class="hidden lg:flex items-center gap-3">
-                    @include('partials.face-switch')
+                    {{-- The edition flag hides while the international version is closed (2026-12-15, the owner's call): there is nothing to switch to. --}}
+                    @if (\App\Support\Region::intlOpen())
+                        @include('partials.face-switch')
+                    @endif
                     @auth
                         <a href="{{ route('app.dashboard') }}" class="btn btn-accent btn-sm">Open My App</a>
                     @else
@@ -479,10 +482,12 @@
                     </div>
                 @endif
 
+                @if (\App\Support\Region::intlOpen())
                 <div class="pm-face">
                     <span>Where you farm</span>
                     @include('partials.face-switch')
                 </div>
+                @endif
             </div>
             <div class="pm-foot">
                 @auth
