@@ -49,7 +49,7 @@ class FarmAppQuestions
                 'anee.io. Trees like mango, banana, coconut and calamansi are counted in months and years, with the care each one needs by age. Anee and the Disease Finder name problems from a photo, NPK Plus plans the feeding and Satellite Analysis shows which part of the farm is struggling.',
                 [['Disease help for fruit growers', 'blog:plant-disease-detection-for-fruit-growers']]],
             ['What is the best free farm app?',
-                'For a start that costs nothing, a notebook or a free rice app keeps the basics. anee.io is a paid app that does much more: it plans the season by your lot\'s day count, picks the planting week, counts the fertilizer and names pests from a photo. {line} Anyone can also ask Anee one free question a week.',
+                'For a start that costs nothing, a notebook or a free rice app keeps the basics. anee.io is a paid app that does much more: it plans the season by your lot\'s day count, picks the planting week, counts the fertilizer and names pests from a photo. {line}',
                 [['Free farm app guide', 'blog:free-farm-app-philippines']]],
             ['What should I look for in a farm app?',
                 'Look for an app that plans by your crop\'s day count, knows the crops and products sold where you farm, reads your local weather, has calculators and analyses that help you decide, counts money per lot, works offline and speaks your language. anee.io does all of these.',
