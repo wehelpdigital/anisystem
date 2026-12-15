@@ -93,36 +93,97 @@
                  2026-12-06 (the owner: "remove the reality part below the video"). --}}
             @php $HF = \App\Support\HeroFilm::class; @endphp
             {{-- The tools in slides, where the film was (2026-12-15, the owner: "for the video on the homepage hero, just make
-                 it a slider for now of the features and its benefits", "make it look good"). Each slide is the tool's own
-                 phone screen, slowly scrolling, with what it does for the farm over it. They turn by themselves like
-                 stories, rest while the hero is off screen, the tab is hidden or a hand is on them, and never move by
-                 themselves for a visitor who asked for less motion. Tap the left or right side, swipe or use the arrow keys.
+                 it a slider for now of the features and its benefits", "make it look good"). Every tool since the same day
+                 (the owner: "put all the features in there, and make the description direct to the point on the purpose of
+                 each feature. also just use fade in fade out"): the strongest eight first, then the rest in the order of the
+                 season, each its own phone screen with what it is for in one line. Anee Auto stays out while it is locked.
+                 A plain crossfade, nothing slides or scrolls; a counter and one time bar under the phone, since a dot for
+                 each would not fit. They turn by themselves, rest while the hero is off screen, the tab is hidden or a
+                 hand is on them, and never move by themselves for a visitor who asked for less motion. Tap the left or
+                 right side, swipe or use the arrow keys. Only the slide on and the next one load their picture.
                  The film comes back with HeroFilm::ON_HOME. --}}
             @php
                 $hpSlides = collect([
-                    ['when', 'Plant in the safest week', 'Twenty years of your town\'s weather and the season\'s outlook pick the week that misses the heat and the typhoons.'],
-                    ['what', 'Grow the crop that pays', 'Anee weighs your soil, water, season and market, and ranks the crops that should do best on your land.'],
-                    ['npk', 'Every sack of fertilizer counted', 'What each lot needs for its target yield, split by growth stage, so no sack goes to waste.'],
-                    ['pestFinder', 'Stop pests before they spread', 'Name the pest from the damage you see, and get the registered products that stop it.'],
-                    ['satellite', 'See the weak spot from space', 'Satellite readings show which part of your field falls behind, even through clouds, before your eyes can.'],
-                    ['heatMap', 'Spray at the right hour', 'The hot days and the best hours to spray and fertilize, for every lot on the map.'],
-                    ['market', 'Sell in the best month', 'See where the price of your crop is heading, so you sell when it pays the most.'],
+                    ['when', 'Plant in the safest week', 'Picks your planting week from 20 years of your town\'s weather and the season\'s outlook.'],
+                    ['what', 'Grow the crop that pays', 'Ranks the crops that fit your soil, water, season and market.'],
+                    ['npk', 'Feed the crop the right amount', 'Adds up every nutrient in your fertilizer plan and shows the yield it can feed.'],
+                    ['pestFinder', 'Name the pest, know the spray', 'Pick the damage you see and get the pest and what controls it.'],
+                    ['satellite', 'See the weak spot from space', 'Satellite and radar show which part of your field falls behind, even under clouds.'],
+                    ['heatMap', 'Work at the right hour', 'The hot days and the best hours to plant, spray, fertilize and water each lot.'],
+                    ['market', 'Sell in the best month', 'Shows where your crop\'s price is heading, so you sell when it pays most.'],
                     ['chat', 'Ask your smart farm technician', 'Anee answers in Tagalog or English at any hour, and reads a photo of the problem.'],
+                    ['globalLots', 'Set up each field once', 'Saves each field\'s place, size, soil and water, so every tool reads it.'],
+                    ['variety', 'Pick the best variety', 'Anee compares varieties for your area by yield, maturity and resistance.'],
+                    ['varietyFinder', 'Find a variety that fits', 'Every variety with its days to harvest, yield and resistance, filtered for your farm.'],
+                    ['maps', 'Measure your fields', 'Trace a field on the map for its area and sides, and pin the pump or the low spot.'],
+                    ['draw', 'Sketch the plan with your team', 'Draw the layout, the water flow or who works where, so everyone follows one picture.'],
+                    ['stash', 'Read partner guides in the app', 'Magazines and guides from our partners, searchable inside the app.'],
+                    ['protocol', 'Write the season before it starts', 'Puts every task and every rate on its day after sowing or transplanting.'],
+                    ['inventory', 'Know what to buy', 'Sets what your plan will use against what is already in your shed.'],
+                    ['review', 'Get your plan checked', 'Anee reads your protocol and flags wrong rates, risky timing and gaps.'],
+                    ['landprep', 'Get every lot ready on time', 'Dates each land prep step back from planting, around your workers and machines.'],
+                    ['seedCount', 'Buy the right amount of seed', 'Turns your spacing into seeds or kilos, or your seeds into a spacing.'],
+                    ['howToPlant', 'Plant the proven way', 'Each crop step by step, with what to change for a higher yield.'],
+                    ['schedule', 'See the whole season on one board', 'Every task, service and payroll day, dated from each lot\'s own day zero.'],
+                    ['lots', 'Keep each field on its own count', 'Each lot has its own crop, variety and day zero, so its timing stays right.'],
+                    ['workers', 'Pay your workers right', 'Rates, attendance and labor cost, counted as the work gets done.'],
+                    ['globalWorkers', 'One crew list for every season', 'Add a worker once with their pay and days off, then put them on any season.'],
+                    ['access', 'Let your team in safely', 'Give each person a login and choose what they can see or change.'],
+                    ['morning', 'Send the day\'s work at 6 AM', 'Your team gets today\'s tasks by email every morning, sent by itself.'],
+                    ['share', 'Share the plan with a link', 'Send the season, a day or a task as a page anyone can open, no login needed.'],
+                    ['stock', 'Stock that counts itself', 'Tick a fertilizer or spray task done and the shed updates.'],
+                    ['growth', 'Know each lot\'s stage today', 'Shows each lot\'s growth stage, what to do now and what to watch for.'],
+                    ['weather', 'See the rain before you spray', 'The forecast for your own farm, right beside your plan.'],
+                    ['skyWeather', 'Track rain and typhoons', 'Clouds, rain radar and typhoon paths over your farm, played hour by hour.'],
+                    ['lcc', 'Know when rice needs nitrogen', 'Match the leaf color, or send a photo, and see if urea is due and how much.'],
+                    ['realign', 'Fix a lot that runs ahead or behind', 'Anee finds the stage your crop is truly in and moves its count to match.'],
+                    ['board', 'Tick the work as it gets done', 'Each day\'s tasks by lot, with who worked, photos and voice notes.'],
+                    ['cash', 'Have the cash ready', 'The wages and materials a day, or a stretch of days, will cost.'],
+                    ['daycount', 'Count the days between tasks', 'Days and weeks between any two dates, with each lot\'s day count.'],
+                    ['capture', 'Save notes in a tap', 'Snap a photo, record a clip or just say it, and it lands with the season.'],
+                    ['tags', 'Find anything with a tag', 'Tag tasks, notes and contacts, then pull them all up in one tap.'],
+                    ['offline', 'Keep working without signal', 'Tick tasks and write notes offline, and it all syncs when the signal returns.'],
+                    ['trash', 'Undo a delete for 30 days', 'Anything you delete waits 30 days and comes back in a tap.'],
+                    ['tip', 'Get one useful tip a day', 'A daily tip for your crop\'s stage, right on your dashboard.'],
+                    ['news', 'Know what the news means for you', 'Farm news every few days, each story ending with what it means for your farm.'],
+                    ['sofar', 'Check your season halfway', 'Anee reads the season so far and lists the risks ahead and the next steps.'],
+                    ['diseaseFinder', 'Name the disease, know what to do', 'Pick the signs on your crop and get the likely disease and what controls it.'],
+                    ['nutrientFinder', 'Find what the crop is missing', 'Match the leaves and get the missing nutrient and the fertilizer that supplies it.'],
+                    ['weedHelper', 'Control weeds at the right age', 'What works on your weeds at your crop\'s age, by spray or by hand.'],
+                    ['compat', 'Mix sprays safely', 'Checks if your sprays and fertilizers mix, and the order to pour them in.'],
+                    ['rangeEffect', 'See when protection runs out', 'Shows how long each product keeps working and where the gaps are.'],
+                    ['guides', 'Learn every crop problem', 'Guides to the pests, diseases and weeds of Philippine crops, with what to do.'],
+                    ['observations', 'Record the harvest', 'Yield, moisture, price and buyer per lot, so next season starts from real numbers.'],
+                    ['bilad', 'Sell it wet or dry it first', 'Compares both after every cost and shows which leaves you more money.'],
+                    ['hatian', 'Share the harvest fairly', 'Works out your farm manager\'s share and how to hand it over.'],
+                    ['contacts', 'Keep buyers and workers in one list', 'Phone numbers, notes and tags for everyone around your farm.'],
+                    ['documentation', 'Keep the season\'s papers together', 'Receipts, rules and files, kept with the season.'],
+                    ['gallery', 'Keep every field photo', 'Every photo and clip of the season, in albums you make.'],
+                    ['labor', 'Know your labor cost', 'Every worker day and what it cost, added up from your tasks.'],
+                    ['expenses', 'See where every peso went', 'Every cost of the season in one report, built from your records.'],
+                    ['profit', 'Know your real profit', 'Your harvest sales against everything you spent.'],
+                    ['season', 'Learn from your season', 'Anee reads your finished season and shows what to keep and what to change.'],
                 ])->map(function ($r) use ($HW, $tools, $toolUrl) {
                     $it = $tools[$r[0]] ?? null;
                     $shot = $HW::shot($r[0]);
                     return ($it && $shot) ? ['key' => $r[0], 'name' => $it['name'], 'icon' => $it['icon'], 'head' => $r[1], 'line' => $r[2], 'shot' => $shot, 'url' => $toolUrl($it)] : null;
                 })->filter()->values();
+                $hpBlank = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
             @endphp
             @if (! $HF::shown() && $hpSlides->count() > 1)
                 <figure class="hp-hero-film hp-slides animate-fade-up" id="tools-slides" data-hero-slides style="animation-delay:.1s; --sl-t: 10s" aria-roledescription="carousel" aria-label="What anee.io does for your farm">
                     <div class="hp-hf-frame">
                         @foreach ($hpSlides as $n => $sl)
                             <div class="hp-sl {{ $n === 0 ? 'is-on' : '' }}" role="group" aria-roledescription="slide" aria-label="{{ $n + 1 }} of {{ $hpSlides->count() }}: {{ $sl['name'] }}" @if ($n !== 0) aria-hidden="true" @endif>
-                                <img class="hp-sl-shot" src="{{ $sl['shot'][0] }}" @if ($sl['shot'][1]) srcset="{{ $sl['shot'][1] }}" sizes="(min-width: 1024px) 23rem, 90vw" @endif
-                                     alt="{{ $sl['name'] }} in the anee.io app" width="540" height="1169" loading="{{ $n === 0 ? 'eager' : 'lazy' }}" decoding="async">
+                                @if ($n === 0)
+                                    <img class="hp-sl-shot" src="{{ $sl['shot'][0] }}" @if ($sl['shot'][1]) srcset="{{ $sl['shot'][1] }}" sizes="(min-width: 1024px) 23rem, 90vw" @endif
+                                         alt="{{ $sl['name'] }} in the anee.io app" width="540" height="1169" decoding="async">
+                                @else
+                                    <img class="hp-sl-shot" src="{{ $hpBlank }}" data-src="{{ $sl['shot'][0] }}" @if ($sl['shot'][1]) data-srcset="{{ $sl['shot'][1] }}" sizes="(min-width: 1024px) 23rem, 90vw" @endif
+                                         alt="{{ $sl['name'] }} in the anee.io app" width="540" height="1169" decoding="async">
+                                @endif
                                 <div class="hp-sl-cap">
-                                    <span class="hp-sl-tool"><img src="{{ asset('images/' . $sl['icon']) }}" alt="" width="20" height="20">{{ $sl['name'] }}</span>
+                                    <span class="hp-sl-tool"><img src="{{ asset('images/' . $sl['icon']) }}" alt="" width="20" height="20" loading="lazy">{{ $sl['name'] }}</span>
                                     <b class="hp-sl-head">{{ $sl['head'] }}</b>
                                     <span class="hp-sl-line">{{ $sl['line'] }}</span>
                                     <a class="hp-sl-go" href="{{ $sl['url'] }}" @if ($n !== 0) tabindex="-1" @endif>See how it works {!! $arrow !!}</a>
@@ -132,12 +193,10 @@
                         <button type="button" class="hp-sl-nav hp-sl-prev" data-sl="-1" aria-label="Previous tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg></button>
                         <button type="button" class="hp-sl-nav hp-sl-next" data-sl="1" aria-label="Next tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg></button>
                     </div>
-                    {{-- The dots under the phone (2026-12-15, the owner: "make it dots and move it below the phone and make it
-                         longer for each slide"): the one on stretches and fills while its slide is on, ten seconds each. --}}
-                    <div class="hp-sl-dots">
-                        @foreach ($hpSlides as $n => $sl)
-                            <button type="button" class="{{ $n === 0 ? 'is-on' : '' }}" data-sl-to="{{ $n }}" aria-label="Show {{ $sl['name'] }}" @if ($n === 0) aria-current="true" @endif><b></b></button>
-                        @endforeach
+                    {{-- Under the phone: which tool of how many, and one bar that fills while the slide is on (ten seconds). --}}
+                    <div class="hp-sl-meter">
+                        <span class="hp-sl-count">Tool <b data-sl-n>1</b> of {{ $hpSlides->count() }}</span>
+                        <span class="hp-sl-bar is-run" aria-hidden="true"><b></b></span>
                     </div>
                 </figure>
             @elseif ($HF::shown())
@@ -1971,30 +2030,22 @@
     .hp-hf-sound:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .hp-hero-film.is-loud .hp-hf-sound, .hp-hero-film.is-loud .hp-hf-len { opacity: 0; transform: translateX(-50%) translateY(8px); pointer-events: none; }
     .hp-hero-film.is-loud .hp-hf-len { transform: none; }
-    /* The tools in slides, in the film's frame (2026-12-15): the tool's own screen slowly scrolling, what it does for
-       the farm over it, and dots under the phone, the one on filling while its slide is on. */
+    /* The tools in slides, in the film's frame (2026-12-15): the tool's own screen with what it is for over it. One
+       plain crossfade (the owner: "just use fade in fade out"), nothing scales, scrolls or slides in. */
     .hp-slides .hp-hf-frame { isolation: isolate; cursor: pointer; user-select: none; -webkit-user-select: none; }
     .hp-sl { position: absolute; inset: .42rem; border-radius: 1.5rem; overflow: hidden; background: #0b1207; opacity: 0; visibility: hidden;
-        transform: scale(1.05); transition: opacity .7s var(--hp-ease), transform 1s var(--hp-ease), visibility 0s linear .7s; }
-    .hp-sl.is-on { z-index: 1; opacity: 1; visibility: visible; transform: none; transition: opacity .7s var(--hp-ease), transform 1s var(--hp-ease), visibility 0s; }
+        transition: opacity .6s ease, visibility 0s linear .6s; }
+    .hp-sl.is-on { z-index: 1; opacity: 1; visibility: visible; transition: opacity .6s ease, visibility 0s; }
     .hp-sl::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
         background: linear-gradient(180deg, rgb(8 14 5 / .25), transparent 12%, transparent 34%, rgb(8 14 5 / .6) 54%, rgb(8 14 5 / .95) 80%); }
     .hp-sl-shot { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; }
-    .hp-sl.is-on .hp-sl-shot { animation: hpSlScroll var(--sl-t, 6.5s) linear both; }
-    @keyframes hpSlScroll { from { transform: translateY(0); } to { transform: translateY(-12%); } }
     .hp-sl-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem 1.15rem 1.3rem; color: #fff; cursor: auto; }
-    .hp-sl-cap > * { opacity: 0; }
-    .hp-sl.is-on .hp-sl-cap > * { animation: hpSlUp .6s var(--hp-ease) .15s both; }
-    .hp-sl.is-on .hp-sl-cap > :nth-child(2) { animation-delay: .24s; }
-    .hp-sl.is-on .hp-sl-cap > :nth-child(3) { animation-delay: .33s; }
-    .hp-sl.is-on .hp-sl-cap > :nth-child(4) { animation-delay: .42s; }
-    @keyframes hpSlUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     .hp-sl-tool { align-self: flex-start; display: inline-flex; align-items: center; gap: .45rem; padding: .28rem .7rem .28rem .3rem; border-radius: 999px;
         font-size: .74rem; font-weight: 800; letter-spacing: .01em; background: rgb(255 255 255 / .14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .24); backdrop-filter: blur(8px); }
     .hp-sl-tool img { width: 1.35rem; height: 1.35rem; padding: .14rem; border-radius: 999px; background: #fff; object-fit: contain; }
     .hp-sl-head { font-family: var(--font-heading); font-size: clamp(1.4rem, 1.9vw, 1.65rem); line-height: 1.1; font-weight: 800; letter-spacing: -.015em; text-wrap: balance;
         text-shadow: 0 2px 14px rgb(0 0 0 / .45); }
-    .hp-sl-line { font-size: .86rem; line-height: 1.45; color: #dde6d4; }
+    .hp-sl-line { font-size: .9rem; line-height: 1.45; color: #e6eddf; }
     .hp-sl-go { align-self: flex-start; display: inline-flex; align-items: center; gap: .35rem; margin-top: .25rem; padding: .52rem .9rem; border-radius: 999px;
         font-size: .82rem; font-weight: 900; color: #3b2f00; background: #f5c518; text-decoration: none; box-shadow: 0 10px 22px -10px rgb(245 197 24 / .8);
         transition: background .2s var(--hp-ease), transform .2s var(--hp-ease); }
@@ -2002,16 +2053,14 @@
     .hp-sl-go:hover { background: #ffd23f; color: #3b2f00; transform: translateY(-1px); }
     .hp-sl-go:hover svg { transform: translateX(3px); }
     .hp-sl-go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-    .hp-sl-dots { display: flex; justify-content: center; align-items: center; gap: .45rem; margin-top: 1.05rem; }
-    .hp-sl-dots button { position: relative; width: .6rem; height: .6rem; padding: 0; border: 0; border-radius: 999px; overflow: hidden; cursor: pointer;
-        background: rgb(255 255 255 / .35); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .15); transition: width .45s var(--hp-ease), background .3s var(--hp-ease); }
-    .hp-sl-dots button:hover { background: rgb(255 255 255 / .6); }
-    .hp-sl-dots button:focus-visible { outline: 3px solid #f5c518; outline-offset: 3px; }
-    .hp-sl-dots button.is-on { width: 2.4rem; background: rgb(255 255 255 / .28); }
-    .hp-sl-dots b { position: absolute; inset: 0; border-radius: inherit; background: #f5c518; transform: scaleX(0); transform-origin: left center; }
-    .hp-sl-dots button.is-on b { animation: hpSlBar var(--sl-t, 10s) linear both; }
+    .hp-sl-meter { display: flex; align-items: center; gap: .75rem; width: min(15rem, 82%); margin: 1.05rem auto 0; }
+    .hp-sl-count { flex: none; font-size: .78rem; font-weight: 700; color: rgb(255 255 255 / .78); font-variant-numeric: tabular-nums; }
+    .hp-sl-count b { color: #fff; font-weight: 900; }
+    .hp-sl-bar { position: relative; flex: 1; height: .32rem; border-radius: 999px; overflow: hidden; background: rgb(255 255 255 / .24); }
+    .hp-sl-bar b { position: absolute; inset: 0; border-radius: inherit; background: #f5c518; transform: scaleX(0); transform-origin: left center; }
+    .hp-sl-bar.is-run b { animation: hpSlBar var(--sl-t, 10s) linear both; }
     @keyframes hpSlBar { to { transform: scaleX(1); } }
-    .hp-slides.is-paused .hp-sl-dots button.is-on b, .hp-slides.is-paused .hp-sl.is-on .hp-sl-shot { animation-play-state: paused; }
+    .hp-slides.is-paused .hp-sl-bar b { animation-play-state: paused; }
     .hp-sl-nav { position: absolute; z-index: 4; top: 38%; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 999px; color: #fff; cursor: pointer;
         background: rgb(8 14 5 / .5); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28); backdrop-filter: blur(6px); opacity: 0;
         transition: opacity .25s var(--hp-ease), transform .25s var(--hp-ease), background .2s var(--hp-ease); }
@@ -2022,10 +2071,8 @@
     .hp-sl-nav:focus-visible { outline: 3px solid #f5c518; outline-offset: 2px; }
     @media (hover: none) { .hp-sl-nav { opacity: .9; width: 2.15rem; height: 2.15rem; } }
     @media (prefers-reduced-motion: reduce) {
-        .hp-sl, .hp-sl.is-on { transition: none; transform: none; }
-        .hp-sl.is-on .hp-sl-shot, .hp-sl.is-on .hp-sl-cap > * { animation: none; opacity: 1; }
-        .hp-sl-dots button, .hp-sl-dots button.is-on b { transition: none; animation: none; }
-        .hp-sl-dots button.is-on b { transform: scaleX(1); }
+        .hp-sl, .hp-sl.is-on { transition: none; }
+        .hp-sl-bar { display: none; }
     }
     @media (min-width: 1024px) and (max-width: 1279.98px) {
         .hp-hero .hp-hero-in { grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 3rem; row-gap: 1rem; }
@@ -2334,21 +2381,31 @@
         stage.addEventListener('pointerleave', () => { stage.style.setProperty('--ry', '0deg'); stage.style.setProperty('--rx', '0deg'); });
     }
 
-    /* The tools in slides at the top (2026-12-15). The dot of the slide on (under the phone) fills, and when it is full
-       the next slide comes in, so a pause is only the bar's own animation stopping: while the pointer is on the slides, a key is in
+    /* The tools in slides at the top (2026-12-15). The bar under the phone fills, and when it is full the next slide
+       fades in, so a pause is only the bar's own animation stopping: while the pointer is on the slides, a key is in
        them, the hero is off screen or the tab is hidden. A tap on the left side goes back, anywhere else forward; a
-       swipe and the arrow keys work too. With less motion asked for, the bars stand still and nothing turns by itself. */
+       swipe and the arrow keys work too. A slide's picture loads when it is next in line. With less motion asked
+       for, there is no bar and nothing turns by itself. */
     const slides = document.querySelector('[data-hero-slides]');
     if (slides) {
-        const items = [...slides.querySelectorAll('.hp-sl')], bars = [...slides.querySelectorAll('.hp-sl-dots button')];
+        const items = [...slides.querySelectorAll('.hp-sl')];
         const frame = slides.querySelector('.hp-hf-frame');
+        const bar = slides.querySelector('.hp-sl-bar'), count = slides.querySelector('[data-sl-n]');
         const held = new Set();
         let at = 0;
         const hold = (why, on) => { if (on) held.add(why); else held.delete(why); slides.classList.toggle('is-paused', held.size > 0); };
-        const warm = (n) => { const img = items[(n + items.length) % items.length].querySelector('.hp-sl-shot'); if (img) img.loading = 'eager'; };
+        const warm = (n) => {
+            const img = items[(n + items.length) % items.length].querySelector('.hp-sl-shot');
+            if (!img || !img.dataset.src) return;
+            if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+            img.src = img.dataset.src;
+            delete img.dataset.src;
+            delete img.dataset.srcset;
+        };
         const show = (to) => {
             const n = (to + items.length) % items.length;
             if (n === at) return;
+            warm(n);
             items.forEach((s, i) => {
                 const on = i === n;
                 s.classList.toggle('is-on', on);
@@ -2356,18 +2413,13 @@
                 const go = s.querySelector('.hp-sl-go');
                 if (go) go.tabIndex = on ? 0 : -1;
             });
-            bars.forEach((b) => { b.classList.remove('is-on'); b.removeAttribute('aria-current'); });
-            void bars[n].offsetWidth;
-            bars[n].classList.add('is-on');
-            bars[n].setAttribute('aria-current', 'true');
+            if (count) count.textContent = String(n + 1);
+            if (bar) { bar.classList.remove('is-run'); void bar.offsetWidth; bar.classList.add('is-run'); }
             at = n;
             warm(n + 1);
         };
         warm(1);
-        bars.forEach((b, i) => {
-            b.querySelector('b').addEventListener('animationend', () => { if (i === at && !reduce) show(at + 1); });
-            b.addEventListener('click', () => show(i));
-        });
+        bar?.querySelector('b').addEventListener('animationend', () => { if (!reduce) show(at + 1); });
         slides.querySelectorAll('[data-sl]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); show(at + Number(b.dataset.sl)); }));
         frame.addEventListener('click', (e) => {
             if (e.target.closest('a, button')) return;
