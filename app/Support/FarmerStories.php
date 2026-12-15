@@ -10,14 +10,14 @@ namespace App\Support;
  * same day ("just create them and their names for now i will change later", then "Public, labeled as samples" when
  * asked): seven made up farmers on stock portraits, no stars, no review markup, in Tagalog since the same day (the
  * owner: "make it tagalog"). They go away by themselves the moment one real testimonial is saved in the mother.
- * The owner then had every sample label taken off: the per card label, the note line, the heading ("also remove
- * this", three times). With nothing left saying they are examples, the samples are drawn ONLY for admins (a preview
- * of the slider); visitors and members see no slider until a real story is saved, and then it shows to everyone.
- * Never move a sample into the real list, and never show the unlabeled samples to the public.
+ * The owner then had the per card label, the note line and the old heading removed; for a while the samples showed
+ * to admins only, then the owner said "put it back". They show to everyone again under ONE visible label, the
+ * heading SAMPLE_HEAD ("Halimbawang kuwento ..."); real stories are drawn with no heading.
+ * Never move a sample into the real list, and never show the samples to the public without SAMPLE_HEAD.
  */
 final class FarmerStories
 {
-    /** The slider's name for screen readers while the admin preview shows the samples (no heading is drawn). */
+    /** The samples' heading and their one label: without "Halimbawang" the made up farmers read as real buyers on a pay page. */
     public const SAMPLE_HEAD = 'Halimbawang kuwento ng mga magsasaka';
 
     /** Seven sample farmers, in Tagalog: name, what they grow, where, the result, their words, the picture in public/images/site/stories. */
@@ -39,8 +39,7 @@ final class FarmerStories
     ];
 
     /**
-     * The stories to draw: the real testimonials when the owner has written any, else the samples for an admin only,
-     * else nothing.
+     * The stories to draw: the real testimonials when the owner has written any, else the samples under SAMPLE_HEAD.
      *
      * @return array{head: string, items: array<int, array>, samples: bool}
      */
@@ -59,27 +58,12 @@ final class FarmerStories
         if ($real) {
             return ['head' => $head, 'items' => $real, 'samples' => false];
         }
-        if (! self::previewer()) {
-            return ['head' => $head, 'items' => [], 'samples' => false];
-        }
 
         return [
             'head' => self::SAMPLE_HEAD,
             'items' => array_map(fn ($s) => $s + ['photoUrl' => asset('images/site/stories/' . $s['photo']), 'rating' => 0, 'sample' => true], self::SAMPLES),
             'samples' => true,
         ];
-    }
-
-    /** An admin (not a member looked at through impersonation) sees the samples as a preview. */
-    private static function previewer(): bool
-    {
-        try {
-            $user = auth()->user();
-
-            return $user && $user->isSuperAdmin();
-        } catch (\Throwable $e) {
-            return false;
-        }
     }
 
     /** Only an entry with a name and either words or a result is drawn; at most twelve. */
