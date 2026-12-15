@@ -62,7 +62,7 @@ final class OnboardTemplates
                         ['type' => 'text', 'html' => '<p>Kumusta, *|GREET|*?</p>'
                             . '<p>Anee ito, mula sa anee.io. Sinusulatan kita dahil nasa dati naming listahan ng mga magsasaka ang email mo. Matagal na tayong hindi nagkakausap, kaya diretsahan na ako.</p>'
                             . '<p>Gumawa kami ng farm app para sa magsasakang Pilipino: ang <b>anee.io</b>. Buwan buwan ang bayad, at ikaw ang pipili ng plan na bagay sa bukid mo.</p>'],
-                        ['type' => 'heading', 'text' => 'Ano ang kasama sa Binhi, ang unang plan', 'size' => 'md'],
+                        ['type' => 'heading', 'text' => 'Ano ang kasama sa ' . \App\Support\Plans::name('binhi') . ', ang unang plan', 'size' => 'md'],
                         ['type' => 'list', 'style' => 'check', 'items' => [
                             'Isang talaan ng season mo: mga gawain, notes at yugto ng tanim',
                             'Ang lagay ng panahon ngayon sa bukid mo',
@@ -80,7 +80,7 @@ final class OnboardTemplates
                 'title' => 'Old list 2: Basa o tuyo',
                 'subject' => 'Basa o tuyo: alin ang mas kikita?',
                 'preheader' => 'Isang kwentahan para sa susunod mong ani.',
-                'note' => 'The second email, 4 days later: one real tool (Benta o Bilad, on Uhay and Ani), one button.',
+                'note' => 'The second email, 4 days later: one real tool (Benta o Bilad, on Successful Farmer and Success Leader), one button.',
                 'content' => [
                     'kicker' => '', 'headline' => '', 'face' => '', 'hero' => ['src' => '', 'alt' => '', 'link' => ''],
                     'blocks' => [

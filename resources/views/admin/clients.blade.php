@@ -394,10 +394,10 @@
                     <div><label class="form-label !mb-1 text-xs!">Choose a plan</label>
                         <select id="ceTierSel" class="form-input">
                             <option value="none" ${c.tier === 'none' ? 'selected' : ''}>No plan</option>
-                            <option value="binhi" ${c.tier === 'binhi' ? 'selected' : ''}>Binhi</option>
-                            <option value="punla" ${c.tier === 'punla' ? 'selected' : ''}>Punla</option>
-                            <option value="uhay" ${c.tier === 'uhay' ? 'selected' : ''}>Uhay</option>
-                            <option value="ani" ${c.tier === 'ani' ? 'selected' : ''}>Ani</option>
+                            <option value="binhi" ${c.tier === 'binhi' ? 'selected' : ''}>{{ \App\Support\Plans::name('binhi') }}</option>
+                            <option value="punla" ${c.tier === 'punla' ? 'selected' : ''}>{{ \App\Support\Plans::name('punla') }}</option>
+                            <option value="uhay" ${c.tier === 'uhay' ? 'selected' : ''}>{{ \App\Support\Plans::name('uhay') }}</option>
+                            <option value="ani" ${c.tier === 'ani' ? 'selected' : ''}>{{ \App\Support\Plans::name('ani') }}</option>
                         </select></div>
                     <div><label class="form-label !mb-1 text-xs!">Ends on (paid plans)</label>
                         <input id="ceTierExp" type="date" class="form-input" value="${esc(c.tierExpires || '')}"></div>

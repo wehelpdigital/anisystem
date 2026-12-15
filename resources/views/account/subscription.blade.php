@@ -115,8 +115,8 @@
                 @endphp
                 <div class="flex items-end justify-between gap-3">
                     <div class="min-w-0">
-                        <p class="text-xl font-bold text-gray-900">{{ \App\Support\Plans::name($currentTier) ?: $active->planName }}</p>
-                        <p class="text-xs text-gray-500 mt-0.5">{{ $active->planName }}@if ($active->orderNumber) · {{ $active->orderNumber }}@endif</p>
+                        <p class="text-xl font-bold text-gray-900">{{ \App\Support\Plans::name($currentTier) ?: \App\Support\Plans::shownName($active->planName) }}</p>
+                        <p class="text-xs text-gray-500 mt-0.5">{{ \App\Support\Plans::shownName($active->planName) }}@if ($active->orderNumber) · {{ $active->orderNumber }}@endif</p>
                     </div>
                     <p class="text-sm font-bold {{ $expiringSoon ? 'text-orange-600' : 'text-brand-700' }} whitespace-nowrap">{{ $daysRemaining }} {{ \Illuminate\Support\Str::plural('day', (int) $daysRemaining) }} left</p>
                 </div>
@@ -126,7 +126,7 @@
                 <p class="text-xs text-gray-500 mt-2">Until {{ $active->expiresAt?->format('M j, Y') }}.@if ($expiringSoon) <b class="text-orange-600">Renew below so you keep access during the season.</b>@endif</p>
                 @foreach ($upcoming as $next)
                     <div class="mt-3 rounded-xl bg-brand-50 border border-brand-100 px-3 py-2.5 text-sm">
-                        <span class="font-semibold text-brand-800">Next: {{ $next->planName }}</span>
+                        <span class="font-semibold text-brand-800">Next: {{ \App\Support\Plans::shownName($next->planName) }}</span>
                         <span class="text-gray-600">· {{ $next->startsAt->format('M j') }} to {{ $next->expiresAt->format('M j, Y') }}</span>
                     </div>
                 @endforeach
@@ -134,7 +134,7 @@
                 <p class="text-xl font-bold text-gray-900">No plan yet</p>
                 <p class="text-sm text-gray-500 mt-0.5">Choose your plan to open your farm. Everything you saved is kept for you.</p>
                 @if ($status === 'expired' && $subscription?->expiresAt)
-                    <p class="text-xs text-gray-500 mt-2">Your {{ $subscription->planName }} ended {{ $subscription->expiresAt->format('M j, Y') }}. Your data is still here.</p>
+                    <p class="text-xs text-gray-500 mt-2">Your {{ \App\Support\Plans::shownName($subscription->planName) }} ended {{ $subscription->expiresAt->format('M j, Y') }}. Your data is still here.</p>
                 @endif
             @endif
 
@@ -266,7 +266,7 @@
                     @php [$hBadge, $hLabel] = $badgeFor($row->effective_status); @endphp
                     <div class="flex items-center justify-between gap-3 rounded-xl bg-gray-50 px-3 py-2.5">
                         <div class="min-w-0">
-                            <p class="font-semibold text-gray-900 truncate text-sm">{{ $row->planName }}</p>
+                            <p class="font-semibold text-gray-900 truncate text-sm">{{ \App\Support\Plans::shownName($row->planName) }}</p>
                             <p class="text-xs text-gray-500 mt-0.5">
                                 @if ($row->orderNumber) {{ $row->orderNumber }} · @endif
                                 @if ($row->startsAt && $row->expiresAt) {{ $row->startsAt->format('M j, Y') }} to {{ $row->expiresAt->format('M j, Y') }} @else {{ $row->created_at?->format('M j, Y') }} @endif

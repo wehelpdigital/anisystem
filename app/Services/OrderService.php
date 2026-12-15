@@ -471,7 +471,7 @@ class OrderService
         }
         if ($o->isPlan()) {
             $effect = (array) $o->effect;
-            $tags = $this->tags($o) + ['planName' => $o->itemName, 'expiresAt' => Carbon::parse($effect['expiresAt'] ?? now())->format('M j, Y')];
+            $tags = $this->tags($o) + ['planName' => $o->shownName(), 'expiresAt' => Carbon::parse($effect['expiresAt'] ?? now())->format('M j, Y')];
             $this->safe(fn () => $this->mail->sendTemplateToUser('payment_approved', $user, $tags));
             $queued = ! empty($effect['queued']);
             $this->safe(fn () => $this->notes->notify($user->id, 'order', $queued ? 'Payment approved: your plan is lined up' : 'Payment approved: ' . $o->itemName . ' is active',

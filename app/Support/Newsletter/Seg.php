@@ -43,9 +43,9 @@ final class Seg
         // The plans of 2026-12-15 sit on the old lists (their keys and Acumbamail ids stay): the free list holds the
         // members with no paid plan (the free week included), the next three the plans by price.
         self::FREE => ['No plan', 'Members with no paid plan, the free week included'],
-        self::PLUS => ['Binhi and Punla', 'Members on Binhi or Punla'],
-        self::SOLO => ['Uhay', 'Members on Uhay'],
-        self::OWNER => ['Ani', 'Members on Ani'],
+        self::PLUS => ['Success Starter and Success Planner', 'Members on Success Starter or Success Planner'],
+        self::SOLO => ['Successful Farmer', 'Members on Successful Farmer'],
+        self::OWNER => ['Success Leader', 'Members on Success Leader'],
         self::PAID => ['Paid anything', 'Paid for a plan, a tool pack or credits, ever'],
         self::CREDITS => ['Bought credits', 'Bought AI credits, ever'],
     ];

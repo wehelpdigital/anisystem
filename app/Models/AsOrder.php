@@ -56,10 +56,10 @@ class AsOrder extends Model
         return $this->kind === 'plan';
     }
 
-    /** The item as the buyer reads it: older plan orders were stored as "Uhay (monthly)", shown as "Uhay plan" (2026-12-16, no month named in the app). */
+    /** The item as the buyer reads it: older plan orders were stored as "Uhay (monthly)", shown as "Successful Farmer plan" (2026-12-16, Plans::shownName). */
     public function shownName(): string
     {
-        return (string) preg_replace('/ \((?:monthly|yearly)\)$/', ' plan', (string) $this->itemName);
+        return \App\Support\Plans::shownName($this->itemName);
     }
 
     /** An add-on bought apart from a plan (the field helpers pack). */

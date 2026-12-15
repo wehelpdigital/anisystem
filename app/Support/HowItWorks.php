@@ -650,7 +650,7 @@ class HowItWorks
             'initials' => $ph ? 'JD' : 'SR',
             'email' => $ph ? 'juan@bukid.ph' : 'sam@greenacre.farm',
             'hello' => $ph ? 'Magandang umaga' : 'Good morning',
-            'plan' => 'Uhay',
+            'plan' => Plans::name('uhay'),
             'daysLeft' => 28,
             'tipTitle' => 'Spraying',
             'tip' => 'Spray before 3 PM today. The rain after that would wash it off.',

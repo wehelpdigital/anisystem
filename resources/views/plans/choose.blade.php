@@ -30,7 +30,7 @@
             </div>
         @elseif ($grace)
             <div class="pl-note pl-wait" role="status">
-                <b>Your free week on Binhi ends {{ $grace->expiresAt->timezone('Asia/Manila')->format('F j, g:i A') }}.</b>
+                <b>Your free week on {{ \App\Support\Plans::name('binhi') }} ends {{ $grace->expiresAt->timezone('Asia/Manila')->format('F j, g:i A') }}.</b>
                 Choose your plan now to keep your farm open after that. Everything you saved stays with you.
             </div>
         @elseif ($now === 'none')

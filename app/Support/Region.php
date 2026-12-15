@@ -673,7 +673,7 @@ final class Region
 
                 return [$tier => [
                     // No month in the sheet since 2026-12-16 (the owner: "clear the in-app pages too").
-                    'price' => '₱' . number_format($now), 'per' => '',
+                    'name' => Plans::name($tier), 'price' => '₱' . number_format($now), 'per' => '',
                     'year' => $now < $was ? 'Down from ₱' . number_format($was) . ' for a limited time' : 'Nothing renews by itself',
                     'yearSave' => 0, 'yearItem' => null,
                     'points' => array_merge($below ? ['Everything in ' . Plans::name($below)] : [], array_column(Plans::ADDS[$tier] ?? [], 1)),

@@ -156,6 +156,23 @@ final class Plans
         return (string) (self::row($tier)['name'] ?? ucfirst($tier));
     }
 
+    /** The plans' names until 2026-12-16, still written in older subscription and order rows. */
+    public const OLD_NAMES = ['binhi' => 'Binhi', 'punla' => 'Punla', 'uhay' => 'Uhay', 'ani' => 'Ani'];
+
+    /**
+     * A stored plan or order name as a member reads it today (2026-12-16, the owner renamed the plans and wants no
+     * month named): "Binhi (free week)" reads "Success Starter (free week)", "Uhay (monthly)" reads "Successful Farmer plan".
+     */
+    public static function shownName(?string $stored): string
+    {
+        $s = (string) preg_replace('/ \((?:monthly|yearly)\)$/', ' plan', (string) $stored);
+        foreach (self::OLD_NAMES as $tier => $old) {
+            $s = (string) preg_replace('/\b' . $old . '\b/', self::name($tier), $s);
+        }
+
+        return $s;
+    }
+
     /** The regular price, before the offer. */
     public static function was(string $tier): int
     {

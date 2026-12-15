@@ -261,7 +261,7 @@
         @if ($__grace && str_starts_with((string) $__grace->planKey, 'grace-'))
             @php $__left = max(0, (int) $__grace->daysRemaining()); @endphp
             <div class="grace-bar" role="status">
-                <span>{{ $__left <= 1 ? 'Your free week on Binhi ends today.' : 'Your free week on Binhi ends in ' . $__left . ' days.' }} Choose your plan to keep your farm open. Everything you saved stays with you.</span>
+                <span>@php $__gName = \App\Support\Plans::name('binhi'); @endphp{{ $__left <= 1 ? 'Your free week on ' . $__gName . ' ends today.' : 'Your free week on ' . $__gName . ' ends in ' . $__left . ' days.' }} Choose your plan to keep your farm open. Everything you saved stays with you.</span>
                 <a href="{{ route('plans.choose') }}">Choose my plan</a>
             </div>
             <style>

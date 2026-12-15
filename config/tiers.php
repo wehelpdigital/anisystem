@@ -2,8 +2,11 @@
 
 /**
  * anee.io's plans, v6 (2026-12-15, the owner): no free plan any more. Four paid plans, by the month only, each
- * adding tools to the one below it, named for the life of a crop: Binhi (the seed), Punla (the seedling), Uhay (the
- * grain head) and Ani (the harvest). Everything not named for a plan is the basic every plan has.
+ * adding tools to the one below it. Everything not named for a plan is the basic every plan has. Named for the life of a
+ * crop at first: Binhi (the seed), Punla (the seedling), Uhay (the grain head) and Ani (the harvest). Renamed 2026-12-16
+ * (the owner: "change the tiers, its too vague", the success names): Success Starter, Success Planner, Successful
+ * Farmer and Success Leader. The keys stay binhi, punla, uhay and ani (subscriptions, orders, links and cookies use
+ * them); only `name` is shown, and Plans::shownName() reads the old names in stored rows as the new ones.
  *
  *   Binhi  PHP 195 (regular 500): the library. How to Plant, the Pest, Disease and Nutrient Deficiency Finders,
  *          the Weed Helper, Latest in Agriculture and the Variety Finder.
@@ -87,23 +90,23 @@ $basic = [
 
 $plans = [
     'binhi' => [
-        'name' => 'Binhi', 'price' => 195, 'was' => 500, 'period' => 'month',
-        'match' => ['binhi', 'libre + anee', 'libre-anee', 'libre+anee', 'libre anee', 'libreanee'],
+        'name' => 'Success Starter', 'price' => 195, 'was' => 500, 'period' => 'month',
+        'match' => ['binhi', 'success starter', 'libre + anee', 'libre-anee', 'libre+anee', 'libre anee', 'libreanee'],
         'tagline' => 'The library: what to plant, how, and what is wrong with the crop.',
     ],
     'punla' => [
-        'name' => 'Punla', 'price' => 245, 'was' => 650, 'period' => 'month',
-        'match' => ['punla'],
+        'name' => 'Success Planner', 'price' => 245, 'was' => 650, 'period' => 'month',
+        'match' => ['punla', 'success planner'],
         'tagline' => 'Plan the season: the crop, the week and the seed.',
     ],
     'uhay' => [
-        'name' => 'Uhay', 'price' => 335, 'was' => 950, 'period' => 'month',
-        'match' => ['uhay', 'solo', 'basic'],
+        'name' => 'Successful Farmer', 'price' => 335, 'was' => 950, 'period' => 'month',
+        'match' => ['uhay', 'successful farmer', 'solo', 'basic'],
         'tagline' => 'Map the field, prepare the land, watch it from space.',
     ],
     'ani' => [
-        'name' => 'Ani', 'price' => 425, 'was' => 1250, 'period' => 'month',
-        'match' => ['ani', 'owner', 'farm owner', 'boss', 'lifetime', 'life time'],
+        'name' => 'Success Leader', 'price' => 425, 'was' => 1250, 'period' => 'month',
+        'match' => ['ani', 'success leader', 'owner', 'farm owner', 'boss', 'lifetime', 'life time'],
         'tagline' => 'Everything, with Anee to talk to and every report.',
     ],
 ];

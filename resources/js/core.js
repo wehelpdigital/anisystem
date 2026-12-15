@@ -2937,14 +2937,15 @@ window.creditCoin = function creditCoin(text) {
 const AU_TIERS = {
     // The plans since 2026-12-15 (config/tiers.php); the live price and lines come from window.ANEE_REGION.tiers.
     // No unit after the price since 2026-12-16 (the owner: no month named outside /pricing and the plan picker).
-    binhi: { name: 'Binhi', price: auRegionTier('binhi', 'price', '₱195'), per: '', year: auRegionTier('binhi', 'year', ''),
+    // The names come from config/tiers.php too (renamed 2026-12-16); the words here are only the fallback.
+    binhi: { name: auRegionTier('binhi', 'name', 'Success Starter'), price: auRegionTier('binhi', 'price', '₱195'), per: '', year: auRegionTier('binhi', 'year', ''),
         points: auRegionPoints('binhi', ['How to Plant Library', 'Pest Finder', 'Disease Finder', 'Nutrient Deficiency Finder', 'Weed Helper', 'Latest in Agriculture', 'Variety Finder']) },
-    punla: { name: 'Punla', price: auRegionTier('punla', 'price', '₱245'), per: '', year: auRegionTier('punla', 'year', ''),
-        points: auRegionPoints('punla', ['Everything in Binhi', 'What to Plant and When to Plant', 'Market Price Forecast', 'Variety Ranking', 'LCC Checker', 'Nutrient Guides']) },
-    uhay: { name: 'Uhay', price: auRegionTier('uhay', 'price', '₱335'), per: '', year: auRegionTier('uhay', 'year', ''),
-        points: auRegionPoints('uhay', ['Everything in Punla', 'Maps and Draw', 'Benta o Bilad and Hatian', 'Protocol Builder', 'Land Prep Planner', 'Satellite Analysis', 'Heat Map Forecast', 'Spray Compatibility Checker']) },
-    ani: { name: 'Ani', price: auRegionTier('ani', 'price', '₱425'), per: '', year: auRegionTier('ani', 'year', ''),
-        points: auRegionPoints('ani', ['Everything in Uhay', 'Chat with Anee', 'Worker logins', 'NPK Plus and the Coverage Planner', 'Seed Count and Distance', 'Satellite Weather', 'Every report, the Anee Season Report and Analyze So Far']) },
+    punla: { name: auRegionTier('punla', 'name', 'Success Planner'), price: auRegionTier('punla', 'price', '₱245'), per: '', year: auRegionTier('punla', 'year', ''),
+        points: auRegionPoints('punla', ['Everything in Success Starter', 'What to Plant and When to Plant', 'Market Price Forecast', 'Variety Ranking', 'LCC Checker', 'Nutrient Guides']) },
+    uhay: { name: auRegionTier('uhay', 'name', 'Successful Farmer'), price: auRegionTier('uhay', 'price', '₱335'), per: '', year: auRegionTier('uhay', 'year', ''),
+        points: auRegionPoints('uhay', ['Everything in Success Planner', 'Maps and Draw', 'Benta o Bilad and Hatian', 'Protocol Builder', 'Land Prep Planner', 'Satellite Analysis', 'Heat Map Forecast', 'Spray Compatibility Checker']) },
+    ani: { name: auRegionTier('ani', 'name', 'Success Leader'), price: auRegionTier('ani', 'price', '₱425'), per: '', year: auRegionTier('ani', 'year', ''),
+        points: auRegionPoints('ani', ['Everything in Successful Farmer', 'Chat with Anee', 'Worker logins', 'NPK Plus and the Coverage Planner', 'Seed Count and Distance', 'Satellite Weather', 'Every report, the Anee Season Report and Analyze So Far']) },
 };
 
 /* The year of a rung, as the layout's window.ANEE_REGION.tiers says it: its saving and checkout item. */
