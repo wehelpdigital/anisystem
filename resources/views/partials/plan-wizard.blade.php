@@ -30,8 +30,10 @@
     $pwBasic = Plans::basics();
     // How many tools each plan has in all, its own and the plans' below (2026-12-15, the owner: "in punla say Binhi
     // (x tools) + 6 New Tools"): the upgrade steps read as a sum.
+    // Binhi's list holds what every plan has too (2026-12-15, the owner: "combine the list of features in the binhi"),
+    // so the first plan's count starts with them.
     $pwCount = [];
-    $pwRun = 0;
+    $pwRun = count($pwBasic);
     foreach ($pwLadder as $k) {
         $pwRun += count(Plans::adds($k));
         $pwCount[$k] = $pwRun;
@@ -96,20 +98,19 @@
             </div>
 
             @php
-                // The step's sliders: the plan's own tools, and on the first step what every plan has (2026-12-15).
+                // The step's slider: the plan's own tools. The first plan's holds what every plan has too, in one list
+                // (2026-12-15, the owner: "combine the list of features in the binhi no need to put what every plan has").
+                $pwCards = $i === 0 ? array_merge(array_values($adds), array_values($pwBasic)) : array_values($adds);
                 $pwGroups = [[
                     'h' => $i === 0 ? 'What ' . $nameT . ' opens for you' : 'The ' . count($adds) . ' new tools in ' . $nameT,
-                    'n' => $i === 0 ? count($adds) . ' tools' : 'swipe',
-                    'cards' => $adds, 'label' => $nameT . ' tools',
+                    'n' => $i === 0 ? count($pwCards) . ' tools and features' : 'swipe',
+                    'cards' => $pwCards, 'label' => $nameT . ' tools',
                 ]];
-                if ($i === 0) {
-                    $pwGroups[] = ['h' => 'And what every plan has', 'n' => count($pwBasic) . ' tools and features', 'cards' => $pwBasic, 'label' => 'What every plan has', 'basic' => true];
-                }
                 $pwCredits = collect($pwGroups)->flatMap(fn ($g) => $g['cards'])->contains('credits', true);
             @endphp
             @foreach ($pwGroups as $g)
-                <h3 class="pw-sub {{ ! empty($g['basic']) ? 'pw-sub-basic' : '' }}">{{ $g['h'] }} <span>{{ $g['n'] }}</span></h3>
-                <div class="pw-slider {{ ! empty($g['basic']) ? 'pw-slider-basic' : '' }}" data-pw-slider>
+                <h3 class="pw-sub">{{ $g['h'] }} <span class="{{ $i === 0 ? 'pw-sub-n' : '' }}">{{ $g['n'] }}</span></h3>
+                <div class="pw-slider" data-pw-slider>
                     <button type="button" class="pw-arrow pw-prev" data-pw-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg></button>
                     <ul class="pw-track" data-pw-track tabindex="0" aria-label="{{ $g['label'] }}, swipe left or right">
                         @foreach ($g['cards'] as $n => $tool)
@@ -199,10 +200,7 @@
     .pw-sub { display: flex; align-items: center; justify-content: space-between; font-size: 1rem; font-weight: 800; color: #14210c; margin: 0 0 .6rem; }
     .pw-sub { gap: .6rem; }
     .pw-sub span { flex: none; white-space: nowrap; font-size: .75rem; font-weight: 700; color: #6b7280; }
-    .pw-sub-basic { margin-top: .4rem; padding-top: 1rem; border-top: 1px dashed #e2e6da; }
-    .pw-sub-basic span { color: #2f6b12; background: #eef6e6; padding: .2rem .55rem; border-radius: 999px; }
-    .pw-slider-basic .pw-card { background: #fafcf7; border-color: #e6eddc; }
-    .pw-slider-basic .pw-ico { background: #fff; box-shadow: inset 0 0 0 1px #e2ebd5; }
+    .pw-sub .pw-sub-n { color: #2f6b12; background: #eef6e6; padding: .2rem .55rem; border-radius: 999px; }
     .pw-slider { position: relative; margin: 0 -1.25rem 1rem; }
     .pw-track { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 1.25rem; padding: .25rem 1.25rem .6rem; margin: 0; list-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; cursor: grab; }
     .pw-track::-webkit-scrollbar { display: none; }
@@ -242,9 +240,7 @@
     .pw-back { align-self: center; background: none; border: 0; color: #6b7280; font-size: .82rem; cursor: pointer; padding: .25rem .5rem; }
     @media (min-width: 640px) { .pw-step { padding: 1.8rem 1.75rem 1.5rem; } .pw-slider { margin: 0 -1.75rem 1rem; } .pw-track { padding: .25rem 1.75rem .6rem; scroll-padding: 0 1.75rem; } .pw-card { flex-basis: 15rem; } .pw-h { font-size: 1.8rem; } }
     html.dark .pw-step { background: #111827; border-color: #1f2937; }
-    html.dark .pw-sub-basic { border-top-color: #2a3a22; }
-    html.dark .pw-sub-basic span { background: #16240d; color: #a8cc7e; }
-    html.dark .pw-slider-basic .pw-card { background: #172033; }
+    html.dark .pw-sub .pw-sub-n { background: #16240d; color: #a8cc7e; }
     html.dark .pw-h, html.dark .pw-sub, html.dark .pw-now, html.dark .pw-card-t { color: #f3f4f6; }
     html.dark .pw-tag, html.dark .pw-card-l { color: #cbd5e1; }
     html.dark .pw-price { background: #0f1a0a; border-color: #23361a; }
