@@ -219,15 +219,16 @@
     .pw-ico img { width: 1.8rem; height: 1.8rem; object-fit: contain; pointer-events: none; }
     .pw-card-t { font-size: .98rem; color: #14210c; line-height: 1.25; }
     .pw-card-l { font-size: .85rem; color: #4b5563; line-height: 1.45; }
-    .pw-eq { display: flex; flex-direction: column; gap: .2rem; max-width: 26rem; margin: .5rem 0 .65rem; padding: .3rem; border-radius: 1rem; background: #f6f9f1; box-shadow: inset 0 0 0 1px #e1ead5; font-size: .92rem; font-weight: 800; }
+    /* Full width like the price box under it, and every count in a chip of the same width so the column lines up. */
+    .pw-eq { display: flex; flex-direction: column; gap: .2rem; margin: .5rem 0 .65rem; padding: .3rem; border-radius: 1rem; background: #f6f9f1; box-shadow: inset 0 0 0 1px #e1ead5; font-size: .92rem; font-weight: 800; }
     .pw-eq-row { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr) auto; align-items: center; gap: .55rem; padding: .48rem .75rem; border-radius: .75rem; line-height: 1.25; animation: pwCard .4s cubic-bezier(.22, 1, .36, 1) both; }
     .pw-eq-op { color: #9ca3af; font-size: 1.1rem; line-height: 1; text-align: center; }
     .pw-eq-n { min-width: 0; overflow-wrap: anywhere; }
-    .pw-eq-k { white-space: nowrap; font-size: .82rem; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+    .pw-eq-k { box-sizing: border-box; min-width: 5rem; padding: .18rem .55rem; border-radius: 999px; white-space: nowrap; font-size: .82rem; font-weight: 800; font-variant-numeric: tabular-nums; text-align: center; }
     .pw-eq-a { color: #2d5016; }
     .pw-eq-a .pw-eq-k { color: #5b6b4c; }
     .pw-eq-b { color: #3b2f00; animation-delay: 90ms; }
-    .pw-eq-b .pw-eq-k { padding: .18rem .55rem; border-radius: 999px; background: #f5c518; color: #3b2f00; box-shadow: 0 3px 10px rgba(245, 197, 24, .35); }
+    .pw-eq-b .pw-eq-k { background: #f5c518; color: #3b2f00; box-shadow: 0 3px 10px rgba(245, 197, 24, .35); }
     .pw-eq-c { background: #14210c; color: #fff; animation-delay: 180ms; }
     .pw-eq-c .pw-eq-op { color: #f5c518; }
     .pw-eq-c .pw-eq-k { color: #d9e8c8; }
@@ -235,8 +236,7 @@
     @media (max-width: 360px) {
         .pw-eq { font-size: .86rem; }
         .pw-eq-row { grid-template-columns: .9rem minmax(0, 1fr) auto; gap: .4rem; padding: .45rem .55rem; }
-        .pw-eq-k { font-size: .76rem; }
-        .pw-eq-b .pw-eq-k { padding: .15rem .45rem; }
+        .pw-eq-k { min-width: 4.4rem; padding: .15rem .4rem; font-size: .76rem; }
     }
     .pw-crnote { display: flex; gap: .5rem; align-items: flex-start; margin: -.25rem 0 1rem; padding: .6rem .8rem; border-radius: .8rem; background: #fffaeb; border: 1px solid #f5e3a6; color: #5c4400; font-size: .84rem; line-height: 1.45; animation: pwCard .4s cubic-bezier(.22, 1, .36, 1) both; }
     .pw-crnote svg { flex: none; width: 1.1rem; height: 1.1rem; margin-top: .1rem; color: #b07d00; }
