@@ -100,7 +100,7 @@ class SitePages
         'nutrients' => [
             'label' => 'Nutrients',
             'crumb' => 'Nutrients',
-            'hubTitle' => 'Plant Nutrients: What Each One Does and When Crops Need It',
+            'hubTitle' => 'Plant Nutrient Guides: Nitrogen to Nickel, One Page Each',
             'metaTitle' => 'Plant Nutrients Guide: Macro and Micro, Crop by Crop',
             'metaDescription' => 'What every plant nutrient does, macro and micro, whether it builds the plant or helps it work, and the days palay, mais and gulay need each one most.',
             'intro' => 'Nitrogen to nickel, one page each: what the nutrient does inside the plant, whether it is a building block the harvest carries away or a helper that works in grams, where its shortage shows first, and the days each crop needs it most.',

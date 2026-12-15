@@ -195,7 +195,7 @@
     .avn-crumbs [aria-current] { color: var(--hp-sun); }
     .avn-h1 { margin-top: 1rem; font-family: var(--font-heading); font-weight: 800; line-height: 1.06; letter-spacing: -.02em; font-size: clamp(2.3rem, 6vw, 4rem); text-wrap: balance; }
     .avn-h1 .is-now { color: #fca5a5; }
-    .avn-h1 .is-vs { display: inline-flex; align-items: center; justify-content: center; margin: 0 .2em; padding: .16em .32em .1em; border-radius: .3em; font-size: .55em;
+    .avn-h1 .is-vs { display: inline-flex; align-items: center; justify-content: center; margin: 0; padding: .16em .32em .1em; border-radius: .3em; font-size: .55em;
         line-height: 1; vertical-align: .38em; color: #14210c; background: var(--hp-sun); }
     .avn-lede { margin-top: 2.1rem; max-width: 36rem; color: #d3dec7; font-size: clamp(1.02rem, 1.7vw, 1.16rem); line-height: 1.7; }
     .avn-lede b { color: #fff; }
@@ -529,7 +529,7 @@
                     <span aria-current="page">Anee vs Now</span>
                 </nav>
                 <h1 class="avn-h1 animate-fade-up" style="animation-delay:.06s">
-                    Your Farm <span class="is-now">Now</span><span class="is-vs">VS</span>Your Farm
+                    Your Farm <span class="is-now">Now</span> <span class="is-vs">VS</span> Your Farm
                     <span class="hp-mark"><span class="hp-shimmer">With Anee.</span><svg class="hp-mark-line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M6 13 Q 150 27, 294 5"/></svg></span>
                 </h1>
                 <p class="avn-lede animate-fade-up" style="animation-delay:.12s">
