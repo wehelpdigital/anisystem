@@ -87,8 +87,8 @@
             {{-- The film, where the phone tour was (2026-12-06, the owner: "on top instead of the phone feature animated
                  part, put this video and space accordingly, make sure it looks good even on mobile"): "anee.io, Every Tool
                  for Your Farm", the 3 minute portrait cut since 2026-12-07 (App\Support\HeroFilm). It plays muted while it is seen, its own
-                 captions burned in; "Watch with sound" starts it over with sound and the player's controls. Left of the
-                 words on wide screens, beside them on a laptop, under them on a phone and a tablet. No tag under it since
+                 captions burned in; "Watch with sound" starts it over with sound and the player's controls. Right of the
+                 words on a laptop and wider (left until 2026-12-15), under them on a phone and a tablet. No tag under it since
                  2026-12-06 (the owner: "remove the reality part below the video"). --}}
             @php $HF = \App\Support\HeroFilm::class; @endphp
             {{-- The tools in slides, where the film was (2026-12-15, the owner: "for the video on the homepage hero, just make
@@ -173,6 +173,8 @@
             @if (! $HF::shown() && $hpSlides->count() > 1)
                 <figure class="hp-hero-film hp-slides animate-fade-up" id="tools-slides" data-hero-slides style="animation-delay:.1s; --sl-t: 10s" aria-roledescription="carousel" aria-label="What anee.io does for your farm">
                     <div class="hp-hf-frame">
+                        {{-- A tag over every slide (2026-12-15, the owner: "in the slider on hero add a taglike text called Features"). --}}
+                        <span class="hp-sl-tag"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 3h6v6H3V3zm8 0h6v6h-6V3zM3 11h6v6H3v-6zm8 0h6v6h-6v-6z"/></svg>Features</span>
                         @foreach ($hpSlides as $n => $sl)
                             <div class="hp-sl {{ $n === 0 ? 'is-on' : '' }}" data-hs="{{ $sl['key'] }}" @if ($n === 0) data-warm="1" @endif role="group" aria-roledescription="slide" aria-label="{{ $n + 1 }} of {{ $hpSlides->count() }}: {{ $sl['name'] }}" @if ($n !== 0) aria-hidden="true" @endif>
                                 <div class="hs-stage" aria-hidden="true"></div>
@@ -237,19 +239,18 @@
                     @if ($ph)
                         The farm app for Filipino farmers who grow palay, mais and gulay.
                         <strong class="hp-lede-tools"><span>Grow a bigger harvest</span> and keep it safe</strong>
-                        from pests, diseases, drought, floods, typhoons and lodging. Anee, your smart farm technician, watches your
-                        field and the weather ahead, and tells you what to do and when, before the damage is done.
-                        More than {{ intdiv(max(10, $tools->count() - 1), 10) * 10 }} tools, all in one app.
+                        from pests, diseases, drought, floods, typhoons and lodging. With more than 60 tools, all in one app, you get
+                        what you need as a farmer to increase your yield, your income, and become successful in your agricultural business.
                     @else
                         <strong class="hp-lede-tools"><span>Grow a bigger harvest</span> and keep it safe</strong>
-                        from pests, diseases, drought, floods, storms and lodging. Anee, your smart farm technician, watches your
-                        field and the weather ahead, and tells you what to do and when, before the damage is done.
+                        from pests, diseases, drought, floods, storms and lodging. With more than 60 tools, all in one app, you get
+                        what you need as a farmer to increase your yield, your income, and become successful in your agricultural business.
                     @endif
                 </p>
                 <div class="hp-hero-acts animate-fade-up" style="animation-delay:.18s">
                     {{-- One call here (2026-10-30, the owner: "remove the watch the tour and ask anee a free question from the
                          top section of the homepage"). Try and Ask Anee itself closed on 2026-12-15 (App\Support\AskAneeDoor). --}}
-                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start Now, Increase Your Yield {!! $arrow !!}</a>
                 </div>
                 {{-- The one price line (2026-12-15), with the offer's clock beside it. --}}
                 <div class="hp-hero-price animate-fade-up has-promo" style="animation-delay:.21s">@include('partials.promo-price', ['tone' => 'dark'])</div>
@@ -2051,6 +2052,11 @@
        bigger. */
     .hp-slides .hp-hf-frame { aspect-ratio: 10 / 16; }
     .hp-sl-cap { position: relative; z-index: 2; flex: none; display: flex; flex-direction: column; gap: .5rem; padding: .55rem 1.15rem 1.3rem; color: #fff; cursor: auto; }
+    /* The Features tag sits on the frame's top edge, so it never covers a drawing. */
+    .hp-sl-tag { position: absolute; z-index: 5; top: 0; left: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .75rem .3rem .6rem;
+        border-radius: 999px; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #14210c; background: #f5c518;
+        box-shadow: 0 0 0 3px #0b1207, 0 8px 18px -6px rgb(245 197 24 / .6); pointer-events: none; white-space: nowrap; }
+    .hp-sl-tag svg { width: .8rem; height: .8rem; }
     .hp-sl-tool { align-self: flex-start; display: inline-flex; align-items: center; gap: .45rem; padding: .28rem .7rem .28rem .3rem; border-radius: 999px;
         font-size: .74rem; font-weight: 800; letter-spacing: .01em; background: rgb(255 255 255 / .14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .24); backdrop-filter: blur(8px); }
     .hp-sl-tool img { width: 1.35rem; height: 1.35rem; padding: .14rem; border-radius: 999px; background: #fff; object-fit: contain; }
@@ -2091,17 +2097,35 @@
         .hp-hero .hp-lede { font-size: 1.02rem; }
     }
     /* With Anee's circle away (2026-12-06): the film grows into the room. Two columns from a laptop up, the film on the
-       left as tall as the screen allows (it never runs past the first screen), the words beside it at full size; on a
+       right (left until 2026-12-15) as tall as the screen allows (it never runs past the first screen), the words beside it at full size; on a
        phone and a tablet the film is nearly the screen's width. */
     .hp-hero.is-filmed .hp-hero-film { width: min(23rem, 90vw); }
     .hp-hero.is-filmed .hp-hero-film.hp-slides { width: min(24.5rem, 100%); }
+    /* Laid out the way funnel pages are (2026-12-15, the owner: "fix the horizontal spacing, base it on how the
+       professional funnel builders build it and make the hero section better"): one column of 75rem at most, with the
+       same side room at every width. On a laptop the words on the left, where the shade is darkest, and the slides on
+       the right, the two centered on one line with a wide gutter between. On a phone and a tablet one centered stack,
+       the button as wide as the stack, so the words line up with the slides under them. */
+    .hp-hero .hp-hero-in { max-width: 75rem; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+    @media (max-width: 1023.98px) {
+        .hp-hero .hp-hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .hp-hero .hp-h1 { width: 100%; }
+        .hp-hero .hp-lede { margin-inline: auto; max-width: 34rem; }
+        .hp-hero .hp-hero-acts { width: 100%; justify-content: center; }
+        .hp-hero .hp-hero-acts .hp-go { width: 100%; max-width: 26rem; justify-content: center; }
+        .hp-hero .hp-hero-price, .hp-hero .ppr-line, .hp-hero .hp-trust, .hp-hero .ptx, .hp-hero .ptx-ref { justify-content: center; }
+        .hp-hero .ppr, .hp-hero .ppr-on { align-items: center; }
+        .hp-hero .ptx-ref { text-align: left; }
+        .hp-hero.is-filmed .hp-hero-film.hp-slides { margin-top: 1rem; }
+    }
+    @media (max-width: 419.98px) { .hp-hero .hp-hero-acts .hp-go { padding-inline: 1rem; font-size: .96rem; white-space: nowrap; } }
     @media (min-width: 1024px) {
-        .hp-hero.is-filmed .hp-hero-in { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(2.5rem, 5vw, 4.5rem); }
-        .hp-hero.is-filmed .hp-hero-film { order: 0; grid-column: 1; grid-row: 1; width: clamp(16rem, calc((100svh - 14rem) * .5625), 23.5rem); }
-        .hp-hero.is-filmed .hp-hero-film.hp-slides { width: clamp(17rem, calc((100svh - 14rem) * .625), 26rem); }
-        .hp-hero.is-filmed .hp-hero-copy { grid-column: 2; grid-row: 1; }
-        .hp-hero.is-filmed .hp-h1 { font-size: clamp(3rem, 5vw, 4.4rem); }
-        .hp-hero.is-filmed .hp-lede { font-size: clamp(1.02rem, 1.4vw, 1.15rem); }
+        .hp-hero.is-filmed .hp-hero-in { grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(3rem, 6vw, 6rem); align-items: center; }
+        .hp-hero.is-filmed .hp-hero-film { order: 0; grid-column: 2; grid-row: 1; width: clamp(16rem, calc((100svh - 14rem) * .5625), 23.5rem); }
+        .hp-hero.is-filmed .hp-hero-film.hp-slides { width: clamp(17rem, calc((100svh - 14rem) * .6), 24.5rem); }
+        .hp-hero.is-filmed .hp-hero-copy { grid-column: 1; grid-row: 1; max-width: 40rem; }
+        .hp-hero.is-filmed .hp-h1 { font-size: clamp(2.8rem, 4.4vw, 4.1rem); }
+        .hp-hero.is-filmed .hp-lede { max-width: 35rem; font-size: clamp(1.02rem, 1.3vw, 1.12rem); }
     }
 
     .hp-chip { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .95rem; border-radius: 999px;
