@@ -33,7 +33,8 @@
     .ptx-sec svg { width: 1.2rem; height: 1.2rem; color: #a8cc7e; }
     .ptx-chip svg { width: 1.05rem; height: 1.05rem; color: #a8cc7e; }
     .ptx-logo { background: #fff; box-shadow: 0 8px 18px -10px rgb(0 0 0 / .6); }
-    .ptx-logo img { display: block; height: 1.05rem; width: auto; }
+    .ptx-logo img { display: block; height: 1.05rem; width: auto; aspect-ratio: 88 / 21; object-fit: contain; }
+    .ptx-logo img[alt="PayPal"] { aspect-ratio: 79 / 21; }
     .ptx-row li:hover { transform: translateY(-1px); }
     .ptx-logo:hover { box-shadow: 0 10px 22px -10px rgb(0 0 0 / .7); }
     .ptx-chip:hover { background: rgb(255 255 255 / .16); }

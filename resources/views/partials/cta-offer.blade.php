@@ -33,7 +33,9 @@
     .cto-pay svg { flex: none; width: 1.08rem; height: 1.08rem; color: #2f6b12; }
     .cto-pay .cto-sec { padding-left: .55rem; }
     .cto-pay .cto-sec svg { width: 1.2rem; height: 1.2rem; }
-    .cto-logo img { display: block; height: 1.05rem; width: auto; }
+    /* The logo's shape is set before it loads (they load lazily), so the chip never shows empty. */
+    .cto-logo img { display: block; height: 1.05rem; width: auto; aspect-ratio: 88 / 21; }
+    .cto-logo img[alt="PayPal"] { aspect-ratio: 79 / 21; }
     .cto .cto-ref { position: static; display: flex; align-items: flex-start; gap: .42rem; margin: 0; max-width: 34rem; font-size: .8rem; line-height: 1.45; color: #4b5563; text-align: left; }
     .cto .cto-ref svg { flex: none; width: 1.15rem; height: 1.15rem; margin-top: -.02rem; color: #2f6b12; }
     .cto .cto-ref b { color: #14210c; font-weight: 800; }
@@ -48,6 +50,8 @@
     .cto .ofc-u b { display: block; position: relative; margin: 0; font-family: inherit; font-size: 1.7rem; line-height: 1; color: #fff; }
     .cto .ofc-dark .ofc-u b { color: #3b2f00; }
     .cto .cto-logo img { width: auto; height: 1.05rem; margin: 0; border-radius: 0; object-fit: contain; box-shadow: none; }
+    .cto .cto-logo img[alt="GCash"] { aspect-ratio: 88 / 21; }
+    .cto .cto-logo img[alt="PayPal"] { aspect-ratio: 79 / 21; }
     .cto.is-dark .cto-pay li:not(.cto-logo) { color: #eef5e6; background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .24); box-shadow: none; backdrop-filter: blur(6px); }
     .cto.is-dark .cto-pay li:not(.cto-logo):hover { background: rgb(255 255 255 / .16); }
     .cto.is-dark .cto-pay svg { color: #a8cc7e; }

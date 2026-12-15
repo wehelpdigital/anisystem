@@ -36,7 +36,8 @@
     .ptr-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .45rem; margin: 0; padding: 0; list-style: none; }
     .ptr-row li { display: inline-flex; align-items: center; gap: .35rem; height: 2.2rem; padding: 0 .75rem; border-radius: .65rem; background: #fff; border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(20, 33, 12, .05); transition: transform .2s ease, box-shadow .2s ease; }
     .ptr-row li:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(20, 33, 12, .08); }
-    .ptr-logo img { display: block; height: 1.1rem; width: auto; }
+    .ptr-logo img { display: block; height: 1.1rem; width: auto; aspect-ratio: 88 / 21; object-fit: contain; }
+    .ptr-logo img[alt="PayPal"] { aspect-ratio: 79 / 21; }
     .ptr-chip { font-size: .78rem; font-weight: 800; color: #1f3a12; }
     .ptr-chip svg { width: 1.05rem; height: 1.05rem; color: #4a7c2a; }
     html.dark .ptr { border-top-color: #2a3a22; }
