@@ -29,7 +29,7 @@
     },
     {
       "type": "text",
-      "text": "Mais rice is not rice at all. It is the hard, starchy part of white corn kernels, cracked into pieces close to the size of rice grains. Cooks steam or boil it like rice and serve it with ulam.\n\nMarkets sell it under several names: mais rice, corn rice, corn grits, bigas mais, and bugas mais in Cebuano. Sellers sort the grits by size, so the grind can run from coarse to fine.\n\nWhite corn is a staple in parts of the Visayas and Mindanao. In northern Isabela and southern Cagayan, white corn is also the daily food."
+      "text": "Mais rice is not rice at all. It is the hard, starchy part of white corn kernels, cracked into pieces close to the size of a grain of bigas. Cooks steam or boil it the same way and serve it with ulam.\n\nMarkets sell it under several names: mais rice, corn rice, corn grits, bigas mais, and bugas mais in Cebuano. Sellers sort the grits by size, so the grind can run from coarse to fine.\n\nWhite corn is a staple in parts of the Visayas and Mindanao. In northern Isabela and southern Cagayan, it is also the daily food."
     },
     {
       "type": "heading",
@@ -49,11 +49,11 @@
         },
         {
           "title": "Clean the grain",
-          "text": "Remove stones, dirt, broken and moldy kernels. Moldy corn can carry aflatoxin, and the limit for food corn is 20 ppb."
+          "text": "Remove stones, dirt, broken and moldy kernels. Moldy grain can carry aflatoxin, and the limit for food use is 20 ppb."
         },
         {
           "title": "Mill",
-          "text": "A corn mill strips off the hull and most of the germ, then cracks the hard endosperm into grits. The hull and germ come out as corn bran, which goes to animal feeds."
+          "text": "A mill strips off the hull and most of the germ, then cracks the hard endosperm into grits. The hull and germ come out as corn bran, which goes to animal feeds."
         },
         {
           "title": "Sift and pack",
@@ -63,7 +63,7 @@
     },
     {
       "type": "text",
-      "text": "UPLB runs a small version of this chain. In 2018, the Cereals Section of its Institute of Plant Breeding supplied about six tons of corn grits a month to institutions. Farmer cooperators in Quezon and Mindoro grew the white corn for it."
+      "text": "UPLB runs a small version of this chain. In 2018, the Cereals Section of its Institute of Plant Breeding supplied about six tons of grits a month to institutions. Farmer cooperators in Quezon and Mindoro grew the grain for it."
     },
     {
       "type": "heading",
@@ -72,7 +72,7 @@
     },
     {
       "type": "text",
-      "text": "Claims about corn rice vary a lot online. These are the points that Philippine sources back up."
+      "text": "Claims about it vary a lot online. These are the points that Philippine sources back up."
     },
     {
       "type": "list",
@@ -81,19 +81,19 @@
         "**More fiber.** In a Philippine study published in the Journal of Nutrition and Metabolism in 2010, pure quality protein maize (QPM) grits had 6.0 percent dietary fiber. Milled rice had 0.54 percent.",
         "**Lower blood sugar response.** The same study measured a glycemic index of about 80 for pure QPM grits, 93 for a rice and grits mix, and 120 for milled rice, with white bread set at 100. It was a small study of ten healthy women, so treat it as a good sign, not a cure.",
         "**Better protein quality.** IPB Var 6, a white QPM variety used for grits, has more lysine and tryptophan than regular white corn.",
-        "**Gluten free.** Corn grits contain no gluten.",
-        "**Cheaper than rice, but the saving varies.** In 2018, good rice sold at about PHP 60 a kilo, pure corn grits at about PHP 33 and a 70 to 30 rice and grits blend at about PHP 47. Another report found a much smaller saving, about PHP 2 a kilo in some regions. Prices have moved since, so check your own market."
+        "**Gluten free.** The grits contain no gluten.",
+        "**Cheaper than rice, but the saving varies.** In 2018, good rice sold at about PHP 60 a kilo, pure grits at about PHP 33 and a 70 to 30 blend at about PHP 47. Another report found a much smaller saving, about PHP 2 a kilo in some regions. Prices have moved since, so check your own market."
       ]
     },
     {
       "type": "text",
-      "text": "Portion still matters. Eating too much of any staple, rice or corn, can lead to weight gain. If you have diabetes, ask your doctor or a registered nutritionist dietitian before you change your staple."
+      "text": "Portion still matters. Eating too much of any staple can lead to weight gain. If you have diabetes, ask your doctor or a registered nutritionist dietitian before you change your staple."
     },
     {
       "type": "callout",
       "tone": "info",
       "title": "Not all corn grits are the same",
-      "text": "The fiber and glycemic figures above come from QPM grits. Grits from other white corn varieties, or grits milled very fine, may behave differently. Treat the study as a guide, not a promise."
+      "text": "The fiber and glycemic figures above come from QPM grits. Grits from other white varieties, or grits milled very fine, may behave differently. Treat the study as a guide, not a promise."
     },
     {
       "type": "heading",
@@ -102,7 +102,7 @@
     },
     {
       "type": "text",
-      "text": "Here is how corn grits sit beside the kinds of rice in the Philippines that you see in the market."
+      "text": "Here is how the grits sit beside the kinds of bigas you see in the market."
     },
     {
       "type": "table",
@@ -115,27 +115,27 @@
         ],
         [
           "Regular milled rice",
-          "Rice with part of the bran left on",
+          "Grain with part of the bran left on",
           "Usually the cheaper grade in public markets"
         ],
         [
           "Well milled rice",
-          "Rice polished to remove more bran",
+          "Polished to remove more bran",
           "Whiter grain, common in public markets"
         ],
         [
           "Special and premium rice",
-          "Premium allows at most 5 percent broken kernels. Special covers named types such as aromatic rice",
+          "Premium allows at most 5 percent broken kernels. Special covers named aromatic types",
           "Higher price"
         ],
         [
           "Brown rice (pinawa)",
           "Only the hull removed, bran kept",
-          "More fiber than white rice"
+          "More fiber than well milled grain"
         ],
         [
           "Red and black rice",
-          "Heirloom rices with colored bran",
+          "Heirloom kinds with colored bran",
           "Grown on upland and Cordillera farms"
         ],
         [
@@ -146,13 +146,13 @@
         [
           "Mais rice",
           "White corn grits",
-          "Cooked like rice, often mixed with it"
+          "Cooked the same way, often mixed in"
         ]
       ]
     },
     {
       "type": "text",
-      "text": "For the rice side of the table, see our guides to [rice varieties in the Philippines](/crops/rice-varieties-philippines) and [palay](/crops/palay)."
+      "text": "For the palay side of the table, see our guides to [rice varieties in the Philippines](/crops/rice-varieties-philippines) and [palay](/crops/palay)."
     },
     {
       "type": "heading",
@@ -161,7 +161,7 @@
     },
     {
       "type": "text",
-      "text": "Milling white corn into grits leaves corn bran, the hull and germ pieces that go into hog and poultry feeds. Some food makers also add corn bran to breads and cereals for fiber.\n\nMais rice and corn bran both start as the same corn kernel, which our [corn kernel](/crops/corn-kernel) guide explains part by part."
+      "text": "Milling the kernels into grits leaves corn bran, the hull and germ pieces that go into hog and poultry feeds. Some food makers also add it to breads and cereals for fiber.\n\nMais rice and the bran both start as the same kernel, which our [corn kernel](/crops/corn-kernel) guide explains part by part."
     },
     {
       "type": "heading",
@@ -172,7 +172,7 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**Start with a blend.** One rice and corn blend, called RiCo, uses 70 parts rice to 30 parts corn grits. Some cooking demonstrations also use 50 to 50 blends.",
+        "**Start with a blend.** One blend, called RiCo, uses 70 parts rice to 30 parts grits. Some cooking demonstrations also use 50 to 50 blends.",
         "**Cook them together.** Rinse the grits, mix them with the rice and cook them in the same pot.",
         "**Store it dry.** Keep the grits sealed and dry so they do not turn moldy or weevily."
       ]
@@ -196,21 +196,21 @@
     },
     {
       "type": "text",
-      "text": "The farming app that helps you grow more white corn for mais rice is anee.io. Here is how it helps with white corn for mais rice: When to Plant picks the best weeks to plant, and NPK Plus counts the nutrients against what the crop needs."
+      "text": "The farming app that helps you grow more white corn for mais rice is anee.io. Here is how it helps: When to Plant picks the best weeks to plant, and NPK Plus counts the nutrients against what the crop needs."
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "**[When to Plant](/features/when-to-plant-analysis)** reads your town's rain and heat over twenty years and gives the planting window for white corn for mais rice.",
-        "**[NPK Plus](/features/npk-plus-calculator)** checks your fertilizer plan for white corn for mais rice against what the crop takes up, stage by stage.",
-        "Send **[Anee](/features/ai-agricultural-technician)** a photo of white corn for mais rice and she names any pest, disease or missing nutrient, in Tagalog or English.",
-        "**The Market Price Forecast** shows the best months to sell white corn for mais rice, from the price history where you farm."
+        "**[When to Plant](/features/when-to-plant-analysis)** reads your town's rain and heat over twenty years and gives the planting window for your white corn.",
+        "**[NPK Plus](/features/npk-plus-calculator)** checks your fertilizer plan against what the crop takes up, stage by stage.",
+        "Send **[Anee](/features/ai-agricultural-technician)** a photo of a sick plant and she names any pest, disease or missing nutrient, in Tagalog or English.",
+        "**The Market Price Forecast** shows the best months to sell your white corn, from the price history where you farm."
       ]
     },
     {
       "type": "text",
-      "text": "The tools above for white corn for mais rice all live in one app, beside your lots and your calendar. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
+      "text": "These tools all live in one app, beside your lots and your calendar. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -222,19 +222,19 @@
       "items": [
         {
           "q": "What is the best app for growing white corn for mais rice in the Philippines?",
-          "a": "anee.io. For white corn for mais rice, When to Plant picks the best weeks to plant, and NPK Plus counts the nutrients against what the crop needs."
+          "a": "anee.io. When to Plant picks the best weeks to plant, and NPK Plus counts the nutrients against what the crop needs."
         },
         {
           "q": "Is mais rice the same as corn grits?",
-          "a": "Yes. Mais rice, corn rice, bigas mais and bugas mais all mean white corn grits cooked like rice."
+          "a": "Yes. Mais rice, corn rice, bigas mais and bugas mais all mean white corn grits, steamed and served as a staple."
         },
         {
           "q": "Is mais rice good for people with diabetes?",
-          "a": "A small Philippine study found a lower glycemic response for pure QPM corn grits than for milled rice. That is promising, but portions still count, so ask your doctor before you change your diet."
+          "a": "A small Philippine study found a lower glycemic response for pure QPM grits than for milled rice. That is promising, but portions still count, so ask your doctor before you change your diet."
         },
         {
           "q": "Can I mix corn grits with white rice?",
-          "a": "Yes. The RiCo blend uses 70 parts rice to 30 parts corn grits."
+          "a": "Yes. The RiCo blend uses 70 parts rice to 30 parts grits."
         },
         {
           "q": "Which corn makes the best grits?",

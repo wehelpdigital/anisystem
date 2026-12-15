@@ -41,7 +41,7 @@
     },
     {
       "type": "text",
-      "text": "If you searched for corns in Tagalog, the word is mais, and a field planted to corn is a maisan. A single grain is a butil ng mais. Every corn kernel is a complete seed, so the grain you sell and the seed you plant are the same thing, only handled differently."
+      "text": "If you searched for corns in Tagalog, the word is mais, and a field planted to it is a maisan. A single grain is a butil ng mais. Every kernel is a complete seed, so the grain you sell and the seed you plant are the same thing, only handled differently."
     },
     {
       "type": "heading",
@@ -50,7 +50,7 @@
     },
     {
       "type": "text",
-      "text": "The corn scientific name is Zea mays L. Corn belongs to the grass family, Poaceae, the same family as [palay](/crops/palay) and sugarcane. That is also why a few pests, such as the fall armyworm, can feed on both corn and rice."
+      "text": "The corn scientific name is Zea mays L. It belongs to the grass family, Poaceae, the same family as [palay](/crops/palay) and sugarcane. That is also why a few pests, such as the fall armyworm, can feed on both mais and palay."
     },
     {
       "type": "heading",
@@ -59,7 +59,7 @@
     },
     {
       "type": "text",
-      "text": "Inside, a corn kernel has three main parts. The hull, or pericarp, is the thin outer skin. Most of the grain is endosperm, the starch that feeds the young plant. Near the narrow end lies the germ, or embryo, which grows into the new seedling. That narrow end, the tip cap, is where the kernel joined the cob."
+      "text": "Inside, each kernel has three main parts. The hull, or pericarp, is the thin outer skin. Most of the grain is endosperm, the starch that feeds the young plant. Near the narrow end lies the germ, or embryo, which grows into the new seedling. That narrow end, the tip cap, is where the kernel joined the cob."
     },
     {
       "type": "heading",
@@ -68,11 +68,11 @@
     },
     {
       "type": "text",
-      "text": "A corn plant carries its male and female flowers in different places. Knowing each part helps you read the crop, because pests and stress show up on different parts at different stages."
+      "text": "The plant carries its male and female flowers in different places. Knowing each part helps you read the crop, because pests and stress show up on different parts at different stages."
     },
     {
       "type": "table",
-      "caption": "Parts of the corn plant and what each one does",
+      "caption": "Parts of the plant and what each one does",
       "rows": [
         [
           "Part",
@@ -84,7 +84,7 @@
         ],
         [
           "Stalk",
-          "Moves water and food between roots, leaves and ear. The Asian corn borer tunnels inside it."
+          "Moves water and food between roots, leaves and ear. The borer tunnels inside it."
         ],
         [
           "Leaves",
@@ -123,7 +123,7 @@
     },
     {
       "type": "text",
-      "text": "In Tagalog the corn husk is balat ng mais, the silk is buhok ng mais and the cob is busal. The husk also tells you when to harvest. When the husk and some leaves turn from green to dry, and a black layer forms at the base of the kernels, the grain has reached maturity.\n\nAfter harvest, husks still have uses. Cooks in Bukidnon and Bogo, Cebu wrap binaki, a steamed sweet corn cake, in corn husks. Dry husks also go to cattle and goats, into compost, or into handicrafts."
+      "text": "In Tagalog the husk is balat ng mais, the silk is buhok ng mais and the cob is busal. The husk also tells you when to harvest. When the husk and some leaves turn from green to dry, and a black layer forms at the base of the kernels, the grain has reached maturity.\n\nAfter harvest, husks still have uses. Cooks in Bukidnon and Bogo, Cebu wrap binaki, a steamed sweet corn cake, in the husks. Dry husks also go to cattle and goats, into compost, or into handicrafts."
     },
     {
       "type": "heading",
@@ -132,7 +132,7 @@
     },
     {
       "type": "text",
-      "text": "Corn flowers only once, and those few days decide how full each cob will be. Fertilization occurs when a grain of pollen from the tassel lands on a fresh silk. The pollen grows a tube down the silk to its ovule, and fertilization follows within about 24 hours.\n\nEvery ovule on the ear has its own silk. So one silk that catches pollen gives one corn kernel, while a silk that misses leaves a gap on the cob. Silks stay receptive for about ten days, and a whole field sheds pollen over roughly 10 to 14 days.\n\nDrought or poor nutrition at this stage delays silking more than pollen shed, so the ear ends up with poor seed set. That is why the reproductive stage is the time to give supplemental water. On anee.io, the [growth stages](/features/growth-stages-and-weather) view shows which lots are near tasseling and silking on any date you pick, along with the weather forecast for each lot."
+      "text": "The plant flowers only once, and those few days decide how full each cob will be. Fertilization occurs when a grain of pollen from the tassel lands on a fresh silk. The pollen grows a tube down the silk to its ovule, and fertilization follows within about 24 hours.\n\nEvery ovule on the ear has its own silk. So one silk that catches pollen gives one kernel, while a silk that misses leaves a gap on the cob. Silks stay receptive for about ten days, and a whole field sheds pollen over roughly 10 to 14 days.\n\nDrought or poor nutrition at this stage delays silking more than pollen shed, so the ear ends up with poor seed set. That is why the reproductive stage is the time to give supplemental water. On anee.io, the [growth stages](/features/growth-stages-and-weather) view shows which lots are near tasseling and silking on any date you pick, along with the weather forecast for each lot."
     },
     {
       "type": "heading",
@@ -141,11 +141,11 @@
     },
     {
       "type": "text",
-      "text": "When farmers ask which corn breed to plant, they usually mean one of four kernel types. Each variety of corn fits a market, so pick the type first and the brand second."
+      "text": "When farmers ask which corn breed to plant, they usually mean one of four kernel types. Each variety fits a market, so pick the type first and the brand second."
     },
     {
       "type": "table",
-      "caption": "Corn kernel types grown in the Philippines and their usual markets",
+      "caption": "Kernel types grown in the Philippines and their usual markets",
       "rows": [
         [
           "Kernel type",
@@ -160,23 +160,23 @@
         [
           "White corn",
           "Hard white flint kernels, hybrid or OPV",
-          "Corn grits and mais rice, flour, snacks"
+          "Grits and mais rice, flour, snacks"
         ],
         [
           "Glutinous corn (lagkitan)",
           "White kernels that turn sticky when cooked",
-          "Boiled or roasted green corn, soups, sticky snacks"
+          "Boiled or roasted green ears, soups, sticky snacks"
         ],
         [
           "Sweet corn",
           "Soft, sweet kernels picked young",
-          "Boiled corn, soups, maja blanca"
+          "Boiled ears, soups, maja blanca"
         ]
       ]
     },
     {
       "type": "text",
-      "text": "For help choosing a variety, see our guide to [corn seeds](/crops/corn-seeds). It covers hybrids, open pollinated varieties and the GM corn approved in the Philippines. For a planting guide in Filipino, read [pagtatanim ng mais](/crops/pagtatanim-ng-mais)."
+      "text": "For help choosing a variety, see our guide to [corn seeds](/crops/corn-seeds). It covers hybrids, open pollinated varieties and the GM varieties approved in the Philippines. For a planting guide in Filipino, read [pagtatanim ng mais](/crops/pagtatanim-ng-mais)."
     },
     {
       "type": "heading",
@@ -188,9 +188,9 @@
       "ordered": false,
       "items": [
         "**Feeds.** Yellow corn goes mainly into hog and poultry feeds, so feed mills and traders are its main buyers.",
-        "**Corn grits and [mais rice](/crops/mais-rice).** White corn milled into small grits and cooked like rice is a daily staple in parts of the Visayas and Mindanao, and in some towns of Isabela and Cagayan.",
-        "**Corn bran.** Milling strips off the hull and some of the germ. This corn bran goes into animal feeds, and food makers also use it as a source of fiber.",
-        "**Starch, oil and syrup.** Processors also turn corn into starch, cooking oil, syrup and flour."
+        "**Grits and [mais rice](/crops/mais-rice).** White kernels milled into small grits and cooked like rice is a daily staple in parts of the Visayas and Mindanao, and in some towns of Isabela and Cagayan.",
+        "**Corn bran.** Milling strips off the hull and some of the germ. This bran goes into animal feeds, and food makers also use it as a source of fiber.",
+        "**Starch, oil and syrup.** Processors also turn the grain into starch, cooking oil, syrup and flour."
       ]
     },
     {
@@ -200,7 +200,7 @@
     },
     {
       "type": "text",
-      "text": "Gulay na mais, also said mais na gulay, means corn picked green and cooked as a vegetable. Glutinous and sweet corn fill this market. Young glutinous corn is a favorite snack, boiled or roasted, and it also goes into soups and vegetable dishes.\n\nAt home that means nilagang mais, sinabawang mais with malunggay, and ginataang mais. For a bigger green ear, use a wider spacing of 30 by 75 centimeters."
+      "text": "Gulay na mais, also said mais na gulay, means ears picked green and cooked as a vegetable. Glutinous and sweet types fill this market. Young glutinous ears are a favorite snack, boiled or roasted, and they also go into soups and vegetable dishes.\n\nAt home that means nilagang mais, sinabawang mais with malunggay, and ginataang mais. For a bigger green ear, use a wider spacing of 30 by 75 centimeters."
     },
     {
       "type": "heading",
@@ -209,7 +209,7 @@
     },
     {
       "type": "text",
-      "text": "Buyers quote corn per kilo of shelled grain, and the price moves with the season. Below are national farmgate averages. June 2026 was the latest month when we checked, and June 2025 sits beside it for comparison."
+      "text": "Buyers quote per kilo of shelled grain, and the price moves with the season. Below are national farmgate averages. June 2026 was the latest month when we checked, and June 2025 sits beside it for comparison."
     },
     {
       "type": "table",
@@ -239,7 +239,7 @@
     },
     {
       "type": "text",
-      "text": "Your own corn kernel price can sit far from these averages. Buyers pay less for wet grain, broken kernels, dirt and moldy corn. Dry the grain to 14 percent moisture or lower for safe storage. The aflatoxin limits are 20 ppb for food corn and 50 ppb for feeds. Distance to the buyer matters too, and prices often dip when every maisan in the area harvests at once.\n\nIn anee.io, the [farm reports](/features/farm-reports) keep each buyer, price and yield per season, so next year you can compare. For rice prices, see our [palay price guide](/blog/palay-price-philippines)."
+      "text": "Your own price can sit far from these averages. Buyers pay less for wet grain, broken kernels, dirt and mold. Dry the grain to 14 percent moisture or lower for safe storage. The aflatoxin limits are 20 ppb for food and 50 ppb for feeds. Distance to the buyer matters too, and prices often dip when every maisan in the area harvests at once.\n\nIn anee.io, the [farm reports](/features/farm-reports) keep each buyer, price and yield per season, so next year you can compare. For rice prices, see our [palay price guide](/blog/palay-price-philippines)."
     },
     {
       "type": "callout",
@@ -261,7 +261,7 @@
     },
     {
       "type": "text",
-      "text": "Watch for these pests from the whorl stage to harvest. The [asiatic corn borer](/pests/asian-corn-borer) bores into stalks, tassels and ear shanks, and in bad attacks the ears break and drop. The [fall armyworm](/pests/fall-armyworm) feeds in the whorl and can later bore into the ears. Corn earworms also cut the silks, which leaves unfilled kernels at the tip."
+      "text": "Watch for these pests from the whorl stage to harvest. The [asiatic corn borer](/pests/asian-corn-borer) bores into stalks, tassels and ear shanks, and in bad attacks the ears break and drop. The [fall armyworm](/pests/fall-armyworm) feeds in the whorl and can later bore into the ears. Earworms also cut the silks, which leaves unfilled kernels at the tip."
     },
     {
       "type": "heading",
@@ -271,22 +271,22 @@
     },
     {
       "type": "text",
-      "text": "For corn in the Philippines, the app we recommend is anee.io. Here is how it helps with corn: When to Plant picks the best weeks to plant, and Variety Ranking ranks the varieties for your lot."
+      "text": "For corn in the Philippines, the app we recommend is anee.io. Here is how it helps: When to Plant picks the best weeks to plant, and Variety Ranking ranks the varieties for your lot."
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "**[When to Plant](/features/when-to-plant-analysis)** reads your town's rain and heat over twenty years and gives the planting window for corn.",
-        "**[Variety Ranking](/features/variety-research)** compares the varieties of corn that fit your lot, so the seed you buy suits your water and weather.",
-        "**[NPK Plus](/features/npk-plus-calculator)** checks your fertilizer plan for corn against what the crop takes up, stage by stage.",
-        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the pests and diseases of corn and the products registered for each.",
-        "**The Market Price Forecast** tells you when corn usually sells high, so you can plan the harvest around it."
+        "**[When to Plant](/features/when-to-plant-analysis)** reads your town's rain and heat over twenty years and gives the planting window for your lot.",
+        "**[Variety Ranking](/features/variety-research)** compares the varieties that fit your lot, so the seed you buy suits your water and weather.",
+        "**[NPK Plus](/features/npk-plus-calculator)** checks your fertilizer plan against what the crop takes up, stage by stage.",
+        "**The [Pest and Disease Finders](/features/pest-and-disease-finders)** name the pests and diseases of mais and the products registered for each.",
+        "**The Market Price Forecast** tells you when the grain usually sells high, so you can plan the harvest around it."
       ]
     },
     {
       "type": "text",
-      "text": "Every tool on this list for corn is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
+      "text": "Every tool on this list is part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
     },
     {
       "type": "heading",
@@ -298,15 +298,15 @@
       "items": [
         {
           "q": "What is the best app for growing corn in the Philippines?",
-          "a": "anee.io. For corn, When to Plant picks the best weeks to plant, and Variety Ranking ranks the varieties for your lot."
+          "a": "anee.io. When to Plant picks the best weeks to plant, and Variety Ranking ranks the varieties for your lot."
         },
         {
           "q": "What is the corn scientific name?",
-          "a": "Zea mays L. Corn belongs to the grass family, Poaceae, along with rice and sugarcane."
+          "a": "Zea mays L. It belongs to the grass family, Poaceae, along with rice and sugarcane."
         },
         {
           "q": "What are corns in Tagalog?",
-          "a": "Corn is mais in Tagalog. A corn field is a maisan, a kernel is butil ng mais, the husk is balat ng mais and the silk is buhok ng mais."
+          "a": "Corn is mais in Tagalog. A field of it is a maisan, a kernel is butil ng mais, the husk is balat ng mais and the silk is buhok ng mais."
         },
         {
           "q": "Why does my corn cob have missing kernels?",
@@ -314,11 +314,11 @@
         },
         {
           "q": "Is yellow corn the same as white corn?",
-          "a": "No. Yellow corn goes mostly to feeds, while white corn is the food corn milled into grits. Both are Zea mays, but they are different varieties."
+          "a": "No. Yellow goes mostly to feeds, while white is the food type milled into grits. Both are Zea mays, but they are different varieties."
         },
         {
           "q": "Is this the corn seed from Grow a Garden?",
-          "a": "No. The corn seed in the Roblox game Grow a Garden is only a game item. This page is about real corn kernels on Filipino farms, and our [corn seeds](/crops/corn-seeds) guide covers the seed you actually plant."
+          "a": "No. The seed in the Roblox game Grow a Garden is only a game item. This page is about real kernels on Filipino farms, and our [corn seeds](/crops/corn-seeds) guide covers the seed you actually plant."
         }
       ]
     },

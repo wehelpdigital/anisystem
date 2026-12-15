@@ -30,7 +30,7 @@
     },
     {
       "type": "text",
-      "text": "Every season has a notebook for notes that belong to the whole crop, like the variety you chose and why. Each day on the board also takes day notes. Write what happened on that date, like the rain that came at 2 PM or the rats on Lot 3. Global Notes gathers every note from every season in one place, along with notes that belong to no season at all.\n\nBecause day notes sit on the [cropping calendar](/features/cropping-calendar), the record of what happened stays beside the task you planned."
+      "text": "Every season has a notebook for things that belong to the whole crop, like the variety you chose and why. Each day on the board also takes day notes. Write what happened on that date, like the rain that came at 2 PM or the rats on Lot 3. Global Notes gathers every entry from every season in one place, along with the ones that belong to no season at all.\n\nBecause day notes sit on the [cropping calendar](/features/cropping-calendar), the record of what happened stays beside the task you planned."
     },
     {
       "type": "heading",
@@ -48,7 +48,7 @@
     },
     {
       "type": "text",
-      "text": "Voice notes play right on the card, in notes, on activities and in chat. Photos, clips and voice notes can also ride on any activity, so the proof of the work sits beside the task. Photos, voice notes and video recording work on every plan."
+      "text": "Voice recordings play right on the card, on activities and in chat. Photos, clips and recordings can also ride on any activity, so the proof of the work sits beside the task. All of it works on every plan."
     },
     {
       "type": "heading",
@@ -57,7 +57,7 @@
     },
     {
       "type": "text",
-      "text": "Sometimes a sketch explains more than a photo. The Draw pad lets you sketch a field layout, a planting plan or a note for a worker. You can draw over a field photo too. A drawing made inside a note shows there as a tag. When you open it from the note, closing it brings you back to the note."
+      "text": "Sometimes a sketch explains more than a photo. The Draw pad lets you sketch a field layout, a planting plan or a message for a worker. You can draw over a field photo too. A drawing made inside a note shows there as a tag. Open it from there, and closing it brings you right back."
     },
     {
       "type": "heading",
@@ -81,7 +81,7 @@
       "type": "callout",
       "tone": "tip",
       "title": "Name the lot first",
-      "text": "Say or write the lot name at the start, like 'Lot 2, may nakita akong daga'. Months later, a search for that lot finds every note about it."
+      "text": "Say or write the lot name at the start, like 'Lot 2, may nakita akong daga'. Months later, a search for that lot finds everything you wrote about it."
     },
     {
       "type": "heading",
@@ -91,15 +91,15 @@
     },
     {
       "type": "text",
-      "text": "Your notes are not only for you. anee.io's analysis tools read them, so a voice note about yellow leaves today can save a lot's yield next week."
+      "text": "Your notes are not only for you. anee.io's analysis tools read them, so a voice recording about yellow leaves today can save a lot's yield next week."
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
         "**[Realign by Anee](/features/realign-by-anee)** reads your day notes, observations and the weather to find a lot's real growth stage when it runs ahead or behind, so fertilizer goes on at the crop's true age.",
-        "**[Chat with Anee](/features/ai-agricultural-technician)**: send the photo from a note, and Anee names the pest, disease or deficiency and what to do first, after reading your lot.",
-        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces the yellow or odd leaves you noted to the missing nutrient and the fix."
+        "**[Chat with Anee](/features/ai-agricultural-technician)**: send a photo from the field, and Anee names the pest, disease or deficiency and what to do first, after reading your lot.",
+        "**[Nutrient Deficiency Finder](/features/nutrient-deficiency-finder)** traces the yellow or odd leaves you saw to the missing nutrient and the fix."
       ]
     },
     {
@@ -109,22 +109,22 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "How notes from the field helps your crops and your farm"
+      "text": "How notes from the field help your crops and your farm"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "**Capture it the moment you see it.** A photo, a video or a voice note takes seconds, even with muddy hands.",
+        "**Capture it the moment you see it.** A photo, a video or a voice recording takes seconds, even with muddy hands.",
         "**Nothing forgotten.** What you saw on a lot is kept with the season, ready when you plan the next step.",
         "**Better answers from Anee.** Notes and photos give her more to read, so her advice fits what is really happening.",
-        "**Find it later.** Tags and the gallery bring back a note or photo without scrolling."
+        "**Find it later.** Tags and the gallery bring back what you saved without scrolling."
       ]
     },
     {
       "type": "cta",
       "title": "Start your farm notebook",
-      "text": "Sign up. Farm notes, photos, voice notes and tags come with every plan.",
+      "text": "Sign up. Farm notes, photos, voice recordings and tags come with every plan.",
       "label": "Start now",
       "url": "/signup"
     },
@@ -138,7 +138,7 @@
       "items": [
         {
           "q": "Can I record voice notes in Tagalog?",
-          "a": "Yes. A voice note is your own recording, so speak in any language you like. It plays back right on the note."
+          "a": "Yes. It is your own recording, so speak in any language you like. It plays back right on the card."
         },
         {
           "q": "Where do my photos go?",
@@ -146,11 +146,11 @@
         },
         {
           "q": "Can I find an old note quickly?",
-          "a": "Search your notes by words, open Global Notes to see every season at once, or filter by tag."
+          "a": "Search by words, open Global Notes to see every season at once, or filter by tag."
         },
         {
           "q": "Do notes work without signal?",
-          "a": "On every plan, offline mode keeps notes, day notes and the camera and voice buttons working in the field. They sync when you are back online."
+          "a": "On every plan, offline mode keeps the notebook, day notes and the camera and voice buttons working in the field. They sync when you are back online."
         },
         {
           "q": "Is the Contact List shared with my workers?",

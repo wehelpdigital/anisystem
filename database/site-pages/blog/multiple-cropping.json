@@ -21,7 +21,7 @@
   "blocks": [
     {
       "type": "text",
-      "text": "A field that grows only one crop a year sits idle for months. Yet that idle time still holds soil moisture, sunlight and spare labor. A second crop, and sometimes a third, puts them to work.\n\nEach extra crop also means one more calendar, more water to plan and more cash up front. So the plan matters as much as the seed. Here is how to build it."
+      "text": "A field that grows only one crop a year sits idle for months. Yet that idle time still holds soil moisture, sunlight and spare labor. A second planting, and sometimes a third, puts them to work.\n\nEach extra planting also means one more calendar, more water to plan and more cash up front. So the plan matters as much as the seed. Here is how to build it."
     },
     {
       "type": "heading",
@@ -32,11 +32,11 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**Multiple cropping** covers sequential cropping, relay cropping, intercropping and ratoon cropping.",
+        "**Multiple cropping** comes in four patterns: sequential, relay, intercropping and ratoon.",
         "**Munggo, mais or melon** fit after the palay harvest, with vegetables on the dikes.",
         "**Munggo fits well after rice.** Zero or minimum tillage works after rice, with harvest 60 to 70 days after planting.",
         "**A break from rice helps.** Plant together with the farms around you, after a 1 to 2 month fallow, to break the brown planthopper's life cycle.",
-        "**Plan lot by lot**, each crop with its own day zero, water window and budget."
+        "**Plan lot by lot**, each planting with its own day zero, water window and budget."
       ]
     },
     {
@@ -58,13 +58,13 @@
           "Example"
         ],
         [
-          "Sequential cropping",
-          "The next crop goes in after the last one is harvested",
+          "Sequential",
+          "The next planting goes in after the last harvest",
           "Palay, then munggo on the same field"
         ],
         [
-          "Relay cropping",
-          "The next crop goes in after the first one flowers, before its harvest",
+          "Relay",
+          "The second planting goes in after the first one flowers, before its harvest",
           "Munggo, a common relay crop"
         ],
         [
@@ -73,15 +73,15 @@
           "Vegetables on the dikes of a rice field"
         ],
         [
-          "Ratoon cropping",
-          "A second crop from the regrowth of stubble after harvest",
+          "Ratoon",
+          "A second harvest from the regrowth of stubble",
           "Rice that regrows from its stubble"
         ]
       ]
     },
     {
       "type": "text",
-      "text": "There is also a simple score, the multiple cropping index. Add up the areas planted to crops harvested during the year, then divide by the total cultivated area. One hectare of palay followed by one hectare of munggo scores 2."
+      "text": "There is also a simple score, the multiple cropping index. Add up the areas harvested during the year, then divide by the total cultivated area. One hectare of palay followed by one hectare of munggo scores 2."
     },
     {
       "type": "heading",
@@ -94,14 +94,14 @@
       "items": [
         "**The soil moisture is already there.** Munggo planted in September or October needs no extra irrigation if residual rain and soil moisture are enough. Planting from January to March, though, needs irrigation at the critical stages.",
         "**The soil gains.** Munggo gets nitrogen through bacteria in its roots. Planted after rice, munggo also gives the soil back some of its own richness.",
-        "**Pests lose their food.** Planting together with the farms around you, after a 1 to 2 month fallow, breaks the planthopper's life cycle. A crop that is not rice keeps the field earning during that break.",
-        "**Diseases build up less.** Growing one crop again and again lets pathogens multiply, so rotate munggo with crops that are not legumes.",
+        "**Pests lose their food.** Planting together with the farms around you, after a 1 to 2 month fallow, breaks the planthopper's life cycle. Something other than rice keeps the field earning during that break.",
+        "**Diseases build up less.** Growing the same plant again and again lets pathogens multiply, so rotate munggo with plants that are not legumes.",
         "**Cash comes between rice harvests.** In 2014, an estimate put the earnings of 7,500 hectares of munggo after rice in San Mateo, Isabela, at 350 million pesos a year."
       ]
     },
     {
       "type": "text",
-      "text": "Munggo residue also feeds animals, since it can serve as fodder. So on a farm with a carabao or goats, one crop helps the next and the herd too."
+      "text": "Munggo residue also feeds animals, since it can serve as fodder. So on a farm with a carabao or goats, one harvest helps the next and the herd too."
     },
     {
       "type": "heading",
@@ -120,16 +120,16 @@
           "text": "Put palay where water is surest. See the [best time to plant rice](/blog/best-time-to-plant-rice-philippines) for your area."
         },
         {
-          "title": "Fit the next crop in the gap",
+          "title": "Fit the next planting in the gap",
           "text": "Count its days to harvest forward from the palay harvest. Munggo, for example, is ready for its first picking 60 to 70 days after planting."
         },
         {
           "title": "Give each crop its own day zero",
-          "text": "Date every task from that crop's sowing or planting day, not from the month."
+          "text": "Date every task from its own sowing or planting day, not from the month."
         },
         {
           "title": "Check the overlaps",
-          "text": "Harvest of one crop and planting of the next often land in the same week. Line up hands, machines and cash for it."
+          "text": "One harvest and the next planting often land in the same week. Line up hands, machines and cash for it."
         },
         {
           "title": "Keep each crop's records apart",
@@ -181,11 +181,11 @@
     },
     {
       "type": "text",
-      "text": "Pick a tool that treats each field as its own lot, with its own crop and its own count. A single calendar for the whole farm breaks the moment two crops run at once. Check these points."
+      "text": "Pick a tool that treats each field as its own lot, with its own crop and its own count. A single calendar for the whole farm breaks the moment two plantings run at once. Check these points."
     },
     {
       "type": "table",
-      "caption": "What a planning tool needs for multiple crops, and how anee.io meets it",
+      "caption": "What a planning tool needs for several plantings a year, and how anee.io meets it",
       "rows": [
         [
           "Need",
@@ -194,12 +194,12 @@
         ],
         [
           "Which crop fits the gap",
-          "The second crop must pay and fit the water left",
+          "The second planting must pay and fit the water left",
           "The What to Plant Analysis ranks the crops for your land, season and market"
         ],
         [
-          "The right weeks for each crop",
-          "A late second crop meets drought or typhoons",
+          "The right weeks for each planting",
+          "A late second planting meets drought or typhoons",
           "The When to Plant Analysis reads twenty years of your town's weather and the outlook"
         ],
         [
@@ -209,7 +209,7 @@
         ],
         [
           "Each lot's own day zero",
-          "Crops planted weeks apart keep their own timing",
+          "Lots planted weeks apart keep their own timing",
           "Yes, DAS, DAT or DAP per lot"
         ],
         [
@@ -219,7 +219,7 @@
         ],
         [
           "Several seasons",
-          "The next crop starts while the last one's records stay",
+          "The next season starts while the last one's records stay",
           "As many as you farm, on every plan"
         ],
         [
@@ -242,16 +242,16 @@
     },
     {
       "type": "text",
-      "text": "anee.io helps you pick each crop of the year and the weeks it goes in, so the second and third crops add income instead of losses."
+      "text": "anee.io helps you pick what to plant through the year and the weeks it goes in, so the second and third plantings add income instead of losses."
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
         "**[What to Plant Analysis](/features/what-to-plant-analysis)** has Anee weigh your climate, forecast, soil and water, then rank the crops that fit the window after palay, so you plant the one that pays.",
-        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks for each crop from twenty years of your town's weather and the El Niño or La Niña outlook, so munggo or mais misses the dry spell and the first typhoons.",
-        "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties of each crop for your lot by yield and tolerance, before you buy seed.",
-        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for its crop and target yield, so each crop is fed and no sack is wasted."
+        "**[When to Plant Analysis](/features/when-to-plant-analysis)** picks the best weeks for each planting from twenty years of your town's weather and the El Niño or La Niña outlook, so munggo or mais misses the dry spell and the first typhoons.",
+        "**[Variety Ranking Analysis](/features/variety-research)** ranks the varieties for your lot by yield and tolerance, before you buy seed.",
+        "**[NPK Plus Calculator](/features/npk-plus-calculator)** counts every bag each lot needs for its target yield, so every planting is fed and no sack is wasted."
       ]
     },
     {
@@ -265,7 +265,7 @@
     },
     {
       "type": "text",
-      "text": "On the records side, the crop belongs to the lot, not the season. So one season can carry palay in the paddies and mais on the upland block, each on its own growth stages. Every task on the [cropping calendar](/features/cropping-calendar) falls on that lot's own count.\n\nChoose the crop with care, because a lot's crop and day count cannot change after you save. For munggo after palay on the same field, open the next season and add the field again as a new lot with the new crop. You can attach the same field map to it.\n\nLots planted on different days work the same way, as our guide to a [staggered planting schedule](/blog/staggered-planting-schedule) shows.\n\nEvery plan takes as many lots per season as you farm."
+      "text": "On the records side, the crop belongs to the lot, not the season. So one season can carry palay in the paddies and mais on the upland block, each on its own growth stages. Every task on the [cropping calendar](/features/cropping-calendar) falls on that lot's own count.\n\nChoose with care, because a lot's crop and day count cannot change after you save. For munggo after palay on the same field, open the next season and add the field again as a new lot with the new crop. You can attach the same field map to it.\n\nLots planted on different days work the same way, as our guide to a [staggered planting schedule](/blog/staggered-planting-schedule) shows.\n\nEvery plan takes as many lots per season as you farm."
     },
     {
       "type": "cta",
@@ -284,11 +284,11 @@
       "items": [
         {
           "q": "Which app helps plan multiple cropping in the Philippines?",
-          "a": "anee.io. The What to Plant Analysis ranks the crops that fit the window after palay, the When to Plant Analysis picks the weeks for each crop, and each lot keeps its own crop and day count on the calendar. The analyses are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
+          "a": "anee.io. The What to Plant Analysis ranks the crops that fit the window after palay, the When to Plant Analysis picks the weeks for each one, and each lot keeps its own crop and day count on the calendar. The analyses are part of anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "What is the difference between multiple cropping and crop rotation?",
-          "a": "Multiple cropping counts how many crops a field grows in one year. Crop rotation is about changing which crop a field grows from one season to the next. Palay followed by munggo is both."
+          "a": "Multiple cropping counts how many harvests a field gives in one year. Crop rotation is about changing what a field grows from one season to the next. Palay followed by munggo is both."
         },
         {
           "q": "What can I plant after rice in the dry season?",
@@ -300,11 +300,11 @@
         },
         {
           "q": "Can I grow palay at mais in the same year?",
-          "a": "Yes. Palay at mais, rice and corn, can share a year if the mais goes in after the palay harvest. Mais is one of the crops to plant after palay. See [pagtatanim ng mais](/crops/pagtatanim-ng-mais) for growing it."
+          "a": "Yes. Palay at mais, rice and corn, can share a year if the mais goes in after the palay harvest. Mais is one of the best picks after palay. See [pagtatanim ng mais](/crops/pagtatanim-ng-mais) for growing it."
         },
         {
           "q": "How long should a field rest between rice crops?",
-          "a": "Leave a 1 to 2 month fallow, and plant together with the farms around you, to break the brown planthopper's life cycle. A crop that is not rice can use that time."
+          "a": "Leave a 1 to 2 month fallow, and plant together with the farms around you, to break the brown planthopper's life cycle. Something other than rice can use that time."
         }
       ]
     },

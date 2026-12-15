@@ -23,7 +23,7 @@
   "blocks": [
     {
       "type": "text",
-      "text": "Most farmers look for apps in the Play Store first, and that works for many tools. But some farm apps, anee.io among them, are web apps. They live on the web and install from the browser instead of a store.\n\nBoth kinds run on Android phones. So the better question is whether an app fits your phone, your signal and your farm. Here is where to get farm apps, how to install anee.io step by step, and what to check before you install anything."
+      "text": "Most farmers look in the Play Store first, and that works for many tools. But some farm tools, anee.io among them, are web apps. They live on the web and install from the browser instead of a store.\n\nBoth kinds run on Android phones. So the better question is whether a tool fits your phone, your signal and your farm. Here is where to get farm apps, how to install anee.io step by step, and what to check before you install anything."
     },
     {
       "type": "heading",
@@ -36,7 +36,7 @@
       "items": [
         "The main rice apps are on Google Play, and their maker's Rice Apps page also offers APK files.",
         "anee.io is not in the Play Store. Open it in Chrome, log in, then choose Install from the menu.",
-        "Before you install any farm app, check its permissions, storage, offline use, data use and language.",
+        "Before you install anything, check its permissions, storage, offline use, data use and language.",
         "anee.io's plans start at PHP 195 a month, down from PHP 500 for a limited time. Anee and the yield tools, such as When to Plant and NPK Plus, are part of it."
       ]
     },
@@ -47,7 +47,7 @@
     },
     {
       "type": "text",
-      "text": "There are four ways a farm management app reaches an Android phone. Whichever way you choose, get the app from its maker."
+      "text": "There are four ways a farm management app reaches an Android phone. Whichever way you choose, get it from its maker."
     },
     {
       "type": "table",
@@ -65,12 +65,12 @@
         ],
         [
           "An official APK file",
-          "The same app as a file, for phones without Google Play",
+          "The same thing as a file, for phones without Google Play",
           "The APK links on the maker's Rice Apps page"
         ],
         [
           "A web app, installed from Chrome",
-          "An app icon on your home screen, with updates coming from the web",
+          "An icon on your home screen, with updates coming from the web",
           "anee.io"
         ],
         [
@@ -102,7 +102,7 @@
         },
         {
           "title": "Sign up or log in",
-          "text": "Create your account on the [sign up page](/signup), or log in. The app then opens on your own farm."
+          "text": "Create your account on the [sign up page](/signup), or log in. It then opens on your own farm."
         },
         {
           "title": "Tap the menu",
@@ -146,7 +146,7 @@
     },
     {
       "type": "text",
-      "text": "Read the store page or the website first. Then test the app for a week on one lot before you put the whole farm in it."
+      "text": "Read the store page or the website first. Then test it for a week on one lot before you put the whole farm in it."
     },
     {
       "type": "table",
@@ -164,7 +164,7 @@
         ],
         [
           "Storage",
-          "Room on your phone for the app and its saved data",
+          "Room on your phone for it and its saved data",
           "No store download, and photos count toward your online storage, 10 GB on every plan"
         ],
         [
@@ -201,7 +201,7 @@
     },
     {
       "type": "text",
-      "text": "Android Help lists the choices for camera, microphone and location. You can allow them only while you use the app, have the phone ask every time, or not allow them. To change a store app later, go to Settings, Apps, pick the app, then Permissions. For a web app, open Chrome's Settings, then Site settings."
+      "text": "Android Help lists the choices for camera, microphone and location. You can allow them only while you use the app, have the phone ask every time, or not allow them. To change a store app later, go to Settings, Apps, pick it, then Permissions. For a web app, open Chrome's Settings, then Site settings."
     },
     {
       "type": "heading",
@@ -211,7 +211,7 @@
     },
     {
       "type": "text",
-      "text": "Installing is the easy part. What matters is what the app does for your yield and your income once it sits on your phone. On anee.io, these tools open in the same window, right in the field."
+      "text": "Installing is the easy part. What matters is what it does for your yield and your income once it sits on your phone. On anee.io, these tools open in the same window, right in the field."
     },
     {
       "type": "list",
@@ -243,13 +243,13 @@
         "**Rice advisory apps:** Binhing Palay, a rice calendar app, the MOET app, the LCC app and the RCM Advisory Service all sit on one Rice Apps page.",
         "**Planning and analysis apps:** they pick planting weeks, count fertilizer and date the work, then add up costs and harvests. anee.io is one, built for Filipino farmers, and our guide to the [best farm management app](/blog/farm-management-app-philippines) shows what to expect.",
         "**Pest and disease photo apps:** you take a photo and get a likely cause. See our guide to the [plant disease identification app](/blog/plant-disease-identification-app).",
-        "**Weather apps:** forecasts, rain radar and typhoon warnings for your town.",
-        "**Chat and community apps:** where growers trade advice and prices with each other."
+        "**Weather:** forecasts, rain radar and typhoon warnings for your town.",
+        "**Chat and community groups:** where growers trade advice and prices with each other."
       ]
     },
     {
       "type": "text",
-      "text": "You do not need one app for everything. A rice farmer might keep the rice advisory apps for advice, a weather app for rain, and one app such as anee.io for the planting window, the fertilizer count, the plan and the records."
+      "text": "You do not need one tool for everything. A rice farmer might keep the rice advisory apps for advice, a weather app for rain, and anee.io for the planting window, the fertilizer count, the plan and the records."
     },
     {
       "type": "heading",

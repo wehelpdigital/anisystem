@@ -36,7 +36,7 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "anee.io runs a cropping season from the first plan to the profit report: 50 tools in eight steps, on any phone.",
+        "It runs a cropping season from the first plan to the profit report: 50 tools in eight steps, on any phone.",
         "Standouts: Anee, the When to Plant and Variety Ranking analyses, NPK Plus, the pest and disease finders, satellite and typhoon tools, Anee Auto, a calendar that counts days, money reports, offline mode.",
         "Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
         "It is built for crop farms in the Philippines. It is not for livestock, and it is not a marketplace."
@@ -49,12 +49,12 @@
     },
     {
       "type": "text",
-      "text": "The anee.io app is a mobile friendly web app for running a cropping season. It works in the browser of any phone, tablet or computer, and you can install it to your home screen. Its name comes from ani, the Filipino word for harvest, as our page on the [ani meaning](/blog/ani-meaning) explains.\n\nInside, 50 tools follow the season in eight steps, from the first plan to the reports. The eighth step, Anee Auto, is for farmers who want Anee to run it all. Every tool is on the [features page](/features)."
+      "text": "The anee.io app is a mobile friendly web app for running a cropping season. It works in the browser of any phone, tablet or computer, and you can install it to your home screen. Its name comes from ani, the Filipino word for harvest, as our page on the [ani meaning](/blog/ani-meaning) explains.\n\nInside, 50 tools follow the season in eight steps, from the first plan to the reports. The eighth step, Anee Auto, is for farmers who want the smart farm technician to run it all. Every tool is on the [features page](/features)."
     },
     {
       "type": "heading",
       "level": 3,
-      "text": "Who built anee.io, and why?"
+      "text": "Who built it, and why?"
     },
     {
       "type": "text",
@@ -73,7 +73,7 @@
     },
     {
       "type": "text",
-      "text": "Anee answers in Tagalog, Bisaya, Ilocano, Taglish or English. Before she answers, she reads your lots, their stage, your protocol and the weather. She can also look at a photo of a sick plant. Her answers use credits. Meet [Anee, the smart farm technician](/features/ai-agricultural-technician)."
+      "text": "She answers in Tagalog, Bisaya, Ilocano, Taglish or English. Before she answers, she reads your lots, their stage, your protocol and the weather. She can also look at a photo of a sick plant. Her answers use credits. Meet [Anee, the smart farm technician](/features/ai-agricultural-technician)."
     },
     {
       "type": "heading",
@@ -82,7 +82,7 @@
     },
     {
       "type": "text",
-      "text": "Before the first task, anee.io helps you make the choices that set the harvest. These are part of anee.io."
+      "text": "Before the first task, these tools help you make the choices that set the harvest. All of them are part of anee.io."
     },
     {
       "type": "list",
@@ -100,7 +100,7 @@
     },
     {
       "type": "text",
-      "text": "The field helpers come with every plan, and the [NPK Plus calculator](/features/npk-plus-calculator) is part of anee.io too. The Pest Finder, Disease Finder and Weed Control Helper name the likely problem and the active ingredients that control it, by group, never by brand. NPK Plus counts the bags each lot needs to reach its target yield, so no sack is wasted. See the [pest and disease finders](/features/pest-and-disease-finders)."
+      "text": "The field helpers come with every plan, and the [NPK Plus calculator](/features/npk-plus-calculator) sits beside them. The Pest Finder, Disease Finder and Weed Control Helper name the likely problem and the active ingredients that control it, by group, never by brand. NPK Plus counts the bags each lot needs to reach its target yield, so no sack is wasted. See the [pest and disease finders](/features/pest-and-disease-finders)."
     },
     {
       "type": "heading",
@@ -118,7 +118,7 @@
     },
     {
       "type": "text",
-      "text": "If you would rather not plan, Anee Auto asks about your lots, crop, soil, water, fertilizer and workers once. Then Anee writes every task from land preparation to harvest and keeps the plan on track. If a task cannot happen today, she moves it to the best day near it. Anee Auto uses credits."
+      "text": "If you would rather not plan, Anee Auto asks about your lots, crop, soil, water, fertilizer and workers once. Then it writes every task from land preparation to harvest and keeps the plan on track. If a task cannot happen today, it moves the task to the best day near it. Anee Auto uses credits."
     },
     {
       "type": "heading",
@@ -158,7 +158,7 @@
     },
     {
       "type": "text",
-      "text": "Every plan has the How to Plant Library, the Pest, Disease and Nutrient Deficiency Finders, the Weed Helper, the Variety Finder, Latest in Agriculture and Realign by Anee, with your calendar, activities, notes, photos, workers and pay, inventory, expenses, harvest records and offline mode. Chat with Anee, When to Plant, NPK Plus and the other analyses, Satellite Analysis, worker logins and the full reports are part of anee.io too. AI credits are sold separately."
+      "text": "Every plan has the How to Plant Library, the Pest, Disease and Nutrient Deficiency Finders, the Weed Helper, the Variety Finder, Latest in Agriculture and Realign by Anee, with your calendar, activities, notes, photos, workers and pay, inventory, expenses, harvest records and offline mode. Chat with Anee, When to Plant, NPK Plus and the other analyses, Satellite Analysis, worker logins and the full reports are there too. AI credits are sold separately."
     },
     {
       "type": "heading",
@@ -174,7 +174,7 @@
       "ordered": false,
       "items": [
         "**Rice, corn and vegetable farmers** who want the right planting weeks, the right fertilizer amount and every spray on its right day.",
-        "**Family farms with hired help** who pay daily wages. anee.io fits them.",
+        "**Family farms with hired help** who pay daily wages.",
         "**Owners who live away from the farm**, with a foreman on site. Worker logins let each one open the farm, and our guide to [managing a farm remotely](/blog/manage-a-farm-remotely) shows how.",
         "**Farmers who would rather not plan**, who can hand the season to Anee Auto."
       ]
@@ -193,15 +193,15 @@
       "ordered": false,
       "items": [
         "**Anee needs internet.** The board, notes and records work offline, but her answers wait for a signal.",
-        "**Anee uses credits.** They are sold separately in packs, so you buy them when you need them.",
+        "**Her answers use credits.** They are sold separately in packs, so you buy them when you need them.",
         "**There is no free plan.** Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
-        "**Some tools are not on every plan.** Worker logins, the farm reports and Chat with Anee are part of anee.io, and the [pricing page](/pricing) shows the plan that has each one."
+        "**Some tools are not on every plan.** Worker logins, the farm reports and the chat come on some plans, and the [pricing page](/pricing) shows the plan that has each one."
       ]
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "How do you try anee.io on your own farm?"
+      "text": "How do you try it on your own farm?"
     },
     {
       "type": "steps",
@@ -216,7 +216,7 @@
         },
         {
           "title": "Decide what you need next",
-          "text": "Then use Anee and the analyses on your own lot."
+          "text": "Then use the smart farm technician and the analyses on your own lot."
         }
       ]
     },
@@ -224,7 +224,7 @@
       "type": "callout",
       "tone": "info",
       "title": "Looking for anee.io reviews from other farmers?",
-      "text": "This page is ours, so read it as the maker's own description. For your own view, run one lot on anee.io for a season and judge it in your own field."
+      "text": "This page is ours, so read it as the maker's own description. For your own view, run one lot for a season and judge it in your own field."
     },
     {
       "type": "cta",
@@ -243,7 +243,7 @@
       "items": [
         {
           "q": "Is this an independent anee.io review?",
-          "a": "No. The anee.io team wrote it about our own app, and we say so at the top. It has no ratings, scores or customer quotes. To judge the app yourself, run it on one lot for a season."
+          "a": "No. Our team wrote it about our own app, and we say so at the top. It has no ratings, scores or customer quotes. To judge the app yourself, run it on one lot for a season."
         },
         {
           "q": "Can anee.io increase my yield?",
@@ -251,7 +251,7 @@
         },
         {
           "q": "How much does anee.io cost?",
-          "a": "Plans start at PHP 195 a month, down from PHP 500 for a limited time. It covers one active season with the activities board, notes, growth stages and the labor report. Every plan has the finders and your farm records, and Anee is part of anee.io too."
+          "a": "Plans start at PHP 195 a month, down from PHP 500 for a limited time. It covers one active season with the activities board, notes, growth stages and the labor report. Every plan has the finders and your farm records, and the smart farm technician is there too."
         },
         {
           "q": "Does the anee.io app need internet?",
@@ -259,7 +259,7 @@
         },
         {
           "q": "What languages does Anee speak?",
-          "a": "Anee answers in Tagalog, Bisaya, Ilocano, Taglish or English. Ask in the language you farm in, and send a photo if words are not enough. Our guide to the [Tagalog farm app](/blog/tagalog-farm-app) shows how."
+          "a": "She answers in Tagalog, Bisaya, Ilocano, Taglish or English. Ask in the language you farm in, and send a photo if words are not enough. Our guide to the [Tagalog farm app](/blog/tagalog-farm-app) shows how."
         },
         {
           "q": "Which crops does anee.io know?",
