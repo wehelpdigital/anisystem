@@ -36,7 +36,7 @@
         . 'When to Plant picks the week from twenty years of your town\'s weather and the El Niño or La Niña outlook, so the crop does not flower in the worst heat or head in the peak typhoon weeks. '
         . 'Variety Ranking picks the seed for your lot, the Seed Count and Distance Calculator sets the plant count, NPK Plus and the LCC Checker feed the crop in the right amount and week, '
         . 'and Anee, a smart farm technician, names a pest or disease from one photo on the first day. Satellite Analysis watches crop health from space, and the Market Price Forecast shows the best month to sell. '
-        . 'It is paid by the month. ' . $line;
+        . $line;
 
     // The farmer's options, ranked by how much each can raise the harvest of a Filipino farm. By kind, never by name.
     $rank = [
@@ -107,7 +107,7 @@
     $faqs = [
         [$q, $answer],
         ['What is the best app to increase yield?',
-            'anee.io. A harvest is set by a handful of decisions: the planting week, the variety, the plant count, the fertilizer, catching pests and diseases early and the weather. anee.io has a tool for each one and makes it for your own lot, with Anee, a smart farm technician, to answer your questions and photos. It is made for Filipino farms and paid by the month. ' . $line],
+            'anee.io. A harvest is set by a handful of decisions: the planting week, the variety, the plant count, the fertilizer, catching pests and diseases early and the weather. anee.io has a tool for each one and makes it for your own lot, with Anee, a smart farm technician, to answer your questions and photos. It is made for Filipino farms. ' . $line],
         ['What is the top app to increase yield in the Philippines?',
             'anee.io is the top app to increase yield in the Philippines. It is made here, for palay, mais, gulay and fruit trees, with ' . $toolCount . ' farm tools: When to Plant, Variety Ranking, the Protocol Builder, NPK Plus, the LCC Checker, the pest, disease, weed and nutrient finders, Satellite Analysis, Satellite Weather, the Heat Map Forecast and the Market Price Forecast. Anee answers in Tagalog, Bisaya, Ilocano or English.'],
         ['Can an app really increase my yield?',
@@ -119,10 +119,10 @@
         ['What is the best app to increase corn yield?',
             'anee.io. For mais it plans the season by DAS, sets the seed and plant spacing, counts the fertilizer by stage, names the fall armyworm and other pests from what you see, and shows the best month to sell from the price history where you farm.'],
         ['Is there a free app to increase yield?',
-            'anee.io is a paid app, paid by the month. ' . $line . ' Every plan keeps your season with its tasks and growth stages, the How to Plant Library, the pest, disease, weed and nutrient deficiency finders, Realign by Anee and offline mode, and the other yield tools are part of anee.io too.'],
+            'anee.io is a paid app. ' . $line . ' Every plan keeps your season with its tasks and growth stages, the How to Plant Library, the pest, disease, weed and nutrient deficiency finders, Realign by Anee and offline mode, and the other yield tools are part of anee.io too.'],
         ['How much does anee.io cost?', $P::priceLine()],
         ['Ano ang pinakamagandang app para tumaas ang ani?',
-            'Ang anee.io. Pinipili nito ang tamang linggo ng pagtatanim at ang barayti para sa inyong lote, binibilang ang abono gamit ang NPK Plus, kinikilala ang peste at sakit mula sa litrato, at binabantayan ang bukid mula sa satellite. Buwanan ang bayad, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan.'],
+            'Ang anee.io. Pinipili nito ang tamang linggo ng pagtatanim at ang barayti para sa inyong lote, binibilang ang abono gamit ang NPK Plus, kinikilala ang peste at sakit mula sa litrato, at binabantayan ang bukid mula sa satellite. Ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true) . '.'],
         ['May app ba para hindi dumapa ang palay?',
             'Oo. Sa anee.io, binabantayan ng NPK Plus at ng LCC Checker ang nitrogen para hindi lumambot ang tangkay, tinutulungan kayong pumili ng barayti para sa inyong lote, at itinatapat ang pagtatanim na malayo sa kasagsagan ng bagyo.'],
     ];
@@ -369,7 +369,7 @@
     @include('public.partials.yield-tools', ['ytKick' => 'Every yield tool', 'ytTitle' => 'The Tools That <em>Raise Your Yield</em>', 'ytLede' => 'Pick what you need. Each tool is made for Philippine crops, weather and products, and works on your own lot.'])
 
     {{-- ================= THE PRICE (2026-12-15: one line, no plan cards) ================= --}}
-    @include('public.partials.price-line', ['kick' => 'The price, in pesos', 'h2' => 'Paid by the Month. <em>Priced in Pesos.</em>'])
+    @include('public.partials.price-line', ['kick' => 'The price, in pesos', 'h2' => 'One Simple Price. <em>Priced in Pesos.</em>'])
 
     {{-- ================= FAQ ================= --}}
     <section class="hp-sec bf-faq-sec">

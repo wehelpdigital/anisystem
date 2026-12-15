@@ -62,9 +62,9 @@
         <div class="sp-gate-price">
             <p class="sp-gate-price-t">
                 @if ($upgrade)
-                    {{ $tl ? 'Buksan ito sa ' . Plans::name($need) . ', ' . Plans::money($now) . ' lang kada buwan' : 'Open it with ' . Plans::name($need) . ' for only ' . Plans::money($now) . ' a month' }}
+                    {{ $tl ? 'Buksan ito sa ' . Plans::name($need) . ', ' . Plans::money($now) . ' lang' : 'Open it with ' . Plans::name($need) . ' for only ' . Plans::money($now) }}
                 @else
-                    {{ $tl ? 'Basahin lahat sa ' . Plans::money($now) . ' lang kada buwan' : 'Read it all for only ' . Plans::money($now) . ' a month' }}
+                    {{ $tl ? 'Basahin lahat sa ' . Plans::money($now) . ' lang' : 'Read it all for only ' . Plans::money($now) }}
                 @endif
             </p>
             @if ($on && $was > $offer)
@@ -100,7 +100,7 @@
                 <a href="{{ route('login') }}" rel="nofollow" data-read="{{ $here }}" class="btn btn-outline">{{ $tl ? 'May account na ako' : 'I have an account' }}</a>
             @endguest
         </div>
-        <p class="sp-gate-free">{{ $tl ? 'Kada buwan ang bayad, puwedeng ihinto kahit kailan. Gumagana sa kahit anong phone.' : 'Paid by the month, stop any month. Works on any phone.' }}</p>
+        <p class="sp-gate-free">{{ $tl ? 'Puwedeng ihinto kahit kailan. Gumagana sa kahit anong phone.' : 'Nothing renews by itself. Works on any phone.' }}</p>
     @endif
 </div>
 @once

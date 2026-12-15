@@ -146,7 +146,7 @@
     {{-- ================= QUICK ANSWERS ================= --}}
     @php
         $quick = [
-            ['Is anee.io free?', 'No, anee.io is a paid app, paid by the month. ' . \App\Support\Plans::line($ph ? false : true) . ' You can move to a bigger plan inside the app whenever your farm needs more.'],
+            ['Is anee.io free?', 'No, anee.io is a paid app. ' . \App\Support\Plans::line($ph ? false : true) . ' You can move to a bigger plan inside the app whenever your farm needs more.'],
             ['How do I pay for a plan?', $ph
                 ? 'Open My Subscription in the app, pick a plan, scan the QR code with any bank or wallet app and pay, then send a screenshot of the receipt on the same screen. '
                     . ($payCfg['aiAutoApprove']

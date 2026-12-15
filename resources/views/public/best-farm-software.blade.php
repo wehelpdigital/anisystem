@@ -46,7 +46,7 @@
         . 'It is also web based farm management software made for Philippine farms: it runs on any phone, tablet or computer, plans every season by each lot\'s own day count (DAT or DAS), '
         . 'deducts fertilizer and seed from the inventory as each task is done, keeps workers, daily rates and payroll, counts the cost and profit of every lot and season, '
         . 'lets your team log in with the access you choose, and keeps working without signal. '
-        . 'It is paid by the month, in pesos. ' . $line;
+        . 'It is priced in pesos. ' . $line;
 
     // Eleven things to check before choosing farm management software, and how anee.io does each.
     $checks = [
@@ -93,7 +93,7 @@
         ['Weather, typhoons and satellite per lot', ['sheet' => ['n', 'Not included'], 'acct' => ['n', 'Not included'], 'abroad' => ['p', 'A general forecast'], 'store' => ['n', 'Rarely'], 'anee' => ['y', 'Each lot, and 20 years per town']]],
         ['Works in the field without signal', ['sheet' => ['p', 'On a computer'], 'acct' => ['n', 'Office only'], 'abroad' => ['p', 'It varies'], 'store' => ['p', 'It varies'], 'anee' => ['y', 'Keeps working offline']]],
         ['Tagalog and help on every screen', ['sheet' => ['p', 'Only what you type'], 'acct' => ['n', 'Rarely'], 'abroad' => ['n', 'Rarely'], 'store' => ['p', 'Sometimes'], 'anee' => ['y', 'Videos, Taglish tags, Anee']]],
-        ['Priced in pesos, by the month', ['sheet' => ['y', 'Often free'], 'acct' => ['n', 'License and setup fees'], 'abroad' => ['n', 'Usually in dollars'], 'store' => ['y', 'Often free, with ads'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' a month, no setup fee']]],
+        ['Priced in pesos, by the month', ['sheet' => ['y', 'Often free'], 'acct' => ['n', 'License and setup fees'], 'abroad' => ['n', 'Usually in dollars'], 'store' => ['y', 'Often free, with ads'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true) . ' a month, no setup fee']]],
         ['Answers about your own field', ['sheet' => ['n', 'No'], 'acct' => ['n', 'No'], 'abroad' => ['p', 'Some reports'], 'store' => ['n', 'No'], 'anee' => ['y', 'Anee reads your lot first']]],
     ];
 
@@ -121,7 +121,7 @@
     $faqs = [
         ['What is the best farm management software in the Philippines?', $answer],
         ['Is there free farm management software for Filipino farms?',
-            'anee.io is paid software, priced in pesos and paid by the month. ' . $line . ' Every plan has the farm calendar and cropping schedules, the pest, disease, weed and nutrient deficiency finders, workers and pay, inventory, expenses, harvest records and offline mode, and team logins, Anee and the analyses are part of anee.io too.'],
+            'anee.io is paid software, priced in pesos. ' . $line . ' Every plan has the farm calendar and cropping schedules, the pest, disease, weed and nutrient deficiency finders, workers and pay, inventory, expenses, harvest records and offline mode, and team logins, Anee and the analyses are part of anee.io too.'],
         ['What is the best farm management system for a farm with workers?',
             'anee.io. It keeps the roster, daily rates, days off, attendance and payroll, counts labor on every task, sends each worker the morning plan, and gives every worker a login with no access, view or edit for each module, with a logs diary of every change.'],
         ['Does anee.io work on a computer as well as a phone?',
@@ -129,7 +129,7 @@
         ['Can farm management software track inventory automatically?',
             'In anee.io, yes. Add your fertilizer, seed and sprays as items, plan what each task uses, and the stock comes down by itself when the task is marked done, with every move recorded.'],
         ['How much does farm management software cost in the Philippines?',
-            'In anee.io, ' . lcfirst($line) . ' There is no setup fee, it is paid by the month, and you pay in pesos through ' . $pay . '.'],
+            'In anee.io, ' . lcfirst($line) . ' There is no setup fee, and you pay in pesos through ' . $pay . '.'],
         ['Is anee.io only for farm records, workers and budget?',
             'No. Records are only part of it. anee.io gives you Anee, a smart farm technician, and the farm tools that help you harvest more: When to Plant and What to Plant analyses, Variety Ranking, the Protocol Builder, the NPK Plus fertilizer calculator, the LCC Checker, pest, disease, weed and nutrient deficiency finders, the Compatibility Checker, Satellite Analysis, Satellite Weather, the Heat Map Forecast and the Market Price Forecast. ' . $line],
         ['Does anee.io have a fertilizer or NPK calculator?',
@@ -139,9 +139,9 @@
         ['What is the difference between a farm management app and farm management software?',
             'Mostly the screen it runs on. anee.io is both: the same farm management software opens as an app on a phone and as software in a computer browser, with the same records.'],
         ['Ano ang pinakamagandang farm management software sa Pilipinas?',
-            'Ang anee.io. Tinutulungan ka nitong tumaas ang ani: pinipili ng When to Plant ang tamang linggo ng pagtatanim, ng Variety Ranking ang binhi, binibilang ng NPK Plus ang abono, at kinikilala ni Anee ang peste o sakit mula sa litrato. Gumagana rin ito sa cellphone at computer, nakaayos ang bawat season ayon sa DAT o DAS ng bawat lote, kusang nababawasan ang stock ng abono at binhi, nandoon ang trabahador at sahod, at ang gastos at kita ng bawat lote. Buwanan ang bayad, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan.'],
+            'Ang anee.io. Tinutulungan ka nitong tumaas ang ani: pinipili ng When to Plant ang tamang linggo ng pagtatanim, ng Variety Ranking ang binhi, binibilang ng NPK Plus ang abono, at kinikilala ni Anee ang peste o sakit mula sa litrato. Gumagana rin ito sa cellphone at computer, nakaayos ang bawat season ayon sa DAT o DAS ng bawat lote, kusang nababawasan ang stock ng abono at binhi, nandoon ang trabahador at sahod, at ang gastos at kita ng bawat lote. Ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true) . '.'],
         ['May libreng farm management system ba para sa sakahan?',
-            'Bayad na software ang anee.io, buwanan, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan. Sa bawat plan, kasama ang cropping calendar, ang Pest Finder, Disease Finder at Weed Helper, ang mga trabahador at sahod, ang imbentaryo, ang gastos, ang ani at ang offline mode, sa kahit anong cellphone o computer.'],
+            'Bayad na software ang anee.io, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true) . '. Sa bawat plan, kasama ang cropping calendar, ang Pest Finder, Disease Finder at Weed Helper, ang mga trabahador at sahod, ang imbentaryo, ang gastos, ang ani at ang offline mode, sa kahit anong cellphone o computer.'],
     ];
 @endphp
 

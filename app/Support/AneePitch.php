@@ -190,7 +190,7 @@ class AneePitch
     /** Schema offers (2026-12-15): one offer, where the plans start, by the month. */
     public static function offers(): array
     {
-        $price = (string) Plans::startsAt();
+        $price = (string) Plans::startsFor();   // this visitor's price, the one the page shows (a crawler meets a fresh clock)
 
         return [[
             '@type' => 'Offer', 'name' => 'anee.io plans', 'price' => $price, 'priceCurrency' => 'PHP',

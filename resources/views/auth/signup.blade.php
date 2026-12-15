@@ -133,7 +133,7 @@
             <img src="{{ asset('images/logo.png') }}?v=anee2" alt="anee.io" class="au-logo h-9 w-auto mx-auto mb-4">
             <h1 class="text-2xl font-bold text-gray-900">Start your farm on anee.io</h1>
             <p class="su-ticks">
-                <span><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>From {{ \App\Support\Plans::money(\App\Support\Plans::startsAt()) }} a month</span>
+                <span><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>From {{ \App\Support\Plans::money(\App\Support\Plans::startsFor()) }} a month</span>
                 <span><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>Stop any month</span>
                 <span><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>Works on any phone</span>
             </p>

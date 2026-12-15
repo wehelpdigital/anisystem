@@ -174,6 +174,29 @@ final class Plans
         return self::offer(self::ladder()[0] ?? 'binhi');
     }
 
+    /**
+     * Where the plans start for this visitor now (2026-12-16, the owner: "price in header is wrong once the cookie removes
+     * the discount"): the offer price while the visitor's clock runs or a member keeps it, the regular price after. What
+     * a page says the plans start at; startsAt() is the offer price itself.
+     */
+    public static function startsFor(): int
+    {
+        $user = \Illuminate\Support\Facades\Auth::user();
+
+        return self::priceFor(self::ladder()[0] ?? 'binhi', $user instanceof User ? $user : null);
+    }
+
+    /** The same in Tagalog, the way Plans::line() says it in English. */
+    public static function lineTl(bool $plain = true): string
+    {
+        $now = self::startsFor();
+        if ($now >= self::startsWas()) {
+            return 'Nagsisimula ang mga plan sa ' . self::money($now, $plain) . '.';
+        }
+
+        return 'Nagsisimula ang mga plan sa ' . self::money($now, $plain) . ', mula sa ' . self::money(self::startsWas(), $plain) . ', sa limitadong panahon lamang.';
+    }
+
     /** The lowest plan's regular price. */
     public static function startsWas(): int
     {
@@ -271,16 +294,18 @@ final class Plans
 
     /**
      * The one line every public page says about the price. Once this visitor's clock has run out it says the regular
-     * price, the one checkout would charge (a crawler, with no cookie, always meets a fresh clock).
+     * price, the one checkout would charge (a crawler, with no cookie, always meets a fresh clock). No "a month" or
+     * "by the month" in it since 2026-12-16 (the owner: "do not mention a month or by the month", then "remove it from
+     * the FAQ answers too"); the pricing page and the plan picker still say how often a plan is paid.
      */
     public static function line(bool $plain = true): string
     {
         $user = \Illuminate\Support\Facades\Auth::user();
         $first = self::ladder()[0] ?? 'binhi';
         if (! Offer::active() && ! ($user && self::keepsOffer($user, $first))) {
-            return 'Plans start at ' . self::money(self::startsWas(), $plain) . ' a month, by the month.';
+            return 'Plans start at ' . self::money(self::startsWas(), $plain) . '.';
         }
 
-        return 'Plans start at ' . self::money(self::startsAt(), $plain) . ' a month, down from ' . self::money(self::startsWas(), $plain) . ' for a limited time.';
+        return 'Plans start at ' . self::money(self::startsAt(), $plain) . ', down from ' . self::money(self::startsWas(), $plain) . ' for a limited time.';
     }
 }

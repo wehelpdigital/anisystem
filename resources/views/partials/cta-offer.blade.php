@@ -38,7 +38,7 @@
     .cto-logo img[alt="PayPal"] { aspect-ratio: 79 / 21; }
     /* Secure payment and Refund guarantee, one pair under the ways to pay: plain words with their marks, no box, so the
        chips above read as the ways to pay and this line as the promise. */
-    .cto-safe { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem 1.15rem; margin: 0; padding: 0; list-style: none; }
+    .cto-safe { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem 1.15rem; margin: .35rem 0 0; padding: 0; list-style: none; }
     .cto-safe li { display: inline-flex; align-items: center; gap: .4rem; margin: 0; padding: 0; font-size: .82rem; font-weight: 800; line-height: 1.2; color: #1f3a12; white-space: nowrap; }
     .cto-safe svg { flex: none; width: 1.2rem; height: 1.2rem; color: #2f6b12; }
     /* Its own shape inside boxes that style every p, b and img they hold (a guide's call box, its side cards). */

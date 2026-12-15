@@ -564,16 +564,26 @@ class SitePages
     /**
      * The stored price line said as this visitor's price (2026-12-15): the pages were written with the offer's line
      * ("Plans start at PHP 195 a month, down from PHP 500 for a limited time."), and a visitor whose offer clock has run
-     * out reads the regular price instead (Plans::line()), the one checkout would charge.
+     * out reads the regular price instead (Plans::line()), the one checkout would charge. Since 2026-12-16 the pages say
+     * no "a month" (the owner: "remove it from the FAQ answers too"): the stored line, in either case and with or
+     * without "a month", becomes Plans::line(), the Tagalog line drops "kada buwan" and "You pay by the month from any
+     * bank" drops "by the month". The stored words stay as written; only what a reader sees changes.
      */
     public static function priced(?string $text): string
     {
         $text = (string) $text;
-        if (! str_contains($text, 'Plans start at PHP ')) {
+        if (stripos($text, 'lans start at PHP ') === false && ! str_contains($text, 'kada buwan') && stripos($text, 'pay by the month') === false) {
             return $text;
         }
+        $text = (string) preg_replace_callback('/\b([Pp])lans start at PHP [\d,]+(?: a month)?, down from PHP [\d,]+ for a limited time(\.?)/', function ($m) {
+            $line = Plans::line(true);
+            $line = $m[2] === '.' ? $line : rtrim($line, '.');   // a table cell keeps its own end
 
-        return (string) preg_replace('/Plans start at PHP [\d,]+ a month, down from PHP [\d,]+ for a limited time\./', Plans::line(true), $text);
+            return $m[1] === 'p' ? lcfirst($line) : $line;
+        }, $text);
+        $text = (string) preg_replace('/(Nagsisimula ang mga plano? sa PHP [\d,]+) kada buwan\b/', '$1', $text);
+
+        return (string) preg_replace('/\b([Yy]ou) pay by the month (from any bank)/', '$1 pay $2', $text);
     }
 
     /**

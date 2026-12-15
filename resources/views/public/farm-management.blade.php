@@ -41,7 +41,7 @@
         . 'the NPK Plus fertilizer calculator for feeding, the pest, disease and weed finders, Satellite Analysis and Satellite Weather for guarding the crop, and the Market Price Forecast for selling. '
         . 'Anee, a smart farm technician, answers in Tagalog, Bisaya, Ilocano or English. '
         . 'It also dates every task from each lot\'s planting day and keeps the costs, workers, stock and harvest. '
-        . 'It is paid by the month. ' . \App\Support\Plans::line();
+        . \App\Support\Plans::line();
 
     // The six jobs of farm management: the good practice, and how anee.io carries it.
     $jobs = [
@@ -113,7 +113,7 @@
         ['Ano ang farm management sa Tagalog?',
             'Pamamahala ng bukid o sakahan. Ito ang pagpaplano kung ano at kailan magtatanim, paggawa ng bawat trabaho sa tamang araw, pag aasikaso ng mga trabahador, pagtatala ng bawat gastos at kita, pagbabantay sa panahon at peste, at pagbebenta sa tamang presyo.'],
         ['Paano pamahalaan nang maayos ang bukid?',
-            'Planuhin ang bawat lote ayon sa DAT o DAS, gawin ang bawat trabaho sa tamang araw, itala ang gastos, sahod at ani, at alamin ang kita ng bawat lote pagkatapos ng anihan. Sa anee.io, pinipili ng When to Plant ang tamang linggo ng pagtatanim, binibilang ng NPK Plus ang abono, at kinikilala ni Anee ang peste mula sa litrato, sa Tagalog. Nasa iisang lugar din ang gastos, sahod at ani. Buwanan ang bayad, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan.'],
+            'Planuhin ang bawat lote ayon sa DAT o DAS, gawin ang bawat trabaho sa tamang araw, itala ang gastos, sahod at ani, at alamin ang kita ng bawat lote pagkatapos ng anihan. Sa anee.io, pinipili ng When to Plant ang tamang linggo ng pagtatanim, binibilang ng NPK Plus ang abono, at kinikilala ni Anee ang peste mula sa litrato, sa Tagalog. Nasa iisang lugar din ang gastos, sahod at ani. Ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true) . '.'],
     ];
     // The FAQ answers may hold [label](url) links; the schema carries plain words.
     $plainQa = fn (string $s) => preg_replace('/\[([^\]]+)\]\([^)]+\)/', '$1', $s);

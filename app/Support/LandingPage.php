@@ -242,7 +242,7 @@ class LandingPage
         'faq' => [
             'headline' => 'You might be wondering',
             'items' => [
-                ['q' => 'How much does it cost?', 'a' => '{line} You pay by the month, and every plan has {freeTools} of the {tools} tools: the season board, growth stages, notes and photos, the full weather, workers, inventory and the finders among them.'],
+                ['q' => 'How much does it cost?', 'a' => '{line} Every plan has {freeTools} of the {tools} tools: the season board, growth stages, notes and photos, the full weather, workers, inventory and the finders among them.'],
                 ['q' => 'Who is Anee?', 'a' => 'Anee is the smart farm technician inside anee.io. Send her a photo or ask in Tagalog, Bisaya, Ilocano, Taglish or English, and she answers in seconds, knowing your lot, its stage, your weather and what you already applied. Chat with Anee is part of anee.io.'],
                 ['q' => 'How is Anee different from ChatGPT or Gemini?', 'a' => 'Anee runs on a top language model too. The difference is what she reads before she answers: your lots and their soil, your crop\'s day count, the forecast for your farm and the El Niño or La Niña outlook, twenty years of your town\'s weather, and the varieties and products registered here. A general chat app answers about farming in general. Anee answers about your field.'],
                 ['q' => 'Why not just ask in a Facebook group?', 'a' => 'People there mean well, but they cannot see your field. Under one real post, twenty comments gave seven different causes for the same palay, and four said to spray right away. Anee reads your lot first, asks for the one sign that tells the causes apart, and gives one answer with what to do.'],
@@ -251,7 +251,7 @@ class LandingPage
                 ['q' => 'Do I need sensors, drones or special equipment?', 'a' => 'No. Precision agriculture in anee.io runs on what you already have: your phone, your crop\'s growth calendar, the forecast for your field, and your own records.'],
                 ['q' => 'Will it really increase my harvest?', 'a' => 'Yes. Anee raises your harvest by getting the big decisions right for your own lot. Before she answers she weighs your lot and its soil, your variety and its stage, the forecast, the El Niño or La Niña outlook and twenty years of your town\'s weather. Knowing exactly when to apply, what to use, which variety to plant and the best date to plant raises your yield from the very first season and cuts the losses from lodging, pests and bad timing. How much more you harvest depends on how much your field loses now and on the season\'s weather.'],
                 ['q' => 'Do I need a credit card?', 'a' => 'No. You sign up with {signupWays}, then pay for your plan through {pay}.'],
-                ['q' => 'Can I cancel any time?', 'a' => 'Nothing renews by itself. You pay for one month at a time, and if you stop, your season and your records stay safe and readable.'],
+                ['q' => 'Can I cancel any time?', 'a' => 'Yes. Nothing renews by itself, and if you stop, your season and your records stay safe and readable.'],
                 ['q' => 'Does it work on my phone, even in the field?', 'a' => 'Yes. anee.io runs in the browser of any phone, tablet or computer, and it is built for the phone first. Every plan also keeps working when the signal drops.'],
                 ['q' => 'Which crops does it know?', 'a' => '{crops} crops grown in the Philippines, each with its own growth stages and day count: rice transplanted or direct seeded, corn, vegetables, fruit trees and more.'],
                 ['q' => 'Can my workers use it too?', 'a' => 'Yes. Every plan keeps their days and their pay, and with worker logins they log in themselves, and you choose what each one may see or do.'],
@@ -262,7 +262,7 @@ class LandingPage
             'headline' => 'Ready for a bigger harvest? *Let\'s plan your season.*',
             'sub' => 'Set up your first lot in two minutes. When to Plant and NPK Plus plan the season, and anee.io keeps the days, the weather and the money, so you can keep your eyes on the harvest.',
             'cta' => 'Start your season',
-            'risk' => 'Pay by the month · Nothing renews by itself · Move up only when you want',
+            'risk' => 'Nothing renews by itself · Move up only when you want',
             // An uploaded background in place of the farmer in the palay (blank: that one).
             'image' => '',
         ],
@@ -347,11 +347,11 @@ class LandingPage
             // Google only where its sign-in is switched on.
             '{signupWays}' => filled(config('services.google.client_id')) ? 'your email or your Google account' : 'just your email',
             '{line}' => Plans::line(false),
-            '{libreAnee}' => Plans::money(Plans::startsAt()),
+            '{libreAnee}' => Plans::money(Plans::startsFor()),
             // The losses band's source note, said for the page's own country.
             '{cropResearch}' => Region::ph() ? 'Philippine rice' : 'crop',
             '{pesoBasis}' => Region::ph() ? '; peso ranges assume a typical palay hectare grossing ₱60,000 to ₱100,000' : '',
-            '{solo}' => Plans::money(Plans::startsAt()),
+            '{solo}' => Plans::money(Plans::startsFor()),
             '{tools}' => (string) $tools->count(),
             '{freeTools}' => (string) $tools->filter(fn ($it) => ($it['plan']['tier'] ?? null) === $free)->count(),
         ];

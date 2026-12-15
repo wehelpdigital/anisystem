@@ -32,7 +32,7 @@
         . 'feed by your soil and the crop\'s stage, give water when the crop needs it most, catch pests, diseases and weeds early, and guard the field from typhoons, drought and lodging. '
         . 'anee.io, the smart farming app for Filipino farmers, does each step with you: When to Plant picks the week from twenty years of your town\'s weather, '
         . 'Variety Ranking picks the seed, NPK Plus counts the fertilizer, Anee names a pest or disease from one photo, and Satellite Analysis watches crop health from space. '
-        . 'It is paid by the month. ' . \App\Support\Plans::line();
+        . \App\Support\Plans::line();
 
     // The ten steps: heading, why it raises the harvest (our own words), what anee.io does, the tool's page, an icon.
     $steps = [
@@ -92,11 +92,11 @@
             'It depends on your soil, the crop, the variety and the season. NPK Plus in anee.io counts the nitrogen, phosphorus and potassium in your plan against what your crop needs at each stage, so you buy and apply what the crop will use and no sack goes to waste.'],
         ['When is the best time to plant in the Philippines?',
             'It depends on your town\'s rain, your water source and the El Niño or La Niña outlook for the season. When to Plant Analysis in anee.io reads twenty years of your town\'s weather and gives the best weeks to plant your lot, so flowering misses the hottest days and harvest misses the typhoon months.'],
-        ['Is anee.io free?', 'No, anee.io is a paid app, paid by the month. ' . \App\Support\Plans::line() . ''],
+        ['Is anee.io free?', 'No, anee.io is a paid app. ' . \App\Support\Plans::line() . ''],
         ['Paano pataasin ang ani ng aking sakahan?',
             'Magtanim ng tamang barayti sa tamang linggo, tama ang dami ng tanim, mag abono ayon sa lupa at sa yugto ng tanim, magpatubig sa pamumulaklak, at puksain ang peste at sakit sa unang araw. Sa anee.io, ang When to Plant ang pumipili ng linggo, ang NPK Plus ang nagbibilang ng abono, at si Anee, ang smart farm technician, ay sumasagot sa Tagalog kapag nagpadala ka ng litrato.'],
         ['Anong app ang makakatulong sa pagtaas ng ani?',
-            'Ang anee.io. Ginawa ito para sa magsasakang Pilipino: pinipili nito ang petsa ng pagtatanim at ang barayti, binibilang ang abono, kinikilala ang peste mula sa litrato, at binabantayan ang bukid mula sa satellite. Buwanan ang bayad, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan.'],
+            'Ang anee.io. Ginawa ito para sa magsasakang Pilipino: pinipili nito ang petsa ng pagtatanim at ang barayti, binibilang ang abono, kinikilala ang peste mula sa litrato, at binabantayan ang bukid mula sa satellite. Ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true) . '.'],
     ];
 @endphp
 

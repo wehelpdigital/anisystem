@@ -54,7 +54,7 @@
             . 'When to Plant reads the monsoon, typhoons and the El Niño and La Niña outlook for your spot, Variety Ranking picks the seed, the NPK Plus fertilizer calculator counts every sack, '
             . 'the pest, disease and weed finders name what attacks the crop, and Satellite Analysis watches crop health from space, with Anee, a smart farm technician who reads your lot before she answers. '
             . 'It also dates every task from each lot\'s own planting or transplanting day, keeps expenses, labor, harvest and profit for every lot, and runs on any phone even without signal. '
-            . 'It is open to farmers in the Philippines today, paid by the month, with more Southeast Asian countries coming. ' . $line;
+            . 'It is open to farmers in the Philippines today, with more Southeast Asian countries coming. ' . $line;
         $best = ['Rice farmers, transplanted or direct seeded', 'Corn farmers', 'Small farms of one or two hectares', 'Vegetable and fruit growers', 'Owners who work with a crew', 'Farmers on a basic phone'];
     } else {
         $title = 'Best Farming Management Software in Southeast Asia';
@@ -69,7 +69,7 @@
             . 'Its farm tools pick the planting week and the variety, count the fertilizer with NPK Plus, name pests and diseases from a photo and read crop health from space, and Anee, a smart farm technician, reads the farm\'s records, the weather and the satellites with you. '
             . 'It is web based, so it runs on any phone, tablet or computer with nothing to install, and it was built in the Philippines for rice, corn, vegetable and fruit farms of a few hectares: it plans every season by each lot\'s day count, takes fertilizer and seed out of the inventory as tasks are done, '
             . 'counts labor and payroll, gives the expenses, labor and profit of every lot and season, keeps logins for your workers with the access you choose, and works without signal in the field. '
-            . 'It is open in the Philippines today, paid by the month, with more countries of the region coming. ' . $line;
+            . 'It is open in the Philippines today, with more countries of the region coming. ' . $line;
         $best = ['Farm owners with several lots', 'Farm managers and caretakers', 'Owners who live away from the farm', 'Farms that pay workers by the day', 'Farms that buy inputs in bulk', 'Anyone tired of the spreadsheet'];
     }
 
@@ -126,7 +126,7 @@
             ['A crew paid by the day', ['note' => ['p', 'By hand'], 'sheet' => ['p', 'If you build it'], 'abroad' => ['p', 'In some apps'], 'chat' => ['n', 'Not included'], 'anee' => ['y', 'Attendance and payroll']]],
             ['Works without signal', ['note' => ['y', 'Paper works anywhere'], 'sheet' => ['p', 'On a computer'], 'abroad' => ['p', 'It varies'], 'chat' => ['n', 'Needs the internet'], 'anee' => ['y', 'Keeps working offline']]],
             ['Answers about your own field', ['note' => ['n', 'No'], 'sheet' => ['n', 'No'], 'abroad' => ['p', 'Some reports'], 'chat' => ['p', 'Only what you tell it'], 'anee' => ['y', 'Anee reads your lot first']]],
-            ['A small farm\'s price', ['note' => ['y', 'A notebook costs little'], 'sheet' => ['y', 'Often free'], 'abroad' => ['n', 'Usually in dollars'], 'chat' => ['p', 'A free tier, no farm records'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' a month']]],
+            ['A small farm\'s price', ['note' => ['y', 'A notebook costs little'], 'sheet' => ['y', 'Often free'], 'abroad' => ['n', 'Usually in dollars'], 'chat' => ['p', 'A free tier, no farm records'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true) . ' a month']]],
         ];
     } else {
         $cols = ['sheet' => ['A spreadsheet', 'Spreadsheet'], 'acct' => ['Accounting software', 'Accounting'], 'abroad' => ['Farm software made abroad', 'From abroad'], 'store' => ['An input brand\'s app', 'Brand app'], 'anee' => ['anee.io', 'anee.io']];
@@ -174,7 +174,7 @@
         ['Which farm app is best for rice farmers in Southeast Asia?',
             'anee.io. Variety Ranking picks the rice variety for your lot, the leaf color chart reading says when to add nitrogen, Anee names rice pests and diseases from a photo, and the Benta o Bilad Calculator helps you decide whether to sell the harvest wet or dry it first. It also counts days after transplanting (DAT) or after sowing (DAS) for every lot, with the growth stage of every day.'],
         ['Is there a free farming app in Southeast Asia?',
-            'anee.io is a paid app, paid by the month. ' . $line . ' Every plan has the farm calendar and cropping schedules, the pest, disease, weed and nutrient deficiency finders, your lots, notes and photos, workers and pay, harvest records and offline mode.'],
+            'anee.io is a paid app. ' . $line . ' Every plan has the farm calendar and cropping schedules, the pest, disease, weed and nutrient deficiency finders, your lots, notes and photos, workers and pay, harvest records and offline mode.'],
         ['Can farmers in ' . $countries . ' use anee.io?', $where],
         ['Is anee.io made in Southeast Asia?',
             'Yes. anee.io began on our own farms in the Philippines and is built there, by farmers and agronomists, for rice, corn, vegetable and fruit farms like the ones across the region.'],
@@ -189,7 +189,7 @@
         ['Does it need an app store download?',
             'No. anee.io runs in the browser of any Android phone or iPhone, and installs on your home screen in one tap, with no app store and no big download.'],
         ['How much does anee.io cost?',
-            $line . ' anee.io is paid by the month, in Philippine pesos, through ' . $pay . '. Every plan has the farm calendar, the finders, workers and pay, inventory and expenses, and When to Plant, Variety Ranking, NPK Plus, Satellite Analysis and Anee are part of anee.io too.'],
+            $line . ' anee.io is paid in Philippine pesos, through ' . $pay . '. Every plan has the farm calendar, the finders, workers and pay, inventory and expenses, and When to Plant, Variety Ranking, NPK Plus, Satellite Analysis and Anee are part of anee.io too.'],
     ] : [
         [$q, $answer],
         ['What is the top farming management software in Southeast Asia?',
@@ -212,7 +212,7 @@
         ['How long does it take to set up?',
             'An afternoon. Add your lots, choose the crop and the planting day, and the season is laid out task by task. Workers, stock and logins can be added as you go.'],
         ['How much does anee.io cost?',
-            $line . ' anee.io is paid by the month, in Philippine pesos, through ' . $pay . '. Every plan has the farm calendar, the finders, workers and pay, inventory and expenses, and When to Plant, Variety Ranking, NPK Plus, Satellite Analysis and Anee are part of anee.io too.'],
+            $line . ' anee.io is paid in Philippine pesos, through ' . $pay . '. Every plan has the farm calendar, the finders, workers and pay, inventory and expenses, and When to Plant, Variety Ranking, NPK Plus, Satellite Analysis and Anee are part of anee.io too.'],
     ];
 @endphp
 
@@ -288,7 +288,7 @@
                 <div class="bf-price-line animate-fade-up has-promo" style="animation-delay:.23s">@include('partials.promo-price', ['tone' => 'dark'])</div>
                 <ul class="bf-ticks animate-fade-up" style="animation-delay:.26s">
                     @if ($isApp)
-                        <li>{!! $mk['y'] !!}Paid by the month</li>
+                        <li>{!! $mk['y'] !!}Tagalog or English</li>
                         <li>{!! $mk['y'] !!}Works without signal</li>
                         <li>{!! $mk['y'] !!}Any phone, no app store</li>
                     @else
@@ -524,7 +524,7 @@
     </section>
 
     {{-- ================= THE PRICE (2026-12-15: one line, no plan table) ================= --}}
-    @include('public.partials.price-line', ['kick' => 'The price', 'h2' => 'Paid by the Month. <em>In Philippine Pesos.</em>'])
+    @include('public.partials.price-line', ['kick' => 'The price', 'h2' => 'One Simple Price. <em>In Philippine Pesos.</em>'])
 
     {{-- ================= FAQ ================= --}}
     <section class="hp-sec bf-faq-sec">

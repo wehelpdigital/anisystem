@@ -84,7 +84,7 @@
                 <div><dt>{{ $abTools }}</dt><dd>tools for one season</dd></div>
                 <div><dt>{{ $ph ? '85' : '100' }}</dt><dd>crops it knows by stage</dd></div>
                 <div><dt>{{ count($abSteps) }}</dt><dd>steps from plan to harvest</dd></div>
-                <div><dt>{{ \App\Support\Plans::money(\App\Support\Plans::startsAt()) }}</dt><dd>a month, to start</dd></div>
+                <div><dt>{{ \App\Support\Plans::money(\App\Support\Plans::startsFor()) }}</dt><dd>to start</dd></div>
             </dl>
         </div>
     </div>

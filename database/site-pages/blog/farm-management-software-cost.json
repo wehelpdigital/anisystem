@@ -111,7 +111,7 @@
     },
     {
       "type": "text",
-      "text": "anee.io is paid by the month, in pesos, with no yearly plan to lock into. Plans start at PHP 195 a month, down from PHP 500 for a limited time. The [pricing page](/pricing) shows the plan that fits your farm."
+      "text": "anee.io is paid in pesos, with no yearly plan to lock into. Plans start at PHP 195 a month, down from PHP 500 for a limited time. The [pricing page](/pricing) shows the plan that fits your farm."
     },
     {
       "type": "text",
@@ -179,7 +179,7 @@
       "items": [
         {
           "title": "Open the plans page",
-          "text": "Inside the app, open the plans page and pick a plan, paid by the month."
+          "text": "Inside the app, open the plans page and pick a plan."
         },
         {
           "title": "Pay from your bank or wallet app",
@@ -277,7 +277,7 @@
           "a": "Yes, some rice apps on Google Play cost nothing. anee.io is a paid app, and plans start at PHP 195 a month, down from PHP 500 for a limited time. Our guide to [farm management software](/blog/farm-management-software) compares the free options."
         },
         {
-          "q": "Does anee.io charge me automatically every month?",
+          "q": "Does anee.io charge me automatically?",
           "a": "No. Plans never renew or charge you by themselves. You pay in advance from any bank or wallet app, and you renew by paying again."
         },
         {

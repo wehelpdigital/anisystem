@@ -7,12 +7,16 @@
      opens. Each plan above it is offered once on the way to paying (partials/plan-wizard). --}}
 @php
     $P = \App\Support\Plans::class;
-    $prFrom = $P::money($P::startsAt());
+    // This visitor's price (2026-12-16, the owner: "price in header is wrong once the cookie removes the discount"):
+    // the offer price while the clock runs or a member keeps it, the regular price after.
+    $prFrom = $P::money($P::startsFor());
     $prWas = $P::money($P::startsWas());
     $prOn = \App\Support\Offer::active();
+    $prUser = \Illuminate\Support\Facades\Auth::user();
+    $prKeeps = $prUser && $P::keepsOffer($prUser, $P::ladder()[0] ?? 'binhi');
 @endphp
 
-@section('title', 'anee.io Pricing: Plans Start at PHP ' . number_format(\App\Support\Plans::startsAt()) . ' a Month')
+@section('title', 'anee.io Pricing: Plans Start at PHP ' . number_format(\App\Support\Plans::startsFor()) . ' a Month')
 @section('meta_description', \App\Support\Plans::line() . ' The How to Plant Library, the pest, disease, weed and nutrient finders, the Variety Finder and Latest in Agriculture, with your farm calendar and records.')
 
 @section('content')
@@ -23,16 +27,23 @@
         <div class="absolute inset-0 bg-dot-grid opacity-25" aria-hidden="true"></div>
         <div class="relative max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center animate-fade-up" style="z-index:1">
             <p class="text-sm font-bold uppercase tracking-wider text-accent-400">Simple prices made for farmers</p>
-            <h1 class="mt-2 font-heading text-4xl sm:text-5xl font-bold text-white text-balance">Plans start at {{ $prFrom }} a month</h1>
+            <h1 class="mt-2 font-heading text-4xl sm:text-5xl font-bold text-white text-balance">Plans start at <span data-pr-from>{{ $prFrom }}</span> a month</h1>
             <p class="mt-4 text-brand-100 text-base sm:text-lg">
                 @if ($prOn)
-                    Down from <s>{{ $prWas }}</s> for a limited time. Pay by the month and stop any month.
+                    <span data-pr-down>Down from <s>{{ $prWas }}</s> for a limited time. </span>Pay by the month and stop any month.
                 @else
                     Pay by the month and stop any month.
                 @endif
             </p>
             @if ($prOn)
                 <div class="mt-5">@include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'dark'])</div>
+                @unless ($prKeeps)
+                    {{-- When the clock reaches zero on this page, the header says the regular price at once, as checkout would. --}}
+                    <script>document.addEventListener('anee:offer-over', function () {
+                        document.querySelectorAll('[data-pr-from]').forEach(function (e) { e.textContent = @json($prWas); });
+                        document.querySelectorAll('[data-pr-down]').forEach(function (e) { e.remove(); });
+                    });</script>
+                @endunless
             @endif
             <div class="mt-7">
                 <a href="{{ route('signup') }}" class="pr-go">
@@ -47,7 +58,7 @@
     {{-- ================= THE FIRST PLAN, ITS TOOLS IN A SLIDER ================= --}}
     <section class="py-14 sm:py-16 bg-brand-50/40">
         <div class="max-w-xl mx-auto px-4 sm:px-6">
-            <h2 class="font-heading text-3xl font-bold text-ink text-center reveal">What {{ $prFrom }} a month opens for you</h2>
+            <h2 class="font-heading text-3xl font-bold text-ink text-center reveal">What <span data-pr-from>{{ $prFrom }}</span> a month opens for you</h2>
             <p class="mt-3 mb-8 text-center text-gray-600 reveal">The tools that help you plan your cropping season right away, and stop what attacks your crop the day you see it.</p>
             @include('partials.plan-wizard', ['pwStart' => $P::ladder()[0], 'pwMode' => 'teaser'])
             <p class="mt-6 text-center text-sm text-gray-600">Need more? Bigger plans with the planting analyses, maps, satellite and Anee are offered on the way to paying, each one at its own launch price.</p>
@@ -60,8 +71,8 @@
             <h2 class="font-heading text-3xl font-bold text-ink text-center reveal">Common questions</h2>
             @php
                 $prFaq = [
-                    ['How much is anee.io?', 'Plans start at ' . $prFrom . ' a month' . ($prOn ? ', down from ' . $prWas . ' for a limited time' : '') . '. You pay by the month, and you can stop any month.'],
-                    ['What do I get for ' . $prFrom . ' a month?', 'The How to Plant Library, the Pest Finder, the Disease Finder, the Nutrient Deficiency Finder, the Weed Helper, the Variety Finder and Latest in Agriculture, with your farm calendar, activities, workers, inventory, notes and photos for every season.'],
+                    ['How much is anee.io?', 'Plans start at ' . $prFrom . ($prOn ? ', down from ' . $prWas . ' for a limited time' : '') . '. Nothing renews by itself, so you can stop any time.'],
+                    ['What do I get for ' . $prFrom . '?', 'The How to Plant Library, the Pest Finder, the Disease Finder, the Nutrient Deficiency Finder, the Weed Helper, the Variety Finder and Latest in Agriculture, with your farm calendar, activities, workers, inventory, notes and photos for every season.'],
                     ['Is the launch price mine to keep?', 'Yes. Buy your plan while the clock runs and you keep the launch price on every renewal of that plan.'],
                     ['How do I pay?', 'Scan the QR with any bank or wallet app, or pay by bank transfer, and send the receipt in the app. Your farm opens as soon as the payment is confirmed.'],
                     ['What happens when my plan ends?', 'Your seasons, records and photos are kept, safe and shut, until you renew. Renew any time and pick up where the season left off.'],

@@ -163,7 +163,7 @@
         <div class="max-w-3xl mx-auto px-4 sm:px-6">
             <div class="text-center reveal">
                 <p class="text-sm font-bold uppercase tracking-wider text-brand-600">Plans and payment</p>
-                <h2 class="mt-2 font-heading text-3xl sm:text-4xl font-bold text-ink text-balance">Paid by the Month, Ready for This Season</h2>
+                <h2 class="mt-2 font-heading text-3xl sm:text-4xl font-bold text-ink text-balance">Priced in Pesos, Ready for This Season</h2>
                 <p class="mt-3 text-gray-600">Every step above works in anee.io. Move to a bigger plan whenever your farm needs more.</p>
             </div>
             <div class="tu-price reveal">

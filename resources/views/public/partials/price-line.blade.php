@@ -19,7 +19,7 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
         <div class="hp-head reveal">
             <p class="hp-kick">{{ $kick ?? 'The price' }}</p>
-            <h2 class="hp-h2">{!! $h2 ?? 'Paid by the Month. <em>Ready for This Season.</em>' !!}</h2>
+            <h2 class="hp-h2">{!! $h2 ?? 'Priced in Pesos. <em>Ready for This Season.</em>' !!}</h2>
         </div>
         <div class="pl-box reveal">
             @include('partials.promo-price', ['tone' => 'light'])

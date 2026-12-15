@@ -46,7 +46,7 @@
         . 'name pests, diseases, weeds and missing nutrients from a photo, and read your field and the weather from space. '
         . 'It also dates every task from each lot\'s own planting or transplanting day (DAT or DAS), keeps expenses, labor, harvest and profit for every lot, '
         . 'and runs on any phone even without signal, in Tagalog, Bisaya, Ilocano or English. '
-        . 'It is paid by the month. ' . $line;
+        . $line;
 
     // What a farm app must do on a Philippine farm, and how anee.io does each.
     $must = [
@@ -89,7 +89,7 @@
         ['Works in the field without signal', ['note' => ['y', 'Paper works anywhere'], 'sheet' => ['p', 'On a computer'], 'abroad' => ['p', 'It varies'], 'chat' => ['n', 'Needs the internet'], 'anee' => ['y', 'Keeps working offline']]],
         ['Tagalog and Taglish', ['note' => ['y', 'You write it'], 'sheet' => ['p', 'Only what you type'], 'abroad' => ['n', 'Rarely'], 'chat' => ['y', 'Yes, in general terms'], 'anee' => ['y', 'Tagalog, Bisaya, Ilocano, English']]],
         ['Answers about your own field', ['note' => ['n', 'No'], 'sheet' => ['n', 'No'], 'abroad' => ['p', 'Some reports'], 'chat' => ['p', 'Only what you tell it'], 'anee' => ['y', 'Anee reads your lot first']]],
-        ['Priced in pesos, by the month', ['note' => ['y', 'A notebook costs little'], 'sheet' => ['y', 'Often free'], 'abroad' => ['n', 'Usually in dollars'], 'chat' => ['p', 'A free tier, no farm records'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' a month']]],
+        ['Priced in pesos, by the month', ['note' => ['y', 'A notebook costs little'], 'sheet' => ['y', 'Often free'], 'abroad' => ['n', 'Usually in dollars'], 'chat' => ['p', 'A free tier, no farm records'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true) . ' a month']]],
     ];
 
     // The season, step by step, from the same list How It Works and the app read.
@@ -108,7 +108,7 @@
     $faqs = [
         ['What is the best farm management app in the Philippines?', $answer],
         ['Is there a free farm management app for Filipino farmers?',
-            'anee.io is a paid app, priced in pesos and paid by the month. ' . $line . ' Every plan has the farm calendar and cropping schedules, the How to Plant Library, the pest, disease, weed and nutrient deficiency finders, workers and pay, inventory, expenses, harvest records and offline mode.'],
+            'anee.io is a paid app, priced in pesos. ' . $line . ' Every plan has the farm calendar and cropping schedules, the How to Plant Library, the pest, disease, weed and nutrient deficiency finders, workers and pay, inventory, expenses, harvest records and offline mode.'],
         ['Is anee.io good for rice farming?',
             'Yes. When to Plant picks the planting week, Variety Ranking ranks the rice varieties for your lot, the LCC Checker and NPK Plus keep the nitrogen right so the palay does not lodge, Anee names pests and diseases from a photo, and the Benta o Bilad Calculator tells you whether to sell palay wet or dry it first. It also counts DAT for transplanted palay and DAS for direct seeded palay, lot by lot, with the growth stage of every day.'],
         ['Does anee.io work without internet?',
@@ -120,7 +120,7 @@
         ['Does anee.io work in Tagalog?',
             'Yes. Anee answers in Tagalog, Bisaya, Ilocano or English and understands Taglish. Technical words in the app wear a Taglish tag that explains them, and every screen has a short video on how to use it.'],
         ['How much does anee.io cost?',
-            $line . ' anee.io is paid by the month, in pesos, through ' . $pay . '. Every plan has the farm calendar, the finders, workers and pay, inventory and expenses, and When to Plant, Variety Ranking, NPK Plus, Satellite Analysis and Anee are part of anee.io too.'],
+            $line . ' anee.io is paid in pesos, through ' . $pay . '. Every plan has the farm calendar, the finders, workers and pay, inventory and expenses, and When to Plant, Variety Ranking, NPK Plus, Satellite Analysis and Anee are part of anee.io too.'],
         ['Is anee.io only for farm records, workers and budget?',
             'No. Records are only part of it. anee.io gives you Anee, a smart farm technician, and the farm tools that help you harvest more: When to Plant and What to Plant analyses, Variety Ranking, the Protocol Builder, the NPK Plus fertilizer calculator, the LCC Checker, pest, disease, weed and nutrient deficiency finders, the Compatibility Checker, Satellite Analysis, Satellite Weather, the Heat Map Forecast and the Market Price Forecast. ' . $line],
         ['Does anee.io have a fertilizer or NPK calculator?',
@@ -128,9 +128,9 @@
         ['How is anee.io different from ChatGPT or Gemini?',
             'A general chat app only knows what you type and what it learned online. anee.io keeps your whole season, and Anee reads your lot, its soil, the crop\'s stage, the forecast for your spot, the El Niño and La Niña outlook and twenty years of your town\'s weather before she answers.'],
         ['Ano ang magandang app para sa magsasaka sa Pilipinas?',
-            'Ang anee.io. Ginawa ito para tumaas ang ani ng magsasakang Pilipino: sinasabi ng When to Plant ang pinakamagandang linggo ng pagtatanim, pinipili ng Variety Ranking ang binhing bagay sa lote mo, binibilang ng NPK Plus ang abono para walang masayang na sako, at kinikilala ni Anee ang peste o sakit mula sa isang litrato, sa Tagalog, Bisaya, Ilocano o English. Nandoon din ang buong season ayon sa DAT o DAS ng bawat lote, ang gastos, ang trabahador at ang ani. Buwanan ang bayad, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan, mula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsWas(), true) . ', sa limitadong panahon lamang.'],
+            'Ang anee.io. Ginawa ito para tumaas ang ani ng magsasakang Pilipino: sinasabi ng When to Plant ang pinakamagandang linggo ng pagtatanim, pinipili ng Variety Ranking ang binhing bagay sa lote mo, binibilang ng NPK Plus ang abono para walang masayang na sako, at kinikilala ni Anee ang peste o sakit mula sa isang litrato, sa Tagalog, Bisaya, Ilocano o English. Nandoon din ang buong season ayon sa DAT o DAS ng bawat lote, ang gastos, ang trabahador at ang ani. ' . \App\Support\Plans::lineTl()],
         ['May libreng app ba para sa pagsasaka ng palay at mais?',
-            'Bayad na app ang anee.io, buwanan, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan. Sa bawat plan, kasama ang cropping calendar, ang How to Plant Library, ang Pest Finder, Disease Finder at Weed Helper, ang mga trabahador at sahod, ang gastos, ang ani at ang offline mode. Gumagana ito sa kahit anong cellphone, kahit walang signal sa bukid.'],
+            'Bayad na app ang anee.io, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true) . '. Sa bawat plan, kasama ang cropping calendar, ang How to Plant Library, ang Pest Finder, Disease Finder at Weed Helper, ang mga trabahador at sahod, ang gastos, ang ani at ang offline mode. Gumagana ito sa kahit anong cellphone, kahit walang signal sa bukid.'],
     ];
 @endphp
 
@@ -403,7 +403,7 @@
     </section>
 
     {{-- ================= THE PRICE (2026-12-15: one line, no plan table) ================= --}}
-    @include('public.partials.price-line', ['kick' => 'The price, in pesos', 'h2' => 'Paid by the Month. <em>Ready for This Season.</em>'])
+    @include('public.partials.price-line', ['kick' => 'The price, in pesos', 'h2' => 'Priced in Pesos. <em>Ready for This Season.</em>'])
 
     {{-- ================= FAQ ================= --}}
     <section class="hp-sec bf-faq-sec">

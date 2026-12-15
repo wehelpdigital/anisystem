@@ -1935,7 +1935,7 @@
             ['Can Anee answer in Tagalog?',
              'Yes. Anee answers in Tagalog or English. She reads your schedule, growth stages and weather first, and she can look at a photo of a pest or a sick leaf. She is part of anee.io.'],
             ['Is anee.io free?',
-             'No, anee.io is a paid app, paid by the month. ' . \App\Support\Plans::line() . ' Every plan has the farm calendar, the pest, disease, weed and nutrient finders, workers and pay, inventory, expenses and offline mode, and Anee, the smart farm technician, is part of anee.io too.'],
+             'No, anee.io is a paid app. ' . \App\Support\Plans::line() . ' Every plan has the farm calendar, the pest, disease, weed and nutrient finders, workers and pay, inventory, expenses and offline mode, and Anee, the smart farm technician, is part of anee.io too.'],
             ['Do I need a computer?',
              'No. anee.io runs in the browser of any phone, so you plan and tick tasks right in the field. On every plan it keeps working where there is no signal and syncs when the signal returns.'],
             ['Can my workers use it too?',

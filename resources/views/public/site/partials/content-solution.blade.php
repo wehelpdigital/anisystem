@@ -64,8 +64,8 @@
                 <a href="{{ route('fh.page', ['tool' => $tool]) }}" class="btn btn-outline">{{ $tl ? 'Buksan ang ' . $mod : 'Open the ' . $mod }}</a>
             </div>
             <p class="sp-gate-free">{{ $tl
-                ? ($price ? $price . ' kada buwan. ' : '') . 'Kada buwan ang bayad.'
-                : ($price ? $price . ' a month. ' : '') . 'Paid by the month, stop any month.' }}</p>
+                ? ($price ? 'Mula ' . $price . ' lang. ' : '') . 'Puwedeng ihinto kahit kailan.'
+                : ($price ? 'From ' . $price . '. ' : '') . 'Nothing renews by itself.' }}</p>
         </div>
     @else
         <div class="sp-sol-more" role="note">

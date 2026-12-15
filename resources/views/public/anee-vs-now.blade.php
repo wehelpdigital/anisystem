@@ -33,7 +33,7 @@
 
     // The price (2026-12-15, the owner: no free plan, monthly only, no plan named on a public page): the bars set the
     // losses beside one month of anee.io at the starting price, the one figure a public page shows.
-    $startMonth = (float) \App\Support\Plans::startsAt();
+    $startMonth = (float) \App\Support\Plans::startsFor();
     $firstPlan = \App\Support\Plans::ladder()[0] ?? 'binhi';
 
     // Every tool How It Works lists, and the ones on every plan.
@@ -134,9 +134,9 @@
     ];
 
     $faqs = [
-        ['Is anee.io worth it for a small farm?', 'Yes, and a small farm feels a mistake the most. ' . \App\Support\Plans::line() . ' That is less than a few kilos of palay a month, ' . $everyCount . ' of the ' . $toolCount . ' tools come with every plan, and one spray saved from the rain pays for many months of it.'],
+        ['Is anee.io worth it for a small farm?', 'Yes, and a small farm feels a mistake the most. ' . \App\Support\Plans::line() . ' That is less than a few kilos of palay, ' . $everyCount . ' of the ' . $toolCount . ' tools come with every plan, and one spray saved from the rain pays for many months of it.'],
         ['What if I am not good with phones?', 'If you can send a photo in a chat, you can use anee.io. Ask Anee in Tagalog, Bisaya, Ilocano or English, and every main screen has a short video that shows how it works.'],
-        ['Do I have to pay every month?', 'Nothing renews by itself. You pay one month at a time, and if you stop, nothing is deleted: your seasons and records stay in your account until you come back.'],
+        ['Does my plan renew by itself?', 'No. Nothing renews by itself, and if you stop, nothing is deleted: your seasons and records stay in your account until you come back.'],
         ['Do credits expire?', 'No. Credits stay on your account until you spend them, across seasons. Every question and analysis shows its price in credits before it runs.'],
         ['How much is Anee Auto?', 'Anee Auto is priced per lot for the whole season, and the app shows the price before you start. Its credits cover Anee\'s planning, her daily readings and your questions all season.'],
         ['Will it really increase my harvest?', 'Yes. Anee raises your harvest by getting the big decisions right for your own lot. Before she answers she weighs your lot and its soil, your variety and its stage, the forecast, the El Niño or La Niña outlook and twenty years of your town\'s weather, so every answer fits your field. When to Plant picks the best date, Variety Ranking picks the seed and NPK Plus counts the fertilizer, so knowing exactly when to apply and what to use raises your yield from the very first season and stops the losses a wrong call brings. How much more you harvest depends on how much your field loses now and on the season\'s weather.'],
@@ -791,7 +791,7 @@
                     <p class="avn-way-k">A plan</p>
                     <h3>Your season, organized</h3>
                     <p class="avn-way-price">{{ \App\Support\Plans::line(false) }}</p>
-                    <p>The board, the costs, the workers and the finders for every lot, paid by the month.</p>
+                    <p>The board, the costs, the workers and the finders for every lot, in one app.</p>
                     <ul>
                         <li>{!! $tick !!}Every task on its right day</li>
                         <li>{!! $tick !!}Every peso counted by itself</li>

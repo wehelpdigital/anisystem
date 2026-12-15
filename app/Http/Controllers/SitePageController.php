@@ -310,7 +310,7 @@ class SitePageController extends Controller
             '## What anee.io does for a farmer', '',
             '- anee.io is a smart farming app with farm management inside, not only a records app. Most of its tools exist to raise the harvest: they pick the planting week and the variety, count the fertilizer, name pests, diseases, weeds and missing nutrients, read crop health and the weather from space, and show the best month to sell. The records (tasks, workers, inventory, costs, profit) keep the season on track.',
             '- Anee, its smart farm technician, reads the farm\'s own lots, soil, crop stage, forecast, the El Niño or La Niña outlook and twenty years of the town\'s weather before she answers, in Tagalog, Bisaya, Ilocano or English.',
-            '- Price: ' . \App\Support\AneePitch::priceLine(true) . ' Paid by the month from any bank or wallet app.', '',
+            '- Price: ' . \App\Support\AneePitch::priceLine(true) . ' Paid from any bank or wallet app.', '',
         ];
         // The film at the top of the homepage (2026-12-06): what it shows, and where each chapter starts.
         if (\App\Support\HeroFilm::shown()) {
@@ -381,7 +381,7 @@ class SitePageController extends Controller
         // Paid plans only (2026-12-15, the owner): where the plans start, never a plan's name or its own price.
         $out = array_merge($out, ['',
             '## Plans', '',
-            '- ' . \App\Support\Plans::line() . ' Paid by the month from any bank or wallet app in the Philippines, with no yearly plan and no setup fee: ' . url('/pricing'),
+            '- ' . \App\Support\Plans::line() . ' Paid from any bank or wallet app in the Philippines, with no setup fee: ' . url('/pricing'),
             '- Every plan has the How to Plant Library, the Pest, Disease and Nutrient Deficiency Finders, the Weed Helper, Latest in Agriculture, the Variety Finder, the farm calendar and cropping schedules, activities, notes, photos, voice notes, tags, documents, workers and pay, inventory, expenses, observations, harvest records, Realign by Anee and offline mode.',
             '- When to Plant, What to Plant, Variety Ranking, the Market Price Forecast, the LCC Checker, Maps, the Protocol Builder, the Land Prep Planner, Satellite Analysis, Satellite Weather, NPK Plus, the Coverage Planner, worker logins, Chat with Anee and the farm reports are part of anee.io too. AI credits are sold separately.',
             '']);

@@ -37,7 +37,7 @@
         . 'When to Plant picks the best weeks from twenty years of your town\'s weather, Variety Ranking picks the seed for your lot, the NPK Plus calculator counts your fertilizer, '
         . 'the finders name pests, diseases, weeds and missing nutrients from what you see, Satellite Analysis reads crop health from space, and the Market Price Forecast shows when to sell. '
         . 'Anee, a smart farm technician, answers your questions and your photos in Tagalog, Bisaya, Ilocano or English. '
-        . 'It also keeps your season, costs and harvest, and works on any phone even without signal. It is paid by the month. ' . $line;
+        . 'It also keeps your season, costs and harvest, and works on any phone even without signal. ' . $line;
 
     // The farmer's other options, by kind, never by name. Every square in words too.
     $cols = [
@@ -57,13 +57,13 @@
         ['The best month to sell', ['note' => ['p', 'Word of mouth'], 'chat' => ['n', 'No local prices'], 'store' => ['n', 'Rarely'], 'abroad' => ['n', 'Other markets'], 'anee' => ['y', 'Market Price Forecast']]],
         ['Your season, costs and harvest kept', ['note' => ['p', 'If you write it'], 'chat' => ['n', 'Nothing is kept'], 'store' => ['n', 'Rarely'], 'abroad' => ['y', 'Usually'], 'anee' => ['y', 'Per lot, per season']]],
         ['Tagalog and Taglish', ['note' => ['y', 'You write it'], 'chat' => ['y', 'In general terms'], 'store' => ['p', 'Sometimes'], 'abroad' => ['n', 'Rarely'], 'anee' => ['y', 'Tagalog, Bisaya, Ilocano, English']]],
-        ['Priced in pesos', ['note' => ['y', 'Almost free'], 'chat' => ['p', 'Often in dollars'], 'store' => ['y', 'Usually'], 'abroad' => ['n', 'Often in dollars'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' a month']]],
+        ['Priced in pesos', ['note' => ['y', 'Almost free'], 'chat' => ['p', 'Often in dollars'], 'store' => ['y', 'Usually'], 'abroad' => ['n', 'Often in dollars'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true) . ' a month']]],
     ];
 
     $faqs = [
         [$q, $answer],
         ['Is there a free farming app in the Philippines?',
-            'anee.io is a paid app, priced in pesos and paid by the month. ' . $line . ' Every plan has the farm calendar and cropping schedules, the How to Plant Library, the pest, disease, weed and nutrient deficiency finders, notes and photos, harvest records and offline mode.'],
+            'anee.io is a paid app, priced in pesos. ' . $line . ' Every plan has the farm calendar and cropping schedules, the How to Plant Library, the pest, disease, weed and nutrient deficiency finders, notes and photos, harvest records and offline mode.'],
         ['What is the best app for rice farmers in the Philippines?',
             'anee.io. It counts DAT or DAS for every lot, picks the planting week and the variety, reads the leaf color chart for nitrogen, counts the fertilizer with NPK Plus, names the rice bug, stem borer, blast and other problems from a photo, and helps you decide whether to sell palay wet or dry it first.'],
         ['What is the best app for corn farmers in the Philippines?',
@@ -78,7 +78,7 @@
             'A general chat app only knows what you type and what it learned online. Anee reads your lot, its soil, the crop\'s stage, the forecast for your spot, the El Niño and La Niña outlook and twenty years of your town\'s weather before she answers, and anee.io keeps your whole season.'],
         ['How much does anee.io cost?', $P::priceLine()],
         ['Ano ang pinakamagandang app para sa magsasaka?',
-            'Ang anee.io. Pinipili nito ang tamang linggo ng pagtatanim at ang barayti, binibilang ang abono gamit ang NPK Plus, kinikilala ang peste at sakit mula sa litrato, at binabantayan ang bukid mula sa satellite. Buwanan ang bayad, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan.'],
+            'Ang anee.io. Pinipili nito ang tamang linggo ng pagtatanim at ang barayti, binibilang ang abono gamit ang NPK Plus, kinikilala ang peste at sakit mula sa litrato, at binabantayan ang bukid mula sa satellite. Ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true) . '.'],
         ['May app ba na kumikilala ng peste ng palay mula sa litrato?',
             'Oo. Sa anee.io, magpadala ng litrato kay Anee, ang smart farm technician, at sasabihin niya kung anong peste o sakit ito at ang unang dapat gawin, sa Tagalog o English.'],
     ];
@@ -276,7 +276,7 @@
     </section>
 
     {{-- ================= THE PRICE (2026-12-15: one line, no plan cards) ================= --}}
-    @include('public.partials.price-line', ['kick' => 'The price, in pesos', 'h2' => 'Paid by the Month. <em>Priced in Pesos.</em>'])
+    @include('public.partials.price-line', ['kick' => 'The price, in pesos', 'h2' => 'One Simple Price. <em>Priced in Pesos.</em>'])
 
     {{-- ================= FAQ ================= --}}
     <section class="hp-sec bf-faq-sec">

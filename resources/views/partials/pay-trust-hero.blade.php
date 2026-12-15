@@ -42,7 +42,7 @@
     .ptx-chip:hover { background: rgb(255 255 255 / .16); }
     /* Secure payment and Refund guarantee: plain words with their marks, no box, so the chips above read as the ways
        to pay and this line as the promise. */
-    .ptx-safe { gap: .4rem 1.2rem; }
+    .ptx-safe { gap: .4rem 1.2rem; margin-top: .35rem; }
     .ptx-safe li { display: inline-flex; align-items: center; gap: .42rem; font-size: .86rem; font-weight: 800; line-height: 1.2; color: #eef5e6; white-space: nowrap; }
     .ptx-safe svg { flex: none; width: 1.25rem; height: 1.25rem; color: #a8cc7e; }
     .has-center .ptx, .ptx.is-center { align-items: center; }

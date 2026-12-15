@@ -205,7 +205,7 @@
                         @if ($gateSplit !== null)
                             <a href="#spGateCard" class="sp-meta-gate"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V8a4 4 0 018 0v3"/></svg>{{ \App\Support\ContentGate::unconfirmed()
                                 ? ($tl ? 'Kumpirmahin ang email mo para mabasa lahat' : 'Confirm your email to read it all')
-                                : ($tl ? 'Basahin lahat sa ' . \App\Support\Plans::money(\App\Support\Plans::priceFor(\App\Support\ContentGate::needsTier($gateSection))) . ' kada buwan' : 'Read it all for ' . \App\Support\Plans::money(\App\Support\Plans::priceFor(\App\Support\ContentGate::needsTier($gateSection))) . ' a month') }}</a>
+                                : ($tl ? 'Basahin lahat sa ' . \App\Support\Plans::money(\App\Support\Plans::priceFor(\App\Support\ContentGate::needsTier($gateSection))) : 'Read it all for ' . \App\Support\Plans::money(\App\Support\Plans::priceFor(\App\Support\ContentGate::needsTier($gateSection)))) }}</a>
                         @elseif ($solutionRuns !== null)
                             <a href="#spGateCard" class="sp-meta-gate"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V8a4 4 0 018 0v3"/></svg>{{ $tl
                                 ? 'Kasama sa plan mo ang solusyon'

@@ -525,7 +525,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="fx-head reveal">
                 <p class="fx-k">The price</p>
-                <h2 class="fx-h2">Paid by the Month. <em>Ready for This Season.</em></h2>
+                <h2 class="fx-h2">Priced in Pesos. <em>Ready for This Season.</em></h2>
                 <p class="fx-p">Every tool marked Every plan comes with every plan, and the rest of the tools above are part of anee.io.</p>
             </div>
             <div class="fx-price-box reveal">
