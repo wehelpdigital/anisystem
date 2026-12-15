@@ -1097,7 +1097,12 @@
         try {
             const b = svg.getBBox(), pad = 5, mid = 160;
             const half = Math.max(mid - b.x, b.x + b.width - mid) + pad;
-            if (b.width > 60 && b.height > 60) svg.setAttribute('viewBox', [mid - half, b.y - pad, half * 2, b.height + pad * 2].map((v) => v.toFixed(1)).join(' '));
+            if (b.width > 60 && b.height > 60) {
+                svg.setAttribute('viewBox', [mid - half, b.y - pad, half * 2, b.height + pad * 2].map((v) => v.toFixed(1)).join(' '));
+                // The stage takes the picture's own shape, so the slide's words sit just under it with no empty band
+                // between (2026-12-16, the owner: "there is a huge space padding on top and before the feature name").
+                stage.style.aspectRatio = `${(half * 2).toFixed(1)} / ${(b.height + pad * 2).toFixed(1)}`;
+            }
         } catch (_) { /* not drawn yet: the plain box stays */ }
         svg.classList.remove('hs-fit');
         slide.dataset.hsDone = '1';

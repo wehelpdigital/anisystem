@@ -196,7 +196,7 @@
                 <ul class="bf-ticks animate-fade-up" style="animation-delay:.26s">
                     <li>{!! $mk['y'] !!}Made for palay, mais, gulay and fruit</li>
                     <li>{!! $mk['y'] !!}Every peso counted per lot</li>
-                    <li>{!! $mk['y'] !!}Paid by the month</li>
+                    <li>{!! $mk['y'] !!}Set up in minutes</li>
                 </ul>
                 @include('partials.pay-trust-hero', ['delay' => '.29s'])
             </div>

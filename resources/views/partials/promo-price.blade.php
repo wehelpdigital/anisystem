@@ -3,6 +3,8 @@
      at PHP 195 a month, down from PHP 500 for a limited time." beside the clock in the heroes. Once the visitor's offer
      clock runs out (here, or live on 'anee:offer-over') it says the regular price instead. A member who keeps the offer
      price still sees the promo, without a clock.
+     No "a month" or "by the month" in it since 2026-12-15 (the owner: "do not mention a month or by the month"); the
+     plan picker and the pricing page still say how often a plan is paid.
      On a Tagalog page ($tl === true; some pages use $tl for other things) it speaks Tagalog.
      @include('partials.promo-price', ['tone' => 'dark'|'light']) --}}
 @php
@@ -18,12 +20,12 @@
     @if ($ppOn)
         <div class="ppr-on">
             <p class="ppr-line">
-                <s class="ppr-was" aria-label="{{ $ppTl ? 'Dating presyo' : 'Regular price' }} {{ $ppP::money($ppP::startsWas()) }} {{ $ppTl ? 'kada buwan' : 'a month' }}">{{ $ppP::money($ppP::startsWas()) }}</s>
+                <s class="ppr-was" aria-label="{{ $ppTl ? 'Dating presyo' : 'Regular price' }} {{ $ppP::money($ppP::startsWas()) }}">{{ $ppP::money($ppP::startsWas()) }}</s>
                 <span class="ppr-tag">Promo</span>
                 @if ($ppTl)
-                    <span class="ppr-now">ngayon <b>{{ $ppP::money($ppP::startsAt()) }}</b> na lang kada buwan</span>
+                    <span class="ppr-now">ngayon <b>{{ $ppP::money($ppP::startsAt()) }}</b> na lang</span>
                 @else
-                    <span class="ppr-now">now for only <b>{{ $ppP::money($ppP::startsAt()) }}</b> a month</span>
+                    <span class="ppr-now">now for only <b>{{ $ppP::money($ppP::startsAt()) }}</b></span>
                 @endif
             </p>
             @if ($ppClock)
@@ -31,7 +33,7 @@
             @endif
         </div>
     @endif
-    <p class="ppr-off">{{ $ppTl ? 'Nagsisimula ang mga plan sa ' . $ppP::money($ppP::startsWas()) . ' kada buwan, buwanan ang bayad.' : 'Plans start at ' . $ppP::money($ppP::startsWas()) . ' a month, by the month.' }}</p>
+    <p class="ppr-off">{{ $ppTl ? 'Nagsisimula ang mga plan sa ' . $ppP::money($ppP::startsWas()) . '.' : 'Plans start at ' . $ppP::money($ppP::startsWas()) . '.' }}</p>
 </div>
 @once
 <style>

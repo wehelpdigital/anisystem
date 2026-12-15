@@ -65,7 +65,7 @@
                 </div>
                 <div class="animate-fade-up" style="animation-delay:.21s">@include('partials.cta-offer')</div>
                 <ul class="ab-ticks animate-fade-up" style="animation-delay:.24s">
-                    <li>Paid by the month</li>
+                    <li>Tagalog and English</li>
                     <li>Works on any phone</li>
                 </ul>
             </div>

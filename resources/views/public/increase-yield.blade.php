@@ -182,7 +182,7 @@
                 {{-- The one price line and the offer's clock (2026-12-15). --}}
                 <div class="bf-price-line animate-fade-up has-promo" style="animation-delay:.23s">@include('partials.promo-price', ['tone' => 'dark'])</div>
                 <ul class="bf-ticks animate-fade-up" style="animation-delay:.26s">
-                    <li>{!! $tick !!}Paid by the month</li>
+                    <li>{!! $tick !!}Set up in minutes</li>
                     <li>{!! $tick !!}Tagalog or English</li>
                     <li>{!! $tick !!}Any phone, even offline</li>
                 </ul>

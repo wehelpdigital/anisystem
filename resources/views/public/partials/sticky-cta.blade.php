@@ -16,10 +16,10 @@
     @endphp
     <span class="scta-t {{ $sctaOn ? '' : 'is-over' }}">
         <span class="scta-on">
-            <b><s>{{ $sctaP::money($sctaP::startsWas()) }}</s> {{ $sctaP::money($sctaP::startsAt()) }} a month <i>Promo</i></b>
+            <b><s>{{ $sctaP::money($sctaP::startsWas()) }}</s> {{ $sctaP::money($sctaP::startsAt()) }} <i>Promo</i></b>
             <small>Ends in <span class="scta-clk {{ $sctaLeft >= 86400 ? 'has-days' : '' }}" data-offer-ends="{{ $sctaEnds }}"><span class="scta-dd"><span data-u="d">{{ sprintf('%02d', intdiv($sctaLeft, 86400)) }}</span>d </span><span data-u="h">{{ sprintf('%02d', intdiv($sctaLeft % 86400, 3600)) }}</span>:<span data-u="m">{{ sprintf('%02d', intdiv($sctaLeft % 3600, 60)) }}</span>:<span data-u="s">{{ sprintf('%02d', $sctaLeft % 60) }}</span></span></small>
         </span>
-        <span class="scta-off"><b>Plans start at {{ $sctaP::money($sctaP::startsWas()) }} a month</b><small>Paid by the month. Ready in minutes.</small></span>
+        <span class="scta-off"><b>Plans start at {{ $sctaP::money($sctaP::startsWas()) }}</b><small>Ready in minutes.</small></span>
     </span>
     <a href="{{ route('signup') }}" class="scta-go" tabindex="-1">Start now</a>
 </div>

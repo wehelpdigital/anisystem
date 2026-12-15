@@ -255,7 +255,8 @@
                 {{-- The one price line (2026-12-15), with the offer's clock beside it. --}}
                 <div class="hp-hero-price animate-fade-up has-promo" style="animation-delay:.21s">@include('partials.promo-price', ['tone' => 'dark'])</div>
                 <ul class="hp-trust animate-fade-up" style="animation-delay:.24s">
-                    <li>{!! $tick !!}Paid by the month</li>
+                    {{-- No "Paid by the month" since 2026-12-15 (the owner: "do not mention a month or by the month"). --}}
+                    <li>{!! $tick !!}Works without signal</li>
                     <li>{!! $tick !!}Tagalog and English</li>
                     <li>{!! $tick !!}Set up in minutes</li>
                 </ul>
@@ -2045,13 +2046,24 @@
         background: radial-gradient(85% 52% at 50% 30%, color-mix(in srgb, var(--hs-hue, #7cc35a) 26%, transparent), transparent 72%),
                     radial-gradient(rgb(255 255 255 / .06) 1px, transparent 1.4px) 0 0 / 14px 14px, linear-gradient(180deg, #13200d, #0b1207 70%);
         transition: opacity .6s ease, visibility 0s linear .6s; }
+    /* The drawing and its words are one block, centered in the phone with the same room above and below it, and a
+       short fixed gap between the drawing and the tool's name (2026-12-16, the owner: "there is a huge space padding on
+       top and before the feature name"). The stage takes the drawing's own shape (hero-scenes.js sets its
+       aspect-ratio from the fitted picture), so no empty band is left above or under a picture; a tall picture on a
+       small phone gives up a little size (flex-shrink) instead of pushing the words out. */
+    .hp-sl { justify-content: center; padding: 1.2rem 0 1.15rem; }
     .hp-sl.is-on { z-index: 1; opacity: 1; visibility: visible; transition: opacity .6s ease, visibility 0s; }
-    .hs-stage { position: relative; flex: 1 1 auto; min-height: 0; margin: .75rem .1rem 0; }
+    .hs-stage { position: relative; flex: 0 1 auto; min-height: 0; margin: 0 .1rem; aspect-ratio: 314 / 290; }
     /* The slides' frame is a little wider than the film's (the owner, 2026-12-15: "make the drawing bigger in the
        slider"): the drawings are as wide as the frame lets them be, so a wider frame of the same height draws them
        bigger. */
-    .hp-slides .hp-hf-frame { aspect-ratio: 10 / 16; }
-    .hp-sl-cap { position: relative; z-index: 2; flex: none; display: flex; flex-direction: column; gap: .5rem; padding: .55rem 1.15rem 1.3rem; color: #fff; cursor: auto; }
+    .hp-slides { container-type: inline-size; }
+    /* The frame is as tall as a usual slide needs (2026-12-16): the picture grows with the frame's width, the words
+       under it do not, so the height is a share of the width (85cqw) plus a fixed room for the words (13.5rem). A
+       browser without container units keeps the plain shape. */
+    .hp-slides .hp-hf-frame { aspect-ratio: 10 / 14.6; }
+    @supports (height: 1cqw) { .hp-slides .hp-hf-frame { aspect-ratio: auto; height: calc(85cqw + 13.5rem); } }
+    .hp-sl-cap { position: relative; z-index: 2; flex: none; display: flex; flex-direction: column; gap: .5rem; padding: .85rem 1.15rem 0; color: #fff; cursor: auto; }
     /* The Features tag sits on the frame's top edge, so it never covers a drawing. */
     .hp-sl-tag { position: absolute; z-index: 5; top: 0; left: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .75rem .3rem .6rem;
         border-radius: 999px; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #14210c; background: #f5c518;
@@ -2113,16 +2125,15 @@
         .hp-hero .hp-lede { margin-inline: auto; max-width: 34rem; }
         .hp-hero .hp-hero-acts { width: 100%; justify-content: center; }
         .hp-hero .hp-hero-acts .hp-go { width: 100%; max-width: 26rem; justify-content: center; }
-        .hp-hero .hp-hero-price, .hp-hero .ppr-line, .hp-hero .hp-trust, .hp-hero .ptx, .hp-hero .ptx-ref { justify-content: center; }
-        .hp-hero .ppr, .hp-hero .ppr-on { align-items: center; }
-        .hp-hero .ptx-ref { text-align: left; }
+        .hp-hero .hp-hero-price, .hp-hero .ppr-line, .hp-hero .hp-trust, .hp-hero .ptx-row, .hp-hero .ptx-safe { justify-content: center; }
+        .hp-hero .ppr, .hp-hero .ppr-on, .hp-hero .ptx { align-items: center; }
         .hp-hero.is-filmed .hp-hero-film.hp-slides { margin-top: 1rem; }
     }
     @media (max-width: 419.98px) { .hp-hero .hp-hero-acts .hp-go { padding-inline: 1rem; font-size: .96rem; white-space: nowrap; } }
     @media (min-width: 1024px) {
         .hp-hero.is-filmed .hp-hero-in { grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(3rem, 6vw, 6rem); align-items: center; }
         .hp-hero.is-filmed .hp-hero-film { order: 0; grid-column: 2; grid-row: 1; width: clamp(16rem, calc((100svh - 14rem) * .5625), 23.5rem); }
-        .hp-hero.is-filmed .hp-hero-film.hp-slides { width: clamp(17rem, calc((100svh - 14rem) * .6), 24.5rem); }
+        .hp-hero.is-filmed .hp-hero-film.hp-slides { width: clamp(17rem, calc((100svh - 14rem) * 1.1 - 15rem), 24.5rem); }
         .hp-hero.is-filmed .hp-hero-copy { grid-column: 1; grid-row: 1; max-width: 40rem; }
         .hp-hero.is-filmed .hp-h1 { font-size: clamp(2.8rem, 4.4vw, 4.1rem); }
         .hp-hero.is-filmed .hp-lede { max-width: 35rem; font-size: clamp(1.02rem, 1.3vw, 1.12rem); }

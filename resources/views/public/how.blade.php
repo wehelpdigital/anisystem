@@ -89,7 +89,7 @@
                     <h2 class="hwi-h">Bring your next season to <em>anee.io</em></h2>
                     <p class="hwi-p">{{ $hwEveryTools }} of the {{ $hwAllTools->count() }} tools come with every plan, from the farm calendar to the finders, workers and pay. When to Plant, NPK Plus, Anee and the other analyses are part of anee.io too.</p>
                     <ul class="hwi-pts">
-                        @foreach (['Paid by the month', 'Works at the far lot, without signal', 'Anee answers in Tagalog or English'] as $pt)
+                        @foreach (['Set up in minutes', 'Works at the far lot, without signal', 'Anee answers in Tagalog or English'] as $pt)
                             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{ $pt }}</li>
                         @endforeach
                     </ul>
