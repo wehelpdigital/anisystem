@@ -944,7 +944,8 @@
             o += an('k-mv', { d: 0.5 + i * 0.25, fx: 20 }, rc(182, 44 + i * 36, 12, 12, 3.5, c) + tx(200, 54 + i * 36, n, { z: 11.5, w: 800, c: WHITE }) + tx(200, 68 + i * 36, '₱' + v.toLocaleString('en-US'), { z: 10, c: DIM }));
         });
         o += tx(92, 110, 'Total', { z: 10, c: DIM, a: 'middle', w: 800 }) + num(92, 130, 98500, { pre: '₱', z: 15, w: 900, c: WHITE, a: 'middle', d: 0.3 });
-        return o + res('Every peso, accounted for', 2.4, { ic: 'peso' });
+        // The ring and its list together span about x 17 to 258: moved right so they sit on the middle line, x 160.
+        return at(22, 0, o) + res('Every peso, accounted for', 2.4, { ic: 'peso' });
     } };
 
     SC.profit = { h: LEAF, f: () => {
@@ -1089,10 +1090,14 @@
         stage.innerHTML = `<svg class="hs hs-fit" viewBox="8 0 304 280" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${body}</svg>`;
         // Fitted to what is drawn (each picture leaves a different margin), so it fills the slide's width: measured in
         // its finished state with the moves held, before the first frame shows anything.
+        // Fitted the same distance either side of x 160, the line every picture is drawn on (its answer pill sits there),
+        // so the picture stays in the middle of the phone even when a chip, a cloud or a part that fades out reaches
+        // further on one side than the other (2026-12-15, the owner: "some slides are not centered in the phone").
         const svg = stage.firstElementChild;
         try {
-            const b = svg.getBBox(), pad = 5;
-            if (b.width > 60 && b.height > 60) svg.setAttribute('viewBox', [b.x - pad, b.y - pad, b.width + pad * 2, b.height + pad * 2].map((v) => v.toFixed(1)).join(' '));
+            const b = svg.getBBox(), pad = 5, mid = 160;
+            const half = Math.max(mid - b.x, b.x + b.width - mid) + pad;
+            if (b.width > 60 && b.height > 60) svg.setAttribute('viewBox', [mid - half, b.y - pad, half * 2, b.height + pad * 2].map((v) => v.toFixed(1)).join(' '));
         } catch (_) { /* not drawn yet: the plain box stays */ }
         svg.classList.remove('hs-fit');
         slide.dataset.hsDone = '1';
