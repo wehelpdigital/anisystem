@@ -8,21 +8,17 @@ namespace App\Support;
  * Real farmers come first and only: the testimonials the owner writes in the mother app (AniSystem > Landing page >
  * Testimonials), read through LandingPage. While that list is empty the slider shows SAMPLES, the owner's choice the
  * same day ("just create them and their names for now i will change later", then "Public, labeled as samples" when
- * asked): seven made up farmers on stock portraits, one line under the slider saying they are examples
- * (SAMPLE_LABEL), no stars, no review markup. In Tagalog, label and heading too, since the same day (the owner: "make it tagalog"). They go away by themselves the moment one real testimonial is saved in the mother.
- * Never move a sample into the real list, and never draw the samples without the SAMPLE_LABEL line.
+ * asked): seven made up farmers on stock portraits, no stars, no review markup, in Tagalog since the same day (the
+ * owner: "make it tagalog"). They go away by themselves the moment one real testimonial is saved in the mother.
+ * The owner then had every sample label taken off: the per card label, the note line, the heading ("also remove
+ * this", three times). With nothing left saying they are examples, the samples are drawn ONLY for admins (a preview
+ * of the slider); visitors and members see no slider until a real story is saved, and then it shows to everyone.
+ * Never move a sample into the real list, and never show the unlabeled samples to the public.
  */
 final class FarmerStories
 {
-    /**
-     * The one line under the slider whenever samples show (in Tagalog since 2026-12-16, the owner: "make it tagalog").
-     * The owner then asked to "remove the sample story. photo is an illustration"; the per card label became this
-     * single line instead, and it stays: without it the made up farmers read as real buyers on a pay page.
-     */
-    public const SAMPLE_LABEL = 'Halimbawa lamang ang mga kuwentong ito. Ilustrasyon ang mga larawan.';
-
-    /** The samples' heading. */
-    public const SAMPLE_HEAD = 'Kuwento ng mga magsasaka';
+    /** The slider's name for screen readers while the admin preview shows the samples (no heading is drawn). */
+    public const SAMPLE_HEAD = 'Halimbawang kuwento ng mga magsasaka';
 
     /** Seven sample farmers, in Tagalog: name, what they grow, where, the result, their words, the picture in public/images/site/stories. */
     public const SAMPLES = [
@@ -43,7 +39,8 @@ final class FarmerStories
     ];
 
     /**
-     * The stories to draw: the real testimonials when the owner has written any, else the labeled samples.
+     * The stories to draw: the real testimonials when the owner has written any, else the samples for an admin only,
+     * else nothing.
      *
      * @return array{head: string, items: array<int, array>, samples: bool}
      */
@@ -62,12 +59,27 @@ final class FarmerStories
         if ($real) {
             return ['head' => $head, 'items' => $real, 'samples' => false];
         }
+        if (! self::previewer()) {
+            return ['head' => $head, 'items' => [], 'samples' => false];
+        }
 
         return [
             'head' => self::SAMPLE_HEAD,
             'items' => array_map(fn ($s) => $s + ['photoUrl' => asset('images/site/stories/' . $s['photo']), 'rating' => 0, 'sample' => true], self::SAMPLES),
             'samples' => true,
         ];
+    }
+
+    /** An admin (not a member looked at through impersonation) sees the samples as a preview. */
+    private static function previewer(): bool
+    {
+        try {
+            $user = auth()->user();
+
+            return $user && $user->isSuperAdmin();
+        } catch (\Throwable $e) {
+            return false;
+        }
     }
 
     /** Only an entry with a name and either words or a result is drawn; at most twelve. */

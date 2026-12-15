@@ -3,8 +3,9 @@
      the one the owner keeps in the mother app (AniSystem > Landing page > Testimonials: name, what they grow, where,
      their words, the result in numbers, stars, photo), read through App\Support\FarmerStories, the same list the ads
      landing page shows. While it is empty, FarmerStories gives seven SAMPLES in Tagalog (the owner's choice, "for
-     now"), drawn without stars, with ONE line under the slider saying they are examples. That line stays whenever a
-     sample shows (the owner asked to remove it; kept, see FarmerStories).
+     now"), drawn without stars. The owner had every sample label and the heading removed, so the samples show to
+     admins only, as a preview; the public sees the slider once a real story is saved (see FarmerStories). No visible
+     heading: the section is named for screen readers only.
 
      One story at a time (the owner, same day: "just have one appear at a time with in and out effect and bar timer"):
      the cards share one grid cell so the box keeps the tallest card's height; the one going out slides left and fades,
@@ -26,8 +27,7 @@
     $fsMany = count($fsList) > 1;
 @endphp
 @if ($fsList)
-<section class="fs" data-fs aria-labelledby="fsHead" aria-roledescription="carousel">
-    <h3 class="fs-h" id="fsHead">{{ $fsHead }}</h3>
+<section class="fs" data-fs aria-label="{{ $fsHead }}" aria-roledescription="carousel">
     <div class="fs-stage" data-fs-stage>
         <ul class="fs-cards" aria-live="off">
             @foreach ($fsList as $n => $t)
@@ -79,16 +79,12 @@
             @endforeach
         </div>
     @endif
-    @if ($fsGot['samples'])
-        <p class="fs-note">{{ \App\Support\FarmerStories::SAMPLE_LABEL }}</p>
-    @endif
 </section>
 
 @once
 <style>
     /* overflow-x clip: a card sliding in or out never widens the page; the side margin keeps the cards' shadows. */
     .fs { --fs-ms: 6500ms; margin: 1.6rem -.6rem 0; padding: 0 .6rem; overflow-x: clip; }
-    .fs-h { margin: 0 0 .75rem; text-align: center; font-family: var(--font-heading); font-size: 1.1rem; font-weight: 800; color: #14210c; text-wrap: balance; }
     .fs-stage { position: relative; max-width: 36rem; margin: 0 auto; }
     /* Every card in the same cell: the box is as tall as the tallest story, so nothing below it jumps. */
     .fs-cards { display: grid; margin: 0; padding: .25rem .15rem .4rem; list-style: none; touch-action: pan-y; }
@@ -129,8 +125,6 @@
     .fs-dots button::after { content: ''; width: .45rem; height: .45rem; border-radius: 999px; background: #d1d9c6; transition: width .25s cubic-bezier(.22, 1, .36, 1), background .25s ease; }
     .fs-dots button.is-on::after { width: 1.2rem; background: #4a7c2a; }
     .fs-dots button:focus-visible { outline: 2px solid #f5c518; outline-offset: 1px; border-radius: .4rem; }
-    .fs-note { margin: .5rem 0 0; text-align: center; color: #8a9180; font-size: .72rem; font-weight: 600; }
-    html.dark .fs-h { color: #f3f4f6; }
     html.dark .fs-card { background: linear-gradient(180deg, #16220f 0, #111827 6.5rem); border-color: #1f2937; }
     html.dark .fs-mark { color: #22341a; }
     html.dark .fs-name b { color: #f3f4f6; }
@@ -142,7 +136,6 @@
     html.dark .fs-bar { background: #1f2937; }
     html.dark .fs-dots button::after { background: #374151; }
     html.dark .fs-dots button.is-on::after { background: #a8cc7e; }
-    html.dark .fs-note { color: #6b7280; }
     /* The smallest phones: a smaller face leaves the name room for one line. */
     @media (max-width: 359px) {
         .fs-card { padding: 1.15rem 1.1rem 1.15rem; }
