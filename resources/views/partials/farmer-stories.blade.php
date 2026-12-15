@@ -1,26 +1,20 @@
 {{-- Farmers' own words under the plan card (2026-12-16, the owner: "make this a testimonial slider in the pricing or
      purchase page below the gcash icons ... their yield ... name ... and location"). REAL FARMERS ONLY: the list is
      the one the owner keeps in the mother app (AniSystem > Landing page > Testimonials: name, what they grow, where,
-     their words, the result in numbers, stars, photo), read through App\Support\LandingPage, the same list the ads
-     landing page shows. Nothing is written in code, and with no entry the section is not drawn at all.
+     their words, the result in numbers, stars, photo), read through App\Support\FarmerStories, the same list the ads
+     landing page shows. While it is empty, FarmerStories gives seven SAMPLES (the owner's choice, "for now"), each
+     card marked "Sample story. Photo is an illustration." and drawn without stars.
 
      @include('partials.farmer-stories')            // under the plan wizard on /pricing, /signup and /plans
-     $fsItems may be passed to draw another list. --}}
+     $fsItems may be passed to draw another list (real entries, no label). --}}
 @php
-    $fsAll = isset($fsItems) && is_array($fsItems) ? $fsItems : [];
-    $fsHead = 'Farmers who plan with anee.io';
-    if (! isset($fsItems)) {
-        try {
-            $fsLp = \App\Support\LandingPage::content();
-            $fsAll = (array) ($fsLp['testimonials']['items'] ?? []);
-            $fsHead = trim((string) ($fsLp['testimonials']['headline'] ?? '')) ?: $fsHead;
-        } catch (\Throwable $e) {
-            $fsAll = [];
-        }
+    if (isset($fsItems) && is_array($fsItems)) {
+        $fsGot = ['head' => 'Farmers who plan with anee.io', 'items' => \App\Support\FarmerStories::usable($fsItems), 'samples' => false];
+    } else {
+        $fsGot = \App\Support\FarmerStories::get();
     }
-    // Only an entry with a name and either words or a result is drawn.
-    $fsList = array_values(array_slice(array_filter($fsAll, fn ($t) => is_array($t) && trim((string) ($t['name'] ?? '')) !== ''
-        && (trim((string) ($t['quote'] ?? '')) !== '' || trim((string) ($t['result'] ?? '')) !== '')), 0, 12));
+    $fsHead = $fsGot['head'];
+    $fsList = $fsGot['items'];
 @endphp
 @if ($fsList)
 <section class="fs" data-fs aria-labelledby="fsHead">
@@ -30,11 +24,12 @@
         <ul class="fs-track" data-fs-track tabindex="0" aria-label="Farmers' stories, swipe left or right">
             @foreach ($fsList as $n => $t)
                 @php
-                    $fsPhoto = \App\Support\LandingPage::photoUrl($t['photo'] ?? null);
+                    $fsSample = ! empty($t['sample']);
+                    $fsPhoto = $fsSample ? ($t['photoUrl'] ?? null) : \App\Support\LandingPage::photoUrl($t['photo'] ?? null);
                     $fsWho = collect([$t['role'] ?? '', $t['location'] ?? ''])->map(fn ($v) => trim((string) $v))->filter()->implode(' · ');
                     $fsStars = min(5, max(0, (int) ($t['rating'] ?? 0)));
                 @endphp
-                <li class="fs-card" style="--d: {{ $n }}">
+                <li class="fs-card {{ $fsSample ? 'is-sample' : '' }}" style="--d: {{ $n }}">
                     <div class="fs-who">
                         @if ($fsPhoto)
                             <img class="fs-face" src="{{ $fsPhoto }}" alt="{{ $t['name'] }}" loading="lazy" width="112" height="112">
@@ -49,7 +44,9 @@
                     @if (trim((string) ($t['quote'] ?? '')) !== '')
                         <blockquote class="fs-quote">“{{ trim((string) $t['quote']) }}”</blockquote>
                     @endif
-                    @if ($fsStars > 0)
+                    @if ($fsSample)
+                        <p class="fs-sample">{{ \App\Support\FarmerStories::SAMPLE_LABEL }}</p>
+                    @elseif ($fsStars > 0)
                         <span class="fs-stars" role="img" aria-label="{{ $fsStars }} out of 5">{{ str_repeat('★', $fsStars) }}</span>
                     @endif
                 </li>
@@ -88,6 +85,8 @@
     .fs-result svg { flex: none; width: 1.25rem; height: 1.25rem; color: #4a7c2a; }
     .fs-quote { margin: 0; color: #374151; font-size: .92rem; line-height: 1.55; font-weight: 600; }
     .fs-stars { color: #eab308; letter-spacing: .12em; font-size: .95rem; margin-top: auto; }
+    /* A sample says so on its own card, every time. */
+    .fs-sample { margin: auto 0 0; padding-top: .55rem; border-top: 1px dashed #dfe7d4; color: #6b7280; font-size: .74rem; font-weight: 700; }
     .fs-arrow { position: absolute; top: 42%; z-index: 2; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 0; border-radius: 999px; background: #fff; color: #14210c; cursor: pointer;
         box-shadow: 0 4px 14px rgba(20, 33, 12, .18); transition: opacity .2s ease, transform .2s ease; }
     .fs-arrow:hover { transform: scale(1.06); }
@@ -105,6 +104,7 @@
     html.dark .fs-name small { color: #a3b18a; }
     html.dark .fs-result { background: #1c2e10; color: #d9f99d; }
     html.dark .fs-quote { color: #d1d5db; }
+    html.dark .fs-sample { color: #9ca3af; border-top-color: #374151; }
     html.dark .fs-face { box-shadow: 0 0 0 3px #111827, 0 0 0 4px #2e4a1b; }
     html.dark .fs-arrow { background: #1f2937; color: #f3f4f6; }
     @media (prefers-reduced-motion: reduce) { .fs-card, .fs-arrow, .fs-dots i { animation: none; transition: none; } }
