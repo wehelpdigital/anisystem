@@ -9,8 +9,9 @@
      One story at a time (the owner, same day: "just have one appear at a time with in and out effect and bar timer"):
      the cards share one grid cell so the box keeps the tallest card's height; the one going out slides left and fades,
      the next slides in from the right; a bar fills under the card and the next story comes when it is full. Hover,
-     keyboard focus or a hidden tab pauses the bar; a swipe, the arrows or a dot change the story by hand. With reduced
-     motion there is no bar and no turning by itself.
+     keyboard focus or a hidden tab pauses the bar; a swipe, a dot or the arrow keys change the story by hand (no
+     arrow buttons since the owner's "remove the left and right arrow"). With reduced motion there is no bar and no
+     turning by itself. Wide cards with the photo, name, crop and place, the yield's number set large, then the words.
 
      @include('partials.farmer-stories')            // under the plan wizard on /pricing, /signup and /plans
      $fsItems may be passed to draw another list (real entries). --}}
@@ -28,31 +29,40 @@
 <section class="fs" data-fs aria-labelledby="fsHead" aria-roledescription="carousel">
     <h3 class="fs-h" id="fsHead">{{ $fsHead }}</h3>
     <div class="fs-stage" data-fs-stage>
-        @if ($fsMany)
-            <button type="button" class="fs-arrow fs-prev" data-fs-dir="-1" aria-label="Previous story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg></button>
-        @endif
         <ul class="fs-cards" aria-live="off">
             @foreach ($fsList as $n => $t)
                 @php
                     $fsSample = ! empty($t['sample']);
                     $fsPhoto = $fsSample ? ($t['photoUrl'] ?? null) : \App\Support\LandingPage::photoUrl($t['photo'] ?? null);
-                    $fsWho = collect([$t['role'] ?? '', $t['location'] ?? ''])->map(fn ($v) => trim((string) $v))->filter()->implode(' · ');
+                    $fsRole = trim((string) ($t['role'] ?? ''));
+                    $fsWhere = trim((string) ($t['location'] ?? ''));
                     $fsStars = $fsSample ? 0 : min(5, max(0, (int) ($t['rating'] ?? 0)));
+                    // "7.5 tonelada ng palay kada ektarya": the number set large, the words beside it.
+                    $fsResult = trim((string) ($t['result'] ?? ''));
+                    $fsNum = preg_match('/^([\d][\d.,]*)\s+(.+)$/u', $fsResult, $fsM) ? [$fsM[1], $fsM[2]] : null;
                 @endphp
                 <li class="fs-card {{ $n === 0 ? 'is-on' : '' }}" data-fs-card aria-roledescription="slide" aria-label="{{ ($n + 1) . ' / ' . count($fsList) }}" @if ($n !== 0) aria-hidden="true" @endif>
+                    <span class="fs-mark" aria-hidden="true">“</span>
                     <div class="fs-who">
                         @if ($fsPhoto)
-                            <img class="fs-face" src="{{ $fsPhoto }}" alt="{{ $t['name'] }}" loading="lazy" width="112" height="112">
+                            <img class="fs-face" src="{{ $fsPhoto }}" alt="{{ $t['name'] }}" loading="lazy" width="144" height="144">
                         @else
                             <span class="fs-face fs-ini" aria-hidden="true">{{ mb_strtoupper(mb_substr(trim((string) $t['name']), 0, 1)) }}</span>
                         @endif
-                        <span class="fs-name"><b>{{ $t['name'] }}</b>@if ($fsWho !== '')<small>{{ $fsWho }}</small>@endif</span>
+                        <span class="fs-name">
+                            <b>{{ $t['name'] }}</b>
+                            @if ($fsRole !== '')<small>{{ $fsRole }}</small>@endif
+                            @if ($fsWhere !== '')<small class="fs-where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>{{ $fsWhere }}</small>@endif
+                        </span>
                     </div>
-                    @if (trim((string) ($t['result'] ?? '')) !== '')
-                        <p class="fs-result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 17l5-5 4 4 7-8m0 0h-5m5 0v5"/></svg><span>{{ $t['result'] }}</span></p>
+                    @if ($fsResult !== '')
+                        <p class="fs-result">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 17l5-5 4 4 7-8m0 0h-5m5 0v5"/></svg>
+                            @if ($fsNum)<span><b>{{ $fsNum[0] }}</b> {{ $fsNum[1] }}</span>@else<span>{{ $fsResult }}</span>@endif
+                        </p>
                     @endif
                     @if (trim((string) ($t['quote'] ?? '')) !== '')
-                        <blockquote class="fs-quote">“{{ trim((string) $t['quote']) }}”</blockquote>
+                        <blockquote class="fs-quote">{{ trim((string) $t['quote']) }}</blockquote>
                     @endif
                     @if ($fsStars > 0)
                         <span class="fs-stars" role="img" aria-label="{{ $fsStars }} out of 5">{{ str_repeat('★', $fsStars) }}</span>
@@ -60,9 +70,6 @@
                 </li>
             @endforeach
         </ul>
-        @if ($fsMany)
-            <button type="button" class="fs-arrow fs-next" data-fs-dir="1" aria-label="Next story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg></button>
-        @endif
     </div>
     @if ($fsMany)
         <div class="fs-bar" aria-hidden="true"><i data-fs-bar></i></div>
@@ -79,13 +86,14 @@
 
 @once
 <style>
-    .fs { --fs-ms: 6500ms; margin-top: 1.6rem; }
+    /* overflow-x clip: a card sliding in or out never widens the page; the side margin keeps the cards' shadows. */
+    .fs { --fs-ms: 6500ms; margin: 1.6rem -.6rem 0; padding: 0 .6rem; overflow-x: clip; }
     .fs-h { margin: 0 0 .75rem; text-align: center; font-family: var(--font-heading); font-size: 1.1rem; font-weight: 800; color: #14210c; text-wrap: balance; }
-    .fs-stage { position: relative; max-width: 26rem; margin: 0 auto; }
+    .fs-stage { position: relative; max-width: 36rem; margin: 0 auto; }
     /* Every card in the same cell: the box is as tall as the tallest story, so nothing below it jumps. */
     .fs-cards { display: grid; margin: 0; padding: .25rem .15rem .4rem; list-style: none; touch-action: pan-y; }
-    .fs-card { grid-area: 1 / 1; display: flex; flex-direction: column; gap: .75rem; padding: 1.15rem 1.15rem 1.05rem; border-radius: 1.15rem;
-        background: #fff; border: 1px solid #e5ecdc; box-shadow: 0 1px 2px rgba(20, 33, 12, .05), 0 12px 28px -16px rgba(20, 33, 12, .3);
+    .fs-card { position: relative; overflow: hidden; grid-area: 1 / 1; display: flex; flex-direction: column; gap: .95rem; padding: 1.4rem 1.4rem 1.35rem; border-radius: 1.4rem;
+        background: linear-gradient(180deg, #f4f9ec 0, #fff 6.5rem); border: 1px solid #e2ead6; box-shadow: 0 1px 2px rgba(20, 33, 12, .05), 0 18px 36px -20px rgba(20, 33, 12, .32);
         opacity: 0; visibility: hidden; transform: translateX(2.2rem) scale(.98);
         transition: opacity .5s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .55s; }
     .fs-card.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
@@ -93,26 +101,25 @@
     .fs.is-back .fs-card { transform: translateX(-2.2rem) scale(.98); }
     .fs.is-back .fs-card.is-on { transform: none; }
     .fs.is-back .fs-card.is-out { transform: translateX(2.2rem) scale(.98); }
-    .fs-who { display: flex; align-items: center; gap: .75rem; }
-    .fs-face { flex: none; width: 3.5rem; height: 3.5rem; border-radius: 999px; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 0 0 4px #d6e4c4; }
-    .fs-ini { display: grid; place-items: center; background: #e4efd4; color: #2d5016; font-weight: 900; font-size: 1.3rem; }
-    .fs-name { min-width: 0; line-height: 1.25; }
-    .fs-name b { display: block; color: #14210c; font-weight: 800; font-size: 1rem; }
-    .fs-name small { display: block; margin-top: .15rem; color: #5b6b4c; font-size: .8rem; font-weight: 600; }
-    /* The number is what the eye should land on. */
-    .fs-result { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .6rem .8rem; border-radius: .85rem; background: #ecfccb; color: #1f3a0e; font-weight: 900; font-size: 1.02rem; line-height: 1.25; }
-    .fs-result svg { flex: none; width: 1.25rem; height: 1.25rem; color: #4a7c2a; }
-    .fs-quote { margin: 0; color: #374151; font-size: .92rem; line-height: 1.55; font-weight: 600; }
+    /* A large quotation mark in the corner, quiet behind the words. */
+    .fs-mark { position: absolute; top: -.6rem; right: 1rem; font-family: Georgia, 'Times New Roman', serif; font-size: 6.5rem; line-height: 1; color: #dfeccd; pointer-events: none; }
+    .fs-who { position: relative; display: flex; align-items: center; gap: .9rem; }
+    .fs-face { flex: none; width: 4.5rem; height: 4.5rem; border-radius: 999px; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #b9d796, 0 8px 18px -8px rgba(20, 33, 12, .45); }
+    .fs-ini { display: grid; place-items: center; background: #e4efd4; color: #2d5016; font-weight: 900; font-size: 1.6rem; }
+    .fs-name { min-width: 0; line-height: 1.3; }
+    .fs-name b { display: block; color: #14210c; font-family: var(--font-heading); font-weight: 800; font-size: 1.12rem; }
+    .fs-name small { display: block; margin-top: .12rem; color: #4b5a3e; font-size: .84rem; font-weight: 600; }
+    .fs-name .fs-where { display: flex; align-items: center; gap: .25rem; color: #6b7a5e; font-weight: 700; }
+    .fs-where svg { flex: none; width: .9rem; height: .9rem; color: #4a7c2a; }
+    /* The yield is what the eye should land on: its number set large. */
+    .fs-result { position: relative; display: flex; align-items: center; gap: .65rem; margin: 0; padding: .75rem .95rem; border-radius: 1rem;
+        background: linear-gradient(135deg, #ecfccb, #f7fde8); box-shadow: inset 0 0 0 1px #d9f0b5; color: #1f3a0e; font-weight: 800; font-size: .98rem; line-height: 1.3; }
+    .fs-result svg { flex: none; width: 1.6rem; height: 1.6rem; padding: .3rem; border-radius: .6rem; background: #4a7c2a; color: #fff; }
+    .fs-result b { font-family: var(--font-heading); font-size: 1.55rem; font-weight: 900; color: #14210c; letter-spacing: -.01em; margin-right: .15rem; }
+    .fs-quote { position: relative; margin: 0; padding-left: .9rem; border-left: 3px solid #f5c518; color: #374151; font-size: .98rem; line-height: 1.6; font-weight: 600; }
     .fs-stars { color: #eab308; letter-spacing: .12em; font-size: .95rem; margin-top: auto; }
-    .fs-arrow { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; margin-top: -1.15rem; border: 0; border-radius: 999px;
-        background: #fff; color: #14210c; cursor: pointer; box-shadow: 0 4px 14px rgba(20, 33, 12, .18); transition: transform .2s ease; }
-    .fs-arrow:hover { transform: scale(1.07); }
-    .fs-arrow svg { width: 1.05rem; height: 1.05rem; }
-    .fs-prev { left: -1.1rem; }
-    .fs-next { right: -1.1rem; }
-    @media (hover: none) { .fs-arrow { display: none; } }
     /* The timer: fills while a story shows; the next one comes when it is full. */
-    .fs-bar { max-width: 26rem; height: .28rem; margin: .55rem auto 0; border-radius: 999px; background: #e3ead9; overflow: hidden; }
+    .fs-bar { max-width: 36rem; height: .28rem; margin: .55rem auto 0; border-radius: 999px; background: #e3ead9; overflow: hidden; }
     .fs-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #4a7c2a, #f5c518); transform: scaleX(0); transform-origin: left center; }
     .fs-bar i.is-run { animation: fsBar var(--fs-ms) linear forwards; }
     .fs.is-paused .fs-bar i { animation-play-state: paused; }
@@ -124,17 +131,24 @@
     .fs-dots button:focus-visible { outline: 2px solid #f5c518; outline-offset: 1px; border-radius: .4rem; }
     .fs-note { margin: .5rem 0 0; text-align: center; color: #8a9180; font-size: .72rem; font-weight: 600; }
     html.dark .fs-h { color: #f3f4f6; }
-    html.dark .fs-card { background: #111827; border-color: #1f2937; }
+    html.dark .fs-card { background: linear-gradient(180deg, #16220f 0, #111827 6.5rem); border-color: #1f2937; }
+    html.dark .fs-mark { color: #22341a; }
     html.dark .fs-name b { color: #f3f4f6; }
-    html.dark .fs-name small { color: #a3b18a; }
-    html.dark .fs-result { background: #1c2e10; color: #d9f99d; }
+    html.dark .fs-name small, html.dark .fs-name .fs-where { color: #a3b18a; }
+    html.dark .fs-result { background: #1c2e10; box-shadow: inset 0 0 0 1px #2e4a1b; color: #d9f99d; }
+    html.dark .fs-result b { color: #ecfccb; }
     html.dark .fs-quote { color: #d1d5db; }
-    html.dark .fs-face { box-shadow: 0 0 0 3px #111827, 0 0 0 4px #2e4a1b; }
-    html.dark .fs-arrow { background: #1f2937; color: #f3f4f6; }
+    html.dark .fs-face { box-shadow: 0 0 0 3px #111827, 0 0 0 5px #2e4a1b; }
     html.dark .fs-bar { background: #1f2937; }
     html.dark .fs-dots button::after { background: #374151; }
     html.dark .fs-dots button.is-on::after { background: #a8cc7e; }
     html.dark .fs-note { color: #6b7280; }
+    /* The smallest phones: a smaller face leaves the name room for one line. */
+    @media (max-width: 359px) {
+        .fs-card { padding: 1.15rem 1.1rem 1.15rem; }
+        .fs-face { width: 3.6rem; height: 3.6rem; }
+        .fs-who { gap: .75rem; }
+    }
     @media (prefers-reduced-motion: reduce) {
         .fs-card, .fs-dots button::after { transition: none; transform: none !important; }
         .fs-bar { display: none; }
@@ -182,9 +196,6 @@
         fs.addEventListener('focusin', function () { hold('focus', true); });
         fs.addEventListener('focusout', function () { hold('focus', false); });
         document.addEventListener('visibilitychange', function () { hold('tab', document.hidden); });
-        [].forEach.call(fs.querySelectorAll('[data-fs-dir]'), function (b) {
-            b.addEventListener('click', function () { var d = Number(b.dataset.fsDir); show(at + d, d < 0); });
-        });
         [].forEach.call(dots, function (d) {
             d.addEventListener('click', function () { var n = Number(d.dataset.fsDot); show(n, n < at); });
         });
