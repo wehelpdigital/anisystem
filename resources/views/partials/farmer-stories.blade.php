@@ -102,7 +102,7 @@
     .fs.is-back .fs-card.is-on { transform: none; }
     .fs.is-back .fs-card.is-out { transform: translateX(2.2rem) scale(.98); }
     /* A large quotation mark in the corner, quiet behind the words. */
-    .fs-mark { position: absolute; top: -.6rem; right: 1rem; font-family: Georgia, 'Times New Roman', serif; font-size: 6.5rem; line-height: 1; color: #dfeccd; pointer-events: none; }
+    .fs-mark { position: absolute; top: -.1rem; right: .55rem; font-family: Georgia, 'Times New Roman', serif; font-size: 6.5rem; line-height: 1; color: #dfeccd; pointer-events: none; }
     .fs-who { position: relative; display: flex; align-items: center; gap: .9rem; }
     .fs-face { flex: none; width: 4.5rem; height: 4.5rem; border-radius: 999px; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #b9d796, 0 8px 18px -8px rgba(20, 33, 12, .45); }
     .fs-ini { display: grid; place-items: center; background: #e4efd4; color: #2d5016; font-weight: 900; font-size: 1.6rem; }
