@@ -70,7 +70,7 @@
             'It runs in the browser of any phone, tablet or computer, installs in one tap without the Play Store, and keeps working offline.', $feat('offline-farm-app'), 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z'],
         ['Help in your own language', 'Software nobody understands is software nobody opens after the first week.',
             'A short video on every screen, Taglish tags on technical words, and Anee answering in Tagalog, Bisaya, Ilocano or English.', $feat('ai-agricultural-technician'), 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z'],
-        ['Priced in pesos, paid by the month', 'License fees, setup fees and dollar prices make most farm software a gamble before you have used it.',
+        ['Priced in pesos', 'License fees, setup fees and dollar prices make most farm software a gamble before you have used it.',
             $line . ' No setup fee, paid through ' . $pay . '.', route('pricing'), 'M7 7h.01M3 12l9-9h8v8l-9 9-8-8z'],
     ];
 
@@ -93,7 +93,7 @@
         ['Weather, typhoons and satellite per lot', ['sheet' => ['n', 'Not included'], 'acct' => ['n', 'Not included'], 'abroad' => ['p', 'A general forecast'], 'store' => ['n', 'Rarely'], 'anee' => ['y', 'Each lot, and 20 years per town']]],
         ['Works in the field without signal', ['sheet' => ['p', 'On a computer'], 'acct' => ['n', 'Office only'], 'abroad' => ['p', 'It varies'], 'store' => ['p', 'It varies'], 'anee' => ['y', 'Keeps working offline']]],
         ['Tagalog and help on every screen', ['sheet' => ['p', 'Only what you type'], 'acct' => ['n', 'Rarely'], 'abroad' => ['n', 'Rarely'], 'store' => ['p', 'Sometimes'], 'anee' => ['y', 'Videos, Taglish tags, Anee']]],
-        ['Priced in pesos, by the month', ['sheet' => ['y', 'Often free'], 'acct' => ['n', 'License and setup fees'], 'abroad' => ['n', 'Usually in dollars'], 'store' => ['y', 'Often free, with ads'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true) . ' a month, no setup fee']]],
+        ['Priced in pesos', ['sheet' => ['y', 'Often free'], 'acct' => ['n', 'License and setup fees'], 'abroad' => ['n', 'Usually in dollars'], 'store' => ['y', 'Often free, with ads'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true) . ', no setup fee']]],
         ['Answers about your own field', ['sheet' => ['n', 'No'], 'acct' => ['n', 'No'], 'abroad' => ['p', 'Some reports'], 'store' => ['n', 'No'], 'anee' => ['y', 'Anee reads your lot first']]],
     ];
 

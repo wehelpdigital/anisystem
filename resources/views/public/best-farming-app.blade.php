@@ -57,7 +57,7 @@
         ['The best month to sell', ['note' => ['p', 'Word of mouth'], 'chat' => ['n', 'No local prices'], 'store' => ['n', 'Rarely'], 'abroad' => ['n', 'Other markets'], 'anee' => ['y', 'Market Price Forecast']]],
         ['Your season, costs and harvest kept', ['note' => ['p', 'If you write it'], 'chat' => ['n', 'Nothing is kept'], 'store' => ['n', 'Rarely'], 'abroad' => ['y', 'Usually'], 'anee' => ['y', 'Per lot, per season']]],
         ['Tagalog and Taglish', ['note' => ['y', 'You write it'], 'chat' => ['y', 'In general terms'], 'store' => ['p', 'Sometimes'], 'abroad' => ['n', 'Rarely'], 'anee' => ['y', 'Tagalog, Bisaya, Ilocano, English']]],
-        ['Priced in pesos', ['note' => ['y', 'Almost free'], 'chat' => ['p', 'Often in dollars'], 'store' => ['y', 'Usually'], 'abroad' => ['n', 'Often in dollars'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true) . ' a month']]],
+        ['Priced in pesos', ['note' => ['y', 'Almost free'], 'chat' => ['p', 'Often in dollars'], 'store' => ['y', 'Usually'], 'abroad' => ['n', 'Often in dollars'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true)]]],
     ];
 
     $faqs = [

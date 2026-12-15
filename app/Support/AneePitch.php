@@ -187,7 +187,10 @@ class AneePitch
         return array_values(array_unique(array_merge($first, $rest)));
     }
 
-    /** Schema offers (2026-12-15): one offer, where the plans start, by the month. */
+    /**
+     * Schema offers (2026-12-15): one offer, where the plans start. No month in it since 2026-12-16 (the owner: "clear
+     * them all except the pricing page and plan picker"): no "a month" in the words and no per month unit.
+     */
     public static function offers(): array
     {
         $price = (string) Plans::startsFor();   // this visitor's price, the one the page shows (a crawler meets a fresh clock)
@@ -195,8 +198,7 @@ class AneePitch
         return [[
             '@type' => 'Offer', 'name' => 'anee.io plans', 'price' => $price, 'priceCurrency' => 'PHP',
             'url' => route('pricing'), 'availability' => 'https://schema.org/InStock',
-            'priceSpecification' => ['@type' => 'UnitPriceSpecification', 'price' => $price, 'priceCurrency' => 'PHP', 'unitText' => 'MONTH'],
-            'description' => 'Plans start at PHP ' . $price . ' a month: the How to Plant Library, the pest, disease, weed and nutrient finders, the Variety Finder and Latest in Agriculture, with your farm calendar and records.',
+            'description' => 'Plans start at PHP ' . $price . ': the How to Plant Library, the pest, disease, weed and nutrient finders, the Variety Finder and Latest in Agriculture, with your farm calendar and records.',
         ]];
     }
 

@@ -126,7 +126,7 @@
             ['A crew paid by the day', ['note' => ['p', 'By hand'], 'sheet' => ['p', 'If you build it'], 'abroad' => ['p', 'In some apps'], 'chat' => ['n', 'Not included'], 'anee' => ['y', 'Attendance and payroll']]],
             ['Works without signal', ['note' => ['y', 'Paper works anywhere'], 'sheet' => ['p', 'On a computer'], 'abroad' => ['p', 'It varies'], 'chat' => ['n', 'Needs the internet'], 'anee' => ['y', 'Keeps working offline']]],
             ['Answers about your own field', ['note' => ['n', 'No'], 'sheet' => ['n', 'No'], 'abroad' => ['p', 'Some reports'], 'chat' => ['p', 'Only what you tell it'], 'anee' => ['y', 'Anee reads your lot first']]],
-            ['A small farm\'s price', ['note' => ['y', 'A notebook costs little'], 'sheet' => ['y', 'Often free'], 'abroad' => ['n', 'Usually in dollars'], 'chat' => ['p', 'A free tier, no farm records'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true) . ' a month']]],
+            ['A small farm\'s price', ['note' => ['y', 'A notebook costs little'], 'sheet' => ['y', 'Often free'], 'abroad' => ['n', 'Usually in dollars'], 'chat' => ['p', 'A free tier, no farm records'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true)]]],
         ];
     } else {
         $cols = ['sheet' => ['A spreadsheet', 'Spreadsheet'], 'acct' => ['Accounting software', 'Accounting'], 'abroad' => ['Farm software made abroad', 'From abroad'], 'store' => ['An input brand\'s app', 'Brand app'], 'anee' => ['anee.io', 'anee.io']];

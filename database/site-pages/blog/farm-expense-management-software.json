@@ -16,7 +16,7 @@
     "cost of production",
     "profit per season"
   ],
-  "excerpt": "The best value farm expense management software records each cost where it happens and turns it into a real profit figure, and the best kind also helps you spend less. anee.io counts the fertilizer each lot needs with NPK Plus and lists only registered products for the pest you found, so no bag or bottle is wasted. Then it tracks materials, labor and services. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Judge the price per crop, not per month.",
+  "excerpt": "The best value farm expense management software records each cost where it happens and turns it into a real profit figure, and the best kind also helps you spend less. anee.io counts the fertilizer each lot needs with NPK Plus and lists only registered products for the pest you found, so no bag or bottle is wasted. Then it tracks materials, labor and services. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Judge the price per crop.",
   "heroImage": {
     "src": "/images/site/lp/report-money.webp",
     "alt": "Season report in anee.io farm expense management software showing money in, money out and where the money went",
@@ -25,14 +25,14 @@
   "blocks": [
     {
       "type": "text",
-      "text": "Many farm owners shop for software by the monthly price. But the real question is what you lose when costs go unrecorded: a bag of urea nobody wrote down, a pakyaw crew paid twice, a harvest that looked profitable until rent and family labor came in. Good farm expense management software closes those gaps, so it pays for itself in a season or it is not worth having.\n\nThis guide sets out what to look for, where the money on a Filipino farm really goes, and what anee.io costs per crop. It also says plainly what anee.io does not do."
+      "text": "Many farm owners shop for software by its price tag. But the real question is what you lose when costs go unrecorded: a bag of urea nobody wrote down, a pakyaw crew paid twice, a harvest that looked profitable until rent and family labor came in. Good farm expense management software closes those gaps, so it pays for itself in a season or it is not worth having.\n\nThis guide sets out what to look for, where the money on a Filipino farm really goes, and what anee.io costs per crop. It also says plainly what anee.io does not do."
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
         "**Spend less before you record it.** NPK Plus counts the bags each lot really needs, and the Pest and Disease Finders keep you from buying the wrong spray.",
-        "**Value means cost per crop.** A monthly plan spread over a crop of four months is the real price of each harvest.",
+        "**Value means cost per crop.** A plan's price spread over a whole crop is the real price of each harvest.",
         "**Labor is the big line.** In 2024 it took close to PHP 30,000 of the PHP 59,695 it cost to grow a hectare of palay.",
         "**Record costs at the source.** The best tools log materials, wages and services on the task, then build the reports for you.",
         "**Count what you do not pay in cash.** Your own labor, your land and palay given as shares are costs too.",
@@ -141,7 +141,7 @@
     },
     {
       "type": "text",
-      "text": "Plans start at PHP 195 a month, down from PHP 500 for a limited time. Count it per crop, not per month: four months of the starting price is a small share of the PHP 59,695 average cost per hectare in 2024. For most rice farms that hire a crew, the plan with the reports does the expense work. Worker logins fit a manager who wants a foreman or partner to enter costs from the field. The [pricing page](/pricing) shows the plan that fits your farm."
+      "text": "Plans start at PHP 195 a month, down from PHP 500 for a limited time. Count it per crop: a whole crop at the starting price is a small share of the PHP 59,695 average cost per hectare in 2024. For most rice farms that hire a crew, the plan with the reports does the expense work. Worker logins fit a manager who wants a foreman or partner to enter costs from the field. The [pricing page](/pricing) shows the plan that fits your farm."
     },
     {
       "type": "heading",

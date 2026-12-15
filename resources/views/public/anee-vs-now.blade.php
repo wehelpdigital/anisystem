@@ -10,7 +10,7 @@
 
      The case in the order a farmer weighs it: the farm now beside the farm with Anee (a picture to drag across), the
      nine jobs of a season done both ways (one switch flips them all; on a phone each card turns over), what guessing
-     can take from a hectare beside a month of anee.io at the starting price (bars that grow with the hectares; since
+     can take from a hectare beside anee.io at the starting price (bars that grow with the hectares; since
      2026-12-15 no plan is named and no plan's own price shows), what credits buy, a morning with Anee Auto, and the
      way in. (A palay calculator, each plan's season counted in
      sacks, came out the same day: the owner found it confusing.)
@@ -32,7 +32,7 @@
     $sym = trim(preg_replace('/[\d.,\s]/u', '', \App\Support\Region::priceTag(0))) ?: '₱';
 
     // The price (2026-12-15, the owner: no free plan, monthly only, no plan named on a public page): the bars set the
-    // losses beside one month of anee.io at the starting price, the one figure a public page shows.
+    // losses beside anee.io at the starting price, the one figure a public page shows (no month named since 2026-12-16).
     $startMonth = (float) \App\Support\Plans::startsFor();
     $firstPlan = \App\Support\Plans::ladder()[0] ?? 'binhi';
 
@@ -134,7 +134,7 @@
     ];
 
     $faqs = [
-        ['Is anee.io worth it for a small farm?', 'Yes, and a small farm feels a mistake the most. ' . \App\Support\Plans::line() . ' That is less than a few kilos of palay, ' . $everyCount . ' of the ' . $toolCount . ' tools come with every plan, and one spray saved from the rain pays for many months of it.'],
+        ['Is anee.io worth it for a small farm?', 'Yes, and a small farm feels a mistake the most. ' . \App\Support\Plans::line() . ' That is less than a few kilos of palay, ' . $everyCount . ' of the ' . $toolCount . ' tools come with every plan, and one spray saved from the rain pays for it many times over.'],
         ['What if I am not good with phones?', 'If you can send a photo in a chat, you can use anee.io. Ask Anee in Tagalog, Bisaya, Ilocano or English, and every main screen has a short video that shows how it works.'],
         ['Does my plan renew by itself?', 'No. Nothing renews by itself, and if you stop, nothing is deleted: your seasons and records stay in your account until you come back.'],
         ['Do credits expire?', 'No. Credits stay on your account until you spend them, across seasons. Every question and analysis shows its price in credits before it runs.'],
@@ -342,7 +342,7 @@
         .avn[data-side="now"] .avn-face.is-anee, .avn[data-side="anee"] .avn-face.is-now { opacity: .55; filter: saturate(.6); }
     }
 
-    /* ---- the bars: what guessing can take, beside a month of anee.io ---- */
+    /* ---- the bars: what guessing can take, beside the price of anee.io ---- */
     .avn-leaks-sec { color: #fff; background: radial-gradient(900px 420px at 90% 0%, rgb(180 35 24 / .28), transparent 60%), linear-gradient(180deg, #16210f, #0f170a); }
     .avn-panel { margin-top: 2.2rem; padding: 1.2rem; border-radius: 1.5rem; background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .1); }
     @media (min-width: 640px) { .avn-panel { padding: 1.6rem 1.7rem; } }
@@ -657,8 +657,8 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
             <div class="hp-head reveal">
                 <p class="hp-kick">The math of one mistake</p>
-                <h2 class="hp-h2">What Guessing Can Take, <em>Beside a Month of anee.io.</em></h2>
-                <p class="hp-p">Each red bar is what one kind of guessing can take from your fields in a season, at most. The green bar is a month of anee.io at the starting price. Move the slider to your own hectares.</p>
+                <h2 class="hp-h2">What Guessing Can Take, <em>Beside What anee.io Costs.</em></h2>
+                <p class="hp-p">Each red bar is what one kind of guessing can take from your fields in a season, at most. The green bar is anee.io at its starting price. Move the slider to your own hectares.</p>
             </div>
             <div class="avn-panel reveal" id="avnLeaks">
                 <div class="avn-ctrl">
@@ -687,7 +687,7 @@
                 <div class="avn-gain" id="avnGain">
                     <p class="avn-gain-k"><span aria-hidden="true">🌾</span>And what it can give back</p>
                     <div class="avn-gain-row is-spend">
-                        <p><span>A month of anee.io</span><b data-g-spend></b></p>
+                        <p><span>anee.io, at its starting price</span><b data-g-spend></b></p>
                         <span class="avn-gain-t" aria-hidden="true"><i></i></span>
                     </div>
                     <div class="avn-gain-row is-get">
@@ -704,7 +704,7 @@
                     <big data-times>0×</big>
                     <p data-verdict></p>
                 </div>
-                <p class="avn-note">The losses are the "up to" ranges from published Philippine rice loss estimates, on a hectare grossing {{ $money(60000) }} to {{ $money(100000) }} a season; the lighter part of each bar is the top of its range. They overlap, so they are not added up. Your farm's numbers differ, which is the point. The gain is an example, not a promise: a hectare that could give about {{ $gainPotential }} tons a season, about {{ $gainKeep }} the usual way, so up to {{ $gainPerSeason }} tons more with every step on time, at {{ $money($gainKilo) }} a kilo, counted for one season. The green bar is one month at the starting price; every question and analysis to Anee shows its price in credits before it runs.</p>
+                <p class="avn-note">The losses are the "up to" ranges from published Philippine rice loss estimates, on a hectare grossing {{ $money(60000) }} to {{ $money(100000) }} a season; the lighter part of each bar is the top of its range. They overlap, so they are not added up. Your farm's numbers differ, which is the point. The gain is an example, not a promise: a hectare that could give about {{ $gainPotential }} tons a season, about {{ $gainKeep }} the usual way, so up to {{ $gainPerSeason }} tons more with every step on time, at {{ $money($gainKilo) }} a kilo, counted for one season. The green bar is anee.io at its starting price; every question and analysis to Anee shows its price in credits before it runs.</p>
             </div>
         </div>
     </section>
@@ -993,7 +993,7 @@
         root.querySelectorAll('[data-avn-zone] .avn-switch').forEach((sw) => sio.observe(sw));
     }
 
-    // ---- The bars: what guessing can take from your hectares, beside a month of anee.io at the starting price. ----
+    // ---- The bars: what guessing can take from your hectares, beside anee.io at the starting price. ----
     const START = {{ $startMonth }};
     const LINE = @json(\App\Support\Plans::line(false));
     const GAIN = { potential: {{ $gainPotential }}, keep: {{ $gainKeep }}, perSeason: {{ $gainPerSeason }}, kilo: {{ $gainKilo }} };
@@ -1013,10 +1013,10 @@
                 r.querySelector('b').style.width = (shown ? lo / top * 100 : 0) + '%';
                 r.querySelector('[data-v]').textContent = fmt(lo) + ' to ' + fmt(hi);
             });
-            // One month of anee.io at the starting price: the one figure a public page shows (2026-12-15).
+            // anee.io at the starting price: the one figure a public page shows (2026-12-15).
             const year = START;
             const pr = leaks.querySelector('.avn-bar.is-plan');
-            pr.querySelector('[data-plan-name]').textContent = 'A month of anee.io, at the starting price, to help prevent all of these';
+            pr.querySelector('[data-plan-name]').textContent = 'anee.io, at its starting price, to help prevent all of these';
             pr.querySelector('[data-v]').textContent = fmt(year);
             pr.querySelector('[data-plan-parts]').textContent = LINE;
             pr.querySelector('b').style.width = (shown ? Math.max(.6, year / top * 100) : 0) + '%';
@@ -1037,14 +1037,14 @@
                 gb.querySelector('.is-keep').style.width = (shown ? GAIN.keep / GAIN.potential * 100 : 0) + '%';
                 gb.querySelector('.is-more').style.width = (shown ? GAIN.perSeason / GAIN.potential * 100 : 0) + '%';
                 count(gb.querySelector('[data-g-times]'), shown ? ratio : 0, (v) => 'up to ' + Math.round(v) + '×');
-                gb.querySelector('[data-g-say]').innerHTML = 'On your ' + ha2 + ', one season\'s extra harvest alone could be worth up to <b>' + Math.round(ratio) + ' times</b> a month of '
+                gb.querySelector('[data-g-say]').innerHTML = 'On your ' + ha2 + ', one season\'s extra harvest alone could be worth up to <b>' + Math.round(ratio) + ' times</b> the price of '
                     + '<b>anee.io</b>. It is not only cheap: it is <b>more palay</b>, a harvest of up to ' + GAIN.potential + ' t a hectare.';
             }
             const least = Math.min(...rows.map((r) => Number(r.dataset.n))) * 600 * h;
             const times = least / year;
             count(leaks.querySelector('[data-times]'), shown ? times : 0, (v) => (v >= 10 ? Math.round(v) : v.toFixed(1)) + '×');
             leaks.querySelector('[data-verdict]').innerHTML = 'The <b>smallest</b> of these losses, at the low end, is <b>' + fmt(least) + '</b> on your ' + (h % 1 ? h.toFixed(1) : h)
-                + ' ha. A month of anee.io starts at ' + fmt(year) + '. Head off even that one, once, and it has paid for itself <b>' + (times >= 10 ? Math.round(times) : times.toFixed(1)) + ' times</b>.';
+                + ' ha. anee.io starts at ' + fmt(year) + '. Head off even that one, once, and it has paid for itself <b>' + (times >= 10 ? Math.round(times) : times.toFixed(1)) + ' times</b>.';
         };
         ha.addEventListener('input', draw);
         draw();

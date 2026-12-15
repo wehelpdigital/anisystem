@@ -66,7 +66,7 @@
             'It runs in any phone\'s browser, installs without the Play Store, and keeps working without signal.', $feat('offline-farm-app'), 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z'],
         ['Speaks your language', 'A tool nobody understands is a tool nobody opens.',
             'Anee answers in Tagalog, Bisaya, Ilocano or English, and a Taglish tag explains every technical word.', $feat('ai-agricultural-technician'), 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z'],
-        ['Priced in pesos, paid by the month', 'A farmer should know the price before the season starts, in pesos, with no dollars to change.',
+        ['Priced in pesos', 'A farmer should know the price before the season starts, in pesos, with no dollars to change.',
             $line . ' Paid through ' . $pay . '.', route('pricing'), 'M7 7h.01M3 12l9-9h8v8l-9 9-8-8z'],
     ];
 
@@ -89,7 +89,7 @@
         ['Works in the field without signal', ['note' => ['y', 'Paper works anywhere'], 'sheet' => ['p', 'On a computer'], 'abroad' => ['p', 'It varies'], 'chat' => ['n', 'Needs the internet'], 'anee' => ['y', 'Keeps working offline']]],
         ['Tagalog and Taglish', ['note' => ['y', 'You write it'], 'sheet' => ['p', 'Only what you type'], 'abroad' => ['n', 'Rarely'], 'chat' => ['y', 'Yes, in general terms'], 'anee' => ['y', 'Tagalog, Bisaya, Ilocano, English']]],
         ['Answers about your own field', ['note' => ['n', 'No'], 'sheet' => ['n', 'No'], 'abroad' => ['p', 'Some reports'], 'chat' => ['p', 'Only what you tell it'], 'anee' => ['y', 'Anee reads your lot first']]],
-        ['Priced in pesos, by the month', ['note' => ['y', 'A notebook costs little'], 'sheet' => ['y', 'Often free'], 'abroad' => ['n', 'Usually in dollars'], 'chat' => ['p', 'A free tier, no farm records'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true) . ' a month']]],
+        ['Priced in pesos', ['note' => ['y', 'A notebook costs little'], 'sheet' => ['y', 'Often free'], 'abroad' => ['n', 'Usually in dollars'], 'chat' => ['p', 'A free tier, no farm records'], 'anee' => ['y', 'From ' . \App\Support\Plans::money(\App\Support\Plans::startsFor(), true)]]],
     ];
 
     // The season, step by step, from the same list How It Works and the app read.

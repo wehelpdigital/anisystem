@@ -73,13 +73,13 @@
           "Monthly",
           "Pay each month, stop when you like",
           "Costs more per year than paying yearly",
-          "anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time."
+          "Most farm apps sold as a plan"
         ],
         [
           "Yearly",
           "Pay for twelve months ahead",
           "A bigger payment up front",
-          "anee.io, by the month only"
+          "Farm software sold with a yearly license"
         ],
         [
           "Per hectare or per user",
@@ -269,7 +269,7 @@
       "type": "faq",
       "items": [
         {
-          "q": "Which farm management software gives the most for a small monthly fee?",
+          "q": "Which farm management software gives the most for a small fee?",
           "a": "anee.io. Plans start at PHP 195 a month, down from PHP 500 for a limited time. Every plan has the How to Plant Library, the Pest, Disease and Nutrient Deficiency Finders, the Weed Helper, the Variety Finder and Latest in Agriculture, with your calendar, workers, inventory, expenses and harvest records. AI credits apply."
         },
         {
