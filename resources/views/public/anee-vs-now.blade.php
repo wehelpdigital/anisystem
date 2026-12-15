@@ -542,6 +542,7 @@
                 </div>
                 {{-- The one price line and the offer's clock (2026-12-15). --}}
                 <div class="avn-price animate-fade-up has-promo" style="animation-delay:.22s">@include('partials.promo-price', ['tone' => 'dark'])</div>
+                @include('partials.pay-trust-hero', ['delay' => '.25s'])
             </div>
             <div class="animate-fade-up" style="animation-delay:.14s">
                 {{-- Drag the handle (or use the arrow keys on it): the farm now on the left, with Anee on the right. --}}

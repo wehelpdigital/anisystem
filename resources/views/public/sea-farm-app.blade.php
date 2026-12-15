@@ -298,6 +298,7 @@
                         <li>{!! $mk['y'] !!}Ready in an afternoon</li>
                     @endif
                 </ul>
+                @include('partials.pay-trust-hero', ['delay' => '.29s'])
             </div>
             <div class="bf-hero-art animate-fade-up" style="animation-delay:.12s">
                 <figure class="bf-phone">

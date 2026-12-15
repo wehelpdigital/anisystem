@@ -249,6 +249,7 @@
                     <li>{!! $mk['y'] !!}More income</li>
                     <li>{!! $mk['y'] !!}Fewer disasters</li>
                 </ul>
+                @include('partials.pay-trust-hero', ['delay' => '.29s'])
             </div>
             <div class="bf-hero-art animate-fade-up" style="animation-delay:.12s">
                 <figure class="bf-phone">

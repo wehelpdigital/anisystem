@@ -187,6 +187,7 @@
                     <li>{!! $tick !!}Tagalog or English</li>
                     <li>{!! $tick !!}Any phone, even offline</li>
                 </ul>
+                @include('partials.pay-trust-hero', ['delay' => '.29s'])
             </div>
             <div class="bf-hero-art animate-fade-up" style="animation-delay:.12s">
                 <figure class="bf-phone">

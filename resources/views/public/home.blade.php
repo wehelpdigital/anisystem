@@ -263,6 +263,7 @@
                     <li>{!! $tick !!}Tagalog and English</li>
                     <li>{!! $tick !!}Set up in minutes</li>
                 </ul>
+                @include('partials.pay-trust-hero', ['delay' => '.27s'])
             </div>
 
             {{-- Anee's circle, hidden for now (2026-12-06, the owner: "hide for now the animation on the right side to make

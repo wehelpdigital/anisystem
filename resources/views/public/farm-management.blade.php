@@ -199,6 +199,7 @@
                     <li>{!! $mk['y'] !!}Every peso counted per lot</li>
                     <li>{!! $mk['y'] !!}Paid by the month</li>
                 </ul>
+                @include('partials.pay-trust-hero', ['delay' => '.29s'])
             </div>
             <div class="bf-hero-art animate-fade-up" style="animation-delay:.12s">
                 <figure class="bf-phone">

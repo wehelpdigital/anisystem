@@ -224,6 +224,7 @@
                     <li>{!! $mk['y'] !!}No setup fee, priced in pesos</li>
                     <li>{!! $mk['y'] !!}Logins and roles for your team</li>
                 </ul>
+                @include('partials.pay-trust-hero', ['delay' => '.29s'])
             </div>
             <div class="bf-hero-art animate-fade-up" style="animation-delay:.12s">
                 <figure class="bf-phone">
