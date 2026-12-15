@@ -8,31 +8,38 @@ namespace App\Support;
  * Real farmers come first and only: the testimonials the owner writes in the mother app (AniSystem > Landing page >
  * Testimonials), read through LandingPage. While that list is empty the slider shows SAMPLES, the owner's choice the
  * same day ("just create them and their names for now i will change later", then "Public, labeled as samples" when
- * asked): seven made up farmers on stock portraits, every card marked "Sample story. Photo is an illustration.", no
- * stars, no review markup. They go away by themselves the moment one real testimonial is saved in the mother.
- * Never move a sample into the real list, and never draw one without its label.
+ * asked): seven made up farmers on stock portraits, one line under the slider saying they are examples
+ * (SAMPLE_LABEL), no stars, no review markup. In Tagalog, label and heading too, since the same day (the owner: "make it tagalog"). They go away by themselves the moment one real testimonial is saved in the mother.
+ * Never move a sample into the real list, and never draw the samples without the SAMPLE_LABEL line.
  */
 final class FarmerStories
 {
-    /** What every sample card says about itself. */
-    public const SAMPLE_LABEL = 'Sample story. Photo is an illustration.';
+    /**
+     * The one line under the slider whenever samples show (in Tagalog since 2026-12-16, the owner: "make it tagalog").
+     * The owner then asked to "remove the sample story. photo is an illustration"; the per card label became this
+     * single line instead, and it stays: without it the made up farmers read as real buyers on a pay page.
+     */
+    public const SAMPLE_LABEL = 'Halimbawa lamang ang mga kuwentong ito. Ilustrasyon ang mga larawan.';
 
-    /** Seven sample farmers: name, what they grow, where, the result, their words, the picture in public/images/site/stories. */
+    /** The samples' heading. */
+    public const SAMPLE_HEAD = 'Kuwento ng mga magsasaka';
+
+    /** Seven sample farmers, in Tagalog: name, what they grow, where, the result, their words, the picture in public/images/site/stories. */
     public const SAMPLES = [
-        ['name' => 'Ernesto Ramos', 'role' => 'Rice farmer, 3 hectares', 'location' => 'Nueva Ecija', 'result' => '7.5 tons of palay per hectare',
-            'quote' => 'I planted on the week When to Plant picked and kept every fertilizer day on time. It was my best harvest so far.', 'photo' => 'rice.jpg'],
-        ['name' => 'Domingo Bautista', 'role' => 'Corn farmer, 5 hectares', 'location' => 'Isabela', 'result' => '9.2 tons of yellow corn per hectare',
-            'quote' => 'NPK Plus counted the bags for the yield I wanted. I bought less fertilizer and still harvested more.', 'photo' => 'corn.jpg'],
-        ['name' => 'Rosario Garcia', 'role' => 'Mango grower, 2 hectares', 'location' => 'Zambales', 'result' => '12 tons of mango per hectare',
-            'quote' => 'The weather warning came before the rain, so the flowers were sprayed in time. We picked more fruit than ever.', 'photo' => 'mango.jpg'],
-        ['name' => 'Liza Mendoza', 'role' => 'Ampalaya grower, half a hectare', 'location' => 'Pangasinan', 'result' => '22 tons of ampalaya per hectare',
-            'quote' => 'Anee answers me in Tagalog even late at night. I fixed the yellow leaves before they cost me the crop.', 'photo' => 'ampalaya.jpg'],
-        ['name' => 'Rolando Dela Cruz', 'role' => 'Coconut farmer, 4 hectares', 'location' => 'Quezon', 'result' => '90 nuts per tree in a year',
-            'quote' => 'Every fertilizer day and every harvest is in one place now. I can see what each block of trees gives me.', 'photo' => 'coconut.jpg'],
-        ['name' => 'Jerome Villanueva', 'role' => 'Lettuce grower, greenhouse', 'location' => 'Benguet', 'result' => '3.5 kg of lettuce per square meter each crop',
-            'quote' => 'The calendar tells me what each bed needs today. No batch runs late, and my buyers get the same size every week.', 'photo' => 'lettuce.jpg'],
-        ['name' => 'Maricel Santos', 'role' => 'Cacao farmer, 1.5 hectares', 'location' => 'Davao de Oro', 'result' => '1.6 tons of dried cacao beans per hectare',
-            'quote' => 'I open the Disease Finder the day I see a spot on the pods. I spray only what is needed, and more pods reach harvest.', 'photo' => 'cacao.jpg'],
+        ['name' => 'Ernesto Ramos', 'role' => 'Magsasaka ng palay, 3 ektarya', 'location' => 'Nueva Ecija', 'result' => '7.5 tonelada ng palay kada ektarya',
+            'quote' => 'Nagtanim ako sa linggong pinili ng When to Plant at nasunod ko sa oras ang bawat abono. Ito ang pinakamagandang ani ko sa ngayon.', 'photo' => 'rice.jpg'],
+        ['name' => 'Domingo Bautista', 'role' => 'Magsasaka ng mais, 5 ektarya', 'location' => 'Isabela', 'result' => '9.2 tonelada ng dilaw na mais kada ektarya',
+            'quote' => 'Binilang ng NPK Plus ang sako ng abono para sa ani na gusto ko. Mas kaunti ang nabili kong abono pero mas marami ang inani ko.', 'photo' => 'corn.jpg'],
+        ['name' => 'Rosario Garcia', 'role' => 'Nagtatanim ng mangga, 2 ektarya', 'location' => 'Zambales', 'result' => '12 tonelada ng mangga kada ektarya',
+            'quote' => 'Dumating ang babala sa panahon bago umulan, kaya naispreyan agad ang mga bulaklak. Ngayon lang kami nakapitas ng ganito karaming bunga.', 'photo' => 'mango.jpg'],
+        ['name' => 'Liza Mendoza', 'role' => 'Nagtatanim ng ampalaya, kalahating ektarya', 'location' => 'Pangasinan', 'result' => '22 tonelada ng ampalaya kada ektarya',
+            'quote' => 'Sumasagot si Anee sa Tagalog kahit gabi na. Naayos ko ang paninilaw ng dahon bago pa nito masira ang tanim ko.', 'photo' => 'ampalaya.jpg'],
+        ['name' => 'Rolando Dela Cruz', 'role' => 'Magsasaka ng niyog, 4 ektarya', 'location' => 'Quezon', 'result' => '90 bunga kada puno sa isang taon',
+            'quote' => 'Nasa iisang lugar na ang bawat abono at bawat ani. Kita ko na kung ano ang ibinibigay ng bawat bahagi ng niyugan ko.', 'photo' => 'coconut.jpg'],
+        ['name' => 'Jerome Villanueva', 'role' => 'Nagtatanim ng lettuce sa greenhouse', 'location' => 'Benguet', 'result' => '3.5 kilo ng lettuce kada metro kuwadrado bawat tanim',
+            'quote' => 'Sinasabi ng kalendaryo kung ano ang kailangan ng bawat kama ngayong araw. Walang batch na nahuhuli, at iisa ang laki ng naibebenta ko bawat linggo.', 'photo' => 'lettuce.jpg'],
+        ['name' => 'Maricel Santos', 'role' => 'Magsasaka ng cacao, 1.5 ektarya', 'location' => 'Davao de Oro', 'result' => '1.6 tonelada ng tuyong buto ng cacao kada ektarya',
+            'quote' => 'Binubuksan ko ang Disease Finder sa mismong araw na may makita akong batik sa bunga. Iniispreyan ko lang ang kailangan, kaya mas maraming bunga ang umaabot sa anihan.', 'photo' => 'cacao.jpg'],
     ];
 
     /**
@@ -57,7 +64,7 @@ final class FarmerStories
         }
 
         return [
-            'head' => 'Farmer stories',
+            'head' => self::SAMPLE_HEAD,
             'items' => array_map(fn ($s) => $s + ['photoUrl' => asset('images/site/stories/' . $s['photo']), 'rating' => 0, 'sample' => true], self::SAMPLES),
             'samples' => true,
         ];
