@@ -306,18 +306,6 @@
         </div>
     </div>
 
-    {{-- ================= BAYANI NG LUPA ================= --}}
-    {{-- The anee.io album, featured right after the hero (2026-10-13, the
-         owner): its own cover, seven songs, the first the main one. --}}
-    <section class="hp-sec hp-album" id="bayani-ng-lupa">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 reveal">
-            @include('partials.bayani-album', ['id' => 'hpAlbum', 'h' => 'h2', 'compact' => true])
-        </div>
-    </section>
-    @push('head')
-    <script type="application/ld+json">{!! json_encode(\App\Support\BayaniAlbum::schema(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
-    @endpush
-
     {{-- ================= THE TRUTH ================= --}}
     {{-- The owner's thesis, said first (2026-10-06): traditional farming does
          not pay any more. Costs go up and prices stay low, so the only way up
@@ -1916,6 +1904,18 @@
         </div>
     </section>
     @endif
+
+    {{-- ================= BAYANI NG LUPA ================= --}}
+    {{-- The anee.io album: its own cover, seven songs, the first the main one. Right after the hero from 2026-10-13;
+         just before the questions since 2026-12-16 (the owner: "move the album before the Q&A"). --}}
+    <section class="hp-sec hp-album" id="bayani-ng-lupa">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 reveal">
+            @include('partials.bayani-album', ['id' => 'hpAlbum', 'h' => 'h2', 'compact' => true])
+        </div>
+    </section>
+    @push('head')
+    <script type="application/ld+json">{!! json_encode(\App\Support\BayaniAlbum::schema(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    @endpush
 
     {{-- ================= QUESTIONS (the Philippine face) ================= --}}
     @if ($ph)
