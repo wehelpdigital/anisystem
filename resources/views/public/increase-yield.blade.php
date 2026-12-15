@@ -123,8 +123,8 @@
                     'description' => $desc,
                     'inLanguage' => 'en-PH',
                     'primaryImageOfPage' => asset('images/site/photos/golden-palay-1080.webp'),
-                    'about' => [['@type' => 'Thing', 'name' => 'Crop yield in the Philippines'], ['@id' => url('/') . '#app']],
-                    'mentions' => ['@id' => url('/') . '#app'],
+                    'about' => [['@type' => 'Thing', 'name' => 'Crop yield in the Philippines'], ['@id' => url('/') . '/#app']],
+                    'mentions' => ['@id' => url('/') . '/#app'],
                 ],
                 [
                     '@type' => 'HowTo',

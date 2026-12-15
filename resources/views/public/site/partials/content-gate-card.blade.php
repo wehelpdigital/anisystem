@@ -27,9 +27,13 @@
     if ($unconfirmed) {
         $title = $tl ? 'Kumpirmahin ang email mo para mabasa ang buong pahina' : 'Confirm your email to read the whole page';
     }
+    // A guest's links carry the page to come back to (?read=) only once they are used (data-read, the script
+    // below): written into the address, every guide linked its own /signup?read= and /login?read= page, and site
+    // checkers counted 2,124 "blocked" pages, nofollow or not (2026-12-15). Crawlers now meet two plain addresses.
+    $guestGo = ! ($upgrade || $noPlan);
     $go = $upgrade || $noPlan
         ? route('plans.choose', ['to' => $need])
-        : route('signup') . '?read=' . urlencode($here) . ($need !== Plans::ladder()[0] ? '&to=' . $need : '');
+        : route('signup') . ($need !== Plans::ladder()[0] ? '?to=' . $need : '');
 @endphp
 <div class="sp-gate-card" @if ($cardId) id="{{ $cardId }}" @endif data-gate-card
      data-track-section="content_gate" data-track-view="content_gate_view" data-track-gate_for="{{ $upgrade ? 'member' : ($unconfirmed ? 'unconfirmed' : ($noPlan ? 'no_plan' : 'guest')) }}">
@@ -89,11 +93,11 @@
         <div class="sp-gate-acts">
             {{-- nofollow (2026-11-18): every guide's card links its own /signup?read= and /login?read= address, and
                  robots.txt shuts both, so a crawler that followed them logged thousands of "blocked" pages. --}}
-            <a href="{{ $go }}" rel="nofollow" class="btn btn-accent sp-gate-go">{{ $upgrade
+            <a href="{{ $go }}" rel="nofollow" @if ($guestGo) data-read="{{ $here }}" @endif class="btn btn-accent sp-gate-go">{{ $upgrade
                 ? ($tl ? 'Mag-upgrade sa ' . Plans::name($need) : 'Upgrade to ' . Plans::name($need))
                 : ($tl ? 'Buksan sa ' . Plans::money($now) : 'Unlock for ' . Plans::money($now)) }}</a>
             @guest
-                <a href="{{ route('login') }}?read={{ urlencode($here) }}" rel="nofollow" class="btn btn-outline">{{ $tl ? 'May account na ako' : 'I have an account' }}</a>
+                <a href="{{ route('login') }}" rel="nofollow" data-read="{{ $here }}" class="btn btn-outline">{{ $tl ? 'May account na ako' : 'I have an account' }}</a>
             @endguest
         </div>
         <p class="sp-gate-free">{{ $tl ? 'Kada buwan ang bayad, puwedeng ihinto kahit kailan. Gumagana sa kahit anong phone.' : 'Paid by the month, stop any month. Works on any phone.' }}</p>
@@ -123,4 +127,19 @@
     html.dark .sp-gate-price-t { color: #ffe08a; }
     @media (prefers-reduced-motion: reduce) { .sp-gate-tools li { animation: none; } }
 </style>
+<script>
+    // The page waiting for a new member: put on the link the moment it is used (a tap, a click, the keyboard,
+    // a long press or a middle click), so the address a crawler reads stays plain.
+    (() => {
+        const mark = (e) => {
+            const a = e.target.closest && e.target.closest('a[data-read]');
+            if (!a || a.dataset.readOn) return;
+            const u = new URL(a.href, location.href);
+            u.searchParams.set('read', a.dataset.read);
+            a.href = u.toString();
+            a.dataset.readOn = '1';
+        };
+        ['pointerdown', 'focusin', 'click', 'auxclick', 'contextmenu'].forEach((t) => document.addEventListener(t, mark, true));
+    })();
+</script>
 @endonce

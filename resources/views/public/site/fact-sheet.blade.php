@@ -25,13 +25,25 @@
     $shelf = $isWeed ? null : ($F::SHELVES[$e['group']] ?? null);
     $hue = $isWeed ? (['grasses' => 98, 'sedges' => 168, 'broadleaves' => 38][$e['group']] ?? 98) : ($P::KINDS[$e['kind']] ?? 98);
     $where = $isWeed ? collect() : collect($isPest ? $e['parts'] : $e['signs'])->map(fn ($k) => ($isPest ? $P::PARTS : $P::SIGNS)[$k] ?? null)->filter()->values();
-    $title = $e['name'] . ($isWeed ? ': How to Tell It and Control It' : ': Signs and What to Spray');
+    // The address's own words in the title when the name has none of them (2026-12-15, a site checker's test of
+    // the URL against the title): /weeds/talahib is "Wild sugarcane (talahib)", /diseases/tospovirus leads with it.
+    $slugWords = array_values(array_filter(explode('-', $slug), fn ($w) => strlen($w) > 3));
+    $nameLow = mb_strtolower($e['name']);
+    $missing = array_filter($slugWords, fn ($w) => ! str_contains($nameLow, rtrim($w, 's')));
+    $tName = $e['name'];
+    $shortName = trim((string) preg_replace('/\s*\([^)]*\)/', '', $e['name']));
+    $tShort = $shortName;
+    if ($slugWords && count($missing) * 2 > count($slugWords)) {
+        $label = str_replace('-', ' ', $slug);
+        $tName = $e['name'] . ' (' . $label . ')';
+        $tShort = ucfirst($label);
+    }
+    $title = $tName . ($isWeed ? ': How to Tell It and Control It' : ': Signs and What to Spray');
     // The <title> held to 60 characters (2026-11-18 SEO audit: eight sheets ran to 67 to 79). The page's own heading
     // keeps the full name; the title drops the site name, then shortens its tail, then the words in brackets.
-    $shortName = trim((string) preg_replace('/\s*\([^)]*\)/', '', $e['name']));
     $tails = $isWeed ? [': How to Tell It and Control It', ': How to Control It', ''] : [': Signs and What to Spray', ': Signs and Control', ''];
     $seoTitle = $title . ' | anee.io';
-    $tries = [[$e['name'], $tails[0]], [$e['name'], $tails[1]], [$shortName, $tails[0]], [$shortName, $tails[1]], [$e['name'], ''], [$shortName, '']];
+    $tries = [[$tName, $tails[0]], [$tName, $tails[1]], [$tShort, $tails[0]], [$tShort, $tails[1]], [$tName, ''], [$tShort, '']];
     foreach ($tries as [$nm, $tail]) {
         foreach ([' | anee.io', ''] as $site) {
             if (mb_strlen($seoTitle) > 60 && mb_strlen($nm . $tail . $site) <= 60) {

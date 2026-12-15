@@ -168,8 +168,8 @@
                     'description' => $desc,
                     'inLanguage' => 'en-PH',
                     'primaryImageOfPage' => asset('images/site/photos/sacks-shed-800.webp'),
-                    'about' => ['@id' => url('/') . '#app'],
-                    'mainEntity' => ['@id' => url('/') . '#app'],
+                    'about' => ['@id' => url('/') . '/#app'],
+                    'mainEntity' => ['@id' => url('/') . '/#app'],
                 ],
                 \App\Support\AneePitch::appSchema(),
                 [

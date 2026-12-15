@@ -48,7 +48,7 @@
             '@context' => 'https://schema.org',
             '@graph' => [
                 ['@type' => 'WebPage', '@id' => $self . '#page', 'url' => $self, 'name' => $title, 'description' => $desc, 'inLanguage' => 'en-PH',
-                    'about' => ['@id' => url('/') . '#app'], 'mentions' => ['@id' => url('/') . '#app']],
+                    'about' => ['@id' => url('/') . '/#app'], 'mentions' => ['@id' => url('/') . '/#app']],
                 \App\Support\AneePitch::appSchema(),
                 ['@type' => 'BreadcrumbList', 'itemListElement' => [
                     ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],

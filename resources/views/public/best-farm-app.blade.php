@@ -157,8 +157,8 @@
                     'description' => $desc,
                     'inLanguage' => 'en-PH',
                     'primaryImageOfPage' => asset('images/site/photos/hero-planting-1200.webp'),
-                    'about' => ['@id' => url('/') . '#app'],
-                    'mainEntity' => ['@id' => url('/') . '#app'],
+                    'about' => ['@id' => url('/') . '/#app'],
+                    'mainEntity' => ['@id' => url('/') . '/#app'],
                 ],
                 \App\Support\AneePitch::appSchema(),
                 [

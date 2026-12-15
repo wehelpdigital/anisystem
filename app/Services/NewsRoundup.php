@@ -998,7 +998,9 @@ class NewsRoundup
 
         $focus = $c($d['focusKeyword'] ?? '');
         $title = $c($d['title']);
-        $slug = Str::slug((string) ($d['slug'] ?? '') ?: ($focus ?: $title));
+        // The address from the focus keyphrase first (2026-12-15): Anee's own "slug" once named a page about El Nino
+        // losses in Cebu rice-variety-philippines, and a site checker found the address and the title disagreed.
+        $slug = Str::slug($focus ?: ((string) ($d['slug'] ?? '') ?: $title));
         $slug = Str::limit(trim($slug, '-'), 70, '') . '-' . now('Asia/Manila')->format('Y-m-d');
 
         return ['used' => $used, 'page' => [

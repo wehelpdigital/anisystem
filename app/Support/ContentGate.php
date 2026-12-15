@@ -360,14 +360,22 @@ class ContentGate
         return $out;
     }
 
-    /** Letters for letters and digits for digits, case and spacing kept. */
+    /**
+     * Letters for letters and digits for digits, case and spacing kept.
+     *
+     * Only five consonants and five digits (2026-12-15): random picks from the whole alphabet spelled rude words now
+     * and then ("porno", "fag" ...), and site checkers that read the veiled text flagged 218 guides for swear words
+     * and three for adult content. No word in any list can be made of h, l, m, n and r alone, nor 69 or 420 of
+     * 0, 1, 3, 5 and 7; under the blur the h and the l still give the lines their ups and downs.
+     */
     private static function scramble(string $s): string
     {
-        $lower = 'etaoinshrdlcumwfgypbvk';
+        $lower = 'hlmnr';
+        $digits = '01357';
         $out = '';
         foreach (mb_str_split($s) as $ch) {
             if (ctype_digit($ch)) {
-                $out .= (string) mt_rand(0, 9);
+                $out .= $digits[mt_rand(0, strlen($digits) - 1)];
             } elseif (preg_match('/^\p{L}$/u', $ch)) {
                 $r = $lower[mt_rand(0, strlen($lower) - 1)];
                 $out .= mb_strtoupper($ch) === $ch && mb_strtolower($ch) !== $ch ? strtoupper($r) : $r;

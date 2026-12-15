@@ -370,6 +370,10 @@ html:not(.js) .hp-prec-bar i { width: 100%; }
 .hp-info-ok { flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 999px; display: grid; place-items: center;
     color: #fff; background: var(--hp-green); }
 .hp-info-ok svg { width: 14px; height: 14px; stroke-width: 3.2; }
+/* The tool cards' 180 ticks are one drawing in the CSS, not 180 inline svgs (2026-12-15, a lighter homepage). */
+.hp-info-ok:empty::before { content: ''; width: 14px; height: 14px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center / contain no-repeat; }
 /* backwards, not both: an animation that keeps holding its end keeps
    the row on its own layer, and a layer at a half pixel blurs. */
 .hp-info.is-on .hp-info-g li { animation: hpInfoIn .45s var(--hp-ease) backwards; }

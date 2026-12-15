@@ -691,7 +691,7 @@
                                             </p>
                                             <p class="hp-info-w">{{ $it['what'] }}</p>
                                             <ul class="hp-info-g">
-                                                @foreach ($it['gets'] as $g)<li><span class="hp-info-ok">{!! $tick !!}</span><span>{{ $g }}</span></li>@endforeach
+                                                @foreach ($it['gets'] as $g)<li><span class="hp-info-ok" aria-hidden="true"></span><span>{{ $g }}</span></li>@endforeach
                                             </ul>
                                             {{-- How it helps (2026-10-28, the owner): the tool's feature page's own points. --}}
                                             @if (! empty($it['helps']))

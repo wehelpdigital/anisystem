@@ -41,7 +41,7 @@ class PublicSeoTags
             if ($html === '' || stripos($html, '</head>') === false) {
                 return $response;
             }
-            $response->setContent(self::fill($html, $request));
+            $response->setContent(self::lean(self::fill($html, $request)));
         } catch (\Throwable $e) {
             // The tags are a courtesy; the page is not.
         }
@@ -222,5 +222,30 @@ class PublicSeoTags
         }
 
         return substr($html, 0, $cut) . implode("\n", $moved) . "\n</head>" . $body;
+    }
+
+    /**
+     * The indentation off the start of every line and no empty lines (2026-12-15, a site checker timed the
+     * homepage at 8.2 s for a 1 MB page): Blade's nesting was a fifth of the bytes. Line breaks stay, so scripts
+     * read the same; <pre> and <textarea> keep every space. Anything odd and the page goes out as it was.
+     */
+    public static function lean(string $html): string
+    {
+        $keep = [];
+        $out = preg_replace_callback('#<(pre|textarea)\b[^>]*>.*?</\1>#is', function ($m) use (&$keep) {
+            $keep[] = $m[0];
+
+            return "\x01" . (count($keep) - 1) . "\x01";
+        }, $html);
+        if ($out === null) {
+            return $html;
+        }
+        $out = preg_replace(['/\n[ \t]+/', '/\n{2,}/'], ["\n", "\n"], $out);
+        if ($out === null) {
+            return $html;
+        }
+        $out = preg_replace_callback('/\x01(\d+)\x01/', fn ($m) => $keep[(int) $m[1]] ?? $m[0], $out);
+
+        return $out ?? $html;
     }
 }

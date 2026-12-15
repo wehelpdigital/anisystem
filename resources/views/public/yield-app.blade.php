@@ -151,8 +151,8 @@
                     'description' => $desc,
                     'inLanguage' => 'en-PH',
                     'primaryImageOfPage' => asset('images/site/photos/palay-heads-800.webp'),
-                    'about' => ['@id' => url('/') . '#app'],
-                    'mainEntity' => ['@id' => url('/') . '#app'],
+                    'about' => ['@id' => url('/') . '/#app'],
+                    'mainEntity' => ['@id' => url('/') . '/#app'],
                 ],
                 $P::appSchema(),
                 [
@@ -161,7 +161,7 @@
                     'name' => 'Top apps to increase yield in the Philippines',
                     'itemListOrder' => 'https://schema.org/ItemListOrderDescending',
                     'itemListElement' => array_map(fn ($r, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $r[0] . ': ' . $r[1]]
-                        + ($r[2] ? ['item' => ['@id' => url('/') . '#app']] : []), $rank, array_keys($rank)),
+                        + ($r[2] ? ['item' => ['@id' => url('/') . '/#app']] : []), $rank, array_keys($rank)),
                 ],
                 [
                     '@type' => 'BreadcrumbList',
@@ -188,9 +188,11 @@
         .ya-pos { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 1.1rem; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; color: #2f5219; background: #eef6e4; }
         .ya-item.is-top .ya-pos { color: #2a2000; background: #f5c518; }
         .ya-item h3 { font-family: var(--font-heading); font-size: 1.22rem; font-weight: 800; line-height: 1.25; color: var(--hp-ink); }
-        .ya-item h3 small { display: block; margin-top: .2rem; font-family: inherit; font-size: .82rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--hp-green); }
-        .ya-item.is-top h3 small { color: #8a6a00; }
+        .ya-name { display: flex; align-items: center; gap: .4rem; }
+        .ya-name img { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; }
         .ya-item p { margin-top: .5rem; font-size: .93rem; line-height: 1.6; color: #4b5563; }
+        .ya-item p.ya-best { margin-top: .2rem; font-size: .82rem; font-weight: 800; line-height: 1.4; letter-spacing: .05em; text-transform: uppercase; color: var(--hp-green); }
+        .ya-item.is-top p.ya-best { color: #8a6a00; }
         .ya-item p b { color: var(--hp-ink); }
         .ya-checks { display: grid; gap: .45rem; }
         .ya-checks li { display: flex; align-items: center; gap: .55rem; font-size: .9rem; font-weight: 700; color: #374151; }
@@ -297,7 +299,9 @@
                     <li class="ya-item reveal {{ $top ? 'is-top' : '' }}" style="--reveal-delay: {{ $i * 0.05 }}s">
                         <span class="ya-pos">{{ $i + 1 }}</span>
                         <div>
-                            <h3>@if ($top)<img src="{{ $face }}" alt="" style="display:inline-block;width:1.6rem;height:1.6rem;border-radius:50%;vertical-align:-.35rem;margin-right:.4rem">@endif{{ $name }}<small>{{ $best }}</small></h3>
+                            {{-- The name alone in the heading (2026-12-15: site checkers flag tags inside an h3); the face beside it, the best-for line under it. --}}
+                            <div class="ya-name">@if ($top)<img src="{{ $face }}" alt="" width="26" height="26">@endif<h3>{{ $name }}</h3></div>
+                            <p class="ya-best">{{ $best }}</p>
                             <p><b>Helps the harvest by:</b> {{ $helps }}</p>
                             <p><b>{{ $top ? 'Best for:' : 'Misses:' }}</b> {{ $misses }}</p>
                         </div>

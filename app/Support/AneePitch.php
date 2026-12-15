@@ -205,7 +205,7 @@ class AneePitch
     {
         return array_merge([
             '@type' => 'SoftwareApplication',
-            '@id' => url('/') . '#app',
+            '@id' => url('/') . '/#app',
             'name' => 'anee.io',
             'alternateName' => 'anee',
             'url' => url('/'),

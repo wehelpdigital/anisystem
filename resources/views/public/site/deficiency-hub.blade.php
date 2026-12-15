@@ -149,7 +149,7 @@
             <div class="nd-nuts mt-8">
                 @foreach ($D::NUTRIENTS as $n => [$nName, $nSym, $nTl, $nMobile, $nHue, $nRole])
                     @php $nPage = $live->get($D::nutrientSlug($n)); $nCount = count($D::forNutrient($n)); @endphp
-                    @php $nIn = '<i aria-hidden="true">' . e($nSym) . '</i><span><b>' . e($nName) . ' deficiency</b><small>' . e($nTl) . ' · ' . ($n === 'si' ? 'the whole plant' : ($nMobile ? 'old leaves first' : 'young leaves first')) . '</small><p>' . e($nRole) . ($nCount ? ' In ' . $nCount . ' ' . ($nCount === 1 ? 'crop' : 'crops') . ' here.' : '') . '</p></span>'; @endphp
+                    @php $nIn = '<i aria-hidden="true">' . e($nSym) . '</i><div><b>' . e($nName) . ' deficiency</b><small>' . e($nTl) . ' · ' . ($n === 'si' ? 'the whole plant' : ($nMobile ? 'old leaves first' : 'young leaves first')) . '</small><p>' . e($nRole) . ($nCount ? ' In ' . $nCount . ' ' . ($nCount === 1 ? 'crop' : 'crops') . ' here.' : '') . '</p></div>'; @endphp
                     @if ($nPage)
                         <a href="{{ $S::pageUrl($nPage) }}" class="nd-nut" style="--g: {{ $nHue }}">{!! $nIn !!}</a>
                     @else

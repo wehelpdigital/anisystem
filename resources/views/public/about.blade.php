@@ -190,10 +190,10 @@
                 ] as $i => [$t, $p, $ico])
                     <li class="ab-pillar reveal" style="--reveal-delay: {{ 0.1 + $i * 0.1 }}s">
                         <span class="ab-pillar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">{!! $ico !!}</svg></span>
-                        <span>
+                        <div>
                             <h3>{{ $t }}</h3>
                             <p>{{ $p }}</p>
-                        </span>
+                        </div>
                     </li>
                 @endforeach
             </ul>

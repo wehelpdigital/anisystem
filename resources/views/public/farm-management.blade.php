@@ -143,8 +143,8 @@
                     'description' => $desc,
                     'inLanguage' => 'en-PH',
                     'primaryImageOfPage' => asset('images/site/photos/palay-phone-800.webp'),
-                    'about' => [['@type' => 'Thing', 'name' => 'Farm management in the Philippines'], ['@id' => url('/') . '#app']],
-                    'mentions' => ['@id' => url('/') . '#app'],
+                    'about' => [['@type' => 'Thing', 'name' => 'Farm management in the Philippines'], ['@id' => url('/') . '/#app']],
+                    'mentions' => ['@id' => url('/') . '/#app'],
                 ],
                 \App\Support\AneePitch::appSchema(),
                 [

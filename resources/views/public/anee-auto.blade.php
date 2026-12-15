@@ -175,11 +175,13 @@
 
     /* ---- inside Anee Auto: the seven steps on a line that grows ---- */
     .aap-inside { position: relative; background: linear-gradient(180deg, #fbfdf8, #f2f8ea); }
-    .aap-track { position: relative; max-width: 58rem; margin: 3.5rem auto 0; padding-left: 0; list-style: none; }
-    .aap-track::before, .aap-fill { content: ''; position: absolute; left: 1.55rem; top: 1rem; bottom: 1rem; width: 4px; border-radius: 4px; }
-    .aap-track::before { background: #e3ecd9; }
-    .aap-fill { background: linear-gradient(180deg, #a3e635, #f5c518); height: var(--aap-fill, 0%); bottom: auto; box-shadow: 0 0 12px rgb(245 197 24 / .5); transition: height .2s linear; }
-    @media (min-width: 900px) { .aap-track::before, .aap-fill { left: 50%; margin-left: -2px; } }
+    /* The grey line is the list's own background and the growing one its ::before (2026-12-15): a <span> for the
+       fill inside the <ol> was invalid HTML that site checkers reported. */
+    .aap-track { position: relative; max-width: 58rem; margin: 3.5rem auto 0; padding-left: 0; list-style: none;
+        background: linear-gradient(#e3ecd9, #e3ecd9) 1.55rem 1rem / 4px calc(100% - 2rem) no-repeat; }
+    .aap-track::before { content: ''; position: absolute; left: 1.55rem; top: 1rem; width: 4px; border-radius: 4px;
+        background: linear-gradient(180deg, #a3e635, #f5c518); height: var(--aap-fill, 0%); box-shadow: 0 0 12px rgb(245 197 24 / .5); transition: height .2s linear; }
+    @media (min-width: 900px) { .aap-track { background-position: 50% 1rem; } .aap-track::before { left: 50%; margin-left: -2px; } }
     .aap-step { position: relative; display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 1rem; align-items: start; margin-top: 2.2rem; }
     .aap-step:first-of-type { margin-top: 0; }
     @media (min-width: 900px) {
@@ -450,7 +452,6 @@
                 <p class="hp-p">This is what happens inside Anee from the first question to the last sack. You do the farming. She does the thinking that farming needs, every day.</p>
             </div>
             <ol class="aap-track" data-aap-track>
-                <span class="aap-fill" aria-hidden="true"></span>
                 @foreach ($steps as $s)
                     <li class="aap-step" data-aap-step>
                         <span class="aap-dot"><img src="{{ $emo($s['e']) }}" alt="" width="64" height="64" loading="lazy"><b>{{ $s['n'] }}</b></span>
@@ -689,7 +690,7 @@
     /* Inside: each step lights as it is reached, and the line fills with the reading. */
     const track = root.querySelector('[data-aap-track]');
     if (track) {
-        const fill = track.querySelector('.aap-fill');
+        const fill = track; // the line that fills is the list's ::before, its height --aap-fill
         track.querySelectorAll('[data-aap-step]').forEach((st) => seen(st, (on) => { if (on) st.classList.add('is-in'); }, { threshold: .35 }));
         const paint = () => {
             const r = track.getBoundingClientRect(), mid = innerHeight * .6;

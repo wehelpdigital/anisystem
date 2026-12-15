@@ -522,7 +522,10 @@ def build(v, allv, st):
     # "Sigarillas Winged Bean: ..."), 2026-10-22; the body keeps it small.
     word = crop_slug(key).replace('-', ' ')
     fk_t = fk[:-len(word)] + ' '.join(w[:1].upper() + w[1:] for w in word.split()) if fk != n and fk.endswith(' ' + word) else fk
-    title = '%s%s: %s' % (fk_t if fk != n else n, (' (%s)' % aliases[0]) if aliases and len(aliases[0]) <= 18 else '', tail)
+    # An other name made only of the name's own words ("white dragon fruit" for White fleshed dragon fruit) adds
+    # nothing to the title but repeats (2026-12-15).
+    alias_t = aliases[0] if aliases and len(aliases[0]) <= 18 and not set(fk_norm(aliases[0]).split()) <= set(fk_norm(n).split()) else None
+    title = '%s%s: %s' % (fk_t if fk != n else n, (' (%s)' % alias_t) if alias_t else '', tail)
     if fk == n and cw not in n.lower():
         title = '%s %s Variety: %s' % (n, crop_n, tail)
     meta_opts = ['%s: %s' % (fk_t, tail), '%s: Yield and Maturity' % fk_t if has else '%s: Characteristics' % fk_t, '%s Variety' % fk_t, fk_t]
@@ -915,10 +918,13 @@ def focus_all(allv):
     for v in sorted(allv, key=lambda v: (-(v.get('year') or 0), v['slug'])):
         word = crop_slug(v['crop']).replace('-', ' ')
         n = v['name']
-        fk = n if fk_norm(word) in fk_norm(n) else '%s %s' % (n, word)
+        # Spaces do not count (2026-12-15): "dragon fruit" in the name already says Dragonfruit, and the doubled
+        # "White fleshed dragon fruit dragonfruit" was flagged by site checkers as stuffing.
+        has_word = fk_norm(word).replace(' ', '') in fk_norm(n).replace(' ', '')
+        fk = n if has_word else '%s %s' % (n, word)
         if fk_norm(fk) in seen:
             extra = 'GM' if 'GM' in (v.get('kind') or '') else (v.get('kind') or '').split(' ')[0] or str(v.get('year') or '')
-            fk = '%s %s %s' % (n, extra, word) if fk_norm(word) not in fk_norm(n) else '%s %s' % (n, extra)
+            fk = '%s %s %s' % (n, extra, word) if not has_word else '%s %s' % (n, extra)
         seen.add(fk_norm(fk))
         FK[v['slug']] = fk
 

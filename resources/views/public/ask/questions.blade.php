@@ -65,7 +65,7 @@
             <img src="{{ asset('images/anee/avatar-160.jpg') }}" alt="Anee">
             <div class="min-w-0">
                 <b>Have a farming question?</b>
-                <p>Ask Anee inside anee.io. She reads your lot, its crop stage and the weather ahead before she answers.</p>
+                <p>Ask it inside anee.io. The smart farm technician reads your lot, its crop stage and the weather ahead before she answers.</p>
             </div>
             <a href="{{ route('signup') }}?utm_source=questions" class="btn btn-accent">Start now</a>
         </div>
@@ -95,7 +95,7 @@
 
 <section class="anee-band">
     <div class="relative max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16 text-center">
-        <p class="text-sm font-bold uppercase tracking-wider text-accent-400">Ask Anee anytime</p>
+        <p class="text-sm font-bold uppercase tracking-wider text-accent-400">Answers any time of the day</p>
         <h2 class="mt-2 font-heading text-3xl sm:text-4xl font-bold text-white text-balance">Your whole season in one app</h2>
         <p class="mt-4 text-[#cdd8c0] leading-relaxed max-w-2xl mx-auto">
             When to Plant picks your planting weeks, NPK Plus counts your fertilizer, and Anee, the smart farm technician, answers in Tagalog or English. Your calendar and costs are kept too.

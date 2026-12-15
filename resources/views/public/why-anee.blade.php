@@ -82,8 +82,10 @@
                     'description' => $desc,
                     'inLanguage' => 'en-PH',
                     'primaryImageOfPage' => asset('images/site/photos/anee-chat-hand.jpg'),
-                    'about' => ['@type' => 'SoftwareApplication', 'name' => 'anee.io', 'applicationCategory' => 'BusinessApplication', 'operatingSystem' => 'Any phone browser'],
+                    // The shared app node, with its price (Google wants offers on every SoftwareApplication).
+                    'about' => ['@id' => url('/') . '/#app'],
                 ],
+                \App\Support\AneePitch::appSchema(),
                 [
                     '@type' => 'BreadcrumbList',
                     'itemListElement' => [
@@ -405,24 +407,24 @@
             <ul class="wa-pillars">
                 <li class="wa-pillar reveal" style="--reveal-delay:.1s">
                     <span class="wa-pillar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10"/></svg></span>
-                    <span>
+                    <div>
                         <h3>One lot, one set of facts</h3>
                         <p>When to Plant, the Protocol Builder, the <a href="{{ $feat('npk-plus-calculator') }}">NPK Plus calculator</a> and <a href="{{ $feat('satellite-analysis') }}">Satellite Analysis</a> read the same shelves, so they agree about your lot.</p>
-                    </span>
+                    </div>
                 </li>
                 <li class="wa-pillar reveal" style="--reveal-delay:.2s">
                     <span class="wa-pillar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg></span>
-                    <span>
+                    <div>
                         <h3>She keeps what she learns</h3>
                         <p>A variety or product Anee had to look up online is kept, so the next answer comes faster and costs fewer credits.</p>
-                    </span>
+                    </div>
                 </li>
                 <li class="wa-pillar reveal" style="--reveal-delay:.3s">
                     <span class="wa-pillar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span>
-                    <span>
+                    <div>
                         <h3>Answers that land in your plan</h3>
                         <p>Her plans go straight into your cropping schedule as dated tasks, and Anee Auto can run the whole season and adjust it when the weather turns.</p>
-                    </span>
+                    </div>
                 </li>
             </ul>
         </div>
