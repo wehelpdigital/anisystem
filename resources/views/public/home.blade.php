@@ -239,11 +239,11 @@
                     @if ($ph)
                         The farm app for Filipino farmers who grow palay, mais and gulay.
                         <strong class="hp-lede-tools"><span>Grow a bigger harvest</span> and keep it safe</strong>
-                        from pests, diseases, drought, floods, typhoons and lodging. With more than 60 tools, all in one app, you get
+                        from pests, diseases, drought, floods, typhoons and lodging. With more than 60 features, all in one app, you get
                         what you need as a farmer to increase your yield, your income, and become successful in your agricultural business.
                     @else
                         <strong class="hp-lede-tools"><span>Grow a bigger harvest</span> and keep it safe</strong>
-                        from pests, diseases, drought, floods, storms and lodging. With more than 60 tools, all in one app, you get
+                        from pests, diseases, drought, floods, storms and lodging. With more than 60 features, all in one app, you get
                         what you need as a farmer to increase your yield, your income, and become successful in your agricultural business.
                     @endif
                 </p>
