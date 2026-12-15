@@ -115,11 +115,8 @@
                 })->filter()->values();
             @endphp
             @if (! $HF::shown() && $hpSlides->count() > 1)
-                <figure class="hp-hero-film hp-slides animate-fade-up" id="tools-slides" data-hero-slides style="animation-delay:.1s" aria-roledescription="carousel" aria-label="What anee.io does for your farm">
+                <figure class="hp-hero-film hp-slides animate-fade-up" id="tools-slides" data-hero-slides style="animation-delay:.1s; --sl-t: 10s" aria-roledescription="carousel" aria-label="What anee.io does for your farm">
                     <div class="hp-hf-frame">
-                        <div class="hp-sl-bars" aria-hidden="true">
-                            @foreach ($hpSlides as $n => $sl)<i class="{{ $n === 0 ? 'is-on' : '' }}"><b></b></i>@endforeach
-                        </div>
                         @foreach ($hpSlides as $n => $sl)
                             <div class="hp-sl {{ $n === 0 ? 'is-on' : '' }}" role="group" aria-roledescription="slide" aria-label="{{ $n + 1 }} of {{ $hpSlides->count() }}: {{ $sl['name'] }}" @if ($n !== 0) aria-hidden="true" @endif>
                                 <img class="hp-sl-shot" src="{{ $sl['shot'][0] }}" @if ($sl['shot'][1]) srcset="{{ $sl['shot'][1] }}" sizes="(min-width: 1024px) 23rem, 90vw" @endif
@@ -134,6 +131,13 @@
                         @endforeach
                         <button type="button" class="hp-sl-nav hp-sl-prev" data-sl="-1" aria-label="Previous tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg></button>
                         <button type="button" class="hp-sl-nav hp-sl-next" data-sl="1" aria-label="Next tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg></button>
+                    </div>
+                    {{-- The dots under the phone (2026-12-15, the owner: "make it dots and move it below the phone and make it
+                         longer for each slide"): the one on stretches and fills while its slide is on, ten seconds each. --}}
+                    <div class="hp-sl-dots">
+                        @foreach ($hpSlides as $n => $sl)
+                            <button type="button" class="{{ $n === 0 ? 'is-on' : '' }}" data-sl-to="{{ $n }}" aria-label="Show {{ $sl['name'] }}" @if ($n === 0) aria-current="true" @endif><b></b></button>
+                        @endforeach
                     </div>
                 </figure>
             @elseif ($HF::shown())
@@ -1971,16 +1975,16 @@
     .hp-hero-film.is-loud .hp-hf-sound, .hp-hero-film.is-loud .hp-hf-len { opacity: 0; transform: translateX(-50%) translateY(8px); pointer-events: none; }
     .hp-hero-film.is-loud .hp-hf-len { transform: none; }
     /* The tools in slides, in the film's frame (2026-12-15): the tool's own screen slowly scrolling, what it does for
-       the farm over it, and story bars on top that fill while a slide is on. */
+       the farm over it, and dots under the phone, the one on filling while its slide is on. */
     .hp-slides .hp-hf-frame { isolation: isolate; cursor: pointer; user-select: none; -webkit-user-select: none; }
     .hp-sl { position: absolute; inset: .42rem; border-radius: 1.5rem; overflow: hidden; background: #0b1207; opacity: 0; visibility: hidden;
         transform: scale(1.05); transition: opacity .7s var(--hp-ease), transform 1s var(--hp-ease), visibility 0s linear .7s; }
     .hp-sl.is-on { z-index: 1; opacity: 1; visibility: visible; transform: none; transition: opacity .7s var(--hp-ease), transform 1s var(--hp-ease), visibility 0s; }
     .hp-sl::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-        background: linear-gradient(180deg, rgb(8 14 5 / .55), transparent 16%, transparent 34%, rgb(8 14 5 / .6) 54%, rgb(8 14 5 / .95) 80%); }
+        background: linear-gradient(180deg, rgb(8 14 5 / .25), transparent 12%, transparent 34%, rgb(8 14 5 / .6) 54%, rgb(8 14 5 / .95) 80%); }
     .hp-sl-shot { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; }
     .hp-sl.is-on .hp-sl-shot { animation: hpSlScroll var(--sl-t, 6.5s) linear both; }
-    @keyframes hpSlScroll { from { transform: translateY(0); } to { transform: translateY(-11%); } }
+    @keyframes hpSlScroll { from { transform: translateY(0); } to { transform: translateY(-12%); } }
     .hp-sl-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem 1.15rem 1.3rem; color: #fff; cursor: auto; }
     .hp-sl-cap > * { opacity: 0; }
     .hp-sl.is-on .hp-sl-cap > * { animation: hpSlUp .6s var(--hp-ease) .15s both; }
@@ -2001,13 +2005,16 @@
     .hp-sl-go:hover { background: #ffd23f; color: #3b2f00; transform: translateY(-1px); }
     .hp-sl-go:hover svg { transform: translateX(3px); }
     .hp-sl-go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-    .hp-sl-bars { position: absolute; z-index: 3; top: 1.05rem; left: 1.2rem; right: 1.2rem; display: flex; gap: .3rem; pointer-events: none; }
-    .hp-sl-bars i { flex: 1; height: 3px; border-radius: 999px; overflow: hidden; background: rgb(255 255 255 / .28); }
-    .hp-sl-bars b { display: block; width: 100%; height: 100%; background: #f5c518; transform: scaleX(0); transform-origin: left center; }
-    .hp-sl-bars i.is-done b { transform: scaleX(1); }
-    .hp-sl-bars i.is-on b { animation: hpSlBar var(--sl-t, 6.5s) linear both; }
+    .hp-sl-dots { display: flex; justify-content: center; align-items: center; gap: .45rem; margin-top: 1.05rem; }
+    .hp-sl-dots button { position: relative; width: .6rem; height: .6rem; padding: 0; border: 0; border-radius: 999px; overflow: hidden; cursor: pointer;
+        background: rgb(255 255 255 / .35); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .15); transition: width .45s var(--hp-ease), background .3s var(--hp-ease); }
+    .hp-sl-dots button:hover { background: rgb(255 255 255 / .6); }
+    .hp-sl-dots button:focus-visible { outline: 3px solid #f5c518; outline-offset: 3px; }
+    .hp-sl-dots button.is-on { width: 2.4rem; background: rgb(255 255 255 / .28); }
+    .hp-sl-dots b { position: absolute; inset: 0; border-radius: inherit; background: #f5c518; transform: scaleX(0); transform-origin: left center; }
+    .hp-sl-dots button.is-on b { animation: hpSlBar var(--sl-t, 10s) linear both; }
     @keyframes hpSlBar { to { transform: scaleX(1); } }
-    .hp-slides.is-paused .hp-sl-bars i.is-on b, .hp-slides.is-paused .hp-sl.is-on .hp-sl-shot { animation-play-state: paused; }
+    .hp-slides.is-paused .hp-sl-dots button.is-on b, .hp-slides.is-paused .hp-sl.is-on .hp-sl-shot { animation-play-state: paused; }
     .hp-sl-nav { position: absolute; z-index: 4; top: 38%; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 999px; color: #fff; cursor: pointer;
         background: rgb(8 14 5 / .5); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28); backdrop-filter: blur(6px); opacity: 0;
         transition: opacity .25s var(--hp-ease), transform .25s var(--hp-ease), background .2s var(--hp-ease); }
@@ -2020,7 +2027,8 @@
     @media (prefers-reduced-motion: reduce) {
         .hp-sl, .hp-sl.is-on { transition: none; transform: none; }
         .hp-sl.is-on .hp-sl-shot, .hp-sl.is-on .hp-sl-cap > * { animation: none; opacity: 1; }
-        .hp-sl-bars i.is-on b { animation: none; transform: scaleX(1); }
+        .hp-sl-dots button, .hp-sl-dots button.is-on b { transition: none; animation: none; }
+        .hp-sl-dots button.is-on b { transform: scaleX(1); }
     }
     @media (min-width: 1024px) and (max-width: 1279.98px) {
         .hp-hero .hp-hero-in { grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 3rem; row-gap: 1rem; }
@@ -2329,13 +2337,13 @@
         stage.addEventListener('pointerleave', () => { stage.style.setProperty('--ry', '0deg'); stage.style.setProperty('--rx', '0deg'); });
     }
 
-    /* The tools in slides at the top (2026-12-15). The bar of the slide on fills, and when it is full the next slide
-       comes in, so a pause is only the bar's own animation stopping: while the pointer is on the slides, a key is in
+    /* The tools in slides at the top (2026-12-15). The dot of the slide on (under the phone) fills, and when it is full
+       the next slide comes in, so a pause is only the bar's own animation stopping: while the pointer is on the slides, a key is in
        them, the hero is off screen or the tab is hidden. A tap on the left side goes back, anywhere else forward; a
        swipe and the arrow keys work too. With less motion asked for, the bars stand still and nothing turns by itself. */
     const slides = document.querySelector('[data-hero-slides]');
     if (slides) {
-        const items = [...slides.querySelectorAll('.hp-sl')], bars = [...slides.querySelectorAll('.hp-sl-bars i')];
+        const items = [...slides.querySelectorAll('.hp-sl')], bars = [...slides.querySelectorAll('.hp-sl-dots button')];
         const frame = slides.querySelector('.hp-hf-frame');
         const held = new Set();
         let at = 0;
@@ -2351,14 +2359,18 @@
                 const go = s.querySelector('.hp-sl-go');
                 if (go) go.tabIndex = on ? 0 : -1;
             });
-            bars.forEach((b, i) => { b.classList.remove('is-on'); b.classList.toggle('is-done', i < n); });
+            bars.forEach((b) => { b.classList.remove('is-on'); b.removeAttribute('aria-current'); });
             void bars[n].offsetWidth;
             bars[n].classList.add('is-on');
+            bars[n].setAttribute('aria-current', 'true');
             at = n;
             warm(n + 1);
         };
         warm(1);
-        bars.forEach((b, i) => b.querySelector('b').addEventListener('animationend', () => { if (i === at && !reduce) show(at + 1); }));
+        bars.forEach((b, i) => {
+            b.querySelector('b').addEventListener('animationend', () => { if (i === at && !reduce) show(at + 1); });
+            b.addEventListener('click', () => show(i));
+        });
         slides.querySelectorAll('[data-sl]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); show(at + Number(b.dataset.sl)); }));
         frame.addEventListener('click', (e) => {
             if (e.target.closest('a, button')) return;
