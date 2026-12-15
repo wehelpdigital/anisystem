@@ -96,11 +96,14 @@
                  it a slider for now of the features and its benefits", "make it look good"). Every tool since the same day
                  (the owner: "put all the features in there, and make the description direct to the point on the purpose of
                  each feature. also just use fade in fade out"): the strongest eight first, then the rest in the order of the
-                 season, each its own phone screen with what it is for in one line. Anee Auto stays out while it is locked.
-                 A plain crossfade, nothing slides or scrolls; a counter and one time bar under the phone, since a dot for
-                 each would not fit. They turn by themselves, rest while the hero is off screen, the tab is hidden or a
-                 hand is on them, and never move by themselves for a visitor who asked for less motion. Tap the left or
-                 right side, swipe or use the arrow keys. Only the slide on and the next one load their picture.
+                 season, each with what it is for in one line. Anee Auto stays out while it is locked. Each slide is drawn,
+                 not photographed (the owner, same day: "instead of a screenshot for each feature, have a better animated
+                 representation of each feature"): resources/js/hero-scenes.js paints a small moving picture of what the
+                 tool does into the empty .hs-stage, the slide on screen and the next one only, and each picture ends on
+                 its yellow answer. A plain crossfade between slides; a counter and one time bar under the phone, since a
+                 dot for each would not fit. They turn by themselves, rest while the hero is off screen, the tab is hidden
+                 or a hand is on them, and never move by themselves for a visitor who asked for less motion (the pictures
+                 then show their finished state). Tap the left or right side, swipe or use the arrow keys.
                  The film comes back with HeroFilm::ON_HOME. --}}
             @php
                 $hpSlides = collect([
@@ -163,25 +166,17 @@
                     ['expenses', 'See where every peso went', 'Every cost of the season in one report, built from your records.'],
                     ['profit', 'Know your real profit', 'Your harvest sales against everything you spent.'],
                     ['season', 'Learn from your season', 'Anee reads your finished season and shows what to keep and what to change.'],
-                ])->map(function ($r) use ($HW, $tools, $toolUrl) {
+                ])->map(function ($r) use ($tools, $toolUrl) {
                     $it = $tools[$r[0]] ?? null;
-                    $shot = $HW::shot($r[0]);
-                    return ($it && $shot) ? ['key' => $r[0], 'name' => $it['name'], 'icon' => $it['icon'], 'head' => $r[1], 'line' => $r[2], 'shot' => $shot, 'url' => $toolUrl($it)] : null;
+                    return $it ? ['key' => $r[0], 'name' => $it['name'], 'icon' => $it['icon'], 'head' => $r[1], 'line' => $r[2], 'url' => $toolUrl($it)] : null;
                 })->filter()->values();
-                $hpBlank = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
             @endphp
             @if (! $HF::shown() && $hpSlides->count() > 1)
                 <figure class="hp-hero-film hp-slides animate-fade-up" id="tools-slides" data-hero-slides style="animation-delay:.1s; --sl-t: 10s" aria-roledescription="carousel" aria-label="What anee.io does for your farm">
                     <div class="hp-hf-frame">
                         @foreach ($hpSlides as $n => $sl)
-                            <div class="hp-sl {{ $n === 0 ? 'is-on' : '' }}" role="group" aria-roledescription="slide" aria-label="{{ $n + 1 }} of {{ $hpSlides->count() }}: {{ $sl['name'] }}" @if ($n !== 0) aria-hidden="true" @endif>
-                                @if ($n === 0)
-                                    <img class="hp-sl-shot" src="{{ $sl['shot'][0] }}" @if ($sl['shot'][1]) srcset="{{ $sl['shot'][1] }}" sizes="(min-width: 1024px) 23rem, 90vw" @endif
-                                         alt="{{ $sl['name'] }} in the anee.io app" width="540" height="1169" decoding="async">
-                                @else
-                                    <img class="hp-sl-shot" src="{{ $hpBlank }}" data-src="{{ $sl['shot'][0] }}" @if ($sl['shot'][1]) data-srcset="{{ $sl['shot'][1] }}" sizes="(min-width: 1024px) 23rem, 90vw" @endif
-                                         alt="{{ $sl['name'] }} in the anee.io app" width="540" height="1169" decoding="async">
-                                @endif
+                            <div class="hp-sl {{ $n === 0 ? 'is-on' : '' }}" data-hs="{{ $sl['key'] }}" @if ($n === 0) data-warm="1" @endif role="group" aria-roledescription="slide" aria-label="{{ $n + 1 }} of {{ $hpSlides->count() }}: {{ $sl['name'] }}" @if ($n !== 0) aria-hidden="true" @endif>
+                                <div class="hs-stage" aria-hidden="true"></div>
                                 <div class="hp-sl-cap">
                                     <span class="hp-sl-tool"><img src="{{ asset('images/' . $sl['icon']) }}" alt="" width="20" height="20" loading="lazy">{{ $sl['name'] }}</span>
                                     <b class="hp-sl-head">{{ $sl['head'] }}</b>
@@ -199,6 +194,8 @@
                         <span class="hp-sl-bar is-run" aria-hidden="true"><b></b></span>
                     </div>
                 </figure>
+                {{-- The drawings: a plain script of its own (vite.config PLAIN), cached across pages, run after the page is read. --}}
+                <script src="{{ \Illuminate\Support\Facades\Vite::asset('resources/js/hero-scenes.js') }}" defer></script>
             @elseif ($HF::shown())
                 <figure class="hp-hero-film animate-fade-up" id="film" data-hero-film style="animation-delay:.1s">
                     <div class="hp-hf-frame">
@@ -2031,16 +2028,18 @@
     .hp-hf-sound:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .hp-hero-film.is-loud .hp-hf-sound, .hp-hero-film.is-loud .hp-hf-len { opacity: 0; transform: translateX(-50%) translateY(8px); pointer-events: none; }
     .hp-hero-film.is-loud .hp-hf-len { transform: none; }
-    /* The tools in slides, in the film's frame (2026-12-15): the tool's own screen with what it is for over it. One
-       plain crossfade (the owner: "just use fade in fade out"), nothing scales, scrolls or slides in. */
+    /* The tools in slides, in the film's frame (2026-12-15): a drawing of what the tool does (resources/js/hero-scenes.js,
+       on a ground tinted by its colour, --hs-hue) above what it is for. One plain crossfade between slides (the owner:
+       "just use fade in fade out"); only the drawing inside moves. */
     .hp-slides .hp-hf-frame { isolation: isolate; cursor: pointer; user-select: none; -webkit-user-select: none; }
-    .hp-sl { position: absolute; inset: .42rem; border-radius: 1.5rem; overflow: hidden; background: #0b1207; opacity: 0; visibility: hidden;
+    .hp-sl { position: absolute; inset: .42rem; display: flex; flex-direction: column; border-radius: 1.5rem; overflow: hidden; opacity: 0; visibility: hidden;
+        background: linear-gradient(180deg, #13200d, #0b1207 70%);
+        background: radial-gradient(85% 52% at 50% 30%, color-mix(in srgb, var(--hs-hue, #7cc35a) 26%, transparent), transparent 72%),
+                    radial-gradient(rgb(255 255 255 / .06) 1px, transparent 1.4px) 0 0 / 14px 14px, linear-gradient(180deg, #13200d, #0b1207 70%);
         transition: opacity .6s ease, visibility 0s linear .6s; }
     .hp-sl.is-on { z-index: 1; opacity: 1; visibility: visible; transition: opacity .6s ease, visibility 0s; }
-    .hp-sl::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-        background: linear-gradient(180deg, rgb(8 14 5 / .25), transparent 12%, transparent 34%, rgb(8 14 5 / .6) 54%, rgb(8 14 5 / .95) 80%); }
-    .hp-sl-shot { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; }
-    .hp-sl-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem 1.15rem 1.3rem; color: #fff; cursor: auto; }
+    .hs-stage { position: relative; flex: 1 1 auto; min-height: 0; margin: .8rem .3rem 0; }
+    .hp-sl-cap { position: relative; z-index: 2; flex: none; display: flex; flex-direction: column; gap: .5rem; padding: .55rem 1.15rem 1.3rem; color: #fff; cursor: auto; }
     .hp-sl-tool { align-self: flex-start; display: inline-flex; align-items: center; gap: .45rem; padding: .28rem .7rem .28rem .3rem; border-radius: 999px;
         font-size: .74rem; font-weight: 800; letter-spacing: .01em; background: rgb(255 255 255 / .14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .24); backdrop-filter: blur(8px); }
     .hp-sl-tool img { width: 1.35rem; height: 1.35rem; padding: .14rem; border-radius: 999px; background: #fff; object-fit: contain; }
@@ -2385,8 +2384,9 @@
     /* The tools in slides at the top (2026-12-15). The bar under the phone fills, and when it is full the next slide
        fades in, so a pause is only the bar's own animation stopping: while the pointer is on the slides, a key is in
        them, the hero is off screen or the tab is hidden. A tap on the left side goes back, anywhere else forward; a
-       swipe and the arrow keys work too. A slide's picture loads when it is next in line. With less motion asked
-       for, there is no bar and nothing turns by itself. */
+       swipe and the arrow keys work too. A slide's drawing is painted when it is next in line (window.hsPaint, from
+       resources/js/hero-scenes.js, which also paints the ones marked data-warm if it arrives later), and 'hs:on'
+       starts its counters. With less motion asked for, there is no bar and nothing turns by itself. */
     const slides = document.querySelector('[data-hero-slides]');
     if (slides) {
         const items = [...slides.querySelectorAll('.hp-sl')];
@@ -2396,12 +2396,9 @@
         let at = 0;
         const hold = (why, on) => { if (on) held.add(why); else held.delete(why); slides.classList.toggle('is-paused', held.size > 0); };
         const warm = (n) => {
-            const img = items[(n + items.length) % items.length].querySelector('.hp-sl-shot');
-            if (!img || !img.dataset.src) return;
-            if (img.dataset.srcset) img.srcset = img.dataset.srcset;
-            img.src = img.dataset.src;
-            delete img.dataset.src;
-            delete img.dataset.srcset;
+            const s = items[(n + items.length) % items.length];
+            s.dataset.warm = '1';
+            if (window.hsPaint) window.hsPaint(s);
         };
         const show = (to) => {
             const n = (to + items.length) % items.length;
@@ -2417,6 +2414,7 @@
             if (count) count.textContent = String(n + 1);
             if (bar) { bar.classList.remove('is-run'); void bar.offsetWidth; bar.classList.add('is-run'); }
             at = n;
+            items[n].dispatchEvent(new CustomEvent('hs:on', { bubbles: true }));
             warm(n + 1);
         };
         warm(1);
