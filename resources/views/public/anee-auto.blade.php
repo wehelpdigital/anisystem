@@ -418,6 +418,7 @@
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now, then add Anee Auto {!! $arrow !!}</a>
                     <a href="#aap-inside" class="hp-alt is-glass">See how she plans</a>
                 </div>
+                <div class="animate-fade-up" style="animation-delay:.23s">@include('partials.cta-offer')</div>
                 <ul class="aap-skip animate-fade-up" style="animation-delay:.26s" aria-label="What you no longer have to do">
                     <li>No schedules to build</li>
                     <li>The weather read for every lot</li>
@@ -652,7 +653,8 @@
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="{{ route('how') }}" class="hp-alt">See all of How It Works</a>
                 </div>
-                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }} <a href="{{ route('how.vs') }}">See Anee vs Now</a></p>
+                @include('partials.cta-offer')
+                <p class="hp-cta-note"><a href="{{ route('how.vs') }}">See Anee vs Now</a></p>
             </div>
         </div>
     </section>

@@ -6,7 +6,6 @@
 @php
     $ph = \App\Support\Region::ph();
     $signup = route('signup');
-    $ask = route('ask.page');
     $face = asset('images/anee/avatar-160.jpg');
     $faceLg = asset('images/anee/avatar-512.jpg');
     $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>';
@@ -64,8 +63,8 @@
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="{{ route('how') }}" class="hp-alt">See how it works</a>
                 </div>
+                <div class="animate-fade-up" style="animation-delay:.21s">@include('partials.cta-offer')</div>
                 <ul class="ab-ticks animate-fade-up" style="animation-delay:.24s">
-                    <li>{{ \App\Support\Plans::line(false) }}</li>
                     <li>Paid by the month</li>
                     <li>Works on any phone</li>
                 </ul>
@@ -158,9 +157,9 @@
                     of a leaf, and she answers{{ $ph ? ' in Filipino or English' : '' }}, any time of the day.
                 </p>
                 <div class="ab-inline-cta">
-                    <a href="{{ $ask }}" class="btn btn-accent btn-lg hp-go"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question {!! $arrow !!}</a>
-                    <span>No account needed. One free question a week.</span>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go"><img src="{{ $face }}" alt="" class="hp-face">Start now and ask Anee {!! $arrow !!}</a>
                 </div>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>
@@ -180,8 +179,8 @@
                 </blockquote>
                 <div class="ab-inline-cta is-dark">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now and grow more {!! $arrow !!}</a>
-                    <span>{{ \App\Support\Plans::line(false) }}</span>
                 </div>
+                @include('partials.cta-offer')
             </div>
             <ul class="ab-pillars">
                 @foreach ([
@@ -323,9 +322,8 @@
             <div class="hp-cta">
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
-                    <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
-                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>

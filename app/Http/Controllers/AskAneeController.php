@@ -9,6 +9,7 @@ use App\Services\AskAnee;
 use App\Services\AskAneeLeads;
 use App\Services\MailService;
 use App\Support\AneeEmoji;
+use App\Support\AskAneeDoor;
 use App\Support\CropCatalog;
 use App\Support\Recaptcha;
 use App\Support\SitePages;
@@ -61,6 +62,11 @@ class AskAneeController extends Controller
 
     public function page()
     {
+        // Closed since 2026-12-15 (App\Support\AskAneeDoor): the page sends the visitor to the homepage.
+        if (! AskAneeDoor::open()) {
+            return redirect()->to(url('/'));
+        }
+
         return view('public.ask.index', [
             'siteKey' => Recaptcha::siteKey(),
             'crops' => $this->crops(),
@@ -71,6 +77,9 @@ class AskAneeController extends Controller
     /** Step 1: who is asking, and about what farm. A lead from here on. */
     public function farm(Request $request)
     {
+        if ($closed = $this->closed()) {
+            return $closed;
+        }
         if ($refused = $this->guard($request, 'ask_farm')) {
             return $refused;
         }
@@ -170,6 +179,9 @@ class AskAneeController extends Controller
     /** Step 2: the question. */
     public function ask(Request $request)
     {
+        if ($closed = $this->closed()) {
+            return $closed;
+        }
         if ($refused = $this->guard($request, 'ask_question')) {
             return $refused;
         }
@@ -270,6 +282,9 @@ class AskAneeController extends Controller
      */
     public function details(Request $request)
     {
+        if ($closed = $this->closed()) {
+            return $closed;
+        }
         $data = $request->validate([
             'token' => 'required|string|size:40',
             'answers' => 'array|max:4',
@@ -295,6 +310,9 @@ class AskAneeController extends Controller
     /** Step 4: the answer email, after the wait. The question joins the lead. */
     public function send(Request $request)
     {
+        if ($closed = $this->closed()) {
+            return $closed;
+        }
         if ($refused = $this->guard($request, 'ask_send')) {
             return $refused;
         }
@@ -594,6 +612,12 @@ class AskAneeController extends Controller
     public static function plain(string $label): string
     {
         return trim(str_replace([' — ', ' – ', '—', '–'], [', ', ', ', ', ', ', '], $label));
+    }
+
+    /** The form's steps once the door is closed (AskAneeDoor): nothing is asked, kept or sent. */
+    private function closed()
+    {
+        return AskAneeDoor::open() ? null : $this->json(false, 'Try and Ask Anee is closed. Start a plan to ask Anee inside anee.io.', ['closed' => true], 410);
     }
 
     private function json(bool $ok, string $message, array $data = [], int $status = 200)

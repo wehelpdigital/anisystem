@@ -390,12 +390,16 @@
 
                 {{-- The featured door: one free question for Anee (AskAneeController).
                      Its own slot, taking the room between the last link and the
-                     flags, so the pill stands in the middle of that gap. --}}
+                     flags, so the pill stands in the middle of that gap. Closed since
+                     2026-12-15 (App\Support\AskAneeDoor): the slot stays, empty, to
+                     keep the bar's spacing. --}}
                 <div class="ask-slot hidden lg:flex">
-                    <a href="{{ url('/ask-anee') }}" class="ask-pill {{ request()->routeIs('ask.*') ? 'is-on' : '' }}">
-                        <img src="{{ asset('images/anee/avatar-160.jpg') }}" alt="" aria-hidden="true" loading="lazy">
-                        <span><span class="ask-more">Try and </span>Ask Anee</span>
-                    </a>
+                    @if (\App\Support\AskAneeDoor::open())
+                        <a href="{{ url('/ask-anee') }}" class="ask-pill {{ request()->routeIs('ask.*') ? 'is-on' : '' }}">
+                            <img src="{{ asset('images/anee/avatar-160.jpg') }}" alt="" aria-hidden="true" loading="lazy">
+                            <span><span class="ask-more">Try and </span>Ask Anee</span>
+                        </a>
+                    @endif
                 </div>
 
                 <div class="hidden lg:flex items-center gap-3">
@@ -448,6 +452,7 @@
              x-transition:enter="pm-in" x-transition:enter-start="pm-from" x-transition:enter-end="pm-to"
              x-transition:leave="pm-out" x-transition:leave-start="pm-to" x-transition:leave-end="pm-from">
             <div class="pm-scroll">
+                @if (\App\Support\AskAneeDoor::open())
                 <a href="{{ url('/ask-anee') }}" class="pm-ask" style="--i: 0">
                     <img src="{{ asset('images/anee/avatar-160.jpg') }}" alt="" aria-hidden="true" loading="lazy">
                     <span class="min-w-0">
@@ -456,6 +461,7 @@
                     </span>
                     <svg class="pm-chev" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                 </a>
+                @endif
                 <nav class="pm-pages" aria-label="Pages">
                     @foreach ($pmPages as $i => [$r, $label, $icon])
                         @php $on = request()->routeIs($r, 'ph.' . $r) || ($r === 'features' && request()->routeIs('site.features.show')); @endphp
@@ -538,7 +544,7 @@
                         <li><a href="{{ route('sea.app') }}">Top farming management app in Southeast Asia</a></li>
                         <li><a href="{{ route('sea.software') }}">Best farming management software in Southeast Asia</a></li>
                         <li><a href="{{ route('features') }}">Features</a></li>
-                        <li><a href="{{ url('/ask-anee') }}">Ask Anee for free</a></li>
+                        @if (\App\Support\AskAneeDoor::open())<li><a href="{{ url('/ask-anee') }}">Ask Anee for free</a></li>@endif
                         <li><a href="{{ url('/questions') }}">Farmers' questions</a></li>
                         <li><a href="{{ route('pricing') }}">Pricing</a></li>
                         <li><a href="{{ route('about') }}">About anee.io</a></li>

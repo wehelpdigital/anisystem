@@ -12,7 +12,7 @@
     $ofD = intdiv($ofLeft, 86400);
     $ofParts = ['d' => $ofD, 'h' => intdiv($ofLeft % 86400, 3600), 'm' => intdiv($ofLeft % 3600, 60), 's' => $ofLeft % 60];
     $ofFmt = ($ofD > 0 ? $ofD . 'd ' : '') . sprintf('%02d:%02d:%02d', $ofParts['h'], $ofParts['m'], $ofParts['s']);
-    $ofUnits = ! empty($tl) ? ['d' => 'araw', 'h' => 'oras', 'm' => 'minuto', 's' => 'segundo'] : ['d' => 'days', 'h' => 'hours', 'm' => 'mins', 's' => 'secs'];
+    $ofUnits = ($tl ?? null) === true ? ['d' => 'araw', 'h' => 'oras', 'm' => 'minuto', 's' => 'segundo'] : ['d' => 'days', 'h' => 'hours', 'm' => 'mins', 's' => 'secs'];
 @endphp
 <span class="ofc {{ ($tone ?? 'light') === 'dark' ? 'ofc-dark' : '' }} {{ $ofLeft === 0 ? 'is-over' : '' }} {{ $ofD > 0 ? 'has-days' : '' }}" data-offer-ends="{{ $ofEnds }}" role="timer" aria-live="off">
     <span class="ofc-on">
@@ -59,36 +59,5 @@
     @media (max-width: 380px) { .ofc-u b { min-width: 2.4rem; font-size: 1.45rem; } }
     @media (prefers-reduced-motion: reduce) { .ofc-u b > span.is-tick { animation: none; } }
 </style>
-<script>
-(function () {
-    // One ticker for every clock on the page. Each number that changes slides in. When it reaches zero the page says
-    // so and tells anyone listening (a price card swaps to the regular price on 'anee:offer-over').
-    function two(n) { return (n < 10 ? '0' : '') + n; }
-    function tick() {
-        var now = Math.floor(Date.now() / 1000), over = false;
-        document.querySelectorAll('[data-offer-ends]').forEach(function (el) {
-            var left = Math.max(0, parseInt(el.getAttribute('data-offer-ends'), 10) - now);
-            var v = { d: Math.floor(left / 86400), h: Math.floor(left % 86400 / 3600), m: Math.floor(left % 3600 / 60), s: left % 60 };
-            el.classList.toggle('has-days', v.d > 0);
-            el.querySelectorAll('[data-u]').forEach(function (n) {
-                var t = two(v[n.getAttribute('data-u')]);
-                if (n.textContent !== t) {
-                    n.textContent = t;
-                    n.classList.remove('is-tick');
-                    void n.offsetWidth;
-                    n.classList.add('is-tick');
-                }
-            });
-            var sr = el.querySelector('.ofc-t');
-            if (sr) { sr.textContent = (v.d > 0 ? v.d + 'd ' : '') + two(v.h) + ':' + two(v.m) + ':' + two(v.s); }
-            if (left === 0 && !el.classList.contains('is-over')) { el.classList.add('is-over'); over = true; }
-        });
-        if (over) { document.dispatchEvent(new CustomEvent('anee:offer-over')); }
-    }
-    if (!window.__aneeOfferClock) {
-        window.__aneeOfferClock = setInterval(tick, 1000);
-        document.addEventListener('DOMContentLoaded', tick);
-    }
-})();
-</script>
 @endonce
+@include('partials.offer-tick')

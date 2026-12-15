@@ -47,7 +47,6 @@
     $ph = $R::ph();
     $peso = $ph ? 'peso' : 'dollar';
     $signup = route('signup');
-    $ask = route('ask.page');
     $stages = $HW::stages();
     $tools = collect($stages)->flatMap(fn ($s) => $s['items'])->keyBy('key');
     // A tool's own page: its feature page, else its public page (the weeds
@@ -249,7 +248,7 @@
                 </p>
                 <div class="hp-hero-acts animate-fade-up" style="animation-delay:.18s">
                     {{-- One call here (2026-10-30, the owner: "remove the watch the tour and ask anee a free question from the
-                         top section of the homepage"); the free question is still offered further down the page. --}}
+                         top section of the homepage"). Try and Ask Anee itself closed on 2026-12-15 (App\Support\AskAneeDoor). --}}
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                 </div>
                 {{-- The one price line (2026-12-15), with the offer's clock beside it. --}}
@@ -384,7 +383,7 @@
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
                     <a href="{{ route('how') }}" class="hp-alt">See how it works</a>
                 </div>
-                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>
@@ -456,8 +455,8 @@
             <div class="hp-cta reveal">
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now and stop the losses {!! $arrow !!}</a>
-                    <a href="{{ $ask }}" class="hp-alt"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee about your crop</a>
                 </div>
+                @include('partials.cta-offer')
                 <p class="hp-cta-note">The daily task list, the growth stages and your labor costs come with every plan.</p>
             </div>
         </div>
@@ -600,6 +599,7 @@
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Get started {!! $arrow !!}</a>
                 </div>
+                @include('partials.cta-offer')
                 <p class="hp-cta-note">Your season plan moves when the weather does.</p>
             </div>
         </div>
@@ -768,6 +768,7 @@
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
                     <a href="{{ route('how') }}" class="hp-alt">See all {{ $tools->count() }} tools step by step</a>
                 </div>
+                @include('partials.cta-offer')
                 <p class="hp-cta-note">The season board, your lots, the growth stages, notes, workers and pay are on every plan, and the rest is part of anee.io.</p>
             </div>
         </div>
@@ -901,9 +902,9 @@
                      beside the chat, on a desk. --}}
                 <div class="hp-cta is-left hp-anee-cta reveal">
                     <div class="hp-cta-row">
-                        <a href="{{ $ask }}" class="btn btn-accent btn-lg hp-go">Ask Anee a free question {!! $arrow !!}</a>
-                        <a href="{{ $signup }}" class="hp-alt">Start now</a>
+                        <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go"><img src="{{ $face }}" alt="" class="hp-face">Start now and ask Anee {!! $arrow !!}</a>
                     </div>
+                    @include('partials.cta-offer')
                 </div>
             </div>
 
@@ -1066,9 +1067,9 @@
 
             <div class="hp-cta reveal">
                 <div class="hp-cta-row">
-                    <a href="{{ $ask }}" class="btn btn-accent btn-lg hp-go">Ask Anee a free question {!! $arrow !!}</a>
-                    <a href="{{ $signup }}" class="hp-alt">Start now</a>
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go"><img src="{{ $face }}" alt="" class="hp-face">Start now and ask Anee {!! $arrow !!}</a>
                 </div>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>
@@ -1191,6 +1192,7 @@
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now and upgrade your farm {!! $arrow !!}</a>
                     <a href="{{ route('about') }}" class="hp-alt">Read our story</a>
                 </div>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>
@@ -1440,6 +1442,7 @@
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now and bring your team in {!! $arrow !!}</a>
                 </div>
+                @include('partials.cta-offer')
                 <p class="hp-cta-note">Workers, pay and offline mode are on every plan, and worker logins are part of anee.io.</p>
             </div>
         </div>
@@ -1572,6 +1575,7 @@
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Join the community {!! $arrow !!}</a>
                 </div>
+                @include('partials.cta-offer')
                 <p class="hp-cta-note">Every plan joins the community.</p>
             </div>
         </div>
@@ -1695,6 +1699,7 @@
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start planning the anee.io way {!! $arrow !!}</a>
                 </div>
+                @include('partials.cta-offer')
                 <p class="hp-cta-note">Your notebook can retire gently.</p>
             </div>
         </div>
@@ -1740,9 +1745,9 @@
             <div class="hp-cta">
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
-                    @include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'light'])
                 </div>
-                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }} <a href="{{ route('contact') }}">Talk to us</a> if you have a question for a person.</p>
+                @include('partials.cta-offer')
+                <p class="hp-cta-note"><a href="{{ route('contact') }}">Talk to us</a> if you have a question for a person.</p>
             </div>
         </div>
     </section>
@@ -1797,6 +1802,7 @@
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Plan your crop {!! $arrow !!}</a>
                 </div>
+                @include('partials.cta-offer')
                 <p class="hp-cta-note">Pick your crop when you add a lot. The day counts and the growth stages follow.</p>
             </div>
         </div>
@@ -1902,6 +1908,7 @@
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Put the guide on your calendar {!! $arrow !!}</a>
                 </div>
+                @include('partials.cta-offer')
                 <p class="hp-cta-note">The crop guides are open to everyone, and every plan puts them on your season calendar.</p>
             </div>
         </div>
@@ -1924,9 +1931,9 @@
             ['Does it work for mais, gulay and fruit trees?',
              'Yes. anee.io knows 85 Philippine crops, from palay and mais to vegetables, coconut, banana and fruit trees, each with its own stages, pests and products, so NPK Plus, the finders and Anee work on every one. Trees and other perennials count their age in months.'],
             ['Can Anee answer in Tagalog?',
-             'Yes. Anee answers in Tagalog or English. She reads your schedule, growth stages and weather first, and she can look at a photo of a pest or a sick leaf. She is part of anee.io, and anyone can ask her one free question a week on the Try and Ask Anee page.'],
+             'Yes. Anee answers in Tagalog or English. She reads your schedule, growth stages and weather first, and she can look at a photo of a pest or a sick leaf. She is part of anee.io.'],
             ['Is anee.io free?',
-             'No, anee.io is a paid app, paid by the month. ' . \App\Support\Plans::line() . ' Every plan has the farm calendar, the pest, disease, weed and nutrient finders, workers and pay, inventory, expenses and offline mode, and Anee, the smart farm technician, is part of anee.io too. Anyone can ask Anee one free question a week on the Try and Ask Anee page.'],
+             'No, anee.io is a paid app, paid by the month. ' . \App\Support\Plans::line() . ' Every plan has the farm calendar, the pest, disease, weed and nutrient finders, workers and pay, inventory, expenses and offline mode, and Anee, the smart farm technician, is part of anee.io too.'],
             ['Do I need a computer?',
              'No. anee.io runs in the browser of any phone, so you plan and tick tasks right in the field. On every plan it keeps working where there is no signal and syncs when the signal returns.'],
             ['Can my workers use it too?',
@@ -1969,6 +1976,7 @@
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Get started {!! $arrow !!}</a>
                 </div>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>

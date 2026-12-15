@@ -12,7 +12,6 @@
      (confident-results), no yield promise beyond the owner's real field, no agency named, the one price line (2026-12-15). --}}
 @php
     $signup = route('signup');
-    $ask = route('ask.page');
     $self = route('yield.guide');
     $face = asset('images/anee/avatar-160.jpg');
     $faceLg = asset('images/anee/avatar-512.jpg');
@@ -93,7 +92,7 @@
             'It depends on your soil, the crop, the variety and the season. NPK Plus in anee.io counts the nitrogen, phosphorus and potassium in your plan against what your crop needs at each stage, so you buy and apply what the crop will use and no sack goes to waste.'],
         ['When is the best time to plant in the Philippines?',
             'It depends on your town\'s rain, your water source and the El Niño or La Niña outlook for the season. When to Plant Analysis in anee.io reads twenty years of your town\'s weather and gives the best weeks to plant your lot, so flowering misses the hottest days and harvest misses the typhoon months.'],
-        ['Is anee.io free?', 'No, anee.io is a paid app, paid by the month. ' . \App\Support\Plans::line() . ' Anyone can ask Anee one free question a week on the Try and Ask Anee page.'],
+        ['Is anee.io free?', 'No, anee.io is a paid app, paid by the month. ' . \App\Support\Plans::line() . ''],
         ['Paano pataasin ang ani ng aking sakahan?',
             'Magtanim ng tamang barayti sa tamang linggo, tama ang dami ng tanim, mag abono ayon sa lupa at sa yugto ng tanim, magpatubig sa pamumulaklak, at puksain ang peste at sakit sa unang araw. Sa anee.io, ang When to Plant ang pumipili ng linggo, ang NPK Plus ang nagbibilang ng abono, at si Anee, ang smart farm technician, ay sumasagot sa Tagalog kapag nagpadala ka ng litrato.'],
         ['Anong app ang makakatulong sa pagtaas ng ani?',
@@ -303,9 +302,8 @@
             <div class="hp-cta">
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
-                    <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
-                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>

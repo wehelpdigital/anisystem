@@ -74,7 +74,7 @@
     @include('public.how.journey', ['hwMode' => 'site'])
 
     {{-- The way in (2026-10-28, the owner: "make ... the lower parts of /how-it-works look better"): one card, the price
-         line and the plans on the left, the two other doors on the right (how Anee differs, one free question). Since
+         line and the plans on the left, the two other doors on the right (how Anee differs, Anee vs Now since Try and Ask Anee closed). Since
          2026-12-15 no free plan and no plan named: "on every plan" and the one price line, with the offer's clock. --}}
     @php
         $hwAllTools = collect(\App\Support\HowItWorks::stages())->flatMap(fn ($s) => array_filter($s['items']));
@@ -87,8 +87,7 @@
                 <div class="hwi-copy">
                     <p class="hwi-kick">Your season, start to finish</p>
                     <h2 class="hwi-h">Bring your next season to <em>anee.io</em></h2>
-                    <p class="hwi-p">{{ \App\Support\Plans::line(false) }} {{ $hwEveryTools }} of the {{ $hwAllTools->count() }} tools come with every plan, from the farm calendar to the finders, workers and pay. When to Plant, NPK Plus, Anee and the other analyses are part of anee.io too.</p>
-                    <p class="hwi-clock">@include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'dark'])</p>
+                    <p class="hwi-p">{{ $hwEveryTools }} of the {{ $hwAllTools->count() }} tools come with every plan, from the farm calendar to the finders, workers and pay. When to Plant, NPK Plus, Anee and the other analyses are part of anee.io too.</p>
                     <ul class="hwi-pts">
                         @foreach (['Paid by the month', 'Works at the far lot, without signal', 'Anee answers in Tagalog or English'] as $pt)
                             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{ $pt }}</li>
@@ -98,6 +97,7 @@
                         <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
                         <a href="{{ route('pricing') }}" class="hwi-ghost">See the plans</a>
                     </div>
+                    @include('partials.cta-offer')
                 </div>
                 <div class="hwi-doors">
                     <a href="{{ route('how.why') }}" class="hwi-door">
@@ -105,9 +105,9 @@
                         <span><b>How is Anee different from ChatGPT?</b><small>See what she reads before she answers</small></span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </a>
-                    <a href="{{ url('/ask-anee') }}" class="hwi-door is-gold">
+                    <a href="{{ route('how.vs') }}" class="hwi-door is-gold">
                         <img src="{{ asset('images/anee/emoji/wave.png') }}" alt="" width="56" height="56" loading="lazy">
-                        <span><b>Ask Anee one question, free</b><small>One free question every week</small></span>
+                        <span><b>anee.io or the way you farm now?</b><small>See what changes in one season</small></span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </a>
                 </div>

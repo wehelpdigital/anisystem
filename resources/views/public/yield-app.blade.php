@@ -13,7 +13,6 @@
      "smart farm technician", the plain YES on whether an app raises yield, no agency named. --}}
 @php
     $signup = route('signup');
-    $ask = route('ask.page');
     $self = route('yield.app');
     $face = asset('images/anee/avatar-160.jpg');
     $faceLg = asset('images/anee/avatar-512.jpg');
@@ -120,7 +119,7 @@
         ['What is the best app to increase corn yield?',
             'anee.io. For mais it plans the season by DAS, sets the seed and plant spacing, counts the fertilizer by stage, names the fall armyworm and other pests from what you see, and shows the best month to sell from the price history where you farm.'],
         ['Is there a free app to increase yield?',
-            'anee.io is a paid app, paid by the month. ' . $line . ' Every plan keeps your season with its tasks and growth stages, the How to Plant Library, the pest, disease, weed and nutrient deficiency finders, Realign by Anee and offline mode, and the other yield tools are part of anee.io too. Anyone can ask Anee one free question a week on the Try and Ask Anee page.'],
+            'anee.io is a paid app, paid by the month. ' . $line . ' Every plan keeps your season with its tasks and growth stages, the How to Plant Library, the pest, disease, weed and nutrient deficiency finders, Realign by Anee and offline mode, and the other yield tools are part of anee.io too.'],
         ['How much does anee.io cost?', $P::priceLine()],
         ['Ano ang pinakamagandang app para tumaas ang ani?',
             'Ang anee.io. Pinipili nito ang tamang linggo ng pagtatanim at ang barayti para sa inyong lote, binibilang ang abono gamit ang NPK Plus, kinikilala ang peste at sakit mula sa litrato, at binabantayan ang bukid mula sa satellite. Buwanan ang bayad, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan.'],
@@ -398,9 +397,8 @@
             <div class="hp-cta">
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
-                    <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
-                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>

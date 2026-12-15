@@ -110,7 +110,7 @@ final class OnboardTemplates
                         ['type' => 'list', 'style' => 'dot', 'items' => [
                             '<a href="https://anee.io/crops">Mga gabay sa pananim</a>',
                             'Mga <a href="https://anee.io/pests">peste</a> at <a href="https://anee.io/diseases">sakit ng halaman</a>',
-                            '<a href="https://anee.io/ask-anee">Magtanong kay Anee</a> tungkol sa bukid mo',
+                            '<a href="https://anee.io/how-to-plant">Paano magtanim</a> ng bawat pananim, hakbang hakbang',
                         ]],
                         ['type' => 'button', 'label' => 'Oo, gusto ko pa ng farm tips', 'url' => 'https://anee.io/blog', 'align' => 'center', 'style' => 'solid'],
                         $sign('salamat sa pagbasa'),

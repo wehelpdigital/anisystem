@@ -22,8 +22,7 @@
             <h2 class="hp-h2">{!! $h2 ?? 'Paid by the Month. <em>Ready for This Season.</em>' !!}</h2>
         </div>
         <div class="pl-box reveal">
-            <p class="pl-line">{{ \App\Support\Plans::line(false) }}</p>
-            @include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'light'])
+            @include('partials.promo-price', ['tone' => 'light'])
             <p class="pl-k">On every plan</p>
             <ul class="pl-list">
                 @foreach ($plEvery as $pe)<li>{!! $plTick !!}<span>{{ $pe }}</span></li>@endforeach
@@ -35,6 +34,7 @@
                 <a href="{{ route('signup') }}" class="btn btn-accent btn-lg hp-go">Start now {!! $plArrow !!}</a>
                 <a href="{{ route('pricing') }}" class="hp-alt">See the plans</a>
             </div>
+            @include('partials.cta-offer', ['ctoPrice' => false])
         </div>
     </div>
 </section>

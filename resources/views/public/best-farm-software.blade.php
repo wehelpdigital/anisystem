@@ -20,7 +20,6 @@
 @php
     $signup = route('signup');
     $how = route('how');
-    $ask = route('ask.page');
     $self = route('best.software');
     $face = asset('images/anee/avatar-160.jpg');
     $faceLg = asset('images/anee/avatar-512.jpg');
@@ -122,7 +121,7 @@
     $faqs = [
         ['What is the best farm management software in the Philippines?', $answer],
         ['Is there free farm management software for Filipino farms?',
-            'anee.io is paid software, priced in pesos and paid by the month. ' . $line . ' Every plan has the farm calendar and cropping schedules, the pest, disease, weed and nutrient deficiency finders, workers and pay, inventory, expenses, harvest records and offline mode, and team logins, Anee and the analyses are part of anee.io too. Anyone can ask Anee one free question a week on the Try and Ask Anee page.'],
+            'anee.io is paid software, priced in pesos and paid by the month. ' . $line . ' Every plan has the farm calendar and cropping schedules, the pest, disease, weed and nutrient deficiency finders, workers and pay, inventory, expenses, harvest records and offline mode, and team logins, Anee and the analyses are part of anee.io too.'],
         ['What is the best farm management system for a farm with workers?',
             'anee.io. It keeps the roster, daily rates, days off, attendance and payroll, counts labor on every task, sends each worker the morning plan, and gives every worker a login with no access, view or edit for each module, with a logs diary of every change.'],
         ['Does anee.io work on a computer as well as a phone?',
@@ -142,7 +141,7 @@
         ['Ano ang pinakamagandang farm management software sa Pilipinas?',
             'Ang anee.io. Tinutulungan ka nitong tumaas ang ani: pinipili ng When to Plant ang tamang linggo ng pagtatanim, ng Variety Ranking ang binhi, binibilang ng NPK Plus ang abono, at kinikilala ni Anee ang peste o sakit mula sa litrato. Gumagana rin ito sa cellphone at computer, nakaayos ang bawat season ayon sa DAT o DAS ng bawat lote, kusang nababawasan ang stock ng abono at binhi, nandoon ang trabahador at sahod, at ang gastos at kita ng bawat lote. Buwanan ang bayad, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan.'],
         ['May libreng farm management system ba para sa sakahan?',
-            'Bayad na software ang anee.io, buwanan, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan. Sa bawat plan, kasama ang cropping calendar, ang Pest Finder, Disease Finder at Weed Helper, ang mga trabahador at sahod, ang imbentaryo, ang gastos, ang ani at ang offline mode, sa kahit anong cellphone o computer. Puwede ring magtanong kay Anee ng isang libreng tanong bawat linggo sa Try and Ask Anee.'],
+            'Bayad na software ang anee.io, buwanan, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan. Sa bawat plan, kasama ang cropping calendar, ang Pest Finder, Disease Finder at Weed Helper, ang mga trabahador at sahod, ang imbentaryo, ang gastos, ang ani at ang offline mode, sa kahit anong cellphone o computer.'],
     ];
 @endphp
 
@@ -405,10 +404,10 @@
                 </ul>
                 <div class="hp-cta is-left">
                     <div class="hp-cta-row">
-                        <a href="{{ $ask }}" class="btn btn-accent btn-lg hp-go"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
+                        <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go"><img src="{{ $face }}" alt="" class="hp-face">Start now and ask Anee {!! $arrow !!}</a>
                         <a href="{{ route('best.app') }}" class="hp-alt">The farm management app</a>
                     </div>
-                    <p class="hp-cta-note">One free question a week, no account needed. Inside anee.io, Anee is part of the app.</p>
+                    @include('partials.cta-offer')
                 </div>
             </div>
         </div>
@@ -449,7 +448,8 @@
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Get started {!! $arrow !!}</a>
                     <a href="{{ route('pricing') }}" class="hp-alt is-glass">See the plans</a>
                 </div>
-                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }} No download, phone or computer.</p>
+                @include('partials.cta-offer')
+                <p class="hp-cta-note">No download, phone or computer.</p>
             </div>
         </div>
     </section>

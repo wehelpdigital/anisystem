@@ -159,6 +159,7 @@
                 @endif
                 @php($ctaUrl = trim((string) ($b['url'] ?? '')) ?: '/signup')
                 <a class="btn btn-accent" href="{{ preg_match('#^https?://#', $ctaUrl) ? $ctaUrl : url($ctaUrl) }}">{{ $b['label'] ?? ($tl ? 'Magsimula na' : 'Start now') }}</a>
+                @if (preg_match('#^(https?://(www\.)?anee\.io)?/(signup|pricing)\b#', $ctaUrl))@include('partials.cta-offer')@endif
             </div>
             @break
         @case('links')

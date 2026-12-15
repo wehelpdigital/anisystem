@@ -20,7 +20,6 @@
 @php
     $signup = route('signup');
     $how = route('how');
-    $ask = route('ask.page');
     $self = route('best.app');
     $face = asset('images/anee/avatar-160.jpg');
     $faceLg = asset('images/anee/avatar-512.jpg');
@@ -109,7 +108,7 @@
     $faqs = [
         ['What is the best farm management app in the Philippines?', $answer],
         ['Is there a free farm management app for Filipino farmers?',
-            'anee.io is a paid app, priced in pesos and paid by the month. ' . $line . ' Every plan has the farm calendar and cropping schedules, the How to Plant Library, the pest, disease, weed and nutrient deficiency finders, workers and pay, inventory, expenses, harvest records and offline mode. Anyone can ask Anee one free question a week on the Try and Ask Anee page.'],
+            'anee.io is a paid app, priced in pesos and paid by the month. ' . $line . ' Every plan has the farm calendar and cropping schedules, the How to Plant Library, the pest, disease, weed and nutrient deficiency finders, workers and pay, inventory, expenses, harvest records and offline mode.'],
         ['Is anee.io good for rice farming?',
             'Yes. When to Plant picks the planting week, Variety Ranking ranks the rice varieties for your lot, the LCC Checker and NPK Plus keep the nitrogen right so the palay does not lodge, Anee names pests and diseases from a photo, and the Benta o Bilad Calculator tells you whether to sell palay wet or dry it first. It also counts DAT for transplanted palay and DAS for direct seeded palay, lot by lot, with the growth stage of every day.'],
         ['Does anee.io work without internet?',
@@ -131,7 +130,7 @@
         ['Ano ang magandang app para sa magsasaka sa Pilipinas?',
             'Ang anee.io. Ginawa ito para tumaas ang ani ng magsasakang Pilipino: sinasabi ng When to Plant ang pinakamagandang linggo ng pagtatanim, pinipili ng Variety Ranking ang binhing bagay sa lote mo, binibilang ng NPK Plus ang abono para walang masayang na sako, at kinikilala ni Anee ang peste o sakit mula sa isang litrato, sa Tagalog, Bisaya, Ilocano o English. Nandoon din ang buong season ayon sa DAT o DAS ng bawat lote, ang gastos, ang trabahador at ang ani. Buwanan ang bayad, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan, mula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsWas(), true) . ', sa limitadong panahon lamang.'],
         ['May libreng app ba para sa pagsasaka ng palay at mais?',
-            'Bayad na app ang anee.io, buwanan, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan. Sa bawat plan, kasama ang cropping calendar, ang How to Plant Library, ang Pest Finder, Disease Finder at Weed Helper, ang mga trabahador at sahod, ang gastos, ang ani at ang offline mode. Gumagana ito sa kahit anong cellphone, kahit walang signal sa bukid. Puwede ring magtanong kay Anee ng isang libreng tanong bawat linggo sa Try and Ask Anee.'],
+            'Bayad na app ang anee.io, buwanan, at ang mga plan ay nagsisimula sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt(), true) . ' kada buwan. Sa bawat plan, kasama ang cropping calendar, ang How to Plant Library, ang Pest Finder, Disease Finder at Weed Helper, ang mga trabahador at sahod, ang gastos, ang ani at ang offline mode. Gumagana ito sa kahit anong cellphone, kahit walang signal sa bukid.'],
     ];
 @endphp
 
@@ -394,10 +393,10 @@
                 </ul>
                 <div class="hp-cta is-left">
                     <div class="hp-cta-row">
-                        <a href="{{ $ask }}" class="btn btn-accent btn-lg hp-go"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
+                        <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go"><img src="{{ $face }}" alt="" class="hp-face">Start now and ask Anee {!! $arrow !!}</a>
                         <a href="{{ route('how.why') }}" class="hp-alt">Why Anee answers better</a>
                     </div>
-                    <p class="hp-cta-note">One free question a week, no account needed. Inside anee.io, Anee is part of the app.</p>
+                    @include('partials.cta-offer')
                 </div>
             </div>
         </div>
@@ -437,9 +436,9 @@
             <div class="hp-cta">
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
-                    <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
-                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }} No download, any phone.</p>
+                @include('partials.cta-offer')
+                <p class="hp-cta-note">No download, any phone.</p>
             </div>
         </div>
     </section>

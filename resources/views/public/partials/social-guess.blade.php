@@ -9,11 +9,9 @@
      them, one guess at a time; then why that can go wrong and what Anee does instead. On the homepage and on Why Anee.
      Counted from the screenshots: 20 comments; rice bug 7 (dangaw, atangya, alitangya, ricebag), stem borer 3, too much
      nitrogen 2, neck rot, whitefly, black bug, a dry and acidic field 1 each; 4 said to spray, none asked a question.
-     On the ads landing page too (2026-10-28), with $sgSignup (its signup link, carrying the ad's tags), $sgAsk false (no
-     way off the page), and $sgLine, a line from Anee above the heading. --}}
+     On the ads landing page too (2026-10-28), with $sgSignup (its signup link, carrying the ad's tags), no way off the page and $sgLine, a line from Anee above the heading. --}}
 @php
     $sgSignup = $sgSignup ?? route('signup');
-    $sgAsk = $sgAsk ?? true;
     $sgGuesses = [
         ['🪲', 'Rice bug', 'dangaw, atangya', 7],
         ['🐛', 'Stem borer', '"white heads"', 3],
@@ -87,8 +85,8 @@
         {{-- The What Anee does instead card is gone (2026-10-29, the owner); its two buttons stay, on their own. --}}
         <div class="sg-cta is-solo" data-sg>
             <a href="{{ $sgSignup }}" class="btn btn-accent btn-lg">Start now, ask with a photo</a>
-            @if ($sgAsk)<a href="{{ url('/ask-anee') }}" class="sg-ghost">Or ask her one question now</a>@endif
         </div>
+        <div class="sg-offer">@include('partials.cta-offer', ['ctoAlign' => 'center'])</div>
         <p class="sg-fine">A real screenshot from a public Facebook group, shared to show how many answers from strangers can pull a farmer in different directions. Every name and face is blurred. Everyone in it was trying to help.</p>
     </div>
 </section>
@@ -170,6 +168,7 @@
     /* What Anee does instead. */
     .sg-cta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
     .sg-cta.is-solo { justify-content: center; margin-top: 2.2rem; }
+    .sg-offer { margin-top: .9rem; }
     @media (max-width: 520px) { .sg-cta > * { flex: 1 1 100%; text-align: center; justify-content: center; } }
     .sg-ghost { display: inline-flex; align-items: center; padding: .78rem 1.25rem; border-radius: .9rem; font-weight: 800; color: #2d5016; border: 1.5px solid #b6cf9a; background: #fff; transition: background-color .28s var(--e), border-color .28s var(--e); }
     .sg-ghost:hover { background: #f3f8ec; border-color: #8fbf68; }

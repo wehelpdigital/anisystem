@@ -133,6 +133,7 @@
             <a href="{{ route('pricing') }}" class="hw-ghost">See the plans</a>
         </div>
     </div>
+    <div class="hwx-offer" data-x>@include('partials.cta-offer', ['ctoTone' => 'dark', 'ctoAlign' => 'center'])</div>
 </section>
 
 @once
@@ -300,6 +301,7 @@
     .hwx-cta b { display: block; font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: #fff; }
     .hwx-cta span { display: block; margin-top: .2rem; font-size: .84rem; line-height: 1.5; color: var(--mute); }
     .hwx-cta-b { display: flex; flex-wrap: wrap; gap: .55rem; justify-content: center; }
+    .hwx-offer { margin-top: 1.1rem; }
 
     @media (prefers-reduced-motion: reduce) {
         .hwx [data-x] { opacity: 1; transform: none; transition: none; }

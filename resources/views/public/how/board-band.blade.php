@@ -38,6 +38,7 @@
                 <a href="{{ route('signup') }}" class="btn btn-accent">Start now</a>
                 <a href="{{ url('/features/daily-farm-tasks') }}" class="is-text">How the Activities board works <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
+            @include('partials.cta-offer')
         @endif
     </div>
     <div class="hw-band-phone" aria-hidden="true">

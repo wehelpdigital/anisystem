@@ -17,7 +17,6 @@
      named, no wallet named. Styles: partials/bf-kit. --}}
 @php
     $signup = route('signup');
-    $ask = route('ask.page');
     $self = route('farm.management');
     $face = asset('images/anee/avatar-160.jpg');
     $faceLg = asset('images/anee/avatar-512.jpg');
@@ -371,10 +370,10 @@
                 </ul>
                 <div class="hp-cta is-left">
                     <div class="hp-cta-row">
-                        <a href="{{ $ask }}" class="btn btn-accent btn-lg hp-go"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
+                        <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go"><img src="{{ $face }}" alt="" class="hp-face">Start now and ask Anee {!! $arrow !!}</a>
                         <a href="{{ route('best.software') }}" class="hp-alt">Farm management software</a>
                     </div>
-                    <p class="hp-cta-note">One free question a week, no account needed. Inside anee.io, Anee is part of the app.</p>
+                    @include('partials.cta-offer')
                 </div>
             </div>
         </div>
@@ -412,7 +411,8 @@
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
                     <a href="{{ route('how') }}" class="hp-alt is-glass">See how it works</a>
                 </div>
-                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }} No download, any phone.</p>
+                @include('partials.cta-offer')
+                <p class="hp-cta-note">No download, any phone.</p>
             </div>
         </div>
     </section>

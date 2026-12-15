@@ -237,6 +237,7 @@
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="{{ route('tutorial') }}" class="hp-alt">Watch the tutorial</a>
                 </div>
+                <div class="animate-fade-up" style="animation-delay:.23s">@include('partials.cta-offer')</div>
             </div>
             <div class="ezp-hello animate-fade-up" style="animation-delay:.14s" data-ezp-hello data-hellos='@json($hellos)' aria-label="Anee greets you in Tagalog, Bisaya, Ilocano and English">
                 <div class="ezp-bubble"><small data-ezp-lang>{{ $hellos[0][0] }}</small><p data-ezp-say>{{ $hellos[0][1] }}</p></div>
@@ -355,7 +356,7 @@
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="{{ route('how') }}" class="hp-alt">See How It Works</a>
                 </div>
-                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>

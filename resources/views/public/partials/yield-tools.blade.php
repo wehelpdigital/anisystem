@@ -53,9 +53,8 @@
             <article class="yt-card yt-price reveal" style="--reveal-delay: .3s">
                 <p class="yt-price-k">What it costs</p>
                 <p class="yt-price-big">Paid by <b>the month</b></p>
-                <p class="yt-price-p">{{ \App\Support\AneePitch::priceLine() }}</p>
-                <p class="yt-clock">@include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'dark'])</p>
                 <a href="{{ route('signup') }}" class="btn btn-accent hp-go yt-go">Start now {!! $ytArrow !!}</a>
+                @include('partials.cta-offer', ['ctoTone' => 'dark'])
                 <a href="{{ route('features') }}" class="bf-more yt-more">See every feature {!! $ytArrow !!}</a>
             </article>
         </div>

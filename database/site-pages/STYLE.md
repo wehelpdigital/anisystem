@@ -259,9 +259,9 @@ season (a "cropping schedule"). It has:
   price per plan, no plan comparison, and never name a plan. Never write
   "free" about anee.io, "free forever", "start free", "no card", "Libre",
   "Solo Farmer", "Farm Owner", PHP 100, PHP 200, PHP 600 or a yearly price.
-  The one free thing is Try and Ask Anee: one free question a week for
-  everyone at /ask-anee. Calls to action: "Start now", "Get started" or
-  "Start your season".
+  Try and Ask Anee (/ask-anee) is closed since 2026-12-15: never offer a
+  free question and never link to it. Calls to action: "Start now", "Get
+  started" or "Start your season".
 - Every plan has: the How to Plant Library, the Pest Finder, the Disease
   Finder, the Nutrient Deficiency Finder, the Weed Helper, Latest in
   Agriculture, the Variety Finder, the farm calendar and cropping schedules,

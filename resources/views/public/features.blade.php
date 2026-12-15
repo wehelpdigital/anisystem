@@ -358,11 +358,10 @@
                     $lead = $keys[0] ?? null;
                     $leadShot = $lead ? $HW::shot($lead) : null;
                     $leadFilm = $lead ? $filmAttrs($lead, $title) : '';
-                    // What it costs, said once and naming no plan (2026-12-15).
+                    // What it costs, naming no plan (2026-12-15); the price itself is in the offer under the button.
                     $nEvery = collect($keys)->filter(fn ($k) => $onEvery($tool[$k]))->count();
-                    $costSay = ($nEvery === count($keys) ? 'These come with every plan. '
-                        : ($nEvery === 0 ? 'These are part of anee.io. ' : 'The ones marked Every plan come with every plan, and the rest are part of anee.io. '))
-                        . \App\Support\Plans::line(false);
+                    $costSay = $nEvery === count($keys) ? 'These come with every plan.'
+                        : ($nEvery === 0 ? 'These are part of anee.io.' : 'The ones marked Every plan come with every plan, and the rest are part of anee.io.');
                 @endphp
                 <div class="fx-panel" id="need-{{ $key }}" role="tabpanel" aria-labelledby="need-tab-{{ $key }}" @if ($i !== 0) hidden @endif>
                     <div class="fx-panel-in">
@@ -401,6 +400,7 @@
                                 <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now {!! $arrow !!}</a>
                                 <small>{{ $costSay }}</small>
                             </div>
+                            @include('partials.cta-offer')
                         </div>
                     </div>
                 </div>
@@ -512,7 +512,8 @@
                 check your fertilizer plan, or have her write the whole season's report. Anee runs on credits, so you pay only for what you ask.
             </p>
             <div class="mt-8 reveal">
-                <a href="{{ url('/ask-anee') }}" class="btn btn-accent btn-lg">Ask Anee one question free</a>
+                <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now and ask Anee</a>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>
@@ -528,14 +529,14 @@
                 <p class="fx-p">Every tool marked Every plan comes with every plan, and the rest of the tools above are part of anee.io.</p>
             </div>
             <div class="fx-price-box reveal">
-                <p>{{ \App\Support\Plans::line(false) }}</p>
-                @include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'light'])
+                @include('partials.promo-price', ['tone' => 'light'])
                 <small>Every plan has the farm calendar, How to Plant, the pest, disease, weed and nutrient finders, the Variety Finder, workers and pay, inventory, expenses, harvest records and offline mode.</small>
             </div>
             <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3 reveal">
                 <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
                 <a href="{{ route('pricing') }}" class="btn btn-outline btn-lg">See the plans</a>
             </div>
+            <div class="reveal mt-5">@include('partials.cta-offer', ['ctoPrice' => false, 'ctoAlign' => 'center'])</div>
         </div>
     </section>
 
@@ -548,6 +549,7 @@
                 <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start your season</a>
                 <a href="{{ route('tutorial') }}" class="btn btn-outline btn-lg">Watch the tutorial</a>
             </div>
+            @include('partials.cta-offer')
         </div>
     </section>
 

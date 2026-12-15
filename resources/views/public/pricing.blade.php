@@ -40,6 +40,7 @@
                     <svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
                 </a>
             </div>
+            <div class="mt-5">@include('partials.cta-offer', ['ctoTone' => 'dark', 'ctoAlign' => 'center', 'ctoPrice' => false])</div>
         </div>
     </section>
 
@@ -82,6 +83,7 @@
             </div>
             <div class="mt-10 text-center reveal">
                 <a href="{{ route('signup') }}" class="pr-go">Start your season</a>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>

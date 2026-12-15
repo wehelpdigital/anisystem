@@ -25,9 +25,10 @@
                 @foreach ($hcPills as $k => [$e, $t])<li style="--k: {{ $k }}"><i aria-hidden="true">{{ $e }}</i>{{ $t }}</li>@endforeach
             </ul>
             <div class="hw-band-cta">
-                <a href="{{ route('ask.page') }}" class="btn btn-accent">Ask Anee a free question</a>
+                <a href="{{ route('signup') }}" class="btn btn-accent">Start now and ask Anee</a>
                 <a href="{{ url('/how-it-works/why-anee') }}" class="is-text">Why her answers fit your farm <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
+            @include('partials.cta-offer')
         @endif
     </div>
     <div class="hw-band-phone" aria-hidden="true">

@@ -47,6 +47,7 @@
                         <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Grow a field like this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg></a>
                         <a href="{{ url('/how-it-works/anee-vs-now') }}" class="hp-alt">See Anee vs Now</a>
                     </div>
+                    @include('partials.cta-offer')
                 </div>
             </div>
         </div>

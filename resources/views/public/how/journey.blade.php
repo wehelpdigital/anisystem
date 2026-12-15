@@ -1262,6 +1262,7 @@
                     <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6"/></svg>
                 </button>
             </div>
+            @if ($hwMode === 'site')@include('partials.cta-offer')@endif
         </div>
         {{-- The season as a wheel (2026-10-28, the owner: "make the top part where there's an initial phone animation
              better? you can remove the phone and change that part entirely"): the steps by hand around it, each with its

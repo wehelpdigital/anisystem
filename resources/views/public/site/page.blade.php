@@ -187,9 +187,8 @@
                         <div class="mt-6 flex flex-wrap items-center gap-3">
                             <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
                             <a href="{{ route('pricing') }}" class="btn btn-outline btn-lg">See pricing</a>
-                            <span class="text-sm text-gray-500">{{ \App\Support\Plans::line(false) }}</span>
-                            @if (\App\Support\Offer::active())@include('partials.offer-clock', ['label' => 'This price ends in'])@endif
                         </div>
+                        <div class="mt-4">@include('partials.cta-offer', ['ctoLeft' => true])</div>
                     @else
                     <div class="sp-meta mt-4">
                         @if ($weed && $weed['sci'] !== $weed['name'])<span class="italic">{{ $weed['sci'] }}</span>@endif
@@ -293,12 +292,14 @@
                 </div>
                 <aside class="sp-side {{ $isQuestion ? 'is-question' : '' }}">
                     @if ($isQuestion)
-                        {{-- The door this page came through, held open for the next farmer. --}}
+                        {{-- The door this page came through was Try and Ask Anee, closed since 2026-12-15 (App\Support\AskAneeDoor):
+                             the box now asks the next farmer in, to ask Anee inside anee.io. --}}
                         <div class="sp-ask">
                             <img src="{{ asset('images/anee/avatar-160.jpg') }}" alt="Anee">
                             <b>{{ $tl ? 'May sarili kang tanong sa pagsasaka?' : 'Have your own farming question?' }}</b>
-                            <p>{{ $tl ? 'Isang tanong kay Anee, libre. Ikuwento ang iyong bukid at darating ang sagot sa iyong email.' : 'Ask Anee one question for free. Tell her about your farm and the answer comes to your email.' }}</p>
-                            <a href="{{ url('/ask-anee') }}" class="btn btn-accent">{{ $tl ? 'Magtanong kay Anee nang libre' : 'Ask Anee for free' }}</a>
+                            <p>{{ $tl ? 'Itanong kay Anee sa loob ng anee.io. Binabasa niya muna ang iyong lote bago sumagot.' : 'Ask Anee inside anee.io. She reads your lot before she answers.' }}</p>
+                            <a href="{{ route('signup') }}" class="btn btn-accent">{{ $tl ? 'Magsimula na' : 'Start now' }}</a>
+                            @include('partials.cta-offer', ['ctoAlign' => 'center'])
                         </div>
                     @endif
                     @if (count($toc) > 1)
@@ -328,9 +329,10 @@
                     <div class="sp-promo">
                         <b>{{ $page->lang === 'tl' ? 'Mas malaking ani, sa isang app' : 'A bigger harvest, in one app' }}</b>
                         <p>{{ $page->lang === 'tl'
-                            ? 'Pinipili ng When to Plant ang tamang linggo ng pagtatanim, binibilang ng NPK Plus ang abono, at si Anee, ang smart farm technician, ang nagsasabi kung anong peste mula sa litrato. Nakatala rin ang kalendaryo, gastos at ani. Nagsisimula ang mga plan sa ' . \App\Support\Plans::money(\App\Support\Plans::startsAt()) . ' kada buwan.'
-                            : 'When to Plant picks your planting weeks, NPK Plus counts your fertilizer, and Anee, the smart farm technician, names a pest from a photo in Tagalog or English. Your calendar, costs and harvest are kept too. ' . \App\Support\Plans::line(false) }}</p>
+                            ? 'Pinipili ng When to Plant ang tamang linggo ng pagtatanim, binibilang ng NPK Plus ang abono, at si Anee, ang smart farm technician, ang nagsasabi kung anong peste mula sa litrato. Nakatala rin ang kalendaryo, gastos at ani.'
+                            : 'When to Plant picks your planting weeks, NPK Plus counts your fertilizer, and Anee, the smart farm technician, names a pest from a photo in Tagalog or English. Your calendar, costs and harvest are kept too.' }}</p>
                         <a href="{{ route('signup') }}" class="btn btn-accent">{{ $page->lang === 'tl' ? 'Magsimula na' : 'Start now' }}</a>
+                        @include('partials.cta-offer')
                     </div>
                     @if ($related->count())
                         <div class="sp-card sp-keep">

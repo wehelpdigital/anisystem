@@ -140,6 +140,7 @@
                 <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
                 <a href="{{ url('/features/ai-agricultural-technician') }}" class="btn btn-lg btn-on-dark">Meet Anee</a>
             </div>
+            @include('partials.cta-offer')
         </div>
     </section>
 @endsection

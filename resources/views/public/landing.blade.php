@@ -187,7 +187,12 @@
         .lp-copy.is-right .lp-hello .as-bubble { border-radius: 1.1rem 1.1rem .3rem 1.1rem; }
     }
     .lp-clock { margin-top: .7rem; }
-    .lp-copy.is-right .lp-clock { text-align: right; }
+    /* The offer follows the words: right beside the phone, from the left on a phone. */
+    @media (min-width: 1024px) {
+        .lp-copy.is-right .lp-clock { text-align: right; }
+        .lp-copy.is-right .cto, .lp-copy.is-right .cto .ppr, .lp-copy.is-right .cto .ppr-on { align-items: flex-end; }
+        .lp-copy.is-right .cto .ppr-line, .lp-copy.is-right .cto .cto-pay { justify-content: flex-end; }
+    }
     .lp-note span { display: inline-flex; align-items: center; gap: .35rem; }
     .lp-note svg { width: 1rem; height: 1rem; color: #4a7c2a; }
     /* The hero's phone, and what floats beside it. */
@@ -473,8 +478,8 @@
                             @if (trim($bit) !== '')<span>{!! $check !!}{{ rtrim(trim($bit), '.') }}</span>@endif
                         @endforeach
                     </p>
-                    {{-- The offer's clock beside the price line (2026-12-15). --}}
-                    <p class="lp-clock">@include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'light'])</p>
+                    {{-- The offer under the form (2026-12-15): the promo price and its clock, how to pay, the refund. --}}
+                    <div class="lp-clock">@include('partials.cta-offer')</div>
                 </div>
                 <div class="lp-stage animate-fade-up" style="animation-delay: .12s">
                     <div class="ph-frame ph-tilt-r">
@@ -607,7 +612,7 @@
     {{-- ================= Where most farmers get answers today (2026-10-28) =================
          The real Facebook post, its twenty comments and seven causes: why advice from strangers fails, then one line on
          what Anee does instead. Its button signs up with the ad's tags; nothing on it leads off the page. --}}
-    @include('public.partials.social-guess', ['sgSignup' => $signup, 'sgAsk' => false, 'sgLine' => $lp['says']['social'] ?? ''])
+    @include('public.partials.social-guess', ['sgSignup' => $signup, 'sgLine' => $lp['says']['social'] ?? ''])
 
     {{-- ================= The answer: precision agriculture, then how it works ================= --}}
     <section class="py-16 sm:py-24">
@@ -643,6 +648,7 @@
             </div>
             <div class="mt-10 text-center reveal">
                 <a href="{{ $signup }}" class="btn btn-primary btn-lg">{{ $lp['hero']['cta'] }} {!! $arrow !!}</a>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>
@@ -725,6 +731,7 @@
             </div>
             <div class="mt-10 text-center reveal">
                 <a href="{{ $signup }}" class="btn btn-accent btn-lg">{{ $lp['hero']['cta'] }} {!! $arrow !!}</a>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>
@@ -866,6 +873,7 @@
                 <button type="submit" class="btn btn-accent btn-lg">{{ $lp['closer']['cta'] }} {!! $arrow !!}</button>
             </form>
             <p class="lp-risk reveal">{{ $lp['closer']['risk'] }}</p>
+            <div class="mt-5 reveal">@include('partials.cta-offer', ['ctoTone' => 'dark'])</div>
         </div>
     </section>
 

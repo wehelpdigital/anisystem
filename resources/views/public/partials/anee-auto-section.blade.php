@@ -86,6 +86,7 @@
             <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">{{ $aaSay('cta', 'Let Anee plan my season') }}</a>
             <span>Answer once. Anee does the thinking, and you do the farming.</span>
         </div>
+        @include('partials.cta-offer', ['ctoAlign' => 'center'])
     </div>
 </section>
 @once

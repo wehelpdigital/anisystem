@@ -11,7 +11,6 @@
      cards), the questions (FAQPage, two in Tagalog). Plain words, no dashes, "smart farm technician", no wallet named. --}}
 @php
     $signup = route('signup');
-    $ask = route('ask.page');
     $self = route('best.farming');
     $face = asset('images/anee/avatar-160.jpg');
     $faceLg = asset('images/anee/avatar-512.jpg');
@@ -64,7 +63,7 @@
     $faqs = [
         [$q, $answer],
         ['Is there a free farming app in the Philippines?',
-            'anee.io is a paid app, priced in pesos and paid by the month. ' . $line . ' Every plan has the farm calendar and cropping schedules, the How to Plant Library, the pest, disease, weed and nutrient deficiency finders, notes and photos, harvest records and offline mode. Anyone can ask Anee one free question a week on the Try and Ask Anee page.'],
+            'anee.io is a paid app, priced in pesos and paid by the month. ' . $line . ' Every plan has the farm calendar and cropping schedules, the How to Plant Library, the pest, disease, weed and nutrient deficiency finders, notes and photos, harvest records and offline mode.'],
         ['What is the best app for rice farmers in the Philippines?',
             'anee.io. It counts DAT or DAS for every lot, picks the planting week and the variety, reads the leaf color chart for nitrogen, counts the fertilizer with NPK Plus, names the rice bug, stem borer, blast and other problems from a photo, and helps you decide whether to sell palay wet or dry it first.'],
         ['What is the best app for corn farmers in the Philippines?',
@@ -267,10 +266,10 @@
                 </ul>
                 <div class="hp-cta is-left">
                     <div class="hp-cta-row">
-                        <a href="{{ $ask }}" class="btn btn-accent btn-lg hp-go"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
+                        <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go"><img src="{{ $face }}" alt="" class="hp-face">Start now and ask Anee {!! $arrow !!}</a>
                         <a href="{{ route('yield.guide') }}" class="hp-alt">How to increase your yield</a>
                     </div>
-                    <p class="hp-cta-note">One free question a week, no account needed.</p>
+                    @include('partials.cta-offer')
                 </div>
             </div>
         </div>
@@ -309,9 +308,8 @@
             <div class="hp-cta">
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
-                    <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
-                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>

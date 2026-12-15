@@ -20,7 +20,6 @@
     $isApp = $variant === 'app';
     $signup = route('signup');
     $how = route('how');
-    $ask = route('ask.page');
     $self = route($isApp ? 'sea.app' : 'sea.software');
     $twin = route($isApp ? 'sea.software' : 'sea.app');
     $face = asset('images/anee/avatar-160.jpg');
@@ -175,7 +174,7 @@
         ['Which farm app is best for rice farmers in Southeast Asia?',
             'anee.io. Variety Ranking picks the rice variety for your lot, the leaf color chart reading says when to add nitrogen, Anee names rice pests and diseases from a photo, and the Benta o Bilad Calculator helps you decide whether to sell the harvest wet or dry it first. It also counts days after transplanting (DAT) or after sowing (DAS) for every lot, with the growth stage of every day.'],
         ['Is there a free farming app in Southeast Asia?',
-            'anee.io is a paid app, paid by the month. ' . $line . ' Every plan has the farm calendar and cropping schedules, the pest, disease, weed and nutrient deficiency finders, your lots, notes and photos, workers and pay, harvest records and offline mode. Anyone can ask Anee one free question a week on the Try and Ask Anee page.'],
+            'anee.io is a paid app, paid by the month. ' . $line . ' Every plan has the farm calendar and cropping schedules, the pest, disease, weed and nutrient deficiency finders, your lots, notes and photos, workers and pay, harvest records and offline mode.'],
         ['Can farmers in ' . $countries . ' use anee.io?', $where],
         ['Is anee.io made in Southeast Asia?',
             'Yes. anee.io began on our own farms in the Philippines and is built there, by farmers and agronomists, for rice, corn, vegetable and fruit farms like the ones across the region.'],
@@ -515,10 +514,10 @@
                 </ul>
                 <div class="hp-cta is-left">
                     <div class="hp-cta-row">
-                        <a href="{{ $ask }}" class="btn btn-accent btn-lg hp-go"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
+                        <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go"><img src="{{ $face }}" alt="" class="hp-face">Start now and ask Anee {!! $arrow !!}</a>
                         <a href="{{ route('how.why') }}" class="hp-alt">Why Anee answers better</a>
                     </div>
-                    <p class="hp-cta-note">One free question a week, no account needed. Inside anee.io, Anee is part of the app.</p>
+                    @include('partials.cta-offer')
                 </div>
             </div>
         </div>
@@ -560,9 +559,9 @@
             <div class="hp-cta">
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
-                    <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
-                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }} No download, any phone.</p>
+                @include('partials.cta-offer')
+                <p class="hp-cta-note">No download, any phone.</p>
             </div>
         </div>
     </section>

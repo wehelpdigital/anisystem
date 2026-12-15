@@ -8,7 +8,6 @@
     $pay = \App\Support\Region::payMethod();
     $mail = 'support@anee.io';
     $signup = route('signup');
-    $ask = route('ask.page');
     $face = asset('images/anee/avatar-160.jpg');
     $faceLg = asset('images/anee/avatar-512.jpg');
     // What the quick answers say about paying is read from the same shelf
@@ -49,9 +48,9 @@
                 every message and answers, usually within a business day.
             </p>
             <div class="ct2-routes animate-fade-up" style="animation-delay:.18s" role="group" aria-label="Faster ways to get help">
-                <a href="{{ $ask }}" class="ct2-route">
+                <a href="{{ url('/problems') }}" class="ct2-route">
                     <img src="{{ $face }}" alt="" class="ct2-route-face">
-                    <span><b>A crop question?</b> Ask Anee, free</span>
+                    <span><b>A crop question?</b> Read the crop guides</span>
                     {!! $arrow !!}
                 </a>
                 <a href="{{ route('support.index') }}" class="ct2-route">
@@ -112,12 +111,12 @@
                 <p class="hp-p">Some questions do not need to wait for an email.</p>
             </div>
             <div class="ct2-doors">
-                <a href="{{ $ask }}" class="ct2-door is-anee reveal">
+                <a href="{{ $signup }}" class="ct2-door is-anee reveal">
                     <span class="ct2-door-ico"><img src="{{ $faceLg }}" alt=""></span>
                     <p class="ct2-door-k">A question about your crop</p>
-                    <h3>Ask Anee, free.</h3>
-                    <p>Pests, fertilizer, a leaf that looks wrong. Anee answers in minutes{{ $ph ? ', in Filipino or English' : '' }}. No account needed, one free question a week.</p>
-                    <span class="ct2-door-go">Ask Anee now {!! $arrow !!}</span>
+                    <h3>Ask Anee in the app.</h3>
+                    <p>Pests, fertilizer, a leaf that looks wrong. Anee reads your lot first and answers in minutes{{ $ph ? ', in Filipino or English' : '' }}.</p>
+                    <span class="ct2-door-go">Start now {!! $arrow !!}</span>
                 </a>
                 <a href="{{ route('support.index') }}" class="ct2-door reveal" style="--reveal-delay:.08s">
                     <span class="ct2-door-ico"><img src="{{ asset('images/icons/technician-support.png') }}" alt=""></span>
@@ -147,14 +146,13 @@
     {{-- ================= QUICK ANSWERS ================= --}}
     @php
         $quick = [
-            ['Is anee.io free?', 'No, anee.io is a paid app, paid by the month. ' . \App\Support\Plans::line($ph ? false : true) . ' You can move to a bigger plan inside the app whenever your farm needs more, and anyone can ask Anee one free question a week on the Try and Ask Anee page.'],
+            ['Is anee.io free?', 'No, anee.io is a paid app, paid by the month. ' . \App\Support\Plans::line($ph ? false : true) . ' You can move to a bigger plan inside the app whenever your farm needs more.'],
             ['How do I pay for a plan?', $ph
                 ? 'Open My Subscription in the app, pick a plan, scan the QR code with any bank or wallet app and pay, then send a screenshot of the receipt on the same screen. '
                     . ($payCfg['aiAutoApprove']
                         ? 'Anee checks that receipt in about a minute and your plan starts right away. Other payments are checked by a person, usually within ' . $reviewHours . ' hours.'
                         : 'A person checks it, usually within ' . $reviewHours . ' hours, and your plan turns on by itself.')
                 : 'Open My Subscription in the app, pick a plan and pay with ' . $pay . ', then send the receipt on the same screen. A person checks it, usually within ' . $reviewHours . ' hours, and your plan turns on by itself.'],
-            ['Can I ask Anee without an account?', 'Yes. If you do not have an account yet, you can ask Anee one free question a week on the Try and Ask Anee page. Members ask her inside the app, where she is part of anee.io.'],
             ['I forgot my password. What do I do?', 'Use "Forgot password" on the login page and we will email you a link to set a new one. If the email does not come, write to us.'],
             ['Can my workers use anee.io?', 'Yes. Add them in Workers and turn on the daily schedule email in the season\'s Settings: every morning at 6 AM, each worker with an email gets their own tasks. Each worker can also have their own login, with the access you choose.'],
         ];
@@ -196,9 +194,8 @@
             <div class="hp-cta">
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
-                    <a href="{{ $ask }}" class="hp-alt"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
-                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>

@@ -34,7 +34,7 @@
         "A free farm app should plan your tasks by date, show your crop's stage and keep your records, at no cost and with no trial clock.",
         "The Rice Crop Manager is free, and PhilRice offers apps for varieties, a rice calendar, MOET and the leaf color chart.",
         "anee.io is a paid app, not a free one. Plans start at PHP 195 a month, down from PHP 500 for a limited time.",
-        "Every anee.io plan has the cropping calendar, growth stages, notes, photos, the full weather, harvest records and the finders, and anyone can ask Anee one free question a week."
+        "Every anee.io plan has the cropping calendar, growth stages, notes, photos, the full weather, harvest records and the finders."
       ]
     },
     {
@@ -176,11 +176,11 @@
     {
       "type": "heading",
       "level": 3,
-      "text": "One free question a week"
+      "text": "Anee, inside the app"
     },
     {
       "type": "text",
-      "text": "Anyone can ask Anee, the smart farm technician of anee.io, [one free question a week](/ask-anee), in Tagalog or English. The [LCC Checker](/features/lcc-checker), which says when palay needs nitrogen from the leaf color chart, the Benta o Bilad Calculator and the Hatian Calculator are part of anee.io too."
+      "text": "Inside anee.io, Anee, the smart farm technician, answers in Tagalog or English and reads your lot before she answers. The [LCC Checker](/features/lcc-checker), which says when palay needs nitrogen from the leaf color chart, the Benta o Bilad Calculator and the Hatian Calculator are part of anee.io too."
     },
     {
       "type": "heading",
@@ -243,15 +243,15 @@
         },
         {
           "q": "Is anee.io really free?",
-          "a": "No. anee.io is a paid app, and plans start at PHP 195 a month, down from PHP 500 for a limited time. Anyone can still ask Anee one free question a week."
+          "a": "No. anee.io is a paid app, and plans start at PHP 195 a month, down from PHP 500 for a limited time."
         },
         {
           "q": "Does anee.io work without internet?",
           "a": "Yes. Offline mode is on for every plan. You can tick tasks and write notes with no signal, and the changes sync when the signal comes back."
         },
         {
-          "q": "Can I ask Anee a question for free?",
-          "a": "Yes, one question a week, on the Ask Anee page. Chat with Anee inside your farm, with photos and your lots in view, is part of anee.io, and her answers use credits."
+          "q": "Can I ask Anee a farming question?",
+          "a": "Yes, inside anee.io. Chat with Anee inside your farm, with photos and your lots in view, is part of anee.io, and her answers use credits."
         },
         {
           "q": "Which free apps does PhilRice offer?",

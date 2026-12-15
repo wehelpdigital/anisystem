@@ -206,6 +206,7 @@
                 <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
                 <a href="{{ $S::url('features', 'protocol-builder') }}" class="btn btn-lg btn-on-dark">See the Protocol Builder</a>
             </div>
+            @include('partials.cta-offer')
         </div>
     </section>
 @endsection

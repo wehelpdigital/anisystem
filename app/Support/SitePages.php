@@ -171,7 +171,7 @@ class SitePages
             'hubTitle' => "Farmers' Questions, Answered by Anee",
             'metaTitle' => 'Farming Questions Answered: Palay, Mais, Pests, Fertilizer',
             'metaDescription' => 'Real questions from Filipino farmers about palay, mais, vegetables, pests and fertilizer, each answered in full by Anee, the anee.io smart farm technician.',
-            'intro' => 'Real questions from farmers, each answered in full: what to do, when, and how much. Ask your own and the answer comes to your email.',
+            'intro' => 'Real questions from farmers, each answered in full: what to do, when, and how much. Inside anee.io, ask Anee your own and she reads your lot before she answers.',
             'kicker' => 'Ask Anee',
         ],
         'features' => [

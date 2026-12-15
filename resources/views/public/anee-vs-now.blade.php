@@ -853,12 +853,13 @@
         <img src="{{ asset('images/site/lp/palay-phone.webp') }}" alt="" width="1400" height="1046" loading="lazy">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
             <h2 class="reveal">Grow More This Season. <em>Start It With Anee.</em></h2>
-            <p class="reveal">Set up your first lot in two minutes. {{ \App\Support\Plans::line(false) }}</p>
+            <p class="reveal">Set up your first lot in two minutes.</p>
             <div class="hp-cta is-tight reveal">
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
                     <a href="{{ route('how.why') }}" class="hp-alt is-glass">Why Anee answers better</a>
                 </div>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>

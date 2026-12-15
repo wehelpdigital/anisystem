@@ -15,7 +15,7 @@ namespace App\Support;
  * Rules: plain words, no dashes, no semicolons, "smart farm technician" (never "AI farm technician"), "Yes." first on
  * whether an app raises a harvest or whether its advice is right (confident-results), no agency named as a source.
  * Paid plans only (2026-12-15): the price is only where the plans start ({line}), never a plan's name or its own
- * price, and anee.io is never called free. The one free thing is one question a week to Anee (Try and Ask Anee).
+ * price, and anee.io is never called free. Try and Ask Anee, the one free question a week, is closed since 2026-12-15 (AskAneeDoor).
  */
 class FarmAppQuestions
 {
@@ -197,10 +197,10 @@ class FarmAppQuestions
                 'A general chat app knows only what you type and what it learned online. Anee reads your own lots, crop, variety and planting date, the usual soil of your barangay, the forecast for your spot, twenty years of your town\'s weather and the records of over {varieties} varieties and {products} registered products before she answers.',
                 [['Why Anee answers better', 'route:how.why']]],
             ['Can I ask farm questions in Tagalog, Bisaya or Ilocano?',
-                'Yes. Anee answers in Tagalog, Bisaya, Ilocano or English and understands Taglish. You can try one free question a week on the Try and Ask Anee page, with no account.',
-                [['Ask Anee a free question', 'route:ask.page']]],
+                'Yes. Anee answers in Tagalog, Bisaya, Ilocano or English and understands Taglish, inside anee.io, where she reads your lot before she answers.',
+                [['Why Anee answers better', 'route:how.why']]],
             ['Can I ask an agriculturist online for free?',
-                'You can ask Anee, the smart farm technician of anee.io, one free question a week with no account, and any time inside anee.io. She answers like a technician who already read your lot.',
+                'Inside anee.io you can ask Anee, its smart farm technician, any time of the day. She answers like a technician who already read your lot, its crop stage and the weather ahead.',
                 [['Ask an agriculturist online', 'blog:ask-an-agriculturist-online']]],
         ]],
         'price' => ['Price and trust', 'Price and trust', 'Priced in pesos, paid by the month, and made on our own farms.', [
@@ -208,8 +208,8 @@ class FarmAppQuestions
                 '{line} You pay by the month from any bank or wallet app, with no setup fee and no long contract.',
                 [['Plans and prices', 'route:pricing']]],
             ['Is anee.io free?',
-                'No, anee.io is a paid app. {line} Every plan has the season calendar, lots, notes and photos, the full weather, the finders and offline mode. Anyone can still ask Anee one free question a week on the Try and Ask Anee page.',
-                [['Plans and prices', 'route:pricing'], ['Ask Anee a free question', 'route:ask.page']]],
+                'No, anee.io is a paid app. {line} Every plan has the season calendar, lots, notes and photos, the full weather, the finders and offline mode.',
+                [['Plans and prices', 'route:pricing']]],
             ['Is a farm app worth paying for?',
                 'Yes, when it changes your decisions. One wrong planting week, a wasted fertilizer dose or a pest caught a week late can cost a farm more than many months of anee.io. {line}',
                 [['Anee vs Now', 'route:how.vs']]],
@@ -217,7 +217,7 @@ class FarmAppQuestions
                 'anee.io started on our own farms in the Philippines, where we used it to get the highest yield from every lot. Built by agronomists and technicians, it is now shared with every Filipino farmer.',
                 [['About anee.io', 'route:about']]],
             ['Is anee.io legit and safe to use?',
-                'Yes. anee.io is a Philippine farm app with our own farms behind it, encrypted connections and records that stay yours. You pay by the month, and you can ask Anee one free question a week before you pay for anything.',
+                'Yes. anee.io is a Philippine farm app with our own farms behind it, encrypted connections and records that stay yours. You pay by the month, every payment is checked by our team, and you get your money back if we cannot turn on your plan.',
                 [['Our own review', 'blog:anee-io-review']]],
             ['Does anee.io work outside the Philippines?',
                 'anee.io is open to farmers in the Philippines today, and more countries of Southeast Asia are coming. Its guides can be read from anywhere.',

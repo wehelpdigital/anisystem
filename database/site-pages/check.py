@@ -57,9 +57,8 @@ SITE_URLS = {"/", "/features", "/pricing", "/about", "/tutorial", "/contact", "/
              # Southeast Asia (2026-11-28): the app and the software.
              "/top-farming-management-app-southeast-asia", "/best-farming-management-software-southeast-asia",
              # The tools first (2026-12-02): farm yield and the farming app.
-             "/how-to-increase-farm-yield-philippines", "/best-farming-app-philippines", "/farm-app-questions", "/best-app-to-increase-yield-philippines",
-             # Try and Ask Anee (2026-12-15): one free question a week, the only free thing on anee.io.
-             "/ask-anee"}
+             "/how-to-increase-farm-yield-philippines", "/best-farming-app-philippines", "/farm-app-questions", "/best-app-to-increase-yield-philippines"}
+             # Try and Ask Anee (/ask-anee) is closed since 2026-12-15 (App\Support\AskAneeDoor): a link to it is an error.
 
 # Paid plans only (2026-12-15): no free plan, no yearly plan, no plan names or
 # per plan prices on a public page. Say only Plans::line(): "Plans start at

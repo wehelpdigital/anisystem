@@ -81,7 +81,7 @@
             <div class="hp-cta-row">
                 <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Harvest more, even in a hard season <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg></a>
             </div>
-            <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
+            @include('partials.cta-offer')
         </div>
     </div>
 </section>

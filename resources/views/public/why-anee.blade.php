@@ -14,7 +14,6 @@
 @php
     $ph = \App\Support\Region::ph();
     $signup = route('signup');
-    $ask = route('ask.page');
     $face = asset('images/anee/avatar-160.jpg');
     $faceLg = asset('images/anee/avatar-512.jpg');
     $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>';
@@ -55,8 +54,8 @@
             'Yes. Anee answers in Tagalog, Bisaya, Ilocano or English, and she understands the Taglish most farmers type. Send her a photo of your crop and she reads that too.'],
         ['Does Anee work for crops other than rice?',
             'Yes. She covers palay, mais, vegetables, root crops and fruit trees, about 85 crops in all, each with its own growth stages, varieties, pests and diseases.'],
-        ['Can I try Anee for free?',
-            'Yes. You can ask Anee one question a week for free on the Ask Anee page, with no account. Inside the app, Anee is part of anee.io, and her analyses run on credits.'],
+        ['How do I start with Anee?',
+            'Start a plan on anee.io and add your first lot. Anee is part of anee.io and reads that lot before she answers, and her analyses run on credits.'],
     ];
 @endphp
 
@@ -129,12 +128,13 @@
                 </p>
                 <div class="wa-ctas animate-fade-up" style="animation-delay:.18s">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
-                    <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
+                    <a href="{{ route('how.vs') }}" class="hp-alt is-glass">See Anee vs Now</a>
                 </div>
+                <div class="animate-fade-up" style="animation-delay:.21s">@include('partials.cta-offer')</div>
                 <ul class="wa-ticks animate-fade-up" style="animation-delay:.24s">
                     <li>Tagalog, Bisaya, Ilocano or English</li>
                     <li>Reads a photo of your crop</li>
-                    <li>One free question every week</li>
+                    <li>Answers any time of the day</li>
                 </ul>
             </div>
             <div class="wa-hero-art animate-fade-up" style="animation-delay:.1s">
@@ -400,6 +400,7 @@
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
                     <a href="{{ $feat('ai-agricultural-technician') }}" class="wa-textlink">Everything Anee can do {!! $arrow !!}</a>
                 </div>
+                @include('partials.cta-offer')
             </div>
             <ul class="wa-pillars">
                 <li class="wa-pillar reveal" style="--reveal-delay:.1s">
@@ -490,9 +491,8 @@
             <div class="hp-cta">
                 <div class="hp-cta-row">
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start your season {!! $arrow !!}</a>
-                    <a href="{{ $ask }}" class="hp-alt is-glass"><img src="{{ $face }}" alt="" class="hp-face">Ask Anee a free question</a>
                 </div>
-                <p class="hp-cta-note">{{ \App\Support\Plans::line(false) }}</p>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>

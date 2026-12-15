@@ -93,6 +93,7 @@
                 <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
                 <a href="{{ route('features') }}" class="btn btn-lg btn-on-dark">See every feature</a>
             </div>
+            @include('partials.cta-offer')
         </div>
     </section>
 @endsection

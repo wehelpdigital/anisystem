@@ -124,7 +124,7 @@
 
             <div class="mt-12 text-center reveal">
                 <a href="{{ route('signup') }}" class="btn btn-accent btn-lg">Start now</a>
-                <p class="mt-3 text-sm text-gray-500">{{ \App\Support\Plans::line(false) }}</p>
+                @include('partials.cta-offer')
             </div>
         </div>
     </section>
@@ -167,8 +167,7 @@
                 <p class="mt-3 text-gray-600">Every step above works in anee.io. Move to a bigger plan whenever your farm needs more.</p>
             </div>
             <div class="tu-price reveal">
-                <b>{{ \App\Support\Plans::line(false) }}</b>
-                @include('partials.offer-clock', ['label' => 'This price ends in', 'tone' => 'light'])
+                @include('partials.promo-price', ['tone' => 'light'])
                 <p>Every plan has the farm calendar and cropping schedules, the How to Plant Library, the pest, disease, weed and nutrient deficiency finders, workers and pay, inventory, expenses, harvest records and offline mode.</p>
             </div>
             <div class="tu-pay reveal">
@@ -291,6 +290,7 @@
                 <a href="{{ route('contact') }}" class="btn btn-accent btn-lg">Contact us</a>
                 <a href="{{ route('signup') }}" class="btn btn-lg border-2 border-white/70 text-white bg-white/5 hover:bg-white/15">Start now</a>
             </div>
+            @include('partials.cta-offer')
         </div>
     </section>
 

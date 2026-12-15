@@ -65,9 +65,9 @@
             <img src="{{ asset('images/anee/avatar-160.jpg') }}" alt="Anee">
             <div class="min-w-0">
                 <b>Have a farming question?</b>
-                <p>Ask Anee one question a week, free and with no account. The answer comes to your email.</p>
+                <p>Ask Anee inside anee.io. She reads your lot, its crop stage and the weather ahead before she answers.</p>
             </div>
-            <a href="{{ url('/ask-anee') }}" class="btn btn-accent">Ask Anee</a>
+            <a href="{{ route('signup') }}?utm_source=questions" class="btn btn-accent">Start now</a>
         </div>
     </div>
 </section>
@@ -87,8 +87,7 @@
             </div>
         @else
             <div class="text-center py-10">
-                <p class="text-gray-500">No questions answered yet. Be the first to ask.</p>
-                <a href="{{ url('/ask-anee') }}" class="btn btn-accent mt-4">Ask Anee</a>
+                <p class="text-gray-500">No questions answered yet.</p>
             </div>
         @endif
     </div>
@@ -100,12 +99,12 @@
         <h2 class="mt-2 font-heading text-3xl sm:text-4xl font-bold text-white text-balance">Your whole season in one app</h2>
         <p class="mt-4 text-[#cdd8c0] leading-relaxed max-w-2xl mx-auto">
             When to Plant picks your planting weeks, NPK Plus counts your fertilizer, and Anee, the smart farm technician, answers in Tagalog or English. Your calendar and costs are kept too.
-            {{ \App\Support\Plans::line(false) }}
         </p>
         <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
             <a href="{{ route('signup') }}?utm_source=questions" class="btn btn-accent btn-lg">Start now</a>
             <a href="{{ route('features') }}" class="btn btn-lg btn-on-dark">See every feature</a>
         </div>
+        @include('partials.cta-offer')
     </div>
 </section>
 @endsection

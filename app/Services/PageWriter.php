@@ -220,7 +220,11 @@ class PageWriter
     public static function urlMap(int $cap = 240): string
     {
         $lines = ['/ — home', '/features — every feature', '/pricing — plans and prices', '/signup — choose a plan and create an account',
-            '/ask-anee — ask Anee a free farming question', '/questions — farmers\' questions answered by Anee'];
+            '/questions — farmers\' questions answered by Anee'];
+        // Try and Ask Anee is closed since 2026-12-15 (AskAneeDoor): no page may send a reader to it.
+        if (\App\Support\AskAneeDoor::open()) {
+            $lines[] = '/ask-anee — ask Anee a free farming question';
+        }
         try {
             foreach (AsSitePage::live()->orderBy('section')->orderBy('sortOrder')->limit($cap)->get(['section', 'slug', 'title']) as $p) {
                 $lines[] = parse_url(SitePages::url($p->section, $p->slug), PHP_URL_PATH) . ' — ' . $p->title;
@@ -235,7 +239,10 @@ class PageWriter
     /** The paths the map offers, for checking the links a page came back with. */
     public static function knownPaths(): array
     {
-        $paths = ['/', '/features', '/pricing', '/signup', '/about', '/contact', '/tutorial', '/crops', '/problems', '/pests', '/diseases', '/weeds', '/blog', '/ask-anee', '/questions'];
+        $paths = ['/', '/features', '/pricing', '/signup', '/about', '/contact', '/tutorial', '/crops', '/problems', '/pests', '/diseases', '/weeds', '/blog', '/questions'];
+        if (\App\Support\AskAneeDoor::open()) {
+            $paths[] = '/ask-anee';
+        }
         try {
             foreach (AsSitePage::live()->get(['section', 'slug']) as $p) {
                 $paths[] = parse_url(SitePages::url($p->section, $p->slug), PHP_URL_PATH);
