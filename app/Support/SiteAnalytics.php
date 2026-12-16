@@ -21,8 +21,8 @@ use Illuminate\Support\Facades\Http;
  */
 final class SiteAnalytics
 {
-    /** Addresses never tagged: a token in the path, a staff preview, or the app behind the login. */
-    private const SHUT = [
+    /** Addresses never tagged: a token in the path, a staff preview, or the app behind the login. The Meta Pixel keeps out too (MetaAds). */
+    public const SHUT = [
         'reset-password/*', 'verify-email/*', 'worker-invite/*', 'pw/*', 's/*', 'ask-anee/answer/*', 'ask-anee/question/*',
         'blog-preview/*', 'site-preview*', 'face/*', 'auth/*', 'app', 'app/*', 'admin', 'admin/*', 'account', 'account/*',
         'purchase', 'purchase/*', 'checkout', 'checkout/*', 'notifications', 'notifications/*', 'mother-api/*', 'cron/*', 'svc/*',

@@ -112,6 +112,8 @@
     @if (session('signup.done') || session('signup.fresh'))
         @include('partials.ad-tags', ['registered' => (bool) session('signup.done'), 'signedUp' => (bool) session('signup.fresh')])
     @endif
+    {{-- Meta's Pixel on every public page an ad can bring someone to (App\Support\MetaAds decides where). --}}
+    @include('partials.meta-pixel')
     @stack('head')
     <style>
         /* A drifting decoration or an animation caught midway must never let a

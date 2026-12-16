@@ -134,6 +134,7 @@ class CheckoutController extends Controller
             return response()->json(['success' => false, 'message' => $e->getMessage()], 409);
         }
         \App\Support\SiteAnalytics::orderOpened($order, $request);
+        \App\Support\MetaAds::orderOpened($order, $request);
 
         return response()->json(['success' => true, 'data' => $this->payload($order)]);
     }
@@ -163,6 +164,7 @@ class CheckoutController extends Controller
         }
         // The middle step of the sale in Google Analytics: opened, paid, approved (an order takes one proof).
         \App\Support\SiteAnalytics::order('add_payment_info', $order);
+        \App\Support\MetaAds::orderPaid($order, $request);
 
         // A GCash plan with a receipt: the buyer waits while Anee reads it
         // (a pass approves it now). Anything else: answer at once, and let

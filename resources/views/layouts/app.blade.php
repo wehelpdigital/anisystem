@@ -220,6 +220,7 @@
          (or a first Google login): the registration is finished. The ads hear both. --}}
     @if (session('signup.done') || session('signup.fresh'))
         @include('partials.ad-tags', ['registered' => (bool) session('signup.done'), 'signedUp' => (bool) session('signup.fresh')])
+        @include('partials.meta-pixel', ['inApp' => true])
     @endif
     @stack('head')
     {{-- Five pages pushed their whole stylesheet to a stack nobody rendered,

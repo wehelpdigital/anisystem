@@ -58,6 +58,7 @@ final class SignupFlow
         }
         NewMemberWelcome::activate($user);
         SiteAnalytics::confirmed((int) $user->id, $request, $via);
+        MetaAds::registered($user, $request);
         VisitorJourney::confirmed((int) $user->id);
         // The registration is finished here, not at the form (2026-11-19): the next page tells the ads so.
         $request->session()->flash('signup.done', true);

@@ -1,5 +1,6 @@
 {{-- The ad networks' tags (App\Support\AdTags): a page view everywhere this
-     is included. $signedUp: the signup form was sent (the inbox page), a lead.
+     is included. The Meta Pixel moved to partials.meta-pixel (2026-12-16, MetaAds): every public page draws it from
+     the layout, with event ids the Conversions API shares; this draws the Google tag only. $signedUp: the signup form was sent (the inbox page), a lead.
      $registered: the email was confirmed, the registration finished, reported as
      the conversion (2026-11-19, the owner: "registration is not yet complete if
      email is not yet verified"); the layouts include it on the page after the link.
@@ -12,16 +13,6 @@
     $gTag = $adIds['googleTag'] ?: \Illuminate\Support\Str::before($adIds['googleAdsSendTo'], '/');
     $awTag = $adIds['googleAdsSendTo'] !== '' ? \Illuminate\Support\Str::before($adIds['googleAdsSendTo'], '/') : '';
 @endphp
-@if ($adIds['metaPixel'] !== '')
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '{{ $adIds['metaPixel'] }}');
-fbq('track', 'PageView');
-@if ($signedUp) fbq('track', 'Lead'); @endif
-@if ($registered) fbq('track', 'CompleteRegistration'); @endif
-</script>
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={{ $adIds['metaPixel'] }}&ev=PageView&noscript=1"></noscript>
-@endif
 @if ($gTag !== '')
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ $gTag }}"></script>
 <script>

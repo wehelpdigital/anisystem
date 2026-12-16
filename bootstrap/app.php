@@ -43,6 +43,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(\App\Http\Middleware\RobotsHeaders::class);
         // Facebook's link readers, noted as they come (see the class).
         $middleware->append(\App\Http\Middleware\NoteLinkReaders::class);
+        // A Meta ad's click id kept as the _fbc cookie, plain like the Pixel's own (App\Support\MetaAds).
+        $middleware->append(\App\Http\Middleware\KeepMetaClick::class);
+        $middleware->encryptCookies(except: ['_fbc', '_fbp']);
         $middleware->web(append: [
             // Which country this request is in, before anything renders or
             // any route is generated (the public site's {face} default).

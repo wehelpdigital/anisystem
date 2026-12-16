@@ -75,6 +75,17 @@ return [
         'hosts' => explode(',', (string) env('ANALYTICS_HOSTS', 'anee.io,www.anee.io')),
     ],
 
+    // Meta's Conversions API (App\Support\MetaAds). The Pixel id is the mother's (Landing page > tracking); the token is
+    // set on the live server only, so nothing is sent from a local copy or a test server.
+    'meta' => [
+        // Normally blank: the mother's Landing page settings hold the Pixel id. Set only to override it here.
+        'pixel' => env('META_PIXEL_ID'),
+        'capi_token' => env('META_CAPI_TOKEN'),
+        // Events Manager > Test events: while set, every event goes there instead of the ads' data.
+        'test_code' => env('META_TEST_EVENT_CODE'),
+        'graph' => env('META_GRAPH_VERSION', 'v26.0'),
+    ],
+
     // Community GIF search. The key stays server-side; the app proxies searches.
     'giphy' => [
         'key' => env('GIPHY_API_KEY'),

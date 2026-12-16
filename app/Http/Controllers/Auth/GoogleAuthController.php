@@ -108,6 +108,7 @@ class GoogleAuthController extends Controller
                 // Google just proved the address the emailed link was waiting on.
                 NewMemberWelcome::activate($user);
                 \App\Support\SiteAnalytics::confirmed((int) $user->id, $request, 'google');
+                \App\Support\MetaAds::registered($user, $request);
                 \App\Support\VisitorJourney::confirmed((int) $user->id);
             }
         } else {
@@ -131,6 +132,8 @@ class GoogleAuthController extends Controller
             \App\Support\SiteAnalytics::signedUp((int) $user->id, $request, 'google');
             // Google has already proved the address, so the registration is finished on the spot.
             \App\Support\SiteAnalytics::confirmed((int) $user->id, $request, 'google');
+            \App\Support\MetaAds::signedUp($user, $request);
+            \App\Support\MetaAds::registered($user, $request);
             \App\Support\VisitorJourney::claim($user, $request, 'google');
             // The team hears of every new account (2026-12-01), after this page has answered.
             \App\Support\SignupAlert::later($user, $request, 'google');

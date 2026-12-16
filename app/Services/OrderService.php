@@ -221,6 +221,8 @@ class OrderService
         // The newsletter lists follow what was bought (a plan, the paid list, the credits list).
         \App\Support\Newsletter\Audience::touchUser((int) $done->userId);
         \App\Support\SiteAnalytics::order('purchase', $done);
+        // Meta's ads learn who bought, with the buyer's browser kept on the order (never the approver's).
+        \App\Support\MetaAds::purchased($done);
 
         return $done;
     }

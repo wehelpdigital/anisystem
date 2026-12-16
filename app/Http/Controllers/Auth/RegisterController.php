@@ -144,6 +144,7 @@ class RegisterController extends Controller
         rescue(fn () => \App\Support\Newsletter\Audience::touchUser((int) $user->id), null, true);
         \App\Support\Legal::record((int) $user->id, 'eula', \App\Support\Legal::EULA_VERSION, null, $request);
         \App\Support\SiteAnalytics::signedUp((int) $user->id, $request, 'email');
+        \App\Support\MetaAds::signedUp($user, $request);
         // The pages they read on the way here, now theirs (the admin panel's client sheet shows them).
         \App\Support\VisitorJourney::claim($user, $request, 'email');
         WelcomeController::keep((int) $user->id, $request);
