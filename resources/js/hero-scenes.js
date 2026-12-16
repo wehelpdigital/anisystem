@@ -201,7 +201,6 @@
         for (let c = 0; c < 7; c++) o += an('k-p', { d: 2.25 + c * 0.06 }, rc(50 + c * 32, 110, 28, 28, 7, GREEN) + tx(64 + c * 32, 128, 8 + c, { z: 10.5, a: 'middle', c: WHITE, w: 800 }));
         o += drw(rr(45, 105, 230, 38, 10), YEL, 3, { d: 2.2, t: 0.8 });
         o += ci(58, 217, 4, BLUE) + tx(66, 220.5, 'Heavy rain', { z: 9.5, c: MUTE }) + ci(140, 217, 4, RED) + tx(148, 220.5, 'Typhoon risk', { z: 9.5, c: MUTE });
-        o += an('k-p', { d: 2.7 }, tile('sprout', 284, 124, 15, YEL, YDK, 2.6));
         return o + res('Best week: June 8 to 14', 2.9);
     } };
 
