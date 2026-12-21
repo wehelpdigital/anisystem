@@ -50,7 +50,7 @@ class AsLegalPage extends BaseModel
     public const DEFAULTS_DATE = '2026-09-25';
 
     /** A page whose standard wording came later than the rest. */
-    private const DEFAULT_DATES = ['eula' => '2026-10-28', 'privacy' => '2026-12-21', 'cookies' => '2026-12-21', 'about' => '2026-12-21', 'pictures' => '2026-11-06'];
+    private const DEFAULT_DATES = ['terms' => '2026-12-21', 'eula' => '2026-10-28', 'privacy' => '2026-12-21', 'cookies' => '2026-12-21', 'about' => '2026-12-21', 'pictures' => '2026-11-06'];
 
     public function scopePublished($q)
     {
