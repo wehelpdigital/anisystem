@@ -1546,6 +1546,22 @@
             Move this day to a day number
         </button>
         @endif
+        {{-- Which days the workers see (WorkerDays). Every day has its own switch on the board; these say it for a
+             run of days: nothing planned past here yet, planned up to here, or all of it. The owner's only. --}}
+        @if (! \App\Support\WorkerContext::inWorkerContext())
+        <button type="button" class="day-menu-action w-full flex items-center gap-3 rounded-xl px-3 py-3 text-left font-semibold text-gray-700 hover:bg-gray-50" data-action="wk-from">
+            <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/><path stroke-linecap="round" d="M4.5 4.5l15 15"/></svg>
+            Hide from workers from this day on
+        </button>
+        <button type="button" class="day-menu-action w-full flex items-center gap-3 rounded-xl px-3 py-3 text-left font-semibold text-gray-700 hover:bg-gray-50 hidden" data-action="wk-upto" data-wk-any>
+            <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+            Show to workers up to this day
+        </button>
+        <button type="button" class="day-menu-action w-full flex items-center gap-3 rounded-xl px-3 py-3 text-left font-semibold text-gray-700 hover:bg-gray-50 hidden" data-action="wk-all" data-wk-any>
+            <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+            Show every day to workers
+        </button>
+        @endif
         {{-- "Move this day to <day number>" lived here too. Moving a day by
              its date is the same move said in the way people actually think
              about it, and two doors to one action only invited the wrong

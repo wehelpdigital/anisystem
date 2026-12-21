@@ -32,6 +32,7 @@ class RecordsScheduleActivity
         'sm.activities.update' => 'Edited an activity',
         'sm.activities.destroy' => 'Deleted an activity',
         'sm.activities.toggle-done' => 'Ticked an activity',
+        'sm.activities.worker-days' => 'Changed which days the workers see',
         'sm.activities.day-expense.save' => 'Recorded a day expense',
         'sm.activities.day-expense.delete' => 'Removed a day expense',
         'sm.activities.day-income.save' => 'Recorded a day income',

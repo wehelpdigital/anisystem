@@ -121,6 +121,9 @@ class DocumentController extends BaseScheduleController
             }
         }
 
+        // A worker's copy leaves out the days still being planned (WorkerDays). After the anchors, so the counts hold.
+        \App\Support\WorkerDays::trimSchedule($schedule);
+
         if ($exportStartFrom || $exportHasLotFilter || $exportHasDasMax) {
             $filteredActivities = $schedule->activities->filter(
                 function ($a) use (
@@ -275,6 +278,9 @@ class DocumentController extends BaseScheduleController
                 }
             }
         }
+
+        // This paper is handed to the workers, so the days still being planned are left out whoever prints it (WorkerDays).
+        \App\Support\WorkerDays::trimSchedule($schedule, true);
 
         // ---- Per-worker stats (work-day list, monthly counts, earnings) ----
         $workerStats = [];
@@ -494,6 +500,7 @@ class DocumentController extends BaseScheduleController
             });
             $irrigationsByDate[$dateKey] = $entries;
         }
+        $irrigationsByDate = \App\Support\WorkerDays::trimByDate($irrigationsByDate, (int) $schedule->id, true);
 
         // Per-week segmenting on the resolved (priority-cut) bands.
         foreach ($resolvedWindows as $win) {
@@ -820,7 +827,9 @@ class DocumentController extends BaseScheduleController
             ?? $schedule->versions->firstWhere('isOriginal', true)
             ?? $schedule->versions->first();
 
-        $irrigationsByDate = $this->resolveIrrigationsByDate($schedule);
+        // A worker's slides leave out the days still being planned (WorkerDays).
+        \App\Support\WorkerDays::trimSchedule($schedule);
+        $irrigationsByDate = \App\Support\WorkerDays::trimByDate($this->resolveIrrigationsByDate($schedule), (int) $schedule->id);
         $dateNotesByDate   = $schedule->dateNotes->keyBy(fn ($n) => $n->noteDate->format('Y-m-d'));
 
         // Collect every calendar day that needs a slide: anything spanned

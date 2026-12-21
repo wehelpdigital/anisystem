@@ -131,7 +131,7 @@ class SeasonMedia
         }
 
         // Notes pinned to a day on the board.
-        foreach (AsInlineNote::active()->where('croppingScheduleId', $schedule->id)->orderByDesc('id')->get() as $n) {
+        foreach (WorkerDays::keepForViewer(AsInlineNote::active()->where('croppingScheduleId', $schedule->id)->orderByDesc('id')->get(), (int) $schedule->id, 'noteDate') as $n) {
             $label = $n->noteDate ? 'Note for ' . $n->noteDate->format('M j, Y') : 'Day note';
             foreach ((array) ($n->media ?? []) as $m) {
                 $push($m, 'Day note', $label, $n->updated_at, $boardUrl);
@@ -145,8 +145,8 @@ class SeasonMedia
          * taken into a day's note therefore existed, opened from the board,
          * and was nowhere in the Gallery — which is exactly the report that
          * pictures saved in a day note never show up. */
-        foreach (\App\Models\AsScheduleDateNote::active()
-            ->where('croppingScheduleId', $schedule->id)->orderByDesc('id')->get() as $n) {
+        foreach (WorkerDays::keepForViewer(\App\Models\AsScheduleDateNote::active()
+            ->where('croppingScheduleId', $schedule->id)->orderByDesc('id')->get(), (int) $schedule->id, 'noteDate') as $n) {
             $label = $n->noteDate ? 'Note for ' . $n->noteDate->format('M j, Y') : 'Day note';
             foreach ((array) ($n->media ?? []) as $m) {
                 $push($m, 'Day note', $label, $n->updated_at, $boardUrl);
@@ -189,8 +189,9 @@ class SeasonMedia
             ->where('isDraft', 0)
             ->where(fn ($q) => $q->whereNotNull('imagePath')->orWhereNotNull('imagePaths'))
             ->orderByDesc('id')
-            ->get(['id', 'activityTitle', 'imagePath', 'imagePaths', 'updated_at']);
-        foreach ($withPhotos as $a) {
+            ->get(['id', 'activityTitle', 'targetDate', 'imagePath', 'imagePaths', 'updated_at']);
+        // Days still being planned are kept from a worker here as on the board.
+        foreach (WorkerDays::keepForViewer($withPhotos, (int) $schedule->id, 'targetDate') as $a) {
             foreach ($a->imageList() as $img) {
                 $push(['type' => 'image', 'path' => $img['path'] ?? null], 'Activity',
                     (string) $a->activityTitle, $a->updated_at, $boardUrl);

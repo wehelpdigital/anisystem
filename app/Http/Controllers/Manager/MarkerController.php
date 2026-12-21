@@ -25,6 +25,7 @@ class MarkerController extends BaseScheduleController
     public function save(Request $request)
     {
         $schedule = $this->scheduleFromRequest($request);
+        \App\Support\WorkerDays::refuseHidden((int) $schedule->id, $request->input('markerDate'));
 
         $validator = Validator::make($request->all(), [
             'markerDate'  => 'required|date',

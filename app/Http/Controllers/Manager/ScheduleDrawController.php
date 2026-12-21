@@ -112,11 +112,18 @@ class ScheduleDrawController extends BaseScheduleController
                         route('sm.notes', ['id' => $note->croppingScheduleId, 'open' => $note->id]));
                 }
                 foreach (\App\Models\AsInlineNote::active()->whereIn('croppingScheduleId', $ids)->orderByDesc('id')->limit(300)->get() as $note) {
+                    // Drawn on a day still kept from the workers (WorkerDays).
+                    if (\App\Support\WorkerDays::hiddenForViewer((int) $note->croppingScheduleId, $note->noteDate)) {
+                        continue;
+                    }
                     $collect($note, (int) $note->croppingScheduleId, $seasons[$note->croppingScheduleId] ?? null, 'inline',
                         (string) ($note->title ?: 'Note on the board'), trim(strip_tags((string) $note->content)),
                         route('sm.activities', ['id' => $note->croppingScheduleId]));
                 }
                 foreach (\App\Models\AsScheduleDateNote::active()->whereIn('croppingScheduleId', $ids)->orderByDesc('id')->limit(300)->get() as $note) {
+                    if (\App\Support\WorkerDays::hiddenForViewer((int) $note->croppingScheduleId, $note->noteDate)) {
+                        continue;
+                    }
                     $collect($note, (int) $note->croppingScheduleId, $seasons[$note->croppingScheduleId] ?? null, 'date',
                         'Note for ' . $note->noteDate->format('M j, Y'), trim(strip_tags((string) $note->noteContent)),
                         route('sm.activities', ['id' => $note->croppingScheduleId]));

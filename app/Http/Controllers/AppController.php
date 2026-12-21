@@ -81,6 +81,10 @@ class AppController extends Controller
             ->withCount('workers')
             ->get(['id', 'croppingScheduleId', 'activityTitle', 'targetDate', 'targetEndDate',
                 'timeRequired', 'activityType', 'priority']);
+        // A worker is not shown the days still being planned (WorkerDays).
+        if (\App\Support\WorkerDays::appliesToViewer()) {
+            $upcoming = $upcoming->reject(fn ($a) => \App\Support\WorkerDays::isHidden((int) $a->croppingScheduleId, $a->targetDate))->values();
+        }
         // Per-schedule quick view: for each schedule, the activities due
         // TODAY and TOMORROW, each day its own strip (the owner's rule,
         // 2026-09-15: the shelf is about the next two days, nothing further).

@@ -46,6 +46,9 @@ class InventoryController extends BaseScheduleController
             ->where('deleteStatus', 1)
             ->orderByDesc('happenedOn')->orderByDesc('id')
             ->limit($limit)->get();
+        // The log names the task a thing was bought for, so a day kept from the workers keeps its lines (WorkerDays).
+        // What is on hand is counted from every move and does not change.
+        $moves = \App\Support\WorkerDays::keepForViewer($moves, $scheduleId, 'happenedOn');
 
         $items = AsInventoryItem::whereIn('id', $moves->pluck('itemId')->unique()->all() ?: [0])
             ->get()->keyBy('id');

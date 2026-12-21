@@ -88,8 +88,19 @@ window.__BOARD = {
     LOT_TREE_AGE: @json((object) $schedule->lots->mapWithKeys(fn ($l) => [$l->id => $l->treeAgeMonths()])->all()),
     LOT_STAGE_SHIFT: @json((object) $schedule->lots->mapWithKeys(fn ($l) => [$l->id => (int) ($l->growthShiftDays ?? 0)])->all()),
     LOT_REALIGN: @json((object) $schedule->lots->filter(fn ($l) => $l->growthRealignedAt && is_array($l->growthRealign))->mapWithKeys(fn ($l) => [$l->id => $l->realignPayload()])->all()),
-    LOT_MANUAL_DAY_ZERO: @json($schedule->lots->mapWithKeys(fn ($l) => [$l->id => $l->dayZeroDate ? $l->dayZeroDate->format('Y-m-d') : null])),
-    LOT_MANUAL_TRANSPLANT: @json($schedule->lots->mapWithKeys(fn ($l) => [$l->id => $l->transplantDate ? $l->transplantDate->format('Y-m-d') : null])),
+    {{-- A worker is not sent the days still being planned (WorkerDays), and a
+         hidden planting day would take the count with it: the worker's board
+         starts from the anchors the whole plan gives. --}}
+    LOT_MANUAL_DAY_ZERO: @json(($workerDaysHide ?? false) && isset($lotDayZeroEff)
+        ? $schedule->lots->mapWithKeys(fn ($l) => [$l->id => isset($lotDayZeroEff[$l->id]) ? $lotDayZeroEff[$l->id]->format('Y-m-d') : null])
+        : $schedule->lots->mapWithKeys(fn ($l) => [$l->id => $l->dayZeroDate ? $l->dayZeroDate->format('Y-m-d') : null])),
+    LOT_MANUAL_TRANSPLANT: @json(($workerDaysHide ?? false) && isset($lotTransplantEff)
+        ? $schedule->lots->mapWithKeys(fn ($l) => [$l->id => isset($lotTransplantEff[$l->id]) ? $lotTransplantEff[$l->id]->format('Y-m-d') : null])
+        : $schedule->lots->mapWithKeys(fn ($l) => [$l->id => $l->transplantDate ? $l->transplantDate->format('Y-m-d') : null])),
+    WORKER_DAYS: {!! json_encode($workerDays ?? ['from' => null, 'days' => []], JSON_HEX_TAG | JSON_HEX_AMP) !!},
+    WORKER_DAYS_HIDE: @json((bool) ($workerDaysHide ?? false)),
+    WORKER_DAYS_SWITCH: @json(! \App\Support\WorkerContext::inWorkerContext()),
+    u_workerDays: @json(e(route('sm.activities.worker-days'))),
     LOT_DELAY: @json($schedule->lots->mapWithKeys(fn ($l) => [$l->id => (int) ($l->delayDays ?? 0)])),
     u_store: @json(e(route('sm.activities.store'))),
     u_show: @json(e(route('sm.activities.show'))),

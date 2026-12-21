@@ -26,7 +26,7 @@
         </p>
         <h1 class="text-xl md:text-2xl font-bold text-gray-900 leading-tight">{{ $date->format('F j, Y') }}</h1>
         <div class="flex flex-wrap gap-2 mt-3">
-            <span class="badge badge-green">{{ count($rows) }} {{ \Illuminate\Support\Str::plural('activity', count($rows)) }}</span>
+            @unless ($planning ?? false)<span class="badge badge-green">{{ count($rows) }} {{ \Illuminate\Support\Str::plural('activity', count($rows)) }}</span>@endunless
             @if ($schedule->cropType)<span class="badge badge-gray">{{ $schedule->cropType }}</span>@endif
         </div>
     </div>
@@ -68,6 +68,6 @@
             @endforeach
         </div>
     @else
-        <div class="card p-6 text-center text-sm text-gray-500">Nothing scheduled for this day.</div>
+        <div class="card p-6 text-center text-sm text-gray-500">{{ ($planning ?? false) ? 'This day is still being planned.' : 'Nothing scheduled for this day.' }}</div>
     @endif
 @endsection

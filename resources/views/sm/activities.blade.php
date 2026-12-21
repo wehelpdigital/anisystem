@@ -104,7 +104,10 @@
             $lotDayZeroEff[$lot->id] = Carbon::parse($lot->dayZeroDate);
         }
     }
-    foreach ($schedule->activities as $a) {
+    // The whole plan, days kept from a worker included (WorkerDays): a
+    // hidden planting day must not move every count after it.
+    $anchorSource = $anchorActivities ?? $schedule->activities;
+    foreach ($anchorSource as $a) {
         if (!$a->isDayZero || !$a->targetDate) continue;
         $aDate = Carbon::parse($a->targetDate);
         foreach ($a->lots as $lot) {
@@ -123,7 +126,7 @@
             $lotTransplantEff[$lot->id] = Carbon::parse($lot->transplantDate);
         }
     }
-    foreach ($schedule->activities as $a) {
+    foreach ($anchorSource as $a) {
         if (!$a->isTransplant || !$a->targetDate) continue;
         $aDate = Carbon::parse($a->targetDate);
         foreach ($a->lots as $lot) {
@@ -724,16 +727,37 @@
     @else
         @foreach ($timeline as $item)
             @if ($item['type'] === 'rest')
-                <div class="rest-day-marker" data-date="{{ $item['date'] }}">
+                {{-- A worker's board says which of its quiet days are only quiet because the plan is not ready (WorkerDays). --}}
+                @php $dayPlanning = ($workerDaysHide ?? false) && \App\Support\WorkerDays::isHidden((int) $schedule->id, $item['date']); @endphp
+                <div class="rest-day-marker{{ $dayPlanning ? ' is-planning' : '' }}" data-date="{{ $item['date'] }}">
                     <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
                     <div class="grow min-w-0">
-                        <span class="rest-day-date">{{ $item['carbon']->format('l, F j, Y') }}</span>
-                        <span class="rest-day-tag">No activities scheduled</span>
-                        {{-- A delivery logged on a quiet day still needs a
-                             place to read as a note. --}}
-                        <div class="day-ivnotes" data-date="{{ $item['date'] }}" hidden></div>
+                        <span class="rest-day-date"><span class="rd-long">{{ $item['carbon']->format('l, F j, Y') }}</span><span class="rd-short">{{ $item['carbon']->format('D, M j, y') }}</span></span>
+                        @if ($dayPlanning)
+                            <span class="rest-day-tag">Still being planned</span>
+                        @else
+                            <span class="rest-day-tag">No activities<span class="rd-word"> scheduled</span></span>
+                        @endif
                     </div>
-                    <button type="button" class="btn btn-white btn-sm rest-day-add-btn shrink-0" data-date="{{ $item['date'] }}">+ Add</button>
+                    @unless ($dayPlanning)
+                    <div class="rest-day-actions shrink-0">
+                        <button type="button" class="rest-day-icon rest-day-note-btn" data-date="{{ $item['date'] }}" title="{{ $boardMayNote ? 'Add a note to this day' : $whyNoNote }}" aria-label="Add a note to this day"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 20H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4v3M9 8h3M9 12h3"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 15v5m2.5-2.5h-5"/></svg></button>
+                        <button type="button" class="rest-day-icon day-expense-btn" data-date="{{ $item['date'] }}" title="Add an expense for this day" aria-label="Add an expense for this day"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v10M14.4 9.4a2.3 2.3 0 00-2.4-1.3c-1.3.1-2.3.8-2.3 1.9s1 1.7 2.5 1.9 2.6.8 2.6 2-1.1 1.9-2.5 1.9a2.4 2.4 0 01-2.4-1.3"/></svg></button>
+                        <button type="button" class="btn btn-white btn-sm rest-day-add-btn" data-date="{{ $item['date'] }}" aria-label="Add an activity to this day">+<span class="rd-word"> Add</span></button>
+                    </div>
+                    @endunless
+                    {{-- A day with no activity yet can still carry its note and its money (2026-12-21, the owner:
+                         "add the ability to add expenses, add notes, in dates with no activity yet set"). Below the
+                         date line at the row's full width, so a phone does not squeeze them beside the buttons.
+                         Twin of buildRestDayHtml in board.js. --}}
+                    <div class="rest-day-items">
+                        @include('sm.partials.date-note-block', ['dateKey' => $item['date'], 'noteRow' => $dateNotesByDate->get($item['date']), 'onRest' => true])
+                        <div class="day-expense-block" data-date="{{ $item['date'] }}" hidden></div>
+                        <div class="day-income-block" data-date="{{ $item['date'] }}" hidden></div>
+                    </div>
+                    {{-- A delivery logged on a quiet day still needs a
+                         place to read as a note. --}}
+                    <div class="day-ivnotes" data-date="{{ $item['date'] }}" hidden></div>
                 </div>
             @elseif ($item['type'] === 'marker')
                 @php $marker = $item['marker']; @endphp
@@ -890,27 +914,7 @@
                     </div>
                     <div class="date-body"><div class="date-body-inner">
                     @if ($dateKey !== '__no-date__')
-                        @php
-                            // Chips, not tiles — mirrored by _refreshDateNoteUI
-                            // and buildDateGroupShell in the JS renderer. The
-                            // wrapper sits OUTSIDE .date-note-inner so the
-                            // phone's one-line clamp trims the words, not the
-                            // way into the attachments.
-                            $dnMedia = collect(is_array($noteRow?->media) ? $noteRow->media : [])
-                                ->map(fn ($m) => empty($m['path']) ? null : [
-                                    'type' => $m['type'] ?? 'image',
-                                    'path' => $m['path'],
-                                    'url' => \App\Support\MediaStore::url($m['path']),
-                                    'poster' => $m['poster'] ?? null,
-                                    'posterUrl' => ! empty($m['poster']) ? \App\Support\MediaStore::url($m['poster']) : null,
-                                    'mapUrl' => ($mapUrlByPath ?? [])[$m['path']] ?? null,
-                                    // The strokes ride along in data-media (as the JS
-                                    // twin's does) or re-editing the note would save
-                                    // the drawing back flattened.
-                                    'strokes' => ($m['type'] ?? '') === 'drawing' ? ($m['strokes'] ?? null) : null,
-                                ])->filter()->values();
-                        @endphp
-                        <div class="date-note-block" data-date="{{ $dateKey }}" data-content="{{ $noteRow?->noteContent }}" data-media="{{ $dnMedia->toJson() }}" title="{{ $boardMayDragNote ? 'Drag to place it between activities · tap the dots for options' : ($boardMayNote ? 'Tap the dots for options' : $whyNoNote) }}" @if(!$noteRow) style="display:none;" @endif><div class="date-note-inner rich-text">{!! $noteRow?->noteContent !!}</div>@if ($dnMedia->count())<div class="date-note-media">@include('sm.partials.note-attachments', ['media' => $dnMedia])</div>@endif<button type="button" class="note-kebab" title="Note options" aria-label="Note options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button></div>
+                        @include('sm.partials.date-note-block', ['dateKey' => $dateKey, 'noteRow' => $noteRow])
                         <div class="day-expense-block" data-date="{{ $dateKey }}" data-block-sort="{{ ($expenseSortByDate[$dateKey] ?? null) === null ? '' : $expenseSortByDate[$dateKey] }}"></div>
                         {{-- The income strip's own place. It was only ever
                              created by the board's JS renderer, so on a
@@ -1718,7 +1722,7 @@
          * rather than the family being spared. */
         const STRIP = [
             '.date-header-btn:not(.day-menu-btn)', '.date-header-stage',
-            '.date-header-weather', '.wx-mini-btn', '.rest-day-add-btn',
+            '.date-header-weather', '.wx-mini-btn', '.rest-day-add-btn', '.rest-day-icon', '.wk-switch',
             '.icon-btn:not(.card-menu-btn)', '.note-kebab',
             '.note-fold-btn', '.act-fab-add', '.group-add-activity-btn',
             // The money strips carry their own kebab, drag grip and buttons

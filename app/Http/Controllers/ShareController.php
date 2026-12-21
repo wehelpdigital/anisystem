@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AsCroppingSchedule;
 use App\Models\AsScheduleActivity;
+use App\Support\WorkerDays;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
@@ -23,6 +24,8 @@ class ShareController extends Controller
 
         $aliases = $this->privacyAliases($schedule);
         $lotDayZero = $this->lotDayZero($schedule);
+        // Workers are given this link, so days still being planned stay out of it (WorkerDays).
+        WorkerDays::trimSchedule($schedule, true);
         $timeline = $this->groupedTimeline($schedule, $lotDayZero, $aliases['lots']);
 
         return view('share.schedule', [
@@ -45,7 +48,7 @@ class ShareController extends Controller
             ->with(['lots', 'workers'])
             ->first();
 
-        if (! $activity) {
+        if (! $activity || WorkerDays::isHidden((int) $schedule->id, $activity->targetDate)) {
             abort(404);
         }
 
@@ -80,8 +83,12 @@ class ShareController extends Controller
         $dayType = $schedule->dayType ?: 'DAS';
         $aliases = $this->privacyAliases($schedule);
 
+        // A day still being planned says so instead of showing half a plan (WorkerDays).
+        $planning = WorkerDays::isHidden((int) $schedule->id, $target);
+        WorkerDays::trimSchedule($schedule, true);
+
         $rows = [];
-        foreach ($schedule->activities as $a) {
+        foreach ($planning ? [] : $schedule->activities as $a) {
             if ($a->isHidden || ! $a->targetDate) {
                 continue;
             }
@@ -102,6 +109,7 @@ class ShareController extends Controller
         return view('share.day', [
             'schedule' => $schedule,
             'date' => $carbon,
+            'planning' => $planning,
             'rows' => $rows,
             'workerAlias' => $aliases['workers'],
             'lotAlias' => $aliases['lots'],

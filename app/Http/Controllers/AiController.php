@@ -1166,6 +1166,9 @@ class AiController extends Controller
             return '';
         }
         if ($conversation->linkedActivityId && ($a = $conversation->linkedActivity)) {
+            if (\App\Support\WorkerDays::hiddenForViewer((int) $a->croppingScheduleId, $a->targetDate)) {
+                return '';
+            }
             $when = $a->targetDate ? \Illuminate\Support\Carbon::parse($a->targetDate)->format('M j, Y') : 'no set date';
             $desc = trim(strip_tags((string) $a->description));
             $t = 'This thread is focused on the activity "' . ($a->activityTitle ?: 'Activity') . '" (scheduled ' . $when . ').';
@@ -1177,6 +1180,9 @@ class AiController extends Controller
         }
         if ($conversation->linkedDate && $conversation->schedule) {
             $day = $conversation->linkedDate->format('Y-m-d');
+            if (\App\Support\WorkerDays::hiddenForViewer((int) $conversation->schedule->id, $day)) {
+                return '';
+            }
             $titles = $conversation->schedule->activities
                 ->filter(fn ($a) => $a->targetDate && \Illuminate\Support\Carbon::parse($a->targetDate)->format('Y-m-d') === $day)
                 ->pluck('activityTitle')->filter()->take(12)->implode('; ');
@@ -1257,6 +1263,11 @@ class AiController extends Controller
             abort(404);
         }
         \App\Support\WorkerContext::enterSeason((int) $schedule->id);
+        // The day and task pickers on this page name the plan: a worker gets it without the days still being planned.
+        if (\App\Support\WorkerDays::appliesToViewer()) {
+            $schedule->loadMissing('activities');
+            \App\Support\WorkerDays::trimSchedule($schedule);
+        }
         // Whether a worker may be here is their owner's answer, given per
         // person in the Workers module and asked by WorkerModuleAccess for
         // every ai.* route -- including this one.

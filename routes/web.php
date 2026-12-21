@@ -1786,6 +1786,8 @@ Route::middleware(['auth', 'subscription'])->group(function () {
     Route::get('/app/sm-activity-taggables', [App\Http\Controllers\Manager\ActivityController::class, 'taggables'])->name('sm.activities.taggables');
     Route::post('/app/sm-activity-tag', [App\Http\Controllers\Manager\ActivityController::class, 'tagActivity'])->name('sm.activities.tag');
     Route::delete('/app/sm-activity-untag', [App\Http\Controllers\Manager\ActivityController::class, 'untagActivity'])->name('sm.activities.untag');
+    // Which days the workers may see yet (WorkerDays). The owner's switch.
+    Route::post('/app/sm-activities-worker-days', [App\Http\Controllers\Manager\WorkerDaysController::class, 'save'])->name('sm.activities.worker-days');
     Route::get('/app/sm-activities-day-incomes', [App\Http\Controllers\Manager\ActivityController::class, 'listDayIncomes'])->name('sm.activities.day-income.list');
     Route::post('/app/sm-activities-day-income-save', [App\Http\Controllers\Manager\ActivityController::class, 'saveDayIncome'])->name('sm.activities.day-income.save');
     Route::delete('/app/sm-activities-day-income-delete', [App\Http\Controllers\Manager\ActivityController::class, 'deleteDayIncome'])->name('sm.activities.day-income.delete');

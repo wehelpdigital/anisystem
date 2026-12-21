@@ -251,6 +251,19 @@ abstract class BaseScheduleController extends Controller
             return;
         }
 
+        // A card on a day still kept from the workers travels without its
+        // words: everyone in the room hears this, workers included. The
+        // owner's screens read the card back through show(); a worker's
+        // takes it off the board (WorkerDays).
+        if (in_array($type, ['saved', 'set-date'], true)
+            && \App\Support\WorkerDays::isHidden((int) $schedule->id, $data['targetDate'] ?? null)) {
+            $data = [
+                'id' => $data['id'] ?? null,
+                'targetDate' => \App\Support\WorkerDays::key($data['targetDate'] ?? null),
+                'wkHidden' => true,
+            ];
+        }
+
         try {
             broadcast(new \App\Events\ActivityBoardChanged($schedule->id, [
                 'type' => $type,

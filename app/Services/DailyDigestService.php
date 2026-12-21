@@ -55,6 +55,9 @@ class DailyDigestService
         $sent = 0;
         $skipped = 0;
 
+        // The owner reads the whole plan; the workers only the days already shown to them (WorkerDays).
+        $forWorkers = \App\Support\WorkerDays::keep($activities, (int) $schedule->id, 'targetDate');
+
         // Whole-team addresses that already got the full-day message, so the
         // per-worker pass below never mails the same person twice.
         $gotFullDay = [];
@@ -72,12 +75,12 @@ class DailyDigestService
 
         // "Email everyone in the team": the whole day, to every worker with an
         // address on file — not just the ones with work assigned.
-        if ($schedule->notifyOwnerDaily && ! $ownerOnly) {
+        if ($schedule->notifyOwnerDaily && ! $ownerOnly && $forWorkers->isNotEmpty()) {
             foreach ($schedule->workers as $worker) {
                 if (blank($worker->email) || isset($gotFullDay[strtolower($worker->email)])) {
                     continue;
                 }
-                $this->deliver($schedule, $worker->email, $worker->workerName, $activities, $today, $tomorrow)
+                $this->deliver($schedule, $worker->email, $worker->workerName, $forWorkers, $today, $tomorrow)
                     ? $sent++ : $skipped++;
                 $gotFullDay[strtolower($worker->email)] = true;
             }
@@ -92,7 +95,7 @@ class DailyDigestService
                 if (isset($gotFullDay[strtolower($worker->email)])) {
                     continue;            // already has the whole day in hand
                 }
-                $theirs = $activities->filter(
+                $theirs = $forWorkers->filter(
                     fn ($a) => $a->workers->contains(fn ($w) => (int) $w->id === (int) $worker->id)
                 );
                 if ($theirs->isEmpty()) {

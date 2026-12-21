@@ -330,6 +330,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const d = parseLocalDate(iso);
         return d ? `${DAY_LONG[d.getDay()]}, ${MONTH_LONG[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}` : iso;
     }
+    function prettyDateRest(iso) {   // "Thu, Mar 5, 26": a quiet day's row on a phone
+        const d = parseLocalDate(iso);
+        return d ? `${DAY_SHORT[d.getDay()]}, ${MONTH_SHORT[d.getMonth()]} ${d.getDate()}, ${String(d.getFullYear()).slice(-2)}` : iso;
+    }
     /* "August 22, 2029" — a date the way it is said out loud, for the toasts.
      *
      * A toast is read once, in passing, and often while the thumb is still
@@ -2487,6 +2491,7 @@ document.addEventListener('DOMContentLoaded', () => {
             || n.classList.contains('date-header-weather')
             || n.classList.contains('wx-mini-btn')
             || n.classList.contains('date-header-cash')
+            || n.classList.contains('wk-switch')
         );
         const added = Array.from(rec.addedNodes);
         const removed = Array.from(rec.removedNodes);
@@ -2540,7 +2545,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const stage = () => header.querySelector('.date-header-stage:not([hidden])');
         const cash = () => header.querySelector('.date-header-cash:not([hidden])');
         const wx = () => header.querySelector('.date-header-weather, .wx-mini-btn');
-        const facts = () => [stage(), header.querySelector('.day-warn-btn'), wx(), cash()].filter(Boolean);
+        const facts = () => [stage(), header.querySelector('.day-warn-btn'), wx(), cash(), header.querySelector('.wk-switch')].filter(Boolean);
 
         /* One line, or two?
          *
@@ -2656,7 +2661,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const cash = header.querySelector('.date-header-cash:not([hidden])');
         const stage = header.querySelector('.date-header-stage:not([hidden])');
         const warn = header.querySelector('.day-warn-btn');
-        ensureRowBreak(header, !!(wx || cash || stage || warn));
+        ensureRowBreak(header, !!(wx || cash || stage || warn || header.querySelector('.wk-switch')));
     }
     window.__syncRowBreak = syncRowBreak;
 
@@ -2760,17 +2765,164 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.__renderCardForTest = renderActivityCard;
 
-    function buildRestDayHtml(dateKey, substitute) {
-        return `<div class="rest-day-marker${substitute ? ' rest-day-substitute' : ''}" data-date="${esc(dateKey)}">
+    /* A day with nothing planned can still carry its note and its money.
+     *
+     * The owner (2026-12-21): "add expenses, add notes, in dates with no
+     * activity yet set". The rest row holds the same day note block and the
+     * same expense and income strips a planned day does, so every reader of
+     * `#activitiesList .date-note-block[data-date]` (the note editor's
+     * refresh, the note menu, the snapshot before a rebuild) finds it there
+     * without knowing it is a quiet day. Twin of the rest row in
+     * activities.blade.php. The substitute row (a day whose cards are all
+     * hidden) stays bare: its group below already holds that day's blocks,
+     * and two blocks for one date would split every refresh. */
+    function restNoteBlockHtml(dateKey, html, mediaJson) {
+        let arr = [];
+        try { arr = JSON.parse(mediaJson || '[]') || []; } catch (_) { arr = []; }
+        const chips = arr.length ? inlineAttachments(arr) : '';
+        const has = (html || '') !== '' || chips !== '';
+        return `<div class="date-note-block" data-date="${esc(dateKey)}" data-content="${esc(html || '')}" data-media="${esc(JSON.stringify(arr))}" title="${esc(noteTitle('Tap the note to read it · tap the dots for options'))}"${has ? '' : ' style="display:none;"'}><div class="date-note-inner rich-text">${html || ''}</div>${chips ? `<div class="date-note-media">${chips}</div>` : ''}${NOTE_KEBAB}</div>`;
+    }
+
+    function buildRestDayHtml(dateKey, substitute, noteInfo) {
+        const d = esc(dateKey);
+        const items = substitute ? '' : `<div class="rest-day-items">
+                    ${restNoteBlockHtml(dateKey, noteInfo ? noteInfo.html : '', noteInfo ? noteInfo.media : '[]')}
+                    <div class="day-expense-block" data-date="${d}" hidden></div>
+                    <div class="day-income-block" data-date="${d}" hidden></div>
+                </div>`;
+        const icons = substitute ? '' : `
+                <button type="button" class="rest-day-icon rest-day-note-btn${LOCK_NOTE_CLS}" data-date="${d}"${LOCK_NOTE} title="${esc(noteTitle('Add a note to this day'))}" aria-label="Add a note to this day">${SVG.notePlus}</button>
+                <button type="button" class="rest-day-icon day-expense-btn${LOCK_EDIT_CLS}" data-date="${d}"${LOCK_EDIT} title="${esc(editTitle('Add an expense for this day'))}" aria-label="Add an expense for this day">${SVG.coin}</button>`;
+        // The note, the strips and the shed's lines sit under the date line
+        // at the row's full width: beside the buttons a phone squeezed them
+        // to a word a line.
+        return `<div class="rest-day-marker${substitute ? ' rest-day-substitute' : ''}" data-date="${d}">
             ${SVG.moon}
             <div class="grow min-w-0">
-                <span class="rest-day-date">${esc(prettyDateLong(dateKey))}</span>
-                <span class="rest-day-tag">No activities scheduled</span>
-                <div class="day-ivnotes" data-date="${esc(dateKey)}" hidden></div>
+                <span class="rest-day-date"><span class="rd-long">${esc(prettyDateLong(dateKey))}</span><span class="rd-short">${esc(prettyDateRest(dateKey))}</span></span>
+                <span class="rest-day-tag">No activities<span class="rd-word"> scheduled</span></span>
             </div>
-            <button type="button" class="btn btn-white btn-sm rest-day-add-btn shrink-0${LOCK_EDIT_CLS}" data-date="${esc(dateKey)}"${LOCK_EDIT} title="${esc(editTitle('Add an activity to this day'))}">+ Add</button>
+            <div class="rest-day-actions shrink-0">${icons}
+                <button type="button" class="btn btn-white btn-sm rest-day-add-btn${LOCK_EDIT_CLS}" data-date="${d}"${LOCK_EDIT} title="${esc(editTitle('Add an activity to this day'))}" aria-label="Add an activity to this day">+<span class="rd-word"> Add</span></button>
+            </div>
+            ${items}
+            <div class="day-ivnotes" data-date="${d}" hidden></div>
         </div>`;
     }
+
+    /** Paint a freshly built rest row's money strips from what is in hand. */
+    function paintRestMoney(row) {
+        if (!row) return;
+        const ex = row.querySelector('.day-expense-block');
+        if (ex && typeof renderExpenseBlock === 'function') renderExpenseBlock(ex);
+        const inc = row.querySelector('.day-income-block');
+        const dk = row.getAttribute('data-date') || '';
+        if (inc && !MONEY_HIDDEN && !paintIncomeInto(inc, dk)) setTimeout(() => renderDayIncome(dk), 0);
+        const iv = row.querySelector('.day-ivnotes');
+        if (iv && typeof renderIvNotes === 'function') renderIvNotes(iv);
+        if (typeof dressNote === 'function') { const n = row.querySelector('.date-note-block'); if (n && n.style.display !== 'none') dressNote(n); }
+    }
+
+    /* ---- WHICH DAYS THE WORKERS SEE ------------------------------------
+     *
+     * The owner (2026-12-21): "for each date, have an easy toggle switch to
+     * show or hide the day activities or everything by all workers so that
+     * you can easily show only days that are complete in planning". Every day
+     * and every quiet day wears one switch, painted here onto whatever drew
+     * the row (Blade's first paint or a rebuild), so there is one place that
+     * says what it looks like. The rule is App\Support\WorkerDays: a day's
+     * own answer, else the "from this day on" line, else shown.
+     *
+     * A worker gets no switch. Their season arrives without the hidden days,
+     * and a hidden day inside it says it is still being planned rather than
+     * claiming there is nothing to do. */
+    let WORKER_DAYS = SRV.WORKER_DAYS || { from: null, days: {} };
+    const WORKER_DAYS_HIDE = !!SRV.WORKER_DAYS_HIDE;
+    const WORKER_DAYS_SWITCH = !!SRV.WORKER_DAYS_SWITCH;
+    const WK_EYE = '<svg class="wk-eye" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/><path class="wk-slash" stroke-linecap="round" d="M4.5 4.5l15 15"/></svg>';
+
+    function workersMiss(dateKey) {
+        if (!dateKey || dateKey === '__no-date__') return false;
+        const own = (WORKER_DAYS.days || {})[dateKey];
+        if (own !== undefined) return !!own;
+        return !!WORKER_DAYS.from && dateKey >= WORKER_DAYS.from;
+    }
+
+    function paintWorkerDays(root) {
+        const list = root || $id('activitiesList');
+        if (!list) return;
+        if (WORKER_DAYS_HIDE) {
+            $qsa('.rest-day-marker[data-date]', list).forEach((row) => {
+                if (!workersMiss(row.getAttribute('data-date')) || row.classList.contains('is-planning')) return;
+                row.classList.add('is-planning');
+                const tag = $qs('.rest-day-tag', row);
+                if (tag) tag.textContent = 'Still being planned';
+                $qs('.rest-day-actions', row)?.remove();
+            });
+            return;
+        }
+        if (!WORKER_DAYS_SWITCH) return;
+        const fresh = [];
+        $qsa('.date-group[data-date], .rest-day-marker[data-date]:not(.rest-day-substitute)', list).forEach((day) => {
+            const key = (day.getAttribute('data-date') || '').trim();
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return;
+            const isRest = day.classList.contains('rest-day-marker');
+            const home = isRest ? $qs('.rest-day-actions', day) : $qs('.date-header', day);
+            if (!home) return;
+            let sw = $qs('.wk-switch', home);
+            if (!sw) {
+                sw = document.createElement('button');
+                sw.type = 'button';
+                sw.className = 'wk-switch';
+                sw.setAttribute('role', 'switch');
+                sw.setAttribute('data-date', key);
+                sw.innerHTML = WK_EYE + '<span class="wk-word">Workers</span><span class="wk-track"><span class="wk-knob"></span></span>';
+                if (isRest) home.insertBefore(sw, home.firstChild);
+                else { home.appendChild(sw); window.__syncRowBreak?.(home); fresh.push(home); }
+            }
+            const shown = !workersMiss(key);
+            day.classList.toggle('wk-off', !shown);
+            if (sw.getAttribute('aria-checked') !== String(shown)) {
+                sw.setAttribute('aria-checked', String(shown));
+                sw.title = shown ? 'Workers can see this day. Tap to hide it from them.' : 'Hidden from workers. Tap to show it to them.';
+                sw.setAttribute('aria-label', (shown ? 'Workers can see ' : 'Workers cannot see ') + prettyDate(key));
+            }
+        });
+        // The switch shares the facts line, so the facts are fitted again
+        // around it. All the switches first, then the measuring, or a long
+        // season would lay itself out once a day.
+        if (fresh.length) requestAnimationFrame(() => fresh.forEach((h) => { if (h.isConnected) window.__fitDayFacts?.(h); }));
+    }
+
+    async function saveWorkerDays(body, before = WORKER_DAYS) {
+        try {
+            const res = await api(`${SRV.u_workerDays}?scheduleId=${SCHEDULE_ID}`, { method: 'POST', body });
+            if (res && res.data) WORKER_DAYS = res.data;
+            paintWorkerDays();
+            toast((res && res.message) || 'Saved');
+        } catch (err) {
+            WORKER_DAYS = before;
+            paintWorkerDays();
+            toast((err && err.message) || 'That did not save. Try again.', 'error');
+        }
+    }
+
+    document.addEventListener('click', (e) => {
+        const sw = e.target.closest && e.target.closest('.wk-switch');
+        if (!sw) return;
+        e.preventDefault();
+        const date = sw.getAttribute('data-date');
+        const hidden = sw.getAttribute('aria-checked') === 'true';
+        // The knob moves with the finger; the server's answer settles it.
+        const kept = WORKER_DAYS;
+        WORKER_DAYS = { from: kept.from, days: Object.assign({}, kept.days, { [date]: hidden ? 1 : 0 }) };
+        paintWorkerDays();
+        saveWorkerDays({ action: 'day', date, hidden }, kept);
+    });
+    document.addEventListener('activities:rendered', () => paintWorkerDays());
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => paintWorkerDays(), { once: true });
+    else setTimeout(paintWorkerDays, 0);
 
     function buildMarkerHtml(dateKey, info) {
         const noteRaw = info.note || '';
@@ -2973,7 +3125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Writing on the day itself — which is exactly what "notes only" buys.
     // The inline notes belong here too: their ✕ and pencil write the same
     // rows the per-day note's do.
-    const NOTE_CONTROLS = '.date-note-btn, .note-kebab';
+    const NOTE_CONTROLS = '.date-note-btn, .rest-day-note-btn, .note-kebab';
     /* Not every write lives on the board. The version strip sits in
        #actHeaderBar and the drafts rows are injected into a sheet, so a sweep
        that starts at #activitiesList walks straight past both — which is
@@ -3128,7 +3280,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('click', (e) => {
         const header = e.target.closest && e.target.closest('#activitiesList .date-header');
-        if (!header || e.target.closest('.date-header-btn, .date-header-weather, .day-warn-btn, .date-header-cash, .dd-btn')) return;
+        if (!header || e.target.closest('.date-header-btn, .date-header-weather, .day-warn-btn, .date-header-cash, .dd-btn, .wk-switch')) return;
         const group = header.closest('.date-group');
         if (!group) return;
         const key = (group.getAttribute('data-date') || '').trim();
@@ -3254,7 +3406,8 @@ document.addEventListener('DOMContentLoaded', () => {
         list.innerHTML = '';
         timeline.forEach((item) => {
             if (item.type === 'rest') {
-                list.insertAdjacentHTML('beforeend', buildRestDayHtml(item.key, false));
+                list.insertAdjacentHTML('beforeend', buildRestDayHtml(item.key, false, notesByDate[item.key] || null));
+                paintRestMoney(list.lastElementChild);
                 return;
             }
             const key = item.key;
@@ -3319,6 +3472,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!host) return;
             ivnByDate[k].forEach((n) => { host.hidden = false; host.appendChild(n.el); });
         });
+        // Which days the workers see, put back on the fresh headers.
+        paintWorkerDays(list);
         // Fresh day headers: take the dots off any day whose menu is empty.
         syncDayKebabs(list);
         // If the mirror is open, its copies were made before this rebuild.
@@ -6906,6 +7061,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // The saved-weather row is offered only for days the store actually
         // holds a reading for — an empty sheet is worse than no row.
         $id('daySavedWxRow')?.classList.toggle('hidden', !window.SAVED_WX_DATES?.has(dayMenuDate));
+        // Nothing hidden, nothing to show again.
+        const wkAny = !!WORKER_DAYS.from || Object.values(WORKER_DAYS.days || {}).some(Boolean);
+        $qsa('#dayMenuSheet [data-wk-any]').forEach((row) => row.classList.toggle('hidden', !wkAny));
         openSheet('dayMenuSheet');
     });
 
@@ -6918,6 +7076,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (cls === 'view-saved-weather') {
             const date = dayMenuDate;
             setTimeout(() => openSavedWeather(date), 260);
+            return;
+        }
+        if (cls === 'wk-from' || cls === 'wk-upto' || cls === 'wk-all') {
+            saveWorkerDays({ action: cls.slice(3), date: dayMenuDate });
             return;
         }
         if (cls === 'add-income') {
@@ -9159,6 +9321,15 @@ document.addEventListener('DOMContentLoaded', () => {
             addInlineNote(btn.getAttribute('data-date') || '');
             return;
         }
+        // A quiet day has no list of cards to slot an inline note into, so
+        // its note is the day's own note, written in the same editor.
+        const restBtn = e.target.closest('.rest-day-note-btn');
+        if (restBtn) {
+            e.preventDefault();
+            if (restBtn.disabled || !mayWriteNotes()) return;
+            openDateNoteEditor(restBtn.getAttribute('data-date') || '');
+            return;
+        }
         // Click the note body to edit it in the modal editor.
         const block = e.target.closest('.date-note-block[data-date]');
         if (block && block.style.display !== 'none' && !e.target.closest('a, .na, .nm, .note-kebab, .note-fold-btn')) {
@@ -11385,6 +11556,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (dateNote) {
                 if (dateNote.style.display === 'none' || !(dateNote.textContent || '').trim()) return;
                 if (e.target.closest('a')) return;   // let links inside the note work
+                // A quiet day's note has no day of cards to return to if the
+                // drag is called off, so it does not drag. Its dots still
+                // edit and delete it.
+                if (dateNote.closest('.rest-day-marker')) return;
             }
             d = { note, isDateNote: !!dateNote, origDate: (note.getAttribute('data-date') || '').trim(), id: e.pointerId, startX: e.clientX, startY: e.clientY, active: false, ghost: null, offX: 0, offY: 0, lpTimer: null };
             // Touch long-press on a per-day note → delete it (with confirmation).
@@ -13299,6 +13474,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Whoever may see money reads the card back with their own figures.
                     case 'saved':
                         if (!d.id) break;
+                        // Moved onto a day still kept from the workers: it leaves a worker's board.
+                        if (WORKER_DAYS_HIDE && (d.wkHidden || workersMiss(String(d.targetDate || '').slice(0, 10)))) { _removeCardById(d.id); break; }
                         if (MONEY_HIDDEN) { _renderCardOrReplace(d); break; }
                         api(U.show(d.id)).then((res) => _renderCardOrReplace(res && res.data ? res.data : d))
                             .catch(() => _renderCardOrReplace(d));
@@ -13309,7 +13486,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Somebody else moved the star. It is a mark on a shared
                     // board, so it changes colour under everyone at once.
                     case 'marker': { const v = Number(d.markerColor ?? 0) || 0; $qsa(`[data-star-btn][data-id="${d.id}"]`).forEach((b) => { b.setAttribute('data-star', String(v)); b.setAttribute('aria-label', `Marker: ${starName(v)}`); b.setAttribute('title', v ? `Marker: ${starName(v)}` : 'Marker: tap to pick a colour'); }); break; }
-                    case 'set-date': { const c = cardOf(d.id); if (c) { c.setAttribute('data-target-date', d.targetDate); reorderAndRenumberActivities(true); } break; }
+                    case 'worker-days': WORKER_DAYS = d; if (WORKER_DAYS_HIDE) softReload(); else paintWorkerDays(); break;
+                    case 'set-date': if (WORKER_DAYS_HIDE && d.wkHidden) { _removeCardById(d.id); break; } { const c = cardOf(d.id); if (c) { c.setAttribute('data-target-date', d.targetDate); reorderAndRenumberActivities(true); } break; }
                     case 'reordered': applyReorder(d.items); break;
                     // Async, so the switch's own try/catch cannot see it fail:
                     // it carries its own fallback to the page reload.

@@ -25,8 +25,8 @@ class TagItems
 
         switch ($kind) {
             case 'activity':
-                foreach (\App\Models\AsScheduleActivity::whereIn('id', $refIds)
-                    ->where('croppingScheduleId', $schedule->id)->where('deleteStatus', 1)->get() as $a) {
+                foreach (WorkerDays::keepForViewer(\App\Models\AsScheduleActivity::whereIn('id', $refIds)
+                    ->where('croppingScheduleId', $schedule->id)->where('deleteStatus', 1)->get(), (int) $schedule->id, 'targetDate') as $a) {
                     $out[] = ['kind' => 'activity', 'refId' => (int) $a->id, 'icon' => '⚡',
                         'title' => (string) $a->activityTitle,
                         'sub' => trim(($a->activityType ?: 'activity') . ($a->isDone ? ' · done' : '')),
@@ -35,8 +35,8 @@ class TagItems
                 }
                 break;
             case 'expense':
-                foreach (\App\Models\AsScheduleDayExpense::whereIn('id', $refIds)
-                    ->where('croppingScheduleId', $schedule->id)->where('deleteStatus', 1)->get() as $e) {
+                foreach (WorkerDays::keepForViewer(\App\Models\AsScheduleDayExpense::whereIn('id', $refIds)
+                    ->where('croppingScheduleId', $schedule->id)->where('deleteStatus', 1)->get(), (int) $schedule->id, 'expenseDate') as $e) {
                     $out[] = ['kind' => 'expense', 'refId' => (int) $e->id, 'icon' => '💸',
                         'title' => (trim((string) $e->note) ?: 'Expense') . ': ' . \App\Support\Region::symbol() . number_format((float) $e->amount, 2),
                         'sub' => 'expense · ' . $day($e->expenseDate),
@@ -45,8 +45,8 @@ class TagItems
                 }
                 break;
             case 'income':
-                foreach (\App\Models\AsScheduleDayIncome::whereIn('id', $refIds)
-                    ->where('croppingScheduleId', $schedule->id)->where('deleteStatus', 1)->get() as $i) {
+                foreach (WorkerDays::keepForViewer(\App\Models\AsScheduleDayIncome::whereIn('id', $refIds)
+                    ->where('croppingScheduleId', $schedule->id)->where('deleteStatus', 1)->get(), (int) $schedule->id, 'incomeDate') as $i) {
                     $out[] = ['kind' => 'income', 'refId' => (int) $i->id, 'icon' => '💰',
                         'title' => (trim((string) ($i->title ?: $i->note)) ?: 'Income') . ': ' . \App\Support\Region::symbol() . number_format((float) $i->amount, 2),
                         'sub' => 'income · ' . $day($i->incomeDate),
@@ -55,8 +55,8 @@ class TagItems
                 }
                 break;
             case 'move':
-                foreach (\App\Models\AsInventoryMove::whereIn('id', $refIds)
-                    ->where('croppingScheduleId', $schedule->id)->where('deleteStatus', 1)->with('item')->get() as $m) {
+                foreach (WorkerDays::keepForViewer(\App\Models\AsInventoryMove::whereIn('id', $refIds)
+                    ->where('croppingScheduleId', $schedule->id)->where('deleteStatus', 1)->with('item')->get(), (int) $schedule->id, 'happenedOn') as $m) {
                     $in = (float) $m->delta >= 0;
                     $qty = rtrim(rtrim(number_format(abs((float) ($m->enteredQty ?? $m->delta)), 2), '0'), '.');
                     $out[] = ['kind' => 'move', 'refId' => (int) $m->id, 'icon' => '📦',
@@ -67,8 +67,8 @@ class TagItems
                 }
                 break;
             case 'daynote':
-                foreach (\App\Models\AsScheduleDateNote::whereIn('id', $refIds)
-                    ->where('croppingScheduleId', $schedule->id)->where('deleteStatus', 1)->get() as $n) {
+                foreach (WorkerDays::keepForViewer(\App\Models\AsScheduleDateNote::whereIn('id', $refIds)
+                    ->where('croppingScheduleId', $schedule->id)->where('deleteStatus', 1)->get(), (int) $schedule->id, 'noteDate') as $n) {
                     $out[] = ['kind' => 'daynote', 'refId' => (int) $n->id, 'icon' => '📝',
                         'title' => mb_substr(trim(strip_tags((string) $n->noteContent)) ?: 'Day note', 0, 90),
                         'sub' => 'day note · ' . $day($n->noteDate),
@@ -88,8 +88,8 @@ class TagItems
                 }
                 break;
             case 'inote':
-                foreach (\App\Models\AsInlineNote::whereIn('id', $refIds)
-                    ->where('croppingScheduleId', $schedule->id)->where('deleteStatus', 1)->get() as $n) {
+                foreach (WorkerDays::keepForViewer(\App\Models\AsInlineNote::whereIn('id', $refIds)
+                    ->where('croppingScheduleId', $schedule->id)->where('deleteStatus', 1)->get(), (int) $schedule->id, 'noteDate') as $n) {
                     $media = collect(is_array($n->media) ? $n->media : []);
                     $icon = $media->contains(fn ($m) => ($m['type'] ?? '') === 'drawing') ? '✏️'
                         : ($media->contains(fn ($m) => ($m['type'] ?? '') === 'video') ? '🎬'

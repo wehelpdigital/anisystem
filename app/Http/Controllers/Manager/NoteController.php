@@ -33,10 +33,10 @@ class NoteController extends BaseScheduleController
         foreach (AsScheduleNote::active()->where('croppingScheduleId', $schedule->id)->orderByDesc('id')->get() as $n) {
             $items->push(['kind' => 'note', 'm' => $n, 'ts' => $n->updated_at?->timestamp ?? 0]);
         }
-        foreach (\App\Models\AsScheduleDateNote::active()->where('croppingScheduleId', $schedule->id)->orderByDesc('id')->get() as $n) {
+        foreach (\App\Support\WorkerDays::keepForViewer(\App\Models\AsScheduleDateNote::active()->where('croppingScheduleId', $schedule->id)->orderByDesc('id')->get(), (int) $schedule->id, 'noteDate') as $n) {
             $items->push(['kind' => 'day', 'm' => $n, 'ts' => $n->updated_at?->timestamp ?? 0]);
         }
-        foreach (\App\Models\AsInlineNote::active()->where('croppingScheduleId', $schedule->id)->orderByDesc('id')->get() as $n) {
+        foreach (\App\Support\WorkerDays::keepForViewer(\App\Models\AsInlineNote::active()->where('croppingScheduleId', $schedule->id)->orderByDesc('id')->get(), (int) $schedule->id, 'noteDate') as $n) {
             $items->push(['kind' => 'inote', 'm' => $n, 'ts' => $n->updated_at?->timestamp ?? 0]);
         }
         $all = $items->sortByDesc('ts')->values();

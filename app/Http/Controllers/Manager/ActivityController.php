@@ -73,6 +73,15 @@ class ActivityController extends BaseScheduleController
         if ($moneyHidden) {
             \App\Support\MoneyView::blankSchedule($schedule);
         }
+        /* Days still being planned are not sent to a worker (WorkerDays). The
+         * day counts are worked out from the whole plan first, so a hidden
+         * planting day does not move every DAS after it. */
+        $anchorActivities = $schedule->activities;
+        $workerDaysHide = \App\Support\WorkerDays::appliesToViewer();
+        \App\Support\WorkerDays::trimSchedule($schedule);
+        $wdKeep = fn ($items, $dateOf) => $workerDaysHide
+            ? \App\Support\WorkerDays::keep($items, (int) $schedule->id, $dateOf)
+            : $items;
 
         $draftsCount = AsScheduleActivity::active()
             ->where('croppingScheduleId', $schedule->id)
@@ -109,6 +118,7 @@ class ActivityController extends BaseScheduleController
             ->whereIn('reason', ['in', 'out', 'open', 'adjust'])
             ->orderBy('id')
             ->get()
+            ->pipe(fn ($moves) => $wdKeep($moves, 'happenedOn'))
             ->groupBy(fn ($m) => $m->happenedOn?->format('Y-m-d'))
             ->map(fn ($grp) => $grp->map(function ($m) use ($ivNoteItems, $moneyHidden) {
                 $item = $ivNoteItems->get($m->itemId);
@@ -149,6 +159,7 @@ class ActivityController extends BaseScheduleController
             ->orderBy('sortKey')
             ->orderBy('id')
             ->get()
+            ->pipe(fn ($notes) => $wdKeep($notes, 'noteDate'))
             ->groupBy(fn ($n) => $n->noteDate->format('Y-m-d'));
 
         // Days the forecast store already holds a reading for, so the day
@@ -181,10 +192,17 @@ class ActivityController extends BaseScheduleController
             // A note points at a lot and a task by id; these turn the ids
             // back into the words a person recognises.
             'lotNames'          => $schedule->lots->pluck('lotName', 'id')->all(),
-            'activityNames'     => AsScheduleActivity::active()
+            'activityNames'     => $wdKeep(AsScheduleActivity::active()
                 ->where('croppingScheduleId', $schedule->id)
                 ->where('versionId', $activeVersion?->id)
+                ->get(['id', 'activityTitle', 'targetDate']), 'targetDate')
                 ->pluck('activityTitle', 'id')->all(),
+            // The day counts read the whole plan, hidden days included.
+            'anchorActivities'  => $anchorActivities,
+            // The switch on every day (owner), or which days read "Still
+            // being planned" (worker).
+            'workerDays'        => \App\Support\WorkerDays::payload((int) $schedule->id),
+            'workerDaysHide'    => $workerDaysHide,
             'inlineNotesByDate' => $inlineNotesByDate,
             'dayInventoryNotes' => $dayInventoryNotes,
             'expensesByDate'    => $expensesByDate,
@@ -235,6 +253,10 @@ class ActivityController extends BaseScheduleController
             ->with(['items.material', 'items.service', 'lots', 'workers'])
             ->first();
         if (!$activity) return $this->jsonFail('Activity not found.', 404);
+        // A card on a day still being planned is not there for a worker.
+        if (\App\Support\WorkerDays::hiddenForViewer((int) $schedule->id, $activity->targetDate)) {
+            return $this->jsonFail('Activity not found.', 404);
+        }
 
         $payload = $activity->toArray();
         $payload['lotIds'] = $activity->lots->pluck('id');
@@ -270,7 +292,7 @@ class ActivityController extends BaseScheduleController
             ->where('id', $id)
             ->with('lots')
             ->first();
-        if (! $activity) {
+        if (! $activity || \App\Support\WorkerDays::hiddenForViewer((int) $schedule->id, $activity->targetDate)) {
             return $this->jsonFail('Activity not found.', 404);
         }
 
@@ -316,6 +338,7 @@ class ActivityController extends BaseScheduleController
             ->with('lots')
             ->orderByDesc('targetDate')
             ->get()
+            ->pipe(fn ($c) => \App\Support\WorkerDays::keepForViewer($c, (int) $schedule->id, 'targetDate'))
             ->filter(function ($a) use ($lotIds, $activity, $on) {
                 if ($a->targetDate && $a->targetDate->isSameDay($on) && $a->id > $activity->id) {
                     return false;   // same day, entered after: not "before"
@@ -1277,6 +1300,7 @@ class ActivityController extends BaseScheduleController
         if ($validator->fails()) {
             return $this->jsonFail('Please check what you entered.', 422, ['errors' => $validator->errors()]);
         }
+        \App\Support\WorkerDays::refuseHidden((int) $schedule->id, $request->input('targetDate'));
 
         $activity = AsScheduleActivity::active()
             ->where('croppingScheduleId', $schedule->id)
@@ -1474,6 +1498,8 @@ class ActivityController extends BaseScheduleController
         if ($schedule->isLocked()) {
             return $this->jsonFail('This season is closed and locked. Reopen it in the Hub to make changes.', 423);
         }
+        // A worker writes only on days they can see (WorkerDays).
+        \App\Support\WorkerDays::refuseHidden((int) $schedule->id, $request->input('targetDate'));
 
         $validator = Validator::make($request->all(), [
             'activityTitle'   => 'required|string|max:255',
@@ -1880,6 +1906,7 @@ class ActivityController extends BaseScheduleController
     public function saveDateNote(Request $request)
     {
         $schedule = $this->scheduleForNote($request);
+        \App\Support\WorkerDays::refuseHidden((int) $schedule->id, $request->input('noteDate'));
 
         $validator = Validator::make($request->all(), [
             'noteDate'    => 'required|date',
@@ -2080,6 +2107,7 @@ class ActivityController extends BaseScheduleController
         // A note on a day is how a drawing or a map is filed onto one, so the
         // pen for either writes it as well as the notebook's own.
         $schedule = $this->scheduleForNoteMedia($request);
+        \App\Support\WorkerDays::refuseHidden((int) $schedule->id, $request->input('noteDate'));
 
         $validator = Validator::make($request->all(), [
             'id'       => 'nullable|integer',
@@ -2460,6 +2488,10 @@ class ActivityController extends BaseScheduleController
     /** @return \Illuminate\Support\Collection<int, AsScheduleActivity> */
     private function dayActivities(int $scheduleId, string $date)
     {
+        if (\App\Support\WorkerDays::hiddenForViewer($scheduleId, $date)) {
+            return collect();
+        }
+
         return AsScheduleActivity::active()
             ->where('croppingScheduleId', $scheduleId)
             ->where('isDraft', 0)
@@ -2539,7 +2571,7 @@ class ActivityController extends BaseScheduleController
             ];
         }
         // Drawings kept with a day on the board, and with a date's own note.
-        foreach (\App\Models\AsInlineNote::active()->where('croppingScheduleId', $schedule->id)->orderByDesc('id')->limit(100)->get() as $note) {
+        foreach (\App\Support\WorkerDays::keepForViewer(\App\Models\AsInlineNote::active()->where('croppingScheduleId', $schedule->id)->orderByDesc('id')->limit(100)->get(), (int) $schedule->id, 'noteDate') as $note) {
             foreach ($mediaOf($note) as $i => $m) {
                 if (! $isDrawing($m) || empty($m['path'])) {
                     continue;
@@ -2554,7 +2586,7 @@ class ActivityController extends BaseScheduleController
                 ];
             }
         }
-        foreach (\App\Models\AsScheduleDateNote::active()->where('croppingScheduleId', $schedule->id)->orderByDesc('id')->limit(100)->get() as $note) {
+        foreach (\App\Support\WorkerDays::keepForViewer(\App\Models\AsScheduleDateNote::active()->where('croppingScheduleId', $schedule->id)->orderByDesc('id')->limit(100)->get(), (int) $schedule->id, 'noteDate') as $note) {
             foreach ($mediaOf($note) as $i => $m) {
                 if (! $isDrawing($m) || empty($m['path'])) {
                     continue;
@@ -2919,7 +2951,8 @@ class ActivityController extends BaseScheduleController
             ->whereDate('incomeDate', $request->input('incomeDate'))
             ->orderBy('sortOrder', 'asc')
             ->orderBy('id', 'asc')
-            ->get();
+            ->get()
+            ->pipe(fn ($c) => \App\Support\WorkerDays::keepForViewer($c, (int) $schedule->id, 'incomeDate'));
 
         return $this->jsonOk('Income loaded.', [
             'data'  => $this->serializeIncomes($rows),
@@ -2942,6 +2975,8 @@ class ActivityController extends BaseScheduleController
     public function moveDayMoneyBlock(Request $request)
     {
         $schedule = $this->scheduleFromRequest($request);
+        \App\Support\WorkerDays::refuseHidden((int) $schedule->id, $request->input('toDate'));
+        \App\Support\WorkerDays::refuseHidden((int) $schedule->id, $request->input('fromDate'));
 
         $validator = Validator::make($request->all(), [
             'kind'      => 'required|in:expense,income',
@@ -3084,6 +3119,7 @@ class ActivityController extends BaseScheduleController
     public function saveDayIncome(Request $request)
     {
         $schedule = $this->scheduleFromRequest($request);
+        \App\Support\WorkerDays::refuseHidden((int) $schedule->id, $request->input('incomeDate'));
 
         $validator = Validator::make($request->all(), [
             'incomeId'   => 'nullable|integer',
@@ -3216,7 +3252,8 @@ class ActivityController extends BaseScheduleController
             ->whereDate('expenseDate', $request->input('expenseDate'))
             ->orderBy('sortOrder', 'asc')
             ->orderBy('id', 'asc')
-            ->get();
+            ->get()
+            ->pipe(fn ($c) => \App\Support\WorkerDays::keepForViewer($c, (int) $schedule->id, 'expenseDate'));
 
         return $this->jsonOk('Expenses loaded.', [
             'data'  => $this->serializeExpenses($rows),
@@ -3291,6 +3328,7 @@ class ActivityController extends BaseScheduleController
     public function saveDayExpense(Request $request)
     {
         $schedule = $this->scheduleFromRequest($request);
+        \App\Support\WorkerDays::refuseHidden((int) $schedule->id, $request->input('expenseDate'));
 
         $validator = Validator::make($request->all(), [
             'expenseId'   => 'nullable|integer',

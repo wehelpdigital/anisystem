@@ -31,8 +31,14 @@ final class MenuBadges
             }
             $today = Carbon::today('Asia/Manila')->toDateString();
 
-            return (int) Cache::remember('menu.due.' . $ownerId . '.' . $today, 120, function () use ($ownerId, $today) {
+            // A worker's number leaves out the days kept from them (WorkerDays), so it is kept apart from the owner's.
+            $forWorker = WorkerDays::appliesToViewer();
+
+            return (int) Cache::remember('menu.due.' . $ownerId . '.' . $today . ($forWorker ? '.w' : ''), 120, function () use ($ownerId, $today, $forWorker) {
                 $ids = AsCroppingSchedule::active()->forClient($ownerId)->onShelf()->pluck('id')->all();
+                if ($forWorker) {
+                    $ids = array_values(array_filter($ids, fn ($id) => ! WorkerDays::isHidden((int) $id, $today)));
+                }
                 if (! $ids) {
                     return 0;
                 }

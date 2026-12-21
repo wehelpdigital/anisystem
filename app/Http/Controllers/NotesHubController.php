@@ -97,6 +97,10 @@ class NotesHubController extends Controller
 
         // Per-day activity notes.
         foreach (AsScheduleDateNote::active()->whereIn('croppingScheduleId', $scheduleIds)->orderByDesc('id')->get() as $n) {
+            // A day kept from the workers keeps its notes too.
+            if (\App\Support\WorkerDays::hiddenForViewer((int) $n->croppingScheduleId, $n->noteDate)) {
+                continue;
+            }
             $date = $n->noteDate?->format('M j, Y');
             $items->push($this->row(
                 $n->id, 'day', ($titles[$n->croppingScheduleId] ?? 'Season') . ' · ' . $date, $n->noteContent, null,
@@ -113,6 +117,9 @@ class NotesHubController extends Controller
         // field, every clip of a broken pump — lived in a table this hub had
         // never heard of. "All my notes" listed everything except the notes.
         foreach (\App\Models\AsInlineNote::active()->whereIn('croppingScheduleId', $scheduleIds)->orderByDesc('id')->get() as $n) {
+            if (\App\Support\WorkerDays::hiddenForViewer((int) $n->croppingScheduleId, $n->noteDate)) {
+                continue;
+            }
             $date = $n->noteDate?->format('M j, Y');
             $items->push($this->row(
                 $n->id,
