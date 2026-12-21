@@ -285,7 +285,7 @@
             </div>
             <div class="co-warn" role="note" data-manual>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
-                <span><b>Send exactly this amount.</b> A wrong amount delays your plan. Check the amount and the name twice before you send.</span>
+                <span><b>Send exactly this amount.</b> A wrong amount delays your {{ $isPlan ? 'plan' : ($isAddon ? 'field helpers' : 'credits') }}. Check the amount and the name twice before you send.</span>
             </div>
 
             {{-- The QR. It is a QR Ph code, so any bank or wallet app that
