@@ -123,8 +123,10 @@
                 {{-- A news photo (a roundup's, from the original report) sits in a 16 by 9 frame,
                      and goes away quietly if the newsroom stops serving it. --}}
                 {{-- "small" (2026-10-13): a step picture or a diagram that needs no full width. --}}
+                {{-- Its size, so the words under it do not jump: a news frame's own, or the picture's. --}}
+                @php($dim = ($b['style'] ?? '') === 'news' ? [1200, 675] : $S::imgSize($b['src'] ?? ($b['url'] ?? null)))
                 <figure class="sp-img {{ ['news' => 'is-news', 'small' => 'is-small'][$b['style'] ?? ''] ?? '' }}">
-                    <img src="{{ $src }}" alt="{{ $b['alt'] ?? '' }}" loading="lazy" referrerpolicy="no-referrer" @if (($b['style'] ?? '') === 'news') onerror="this.closest('figure').remove()" @endif>
+                    <img src="{{ $src }}" alt="{{ $b['alt'] ?? '' }}" @if ($dim) width="{{ $dim[0] }}" height="{{ $dim[1] }}" @endif loading="lazy" referrerpolicy="no-referrer" @if (($b['style'] ?? '') === 'news') onerror="this.closest('figure').remove()" @endif>
                     @if (trim((string) ($b['caption'] ?? '')) !== '')<figcaption>{!! $S::inline($b['caption']) !!}</figcaption>@endif
                 </figure>
             @endif

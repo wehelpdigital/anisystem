@@ -461,6 +461,22 @@ class SitePages
     }
 
     /**
+     * A picture's own width and height, [w, h], so the page keeps its room while it loads (2026-12-22). Null for a
+     * picture on another address, which would have to be fetched to be measured.
+     */
+    public static function imgSize(?string $src): ?array
+    {
+        $src = trim((string) $src);
+        if ($src === '' || preg_match('#^https?://#i', $src)) {
+            return null;
+        }
+        $file = public_path(ltrim(strtok($src, '?'), '/'));
+        $size = is_file($file) ? @getimagesize($file) : false;
+
+        return $size && $size[0] > 0 && $size[1] > 0 ? [$size[0], $size[1]] : null;
+    }
+
+    /**
      * The small icon of the newsroom a link goes to (NewsIconController), as a
      * path, so a page or an article stored with it names no host.
      */

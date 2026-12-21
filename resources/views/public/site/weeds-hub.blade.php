@@ -93,7 +93,7 @@
                     <div class="wk-mosaic" aria-hidden="true">
                         @foreach ($faces as $f)
                             <figure style="--g: {{ $groupHue[$f['group']] }}">
-                                <img src="{{ $f['thumb'] }}" alt="" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
+                                <img src="{{ $f['thumb'] }}" alt="" width="480" height="360" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
                                 <figcaption><i></i>{{ $W::GROUPS[$f['group']]['label'] }}: {{ $f['name'] }}</figcaption>
                             </figure>
                         @endforeach

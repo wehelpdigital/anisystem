@@ -39,6 +39,7 @@ class ImageWords
         'document.png' => 'Farm documentation icon',
         'friends.png' => 'Farm workers and team icon',
         'gallery.png' => 'Farm photo gallery icon',
+        'icons/appointment.svg' => 'Cropping calendar schedule icon',
         'icons/ab-testing.png' => 'Compare farm reports icon',
         'icons/biostimulant.png' => 'Foliar fertilizer and biostimulant icon',
         'icons/biotechnology.png' => 'Crop variety research icon',

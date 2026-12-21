@@ -229,12 +229,12 @@
                     </figure>
                 @elseif ($heroSrc && $portrait)
                     <figure class="sp-phone">
-                        <img src="{{ $heroSrc }}" alt="{{ $hero['alt'] ?? $page->title }}" fetchpriority="high">
+                        <img src="{{ $heroSrc }}" alt="{{ $hero['alt'] ?? $page->title }}" width="{{ $size[0] }}" height="{{ $size[1] }}" fetchpriority="high">
                     </figure>
                 @elseif ($heroSrc)
                     <figure class="sp-figure mt-7 {{ $isFeature ? 'is-product' : '' }}">
                         {{-- A news roundup's picture is the original report's: shown from there, credited and linked to it. --}}
-                        <img src="{{ $heroSrc }}" @if ($heroSet) srcset="{{ $heroSet }}" sizes="(min-width: 1152px) 1088px, calc(100vw - 2rem)" @endif alt="{{ $hero['alt'] ?? $page->title }}" fetchpriority="high" referrerpolicy="no-referrer">
+                        <img src="{{ $heroSrc }}" @if ($heroSet) srcset="{{ $heroSet }}" sizes="(min-width: 1152px) 1088px, calc(100vw - 2rem)" @endif alt="{{ $hero['alt'] ?? $page->title }}" width="1600" height="{{ $isFeature ? 850 : 800 }}" fetchpriority="high" referrerpolicy="no-referrer">
                         @if (trim((string) ($hero['credit'] ?? '')) !== '')<figcaption>{{ $tl ? 'Larawan:' : 'Photo:' }} {!! $S::inline($hero['credit']) !!}</figcaption>@endif
                     </figure>
                 @endif
@@ -295,7 +295,7 @@
                         {{-- The door this page came through was Try and Ask Anee, closed since 2026-12-15 (App\Support\AskAneeDoor):
                              the box now asks the next farmer in, to ask Anee inside anee.io. --}}
                         <div class="sp-ask">
-                            <img src="{{ asset('images/anee/avatar-160.jpg') }}" alt="Anee">
+                            <img src="{{ asset('images/anee/avatar-160.jpg') }}" alt="Anee" width="160" height="160">
                             <b>{{ $tl ? 'May sarili kang tanong sa pagsasaka?' : 'Have your own farming question?' }}</b>
                             <p>{{ $tl ? 'Itanong kay Anee sa loob ng anee.io. Binabasa niya muna ang iyong lote bago sumagot.' : 'Ask Anee inside anee.io. She reads your lot before she answers.' }}</p>
                             <a href="{{ route('signup') }}" class="btn btn-accent">{{ $tl ? 'Magsimula na' : 'Start now' }}</a>
@@ -400,6 +400,11 @@
             </div>
         </div>
     </section>
+    @endif
+
+    {{-- A box as a guest leaves, on the rice varieties and the most read guides (2026-12-22, the owner). --}}
+    @if (! $preview && auth()->guest())
+        @include('public.site.partials.exit-offer', ['xoVariety' => $page->section === 'rice-varieties' ? ($yv['name'] ?? $S::shortTitle($page)) : null])
     @endif
 @endsection
 

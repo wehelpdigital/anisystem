@@ -68,7 +68,7 @@
 @endphp
 
 @push('head')
-    <link rel="preload" as="image" fetchpriority="high" imagesizes="(max-width: 639px) 150vw, 100vw" imagesrcset="{{ asset('images/site/photos/hero-planting-800.webp') }}?v=2 800w, {{ asset('images/site/photos/hero-planting-1200.webp') }}?v=2 1200w, {{ asset('images/site/photos/hero-planting-1600.webp') }}?v=2 1600w">
+    <link rel="preload" as="image" fetchpriority="high" imagesizes="100vw" imagesrcset="{{ asset('images/site/photos/hero-planting-800.webp') }}?v=2 800w, {{ asset('images/site/photos/hero-planting-1200.webp') }}?v=2 1200w, {{ asset('images/site/photos/hero-planting-1600.webp') }}?v=2 1600w">
 @endpush
 
 @section('content')
@@ -76,8 +76,9 @@
     {{-- ================= HERO ================= --}}
     @php $hpStage = false; /* Anee's circle on the hero's right: hidden for now, see below */ @endphp
     <section class="hp-hero{{ $hpStage ? '' : ' is-filmed' }}" data-hero>
-        {{-- The picture Google times a phone by. It covers a tall hero, so a phone shows it far wider than the screen: 150vw. --}}
-        <img src="{{ asset('images/site/photos/hero-planting-1200.webp') }}?v=2" srcset="{{ asset('images/site/photos/hero-planting-800.webp') }}?v=2 800w, {{ asset('images/site/photos/hero-planting-1200.webp') }}?v=2 1200w, {{ asset('images/site/photos/hero-planting-1600.webp') }}?v=2 1600w" sizes="(max-width: 639px) 150vw, 100vw"
+        {{-- The picture Google times a phone by. It sits under a dark shade, so a phone takes the copy as wide as its screen
+             (100vw; 150vw until 2026-12-22, which fetched the 1200 one). Keep the preload's imagesizes the same. --}}
+        <img src="{{ asset('images/site/photos/hero-planting-1200.webp') }}?v=2" srcset="{{ asset('images/site/photos/hero-planting-800.webp') }}?v=2 800w, {{ asset('images/site/photos/hero-planting-1200.webp') }}?v=2 1200w, {{ asset('images/site/photos/hero-planting-1600.webp') }}?v=2 1600w" sizes="100vw"
              alt="{{ $R::t('farmersOfTitle') }} planting rice, one checking anee.io on his phone"
              class="hp-hero-bg" loading="eager" fetchpriority="high">
         <div class="hp-hero-shade" aria-hidden="true"></div>
@@ -167,7 +168,8 @@
                     ['season', 'Learn from your season', 'Anee reads your finished season and shows what to keep and what to change.'],
                 ])->map(function ($r) use ($tools) {
                     $it = $tools[$r[0]] ?? null;
-                    return $it ? ['key' => $r[0], 'name' => $it['name'], 'icon' => $it['icon'], 'head' => $r[1], 'line' => $r[2]] : null;
+                    // The first slide's icon loads with the page: its light drawn copy, not the 512 px picture (2026-12-22).
+                    return $it ? ['key' => $r[0], 'name' => $it['name'], 'icon' => $it['icon'] === 'appointment.png' ? 'icons/appointment.svg' : $it['icon'], 'head' => $r[1], 'line' => $r[2]] : null;
                 })->filter()->values();
             @endphp
             @if (! $HF::shown() && $hpSlides->count() > 1)
@@ -738,13 +740,13 @@
                                      screen instead, so the film of the tool before it never plays
                                      under the wrong name. Filled from the tool's own explanation. --}}
                                 <div class="hp-nofilm" data-step-nofilm aria-hidden="true">
-                                    <span class="hp-nofilm-ico"><img src="" alt=""></span>
+                                    <span class="hp-nofilm-ico"><img src="{{ asset('images/' . $hpSteps[0]['items'][0]['icon']) }}" alt="{{ $hpSteps[0]['items'][0]['name'] }} icon" width="43" height="43" loading="lazy"></span>
                                     <b class="hp-nofilm-t"></b>
                                     <span class="hp-nofilm-s"></span>
                                     <ul class="hp-nofilm-g"></ul>
                                     <span class="hp-nofilm-plan"></span>
                                     {{-- Its screen as the app is now, when there is one (2026-10-27). --}}
-                                    <img class="hp-nofilm-shot" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+                                    <img class="hp-nofilm-shot" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{ $hpSteps[0]['items'][0]['name'] }} in the anee.io app, on a phone">
                                 </div>
                             </div>
                             <span class="hp-film-tag" data-step-tag>{{ $hpSteps[0]['items'][0]['name'] }}</span>
@@ -2268,6 +2270,17 @@
         .hp-hero-in { gap: 1.5rem; padding-bottom: 2.5rem; }
         .hp-hero-stage { padding: .5rem 0 3.6rem; }
     }
+    /* The way in on the first screen (2026-12-22): on a phone the button and its price come right under the headline and the
+       longer words after them; on a short laptop screen the words sit closer, so the button is seen before scrolling. */
+    @media (max-width: 639.98px) {
+        .hp-hero .hp-hero-in { padding-top: 2.25rem; }
+        .hp-hero .hp-hero-copy > .hp-lede, .hp-hero .hp-hero-copy > .hp-hero-price ~ * { order: 1; }
+    }
+    @media (min-width: 1024px) and (max-height: 800px) {
+        .hp-hero .hp-hero-in { padding-top: 2.5rem; }
+        .hp-hero .hp-lede { margin-top: 1.3rem; }
+        .hp-hero .hp-hero-acts { margin-top: 1.4rem; }
+    }
     /* Level Up Farmers, in the community's seat while it is closed (2026-11-24). */
     .hp-lu { background: linear-gradient(180deg, #f6faf1, #fff); }
     .hp-lu-in { display: grid; gap: 2rem; align-items: center; }
@@ -2543,7 +2556,10 @@
             if (!noFilm) return;
             if (!info) { noFilm.classList.remove('is-on'); return; }
             const fill = () => {
-                noFilm.querySelector('img').src = info.querySelector('.hp-info-ico img')?.src || '';
+                const ico = noFilm.querySelector('img');
+                ico.src = info.querySelector('.hp-info-ico img')?.src || '';
+                ico.alt = (info.dataset.name || '') + ' icon';
+                ico.removeAttribute('title');
                 noFilm.querySelector('.hp-nofilm-ico').classList.toggle('is-face', !!info.querySelector('.hp-info-ico.is-face'));
                 noFilm.querySelector('.hp-nofilm-t').textContent = info.dataset.name || '';
                 noFilm.querySelector('.hp-nofilm-s').textContent = info.dataset.short || '';
@@ -2552,7 +2568,7 @@
                 noFilm.querySelector('.hp-nofilm-plan').textContent = info.querySelector('.hp-info-plan > span')?.firstChild?.textContent || '';
                 // A tool with a screenshot shows the screen itself; the words are the fallback.
                 noFilm.classList.toggle('has-shot', !!info.dataset.shot);
-                if (info.dataset.shot) { const im = noFilm.querySelector('.hp-nofilm-shot'); im.src = info.dataset.shot; im.alt = (info.dataset.name || '') + ' on a phone'; }
+                if (info.dataset.shot) { const im = noFilm.querySelector('.hp-nofilm-shot'); im.src = info.dataset.shot; im.alt = (info.dataset.name || '') + ' on a phone'; im.removeAttribute('title'); }
                 noFilm.classList.add('is-on');
             };
             video.pause();

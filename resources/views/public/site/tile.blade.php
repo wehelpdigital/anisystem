@@ -24,7 +24,7 @@
     $cat = empty($hideCat) ? (string) $p->category : '';
 @endphp
 <a href="{{ $S::pageUrl($p) }}" class="sp-tile" data-cat="{{ $p->category }}">
-    <img src="{{ $src }}" alt="{{ $h['alt'] ?? $p->title }}" loading="lazy" referrerpolicy="no-referrer">
+    <img src="{{ $src }}" alt="{{ $h['alt'] ?? $p->title }}" width="480" height="270" loading="lazy" referrerpolicy="no-referrer">
     <div class="in">
         @if ($cat !== '' || $when)
             <span class="cat">

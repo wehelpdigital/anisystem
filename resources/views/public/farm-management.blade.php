@@ -32,7 +32,7 @@
     $blog = fn (string $slug) => \App\Support\SitePages::url('blog', $slug);
     $F = $facts;
 
-    $title = 'Best Farm Management in the Philippines: How to Run a Farm Well';
+    $title = 'Best Farm Management in the Philippines: How to Run a Farm';
     $desc = 'Best farm management in the Philippines: plant on the right week, feed the crop right, guard against pests and weather, count every peso per lot, sell well.';
     $answer = 'The best farm management in the Philippines comes down to six jobs done on time for every lot: plan the season by the crop\'s day count, '
         . 'run the work and the inputs on schedule, manage your people fairly, count every peso per lot, guard the crop against weather and pests, and sell at the right time and price. '

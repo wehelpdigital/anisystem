@@ -90,7 +90,7 @@
                     <div class="wk-mosaic" aria-hidden="true">
                         @foreach ($faces as $f)
                             <figure style="--g: {{ $F::SHELVES[$f['group']][2] }}">
-                                <img src="{{ $f['thumb'] }}" alt="" referrerpolicy="no-referrer" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
+                                <img src="{{ $f['thumb'] }}" alt="" width="480" height="360" referrerpolicy="no-referrer" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
                                 <figcaption><i></i>{{ $F::SHELVES[$f['group']][0] }}: {{ $f['name'] }}</figcaption>
                             </figure>
                         @endforeach

@@ -138,7 +138,7 @@
                 </div>
                 @if ($photo)
                     <figure class="sp-figure mt-7">
-                        <img src="{{ $S::img($photo['src']) }}" @if (! empty($photo['thumb'])) srcset="{{ $S::img($photo['thumb']) }} 480w, {{ $S::img($photo['src']) }} 1200w" sizes="(min-width: 1152px) 1088px, calc(100vw - 2rem)" @endif alt="{{ $photo['alt'] ?? $e['name'] }}" fetchpriority="high" referrerpolicy="no-referrer">
+                        <img src="{{ $S::img($photo['src']) }}" @if (! empty($photo['thumb'])) srcset="{{ $S::img($photo['thumb']) }} 480w, {{ $S::img($photo['src']) }} 1200w" sizes="(min-width: 1152px) 1088px, calc(100vw - 2rem)" @endif alt="{{ $photo['alt'] ?? $e['name'] }}" width="1600" height="800" fetchpriority="high" referrerpolicy="no-referrer">
                         @if (trim((string) ($photo['credit'] ?? '')) !== '')<figcaption>Photo: {{ $photo['credit'] }}</figcaption>@endif
                     </figure>
                 @endif

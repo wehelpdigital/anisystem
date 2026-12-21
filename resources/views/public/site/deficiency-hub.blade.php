@@ -116,7 +116,7 @@
                     <div class="wk-mosaic" aria-hidden="true">
                         @foreach ($faces as $f)
                             <figure style="--g: {{ $f['hue'] }}">
-                                <img src="{{ $f['thumb'] }}" alt="" referrerpolicy="no-referrer" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
+                                <img src="{{ $f['thumb'] }}" alt="" width="480" height="360" referrerpolicy="no-referrer" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
                                 <figcaption><i></i>{{ $f['name'] }}</figcaption>
                             </figure>
                         @endforeach
