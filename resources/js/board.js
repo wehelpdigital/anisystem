@@ -5141,6 +5141,408 @@ document.addEventListener('DOMContentLoaded', () => {
         tab.addEventListener('click', () => setActivityMode(tab.getAttribute('data-mode')));
     });
 
+    /* ---- Counters in the name ---------------------------------------------
+     * "Apartado 1 - Irrigation 1 Day 1" (the owner, 2026-12-21). Every number in
+     * a name like that is a counter, and nobody remembers whether the last one
+     * was 3 or 4. Typing @ lists what can be counted, a finished name such as
+     * @irrigation opens the numbers by itself, and the numbers already used in
+     * the same place of this season's titles are marked with the next one lit.
+     * What is counted is learned from the season: its lots by name, the words
+     * its titles already number, then a short list everybody uses. */
+    (function titleCounters() {
+        const input = $id('activityTitle');
+        const menu = $id('ctrMenu');
+        const list = $id('ctrMenuIn');
+        const sheet = $id('counterSheet');
+        if (!input || !menu || !list || !sheet) return;
+
+        const BASE = ['Irrigation', 'Day', 'Week', 'Lot', 'Fertilizer', 'Foliar', 'Spraying', 'Weeding',
+            'Land prep', 'Planting', 'Harvest', 'Batch', 'Round', 'Part'];
+        const FIRST = { irrigation: ['Irrigation', 'Day'], service: ['Land prep', 'Day'], payroll: ['Day', 'Week'], reminders: ['Day', 'Week'] };
+        const FIRST_TYPE = { fertilizer: 'Fertilizer', foliar_spray: 'Foliar', herbicide: 'Spraying', pesticide: 'Spraying',
+            fungicide: 'Spraying', copper_fungicide: 'Spraying', land_prep: 'Land prep', planting: 'Planting', harvest: 'Harvest', weeding: 'Weeding' };
+        // The farmer's own word finds it too. A word nobody listed is offered as it was typed.
+        const ALSO = { irrigation: 'patubig tubig irigasyon', day: 'araw', week: 'linggo', lot: 'lote', fertilizer: 'abono pataba',
+            spraying: 'spray bomba', weeding: 'damo', 'land prep': 'araro bungkal', planting: 'tanim', harvest: 'ani' };
+        // Words that stand before a number without counting anything.
+        const NOT = new Set(('and at to of by on in for the per plus with no approx about until from or after before is are m kg g mg ml l ha '
+            + 'jan feb mar apr may jun jul aug sep sept oct nov dec january february march april june july august september october november december '
+            + 'npk rc ir nk nsic dk cp complete urea').split(' '));
+        const fine = () => window.matchMedia('(pointer: fine)').matches;
+        const low = (t) => String(t || '').toLowerCase();
+        const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+        const flat = (t) => low(t).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+        const reSafe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+
+        let TITLES = null;      // [{ t, lots }] of the season's other activities
+        let KINDS = null;
+        let SEEN = new Map();   // kind + place -> the numbers used there
+
+        function forget() { TITLES = null; KINDS = null; SEEN = new Map(); }
+        function titles() {
+            if (TITLES) return TITLES;
+            const mine = $id('activityId').value;
+            TITLES = $qsa('#activitiesList .activity-card[data-id]')
+                .filter((c) => !mine || c.getAttribute('data-id') !== mine)
+                .map((c) => ({
+                    t: ($qs('.activity-card-title', c)?.textContent || '').trim(),
+                    lots: $qsa('.activity-card-lothead .lot-tag[data-lot-id]', c).map((l) => Number(l.getAttribute('data-lot-id'))),
+                })).filter((x) => x.t);
+            return TITLES;
+        }
+
+        function kinds() {
+            if (KINDS) return KINDS;
+            const out = new Map();   // key -> { name, key, opts, lot }
+            const add = (name, more) => { const key = low(name); if (!out.has(key)) out.set(key, Object.assign({ name, key }, more || {})); };
+
+            // The season's own lots: "Apartado 1" and "Apartado 2" are one counter with two answers.
+            const lots = $qsa('#activityLotsContainer .lot-chip').map((c) => c.textContent.trim()).filter(Boolean);
+            const groups = new Map();
+            lots.forEach((name) => {
+                const m = name.match(/^(.*\p{L})\s*#?\s*(\d{1,3})$/u);
+                if (!m) return;
+                const key = low(m[1]);
+                if (!groups.has(key)) groups.set(key, { name: cap(m[1]), opts: [] });
+                groups.get(key).opts.push({ no: Number(m[2]), text: name });
+            });
+
+            // Words the titles already number, the busiest first.
+            const learned = new Map();
+            const re = /(?:^|[^\p{L}\p{N}])(\p{L}[\p{L}'’]{1,24})\s+(\d{1,3})(?!\p{L}|\d|\s*[-–/.,%]\s*\d|\s*%|\s*(?:kg|g|ml|l|ha|bags?|sacks?|pcs|percent)\b)/giu;
+            titles().forEach(({ t }) => {
+                for (const m of t.matchAll(re)) {
+                    const key = low(m[1]);
+                    if (NOT.has(key)) continue;
+                    const was = learned.get(key) || { name: cap(m[1]), n: 0, from: 999 };
+                    was.n += 1;
+                    was.from = Math.min(was.from, Number(m[2]));
+                    learned.set(key, was);
+                }
+            });
+
+            (FIRST[activityMode] || [FIRST_TYPE[taskTypes()[0]]].filter(Boolean)).forEach((n) => add(n));
+            groups.forEach((g) => add(g.name, { lot: true, opts: g.opts.sort((a, b) => a.no - b.no) }));
+            const inGroups = [...groups.values()].reduce((n, g) => n + g.opts.length, 0);
+            if (lots.length && !groups.has('lot') && (groups.size > 1 || inGroups < lots.length)) {
+                add('Lot', { lot: true, names: true, opts: lots.map((text) => ({ text })) });
+            }
+            [...learned.entries()].filter(([, w]) => w.n > 1 && w.from <= 2).sort((a, b) => b[1].n - a[1].n).slice(0, 10)
+                .forEach(([key, w]) => add(BASE.find((b) => low(b) === key) || w.name));
+            BASE.forEach((n) => add(n));
+            KINDS = [...out.values()];
+            return KINDS;
+        }
+
+        /* The numbers this counter already has in the same place: after the same
+           words, or (when nothing stands before it) on the lot picked below. */
+        function usedAt(kind, before) {
+            const place = flat(before);
+            const lotIds = place ? [] : getActivityLotIds();
+            const key = kind.key + '|' + place + '|' + lotIds.join();
+            if (SEEN.has(key)) return SEEN.get(key);
+            const re = new RegExp('(^|[^\\p{L}\\p{N}])' + reSafe(kind.name) + '\\s*#?\\s*(\\d{1,3})(?!\\p{L}|\\d)', 'giu');
+            const nos = new Set();
+            titles().forEach(({ t, lots }) => {
+                if (lotIds.length && !lots.some((id) => lotIds.includes(id))) return;
+                for (const m of t.matchAll(re)) {
+                    if (place && flat(t.slice(0, m.index + m[1].length)) !== place) continue;
+                    nos.add(Number(m[2]));
+                }
+            });
+            const used = [...nos].sort((a, b) => a - b);
+            const said = { used, next: Math.min(999, (used[used.length - 1] || 0) + 1),
+                where: place ? 'after “' + before.trim().replace(/[\s\-–:,(]+$/u, '') + '”'
+                    : (lotIds.length ? 'on ' + lotIds.map((id) => LOT_NAMES[id] || 'this lot').join(', ') : 'in this season') };
+            SEEN.set(key, said);
+            return said;
+        }
+        // 1, 2, 3, 5 reads "1 to 3, 5".
+        function runs(nos) {
+            const out = [];
+            for (let i = 0; i < nos.length; i += 1) {
+                let j = i;
+                while (nos[j + 1] === nos[j] + 1) j += 1;
+                out.push(j - i > 1 ? nos[i] + ' to ' + nos[j] : nos.slice(i, j + 1).join(', '));
+                i = j;
+            }
+            return out.join(', ');
+        }
+
+        /* ---- The list under the box, while an @ is being typed ---- */
+        let AT = null;      // { start, end, q } of the @word being typed
+        let ROWS = [];
+        let ON = 0;
+        const menuOpen = () => menu.classList.contains('is-open');
+        function shutMenu() {
+            AT = null;
+            menu.classList.remove('is-open');
+            input.setAttribute('aria-expanded', 'false');
+            input.removeAttribute('aria-activedescendant');
+        }
+        function readAt() {
+            const end = input.selectionStart ?? input.value.length;
+            const m = input.value.slice(0, end).match(/@(\p{L}[\p{L}'’ ]{0,30})?$/u);
+            return m ? { start: end - m[0].length, end, q: low(m[1] || '').replace(/\s+/g, ' ') } : null;
+        }
+        function rowsFor(q) {
+            const all = kinds();
+            const w = q.trim();
+            if (!w) return all.slice(0, 12);
+            const starts = all.filter((k) => k.key.startsWith(q));
+            const also = all.filter((k) => !starts.includes(k) && (k.key.split(' ').some((p, i) => i && p.startsWith(w))
+                || (ALSO[k.key] || '').split(' ').some((p) => p.startsWith(w))));
+            const out = starts.concat(also);
+            if (!q.includes(' ') && w.length > 1 && !all.some((k) => k.key === w)) out.push({ name: cap(w), key: w, own: true });
+            return out.slice(0, 12);
+        }
+        function paintMenu() {
+            const before = input.value.slice(0, AT.start);
+            list.innerHTML = ROWS.map((k, i) => {
+                let meta;
+                if (k.lot) meta = k.names ? 'Your lots by name' : k.opts.length + (k.opts.length === 1 ? ' lot' : ' lots');
+                else if (k.own) meta = 'Use this word';
+                else { const u = usedAt(k, before); meta = u.used.length ? 'Next is ' + u.next : 'Starts at 1'; }
+                return `<button type="button" class="ctr-row${i === ON ? ' is-on' : ''}" id="ctrRow${i}" role="option" tabindex="-1" aria-selected="${i === ON}" data-i="${i}"><b>${esc(k.name)}</b><i>${esc(meta)}</i></button>`;
+            }).join('');
+            input.setAttribute('aria-activedescendant', 'ctrRow' + ON);
+        }
+        function moveOn(by) {
+            ON = (ON + by + ROWS.length) % ROWS.length;
+            $qsa('.ctr-row', list).forEach((r, i) => { r.classList.toggle('is-on', i === ON); r.setAttribute('aria-selected', String(i === ON)); });
+            $qs('.ctr-row.is-on', list)?.scrollIntoView({ block: 'nearest' });
+            input.setAttribute('aria-activedescendant', 'ctrRow' + ON);
+        }
+        function pickRow(i) {
+            const k = ROWS[i];
+            if (!k || !AT) return;
+            const at = AT;
+            shutMenu();
+            openCounter({ start: at.start, end: at.end, kind: k, typed: true });
+        }
+
+        input.addEventListener('input', (e) => {
+            paintTags();
+            const at = readAt();
+            if (!at) { if (menuOpen()) shutMenu(); return; }
+            if (!menuOpen()) forget();   // a fresh look at the season each time the list opens
+            const w = at.q.trim();
+            const exact = w && kinds().find((k) => k.key === w);
+            // The whole word is there and nothing longer starts with it: straight to the numbers.
+            if (exact && String(e.inputType || '').startsWith('insert') && !kinds().some((k) => k !== exact && k.key.startsWith(at.q))) {
+                shutMenu();
+                openCounter({ start: at.start, end: at.end, kind: exact, typed: true });
+                return;
+            }
+            ROWS = rowsFor(at.q);
+            if (!ROWS.length) { shutMenu(); return; }
+            AT = at;
+            ON = 0;
+            paintMenu();
+            menu.classList.add('is-open');
+            input.setAttribute('aria-expanded', 'true');
+            list.scrollTop = 0;
+            setTimeout(roomForList, 280);
+        });
+        // On a phone the keyboard covers half the form: the title moves up so its list is all in sight.
+        function roomForList() {
+            const body = input.closest('.sheet-body');
+            if (!menuOpen() || !body) return;
+            const vv = window.visualViewport;
+            const floor = Math.min(body.getBoundingClientRect().bottom, vv ? vv.offsetTop + vv.height : window.innerHeight);
+            if (menu.getBoundingClientRect().bottom <= floor - 6) return;
+            body.scrollTo({ top: body.scrollTop + input.getBoundingClientRect().top - body.getBoundingClientRect().top - 34, behavior: 'smooth' });
+        }
+        input.addEventListener('keydown', (e) => {
+            if (!menuOpen() || !AT || e.isComposing) return;
+            const go = { ArrowDown: () => moveOn(1), ArrowUp: () => moveOn(-1), Enter: () => pickRow(ON), Tab: () => pickRow(ON), Escape: shutMenu }[e.key];
+            if (!go) return;
+            e.preventDefault();
+            e.stopPropagation();   // Escape puts the list away, not the whole form
+            go();
+        });
+        input.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== input) shutMenu(); }, 180));
+        list.addEventListener('mousedown', (e) => e.preventDefault());   // the box keeps its cursor
+        list.addEventListener('click', (e) => {
+            const row = e.target.closest('.ctr-row');
+            if (row) pickRow(Number(row.getAttribute('data-i')));
+        });
+
+        /* ---- The counters already in the title, each a tag that changes it ---- */
+        const tags = $id('ctrTags');
+        function found() {
+            const names = kinds().filter((k) => !k.names).map((k) => k.name).sort((a, b) => b.length - a.length).map(reSafe);
+            const re = new RegExp('(^|[^\\p{L}\\p{N}@])((' + names.join('|') + ')\\s*#?\\s*(\\d{1,3}))(?!\\p{L}|\\d)', 'giu');
+            return [...input.value.matchAll(re)].slice(0, 8).map((m) => {
+                const start = m.index + m[1].length;
+                return { start, end: start + m[2].length, text: m[2], no: Number(m[4]), kind: kinds().find((k) => k.key === low(m[3]).replace(/\s+/g, ' ')) };
+            }).filter((f) => f.kind);
+        }
+        function paintTags() {
+            const now = found();
+            const sig = now.map((f) => f.text).join('|');
+            if (tags.getAttribute('data-sig') === sig) return;
+            const had = new Set($qsa('.ctr-tag', tags).map((t) => t.getAttribute('data-text')));
+            tags.setAttribute('data-sig', sig);
+            tags.innerHTML = now.map((f, i) => `<button type="button" class="ctr-tag${had.has(f.text) ? '' : ' is-new'}" data-i="${i}" data-text="${esc(f.text)}" title="Change this number">${esc(f.text)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button>`).join('');
+        }
+        tags.addEventListener('click', (e) => {
+            const t = e.target.closest('.ctr-tag');
+            const f = t && found()[Number(t.getAttribute('data-i'))];
+            if (f) { forget(); openCounter({ start: f.start, end: f.end, kind: f.kind, now: f.no, change: true }); }
+        });
+        $id('ctrAddBtn')?.addEventListener('click', () => {
+            forget();
+            const end = input.value.length;
+            openCounter({ start: end, end, kind: null });
+        });
+
+        /* ---- The box: what is counted, then the number ---- */
+        let ASK = null;     // { start, end, kind, now, change, typed, done }
+        const numStep = $id('ctrNumStep');
+        const other = $id('ctrOtherNo');
+        const own = $id('ctrOwnName');
+
+        function openCounter(ask) {
+            ASK = ask;
+            const k = ask.kind;
+            $id('ctrKindStep').classList.toggle('hidden', !!k);
+            $id('ctrTitle').textContent = !k ? 'Add a counter'
+                : (k.lot ? (ask.change ? 'Change the lot' : 'Which lot?') : (ask.change ? 'Change the number' : k.name + ' number'));
+            own.value = '';
+            other.value = '';
+            if (!k) paintKinds();
+            numStep.classList.toggle('is-open', !!k);
+            if (k) paintNumbers();
+            if (document.activeElement === input) input.blur();   // the phone's keyboard makes room for the numbers
+            window.openSheet?.('counterSheet');
+            if (k && fine()) setTimeout(() => document.activeElement !== other && ($qs('.ctr-no.is-now', sheet) || $qs('.ctr-no.is-next', sheet) || $qs('.ctr-no', sheet))?.focus({ preventScroll: true }), 60);
+        }
+        function paintKinds() {
+            // A lot can be named twice ("Masin 1 + Masin 4"); nothing else is counted twice in one name.
+            const have = new Set(found().filter((f) => !f.kind.lot).map((f) => f.kind.key));
+            $id('ctrKinds').innerHTML = kinds().filter((k) => !have.has(k.key)).slice(0, 16).map((k) =>
+                `<button type="button" class="ctr-kind" data-key="${esc(k.key)}" aria-pressed="false">${esc(k.name)}</button>`).join('');
+        }
+        function setKind(k) {
+            ASK.kind = k;
+            $qsa('.ctr-kind', sheet).forEach((b) => {
+                const on = !!k && !k.own && b.getAttribute('data-key') === k.key;
+                b.classList.toggle('is-on', on);
+                b.setAttribute('aria-pressed', String(on));
+            });
+            if (k) paintNumbers();
+            const opens = !!k && !numStep.classList.contains('is-open');
+            numStep.classList.toggle('is-open', !!k);
+            if (opens) setTimeout(() => { if (ASK) { const body = numStep.closest('.sheet-body'); body.scrollTo({ top: body.scrollHeight, behavior: 'smooth' }); } }, 300);
+        }
+        function paintNumbers() {
+            const k = ASK.kind;
+            const grid = $id('ctrGrid');
+            const said = $id('ctrSaid');
+            $id('ctrNumLabel').textContent = k.lot ? 'Which one?' : k.name + ' number';
+            $id('ctrNumLabel').classList.toggle('hidden', $id('ctrKindStep').classList.contains('hidden'));   // the box's own heading says it
+            $id('ctrOther').classList.toggle('hidden', !!k.lot);
+            grid.classList.toggle('is-names', !!k.lot);
+            if (k.lot) {
+                grid.innerHTML = k.opts.map((o) => `<button type="button" class="ctr-no${ASK.now && o.no === ASK.now ? ' is-now' : ''}" data-text="${esc(o.text)}">${esc(o.text)}</button>`).join('');
+                said.textContent = 'These are the lots in this season.';
+                return;
+            }
+            const u = usedAt(k, input.value.slice(0, ASK.start));
+            const last = Math.min(999, Math.ceil(Math.max(12, u.next + 2, ASK.now || 0) / 6) * 6);
+            let html = '';
+            for (let n = last > 36 ? last - 35 : 1; n <= last; n += 1) {
+                const was = u.used.includes(n);
+                const cls = (was ? ' is-used' : '') + (n === ASK.now ? ' is-now' : (!ASK.now && n === u.next ? ' is-next' : ''));
+                html += `<button type="button" class="ctr-no${cls}" data-text="${esc(k.name)} ${n}"${was ? ' aria-label="' + n + ', already used"' : ''}>${n}</button>`;
+            }
+            grid.innerHTML = html;
+            said.textContent = u.used.length
+                ? 'Already used ' + u.where + ': ' + runs(u.used) + '. The next one is ' + u.next + '.'
+                : 'Not used yet ' + u.where + '. Start with 1.';
+        }
+        $id('ctrKinds').addEventListener('click', (e) => {
+            const b = e.target.closest('.ctr-kind');
+            if (!b || !ASK) return;
+            own.value = '';
+            setKind(kinds().find((k) => k.key === b.getAttribute('data-key')) || null);
+        });
+        own.addEventListener('input', () => {
+            if (!ASK) return;
+            const w = own.value.replace(/[@\d#]+/g, '').replace(/\s+/g, ' ').trim();
+            setKind(w.length > 1 ? (kinds().find((k) => k.key === low(w)) || { name: cap(w), key: low(w), own: true }) : null);
+        });
+        $id('ctrGrid').addEventListener('click', (e) => {
+            const b = e.target.closest('.ctr-no');
+            if (b) put(b.getAttribute('data-text'));
+        });
+        function useOther() {
+            const n = parseInt(other.value, 10);
+            if (!ASK?.kind) return;
+            if (!(n >= 1 && n <= 999)) { toast('Type a number from 1 to 999.', 'error'); return; }
+            put(ASK.kind.name + ' ' + n);
+        }
+        $id('ctrOtherBtn').addEventListener('click', useOther);
+        // Heard from the page, not the box: somebody typing "@irrigation 12" straight through is still typing
+        // while the box comes up. The space does nothing and the digits land in "Other number", none lost.
+        document.addEventListener('keydown', (e) => {
+            if (!ASK || ASK.done || e.ctrlKey || e.metaKey || e.altKey) return;
+            if (e.target === other) { if (e.key === 'Enter') { e.preventDefault(); useOther(); } return; }
+            if (e.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+            const cell = e.target.closest?.('.ctr-no');
+            if (e.key === ' ' && (cell || !sheet.contains(e.target))) e.preventDefault();
+            else if (/^\d$/.test(e.key) && ASK.kind && !ASK.kind.lot) { e.preventDefault(); other.focus({ preventScroll: true }); other.value += e.key; }
+            else if (cell && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+                e.preventDefault();
+                (e.key === 'ArrowRight' ? cell.nextElementSibling : cell.previousElementSibling)?.focus();
+            }
+        });
+        sheet.addEventListener('keyup', (e) => { if (e.key === ' ' && e.target.closest('.ctr-no')) e.preventDefault(); });
+        // Closed without a number: the @ was only the way in, so it does not stay in the name.
+        sheet.addEventListener('sheet:close', () => {
+            if (ASK?.typed && !ASK.done && input.value.charAt(ASK.start) === '@') {
+                input.value = input.value.slice(0, ASK.start) + input.value.slice(ASK.start + 1);
+                paintTags();
+            }
+            ASK = null;
+        });
+
+        // What this season puts between a lot and the work on it: "Apartado 1: Irrigate" or "Apartado 1 - Irrigate".
+        function between() {
+            let colon = 0; let dash = 0;
+            titles().forEach(({ t }) => { const m = t.match(/^\p{L}[\p{L} ]*\d{1,3}(\s*:\s|\s+[-–]\s)/u); if (m) { if (m[1].includes(':')) colon += 1; else dash += 1; } });
+            return colon > dash ? ': ' : ' - ';
+        }
+        function put(text) {
+            if (!ASK || ASK.done) return;
+            ASK.done = true;
+            const ask = ASK;
+            let before = input.value.slice(0, ask.start);
+            let after = input.value.slice(ask.end);
+            if (!ask.typed && !ask.change) {
+                const lastOne = found().pop();
+                before = before.replace(/\s+$/, '');
+                const onLot = lastOne && lastOne.kind.lot && lastOne.end === before.length;
+                if (before) before += onLot ? (ask.kind.lot ? ' + ' : between()) : ' ';
+            } else if (before && !/[\s([{/]$/.test(before)) before += ' ';
+            if (ask.typed && !after) after = ' ';
+            else if (after && !/^[\s.,:;)\]}/+\-–]/.test(after)) after = ' ' + after;
+            input.value = (before + text + after).slice(0, 255);
+            const at = Math.min(255, (before + text).length + (ask.typed ? 1 : 0));
+            window.closeSheet?.('counterSheet');
+            forget();
+            paintTags();
+            input.classList.remove('ctr-landed');
+            void input.offsetWidth;
+            input.classList.add('ctr-landed');
+            // Back to typing for whoever was typing. A tap on a tag does not raise the phone's keyboard.
+            if (ask.typed || fine()) { input.focus({ preventScroll: true }); try { input.setSelectionRange(at, at); } catch (_) { /* not every keyboard */ } }
+        }
+
+        $id('activitySheet')?.addEventListener('sheet:open', () => { forget(); shutMenu(); tags.removeAttribute('data-sig'); paintTags(); });
+    })();
+
     /* ---- Reminder checklist builder ---------------------------------------
      * One row per errand. Money is opt-in per line: pick "costs" or "brings
      * in" and an amount appears; leave it alone and the line is just a thing
@@ -6576,7 +6978,7 @@ document.addEventListener('DOMContentLoaded', () => {
             : (isPayroll ? 'worker_payroll'
             : (isIrrigation ? 'irrigation' : (isService ? 'service' : (taskTypes()[0] || ''))));
         const payload = {
-            activityTitle: $id('activityTitle').value,
+            activityTitle: $id('activityTitle').value.trim(),
             targetDate: startDateVal,
             targetEndDate: endDateVal || null,
             priority: $id('activityPriority').value,

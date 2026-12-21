@@ -178,7 +178,17 @@
             </div>
             <div class="keep-on-workers">
                 <label class="form-label" for="activityTitle">Title <span class="text-red-500">*</span></label>
-                <input type="text" id="activityTitle" class="form-input" maxlength="255" placeholder="e.g. Basal Fertilizer Application">
+                <input type="text" id="activityTitle" class="form-input" maxlength="255" placeholder="e.g. Basal Fertilizer Application"
+                       autocomplete="off" aria-autocomplete="list" aria-controls="ctrMenu" aria-expanded="false">
+                {{-- Counters in the name ("Apartado 1 - Irrigation 1 Day 1", the owner, 2026-12-21).
+                     Typing @ opens the list under the box, a name in it opens #counterSheet for the
+                     number. Counters already in the title stand below as tags: tap one to change it. --}}
+                <div class="ctr-menu" id="ctrMenu"><div class="ctr-menu-in" id="ctrMenuIn" role="listbox" aria-label="Counters"></div></div>
+                <div class="ctr-bar">
+                    <span class="ctr-tags" id="ctrTags"></span>
+                    <button type="button" class="ctr-add" id="ctrAddBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>Add a counter</button>
+                    <span class="ctr-hint">or type <b>@</b> in the title, like <b>@irrigation</b></span>
+                </div>
             </div>
 
             {{-- When: choose between calendar dates and day-number (DAS/DAP/DAT) planning.
@@ -2430,6 +2440,38 @@
     <div class="sheet-footer ew-foot">
         <p class="ew-tally" id="emailWhoTally" aria-live="polite">Nobody chosen yet</p>
         <button type="button" class="btn btn-primary" id="emailWhoSend" disabled>Send</button>
+    </div>
+</div>
+
+{{-- ======================= A COUNTER FOR THE NAME =======================
+     What is being counted, then which number. The numbers this season already
+     used in the same place of a title are marked, and the next one is lit, so
+     "Irrigation 4" is one tap and never a second "Irrigation 3". --}}
+<div class="sheet hidden" id="counterSheet" style="--sheet-width:25rem">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+        <h3 class="sheet-title" id="ctrTitle">Add a counter</h3>
+        <button type="button" data-sheet-close class="btn-ghost p-2 rounded-full" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="sheet-body">
+        <div class="ctr-step" id="ctrKindStep">
+            <span class="form-label">What are you counting?</span>
+            <div class="ctr-kinds" id="ctrKinds" role="group" aria-label="What are you counting"></div>
+            <div class="ctr-own">
+                <input type="text" id="ctrOwnName" class="form-input" maxlength="40" placeholder="Or type your own word" autocomplete="off">
+            </div>
+        </div>
+        <div class="ctr-step ctr-num" id="ctrNumStep">
+            <div class="ctr-num-in">
+                <span class="form-label" id="ctrNumLabel">Which number?</span>
+                <div class="ctr-grid" id="ctrGrid" role="group" aria-label="Number"></div>
+                <p class="ctr-said" id="ctrSaid"></p>
+                <div class="ctr-other" id="ctrOther">
+                    <input type="number" id="ctrOtherNo" class="form-input" min="1" max="999" step="1" inputmode="numeric" placeholder="Other number">
+                    <button type="button" class="btn btn-outline" id="ctrOtherBtn">Use it</button>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 

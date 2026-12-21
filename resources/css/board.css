@@ -1282,6 +1282,98 @@ html.dark .pick-row.is-on { background: rgb(74 124 42 / .18); border-color: #4a7
 html.dark .pick-row b { color: #e8efe1; }
 @media (prefers-reduced-motion: reduce) { .pick-row { transition: none; } }
 
+/* A tablet: the versions take the first line, with their menu and Anee. On one line they were squeezed
+   to nothing and Anee's button stood outside the screen (2026-12-21). */
+@media (min-width: 768px) and (max-width: 1099px) {
+    #actHeaderBar { flex-wrap: wrap; row-gap: .6rem; }
+    #actHeaderBar #versionStrip { flex: 1 1 calc(100% - 7.5rem); order: -3; }
+    #actHeaderBar #manageVersionBtn { order: -2; }
+    #actHeaderBar #aiTechBtn { order: -1; }
+}
+
+/* ---- Counters in the name ------------------------------------
+   The list under the title while an @ is typed, the counters already
+   in the title as tags, and the box that asks which number. */
+.ctr-menu { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .26s cubic-bezier(.22,1,.36,1), opacity .2s ease; }
+.ctr-menu.is-open { grid-template-rows: 1fr; opacity: 1; }
+.ctr-menu:not(.is-open) { pointer-events: none; }
+.ctr-menu-in { min-height: 0; overflow: hidden; max-height: 14.5rem; border-radius: .9rem; background: var(--color-white, #fff);
+    box-shadow: inset 0 0 0 1px var(--color-gray-200, #e5e7eb); transition: margin .26s cubic-bezier(.22,1,.36,1); }
+.ctr-menu.is-open .ctr-menu-in { overflow-y: auto; margin-top: .45rem; padding: .3rem; overscroll-behavior: contain; }
+.ctr-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; width: 100%; min-height: 2.6rem;
+    padding: .4rem .7rem; border-radius: .65rem; text-align: left; cursor: pointer; transition: background .18s ease; }
+.ctr-row b { font-size: .88rem; font-weight: 700; color: var(--color-gray-900, #111827); min-width: 0; overflow-wrap: anywhere; }
+.ctr-row i { font-style: normal; font-size: .74rem; color: var(--color-gray-500, #6b7280); white-space: nowrap; }
+.ctr-row:hover { background: #f7fbf3; }
+.ctr-row.is-on { background: #eaf4df; }
+.ctr-row.is-on i { color: #3f6b23; }
+
+.ctr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .5rem; margin-top: .55rem; }
+.ctr-tags { display: contents; }
+.ctr-tag, .ctr-add { display: inline-flex; align-items: center; gap: .3rem; min-height: 2.1rem; padding: .3rem .75rem; border-radius: 999px;
+    font-size: .8rem; font-weight: 700; cursor: pointer; transition: background .22s ease, border-color .22s ease, color .22s ease, transform .22s cubic-bezier(.22,1,.36,1); }
+.ctr-tag { border: 1.5px solid #a8cc7e; background: #f2f8ec; color: #33571c; }
+.ctr-tag:hover { background: #e4f0d6; }
+.ctr-add { border: 1.5px dashed var(--color-gray-300, #d1d5db); background: transparent; color: var(--color-gray-700, #374151); }
+.ctr-add:hover { border-color: #7fae52; color: #33571c; }
+.ctr-tag:active, .ctr-add:active, .ctr-no:active, .ctr-kind:active { transform: scale(.95); }
+.ctr-tag svg, .ctr-add svg { width: .85rem; height: .85rem; flex: none; }
+.ctr-tag svg { margin-right: -.2rem; opacity: .7; }
+.ctr-tag.is-new { animation: ctr-in .32s cubic-bezier(.22,1,.36,1) both; }
+@keyframes ctr-in { from { opacity: 0; transform: scale(.85) translateY(-3px); } to { opacity: 1; transform: none; } }
+.ctr-hint { font-size: .74rem; color: var(--color-gray-500, #6b7280); }
+.ctr-hint b { font-weight: 700; color: var(--color-gray-700, #374151); }
+#activityTitle.ctr-landed { animation: ctr-landed .9s ease; }
+@keyframes ctr-landed { 0% { box-shadow: 0 0 0 0 rgb(106 158 62 / .55); } 40% { box-shadow: 0 0 0 5px rgb(106 158 62 / .25); } 100% { box-shadow: 0 0 0 0 rgb(106 158 62 / 0); } }
+
+.ctr-kinds { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .15rem; }
+.ctr-kind { min-height: 2.35rem; padding: .4rem .85rem; border-radius: 999px; font-size: .84rem; font-weight: 700; cursor: pointer;
+    border: 1.5px solid var(--color-gray-200, #e5e7eb); background: var(--color-white, #fff); color: var(--color-gray-700, #374151);
+    transition: background .24s ease, border-color .24s ease, color .24s ease, transform .22s cubic-bezier(.22,1,.36,1); }
+.ctr-kind:hover { border-color: #a8cc7e; background: #f7fbf3; }
+.ctr-kind.is-on { background: #4a7c2a; border-color: #4a7c2a; color: #fff; }
+.ctr-own { margin-top: .75rem; }
+.ctr-num { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .3s cubic-bezier(.22,1,.36,1), opacity .24s ease; }
+.ctr-num.is-open { grid-template-rows: 1fr; opacity: 1; }
+.ctr-num:not(.is-open) { visibility: hidden; }
+.ctr-num-in { min-height: 0; min-width: 0; overflow: hidden; padding: 0 4px; margin: 0 -4px; }
+.ctr-step:not(.hidden) + .ctr-num .ctr-num-in::before { content: ''; display: block; height: 1.15rem; }
+.ctr-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; padding: 4px 0; }
+.ctr-grid.is-names { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ctr-no { position: relative; min-height: 2.75rem; padding: .3rem .4rem; border-radius: .8rem; font-size: .95rem; font-weight: 700; cursor: pointer;
+    border: 1.5px solid var(--color-gray-200, #e5e7eb); background: var(--color-white, #fff); color: var(--color-gray-900, #111827);
+    overflow-wrap: anywhere; transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s cubic-bezier(.22,1,.36,1); }
+.ctr-grid.is-names .ctr-no { font-size: .88rem; padding: .5rem .7rem; }
+.ctr-no:hover { border-color: #a8cc7e; background: #f7fbf3; }
+.ctr-no:focus-visible { outline: 3px solid rgb(106 158 62 / .45); outline-offset: 1px; }
+.ctr-no.is-used { background: var(--color-gray-100, #f3f4f6); color: var(--color-gray-500, #6b7280); }
+.ctr-no.is-used::after { content: ''; position: absolute; top: .32rem; right: .35rem; width: .34rem; height: .34rem; border-radius: 50%; background: #b08a2e; }
+.ctr-no.is-next, .ctr-no.is-now { background: #4a7c2a; border-color: #4a7c2a; color: #fff; }
+.ctr-no.is-next:hover, .ctr-no.is-now:hover { background: #3f6b23; }
+.ctr-said { margin-top: .6rem; font-size: .8rem; line-height: 1.5; color: var(--color-gray-600, #4b5563); overflow-wrap: anywhere; }
+.ctr-other { display: flex; gap: .55rem; margin-top: .85rem; padding-bottom: 4px; }
+.ctr-other .form-input { flex: 1 1 0; min-width: 0; }
+.ctr-other .btn { flex: none; }
+html.dark .ctr-menu-in { background: #151b12; box-shadow: inset 0 0 0 1px #2b3a1c; }
+html.dark .ctr-row b { color: #e8efe1; }
+html.dark .ctr-row i, html.dark .ctr-hint, html.dark .ctr-said { color: #9aa78d; }
+html.dark .ctr-hint b { color: #cdd8c0; }
+html.dark .ctr-row:hover { background: #1c2416; }
+html.dark .ctr-row.is-on { background: rgb(74 124 42 / .32); }
+html.dark .ctr-row.is-on i { color: #cfe6b6; }
+html.dark .ctr-tag { background: #22301a; border-color: #3f5626; color: #cfe6b6; }
+html.dark .ctr-tag:hover { background: #2b3d20; }
+html.dark .ctr-add { border-color: #3f5626; color: #cdd8c0; }
+html.dark .ctr-kind, html.dark .ctr-no { background: #1c2416; border-color: #2b3a1c; color: #e8efe1; }
+html.dark .ctr-no.is-used { background: #12170f; color: #8b987e; }
+html.dark .ctr-kind.is-on, html.dark .ctr-no.is-next, html.dark .ctr-no.is-now { background: #4a7c2a; border-color: #6a9e3e; color: #fff; }
+html.dark .ctr-other .btn-outline { background: transparent; border-color: #6a9e3e; color: #cfe6b6; }
+@media (max-width: 360px) { .ctr-grid { gap: .4rem; } .ctr-no { padding-inline: .15rem; } }
+@media (prefers-reduced-motion: reduce) {
+    .ctr-menu, .ctr-menu-in, .ctr-row, .ctr-tag, .ctr-add, .ctr-kind, .ctr-num, .ctr-no { transition: none; }
+    .ctr-tag.is-new, #activityTitle.ctr-landed { animation: none; }
+}
+
 /* A tag that always carries an answer wears the quieter dress: these
    two are never empty, so the leading star and the filled green of a
    task-type tag would make every activity look urgent. */
