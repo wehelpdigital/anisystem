@@ -172,6 +172,7 @@ window.__BOARD = {
     DAY_TYPE_URL: @json(route('sm.day-type')),
     x_notes_hub_draw: @json(route('notes.hub.draw')),
     x_sm_inventory_move_update: @json(e(route('sm.inventory.move.update'))),
+    x_sm_inventory_move_many: @json(e(route('sm.inventory.move.many'))),
     x_sm_inventory_list: @json(e(route('sm.inventory.list'))),
     x_sm_labor_report: @json(route('sm.labor.report')),
     ME: @json((int) auth()->id()),

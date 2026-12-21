@@ -1745,7 +1745,7 @@
             // (dx-* — see the expense/income blocks in activities-js). The
             // figures stay; the handles on them do not.
             '.dx-kebab', '.dx-grip', '.dx-menu', '.dx-actions', '.dx-btn', '.dx-edit', '.dx-del',
-            '.inline-note-grip', '.dd-btn',
+            '.inline-note-grip', '.dd-btn', '.ivn-all-btn', '.ivn-chev', '.ivn-head .ivn-grip',
         ].join(',');
 
         /* Which lots this plan actually uses, read off the board's own tags so
@@ -1902,6 +1902,7 @@
                     c.classList.remove('filter-hidden', 'dz-away', 'act-collapsed', 'is-hidden');
                     c.style.removeProperty('display');
                 });
+                copy.querySelectorAll('.ivn-card').forEach((c) => c.classList.remove('is-folded'));
                 copy.querySelectorAll('.rest-day-marker').forEach((r) => {
                     r.classList.remove('filters-active');
                     r.removeAttribute('style');

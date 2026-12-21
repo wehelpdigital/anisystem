@@ -381,6 +381,39 @@ class InventoryService
     }
 
     /**
+     * Carry stock lines to another day, all in one go (the season board's
+     * "Move all", 2026-12-22). Nothing about a line changes but its day and
+     * its place on it: null puts it back in the day's group, $seats names a
+     * place for the ones that had one (an undo). A Start stays the line it
+     * was, and what done activities used is spent again from its new day,
+     * which is what restart() does for one.
+     *
+     * @param  \Illuminate\Support\Collection<int, AsInventoryMove>  $moves
+     * @param  array<int, ?int>  $seats  move id => place
+     */
+    public function carry($moves, string $on, array $seats = []): void
+    {
+        DB::transaction(function () use ($moves, $on, $seats) {
+            foreach ($moves->groupBy(fn ($m) => (string) ($seats[$m->id] ?? '')) as $seat => $group) {
+                AsInventoryMove::whereIn('id', $group->pluck('id'))
+                    ->update(['happenedOn' => $on, 'boardSort' => $seat === '' ? null : (int) $seat]);
+            }
+            foreach ($moves->where('reason', AsInventoryMove::OPEN) as $start) {
+                $item = AsInventoryItem::find($start->itemId);
+                if (! $item) {
+                    continue;
+                }
+                AsInventoryMove::where('itemId', $item->id)->where('reason', AsInventoryMove::ACTIVITY)
+                    ->where('deleteStatus', 1)->update(['deleteStatus' => 0]);
+                $this->spendItemForDoneActivities($item, $on);
+            }
+            foreach ($moves->pluck('itemId')->unique() as $itemId) {
+                $this->rebuildChain((int) $itemId);
+            }
+        });
+    }
+
+    /**
      * Link existing activity lines to this item by name.
      *
      * An activity written before the item existed named its material as free

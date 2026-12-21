@@ -62,6 +62,7 @@ class RecordsScheduleActivity
         'sm.inventory.move' => 'Moved inventory stock',
         'sm.inventory.move.delete' => 'Removed a stock entry',
         'sm.inventory.move.update' => 'Corrected a stock entry',
+        'sm.inventory.move.many' => "Moved a day's stock entries to another day",
         'sm.notes.store' => 'Wrote a note',
         'sm.notes.update' => 'Edited a note',
         'sm.notes.destroy' => 'Deleted a note',

@@ -769,6 +769,41 @@ class InventoryController extends BaseScheduleController
         return $this->jsonOk('Entry updated. ' . $item->say($this->stock->onHand($item->id)) . ' on hand.');
     }
 
+    /**
+     * Several stock lines to one day: the board's group carried whole.
+     * items: [{id, boardSort?}], on: the day. An undo sends the old day and
+     * the places the lines had.
+     */
+    public function moveMany(Request $request)
+    {
+        $schedule = $this->scheduleForShed($request);
+        $v = Validator::make($request->all(), [
+            'on' => 'required|date',
+            'items' => 'required|array|min:1|max:300',
+            'items.*.id' => 'required|integer',
+            'items.*.boardSort' => 'nullable|integer',
+        ]);
+        if ($v->fails()) {
+            return $this->jsonFail('Please check what you entered.', 422, ['errors' => $v->errors()]);
+        }
+        $on = \Illuminate\Support\Carbon::parse($request->input('on'))->toDateString();
+        \App\Support\WorkerDays::refuseHidden((int) $schedule->id, $on);
+
+        $items = collect($request->input('items'));
+        // An activity's own use belongs to the activity, and the line that says an item joined the list has no stock.
+        $moves = AsInventoryMove::where('croppingScheduleId', $schedule->id)
+            ->whereIn('id', $items->pluck('id')->map(fn ($i) => (int) $i))
+            ->whereIn('reason', [AsInventoryMove::IN, AsInventoryMove::OUT, AsInventoryMove::ADJUST, AsInventoryMove::OPEN])
+            ->where('deleteStatus', 1)->get();
+        if ($moves->isEmpty()) {
+            return $this->jsonFail('Those entries are gone already.', 404);
+        }
+        $this->stock->carry($moves, $on, $items->mapWithKeys(fn ($i) => [(int) $i['id'] => $i['boardSort'] ?? null])->all());
+
+        return $this->jsonOk($moves->count() . ($moves->count() === 1 ? ' stock change' : ' stock changes') . ' moved to ' . date('M j, Y', strtotime($on)) . '.',
+            ['data' => ['count' => $moves->count()]]);
+    }
+
     private function itemOf(int $scheduleId, $id): ?AsInventoryItem
     {
         return AsInventoryItem::where('croppingScheduleId', $scheduleId)

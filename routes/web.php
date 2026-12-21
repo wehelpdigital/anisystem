@@ -1385,6 +1385,7 @@ Route::middleware(['auth', 'subscription'])->group(function () {
     Route::post('/app/sm-inventory-restart', [App\Http\Controllers\Manager\InventoryController::class, 'restart'])->name('sm.inventory.restart');
     Route::delete('/app/sm-inventory-move-delete', [App\Http\Controllers\Manager\InventoryController::class, 'deleteMove'])->name('sm.inventory.move.delete');
     Route::post('/app/sm-inventory-move-update', [App\Http\Controllers\Manager\InventoryController::class, 'updateMove'])->name('sm.inventory.move.update');
+    Route::post('/app/sm-inventory-move-many', [App\Http\Controllers\Manager\InventoryController::class, 'moveMany'])->name('sm.inventory.move.many');
     // The Pricing tab: price one batch after the fact.
     Route::post('/app/sm-inventory-batch-price', [App\Http\Controllers\Manager\InventoryController::class, 'priceBatch'])->name('sm.inventory.batch.price');
 

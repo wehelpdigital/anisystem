@@ -10069,8 +10069,60 @@ document.addEventListener('DOMContentLoaded', () => {
         if (host.closest('.rest-day-marker')) rows.push(...all.filter(ivnSeated).sort((a, b) => a.boardSort - b.boardSort));
         if (!rows.length) { host.innerHTML = ''; host.hidden = true; return; }
         host.hidden = false;
-        host.innerHTML = rows.map((r) => ivnRowHtml(r, dateKey)).join('');
+        host.innerHTML = rows.length > 1 ? ivnGroupHtml(rows, dateKey) : ivnRowHtml(rows[0], dateKey);
     }
+
+    /* ---- THE DAY'S STOCK AS ONE THING ----
+     *
+     * One planting buys sixteen things, and each was a line to carry by hand
+     * (the owner, 2026-12-22: "can we group it when it is inside a single
+     * date... so that i can easily move all"). Two lines or more stand under
+     * one head: drag the head, or tap Move all, and the whole day's stock
+     * goes together. A line can still be carried alone from inside. Long
+     * lists start closed, and what was opened or closed is remembered. */
+    const IVN_OPEN_KEY = 'ivnGroups:' + SCHEDULE_ID;
+    const IVN_OPEN = (() => { try { return JSON.parse(localStorage.getItem(IVN_OPEN_KEY) || '{}') || {}; } catch (_) { return {}; } })();
+    const ivnGroupOpen = (dateKey, n) => (dateKey in IVN_OPEN ? !!IVN_OPEN[dateKey] : n <= 3);
+
+    function ivnGroupHtml(rows, dateKey) {
+        const open = ivnGroupOpen(dateKey, rows.length);
+        const names = [...new Set(rows.map((r) => String(r.name || '').replace(/\s*\([^)]*\)\s*$/, '')))].filter(Boolean);
+        const used = rows.filter((r) => !r.isIn).length;
+        const what = used === 0 ? 'added' : (used === rows.length ? 'used' : 'changes');
+        return `<div class="ivn-card${open ? '' : ' is-folded'}" data-date="${esc(dateKey)}">
+                <div class="ivn-head"${MAY_DRAG ? ' draggable="true"' : ''} data-date="${esc(dateKey)}" title="${esc(MAY_DRAG ? 'Drag to move all of them to another day \u00b7 tap to open or close the list' : 'Tap to open or close the list')}">
+                    <button type="button" class="ivn-chev" aria-expanded="${open}" aria-label="Open or close the stock list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
+                    <span class="ivn-ht"><b>${rows.length} stock ${what === 'changes' ? 'changes' : 'items ' + what}</b><small>${esc(names.join(', '))}</small></span>
+                    ${MAY_DRAG ? `<button type="button" class="ivn-all-btn" data-ivn-all="${esc(dateKey)}" title="Move all of them to another day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3M3 11h18M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Move all</button>` : ''}
+                    ${IVN_GRIP}
+                </div>
+                <div class="ivn-fold"><div class="ivn-fold-in">${rows.map((r) => ivnRowHtml(r, dateKey)).join('')}</div></div>
+            </div>`;
+    }
+
+    /** Every stock line of a day as one thing to carry, the ones placed between activities with it. */
+    function ivnAllCtx(dateKey) {
+        const rows = Array.isArray(DAY_IV_NOTES[dateKey]) ? DAY_IV_NOTES[dateKey] : [];
+        return { all: true, date: dateKey, items: rows.map((r) => ({ id: Number(r.id), boardSort: r.boardSort ?? null })) };
+    }
+
+    document.addEventListener('click', (e) => {
+        const all = e.target.closest && e.target.closest('[data-ivn-all]');
+        if (all) {
+            e.preventDefault();
+            if (!mayEditBoard()) return;
+            ivnMenuCtx = ivnAllCtx(all.getAttribute('data-ivn-all'));
+            openIvnMove();
+            return;
+        }
+        const head = e.target.closest && e.target.closest('#activitiesList .ivn-head');
+        if (!head) return;
+        const card = head.closest('.ivn-card');
+        const open = !card.classList.toggle('is-folded');
+        $qs('.ivn-chev', head)?.setAttribute('aria-expanded', String(open));
+        IVN_OPEN[head.getAttribute('data-date')] = open ? 1 : 0;
+        try { localStorage.setItem(IVN_OPEN_KEY, JSON.stringify(IVN_OPEN)); } catch (_) { /* private mode */ }
+    });
 
     /* One number line for everything that sits between a day's cards. */
     function ivnOrderOf(n) {
@@ -10129,10 +10181,18 @@ document.addEventListener('DOMContentLoaded', () => {
             if (r) { r.boardSort = key; return true; }
             return false;
         });
+        if (!silent) hydrateIvNotes();   // the day's group counts what is left in it
         try {
             await api(`${SRV.x_sm_inventory_move_update}?scheduleId=${SCHEDULE_ID}`, { method: 'POST', body: { id: Number(id), boardSort: key } });
             if (!silent) toast('Placed.');
         } catch (err) { toast(err.message, 'error'); window.ivDayChanged?.(); }
+    }
+
+    /** A line that sat between activities, put back in the day's group. */
+    function joinShedGroup(ctx) {
+        const r = ivnRowData(ctx.id, ctx.date);
+        if (r && ivnSeated(r)) saveIvnSlot(ctx.id, null, false);
+        else hydrateIvNotes();
     }
 
     /* Carried to another day AND seated there in one write. */
@@ -10169,11 +10229,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             });
             Object.keys(byDay).forEach((d) => byDay[d].reverse());
-            Object.keys(DAY_IV_NOTES).forEach((k) => delete DAY_IV_NOTES[k]);
+            const left = Object.keys(DAY_IV_NOTES);
+            left.forEach((k) => delete DAY_IV_NOTES[k]);
             Object.assign(DAY_IV_NOTES, byDay);
             // Stock written on a day the board has no row for yet: draw the day.
             const homeless = Object.keys(byDay).some((d) => !$qs(`#activitiesList .day-ivnotes[data-date="${d}"]`));
-            if (homeless) reorderAndRenumberActivities();
+            if (homeless || left.some((d) => !byDay[d] && $qs(`#activitiesList .rest-day-marker[data-date="${d}"]`))) reorderAndRenumberActivities();
             hydrateIvNotes();
             // The shed's money is the day's money: the pills add up again.
             paintAllDayCash();
@@ -10243,7 +10304,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ivnMoveCtx = ivnMenuCtx;
         dxMenuCtx = null;   // the day list is shared; one asker at a time
         const { date } = ivnMoveCtx;
-        $id('dxMoveSubtitle').textContent = 'Stock record, now on ' + prettyDateFull(date);
+        $id('dxMoveSubtitle').textContent = (ivnMoveCtx.all ? `All ${ivnMoveCtx.items.length} stock changes` : 'Stock record') + ', now on ' + prettyDateFull(date);
         const body = $id('dxMoveBody');
         body.innerHTML = boardDays().map((d) => {
             const cur = d === date;
@@ -10258,8 +10319,38 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => $qs('.dxm-day-btn.is-current', body)?.scrollIntoView({ block: 'center' }), 60);
     }
 
+    /* The whole day's stock, in one write. The board moves first and the
+       shed is read back after, so what stands there is what the book says. */
+    async function moveShedDayTo(ctx, toDate) {
+        const n = ctx.items.length;
+        if (!n) return;
+        const send = (items, on) => api(`${SRV.x_sm_inventory_move_many}?scheduleId=${SCHEDULE_ID}`, { method: 'POST', body: { on, items } });
+        const landed = ctx.items.map(({ id }) => ({ id, boardSort: null }));
+        const rows = DAY_IV_NOTES[ctx.date] || [];
+        delete DAY_IV_NOTES[ctx.date];
+        DAY_IV_NOTES[toDate] = (DAY_IV_NOTES[toDate] || []).concat(rows.map((r) => Object.assign({}, r, { boardSort: null })));
+        // A quiet day that stood only for its stock may have no reason left.
+        if ($qs(`#activitiesList .rest-day-marker[data-date="${ctx.date}"]`)) reorderAndRenumberActivities();
+        hydrateIvNotes();
+        const host = $qs(`#activitiesList .day-ivnotes[data-date="${toDate}"]`);
+        _land(host?.firstElementChild);
+        try {
+            const res = await send(landed, toDate);
+            toast((res && res.message) || (n + ' stock changes moved to ' + prettyDateWords(toDate) + '.'));
+            pushUndo(`Move ${n} stock changes to ${prettyDate(toDate)}`, async () => {
+                await send(ctx.items, ctx.date);
+                await window.ivDayChanged?.();
+            }, async () => {
+                await send(landed, toDate);
+                await window.ivDayChanged?.();
+            });
+        } catch (err) { toast(err.message, 'error'); }
+        window.ivDayChanged?.();
+    }
+
     async function moveShedNoteTo(ctx, toDate) {
         if (!mayEditBoard() || !ctx || !toDate || toDate === ctx.date) return;
+        if (ctx.all) { moveShedDayTo(ctx, toDate); return; }
         try {
             const res = await window.ivMoveShedMove({ id: parseInt(ctx.id, 10), reason: ctx.reason, itemId: ctx.itemId, qty: ctx.qty, on: toDate });
             toast((res && res.message) || ('Moved to ' + prettyDateWords(toDate) + '.'));
@@ -12213,6 +12304,16 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        // The head of a day's stock carries all of it.
+        const ivnHead = e.target.closest && e.target.closest('.ivn-head[data-date]');
+        if (ivnHead) {
+            if (e.target.closest('button, a') || !mayEditBoard()) { e.preventDefault(); return; }
+            dragIvn = ivnAllCtx(ivnHead.getAttribute('data-date'));
+            setTimeout(() => { if (dragIvn && dragIvn.all) ivnHead.closest('.ivn-card')?.classList.add('dragging'); }, 0);
+            if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', 'ivnday:' + dragIvn.date); } catch (_) { /* noop */ } }
+            return;
+        }
+
         // Dragging a shed note carries the move to another day.
         const ivnRow = e.target.closest && e.target.closest('.ivn-row[data-move-id]');
         if (ivnRow) {
@@ -12294,7 +12395,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dragIvn = null;
             hydrateIvNotes();
         }
-        $qsa('.ivn-row.dragging').forEach((el) => el.classList.remove('dragging'));
+        $qsa('.ivn-row.dragging, .ivn-card.dragging').forEach((el) => el.classList.remove('dragging'));
     });
 
     /* What the dragged card would be dropped above.
@@ -12564,7 +12665,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // cannot carry a seat — it lands in the strip when it changes day.
         if (dragIvn) {
             const ctx = dragIvn; dragIvn = null;
-            $qsa('.ivn-row.dragging').forEach((el) => el.classList.remove('dragging'));
+            $qsa('.ivn-row.dragging, .ivn-card.dragging').forEach((el) => el.classList.remove('dragging'));
             $qsa('.date-group.drag-over-group, .rest-day-marker.drag-over').forEach((el) => el.classList.remove('drag-over-group', 'drag-over'));
             const rowEl = $qs(`.ivn-row[data-move-id="${ctx.id}"]`);
             const sitting = rowEl ? rowEl.closest('.date-activities[data-date]') : null;
@@ -12582,7 +12683,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const rest = e.target.closest && e.target.closest('.rest-day-marker[data-date]');
             const group = rest ? null : (e.target.closest && e.target.closest('.date-group[data-date]'));
             const to = ((rest || group)?.getAttribute('data-date') || '').trim();
-            if (!to || to === '__no-date__' || to === ctx.date) { hydrateIvNotes(); return; }
+            if (!to || to === '__no-date__' || to === ctx.date) {
+                // Dropped back on its own day's group: it gives its place up.
+                if (to && to === ctx.date && !ctx.all && e.target.closest('.day-ivnotes')) { e.preventDefault(); joinShedGroup(ctx); return; }
+                hydrateIvNotes();
+                return;
+            }
             e.preventDefault();
             moveShedNoteTo(ctx, to);
             return;
@@ -12977,6 +13083,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     else if (td.ivnCtx.reason === 'open') moveShedNoteTo(td.ivnCtx, day);
                     else moveShedNoteAndPlace(td.ivnCtx, day, key);
                 } else if (commit && to && to !== '__no-date__' && to !== td.ivnCtx.date) moveShedNoteTo(td.ivnCtx, to);
+                else if (commit && to === td.ivnCtx.date && !td.ivnCtx.all && target?.closest?.('.day-ivnotes')) joinShedGroup(td.ivnCtx);
                 else hydrateIvNotes();
             } else if (td.note) {
                 const container = target?.closest?.('.date-activities');
@@ -13084,7 +13191,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const dxHead = header ? null : t.target.closest?.('.dx-head[draggable="true"]');
         const dx = (header || dxHead || t.target.closest?.('button, a')) ? null : t.target.closest?.(DX_ROW_SEL);
         // A shed note is picked up like a money row; its kebab stays a tap.
-        const ivn = (header || dxHead || dx || t.target.closest?.('button, a')) ? null : t.target.closest?.('.ivn-row[data-move-id]');
+        // The head of a day's stock is picked up the same way, and carries all of it.
+        const ivn = (header || dxHead || dx || t.target.closest?.('button, a')) ? null : t.target.closest?.('.ivn-row[data-move-id], .ivn-head[data-date]');
         const card = (header || dx || ivn) ? null : t.target.closest?.('.activity-card[data-id]');
         if (!header && !card && !dx && !dxHead && !ivn) return;
 
@@ -13098,7 +13206,7 @@ document.addEventListener('DOMContentLoaded', () => {
             blockDate: dxHead ? (dxHead.closest(DX_BLOCK_SEL)?.getAttribute('data-date') || '').trim() : '',
             dx, dxKind: dx ? dxKindOf(dx) : '',
             dxDate: dx ? (dx.getAttribute('data-date') || '').trim() : '',
-            ivn, ivnCtx: ivn ? ivnCtxFrom(ivn) : null,
+            ivn, ivnCtx: ivn ? (ivn.matches('.ivn-head') ? ivnAllCtx(ivn.getAttribute('data-date')) : ivnCtxFrom(ivn)) : null,
             groupDate, active: false, raf: null,
             startX: t.clientX, startY: t.clientY, lastX: t.clientX, lastY: t.clientY,
             offsetX: 0, offsetY: 0, ghost: null,
@@ -13137,7 +13245,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (touchDrag.ivn) {
             const container = target?.closest?.('.date-activities[data-date]');
-            if (container) {
+            if (container && !touchDrag.ivnCtx.all) {
                 const before = ivnDragPosition(container, t.clientY, touchDrag.ivn);
                 if (before) { if (before !== touchDrag.ivn) container.insertBefore(touchDrag.ivn, before); }
                 else if (container.lastElementChild !== touchDrag.ivn) container.appendChild(touchDrag.ivn);

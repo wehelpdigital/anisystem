@@ -3739,6 +3739,45 @@ html.dark .ivn-kebab:hover { background: rgba(255,255,255,.1); }
 .ivn-row[draggable="true"] .ivn-grip { display: inline-flex; }
 .ivn-row:hover .ivn-grip { opacity: .85; }
 .date-activities > .ivn-row { margin: .45rem 0; }
+/* THE DAY'S STOCK AS ONE CARD (2026-12-22): a head that is the handle for
+   all of it, and the lines folded under it. */
+.ivn-card { background: #f2f8ec; border: 1px solid #dcead0; border-radius: .75rem; overflow: hidden; color: #3d5226;
+    transition: opacity .18s ease; }
+.ivn-card.dragging { opacity: .45; }
+.ivn-head { display: flex; align-items: center; gap: .5rem; padding: .45rem .7rem .45rem .4rem; min-height: 2.9rem;
+    background: #f2f8ec; color: #3d5226; border-radius: .7rem; cursor: pointer;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.ivn-head[draggable="true"] { cursor: grab; }
+.ivn-head[draggable="true"]:active { cursor: grabbing; }
+.ivn-head[draggable="true"] .ivn-grip, .ivn-head.drag-ghost .ivn-grip { display: inline-flex; }
+.ivn-head:hover .ivn-grip { opacity: .85; }
+.ivn-head.drag-ghost { border: 1px solid #b9d39c; }
+.ivn-chev { flex: none; width: 1.7rem; height: 1.7rem; display: inline-flex; align-items: center; justify-content: center;
+    border: 0; border-radius: .5rem; background: transparent; color: inherit; cursor: pointer; }
+.ivn-chev svg { width: .95rem; height: .95rem; transform: rotate(90deg); transition: transform .24s cubic-bezier(.22,1,.36,1); }
+.ivn-card.is-folded .ivn-chev svg { transform: none; }
+.ivn-ht { flex: 1 1 0%; min-width: 0; font-size: .82rem; line-height: 1.35; }
+.ivn-ht b { display: block; font-weight: 800; }
+.ivn-ht small { display: block; font-size: .74rem; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ivn-all-btn { flex: none; display: inline-flex; align-items: center; gap: .35rem; min-height: 2.1rem; padding: .3rem .7rem;
+    border-radius: .6rem; border: 1px solid #b9d39c; background: #fff; color: #3f6212; font-size: .78rem; font-weight: 700;
+    white-space: nowrap; cursor: pointer; transition: background .15s ease, border-color .15s ease, transform .12s ease; }
+.ivn-all-btn:hover { background: #e6f2d9; border-color: #8fb865; }
+.ivn-all-btn:active { transform: scale(.96); }
+.ivn-all-btn svg { width: .95rem; height: .95rem; }
+.ivn-chev:focus-visible, .ivn-all-btn:focus-visible { outline: 2px solid #6b9f3d; outline-offset: 1px; }
+.ivn-fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .28s cubic-bezier(.22,1,.36,1); }
+.ivn-card.is-folded .ivn-fold { grid-template-rows: 0fr; }
+.ivn-fold-in { min-height: 0; overflow: hidden; visibility: visible; transition: visibility 0s; }
+.ivn-card.is-folded .ivn-fold-in { visibility: hidden; transition: visibility 0s .28s; }
+.ivn-card .ivn-row { border-width: 1px 0 0; border-radius: 0; }
+.ivn-row { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+@media (prefers-reduced-motion: reduce) { .ivn-card, .ivn-chev svg, .ivn-fold, .ivn-all-btn { transition: none; } }
+@media (max-width: 359px) { .ivn-all-btn { padding: .3rem .5rem; } .ivn-all-btn svg { display: none; } .ivn-head { gap: .35rem; } }
+html.dark .ivn-card, html.dark .ivn-head { background: #1d2716; border-color: #2e3d20; color: #c5d8b0; }
+html.dark .ivn-head.drag-ghost { border-color: #4d7a2c; }
+html.dark .ivn-all-btn { background: #26331b; border-color: #4d7a2c; color: #c5e3a3; }
+html.dark .ivn-all-btn:hover { background: #30421f; border-color: #6b9f3d; }
 html.dark .ivn-row { background: #1d2716; border-color: #2e3d20; color: #c5d8b0; }
 html.dark .ivn-row.is-out { background: #292112; border-color: #423618; color: #dcc48c; }
 .progress-marker-line {
