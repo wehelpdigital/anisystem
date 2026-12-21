@@ -10211,24 +10211,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* The move sheet tells the board a day changed; the board re-reads the
-       shed rather than guessing what one save did. */
+       shed rather than guessing what one save did.
+
+       It reads EVERY day's lines (DayStock, the same reading the page opened
+       with). It used to read the Logs tab's list, which stops at the 120
+       latest, so on a long season one move emptied most of the board (the
+       owner, 2026-12-22). An answer without the days changes nothing on
+       screen, and of two reads in the air only the later one is believed. */
+    let ivReadNo = 0;
     window.ivDayChanged = async function ivDayChanged() {
+        const no = ++ivReadNo;
         try {
-            const res = await api(`${SRV.x_sm_inventory_list}?id=${SCHEDULE_ID}`, { method: 'GET' });
-            const byDay = {};
-            (res.data?.moves || []).forEach((m) => {
-                if (!m.on || ['activity', 'created'].includes(m.reason)) return;
-                (byDay[m.on] = byDay[m.on] || []).push({
-                    id: m.id, name: m.itemName, icon: m.icon, isIn: m.isIn,
-                    says: m.saysDelta, reasonLabel: m.reasonLabel,
-                    typedSays: m.typedSays || null, note: m.note,
-                    reason: m.reason, itemId: m.itemId, qty: Math.abs(Number(m.delta) || 0),
-                    enteredQty: m.enteredQty ?? null, enteredUnit: m.enteredUnit || null,
-                    boardSort: m.boardSort ?? null,
-                    activityId: m.activityId ?? null, amount: Number(m.amount) || 0,
-                });
-            });
-            Object.keys(byDay).forEach((d) => byDay[d].reverse());
+            const res = await api(`${SRV.x_sm_inventory_list}?id=${SCHEDULE_ID}&days=1`, { method: 'GET' });
+            const byDay = res?.data?.days;
+            if (no !== ivReadNo || !byDay || typeof byDay !== 'object' || Array.isArray(byDay)) return;
             const left = Object.keys(DAY_IV_NOTES);
             left.forEach((k) => delete DAY_IV_NOTES[k]);
             Object.assign(DAY_IV_NOTES, byDay);
@@ -10327,11 +10323,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const send = (items, on) => api(`${SRV.x_sm_inventory_move_many}?scheduleId=${SCHEDULE_ID}`, { method: 'POST', body: { on, items } });
         const landed = ctx.items.map(({ id }) => ({ id, boardSort: null }));
         const rows = DAY_IV_NOTES[ctx.date] || [];
+        const there = DAY_IV_NOTES[toDate];
+        ivReadNo++;   // a read already in the air knows nothing of this move
         delete DAY_IV_NOTES[ctx.date];
-        DAY_IV_NOTES[toDate] = (DAY_IV_NOTES[toDate] || []).concat(rows.map((r) => Object.assign({}, r, { boardSort: null })));
+        DAY_IV_NOTES[toDate] = (there || []).concat(rows.map((r) => Object.assign({}, r, { boardSort: null })));
         // A quiet day that stood only for its stock may have no reason left.
         if ($qs(`#activitiesList .rest-day-marker[data-date="${ctx.date}"]`)) reorderAndRenumberActivities();
         hydrateIvNotes();
+        ivnShowDay(toDate);
         const host = $qs(`#activitiesList .day-ivnotes[data-date="${toDate}"]`);
         _land(host?.firstElementChild);
         try {
@@ -10344,9 +10343,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 await send(landed, toDate);
                 await window.ivDayChanged?.();
             });
-        } catch (err) { toast(err.message, 'error'); }
+        } catch (err) {
+            // Not saved: it stands where it stood, with a line or without one.
+            toast(err.message, 'error');
+            DAY_IV_NOTES[ctx.date] = rows;
+            if (there) DAY_IV_NOTES[toDate] = there; else delete DAY_IV_NOTES[toDate];
+            reorderAndRenumberActivities();
+            hydrateIvNotes();
+        }
         window.ivDayChanged?.();
     }
+
+    /** Stock put on a closed day would be gone from sight: the day opens for it. */
+    function ivnShowDay(day) { dxOpenGroup($qs(`#activitiesList .date-group[data-date="${day}"]`)); }
 
     async function moveShedNoteTo(ctx, toDate) {
         if (!mayEditBoard() || !ctx || !toDate || toDate === ctx.date) return;
@@ -10355,6 +10364,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const res = await window.ivMoveShedMove({ id: parseInt(ctx.id, 10), reason: ctx.reason, itemId: ctx.itemId, qty: ctx.qty, on: toDate });
             toast((res && res.message) || ('Moved to ' + prettyDateWords(toDate) + '.'));
             window.ivDayChanged?.();
+            ivnShowDay(toDate);
         } catch (err) { toast(err.message, 'error'); }
     }
 

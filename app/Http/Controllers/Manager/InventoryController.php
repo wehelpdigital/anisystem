@@ -64,6 +64,11 @@ class InventoryController extends BaseScheduleController
     {
         $schedule = $this->schedule($request->query('id'));
 
+        // The season board after a stock change: every day's lines, and nothing it does not draw (DayStock).
+        if ($request->boolean('days')) {
+            return $this->jsonOk('ok', ['data' => ['days' => (object) \App\Support\DayStock::forBoard((int) $schedule->id)->all()]]);
+        }
+
         /* The season's past, for the Start question. A first count on a board
          * with ticked activities has to ask WHEN counting begins — and "from
          * the beginning" needs to know where the beginning is. */
