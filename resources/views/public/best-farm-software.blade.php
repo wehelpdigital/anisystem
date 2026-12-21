@@ -97,16 +97,16 @@
         ['Answers about your own field', ['sheet' => ['n', 'No'], 'acct' => ['n', 'No'], 'abroad' => ['p', 'Some reports'], 'store' => ['n', 'No'], 'anee' => ['y', 'Anee reads your lot first']]],
     ];
 
-    // The modules, as an owner reads them.
+    // The modules, as an owner reads them; the last words are the link's own, saying where it goes.
     $modules = [
-        ['Anee and the farm tools', 'When to Plant, What to Plant and Variety Ranking, the NPK Plus calculator, the LCC Checker, and the pest, disease, weed and nutrient finders.', $feat('ai-agricultural-technician')],
-        ['Season planning', 'Cropping schedules, the Activities board, growth stages, drafts and versions, and the Protocol Builder.', $feat('cropping-calendar')],
-        ['Lots and fields', 'Global Lots with each field\'s place, soil and water, maps drawn over satellite pictures, and Satellite Analysis.', $feat('farm-lots')],
-        ['Inventory and expenses', 'Items, stock moves and costs, with stock taken off as tasks are done.', $feat('farm-inventory-and-expenses')],
-        ['Workers and payroll', 'A roster above the seasons, daily rates, days off, attendance and payroll, and the 6 AM plan by email.', $feat('farm-workers-and-payroll')],
-        ['Harvest and sales', 'Yield, moisture, buyers and prices per lot, the Market Price Forecast and the Benta o Bilad calculator.', $feat('harvest-records')],
-        ['Reports', 'Labor, expenses, profit and harvest reports, and a season report written by Anee.', $feat('farm-reports')],
-        ['Team and records', 'Worker logins with roles, a logs diary, undo and a 30 day Trash.', $feat('team-logins')],
+        ['Anee and the farm tools', 'When to Plant, What to Plant and Variety Ranking, the NPK Plus calculator, the LCC Checker, and the pest, disease, weed and nutrient finders.', $feat('ai-agricultural-technician'), 'Meet Anee, the smart farm technician'],
+        ['Season planning', 'Cropping schedules, the Activities board, growth stages, drafts and versions, and the Protocol Builder.', $feat('cropping-calendar'), 'See the cropping calendar'],
+        ['Lots and fields', 'Global Lots with each field\'s place, soil and water, maps drawn over satellite pictures, and Satellite Analysis.', $feat('farm-lots'), 'See how farm lots work'],
+        ['Inventory and expenses', 'Items, stock moves and costs, with stock taken off as tasks are done.', $feat('farm-inventory-and-expenses'), 'See farm inventory and expenses'],
+        ['Workers and payroll', 'A roster above the seasons, daily rates, days off, attendance and payroll, and the 6 AM plan by email.', $feat('farm-workers-and-payroll'), 'See farm workers and payroll'],
+        ['Harvest and sales', 'Yield, moisture, buyers and prices per lot, the Market Price Forecast and the Benta o Bilad calculator.', $feat('harvest-records'), 'See harvest records'],
+        ['Reports', 'Labor, expenses, profit and harvest reports, and a season report written by Anee.', $feat('farm-reports'), 'See the farm reports'],
+        ['Team and records', 'Worker logins with roles, a logs diary, undo and a 30 day Trash.', $feat('team-logins'), 'See team logins'],
     ];
 
     // Setting it up, in the order a new farm does it.
@@ -342,12 +342,12 @@
                 <p class="hp-p">{{ $F['tools'] }} tools in {{ count($modules) }} modules. A task done in the field moves the stock, the labor cost and the season report at once.</p>
             </div>
             <ol class="bf-steps">
-                @foreach ($modules as $i => [$h, $p, $link])
+                @foreach ($modules as $i => [$h, $p, $link, $linkWords])
                     <li class="bf-step reveal" style="--reveal-delay: {{ ($i % 4) * 0.06 }}s">
                         <span class="bf-snum">{{ $i + 1 }}</span>
                         <h3>{{ $h }}</h3>
                         <p>{{ $p }}</p>
-                        <ul><li><a href="{{ $link }}" style="color:inherit;text-decoration:none">Read more</a></li></ul>
+                        <ul><li><a href="{{ $link }}" style="color:inherit;text-decoration:none">{{ $linkWords }}</a></li></ul>
                     </li>
                 @endforeach
             </ol>

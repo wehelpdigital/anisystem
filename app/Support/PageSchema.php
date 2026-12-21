@@ -197,6 +197,7 @@ class PageSchema
                 '@id' => $canonical . '#howto-' . $i,
                 'name' => $heading['text'] ?? $page->title,
                 'inLanguage' => $lang,
+            ] + ($heroSrc ? ['image' => ['@id' => $imgId]] : []) + [
                 'step' => array_map(fn ($s, $n) => array_filter([
                     '@type' => 'HowToStep',
                     'position' => $n + 1,

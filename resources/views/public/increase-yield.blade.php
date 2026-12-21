@@ -131,6 +131,7 @@
                     '@id' => $self . '#steps',
                     'name' => 'How to increase the yield of your farm in the Philippines',
                     'description' => $answer,
+                    'image' => asset('images/site/photos/golden-palay-1080.webp'),
                     'inLanguage' => 'en-PH',
                     'tool' => array_map(fn ($t) => ['@type' => 'HowToTool', 'name' => $t['name'] . ' (anee.io)'], array_slice($tools, 0, 12)),
                     'step' => array_map(fn ($s, $i) => ['@type' => 'HowToStep', 'position' => $i + 1, 'name' => $s[0], 'text' => $s[1] . ' ' . $s[2], 'url' => $self . '#step-' . ($i + 1)], $steps, array_keys($steps)),

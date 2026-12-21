@@ -20,6 +20,7 @@
             '@type' => 'HowTo',
             'name' => 'How a cropping season runs on anee.io',
             'description' => \App\Support\HowItWorks::stepWord(true) . ' steps from the first plan to the last sack, with Anee, your smart farm technician, at every step.',
+            'image' => asset('images/anee/emoji/salute.png'),   // Anee, in the middle of the page's season wheel
             // In the page's own order: Anee Auto first (public/how/journey).
             'step' => collect(\App\Support\HowItWorks::stages())->sortBy(fn ($s) => $s['key'] === 'auto' ? 0 : 1)->values()->map(fn ($s, $i) => [
                 '@type' => 'HowToStep',
