@@ -88,7 +88,7 @@ final class OnboardTemplates
                             . '<p>Anee ulit. Noong isang araw, ipinakilala ko ang anee.io. Ngayon, isang bagay lang ang ipapakita ko.</p>'
                             . '<p>Tuwing anihan, may tanong na paulit-ulit: ibebenta ko na ba ang palay nang basa, diretso mula sa harvester? O patutuyuin ko muna?</p>'],
                         ['type' => 'callout', 'tone' => 'leaf', 'title' => 'Benta o Bilad', 'html' => '<p>Ilagay mo ang dami ng sako, ang hati ng harvester, ang gastos sa pagpapatuyo, at ang presyo ng basa at ng tuyo. Ipapakita nito kung alin ang mas malaki ang maiuuwi mo.</p>'],
-                        ['type' => 'text', 'html' => '<p>Kasama ito sa Uhay at Ani plan.</p>'],
+                        ['type' => 'text', 'html' => '<p>Kasama ito sa ' . \App\Support\Plans::name('uhay') . ' at ' . \App\Support\Plans::name('ani') . ' plan.</p>'],
                         ['type' => 'button', 'label' => 'Subukan sa anee.io', 'url' => 'https://anee.io/signup', 'align' => 'center', 'style' => 'solid'],
                         ['type' => 'text', 'size' => 'sm', 'html' => '<p>Kung hindi ito para sa\'yo, ayos lang. Nasa ibaba ang Unsubscribe.</p>'],
                         $sign('kwenta muna bago benta'),
