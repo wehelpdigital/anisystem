@@ -170,13 +170,30 @@ class InventoryService
      * themselves — every save voids the activity's previous stock-ins and
      * posts the current ones, so an edit that changes quantity or price, or
      * withdraws the purchase, never leaves a stale delivery in the book.
+     * What was already bought stays on the day it was bought, and in its
+     * place on that day, wherever the activity has gone since: dragging a
+     * task leaves its delivery behind, so saving it must not carry it off
+     * (the owner, 2026-12-22). $revive reads those days from the lines a
+     * delete took away. Only a new purchase lands on the activity's day.
      * Chains rebuild for every touched item, because voiding a mid-chain
      * move leaves later before/after figures lying (amend()'s precedent).
      *
      * @param  array<int, array{itemId:int, qty:float, unit:?string, price:?float}>  $lines
      */
-    public function syncActivityPurchases(int $scheduleId, int $activityId, array $lines, ?string $on, string $label = ''): int
+    public function syncActivityPurchases(int $scheduleId, int $activityId, array $lines, ?string $on, string $label = '', bool $revive = false): int
     {
+        $was = AsInventoryMove::where('activityId', $activityId)
+            ->where('reason', AsInventoryMove::IN)
+            ->where('deleteStatus', $revive ? 0 : 1)
+            ->orderBy('id')
+            ->get(['id', 'itemId', 'happenedOn', 'boardSort', 'updated_at']);
+        if ($revive && $was->isNotEmpty()) {
+            // Every save leaves a voided set behind; the delete's is the last one.
+            $last = $was->max('updated_at');
+            $was = $was->filter(fn ($m) => $m->updated_at == $last)->values();
+        }
+        $seats = $was->groupBy('itemId')->map(fn ($g) => $g->values()->all())->all();
+
         $touched = AsInventoryMove::where('activityId', $activityId)
             ->where('reason', AsInventoryMove::IN)
             ->where('deleteStatus', 1)
@@ -224,7 +241,12 @@ class InventoryService
             // The price was per typed unit; the move is in the book's. Said
             // per book unit, so delta × price is what was actually paid.
             $price = self::pricePerBookUnit($price, $typed, $qty);
-            if ($this->move($item, $qty, AsInventoryMove::IN, $on, $note, $activityId, $entered, $price)) {
+            $seat = isset($seats[$item->id]) ? array_shift($seats[$item->id]) : null;
+            $bought = $seat?->happenedOn?->format('Y-m-d') ?? $on;
+            if ($move = $this->move($item, $qty, AsInventoryMove::IN, $bought, $note, $activityId, $entered, $price)) {
+                if ($seat?->boardSort !== null) {
+                    $move->update(['boardSort' => $seat->boardSort]);
+                }
                 $written++;
                 $touched[] = $item->id;
             }
@@ -236,15 +258,15 @@ class InventoryService
         return $written;
     }
 
-    /** An activity that leaves takes its declared purchases with it. */
-    public function dropActivityPurchases(int $activityId): void
+    /** An activity that leaves takes its declared purchases with it. Says whether there were any. */
+    public function dropActivityPurchases(int $activityId): bool
     {
         $touched = AsInventoryMove::where('activityId', $activityId)
             ->where('reason', AsInventoryMove::IN)
             ->where('deleteStatus', 1)
             ->pluck('itemId')->all();
         if ($touched === []) {
-            return;
+            return false;
         }
         AsInventoryMove::where('activityId', $activityId)
             ->where('reason', AsInventoryMove::IN)
@@ -253,6 +275,8 @@ class InventoryService
         foreach (array_unique($touched) as $itemId) {
             $this->rebuildChain((int) $itemId);
         }
+
+        return true;
     }
 
     /**

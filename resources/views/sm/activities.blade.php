@@ -161,17 +161,31 @@
         if (!$firstDate || $s->lt($firstDate)) $firstDate = $s->copy();
         if (!$lastDate || $e->gt($lastDate)) $lastDate = $e->copy();
     }
-    $timeline = [];
-    $colorCursor = 0;
+    // A day holding a record of its own (stock, a note, an expense, an income) keeps its row with no activity on it:
+    // before the first activity, after the last, or in the middle of a longer one (2026-12-22, the owner: moving a
+    // task took the old day's stock lines off the board; "it should still be there"). Twin of daysWithRecords in board.js.
+    $keptDays = collect([
+            $dayInventoryNotes ?? [], $inlineNotesByDate ?? [], $expensesByDate ?? [], $incomeSortByDate ?? [],
+            $dateNotesByDate->filter(fn ($n) => trim((string) $n->noteContent) !== '' || ! empty($n->media)),
+        ])
+        ->flatMap(fn ($byDay) => collect($byDay)->keys())
+        ->filter(fn ($k) => (bool) preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $k))
+        ->flip();
+    $boardDays = $keptDays->map(fn () => true)->all();
     if ($firstDate && $lastDate) {
         for ($d = $firstDate->copy(); $d->lte($lastDate); $d->addDay()) {
-            $key = $d->format('Y-m-d');
-            if (isset($byDate[$key])) {
-                $timeline[] = ['type' => 'group', 'date' => $key, 'color' => $colorCursor, 'carbon' => $d->copy()];
-                $colorCursor = ($colorCursor + 1) % 8;
-            } elseif (!isset($coveredDays[$key])) {
-                $timeline[] = ['type' => 'rest', 'date' => $key, 'carbon' => $d->copy()];
-            }
+            $boardDays[$d->format('Y-m-d')] = true;
+        }
+    }
+    ksort($boardDays);
+    $timeline = [];
+    $colorCursor = 0;
+    foreach (array_keys($boardDays) as $key) {
+        if (isset($byDate[$key])) {
+            $timeline[] = ['type' => 'group', 'date' => $key, 'color' => $colorCursor, 'carbon' => Carbon::parse($key)];
+            $colorCursor = ($colorCursor + 1) % 8;
+        } elseif (! isset($coveredDays[$key]) || $keptDays->has($key)) {
+            $timeline[] = ['type' => 'rest', 'date' => $key, 'carbon' => Carbon::parse($key), 'running' => isset($coveredDays[$key])];
         }
     }
     if (isset($byDate['__no-date__'])) {
@@ -724,7 +738,7 @@
             <p class="font-bold text-gray-800 mb-1">No activities yet</p>
             <p class="text-sm">Tap <strong>Add Activity</strong> to add your first one.</p>
         </div>
-    @else
+    @endif
         @foreach ($timeline as $item)
             @if ($item['type'] === 'rest')
                 {{-- A worker's board says which of its quiet days are only quiet because the plan is not ready (WorkerDays). --}}
@@ -735,6 +749,8 @@
                         <span class="rest-day-date"><span class="rd-long">{{ $item['carbon']->format('l, F j, Y') }}</span><span class="rd-short">{{ $item['carbon']->format('D, M j, y') }}</span></span>
                         @if ($dayPlanning)
                             <span class="rest-day-tag">Still being planned</span>
+                        @elseif ($item['running'])
+                            <span class="rest-day-tag">Activity still running</span>
                         @else
                             <span class="rest-day-tag">No activities<span class="rd-word"> scheduled</span></span>
                         @endif
@@ -752,6 +768,7 @@
                          Twin of buildRestDayHtml in board.js. --}}
                     <div class="rest-day-items">
                         @include('sm.partials.date-note-block', ['dateKey' => $item['date'], 'noteRow' => $dateNotesByDate->get($item['date']), 'onRest' => true])
+                        <div class="rest-notes" data-date="{{ $item['date'] }}">@foreach ($inlineNotesByDate[$item['date']] ?? [] as $restNote)@include('sm.partials.inline-note', ['note' => $restNote])@endforeach</div>
                         <div class="day-expense-block" data-date="{{ $item['date'] }}" hidden></div>
                         <div class="day-income-block" data-date="{{ $item['date'] }}" hidden></div>
                     </div>
@@ -952,7 +969,6 @@
                 </div>
             @endif
         @endforeach
-    @endif
 </div>
 
 </div>{{-- /#activitiesRoot --}}

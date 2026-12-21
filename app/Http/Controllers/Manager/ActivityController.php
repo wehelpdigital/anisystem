@@ -418,17 +418,18 @@ class ActivityController extends BaseScheduleController
          * bought once the activity is gone. Outside the delete itself on
          * purpose: a failed stock write must not undo a delete. */
         $returned = 0;
+        $dropped = false;
         try {
             $stock = app(\App\Services\InventoryService::class);
             $returned = $stock->unspendForActivity($activity->id);
-            $stock->dropActivityPurchases($activity->id);
+            $dropped = $stock->dropActivityPurchases($activity->id);
         } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::warning('Inventory did not follow a delete', [
                 'activity' => $activity->id, 'error' => $e->getMessage(),
             ]);
         }
         $this->broadcastBoard($schedule, 'deleted', ['id' => $activity->id], $activity->versionId);
-        return $this->jsonOk($returned > 0 ? 'Activity deleted. What it used is back in the inventory.' : 'Activity deleted.', ['stockMoved' => $returned > 0]);
+        return $this->jsonOk($returned > 0 ? 'Activity deleted. What it used is back in the inventory.' : 'Activity deleted.', ['stockMoved' => $returned > 0 || $dropped]);
     }
 
     /**
@@ -1173,7 +1174,8 @@ class ActivityController extends BaseScheduleController
                 app(\App\Services\InventoryService::class)->syncActivityPurchases(
                     $schedule->id, $activity->id, $rows,
                     $activity->targetDate?->format('Y-m-d'),
-                    (string) ($activity->activityTitle ?? '')
+                    (string) ($activity->activityTitle ?? ''),
+                    revive: true
                 );
             }
             /* And a done activity takes its use back off the shelf. */

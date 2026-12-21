@@ -2784,10 +2784,11 @@ document.addEventListener('DOMContentLoaded', () => {
         return `<div class="date-note-block" data-date="${esc(dateKey)}" data-content="${esc(html || '')}" data-media="${esc(JSON.stringify(arr))}" title="${esc(noteTitle('Tap the note to read it · tap the dots for options'))}"${has ? '' : ' style="display:none;"'}><div class="date-note-inner rich-text">${html || ''}</div>${chips ? `<div class="date-note-media">${chips}</div>` : ''}${NOTE_KEBAB}</div>`;
     }
 
-    function buildRestDayHtml(dateKey, substitute, noteInfo) {
+    function buildRestDayHtml(dateKey, substitute, noteInfo, running) {
         const d = esc(dateKey);
         const items = substitute ? '' : `<div class="rest-day-items">
                     ${restNoteBlockHtml(dateKey, noteInfo ? noteInfo.html : '', noteInfo ? noteInfo.media : '[]')}
+                    <div class="rest-notes" data-date="${d}"></div>
                     <div class="day-expense-block" data-date="${d}" hidden></div>
                     <div class="day-income-block" data-date="${d}" hidden></div>
                 </div>`;
@@ -2801,7 +2802,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${SVG.moon}
             <div class="grow min-w-0">
                 <span class="rest-day-date"><span class="rd-long">${esc(prettyDateLong(dateKey))}</span><span class="rd-short">${esc(prettyDateRest(dateKey))}</span></span>
-                <span class="rest-day-tag">No activities<span class="rd-word"> scheduled</span></span>
+                <span class="rest-day-tag">${running ? 'Activity still running' : 'No activities<span class="rd-word"> scheduled</span>'}</span>
             </div>
             <div class="rest-day-actions shrink-0">${icons}
                 <button type="button" class="btn btn-white btn-sm rest-day-add-btn${LOCK_EDIT_CLS}" data-date="${d}"${LOCK_EDIT} title="${esc(editTitle('Add an activity to this day'))}" aria-label="Add an activity to this day">+<span class="rd-word"> Add</span></button>
@@ -3290,18 +3291,29 @@ document.addEventListener('DOMContentLoaded', () => {
         saveOpenDays();
     });
 
+    /* THE DAYS THAT KEEP THEIR ROW WITH NO ACTIVITY ON THEM.
+     *
+     * The board used to run from the first activity to the last and skip the
+     * days a longer activity runs across. So moving the only task off the
+     * first or the last day took that day's stock lines, notes and money off
+     * the board with it (the owner, 2026-12-22: "it dissappears... it should
+     * still be there"). A day holding any record of its own keeps its row,
+     * wherever it falls. Twin of $keptDays in activities.blade.php. */
+    function daysWithRecords(notesByDate, inlineByDate) {
+        const kept = new Set();
+        const add = (d) => { if (/^\d{4}-\d{2}-\d{2}$/.test(d)) kept.add(d); };
+        [DAY_IV_NOTES, MONEY_HIDDEN ? {} : DAY_EXPENSES, inlineByDate || {}].forEach((byDay) => {
+            Object.keys(byDay).forEach((d) => { if ((byDay[d] || []).length) add(d); });
+        });
+        if (!MONEY_HIDDEN) Object.keys(DAY_INCOMES).forEach((d) => { if ((DAY_INCOMES[d].rows || []).length) add(d); });
+        Object.keys(notesByDate || {}).forEach(add);
+        return kept;
+    }
+
     function reorderAndRenumberActivitiesCore() {
         const list = $id('activitiesList');
         if (!list) return;
         const cards = $qsa('.activity-card[data-id]', list);
-
-        if (cards.length === 0) {
-            // Preserve marker rows even when the board is empty (orphans).
-            const markerSnaps = snapshotMarkers(list);
-            list.innerHTML = EMPTY_STATE_HTML;
-            Object.keys(markerSnaps).forEach((k) => list.insertAdjacentHTML('beforeend', buildMarkerHtml(k, markerSnaps[k])));
-            return;
-        }
 
         // Group by date (sentinel key sorts last).
         const groups = {};
@@ -3341,23 +3353,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!lastDate || end > lastDate) lastDate = new Date(end.getTime());
         });
 
-        const timeline = [];
-        let colorCursor = 0;
-        if (firstDate && lastDate) {
-            const cur = new Date(firstDate.getTime());
-            while (cur <= lastDate) {
-                const key = isoFromDate(cur);
-                if (groups[key]) {
-                    timeline.push({ type: 'group', key, color: colorCursor });
-                    colorCursor = (colorCursor + 1) % 8;
-                } else if (!covered.has(key)) {
-                    timeline.push({ type: 'rest', key });
-                }
-                cur.setDate(cur.getDate() + 1);
-            }
-        }
-        if (groups['__no-date__']) timeline.push({ type: 'group', key: '__no-date__', color: 0 });
-
         // Snapshot notes + markers BEFORE the wipe.
         const notesByDate = {};
         $qsa('.date-note-block[data-date]', list).forEach((el) => {
@@ -3381,7 +3376,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // so it can land back in the same slot whatever the new order is.
         const inlineByDate = {};
         $qsa('.inline-note', list).forEach((el) => {
-            const key = (el.closest('.date-activities')?.getAttribute('data-date') || '').trim();
+            const key = (el.closest('.date-activities, .rest-notes')?.getAttribute('data-date') || '').trim();
             if (!key) return;
             let anchor = el.nextElementSibling;
             while (anchor && !anchor.matches('.activity-card[data-id]')) anchor = anchor.nextElementSibling;
@@ -3402,12 +3397,45 @@ document.addEventListener('DOMContentLoaded', () => {
             (ivnByDate[key] = ivnByDate[key] || []).push({ el, beforeId: anchor ? anchor.getAttribute('data-id') : null });
         });
 
+        // Every day from the first activity to the last, and any day before,
+        // after or in the middle of a longer activity that holds a record.
+        const kept = daysWithRecords(notesByDate, inlineByDate);
+        const days = new Set(kept);
+        if (firstDate && lastDate) {
+            const cur = new Date(firstDate.getTime());
+            while (cur <= lastDate) {
+                days.add(isoFromDate(cur));
+                cur.setDate(cur.getDate() + 1);
+            }
+        }
+        const timeline = [];
+        let colorCursor = 0;
+        [...days].sort().forEach((key) => {
+            if (groups[key]) {
+                timeline.push({ type: 'group', key, color: colorCursor });
+                colorCursor = (colorCursor + 1) % 8;
+            } else if (!covered.has(key) || kept.has(key)) {
+                timeline.push({ type: 'rest', key, running: covered.has(key) });
+            }
+        });
+        if (groups['__no-date__']) timeline.push({ type: 'group', key: '__no-date__', color: 0 });
+
         // Wipe + rebuild.
-        list.innerHTML = '';
+        list.innerHTML = cards.length ? '' : EMPTY_STATE_HTML;
         timeline.forEach((item) => {
             if (item.type === 'rest') {
-                list.insertAdjacentHTML('beforeend', buildRestDayHtml(item.key, false, notesByDate[item.key] || null));
-                paintRestMoney(list.lastElementChild);
+                list.insertAdjacentHTML('beforeend', buildRestDayHtml(item.key, false, notesByDate[item.key] || null, item.running));
+                const row = list.lastElementChild;
+                paintRestMoney(row);
+                // Its notes stay with it: they had no place on a quiet day
+                // and left the board until a task came back.
+                const pad = $qs('.rest-notes', row);
+                (inlineByDate[item.key] || []).forEach((n) => pad.appendChild(n.el));
+                delete inlineByDate[item.key];
+                if (markersByDate[item.key]) {
+                    list.insertAdjacentHTML('beforeend', buildMarkerHtml(item.key, markersByDate[item.key]));
+                    delete markersByDate[item.key];
+                }
                 return;
             }
             const key = item.key;
@@ -3417,6 +3445,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 && groupCards.every((el) => el.classList.contains('is-hidden'));
             if (allHidden) {
                 list.insertAdjacentHTML('beforeend', buildRestDayHtml(key, true));
+                renderIvNotes($qs('.day-ivnotes', list.lastElementChild));
             }
             const markerInfo = key !== '__no-date__' ? (markersByDate[key] || null) : null;
             const noteInfo = notesByDate[key] || null;
@@ -3466,12 +3495,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Orphan markers (no matching group) at the bottom.
         Object.keys(markersByDate).forEach((k) => list.insertAdjacentHTML('beforeend', buildMarkerHtml(k, markersByDate[k])));
-        // A seated row whose day lost its card flow falls back to its strip.
-        Object.keys(ivnByDate).forEach((k) => {
-            const host = $qs(`#activitiesList .day-ivnotes[data-date="${k}"]`);
-            if (!host) return;
-            ivnByDate[k].forEach((n) => { host.hidden = false; host.appendChild(n.el); });
-        });
+        // A stock line with a seat on a day that has just become a day of
+        // cards again: it had no element to carry over, so it is drawn.
+        placeIvnFlowRows(true);
         // Which days the workers see, put back on the fresh headers.
         paintWorkerDays(list);
         // Fresh day headers: take the dots off any day whose menu is empty.
@@ -7111,6 +7137,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (res.data && res.data.targetDate) { OPEN_DAYS.add(String(res.data.targetDate).slice(0, 10)); saveOpenDays(); }
             reorderAndRenumberActivities();
             recomputeLotDayZero();
+            // What it bought is a line on a day of its own: read the shed
+            // again when it buys something now or did before this save.
+            if (!res.queued && ((payload.items || []).some((i) => i.newBuy) || (id && hasBuys(id)))) { window.IV_ITEMS = null; window.ivDayChanged?.(); }
             /* The day's cash to prepare, repainted NOW rather than on the
                board's next quiet moment (the pill was rebuilt with the day and
                sat empty for a beat), and a pill whose figure moved says so. */
@@ -7176,6 +7205,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!ok) return;
         try {
             const res = await apiQ(U.destroy(id), { method: 'DELETE' }, 'Deleted an activity', 'del:' + id);
+            dropBuysOf(id);
             _removeCardById(id);
             /* NO WAY BACK IS OFFERED FOR A DELETE STILL IN THE OUTBOX.
              *
@@ -7191,7 +7221,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             toast(res.message);
             // The shed moved with the delete: the shelf this board reads is stale.
-            if (res.data && res.data.stockMoved) { window.IV_ITEMS = null; window.ivDayChanged?.(); }
+            if (res.stockMoved) { window.IV_ITEMS = null; window.ivDayChanged?.(); }
             pushUndo(`Delete '${name}'`, async () => {
                 const r = await api(U.restore(id), { method: 'POST' });
                 if (!r || !r.success) throw new Error((r && r.message) || 'restore failed');
@@ -7200,6 +7230,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }, async () => {
                 const r = await apiQ(U.destroy(id), { method: 'DELETE' }, 'Deleted an activity', 'del:' + id);
                 if (!r || !r.success) throw new Error((r && r.message) || 'delete failed');
+                dropBuysOf(id);
                 _removeCardById(id);
             }, { label: `Delete '${name}'`, undo: { call: 'restore', id }, redo: { call: 'destroy', id } });
         } catch (err) {
@@ -9515,6 +9546,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const failed = results.filter((r) => !r.ok);
 
         succeeded.forEach((r) => $qs(`#activitiesList .activity-card[data-id="${r.id}"]`)?.remove());
+        dropBuysOf(succeeded.map((r) => r.id));
         reorderAndRenumberActivities();
         recomputeLotDayZero();
 
@@ -9532,11 +9564,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 ))).filter(Boolean);
                 if (restored.length === 0) throw new Error('no activities could be restored');
                 restored.forEach((d) => _renderCardOrReplace(d));
+                window.IV_ITEMS = null; window.ivDayChanged?.();
             }, async () => {
                 const gone = (await Promise.all(ids.map((id) =>
                     api(U.destroy(id), { method: 'DELETE' }).then(() => id).catch(() => null)
                 ))).filter(Boolean);
                 if (gone.length === 0) throw new Error('no activities could be deleted');
+                dropBuysOf(gone);
                 gone.forEach((id) => _removeCardById(id));
             });
         }
@@ -10024,12 +10058,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* The strip holds the rows that have not taken a seat (boardSort null);
-       a seated row renders among the day's cards instead. */
+       a seated row renders among the day's cards instead. A quiet day has no
+       cards to sit among, so its strip holds every row. */
+    const ivnSeated = (r) => r.boardSort !== null && r.boardSort !== undefined;
     function renderIvNotes(host) {
         if (!host) return;
         const dateKey = (host.getAttribute('data-date') || '').trim();
         const all = (dateKey && Array.isArray(DAY_IV_NOTES[dateKey])) ? DAY_IV_NOTES[dateKey] : [];
-        const rows = all.filter((r) => r.boardSort === null || r.boardSort === undefined);
+        const rows = all.filter((r) => !ivnSeated(r));
+        if (host.closest('.rest-day-marker')) rows.push(...all.filter(ivnSeated).sort((a, b) => a.boardSort - b.boardSort));
         if (!rows.length) { host.innerHTML = ''; host.hidden = true; return; }
         host.hidden = false;
         host.innerHTML = rows.map((r) => ivnRowHtml(r, dateKey)).join('');
@@ -10060,25 +10097,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* Seated rows, placed among their day's cards by their stored key. A day
-       with no card flow to sit in (a rest day) keeps them in its strip. */
-    function placeIvnFlowRows() {
-        $qsa('#activitiesList .date-activities .ivn-row').forEach((el) => el.remove());
+       with no card flow to sit in (a rest day) draws them in its strip
+       (renderIvNotes). onlyMissing leaves the ones already there alone. */
+    function placeIvnFlowRows(onlyMissing) {
+        if (!onlyMissing) $qsa('#activitiesList .date-activities .ivn-row').forEach((el) => el.remove());
         Object.keys(DAY_IV_NOTES).forEach((day) => {
-            const seated = (DAY_IV_NOTES[day] || [])
-                .filter((r) => r.boardSort !== null && r.boardSort !== undefined)
-                .sort((a, b) => a.boardSort - b.boardSort);
+            const seated = (DAY_IV_NOTES[day] || []).filter(ivnSeated).sort((a, b) => a.boardSort - b.boardSort);
             if (!seated.length) return;
             const container = $qs(`#activitiesList .date-activities[data-date="${day}"]`);
+            if (!container) return;
             seated.forEach((r) => {
+                if (onlyMissing && $qs(`.ivn-row[data-move-id="${r.id}"]`, container)) return;
                 const wrap = document.createElement('div');
                 wrap.innerHTML = ivnRowHtml(r, day);
                 const el = wrap.firstElementChild;
                 el.setAttribute('data-sort-key', String(r.boardSort));
-                if (!container) {
-                    const host = $qs(`#activitiesList .day-ivnotes[data-date="${day}"]`);
-                    if (host) { host.hidden = false; host.appendChild(el); }
-                    return;
-                }
                 let before = null;
                 for (const ch of container.children) {
                     const o = ivnOrderOf(ch);
@@ -10138,11 +10171,33 @@ document.addEventListener('DOMContentLoaded', () => {
             Object.keys(byDay).forEach((d) => byDay[d].reverse());
             Object.keys(DAY_IV_NOTES).forEach((k) => delete DAY_IV_NOTES[k]);
             Object.assign(DAY_IV_NOTES, byDay);
+            // Stock written on a day the board has no row for yet: draw the day.
+            const homeless = Object.keys(byDay).some((d) => !$qs(`#activitiesList .day-ivnotes[data-date="${d}"]`));
+            if (homeless) reorderAndRenumberActivities();
             hydrateIvNotes();
             // The shed's money is the day's money: the pills add up again.
             paintAllDayCash();
         } catch (_) { /* the next full load will have it */ }
     };
+
+    /* What these activities said they bought leaves the shed with them, so
+       their lines go before the board is redrawn: a day kept only by a line
+       that no longer exists would stand empty until the next load. */
+    function dropBuysOf(ids) {
+        const gone = new Set([].concat(ids).map(String));
+        let any = false;
+        Object.keys(DAY_IV_NOTES).forEach((d) => {
+            const left = DAY_IV_NOTES[d].filter((r) => !(r.reason === 'in' && r.activityId && gone.has(String(r.activityId))));
+            if (left.length === DAY_IV_NOTES[d].length) return;
+            any = true;
+            if (left.length) DAY_IV_NOTES[d] = left; else delete DAY_IV_NOTES[d];
+        });
+        if (any) window.IV_ITEMS = null;
+        return any;
+    }
+    function hasBuys(id) {
+        return Object.values(DAY_IV_NOTES).some((rows) => rows.some((r) => String(r.activityId || '') === String(id)));
+    }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hydrateIvNotes, { once: true });
     else hydrateIvNotes();
@@ -13882,7 +13937,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         api(U.show(d.id)).then((res) => _renderCardOrReplace(res && res.data ? res.data : d))
                             .catch(() => _renderCardOrReplace(d));
                         break;
-                    case 'deleted': if (d.id) _removeCardById(d.id); break;
+                    case 'deleted': if (d.id) { const bought = hasBuys(d.id); _removeCardById(d.id); if (bought) window.ivDayChanged?.(); } break;
                     case 'toggle-done': { const c = cardOf(d.id); if (c) applyDoneState(c, !!d.isDone); break; }
                     case 'toggle-hidden': { const c = cardOf(d.id); if (c) { c.classList.toggle('is-hidden', !!d.isHidden); refreshHiddenActivityCount(); } break; }
                     // Somebody else moved the star. It is a mark on a shared
