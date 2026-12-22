@@ -15,13 +15,18 @@ use Illuminate\Http\Request;
  * The clock is real: when it runs out the regular prices show and are what checkout charges (Plans::priceFor), so
  * "was PHP 500" is never a price nobody pays. A member keeps the price they first paid for a plan on every renewal
  * of that plan. The cookie is encrypted with the rest (EncryptCookies), so its time cannot be edited by hand.
+ *
+ * One day of the regular price, then the offer again (2026-12-23, the owner: "make the expiration of the cookie for the
+ * pricing just one day ... if you did not purchase, and it went back to 500 pricing, after 1 day, it goes back and
+ * show again the discount, and so on"): the cookie lasts until a day after its clock ran out, and a visitor who comes
+ * back after that day (with the cookie or without it) gets a fresh clock, as on a first visit.
  */
 final class Offer
 {
     public const COOKIE = 'anee_offer';
 
-    /** How long the cookie keeps the finished clock, so a visitor who comes back sees the offer as ended. */
-    private const KEEP_DAYS = 30;
+    /** How long the regular price shows after the clock ran out, before a fresh clock starts. */
+    public const REST_SECONDS = 86400;
 
     /** The deadline set for this request, when the cookie had none. */
     private static ?int $fresh = null;
@@ -38,13 +43,14 @@ final class Offer
     {
         $request ??= request();
         $kept = (int) $request->cookie(self::COOKIE, 0);
-        if ($kept > 1_700_000_000) {
+        // a cookie from before 2026-12-23 lived 30 days: its clock counts only until a day after it ran out
+        if ($kept > 1_700_000_000 && time() < $kept + self::REST_SECONDS) {
             return max($kept, self::graceEnd() ?? 0);
         }
         if (self::$fresh === null) {
             self::$fresh = self::deadlineFrom(time());
-            // Queued, so every response of this request carries it (the middleware also adds it).
-            cookie()->queue(cookie(self::COOKIE, (string) self::$fresh, self::KEEP_DAYS * 24 * 60));
+            // Queued, so every response of this request carries it (AddQueuedCookiesToResponse).
+            cookie()->queue(cookie(self::COOKIE, (string) self::$fresh, self::minutes(self::$fresh, time())));
         }
 
         return max(self::$fresh, self::graceEnd() ?? 0);
@@ -66,6 +72,19 @@ final class Offer
         }
 
         return self::$grace;
+    }
+
+    /** The cookie's life in minutes: until a day after the clock runs out. */
+    public static function minutes(int $deadline, int $now): int
+    {
+        return (int) ceil(max(0, $deadline + self::REST_SECONDS - $now) / 60);
+    }
+
+    /** Forget the clock made in this request (a test, or a long-running worker between visitors). */
+    public static function forget(): void
+    {
+        self::$fresh = null;
+        self::$grace = false;
     }
 
     /** Three hours on, then up to the next whole hour. */

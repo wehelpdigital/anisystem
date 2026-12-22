@@ -133,6 +133,24 @@ class MotherWriterController extends Controller
             ->map(fn ($k) => ['keyword' => $k->keyword, 'volume' => (int) $k->volume, 'used' => (int) $k->usedCount, 'difficulty' => $k->seoDifficulty])->values()]]);
     }
 
+    /**
+     * 2026-12-23: anee.io as the answer, for the mother app's own writers (Content growth and its
+     * review of the pages written before): the rule every page follows (PageWriter::solutionRules),
+     * the tools a page sends a farmer to (name, what it does, its page) and the words that name them.
+     */
+    public function pitch(Request $request)
+    {
+        if ($refused = $this->refuse($request)) {
+            return $refused;
+        }
+
+        return response()->json(['success' => true, 'data' => [
+            'rules' => \App\Services\PageWriter::solutionRules(),
+            'tools' => \App\Services\PageWriter::tools(),
+            'names' => \App\Services\PageWriter::toolNames(),
+        ]]);
+    }
+
     private function refuse(Request $request)
     {
         $token = (string) config('mother.media_token');

@@ -914,6 +914,8 @@ Route::post('/mother-api/writer', [App\Http\Controllers\MotherWriterController::
     ->withoutMiddleware([Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])->name('mother.writer.start');
 Route::get('/mother-api/writer/{id}', [App\Http\Controllers\MotherWriterController::class, 'state'])->whereNumber('id')->name('mother.writer.state');
 Route::get('/mother-api/keywords', [App\Http\Controllers\MotherWriterController::class, 'keywords'])->name('mother.keywords');
+// anee.io as the answer (2026-12-23): the rule and the tools, for the mother app's own writers
+Route::get('/mother-api/pitch', [App\Http\Controllers\MotherWriterController::class, 'pitch'])->name('mother.pitch');
 // The newsletter module as the mother app shows it: its server calls here with the shared token.
 Route::match(['get', 'post'], '/mother-api/newsletter/{path}', [App\Http\Controllers\NewsletterController::class, 'mother'])
     ->where('path', '.*')->withoutMiddleware([Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])->name('mother.newsletter');

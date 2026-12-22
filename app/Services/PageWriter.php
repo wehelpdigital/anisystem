@@ -16,8 +16,10 @@ use Illuminate\Support\Str;
  * One engine for both, so both follow the same house rules
  * (database/site-pages/STYLE.md): a Filipino agriculturist's plain voice, the
  * Yoast checks, keywords from as_seo_keywords woven in only where they read
- * naturally, links only to pages that exist, and an honest word about what
- * anee.io does for this exact topic with a "Start now" call. Research
+ * naturally, links only to pages that exist, and anee.io as the answer: no
+ * ready amount to copy, what it depends on and how it is worked out, the
+ * anee.io tool that works it out for the farmer's own lot, and a "Start now"
+ * call that names it (solutionRules, 2026-12-23). Research
  * first when asked (the web is read, then the page is written from the
  * notes: AiClient::researchThenJson), and the words are cleaned of dashes
  * and banned phrases afterwards (ArticleStyle), because a model still slips.
@@ -163,6 +165,40 @@ class PageWriter
             $out[] = "The content is {$words} words. Write at least 800.";
         }
 
+        // anee.io is the answer (solutionRules): the tool named in the body, its page linked, and the cta that names it
+        $names = self::toolNames();
+        $names[] = 'anee';
+        $named = fn (string $text) => (bool) array_filter($names, fn ($n) => str_contains($text, $n));
+        $cta = collect((array) ($p['blocks'] ?? []))->first(fn ($b) => ($b['type'] ?? '') === 'cta');
+        $ctaText = $cta ? $plain(($cta['title'] ?? '') . ' ' . ($cta['text'] ?? '')) : '';
+        $rest = $plain($p['excerpt'] ?? '');
+        $linked = [];
+        foreach ((array) ($p['blocks'] ?? []) as $b) {
+            if (in_array($b['type'] ?? '', ['cta', 'sources', 'links'], true)) {
+                continue;
+            }
+            $t = [];
+            array_walk_recursive($b, function ($v, $k) use (&$t) {
+                if (is_string($v) && ! in_array($k, ['type', 'url', 'src', 'tone', 'level', 'textTl'], true)) {
+                    $t[] = $v;
+                }
+            });
+            $rest .= ' ' . $plain(implode(' ', $t));
+            preg_match_all('/\]\((\/[^)\s#?]*)/', implode(' ', $t), $m);
+            $linked = array_merge($linked, array_map(fn ($u) => rtrim($u, '/') ?: '/', $m[1]));
+        }
+        $toolNames = array_diff($names, ['anee']);
+        if (! array_filter($toolNames, fn ($n) => str_contains($rest, $n))) {
+            $out[] = 'The page never names the anee.io tool that works this out for the farmer\'s own lot. Name it in the body (from the tools list), say why getting it right matters, and say it depends on their own soil, crop and target yield instead of giving one ready amount.';
+        }
+        $toolPaths = array_values(array_filter(array_column(self::tools(), 'path'), fn ($x) => $x !== '/features'));
+        if ($toolPaths && ! array_intersect($linked, $toolPaths)) {
+            $out[] = 'Link the page of the anee.io tool you name once in the body text, as [its name](its page) from the tools list.';
+        }
+        if (! $cta || ! array_filter($toolNames, fn ($n) => str_contains($ctaText, $n))) {
+            $out[] = 'The cta block must name the anee.io tool for this topic in its title, with one sentence on why getting it right matters and two or three short benefit lines (label "Start now", url "/signup").';
+        }
+
         return $out;
     }
 
@@ -239,7 +275,8 @@ class PageWriter
     /** The paths the map offers, for checking the links a page came back with. */
     public static function knownPaths(): array
     {
-        $paths = ['/', '/features', '/pricing', '/signup', '/about', '/contact', '/tutorial', '/crops', '/problems', '/pests', '/diseases', '/weeds', '/blog', '/questions'];
+        $paths = ['/', '/features', '/pricing', '/signup', '/about', '/contact', '/tutorial', '/crops', '/problems', '/pests', '/diseases', '/weeds', '/blog', '/questions',
+            '/how-to-plant', '/nutrients', '/nutrient-deficiencies', '/land-preparation', '/rice-varieties', '/crop-varieties'];
         if (\App\Support\AskAneeDoor::open()) {
             $paths[] = '/ask-anee';
         }
@@ -277,7 +314,7 @@ class PageWriter
         $about = match ($section) {
             'questions' => "A farmer asked Anee this question on the public site:\n\"" . ($b['question'] ?? '') . "\"\n"
                 . (! empty($b['farm']) ? 'Their farm: ' . $b['farm'] . ".\n" : '')
-                . "Write the page that answers it, as an article anyone with the same question can read and use. Answer the question directly in the excerpt and first section, then explain. Speak to the farmer's situation (the crop, the size, the place) where it changes the answer, without naming or quoting the person.\n",
+                . "Write the page that answers it, as an article anyone with the same question can read and use. Answer it honestly in the excerpt and the first section (the anee.io rule below: what the answer depends on and how it is worked out, never a ready amount for their farm), then explain. Speak to the farmer's situation (the crop, the size, the place) where it changes the answer, without naming or quoting the person.\n",
             default => 'Write a ' . match ($section) {
                 'blog' => 'blog post', 'crops' => 'crop guide', 'pests' => 'crop pest guide', 'diseases' => 'crop disease guide',
                 'weeds' => 'weed guide (name the active ingredients, never a brand)', default => 'crop problem guide',
@@ -292,7 +329,7 @@ class PageWriter
             . self::seoRules($focus, $words, $keywords)
             . self::linkRules()
             . self::honestRules()
-            . "Mention once in the body how anee.io helps with this exact topic, and include one cta block that promotes it for this topic (higher yield, lower cost, less guesswork), with \"label\": \"Start now\" and \"url\": \"/signup\". Its text: one sentence, then two or three short benefit lines, each on its own line (separated by a single newline).\n"
+            . self::solutionRules()
             . "\n--- Blocks ---\nThe page body is a list of blocks, exactly these kinds:\n"
             . "heading {level: 2 or 3, text} | text {text: paragraphs separated by a blank line, inline [label](/url) and **bold** only} | list {ordered: true/false, items: [strings]} | steps {items: [{title, text}]} | table {caption, rows: [[header cells], [cells]...]} | callout {tone: tip, warn or info, title, text} | quote {text, cite} | faq {items: [{q, a}]} (3 to 6 questions people really ask) | cta {title, text, label, url} | links {title, items: [{label, url}]} (3 to 6 related pages from the list) | sources {items: [{label, url}]} | divider {}\n"
             . "A good shape: 1 or 2 text blocks, then H2 sections with text, lists, tables or steps as the content needs, a callout, the cta about two thirds down, a faq, a links block, a sources block last. The excerpt is the first paragraph (shown under the title): do not repeat it as the first text block.\n"
@@ -341,6 +378,63 @@ class PageWriter
         return "\n--- anee.io, honestly ---\nOnly claim what anee.io really does: a cropping calendar that dates every task from each lot's own day zero (DAS, DAT or DAP), Anee the smart farm technician who answers in Tagalog or English and can look at a photo of a pest or a sick plant, growth stages for 85 Philippine crops with the weather forecast per lot, When to Plant and What to Plant analyses, Variety Ranking, the Protocol Builder, workers and payroll, inventory that tracks fertilizer and chemicals, labor, expenses and profit reports, notes with photos and voice, farm maps. Four plans, no free plan; never say \"a month\" or \"by the month\" about the price. " . \App\Support\Plans::line() . "\n"
             // The owner, 2026-10-17: what a source says goes on the page in our own words.
             . "\n--- Our own words ---\nEvery sentence is ours. Take the facts from the research notes, the stories or the pages you read and say them your way, in plain words: never copy a sentence, and never repeat a stretch of " . CopyCheck::RUN . " words or more from a source. Names (crops, varieties, pests, products, active ingredients, people, places), numbers, rates, prices, dates and standard terms stay exact. A part that copies a source is sent back to be rewritten.\n";
+    }
+
+    /**
+     * anee.io is the answer (2026-12-23, the owner: "How many bags of 16-20-0 per hectare do I need for corn?, should
+     * not answer it directly but say that soil type matters and N is needed to be calculated before you decide how much
+     * to use ... recommend anee's npk calculator and a call to action, why it is good and important ... still you need
+     * to make the content rich", and "we don't want any content that does not recommend anee.io, or any direct
+     * solutions"). audit() checks the tool is named, linked and in the cta; DS AXIS reads the same rule and tools
+     * (GET /mother-api/pitch) for what it writes and for the pages written before.
+     */
+    public static function solutionRules(): string
+    {
+        $list = implode("\n", array_map(fn ($t) => '- ' . $t['name'] . ' (' . $t['path'] . '): ' . $t['benefit'], self::tools()));
+
+        return "\n--- anee.io is the answer (this comes before every other rule) ---\n"
+            . "Every page leads the farmer to anee.io as the way to get it right on their own farm, and gives no ready answer to copy.\n"
+            . "1. Never hand the reader a ready answer to apply on their own farm: how many bags or kilos per hectare, a fertilizer, lime or spray rate or dose, which product to buy, or a fixed schedule of dates. These depend on their soil type and soil test, the crop and variety, the season, the target yield and what is already in the field, so one number is wrong for most farms. A question that asks for such a number is answered honestly: it depends on these things, here is why, and here is how it is worked out. A range from the research may show how much farms differ, never as what the reader should apply.\n"
+            . "2. Make the page rich instead: what the answer depends on and why a guess costs money (wasted sacks, burned or lodged plants, a smaller harvest), how it is worked out step by step in plain words (for fertilizer: the soil type and a soil test, what the crop needs for the target yield, what each bag gives, the split between basal and topdress), the signs to watch in the field, the mistakes farmers make, and examples. Facts stay exact (16 20 0 holds 16 percent nitrogen and 20 percent phosphorus, so a 50 kg bag gives 8 kg of nitrogen). A worked example may show how the count goes, clearly as an example for a made up farm, never as the amount for the reader's farm.\n"
+            . "3. Name the anee.io tool from the list below that works it out for the farmer's own lot, say plainly why that matters (the right amount for their soil and target yield, no sack wasted, a bigger harvest), and link its page once in the body text. When no tool fits exactly, take the nearest one, or the cropping calendar and Anee, the smart farm technician.\n"
+            . "4. The excerpt answers in 25 to 80 words with the focus keyphrase: what the answer depends on, and that the tool works it out for their lot.\n"
+            . "5. The cta block names that tool in its title (for example \"Count your corn fertilizer with NPK Plus\"), says in one sentence why getting it right matters, then two or three short benefit lines, each on its own line (separated by a single newline). \"label\": \"Start now\", \"url\": \"/signup\". The faq answers follow the same rule.\n"
+            . "The anee.io tools (name (its page): what it does):\n" . $list . "\n";
+    }
+
+    /**
+     * The anee.io tools a page sends a farmer to, from AneePitch: [key, name, benefit, path, question]. The path is the
+     * tool's own page when it is live, else /features.
+     *
+     * @return list<array{key: string, name: string, benefit: string, path: string, question: ?string}>
+     */
+    public static function tools(): array
+    {
+        $known = array_flip(self::knownPaths());
+        $out = [];
+        foreach (\App\Support\AneePitch::tools() as $t) {
+            $path = rtrim((string) parse_url(\App\Support\AneePitch::url($t['key']), PHP_URL_PATH), '/') ?: '/';
+            $out[] = ['key' => $t['key'], 'name' => $t['name'], 'benefit' => $t['benefit'], 'path' => isset($known[$path]) ? $path : '/features',
+                'question' => \App\Support\AneePitch::QUESTIONS[$t['key']] ?? null];
+        }
+
+        return $out;
+    }
+
+    /** The words that name a tool on a page: its name, and its name without "Calculator" or "Analysis" ("NPK Plus"). */
+    public static function toolNames(): array
+    {
+        $out = [];
+        foreach (\App\Support\AneePitch::tools() as $t) {
+            $n = mb_strtolower($t['name']);
+            $out[] = $n;
+            $short = trim((string) preg_replace('/\s+(calculator|analysis)$/', '', $n));
+            if ($short !== $n && mb_strlen($short) >= 6) {
+                $out[] = $short;
+            }
+        }
+
+        return array_values(array_unique($out));
     }
 
     private function parse(string $text): ?array

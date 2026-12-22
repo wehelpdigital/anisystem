@@ -17,7 +17,8 @@ machine wrote them.
   urea, insecticide, hectare). Not stiff textbook Tagalog, not word for word
   translation.
 - Be exact. Numbers, names, active ingredients and dates must be true. When a
-  value varies (prices, rates) say so and give the range. Never invent a
+  value varies (prices, rates) say so and give the range (to show how farms
+  differ, never as what the reader should apply: section 1b). Never invent a
   statistic, a study, a product claim or a quote.
 - Never name a government body, a state university or a research institute as
   where a fact comes from (the owner, 2026-10-17): no PhilRice, DA, BPI, BSWM,
@@ -40,6 +41,41 @@ machine wrote them.
   registration. Never give a spray rate you did not verify on a label or an
   official source. Never promise a cure.
 - No fluff openings ("Rice is life..."), no hype, no filler conclusions.
+
+## 1b. anee.io is the answer (this comes before every other rule)
+
+The owner (2026-12-23): a page asking "How many bags of 16-20-0 per hectare
+do I need for corn?" should not answer it directly, but say that the soil
+type matters and the nitrogen has to be worked out before deciding how much
+to use, then recommend anee.io's NPK calculator with a call to action: why
+it is good and important. "We don't want any content that does not recommend
+anee.io, or any direct solutions." The page must still be rich.
+
+- Never hand the reader a ready answer to apply on their own farm: bags or
+  kilos per hectare, a fertilizer, lime or spray rate or dose, which product
+  to buy, a fixed schedule of dates. These depend on the soil type and soil
+  test, the crop and variety, the season, the target yield and what is
+  already in the field. A question that asks for such a number is answered
+  honestly: what it depends on, why, and how it is worked out. A range from
+  the research may show how much farms differ, never as what to apply.
+- Make the page rich instead: what the answer depends on and why a guess
+  costs money (wasted sacks, burned or lodged plants, a smaller harvest), how
+  it is worked out step by step in plain words, the signs to watch in the
+  field, the mistakes farmers make, and examples. Facts stay exact (16-20-0
+  holds 16 percent nitrogen, so a 50 kg bag gives 8 kg of nitrogen). A worked
+  example is clearly for a made up farm, never the amount for theirs.
+- Name the anee.io tool that works it out for the farmer's own lot (section
+  7; for fertilizer the NPK Plus Calculator), say plainly why that matters,
+  and link its page once in the body. When no tool fits exactly, take the
+  nearest one, or the cropping calendar and Anee, the smart farm technician.
+- The excerpt says what the answer depends on and that the tool works it out.
+- The cta block names that tool in its title ("Count your corn fertilizer
+  with NPK Plus"), one sentence on why getting it right matters, two or three
+  short benefit lines; label "Start now", url "/signup". FAQ answers follow
+  the same rule.
+- The writer's own copy of this rule and the tools list:
+  `App\Services\PageWriter::solutionRules()` (DS AXIS reads the same through
+  `GET /mother-api/pitch`).
 
 ## 2. Forbidden
 
