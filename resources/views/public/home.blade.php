@@ -1874,7 +1874,7 @@
                             @if ($n)<span class="hg-count">{{ $n }} {{ $sec === 'blog' ? 'stories' : 'guides' }}</span>@endif
                         </div>
                         <a href="{{ $SP::pageUrl($lead) }}" class="hg-lead">
-                            <img src="{{ $leadSrc }}" alt="{{ $leadHero['alt'] ?? $lead->title }}" loading="lazy" width="1200" height="675" referrerpolicy="no-referrer">
+                            <img src="{{ $leadSrc }}" alt="{{ $leadHero['alt'] ?? $lead->title }}" loading="lazy" width="1200" height="675" referrerpolicy="no-referrer" data-news-pic>
                             <span class="hg-lead-in">
                                 @if ($lead->category)<span class="hg-cat">{{ $lead->category }}</span>@endif
                                 <b>{{ $lead->title }}</b>
@@ -1885,7 +1885,7 @@
                         <ul class="hg-rows">
                             @foreach ($pages->slice(1)->take(4) as $p)
                                 <li><a href="{{ $SP::pageUrl($p) }}" class="hg-row">
-                                    <img src="{{ $guideThumb($p) }}" alt="{{ (is_array($p->heroImage) ? ($p->heroImage['alt'] ?? '') : '') ?: $p->title }}" aria-hidden="true" loading="lazy" width="96" height="72" referrerpolicy="no-referrer">
+                                    <img src="{{ $guideThumb($p) }}" alt="{{ (is_array($p->heroImage) ? ($p->heroImage['alt'] ?? '') : '') ?: $p->title }}" aria-hidden="true" loading="lazy" width="96" height="72" referrerpolicy="no-referrer" data-news-pic>
                                     <span>@if ($p->category)<small>{{ $p->category }}</small>@endif<b>{{ $SP::shortTitle($p) }}</b></span>
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 </a></li>

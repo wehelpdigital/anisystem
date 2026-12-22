@@ -234,7 +234,7 @@
                 @elseif ($heroSrc)
                     <figure class="sp-figure mt-7 {{ $isFeature ? 'is-product' : '' }}">
                         {{-- A news roundup's picture is the original report's: shown from there, credited and linked to it. --}}
-                        <img src="{{ $heroSrc }}" @if ($heroSet) srcset="{{ $heroSet }}" sizes="(min-width: 1152px) 1088px, calc(100vw - 2rem)" @endif alt="{{ $hero['alt'] ?? $page->title }}" width="1600" height="{{ $isFeature ? 850 : 800 }}" fetchpriority="high" referrerpolicy="no-referrer">
+                        <img src="{{ $heroSrc }}" @if ($heroSet) srcset="{{ $heroSet }}" sizes="(min-width: 1152px) 1088px, calc(100vw - 2rem)" @endif alt="{{ $hero['alt'] ?? $page->title }}" width="1600" height="{{ $isFeature ? 850 : 800 }}" fetchpriority="high" referrerpolicy="no-referrer" data-news-pic>
                         @if (trim((string) ($hero['credit'] ?? '')) !== '')<figcaption>{{ $tl ? 'Larawan:' : 'Photo:' }} {!! $S::inline($hero['credit']) !!}</figcaption>@endif
                     </figure>
                 @endif

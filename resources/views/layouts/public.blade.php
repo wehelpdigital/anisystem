@@ -55,6 +55,22 @@
             }, 600);
         });
     </script>
+    {{-- A news picture is shown from the newsroom that took it, and a newsroom's site can go down (philnews.ph,
+         2026-12-22, a roundup's top picture showed as broken). One that fails stands in with our own field photo and
+         its credit line hides. Only tags marked data-news-pic: a weed or pest photo must never become a field.
+         Pictures inside a story remove themselves instead (blocks.blade.php). Listened for from the head, so a
+         failure before the page is whole is not missed. --}}
+    <script>
+        window.addEventListener('error', function (e) {
+            var im = e.target;
+            if (!im || im.tagName !== 'IMG' || !im.hasAttribute('data-news-pic') || im.hasAttribute('data-stood-in')) return;
+            im.setAttribute('data-stood-in', '');
+            im.removeAttribute('srcset');
+            im.src = @json(asset('images/site/fields-aerial-800.webp'));
+            var cap = im.closest('figure') && im.closest('figure').querySelector('figcaption');
+            if (cap) cap.hidden = true;
+        }, true);
+    </script>
     {{-- A page that writes its whole title (the guides: "... | anee.io") says so. --}}
     @php
         // A page that writes its whole title (the guides) says so; every other
