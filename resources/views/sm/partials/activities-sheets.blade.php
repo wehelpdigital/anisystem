@@ -206,8 +206,9 @@
                  that is where a new activity starts (the owner, 2026-11-06),
                  and it saves as no lot. --}}
             <div id="activityLotsWrap">
-                <span class="form-label">Lot
-                    <span class="text-gray-400 font-normal">(N/A when the task is not about a lot, like preparing equipment)</span>
+                {{-- An irrigation may take several lots (board.js fitLotsToMode says so here). --}}
+                <span class="form-label"><span id="activityLotsWord">Lot</span>
+                    <span class="text-gray-400 font-normal" id="activityLotsHint">(N/A when the task is not about a lot, like preparing equipment)</span>
                 </span>
                 <div id="activityLotsContainer" class="flex flex-wrap gap-2">
                     <button type="button" class="chip is-selected" id="activityLotNa" aria-pressed="true" data-chip-manual title="Not applicable">N/A</button>
@@ -225,8 +226,8 @@
                     <button type="button" class="chip chip-dashed" id="quickAddLotBtn" data-chip-manual>+ New lot</button>
                     @endunless
                 </div>
-                {{-- Said only when it matters: an activity already saved
-                     against several lots is about to become one. --}}
+                {{-- Said only when it matters: an activity with several lots
+                     that is not an irrigation is about to keep one. --}}
                 <p class="form-hint act-lot-warn hidden" id="activityLotNarrow"></p>
                 {{-- A lot made here is the same lot the Lots module makes.
 

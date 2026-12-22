@@ -4340,19 +4340,58 @@ document.addEventListener('DOMContentLoaded', () => {
            the lens is in, whether a Day-0 anchor means anything, whether
            there is a transplant to mark — is a fact about the ground, and
            two lots on different crops cannot both be the answer. Tapping the
-           chosen one again lets it go, which lands on N/A. */
+           chosen one again lets it go, which lands on N/A.
+           Irrigation is the exception (the owner, 2026-12-23): one turn of the
+           water runs over several lots and asks none of those questions, so
+           there every lot turns on and off by itself, and N/A clears them all. */
         const wasOn = !!chip && chip.classList.contains('is-selected');
-        $qsa('#activityLotsContainer .lot-chip').forEach((c) => {
-            c.classList.remove('is-selected');
-            c.setAttribute('aria-pressed', 'false');
-        });
-        if (chip && !wasOn) {
-            chip.classList.add('is-selected');
-            chip.setAttribute('aria-pressed', 'true');
+        if (chip && manyLots()) {
+            chip.classList.toggle('is-selected', !wasOn);
+            chip.setAttribute('aria-pressed', wasOn ? 'false' : 'true');
+        } else {
+            markLots(chip && !wasOn ? [parseInt(chip.getAttribute('data-lot-id'), 10)] : []);
         }
+        LOTS_LET_GO = [];
         sayLotNarrowed(false);
         refreshActivityModalLotState();
     });
+
+    /** Several lots on one activity: irrigation only. */
+    function manyLots() { return activityMode === 'irrigation'; }
+    function markLots(ids) {
+        $qsa('#activityLotsContainer .lot-chip').forEach((c) => {
+            const on = ids.includes(parseInt(c.getAttribute('data-lot-id'), 10));
+            c.classList.toggle('is-selected', on);
+            c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+    }
+    /* Leaving Irrigation with several lots picked keeps the first and names the
+       rest; coming back brings them all back, as does switching an activity
+       saved with several lots to Irrigation. */
+    let LOTS_LET_GO = [];
+    function fitLotsToMode() {
+        const picked = getActivityLotIds();
+        if (manyLots()) {
+            const back = LOTS_LET_GO.length > 1 ? LOTS_LET_GO : (LOTS_WERE.length > 1 ? LOTS_WERE : []);
+            LOTS_LET_GO = [];
+            sayLotNarrowed(false);
+            if (back.length && picked.every((id) => back.includes(id)) && picked.length < back.length) {
+                markLots(back);
+                refreshActivityModalLotState();
+            }
+        } else if (picked.length > 1) {
+            LOTS_LET_GO = picked;
+            markLots([picked[0]]);
+            sayLotNarrowed(true, picked.map((id) => LOT_NAMES[id] || ('Lot #' + id)));
+            refreshActivityModalLotState();
+        }
+        const word = $id('activityLotsWord'), hint = $id('activityLotsHint');
+        if (word) word.textContent = manyLots() ? 'Lots' : 'Lot';
+        if (hint) {
+            if (!hint.dataset.said) hint.dataset.said = hint.textContent;
+            hint.textContent = manyLots() ? '(pick every lot this water goes to)' : hint.dataset.said;
+        }
+    }
 
     /* An activity saved before this rule keeps all of its lots until somebody
        edits it — at which point the form can only hold one, so it says so
@@ -4363,24 +4402,22 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!el) return;
         el.classList.toggle('hidden', !show);
         if (show) {
-            el.textContent = 'This activity was saved with ' + names.length + ' lots ('
-                + names.join(', ') + '). An activity now has one lot. Pick one, '
-                + 'and saving keeps only that lot.';
+            el.textContent = 'This activity has ' + names.length + ' lots ('
+                + names.join(', ') + '). Only an irrigation can have several lots. '
+                + 'Saving keeps ' + names[0] + '. Pick another lot to keep that one instead.';
         }
     }
 
     function setActivityLots(lotIds) {
         const ids = (lotIds || []).map(Number).filter((n) => !Number.isNaN(n));
         LOTS_WERE = ids.slice();
-        // The first is kept; the rest are named in a line under the chips so
-        // nothing disappears without being mentioned.
-        const keep = ids.length ? ids[0] : null;
-        $qsa('#activityLotsContainer .lot-chip').forEach((c) => {
-            const on = parseInt(c.getAttribute('data-lot-id'), 10) === keep;
-            c.classList.toggle('is-selected', on);
-            c.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        sayLotNarrowed(ids.length > 1, ids.map((id) => LOT_NAMES[id] || ('Lot #' + id)));
+        LOTS_LET_GO = [];
+        // An irrigation keeps them all. Anything else keeps the first, and the
+        // rest are named in a line under the chips so nothing disappears
+        // without being mentioned.
+        const many = manyLots();
+        markLots(many ? ids : ids.slice(0, 1));
+        sayLotNarrowed(!many && ids.length > 1, ids.map((id) => LOT_NAMES[id] || ('Lot #' + id)));
         paintLotNa();
     }
 
@@ -5157,6 +5194,7 @@ document.addEventListener('DOMContentLoaded', () => {
             : irr ? 'e.g. Irrigate Lot A, Day 20 to 35'
             : 'e.g. Basal fertilizer');
         if (!task) setActivityImages([]);   // reference images are task-only
+        fitLotsToMode();
         refreshDayZeroToggleVisibility();
         // Animate whichever mode-specific field is now visible.
         animateField($id('activityTypeWrap'));
