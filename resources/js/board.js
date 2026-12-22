@@ -7482,6 +7482,23 @@ document.addEventListener('DOMContentLoaded', () => {
             });
     }
 
+    /* A day or a task as a picture to send to a worker. The drawing is a file
+       of its own (day-image.js), fetched the first time somebody asks. */
+    let dayImageFile = null;
+    function saveAsImage(what) {
+        dayImageFile ||= new Promise((ok, no) => {
+            if (window.aneeDayImage) { ok(); return; }
+            const s = document.createElement('script');
+            s.src = SRV.DAY_IMAGE_JS;
+            s.onload = () => ok();
+            s.onerror = () => { dayImageFile = null; s.remove(); no(new Error('This could not open. Check your signal and try again.')); };
+            document.head.appendChild(s);
+        });
+        return dayImageFile.then(() => {
+            if (!window.aneeDayImage.open({ ...what, season: SRV.SEASON_TITLE })) toast('There is nothing on this day to put in a picture.', 'error');
+        }).catch((err) => toast(err.message, 'error'));
+    }
+
     // Day overflow menu (phones). Rows forward to the real date-header buttons,
     // which stay in the DOM (desktop-only visually), so no handler is duplicated.
     let dayMenuDate = null;
@@ -7518,6 +7535,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (cls === 'add-income') {
             const date = dayMenuDate;
             setTimeout(() => openDayIncome(date), 260);
+            return;
+        }
+        if (cls === 'save-image') {
+            const date = dayMenuDate;
+            setTimeout(() => saveAsImage({ date }), 260);
             return;
         }
         if (cls === 'email-day') {
@@ -8603,6 +8625,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (action === 'edit') { const done = spinBtn(kebab); openEditActivitySheet(id).finally(() => done && done()); }
             else if (action === 'duplicate') { const done = spinBtn(kebab); duplicateActivity(id, name).finally(() => done && done()); }
             else if (action === 'email') openEmailWho({ activityId: id, name });
+            else if (action === 'image') setTimeout(() => saveAsImage({ id }), 220);
             else if (action === 'advanced') openAdvancedInfo(id, name);
             else if (action === 'tag') openActivityTagSheet(id, name);
             else if (action === 'draft') moveActivityToDrafts(id, name);

@@ -163,6 +163,8 @@ window.__BOARD = {
     GW_LIST_URL: @json(route('workers.global.list')),
     x_savedWeatherDates: @json($savedWeatherDates ?? []),
     x_sm_weather_saved: @json(e(route('sm.weather.saved'))),
+    DAY_IMAGE_JS: @json(\Illuminate\Support\Facades\Vite::asset('resources/js/day-image.js')),
+    SEASON_TITLE: @json($schedule->title),
     x_sm_email_audience: @json(route('sm.email.audience')),
     x_sm_email_activity: @json(route('sm.email.activity')),
     x_sm_email_day: @json(route('sm.email.day')),

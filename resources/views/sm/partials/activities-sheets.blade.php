@@ -33,22 +33,15 @@
      * by asking whether THIS day has a reading stored.
      *
      * Owners are never in a worker context, so this is always true for them. */
-    $dayMenuStaticRows = ! $isWorker
-        || $mayEdit
-        || $mayNote
-        || \App\Support\WorkerContext::canWriteModule('camera')
-        || \App\Support\WorkerContext::canWriteModule('video')
-        || \App\Support\WorkerContext::canWriteModule('voice')
-        || \App\Support\WorkerContext::canWriteModule('draw')
-        || \App\Support\WorkerContext::canWriteModule('maps')
-        || \App\Support\WorkerContext::canWriteModule('inventory');
+    // "Save as image" is a read and is offered to everyone (2026-12-22), so no day's dots open onto nothing.
+    $dayMenuStaticRows = true;
 
     /* The card sheet's twin question, counted rather than asserted so that
      * the day somebody gates the last surviving row, the dots go with it.
      * "Advanced info" — what went on this ground before — is a read and is
      * offered to everyone, so as the sheet stands today this is never zero
      * and an activity keeps its dots at every access level. */
-    $cardMenuRows = 1;
+    $cardMenuRows = 2;   // past work here, save as image
     if (! $isWorker || $mayEdit) {
         $cardMenuRows += 7;   // edit, move, duplicate, email, tag, draft, delete
     }
@@ -1415,6 +1408,11 @@
          exactly what "notes only" buys, so those rows follow $mayNote. Money,
          markers and moving the day are the plan, and follow $mayEdit. --}}
     <div class="sheet-body space-y-1">
+        {{-- A picture of the day to send to a worker (day-image.js). A read: anybody who sees the day may keep it. --}}
+        <button type="button" class="day-menu-action w-full flex items-center gap-3 rounded-xl px-3 py-3 text-left font-semibold text-gray-700 hover:bg-gray-50" data-action="save-image">
+            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><circle cx="8.8" cy="9.2" r="1.6"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 17l4.8-4.8a1.5 1.5 0 012.1 0L18 19.3M14 15.2l1.6-1.6a1.5 1.5 0 012.1 0l2.8 2.8"/></svg>
+            Save as image
+        </button>
         @if (! \App\Support\WorkerContext::activeGrant() || $mayNote)
         {{-- Telling people about a day is not writing on it. This row follows
              $mayEdit like the money rows do: speaking to the farm in its own
@@ -1638,6 +1636,7 @@
             @if (! \App\Support\WorkerContext::activeGrant() || $mayEdit)
             <button type="button" class="btn btn-ghost justify-start!{{ $sheetLock }}" data-card-menu-action="duplicate" @disabled(! $mayEdit) @if(! $mayEdit) title="{{ $whyNoEdit }}" @endif>Duplicate</button>
             @endif
+            <button type="button" class="btn btn-ghost justify-start!" data-card-menu-action="image">Save as image</button>
             @if (! \App\Support\WorkerContext::activeGrant() || $mayEdit)
             <button type="button" class="btn btn-ghost justify-start!{{ $sheetLock }}" data-card-menu-action="email" data-needs-line="Emailing this activity" @disabled(! $mayEdit) @if(! $mayEdit) title="{{ $whyNoEdit }}" @endif>Email this activity</button>
             @endif
@@ -1653,6 +1652,25 @@
             <button type="button" class="btn btn-ghost justify-start! text-red-600!{{ $sheetLock }}" data-card-menu-action="delete" @disabled(! $mayEdit) @if(! $mayEdit) title="{{ $whyNoEdit }}" @endif>Delete</button>
             @endif
         </div>
+    </div>
+</div>
+
+{{-- ============== SAVE AS IMAGE: a day, or one task, to send (day-image.js) ============== --}}
+<div class="sheet hidden" id="dayImageSheet" style="--sheet-width:34rem">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+        <h3 class="sheet-title truncate">Save as image</h3>
+        <button type="button" data-sheet-close class="btn-ghost p-2 rounded-full" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-body">
+        <div class="di-parts" id="dayImageParts" role="group" aria-label="What the picture shows"></div>
+        <p class="di-say" id="dayImageSay" aria-live="polite"></p>
+        <div class="di-stage" id="dayImageStage"></div>
+    </div>
+    <div class="sheet-footer">
+        <button type="button" class="btn btn-white hidden" id="dayImageCopy">Copy image</button>
+        <button type="button" class="btn btn-white" id="dayImageSave">Save image</button>
+        <button type="button" class="btn btn-primary hidden" id="dayImageSend">Send</button>
     </div>
 </div>
 

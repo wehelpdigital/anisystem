@@ -4042,3 +4042,30 @@ html.dark .cal-chip.type-service svg { color: #f3a257; }
     background: #f5c518;
 }
 .readiness-row.is-blocking .readiness-dot { background: #ef4444; }
+
+/* ---------- Save as image: a day or a task as a picture (day-image.js, 2026-12-22) ---------- */
+.di-parts { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .7rem; }
+.di-parts[hidden] { display: none; }
+.di-part { display: inline-flex; align-items: center; min-height: 2.4rem; padding: .3rem .85rem; border-radius: 999px;
+    border: 1px solid #cfd8c4; background: transparent; color: #55624a; font-size: .84rem; font-weight: 700; cursor: pointer;
+    transition: background-color .2s, border-color .2s, color .2s, transform .15s; }
+.di-part svg { width: 0; height: .95rem; opacity: 0; transition: width .2s cubic-bezier(.22,1,.36,1), opacity .2s, margin .2s; }
+.di-part[aria-pressed="true"] { background: #e6f2d9; border-color: #9dc276; color: #2f5418; }
+.di-part[aria-pressed="true"] svg { width: .95rem; margin-right: .35rem; opacity: 1; }
+.di-part:active { transform: scale(.96); }
+.di-part:focus-visible { outline: 2px solid #6b9f3d; outline-offset: 2px; }
+.di-say { font-size: .82rem; line-height: 1.45; color: var(--color-gray-500); margin: 0 0 .8rem; }
+.di-stage { transition: opacity .2s; }
+.di-stage.is-working { opacity: .45; }
+.di-pic { margin: 0; animation: diIn .32s cubic-bezier(.22,1,.36,1) both; }
+.di-pic + .di-pic { margin-top: 1rem; }
+.di-pic img { display: block; width: 100%; height: auto; border-radius: .9rem; border: 1px solid var(--color-gray-200); }
+.di-pic figcaption { margin-top: .35rem; text-align: center; font-size: .76rem; font-weight: 700; color: var(--color-gray-500); }
+.di-wait { height: 22rem; border-radius: .9rem; background: linear-gradient(100deg, #eef3e7 35%, #f8fbf4 50%, #eef3e7 65%) 0 0 / 220% 100%; animation: diWait 1.2s linear infinite; }
+.di-none { padding: 2.5rem 1rem; text-align: center; color: var(--color-gray-500); font-size: .9rem; }
+@keyframes diIn { from { opacity: 0; transform: translateY(8px); } }
+@keyframes diWait { to { background-position: -220% 0; } }
+@media (prefers-reduced-motion: reduce) { .di-part, .di-part svg, .di-stage { transition: none; } .di-pic, .di-wait { animation: none; } }
+html.dark .di-part { border-color: #3a4a2b; color: #aebd9d; }
+html.dark .di-part[aria-pressed="true"] { background: #26331b; border-color: #4d7a2c; color: #c5e3a3; }
+html.dark .di-wait { background-image: linear-gradient(100deg, #1d2716 35%, #263320 50%, #1d2716 65%); }
