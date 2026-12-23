@@ -773,7 +773,7 @@
                 @endforeach
             </div>
             <div class="avn-auto-cta reveal">
-                <a href="{{ route('how') }}#hw-step-auto" class="btn btn-accent btn-lg hp-go">See how Anee Auto works {!! $arrow !!}</a>
+                <a href="{{ route('how.auto') }}" class="btn btn-accent btn-lg hp-go">See how Anee Auto works {!! $arrow !!}</a>
                 <p>Anee Auto is priced per lot for the whole season. The app shows the price before you start, and its credits cover her planning, her daily readings and your questions.</p>
             </div>
         </div>

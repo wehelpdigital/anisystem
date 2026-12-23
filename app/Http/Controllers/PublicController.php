@@ -59,7 +59,8 @@ class PublicController extends Controller
     /** How It Works: the season in seven steps (App\Support\HowItWorks). */
     public function how()
     {
-        return view('public.how');
+        // The live counts (tools, crops, varieties, products), the same ones the farm app pages show.
+        return view('public.how', ['facts' => $this->landingFacts()]);
     }
 
     /** Why Anee (2026-10-22): what she reads before she answers, beside a general AI chat app. */
