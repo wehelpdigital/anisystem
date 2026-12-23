@@ -58,10 +58,6 @@
         ['Market prices', '#67e8f9', $P['trend'], ['Farmgate', 'Price trend', 'Best weeks']],
     ];
 
-    // What the core is doing, one line at a time under it.
-    $hxSays = ['Reading your lot and its crop', 'Checking the forecast for your spot', "Weighing 20 years of your town's weather",
-        'Watching the ENSO outlook', 'Matching varieties to your soil', 'Timing the fertilizer and the water'];
-
     // The shifting cards: [tool key, fallback name, its answer, what the farmer gains, the little picture].
     $hxCards = [
         ['when', 'When to Plant Analysis', 'The window with the best start and the safest harvest', 'Safer harvest', 'cal'],
@@ -274,7 +270,7 @@
 
             {{-- The engine. The streams are drawn on the two canvases by the script at the foot of the page; everything
                  else is plain markup, so it reads (and prints) without the script. --}}
-            <div class="hx-engine animate-fade-up" style="animation-delay:.16s" data-hx-engine data-says='@json($hxSays)'>
+            <div class="hx-engine animate-fade-up" style="animation-delay:.16s" data-hx-engine>
                 <canvas class="hx-flow" aria-hidden="true"></canvas>
                 <canvas class="hx-flow is-top" aria-hidden="true"></canvas>
 
@@ -312,11 +308,7 @@
                         </span>
                         <span class="hx-ring is-front"><span class="hx-tilt"><span class="hx-disk"></span></span></span>
                     </div>
-                    <div class="hx-who">
-                        <img src="{{ $face }}" alt="" width="40" height="40">
-                        <span><b>Anee is weighing it all</b><small data-hx-say>{{ $hxSays[0] }}</small></span>
-                    </div>
-                    <p class="hx-cap"><b>2</b>Anee weighs it all</p>
+                    <p class="hx-cap"><b>2</b>Deep Data Analysis</p>
                 </div>
 
                 <div class="hx-col hx-out">
@@ -329,7 +321,6 @@
                             </article>
                         @endforeach
                     </div>
-                    <p class="hx-cap"><b>3</b>Answers in your tools</p>
                 </div>
 
                 <div class="hx-col hx-farm">
@@ -400,8 +391,8 @@
                         <div class="hx-yield-top"><span>Your harvest</span><b data-hx-state>Planting</b></div>
                         <div class="hx-bar"><i data-hx-bar style="--v: 0"></i></div>
                     </div>
-                    <p class="hx-cap"><b>4</b>A bigger harvest</p>
                 </div>
+                <p class="hx-cap hx-cap-end"><b>3</b>Farmers using Anee increase their yield</p>
             </div>
 
             <div class="hx-go animate-fade-up" style="animation-delay:.24s">
@@ -710,7 +701,10 @@
     .hx-cap b { flex: none; display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 999px; background: var(--hp-sun); color: #2b2100; font-size: .66rem; letter-spacing: 0; }
     @media (min-width: 640px) { .hx-cap { font-size: .72rem; } .hx-cap b { width: 1.35rem; height: 1.35rem; font-size: .72rem; } }
     @media (min-width: 1024px) { .hx-cap { position: absolute; left: 50%; bottom: 0; margin: 0; transform: translateX(-50%); white-space: nowrap; } }
-    @media (max-width: 1023.98px) { .hx-out, .hx-farm { justify-content: flex-end; } }
+    @media (max-width: 1023.98px) { .hx-out, .hx-farm { justify-content: flex-end; } .hx-mid .hx-cap { margin-top: 2.6rem; } }
+    /* The last caption sits under the cards and the farmer together. */
+    .hx-cap-end { position: relative; z-index: 3; grid-column: 1 / -1; margin-top: -.4rem; }
+    @media (min-width: 1024px) { .hx-cap-end { position: static; grid-column: 3 / 5; grid-row: 1; align-self: end; transform: none; margin: 0 auto; } }
 
     /* the data, a cloud of chips that each send their bits to the core */
     .hx-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem .35rem; max-width: 34rem; margin: 0; padding: 0; list-style: none; }
@@ -730,9 +724,9 @@
     @keyframes hxBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
 
     /* the core: an emerald brain with a lit disk round it, not a black hole */
-    .hx-core { --core: 6.6rem; position: relative; width: var(--core); height: var(--core); margin: 1.4rem 0 .2rem; }
-    @media (min-width: 640px) { .hx-core { --core: 8rem; } }
-    @media (min-width: 1024px) { .hx-core { --core: 9rem; margin-top: 1rem; } }
+    .hx-core { --core: 7.4rem; position: relative; width: var(--core); height: var(--core); margin: 2rem 0 .2rem; }
+    @media (min-width: 640px) { .hx-core { --core: 8.6rem; } }
+    @media (min-width: 1024px) { .hx-core { --core: 10rem; margin: 0; } }
     .hx-core > span { position: absolute; display: block; border-radius: 50%; pointer-events: none; }
     .hx-glow { inset: -55%; background: radial-gradient(circle, rgb(245 197 24 / .30) 0%, rgb(120 200 70 / .16) 34%, transparent 66%); animation: hxBreathe 4.5s ease-in-out infinite; }
     .hx-orbit { border: 1px dashed rgb(253 230 138 / .32); }
@@ -761,13 +755,6 @@
     @keyframes hxBreathe { 0%, 100% { opacity: .75; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
     @keyframes hxDash { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
     @keyframes hxNode { 0%, 100% { opacity: .45; transform: scale(.8); } 45% { opacity: 1; transform: scale(1.25); } }
-    .hx-who { position: relative; z-index: 5; display: flex; align-items: center; gap: .55rem; margin-top: 1.9rem; padding: .35rem .85rem .35rem .35rem; border-radius: 999px;
-        background: rgb(14 26 9 / .8); box-shadow: inset 0 0 0 1px rgb(245 197 24 / .32); text-align: left; }
-    @media (min-width: 1024px) { .hx-who { margin-top: 2.6rem; } }
-    .hx-who img { width: 2rem; height: 2rem; border-radius: 999px; flex: none; box-shadow: 0 0 0 2px rgb(245 197 24 / .7); }
-    .hx-who b { display: block; font-size: .76rem; font-weight: 800; color: #fff; }
-    .hx-who small { display: block; min-width: 12.5rem; font-size: .72rem; color: #c9d8b8; transition: opacity .28s var(--hp-ease), transform .28s var(--hp-ease); }
-    .hx-who small.is-swap { opacity: 0; transform: translateY(4px); }
 
     /* the cards, shifting: the front one flies off to the farmer, the next comes forward */
     .hx-deck { position: relative; width: 100%; max-width: 15.5rem; height: 10.6rem; margin-top: .7rem; }
@@ -1052,7 +1039,6 @@
     const core = root.querySelector('[data-hx-core]');
     const deck = root.querySelector('[data-hx-deck]');
     const farmer = root.querySelector('[data-hx-farmer]');
-    const say = root.querySelector('[data-hx-say]');
     const toast = root.querySelector('[data-hx-toast]');
     const bar = root.querySelector('[data-hx-bar]');
     const state = root.querySelector('[data-hx-state]');
@@ -1062,8 +1048,6 @@
     const html = document.documentElement;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || html.classList.contains('sm-still');
     const lite = html.classList.contains('sm-lite');
-    let says = [];
-    try { says = JSON.parse(root.dataset.says || '[]'); } catch (_) { says = []; }
     const bits = chips.map((c) => (c.dataset.t || '').split('|').filter(Boolean));
     const cols = chips.map((c) => c.dataset.c || '#fde68a');
 
@@ -1223,12 +1207,6 @@
         farmer.classList.remove('is-ping'); void farmer.offsetWidth; farmer.classList.add('is-ping');
         clearTimeout(farmer._t); farmer._t = setTimeout(() => farmer.classList.remove('is-ping'), 650);
     }
-    let si = 0;
-    function sayNext() {
-        if (!says.length) return;
-        say.classList.add('is-swap');
-        setTimeout(() => { si = (si + 1) % says.length; say.textContent = says[si]; say.classList.remove('is-swap'); }, 280);
-    }
 
     measure();
     if (window.ResizeObserver) new ResizeObserver(() => measure()).observe(root);
@@ -1244,8 +1222,8 @@
     // Chips come in when the engine first shows.
     root.classList.add('is-wait');
     const RATE = lite ? { in: 9, out: 4, give: 1.2 } : { in: 30, out: 11, give: 3 };
-    const DECK = lite ? 3.4 : 2.7, SAY = 2;
-    const acc = { in: 0, out: 0, give: 0, deck: -1.2, say: 0 };
+    const DECK = lite ? 3.4 : 2.7;
+    const acc = { in: 0, out: 0, give: 0, deck: -1.2 };
     let raf = 0, last = 0, onScreen = false;
     function frame(now) {
         raf = requestAnimationFrame(frame);
@@ -1254,7 +1232,6 @@
         acc.out += dt * RATE.out; while (acc.out >= 1) { acc.out--; spawnOut(); }
         acc.give += dt * RATE.give; while (acc.give >= 1) { acc.give--; spawnGive(); }
         acc.deck += dt; if (acc.deck >= DECK) { acc.deck = 0; next(); }
-        acc.say += dt; if (acc.say >= SAY) { acc.say = 0; sayNext(); }
         draw(dt);
     }
     function play() {
