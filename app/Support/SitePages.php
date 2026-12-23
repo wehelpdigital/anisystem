@@ -65,7 +65,7 @@ class SitePages
             'hubTitle' => 'Weeds and Grasses in Philippine Farms',
             'metaTitle' => 'Weeds in the Philippines: Names and Control by Crop',
             'metaDescription' => 'A field guide to the weeds of Philippine farms: local names, photos and how to control each one at every age of your palay, mais, gulay or orchard.',
-            'intro' => 'Damo steals the light, water and fertilizer your crop needs. Find the weeds in your field by their look and their local names, then see what to do about them at every age of your palay, mais, gulay or orchard.',
+            'intro' => 'The common weeds in the Philippines are grasses like barnyard grass and Chinese sprangletop, sedges like mutha, and broadleaves like gabi gabi and gooseweed. Damo steals the light, water and fertilizer your crop needs. Find the weeds in your field by their look and their local names, then see what to do about them at every age of your palay, mais, gulay or orchard.',
             'kicker' => 'Weeds and grasses',
         ],
         // How to Plant (2026-10-19, the owner): how traditional farmers plant each

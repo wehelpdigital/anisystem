@@ -125,6 +125,9 @@
                 <p>
                     Every weed in a field, palay, mais, gulay or orchard, belongs to one of three groups, and the group decides what kills it. Look at the stem and the leaf first.
                     Our guide to the <a href="{{ $S::url('weeds', 'types-of-weeds') }}" class="font-bold text-brand-700 underline decoration-[#a8cc7e] underline-offset-4">types of weeds</a> goes further.
+                    @if ($live->has('common-weeds-philippines'))
+                        For the ones farmers meet most in palay and mais, with their local names, read <a href="{{ $S::url('weeds', 'common-weeds-philippines') }}" class="font-bold text-brand-700 underline decoration-[#a8cc7e] underline-offset-4">common weeds in the Philippines</a>.
+                    @endif
                 </p>
             </div>
             <div class="wk-groups mt-8">
