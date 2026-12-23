@@ -4,9 +4,10 @@
 @include('public.partials.hp-base')
 
 {{-- HOW IT WORKS (rebuilt 2026-12-24, the owner: "the easiest way to explain anee is how AI analysis tools are being
-     explained"): a great many kinds of farm data stream into one glowing core (Anee, weighing it all), the analysis
-     streams out to the tools as shifting cards, and the cards reach a farmer whose harvest grows. Under it, a plain
-     left and right page on how it works, step by step. Not a feature list: /features has every tool.
+     explained"): a great many kinds of farm data stream into one glowing core (Deep Data Analysis), and the analysis
+     streams out to four graphs of what it comes to on the farm: a higher harvest, less disease and pests, less wasted
+     fertilizer and more income (the owner replaced the tool cards and the farmer with graphs the same day). Under it, a
+     plain left and right page on how it works, step by step. Not a feature list: /features has every tool.
      The old step by step journey (public/how/journey) still drives the dashboard's tour (its 'app' mode).
      Every number is a live count from PublicController::landingFacts(), rounded down. Plain words, no dashes,
      "smart farm technician". --}}
@@ -58,17 +59,7 @@
         ['Market prices', '#67e8f9', $P['trend'], ['Farmgate', 'Price trend', 'Best weeks']],
     ];
 
-    // The shifting cards: [tool key, fallback name, its answer, what the farmer gains, the little picture].
-    $hxCards = [
-        ['when', 'When to Plant Analysis', 'The window with the best start and the safest harvest', 'Safer harvest', 'cal'],
-        ['variety', 'Variety Ranking', 'The varieties for your area, side by side', 'Higher yield', 'rank'],
-        ['npk', 'NPK Plus Calculator', 'Only the nutrients your lot is missing', 'Less wasted fertilizer', 'npk'],
-        ['pestFinder', 'Pest Finder', 'The pest named, and what controls it', 'Fewer losses', 'bug'],
-        ['satellite', 'Satellite Analysis', 'The weak spots in your field, seen from space', 'Trouble caught early', 'sat'],
-        ['market', 'Market Price Forecast', 'The best months to sell your crop', 'A better price', 'price'],
-    ];
-
-    // Each card's little picture of its answer (viewBox 120 x 40).
+    // Each tool's little picture of its answer (viewBox 120 x 40), on the Step 3 cards.
     $hxVis = function (string $kind): string {
         $o = '<svg class="hx-vis is-' . $kind . '" viewBox="0 0 120 40" aria-hidden="true">';
         if ($kind === 'cal') {
@@ -311,88 +302,55 @@
                     <p class="hx-cap"><b>2</b>Deep Data Analysis</p>
                 </div>
 
+                {{-- What it comes to on the farm (2026-12-24, the owner: "just change to animated graphs like higher harvest,
+                     lower disease"). Shapes only, never a number: how much depends on the field and the season. --}}
                 <div class="hx-col hx-out">
-                    <div class="hx-deck" data-hx-deck>
-                        @foreach ($hxCards as $i => [$key, $or, $answer, $win, $vis])
-                            <article class="hx-card {{ $i === 0 ? 'is-front' : '' }}" style="--p: {{ $i }}" data-win="{{ $win }}" @if ($i) aria-hidden="true" @endif>
-                                <div class="hx-card-h"><img src="{{ $hxIcon($key) }}" alt="" width="28" height="28" loading="lazy"><b>{{ $hxName($key, $or) }}</b></div>
-                                {!! $hxVis($vis) !!}
-                                <p>{{ $answer }}</p>
-                            </article>
-                        @endforeach
+                    <div class="hx-charts" data-hx-charts>
+                        <figure class="hx-chart" style="--d: 0s">
+                            <figcaption class="hx-chart-h"><b>Higher harvest</b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></figcaption>
+                            <svg class="hx-gr" viewBox="0 0 160 72" aria-hidden="true">
+                                <defs><linearGradient id="hxBarG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#f5c518"/></linearGradient></defs>
+                                <path d="M2 68.5H158" stroke="rgb(255 255 255 / .14)" stroke-width="1"/>
+                                @foreach ([16, 22, 30, 39, 50, 62] as $k => $h)
+                                    <rect class="bar" style="--k: {{ $k }}" x="{{ 8 + $k * 25 }}" y="{{ 68 - $h }}" width="17" height="{{ $h }}" rx="3.5" fill="{{ $k === 5 ? '#f5c518' : 'url(#hxBarG)' }}" opacity="{{ $k < 2 ? .55 : 1 }}"/>
+                                @endforeach
+                                <path class="ln" pathLength="1" d="M16.5 49L41.5 43L66.5 35L91.5 26L116.5 15L141.5 3" fill="none" stroke="#fde68a" stroke-width="1.6" stroke-dasharray="1" stroke-linecap="round"/>
+                                <circle class="dt" cx="141.5" cy="3" r="3.4" fill="#fde68a"/>
+                            </svg>
+                        </figure>
+                        <figure class="hx-chart" style="--d: .45s">
+                            <figcaption class="hx-chart-h"><b>Less disease and pests</b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></figcaption>
+                            <svg class="hx-gr" viewBox="0 0 160 72" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="hxSick" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f87171"/><stop offset=".55" stop-color="#fbbf24"/><stop offset="1" stop-color="#4ade80"/></linearGradient>
+                                    <linearGradient id="hxSickA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f87171" stop-opacity=".28"/><stop offset="1" stop-color="#f87171" stop-opacity="0"/></linearGradient>
+                                </defs>
+                                <path d="M2 68.5H158" stroke="rgb(255 255 255 / .14)" stroke-width="1"/>
+                                <path class="ar" d="M4 12L24 19L44 15L64 30L84 35L104 46L124 51L144 58L156 60V68H4Z" fill="url(#hxSickA)"/>
+                                <path class="ln" pathLength="1" d="M4 12L24 19L44 15L64 30L84 35L104 46L124 51L144 58L156 60" fill="none" stroke="url(#hxSick)" stroke-width="2.4" stroke-dasharray="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle class="dt" cx="156" cy="60" r="3.6" fill="#4ade80"/>
+                            </svg>
+                        </figure>
+                        <figure class="hx-chart" style="--d: .9s">
+                            <figcaption class="hx-chart-h"><b>Less wasted fertilizer</b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></figcaption>
+                            <div class="hx-cmp">
+                                <span>Before</span><div class="hx-cmp-t"><i class="is-was" style="--w: 94%; --k: 0"></i></div>
+                                <span>With Anee</span><div class="hx-cmp-t"><i class="is-now" style="--w: 52%; --k: 1"></i></div>
+                            </div>
+                        </figure>
+                        <figure class="hx-chart" style="--d: 1.35s">
+                            <figcaption class="hx-chart-h"><b>More income</b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></figcaption>
+                            <svg class="hx-gr" viewBox="0 0 160 72" aria-hidden="true">
+                                <defs><linearGradient id="hxCash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5c518" stop-opacity=".35"/><stop offset="1" stop-color="#f5c518" stop-opacity="0"/></linearGradient></defs>
+                                <path d="M2 68.5H158" stroke="rgb(255 255 255 / .14)" stroke-width="1"/>
+                                <path class="ar" d="M4 60L24 56L44 58L64 46L84 43L104 31L124 27L144 15L156 10V68H4Z" fill="url(#hxCash)"/>
+                                <path class="ln" pathLength="1" d="M4 60L24 56L44 58L64 46L84 43L104 31L124 27L144 15L156 10" fill="none" stroke="#f5c518" stroke-width="2.4" stroke-dasharray="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle class="dt" cx="156" cy="10" r="3.6" fill="#f5c518"/>
+                            </svg>
+                        </figure>
                     </div>
+                    <p class="hx-cap"><b>3</b>Farmers using Anee increase their yield</p>
                 </div>
-
-                <div class="hx-col hx-farm">
-                    <div class="hx-farmer" data-hx-farmer style="--g: 0">
-                        <span class="hx-toast" data-hx-toast aria-hidden="true"></span>
-                        <svg viewBox="0 0 200 210" aria-hidden="true">
-                            <ellipse cx="102" cy="200" rx="90" ry="7" fill="rgb(0 0 0 / .35)"/>
-                            <rect x="6" y="186" width="190" height="12" rx="6" fill="#1f3a12"/>
-                            {{-- the crop, growing and turning gold as the answers arrive --}}
-                            @foreach ([138, 160, 182] as $k => $x)
-                                <g class="hx-clump" style="--k: {{ $k }}">
-                                    <path d="M{{ $x }} 190C{{ $x - 3 }} 172 {{ $x - 12 }} 161 {{ $x - 21 }} 155"/>
-                                    <path d="M{{ $x }} 190C{{ $x - 2 }} 169 {{ $x - 6 }} 152 {{ $x - 10 }} 140"/>
-                                    <path d="M{{ $x }} 190C{{ $x }} 166 {{ $x + 1 }} 148 {{ $x + 2 }} 131"/>
-                                    <path d="M{{ $x }} 190C{{ $x + 2 }} 169 {{ $x + 7 }} 153 {{ $x + 12 }} 143"/>
-                                    <path d="M{{ $x }} 190C{{ $x + 3 }} 173 {{ $x + 12 }} 163 {{ $x + 20 }} 158"/>
-                                    {{-- the head of grain, drooping, each grain on the curve --}}
-                                    <g class="hx-pan">
-                                        <path d="M{{ $x + 2 }} 131Q{{ $x + 13 }} 127 {{ $x + 16 }} 148"/>
-                                        @for ($g = 1; $g <= 6; $g++)
-                                            @php
-                                                $t = $g / 6.4; $u = 1 - $t;
-                                                $gx = $u * $u * ($x + 2) + 2 * $u * $t * ($x + 13) + $t * $t * ($x + 16);
-                                                $gy = $u * $u * 131 + 2 * $u * $t * 127 + $t * $t * 148;
-                                                $ga = rad2deg(atan2(2 * $u * (127 - 131) + 2 * $t * (148 - 127), 2 * $u * 11 + 2 * $t * 3)) - 90;
-                                            @endphp
-                                            <ellipse cx="{{ round($gx + ($g % 2 ? 2.2 : -2.2), 1) }}" cy="{{ round($gy, 1) }}" rx="1.7" ry="2.7" transform="rotate({{ round($ga + ($g % 2 ? -28 : 28)) }} {{ round($gx + ($g % 2 ? 2.2 : -2.2), 1) }} {{ round($gy, 1) }})"/>
-                                        @endfor
-                                    </g>
-                                </g>
-                            @endforeach
-                            {{-- the sacks of the harvest --}}
-                            @foreach ([[124, 172], [150, 174], [137, 156], [172, 176]] as $k => [$x, $y])
-                                <g class="hx-sack" transform="translate({{ $x }} {{ $y }})"><g style="--k: {{ $k }}">
-                                    <path d="M0 22Q-2 6 4 2Q12-1 20 2Q26 6 24 22Q12 25 0 22Z" fill="#efe3c4" stroke="#c4ad80" stroke-width="1.2"/>
-                                    <path d="M6 4.5Q12 7.5 18 4.5" fill="none" stroke="#a8864a" stroke-width="1.4" stroke-linecap="round"/>
-                                    <rect x="5" y="11" width="14" height="5" rx="1.5" fill="#4a7c2a" opacity=".8"/>
-                                </g></g>
-                            @endforeach
-                            {{-- the farmer, phone in hand --}}
-                            <g class="hx-man">
-                                <path d="M64 140H92L95 192H85L78 154L72 192H62Z" fill="#2c3e57"/>
-                                <ellipse cx="67" cy="194" rx="7" ry="3" fill="#8a5a3b"/>
-                                <ellipse cx="90" cy="194" rx="7" ry="3" fill="#8a5a3b"/>
-                                <path d="M60 100Q50 118 54 139" fill="none" stroke="#4f86c6" stroke-width="9" stroke-linecap="round"/>
-                                <circle cx="54" cy="142" r="4.5" fill="#b07850"/>
-                                <path d="M60 98Q78 90 96 98L99 144Q78 148 58 144Z" fill="#4f86c6"/>
-                                <path d="M72 93L78 101L84 93" fill="none" stroke="rgb(255 255 255 / .55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M95 101C104 111 104 123 97 128L110 121" fill="none" stroke="#4f86c6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                                <rect x="73" y="84" width="10" height="9" fill="#a06d47"/>
-                                <circle cx="78" cy="78" r="12" fill="#b07850"/>
-                                <circle cx="74" cy="79.5" r="1.2" fill="#2a1a10"/>
-                                <circle cx="82" cy="79.5" r="1.2" fill="#2a1a10"/>
-                                <path d="M74.5 84Q78 87 81.5 84" fill="none" stroke="#2a1a10" stroke-width="1.2" stroke-linecap="round"/>
-                                <path d="M43 72Q78 43 113 72Q78 79 43 72Z" fill="#d8b26a"/>
-                                <path d="M78 49L61 73M78 49L95 73M78 49V77" stroke="rgb(154 115 48 / .5)" stroke-width=".9"/>
-                                <path d="M46 71.6Q78 77 110 71.6" fill="none" stroke="#9a7330" stroke-width="1.7"/>
-                                <circle cx="78" cy="50" r="2.2" fill="#9a7330"/>
-                                <g transform="rotate(-14 113 115)">
-                                    <rect x="107" y="105" width="12" height="20" rx="2.6" fill="#14210c"/>
-                                    <rect class="hx-scr" x="108.6" y="107" width="8.8" height="15" rx="1.4" fill="#4a7c2a"/>
-                                </g>
-                                <circle cx="111" cy="121" r="4.2" fill="#b07850"/>
-                            </g>
-                        </svg>
-                    </div>
-                    <div class="hx-yield">
-                        <div class="hx-yield-top"><span>Your harvest</span><b data-hx-state>Planting</b></div>
-                        <div class="hx-bar"><i data-hx-bar style="--v: 0"></i></div>
-                    </div>
-                </div>
-                <p class="hx-cap hx-cap-end"><b>3</b>Farmers using Anee increase their yield</p>
             </div>
 
             <div class="hx-go animate-fade-up" style="animation-delay:.24s">
@@ -679,13 +637,13 @@
     .hx-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
     @media (max-width: 639.98px) { .hx-ctas > * { width: 100%; } }
 
-    /* ---- the engine: data, core, cards, farmer ---- */
+    /* ---- the engine: data, core, graphs ---- */
     .hx-engine { position: relative; margin: 2.2rem auto 0; max-width: 76rem; display: grid; gap: 1.4rem .6rem;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "src src" "mid mid" "out farm";
+        grid-template-columns: minmax(0, 1fr); grid-template-areas: "src" "mid" "out";
         padding: 1.3rem .75rem 1.1rem; border-radius: 1.8rem; background: rgb(255 255 255 / .03);
         box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08), 0 40px 90px -50px rgb(0 0 0 / .9); }
     @media (min-width: 1024px) {
-        .hx-engine { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, .9fr); grid-template-areas: "src mid out farm";
+        .hx-engine { grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr) minmax(0, 1.25fr); grid-template-areas: "src mid out";
             gap: 1rem; min-height: 26.5rem; padding: 1.6rem 1.4rem 1.2rem; border-radius: 2.2rem; }
     }
     .hx-flow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
@@ -694,17 +652,13 @@
     .hx-src { grid-area: src; }
     .hx-mid { grid-area: mid; z-index: 2; }
     .hx-out { grid-area: out; z-index: 3; }
-    .hx-farm { grid-area: farm; z-index: 3; }
     .hx-cap { margin: .9rem auto 0; display: flex; width: fit-content; max-width: 100%; align-items: center; justify-content: center; gap: .4rem; text-align: center;
         padding: .22rem .65rem .22rem .25rem; border-radius: 999px; background: rgb(11 21 7 / .88);
         font-size: .64rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgb(255 255 255 / .66); }
     .hx-cap b { flex: none; display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 999px; background: var(--hp-sun); color: #2b2100; font-size: .66rem; letter-spacing: 0; }
     @media (min-width: 640px) { .hx-cap { font-size: .72rem; } .hx-cap b { width: 1.35rem; height: 1.35rem; font-size: .72rem; } }
     @media (min-width: 1024px) { .hx-cap { position: absolute; left: 50%; bottom: 0; margin: 0; transform: translateX(-50%); white-space: nowrap; } }
-    @media (max-width: 1023.98px) { .hx-out, .hx-farm { justify-content: flex-end; } .hx-mid .hx-cap { margin-top: 2.6rem; } }
-    /* The last caption sits under the cards and the farmer together. */
-    .hx-cap-end { position: relative; z-index: 3; grid-column: 1 / -1; margin-top: -.4rem; }
-    @media (min-width: 1024px) { .hx-cap-end { position: static; grid-column: 3 / 5; grid-row: 1; align-self: end; transform: none; margin: 0 auto; } }
+    @media (max-width: 1023.98px) { .hx-mid .hx-cap { margin-top: 2.6rem; } }
 
     /* the data, a cloud of chips that each send their bits to the core */
     .hx-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem .35rem; max-width: 34rem; margin: 0; padding: 0; list-style: none; }
@@ -756,40 +710,53 @@
     @keyframes hxDash { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
     @keyframes hxNode { 0%, 100% { opacity: .45; transform: scale(.8); } 45% { opacity: 1; transform: scale(1.25); } }
 
-    /* the cards, shifting: the front one flies off to the farmer, the next comes forward */
-    .hx-deck { position: relative; width: 100%; max-width: 15.5rem; height: 10.6rem; margin-top: .7rem; }
-    @media (min-width: 1024px) { .hx-deck { height: 11.4rem; margin-top: 1.4rem; } }
-    .hx-card { position: absolute; inset: 0; display: flex; flex-direction: column; gap: .45rem; padding: .7rem .75rem; border-radius: 1rem; background: #fff; color: var(--hp-ink);
-        box-shadow: 0 26px 40px -24px rgb(0 0 0 / .85), 0 0 0 1px rgb(255 255 255 / .1);
-        transform: translateY(calc(var(--p) * -.62rem)) scale(calc(1 - var(--p) * .07)); opacity: calc(1 - var(--p) * .3); z-index: calc(10 - var(--p));
-        transition: transform .6s var(--hp-ease), opacity .6s var(--hp-ease); }
-    @media (min-width: 640px) { .hx-card { padding: .9rem .95rem; gap: .55rem; border-radius: 1.15rem; } }
-    .hx-card.is-going { transform: translate(72%, -6%) rotate(9deg) scale(.86); opacity: 0; transition-duration: .55s; }
-    .hx-card.no-tr { transition: none !important; }
-    .hx-card-h { display: flex; align-items: center; gap: .45rem; min-width: 0; }
-    .hx-card-h img { flex: none; width: 1.55rem; height: 1.55rem; object-fit: contain; }
-    .hx-card-h b { font-size: .74rem; font-weight: 800; line-height: 1.2; }
-    @media (min-width: 640px) { .hx-card-h img { width: 1.75rem; height: 1.75rem; } .hx-card-h b { font-size: .86rem; } }
-    .hx-card p { margin-top: auto; font-size: .7rem; line-height: 1.35; font-weight: 600; color: #4b5563; }
-    @media (min-width: 640px) { .hx-card p { font-size: .78rem; } }
+    /* what it comes to: four graphs that draw themselves again and again */
+    .hx-charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .55rem; width: 100%; max-width: 27rem; }
+    @media (min-width: 1024px) { .hx-charts { gap: .7rem; } }
+    .hx-chart { margin: 0; min-width: 0; padding: .65rem .7rem .6rem; border-radius: 1rem; background: rgb(14 26 9 / .8);
+        box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), 0 22px 40px -26px rgb(0 0 0 / .9); }
+    @media (min-width: 640px) { .hx-chart { padding: .8rem .85rem .7rem; border-radius: 1.15rem; } }
+    .hx-chart-h { display: flex; align-items: flex-start; justify-content: space-between; gap: .4rem; }
+    .hx-chart-h b { font-size: .7rem; font-weight: 800; line-height: 1.25; color: #eef4e6; }
+    @media (min-width: 640px) { .hx-chart-h b { font-size: .82rem; } }
+    .hx-chart-h i { flex: none; display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 999px; background: rgb(74 222 128 / .18); color: #4ade80; }
+    .hx-chart-h i svg { width: .78rem; height: .78rem; }
+    .hx-gr { display: block; width: 100%; height: auto; margin-top: .5rem; overflow: visible; }
+    .hx-gr .bar { transform-box: fill-box; transform-origin: 50% 100%; animation: hxBarUp 7s var(--hp-ease) calc(var(--d) + var(--k) * .12s) infinite; }
+    .hx-gr .ln { animation: hxLine 7s var(--hp-ease) calc(var(--d) + .35s) infinite; }
+    .hx-gr .ar { animation: hxArea 7s ease calc(var(--d) + .35s) infinite; }
+    .hx-gr .dt { transform-box: fill-box; transform-origin: center; animation: hxDot 7s var(--hp-ease) calc(var(--d) + .35s) infinite; }
+    .hx-cmp { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .5rem .5rem; margin-top: .75rem; }
+    .hx-cmp span { font-size: .62rem; font-weight: 800; color: #b9caa8; white-space: nowrap; }
+    @media (min-width: 640px) { .hx-cmp span { font-size: .7rem; } }
+    .hx-cmp-t { height: .62rem; border-radius: 999px; background: rgb(255 255 255 / .07); overflow: hidden; }
+    .hx-cmp-t i { display: block; height: 100%; width: var(--w); border-radius: inherit; transform-origin: 0 50%;
+        animation: hxBarX 7s var(--hp-ease) calc(var(--d) + var(--k) * .3s) infinite; }
+    .hx-cmp-t i.is-was { background: linear-gradient(90deg, #fb923c, #f87171); opacity: .8; }
+    .hx-cmp-t i.is-now { background: linear-gradient(90deg, #4ade80, #a3e635); }
+    @keyframes hxBarUp { 0% { transform: scaleY(0); opacity: 1; } 22%, 88% { transform: scaleY(1); opacity: 1; } 96%, 100% { transform: scaleY(1); opacity: 0; } }
+    @keyframes hxBarX { 0% { transform: scaleX(0); opacity: 1; } 24%, 88% { transform: scaleX(1); opacity: 1; } 96%, 100% { transform: scaleX(1); opacity: 0; } }
+    @keyframes hxLine { 0% { stroke-dashoffset: 1; opacity: 1; } 32%, 88% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes hxArea { 0%, 12% { opacity: 0; } 38%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    @keyframes hxDot { 0%, 28% { transform: scale(0); opacity: 1; } 34% { transform: scale(1.5); } 40%, 88% { transform: scale(1); opacity: 1; } 96%, 100% { opacity: 0; } }
 
     /* each tool's little picture, shared with Step 3 */
     .hx-vis { display: block; width: 100%; height: auto; overflow: visible; }
     .hx-vis text { font-family: inherit; }
     .hx-vis .g { transform-box: fill-box; transform-origin: 0 100%; }
     .hx-vis.is-rank .g { transform-origin: 0 50%; }
-    .is-front .hx-vis.is-rank .g, .hx-res .hx-vis.is-rank .g { animation: hxGrowX .8s var(--hp-ease) calc(var(--k) * .12s) backwards; }
-    .is-front .hx-vis.is-npk .g, .hx-res .hx-vis.is-npk .g { animation: hxGrowY .7s var(--hp-ease) calc(.2s + var(--k) * .12s) backwards; }
-    .is-front .hx-vis.is-cal .b, .hx-res .hx-vis.is-cal .b { animation: hxPick 2.4s ease-in-out infinite; }
-    .is-front .hx-vis.is-bug .tg, .hx-res .hx-vis.is-bug .tg { animation: hxPop .5s var(--hp-ease) .35s backwards; }
+    .hx-res .hx-vis.is-rank .g { animation: hxGrowX .8s var(--hp-ease) calc(var(--k) * .12s) backwards; }
+    .hx-res .hx-vis.is-npk .g { animation: hxGrowY .7s var(--hp-ease) calc(.2s + var(--k) * .12s) backwards; }
+    .hx-res .hx-vis.is-cal .b { animation: hxPick 2.4s ease-in-out infinite; }
+    .hx-res .hx-vis.is-bug .tg { animation: hxPop .5s var(--hp-ease) .35s backwards; }
     .hx-vis.is-bug .g { transform-origin: center; }
-    .is-front .hx-vis.is-bug .g, .hx-res .hx-vis.is-bug .g { animation: hxCrawl 3s ease-in-out infinite; }
+    .hx-res .hx-vis.is-bug .g { animation: hxCrawl 3s ease-in-out infinite; }
     .hx-vis.is-sat .w { transform-box: fill-box; transform-origin: center; }
-    .is-front .hx-vis.is-sat .w, .hx-res .hx-vis.is-sat .w { animation: hxWeak 1.6s ease-in-out infinite; }
+    .hx-res .hx-vis.is-sat .w { animation: hxWeak 1.6s ease-in-out infinite; }
     .hx-vis.is-price .ln { stroke-dasharray: 1; }
-    .is-front .hx-vis.is-price .ln, .hx-res .hx-vis.is-price .ln { animation: hxDraw 1.2s var(--hp-ease) backwards; }
+    .hx-res .hx-vis.is-price .ln { animation: hxDraw 1.2s var(--hp-ease) backwards; }
     .hx-vis.is-price .pk { transform-box: fill-box; transform-origin: center; }
-    .is-front .hx-vis.is-price .pk, .hx-res .hx-vis.is-price .pk { animation: hxPop .45s var(--hp-ease) 1s backwards; }
+    .hx-res .hx-vis.is-price .pk { animation: hxPop .45s var(--hp-ease) 1s backwards; }
     @keyframes hxGrowX { from { transform: scaleX(0); } }
     @keyframes hxGrowY { from { transform: scaleY(0); } }
     @keyframes hxDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -797,37 +764,6 @@
     @keyframes hxPick { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
     @keyframes hxCrawl { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(5px, -2px); } }
     @keyframes hxWeak { 0%, 100% { transform: scale(1); filter: none; } 50% { transform: scale(1.18); filter: drop-shadow(0 0 4px #f59e0b); } }
-
-    /* the farmer and the harvest that grows with every answer */
-    .hx-farmer { position: relative; width: 100%; max-width: 10.5rem; margin-top: 1.6rem; }
-    @media (min-width: 640px) and (max-width: 1023.98px) { .hx-farmer { max-width: 12.5rem; } .hx-deck { max-width: 17rem; height: 12rem; } }
-    @media (min-width: 1024px) { .hx-farmer { max-width: 13rem; margin-top: 1.2rem; } }
-    .hx-farmer svg { display: block; width: 100%; height: auto; overflow: visible; }
-    .hx-clump path { fill: none; stroke: #6fbf4a; stroke-width: 2.6; stroke-linecap: round; }
-    .hx-clump { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(calc(.32 + var(--g) * .68));
-        transition: transform .9s var(--hp-ease); transition-delay: calc(var(--k) * 90ms); }
-    .hx-clump .hx-pan { opacity: calc((var(--g) - .4) * 1.8); transition: opacity .9s var(--hp-ease); }
-    .hx-clump .hx-pan path { stroke: #d9a514; stroke-width: 1.2; }
-    .hx-clump .hx-pan ellipse { fill: #f5c518; }
-    .hx-sack > g { opacity: 0; transform: translateY(-14px) scale(.7); transform-box: fill-box; transform-origin: 50% 100%;
-        transition: opacity .45s var(--hp-ease), transform .55s cubic-bezier(.34,1.56,.64,1); }
-    .hx-sack.is-on > g { opacity: 1; transform: none; }
-    .hx-scr { transition: fill .3s var(--hp-ease); }
-    .hx-farmer.is-ping .hx-scr { fill: #fde68a; }
-    .hx-farmer.is-ping .hx-man { animation: hxNod .6s var(--hp-ease); }
-    .hx-man { transform-box: fill-box; transform-origin: 50% 100%; }
-    @keyframes hxNod { 40% { transform: translateY(-3px); } }
-    .hx-toast { position: absolute; z-index: 2; top: -1.3rem; left: 50%; padding: .32rem .7rem; border-radius: 999px; white-space: nowrap;
-        font-size: .68rem; font-weight: 900; color: #2b2100; background: var(--hp-sun); box-shadow: 0 10px 24px -10px rgb(245 197 24 / .85);
-        opacity: 0; transform: translate(-50%, 8px) scale(.92); transition: opacity .35s var(--hp-ease), transform .45s var(--hp-ease); }
-    @media (min-width: 640px) { .hx-toast { font-size: .76rem; } }
-    .hx-toast.is-on { opacity: 1; transform: translate(-50%, 0) scale(1); }
-    .hx-yield { width: 100%; max-width: 11rem; margin-top: .55rem; }
-    .hx-yield-top { display: flex; justify-content: space-between; gap: .4rem; font-size: .66rem; font-weight: 800; color: #c9d8b8; white-space: nowrap; }
-    @media (max-width: 399.98px) { .hx-yield-top { font-size: .58rem; } }
-    .hx-yield-top b { color: var(--hp-sun); }
-    .hx-bar { height: .5rem; margin-top: .3rem; border-radius: 999px; background: rgb(255 255 255 / .1); overflow: hidden; }
-    .hx-bar i { display: block; height: 100%; width: calc(var(--v) * 100%); border-radius: inherit; background: linear-gradient(90deg, #4ade80, #f5c518); transition: width .8s var(--hp-ease); }
 
     /* ---- the steps, left and right ---- */
     .hx-tint { background: #f5f8f0; }
@@ -1017,7 +953,7 @@
     .hx-engine:not(.is-live) *, .hx-engine:not(.is-live) *::after { animation-play-state: paused !important; }
     @media (prefers-reduced-motion: reduce) {
         .hx-engine *, .hx-engine *::after, .hx-vis *, .hx-loop *, .hx-qa-a { animation: none !important; }
-        .hx-card, .hx-chip, .hx-shelf li, .hx-think-steps li, .hx-think-steps i, .hx-think-a, .hx-res, .hx-win, .hx-photo-tag, .hwi-door, .hwi-door > svg, .hwi-ghost { transition: none !important; }
+        .hx-chip, .hx-shelf li, .hx-think-steps li, .hx-think-steps i, .hx-think-a, .hx-res, .hx-win, .hx-photo-tag, .hwi-door, .hwi-door > svg, .hwi-ghost { transition: none !important; }
     }
 </style>
 @endpush
@@ -1025,11 +961,11 @@
 @push('scripts')
 <script>
 /*
- * The engine on How It Works (2026-12-24). Data streams from each chip into the core and spirals in, the analysis
- * streams out to the cards, and every few seconds the front card flies to the farmer, whose crop grows a step.
- * The streams are drawn on two canvases (the trails on the lower one, the bits of text and bright heads on the top
- * one); the routes are measured from layout boxes, so the chips' bobbing never moves them. It runs only while the
- * engine is on screen and the tab is open. With less motion asked for, it draws the routes once and stands still.
+ * The engine on How It Works (2026-12-24). Data streams from each chip into the core and spirals in on its disk,
+ * then the analysis streams out to the four graphs of what it comes to on the farm (the graphs draw themselves
+ * with CSS). The streams are drawn on two canvases (the trails on the lower one, the bits of text and bright heads
+ * on the top one); the routes are measured from layout boxes, so the chips' bobbing never moves them. It runs only
+ * while the engine is on screen and the tab is open. With less motion asked for, it draws the routes once.
  */
 (() => {
     const root = document.querySelector('[data-hx-engine]');
@@ -1037,14 +973,8 @@
     const [cvA, cvB] = root.querySelectorAll('.hx-flow');
     const ca = cvA.getContext('2d'), cb = cvB.getContext('2d');
     const core = root.querySelector('[data-hx-core]');
-    const deck = root.querySelector('[data-hx-deck]');
-    const farmer = root.querySelector('[data-hx-farmer]');
-    const toast = root.querySelector('[data-hx-toast]');
-    const bar = root.querySelector('[data-hx-bar]');
-    const state = root.querySelector('[data-hx-state]');
     const chips = [...root.querySelectorAll('.hx-chip')];
-    const cards = [...deck.querySelectorAll('.hx-card')];
-    const sacks = [...farmer.querySelectorAll('.hx-sack')];
+    const charts = [...root.querySelectorAll('.hx-chart')];
     const html = document.documentElement;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || html.classList.contains('sm-still');
     const lite = html.classList.contains('sm-lite');
@@ -1067,12 +997,10 @@
         [cvA, cvB].forEach((cv) => { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); });
         [ca, cb].forEach((c) => { c.setTransform(dpr, 0, 0, dpr, 0, 0); c.lineCap = 'round'; });
         cb.font = '700 10px Inter, system-ui, sans-serif';
-        const c = off(core), d = off(deck), f = off(farmer);
+        const c = off(core);
         geo = {
             core: { x: c.x + c.w / 2, y: c.y + c.h / 2, r: c.w / 2 },
-            deck: d,
-            // the phone in the farmer's hand (113, 115 in the drawing's 200 x 210)
-            farm: { x: f.x + f.w * 0.565, y: f.y + f.w * (115 / 200) },
+            charts: charts.map(off),
             src: chips.map((ch) => { const b = off(ch); return { x: b.x + b.w / 2, y: b.y + b.h / 2, w: b.w, h: b.h }; }),
         };
         if (still) drawStill();
@@ -1102,20 +1030,14 @@
         P.push({ k: 0, u: 0, d: 1.5 + Math.random() * 1.3, a, b, c: bend(a, b, .55), ang, R, col: cols[i], t, s: 1.1 + Math.random() * 1.5, px: a[0], py: a[1] });
         if (t) { const ch = chips[i]; ch.classList.add('is-ping'); clearTimeout(ch._p); ch._p = setTimeout(() => ch.classList.remove('is-ping'), 420); }
     }
-    function spawnLine(from, to, col, d) {
-        if (P.length > MAX) return;
-        P.push({ k: 1, u: 0, d, a: from, b: to, c: bend(from, to, .4), col, s: 1.3 + Math.random() * 1.4, px: from[0], py: from[1] });
-    }
+    // Out of the core to one of the graphs, landing under it.
     function spawnOut() {
-        const C = geo.core, D = geo.deck;
-        const to = [D.x + D.w * (.2 + Math.random() * .6), D.y + D.h * (.2 + Math.random() * .6)];
+        if (P.length > MAX || !geo.charts.length) return;
+        const C = geo.core, g = geo.charts[(Math.random() * geo.charts.length) | 0];
+        const to = [g.x + g.w * (.2 + Math.random() * .6), g.y + g.h * (.25 + Math.random() * .5)];
         const a = Math.atan2(to[1] - C.y, to[0] - C.x) + (Math.random() - .5) * .7;
-        spawnLine([C.x + Math.cos(a) * C.r * .95, C.y + Math.sin(a) * C.r * .95], to, Math.random() < .6 ? '#fde68a' : '#86efac', .9 + Math.random() * .5);
-    }
-    function spawnGive() {
-        const D = geo.deck, F = geo.farm;
-        spawnLine([D.x + D.w * (.3 + Math.random() * .5), D.y + D.h * (.25 + Math.random() * .5)], [F.x + (Math.random() - .5) * 8, F.y + (Math.random() - .5) * 8],
-            Math.random() < .5 ? '#bef264' : '#fde68a', .8 + Math.random() * .5);
+        const from = [C.x + Math.cos(a) * C.r * .95, C.y + Math.sin(a) * C.r * .95];
+        P.push({ k: 1, u: 0, d: .9 + Math.random() * .6, a: from, b: to, c: bend(from, to, .4), col: Math.random() < .6 ? '#fde68a' : '#86efac', s: 1.3 + Math.random() * 1.4, px: from[0], py: from[1] });
     }
 
     function place(p, dt) {
@@ -1168,70 +1090,26 @@
         ca.setLineDash([2, 5]); ca.lineWidth = 1.2; ca.globalAlpha = .4;
         const line = (a, b, col) => { const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; ca.strokeStyle = col; ca.beginPath(); ca.moveTo(a[0], a[1]); ca.quadraticCurveTo(c[0], c[1], b[0], b[1]); ca.stroke(); };
         geo.src.forEach((s, i) => line([s.x, s.y], onDisk(Math.atan2(s.y - geo.core.y, s.x - geo.core.x), geo.core.r * 1.3), cols[i]));
-        const D = geo.deck;
-        line([geo.core.x, geo.core.y], [D.x + D.w / 2, D.y + D.h / 2], '#fde68a');
-        line([D.x + D.w / 2, D.y + D.h / 2], [geo.farm.x, geo.farm.y], '#bef264');
+        geo.charts.forEach((g) => line([geo.core.x, geo.core.y], [g.x + g.w / 2, g.y + g.h / 2], '#fde68a'));
         ca.setLineDash([]); ca.globalAlpha = 1;
-    }
-
-    // The deck: the front card flies to the farmer, the rest come forward, the farmer's crop grows a step.
-    let order = cards.map((_, i) => i), grown = 0;
-    function lay() {
-        order.forEach((ci, pos) => {
-            const c = cards[ci];
-            c.style.setProperty('--p', pos);
-            c.classList.toggle('is-front', pos === 0);
-            if (pos === 0) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
-        });
-    }
-    function next() {
-        const gone = order.shift(); order.push(gone);
-        const f = cards[gone];
-        f.classList.add('is-going');
-        lay();
-        for (let i = 0; i < (lite ? 5 : 12); i++) setTimeout(spawnGive, i * 40);
-        setTimeout(() => { f.classList.add('no-tr'); f.classList.remove('is-going'); void f.offsetWidth; f.classList.remove('no-tr'); }, 620);
-        setTimeout(() => grow(f), 520);
-    }
-    function grow(card) {
-        if (grown >= cards.length) grown = 0;
-        grown++;
-        const v = grown / cards.length;
-        farmer.style.setProperty('--g', v.toFixed(3));
-        bar.style.setProperty('--v', v.toFixed(3));
-        sacks.forEach((s, i) => s.classList.toggle('is-on', i < Math.round(v * sacks.length - .34)));
-        state.textContent = grown === 1 ? 'New season' : (grown >= cards.length ? 'Harvest time' : 'Growing');
-        toast.textContent = '+ ' + (card.dataset.win || '');
-        toast.classList.remove('is-on'); void toast.offsetWidth; toast.classList.add('is-on');
-        clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove('is-on'), 1700);
-        farmer.classList.remove('is-ping'); void farmer.offsetWidth; farmer.classList.add('is-ping');
-        clearTimeout(farmer._t); farmer._t = setTimeout(() => farmer.classList.remove('is-ping'), 650);
     }
 
     measure();
     if (window.ResizeObserver) new ResizeObserver(() => measure()).observe(root);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     window.addEventListener('load', measure);
-
-    if (still) {
-        farmer.style.setProperty('--g', '1'); bar.style.setProperty('--v', '1');
-        sacks.forEach((s) => s.classList.add('is-on')); state.textContent = 'Harvest time';
-        return;
-    }
+    if (still) return;
 
     // Chips come in when the engine first shows.
     root.classList.add('is-wait');
-    const RATE = lite ? { in: 9, out: 4, give: 1.2 } : { in: 30, out: 11, give: 3 };
-    const DECK = lite ? 3.4 : 2.7;
-    const acc = { in: 0, out: 0, give: 0, deck: -1.2 };
+    const RATE = lite ? { in: 9, out: 4 } : { in: 30, out: 12 };
+    const acc = { in: 0, out: 0 };
     let raf = 0, last = 0, onScreen = false;
     function frame(now) {
         raf = requestAnimationFrame(frame);
         const dt = Math.min(.05, last ? (now - last) / 1000 : 0); last = now;
         acc.in += dt * RATE.in; while (acc.in >= 1) { acc.in--; spawnIn(); }
         acc.out += dt * RATE.out; while (acc.out >= 1) { acc.out--; spawnOut(); }
-        acc.give += dt * RATE.give; while (acc.give >= 1) { acc.give--; spawnGive(); }
-        acc.deck += dt; if (acc.deck >= DECK) { acc.deck = 0; next(); }
         draw(dt);
     }
     function play() {
