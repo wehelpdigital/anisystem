@@ -104,6 +104,8 @@ window.__BOARD = {
     LOT_DELAY: @json($schedule->lots->mapWithKeys(fn ($l) => [$l->id => (int) ($l->delayDays ?? 0)])),
     u_store: @json(e(route('sm.activities.store'))),
     u_show: @json(e(route('sm.activities.show'))),
+    BALE_ON: @json(! \App\Support\WorkerContext::inWorkerContext() && ! \App\Support\MoneyView::hidden() && \App\Support\Tier::scheduleCan($schedule, 'workers')),
+    u_baleOwed: @json(e(route('sm.bale.owed'))),
     u_update: @json(e(route('sm.activities.update'))),
     u_destroy: @json(e(route('sm.activities.destroy'))),
     u_imageUpload: @json(e(route('sm.activities.image-upload'))),

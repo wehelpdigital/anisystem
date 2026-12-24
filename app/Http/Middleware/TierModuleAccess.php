@@ -37,6 +37,9 @@ class TierModuleAccess
         ['sm.workers.*',   'workers',   'Workers come with {plan}. Keep your crew, their work days and their pay on every activity.'],
         ['workers.global',   'workers', 'Workers come with {plan}. Keep your crew, their work days and their pay on every activity.'],
         ['workers.global.*', 'workers', 'Workers come with {plan}. Keep your crew, their work days and their pay on every activity.'],
+        ['sm.bale',        'workers',   'The Bale Record comes with {plan}. Keep what each worker borrowed and paid back.'],
+        ['sm.bale.*',      'workers',   'The Bale Record comes with {plan}. Keep what each worker borrowed and paid back.'],
+        ['equipment.*',    'inventory', 'Equipment comes with {plan}. Keep what your farm owns and who holds it.'],
         ['sm.inventory',   'inventory', 'The Inventory comes with {plan}. Keep the stock in your shed and see what each activity uses.'],
         ['sm.inventory.*', 'inventory', 'The Inventory comes with {plan}. Keep the stock in your shed and see what each activity uses.'],
         // Maps leave Libre (2026-10-12): no map is drawn, so no map service is asked.

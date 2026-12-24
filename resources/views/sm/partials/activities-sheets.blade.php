@@ -574,6 +574,17 @@
                         </span>
                     </label>
                 </div>
+                {{-- Part of the pay goes to the bale (2026-12-24). Shown by board.js beside each worker on the task who
+                     owes on the Bale Record; the owner's alone, so a worker's sheet never draws it. --}}
+                @unless (\App\Support\WorkerContext::inWorkerContext())
+                <div id="activityBalePane" class="act-bale hidden">
+                    <div class="act-bale-head">
+                        <span class="act-bale-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="currentColor" fill-opacity=".18"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/></svg></span>
+                        <span class="act-bale-t"><b>Part of their pay goes to their bale</b><i>How much of this task's pay pays back what they borrowed. It counts as paid once the task is marked done.</i></span>
+                    </div>
+                    <div id="activityBaleRows" class="act-bale-rows"></div>
+                </div>
+                @endunless
                 {{-- A worker added here is the same worker the Workers
                      module adds. Skills and notes were the two things this
                      form left out, and skills are not decoration: they are
@@ -903,6 +914,7 @@
                 'settings' => 'gear.png',
                 'lots' => 'treasure-map.png',
                 'workers' => 'tractor.png',
+                'bale' => 'icons/bale.svg',
                 'inventory' => 'sack.png',
                 'documentation' => 'document.png',
                 'post-harvest' => 'pencil.png',
@@ -920,6 +932,7 @@
                 ['settings', 'Settings', 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z'],
                 ['lots', 'Lots', 'M9 20l-5-2V6l5 2m0 12l6-2m-6 2V8m6 10l5 2V8l-5-2m0 12V6M9 8l6-2'],
                 ['workers', 'Workers', 'M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4z'],
+                ['bale', 'Bale Record', 'M3 7h18v10H3zM12 9.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z'],
                 ['inventory', 'Inventory', 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'],
                 ['documentation', 'Documentation', 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z'],
                 ['post-harvest', 'Observations', 'M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z'],
@@ -942,6 +955,7 @@
             // worker.
             $navDoor = [
                 'workers' => ! $isWorker,
+                'bale' => ! $isWorker,
                 'documentation' => ! $isWorker,
                 'post-harvest' => $may('observations'),
                 'inventory' => $may('inventory'),

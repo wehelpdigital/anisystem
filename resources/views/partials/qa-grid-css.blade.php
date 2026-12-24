@@ -237,6 +237,9 @@
         .qa-workers .qa-ico { background: #eaf4fb; color: #1e4b6b; }
         @media (hover: hover) {.qa-workers:hover { border-color: #c6e0f2; } .qa-workers:hover .qa-go { color: #1e4b6b; } }
         html.dark .qa-workers .qa-ico { background: rgb(30 75 107 / .3); }
+        .qa-equipment .qa-ico { background: #e4f0fa; color: #1f5f8f; }
+        @media (hover: hover) {.qa-equipment:hover { border-color: #bcd7ee; } .qa-equipment:hover .qa-go { color: #1f5f8f; } }
+        html.dark .qa-equipment .qa-ico { background: rgb(31 95 143 / .3); }
         @media (hover: hover) {.qa-tags:hover { border-color: #bfe5d8; } .qa-tags:hover .qa-go { color: #0f766e; } }
         html.dark .qa-tags .qa-ico { background: rgb(15 118 110 / .24); color: #7dd3c0; }
         .qa-trash .qa-ico { background: #fdecec; color: #b91c1c; }

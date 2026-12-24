@@ -62,12 +62,14 @@ class Trash
         'material' => ['table' => 'as_schedule_materials', 'label' => 'Material', 'group' => 'supplies', 'owner' => ['season', 'croppingScheduleId'], 'title' => ['materialName']],
         'expense' => ['table' => 'as_schedule_day_expenses', 'label' => 'Expense', 'group' => 'money', 'owner' => ['season', 'croppingScheduleId'], 'title' => ['note'], 'sub' => 'expenseDate', 'amount' => 'amount', 'skip' => 'sourced'],
         'income' => ['table' => 'as_schedule_day_incomes', 'label' => 'Income', 'group' => 'money', 'owner' => ['season', 'croppingScheduleId'], 'title' => ['title', 'note'], 'sub' => 'incomeDate', 'amount' => 'amount', 'skip' => 'sourced'],
+        'bale' => ['table' => 'as_bale_entries', 'label' => 'Bale record', 'group' => 'money', 'owner' => ['season', 'croppingScheduleId'], 'title' => ['note'], 'sub' => 'entryDate', 'amount' => 'amount'],
         'harvest' => ['table' => 'as_schedule_post_harvests', 'label' => 'Harvest record', 'group' => 'money', 'owner' => ['season', 'croppingScheduleId'], 'title' => ['title'], 'sub' => 'observationDate'],
         'album' => ['table' => 'as_gallery_albums', 'label' => 'Album', 'group' => 'photos', 'owner' => ['season', 'croppingScheduleId'], 'user' => 'userId', 'title' => ['title']],
         'photo' => ['table' => 'as_gallery_images', 'label' => 'Photo', 'group' => 'photos', 'owner' => ['season', 'croppingScheduleId'], 'user' => 'userId', 'title' => ['caption'], 'parent' => ['as_gallery_albums', 'albumId']],
         'map' => ['table' => 'as_schedule_map_saves', 'label' => 'Saved map', 'group' => 'maps', 'owner' => ['user', 'userId'], 'title' => ['title']],
         'worker' => ['table' => 'as_schedule_workers', 'label' => 'Season worker', 'group' => 'people', 'owner' => ['season', 'croppingScheduleId'], 'title' => ['workerName']],
         'globalworker' => ['table' => 'as_global_workers', 'label' => 'Worker', 'group' => 'people', 'owner' => ['user', 'userId'], 'title' => ['workerName']],
+        'equipment' => ['table' => 'as_equipment', 'label' => 'Equipment', 'group' => 'supplies', 'owner' => ['user', 'userId'], 'title' => ['name']],
         'contact' => ['table' => 'as_contacts', 'label' => 'Contact', 'group' => 'people', 'owner' => ['user', 'userId'], 'title' => ['name'], 'sub' => 'company'],
         'tag' => ['table' => 'as_schedule_tags', 'label' => 'Tag', 'group' => 'other', 'owner' => ['season', 'croppingScheduleId'], 'user' => 'userId', 'title' => ['name']],
         'analysis' => ['table' => 'as_plant_analyses', 'label' => 'Saved analysis', 'group' => 'tools', 'owner' => ['user', 'userId'], 'title' => ['title'], 'sub' => 'kind', 'skip' => 'failed'],
@@ -168,7 +170,7 @@ class Trash
         }
 
         return match ($kind) {
-            'photo' => 'A photo', 'expense' => 'An expense', 'income' => 'An income', 'daynote', 'boardnote', 'note' => 'A note', 'chat' => 'A chat with Anee', default => 'Untitled',
+            'photo' => 'A photo', 'bale' => 'A bale record', 'expense' => 'An expense', 'income' => 'An income', 'daynote', 'boardnote', 'note' => 'A note', 'chat' => 'A chat with Anee', default => 'Untitled',
         };
     }
 
@@ -484,6 +486,8 @@ class Trash
                 'chat' => route('ai.index'),
                 'contact' => route('contacts.page'),
                 'globalworker' => route('workers.global'),
+                'bale' => $sid ? route('sm.bale', ['id' => $sid]) : null,
+                'equipment' => route('equipment.page'),
                 default => $sid ? route('sm.hub', ['id' => $sid]) : null,
             };
         } catch (\Throwable) {
@@ -588,8 +592,10 @@ class Trash
                 DB::table('as_field_profiles')->where('scheduleId', $sid)->update(['scheduleId' => null]);
                 DB::table('anisystem_ai_conversations')->where('croppingScheduleId', $sid)->update(['croppingScheduleId' => null]);
                 DB::table('as_schedule_map_saves')->where('scheduleId', $sid)->update(['scheduleId' => 0]);
+                // An equipment count belongs to the farm; it only remembered the season it was taken in.
+                DB::table('as_equipment_counts')->where('croppingScheduleId', $sid)->update(['croppingScheduleId' => null]);
                 // Community posts about it and the mail already sent are not the season's to take.
-                $keep = ['as_field_profiles', 'anisystem_ai_conversations', 'as_schedule_map_saves', 'as_community_comments', 'as_community_ratings', 'as_email_tasks', 'as_cropping_schedules', 'as_trash'];
+                $keep = ['as_field_profiles', 'anisystem_ai_conversations', 'as_schedule_map_saves', 'as_community_comments', 'as_community_ratings', 'as_email_tasks', 'as_cropping_schedules', 'as_trash', 'as_equipment_counts'];
                 foreach (self::seasonTables() as [$t, $c]) {
                     if (! in_array($t, $keep, true)) {
                         DB::table($t)->where($c, $sid)->delete();
@@ -640,6 +646,11 @@ class Trash
             case 'globalworker':
                 DB::table('as_schedule_workers')->where('globalWorkerId', $row->id)->update(['globalWorkerId' => null]);
                 break;
+            case 'equipment':
+                DB::table('as_equipment_assignments')->where('equipmentId', $row->id)->delete();
+                DB::table('as_equipment_logs')->where('equipmentId', $row->id)->delete();
+                DB::table('as_equipment_count_lines')->where('equipmentId', $row->id)->delete();
+                break;
         }
 
         return $files;
@@ -652,6 +663,8 @@ class Trash
             foreach (['as_schedule_activity_items', 'as_schedule_activity_lots', 'as_schedule_activity_workers', 'as_schedule_calendar_events'] as $t) {
                 DB::table($t)->whereIn('activityId', $chunk)->delete();
             }
+            // What the task took from pay for the bale was the task's own working.
+            DB::table('as_bale_entries')->whereIn('activityId', $chunk)->where('source', 'wage')->delete();
             foreach (['as_inline_notes', 'as_schedule_date_notes', 'as_inventory_moves'] as $t) {
                 DB::table($t)->whereIn('activityId', $chunk)->update(['activityId' => null]);
             }

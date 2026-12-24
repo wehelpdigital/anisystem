@@ -516,6 +516,15 @@
                     <svg class="qa-go" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                 @endif
             </a>
+            {{-- Equipment (2026-12-24): what the farm owns, who holds it, and a count every season. The owner's alone. --}}
+            <a href="{{ route('equipment.page') }}" class="qa-tile qa-equipment"{!! $qLk('inventory', 'Keep a list of your pumps, hoses, drums and tractors, who holds each one, and count them every season.') !!}>
+                <span class="qa-ico"><img src="{{ asset('images/icons/equipment.svg') }}" alt="" style="width:1.5rem;height:1.5rem;object-fit:contain"></span>
+                <span class="qa-txt {{ \App\Support\Tier::farmCan('inventory') ? '' : 'tl-dim' }}">
+                    <b>Equipment</b>
+                    <i>What your farm owns, who holds it, and a count every season.</i>
+                </span>
+                {!! $qLkEnd('inventory') !!}
+            </a>
             @endunless
             {{-- Global Lots (2026-10-16, the owner): each lot answered once (its place,
                  size, soil, water and last season) for every analysis. A clock and a

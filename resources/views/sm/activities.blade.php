@@ -1163,6 +1163,8 @@
         lots:          { label: 'Lots',          url: @json(route('sm.lots',          ['id' => $schedule->id])) },
         @if (! $isWorker)
         workers:       { label: 'Workers',       url: @json(route('sm.workers',       ['id' => $schedule->id])) },
+        {{-- The Bale Record (2026-12-24): the owner's own. Not fresh; it reads itself again each time it is shown. --}}
+        bale:          { label: 'Bale Record',   url: @json(route('sm.bale',          ['id' => $schedule->id])) },
         @endif
         {{-- Fresh every time: what is on the shelf changes whenever an
              activity is ticked done, and a kept pane would go on showing

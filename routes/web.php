@@ -753,6 +753,22 @@ Route::middleware(['auth', 'subscription'])->group(function () {
     Route::put('/app/workers/{id}', [App\Http\Controllers\GlobalWorkerController::class, 'update'])->whereNumber('id')->name('workers.global.update');
     Route::delete('/app/workers/{id}', [App\Http\Controllers\GlobalWorkerController::class, 'destroy'])->whereNumber('id')->name('workers.global.delete');
     Route::post('/app/workers/{id}/season', [App\Http\Controllers\GlobalWorkerController::class, 'addToSeason'])->whereNumber('id')->name('workers.global.season');
+    // Equipment (2026-12-24): what the farm owns, who holds it, and the counts.
+    Route::get('/app/equipment', [App\Http\Controllers\EquipmentController::class, 'page'])->name('equipment.page');
+    Route::get('/app/equipment/list', [App\Http\Controllers\EquipmentController::class, 'list'])->name('equipment.list');
+    Route::post('/app/equipment', [App\Http\Controllers\EquipmentController::class, 'store'])->name('equipment.store');
+    Route::post('/app/equipment/photo', [App\Http\Controllers\EquipmentController::class, 'photo'])->name('equipment.photo');
+    Route::put('/app/equipment/{id}', [App\Http\Controllers\EquipmentController::class, 'update'])->whereNumber('id')->name('equipment.update');
+    Route::delete('/app/equipment/{id}', [App\Http\Controllers\EquipmentController::class, 'destroy'])->whereNumber('id')->name('equipment.destroy');
+    Route::get('/app/equipment/{id}/log', [App\Http\Controllers\EquipmentController::class, 'log'])->whereNumber('id')->name('equipment.log');
+    Route::post('/app/equipment/{id}/give', [App\Http\Controllers\EquipmentController::class, 'give'])->whereNumber('id')->name('equipment.give');
+    Route::post('/app/equipment/{id}/lost', [App\Http\Controllers\EquipmentController::class, 'lost'])->whereNumber('id')->name('equipment.lost');
+    Route::post('/app/equipment/assignment/{id}/return', [App\Http\Controllers\EquipmentController::class, 'giveBack'])->whereNumber('id')->name('equipment.return');
+    Route::post('/app/equipment/counts', [App\Http\Controllers\EquipmentController::class, 'countStart'])->name('equipment.count.start');
+    Route::get('/app/equipment/counts/{id}', [App\Http\Controllers\EquipmentController::class, 'countShow'])->whereNumber('id')->name('equipment.count.show');
+    Route::post('/app/equipment/counts/{id}/line', [App\Http\Controllers\EquipmentController::class, 'countLine'])->whereNumber('id')->name('equipment.count.line');
+    Route::post('/app/equipment/counts/{id}/finish', [App\Http\Controllers\EquipmentController::class, 'countFinish'])->whereNumber('id')->name('equipment.count.finish');
+    Route::delete('/app/equipment/counts/{id}', [App\Http\Controllers\EquipmentController::class, 'countDestroy'])->whereNumber('id')->name('equipment.count.destroy');
     // A video in 5 MB pieces, each sent again on its own when the signal drops (App\Support\ClipUpload). The door the
     // clip is for takes the finished token (TakesClipToken) and asks about rights and plans itself.
     Route::post('/app/clip-upload/start', [App\Http\Controllers\ClipUploadController::class, 'start'])->middleware('throttle:120,1')->name('clip-upload.start');
@@ -1323,6 +1339,8 @@ Route::middleware(['auth', 'subscription'])->group(function () {
     Route::post('/app/sm-day-type', [App\Http\Controllers\Manager\CroppingScheduleController::class, 'setDayType'])->name('sm.day-type');
     Route::get('/app/sm-lots', [App\Http\Controllers\Manager\LotController::class, 'page'])->name('sm.lots');
     Route::get('/app/sm-workers', [App\Http\Controllers\Manager\WorkerController::class, 'page'])->name('sm.workers');
+    // The Bale Record (salary advance), 2026-12-24: the owner's own season module.
+    Route::get('/app/sm-bale', [App\Http\Controllers\Manager\BaleController::class, 'page'])->name('sm.bale');
     Route::get('/app/sm-inventory', [App\Http\Controllers\Manager\InventoryController::class, 'page'])->name('sm.inventory');
     Route::get('/app/sm-documentation', [App\Http\Controllers\Manager\DocumentationController::class, 'page'])->name('sm.documentation');
     Route::get('/app/sm-activities', [App\Http\Controllers\Manager\ActivityController::class, 'page'])->name('sm.activities');
@@ -1378,6 +1396,13 @@ Route::middleware(['auth', 'subscription'])->group(function () {
     Route::delete('/app/sm-workers-delete', [App\Http\Controllers\Manager\WorkerController::class, 'destroy'])->name('sm.workers.destroy');
     Route::get('/app/sm-workers-rules', [App\Http\Controllers\Manager\WorkerController::class, 'rules'])->name('sm.workers.rules');
     Route::post('/app/sm-workers-rules-save', [App\Http\Controllers\Manager\WorkerController::class, 'saveRules'])->name('sm.workers.rules.save');
+    // --- The Bale Record: advances, payments back, and what each worker still owes ---
+    Route::get('/app/sm-bale-list', [App\Http\Controllers\Manager\BaleController::class, 'list'])->name('sm.bale.list');
+    Route::get('/app/sm-bale-owed', [App\Http\Controllers\Manager\BaleController::class, 'owed'])->name('sm.bale.owed');
+    Route::post('/app/sm-bale-store', [App\Http\Controllers\Manager\BaleController::class, 'store'])->name('sm.bale.store');
+    Route::post('/app/sm-bale-update', [App\Http\Controllers\Manager\BaleController::class, 'update'])->name('sm.bale.update');
+    Route::delete('/app/sm-bale-delete', [App\Http\Controllers\Manager\BaleController::class, 'destroy'])->name('sm.bale.destroy');
+    Route::post('/app/sm-bale-photo', [App\Http\Controllers\Manager\BaleController::class, 'photo'])->name('sm.bale.photo');
     // --- Inventory: the shelf, and every change to it ---
     Route::get('/app/sm-inventory-list', [App\Http\Controllers\Manager\InventoryController::class, 'listAll'])->name('sm.inventory.list');
     Route::post('/app/sm-inventory-store', [App\Http\Controllers\Manager\InventoryController::class, 'store'])->name('sm.inventory.store');

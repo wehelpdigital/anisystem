@@ -4605,6 +4605,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderWorkerPay() {
         renderWorkerPayPanel();
         paintSheetCost();
+        paintBalePane();
     }
     function renderWorkerPayPanel() {
         const panel = $id('workerPayPanel'), rows = $id('workerPayRows');
@@ -4806,6 +4807,114 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         return out;
     }
+
+    /* ---- PART OF THE PAY GOES TO THE BALE (2026-12-24) ------------------
+     * The owner: "in creating tasks or irrigation or anything where a worker
+     * is paid, create a feature in there if a part of the payment goes to the
+     * payment of bale record". Beside each worker on the task who owes on the
+     * Bale Record: how much of this task's pay goes to it. Saved as the task's
+     * own payment (App\Support\Bale::syncActivity), counted once the task is
+     * marked done. The owner's alone (BALE_ON), and only when the money shows.
+     * BALE.cards stays null until the sheet has asked the server; a save
+     * before that sends nothing, so what the task already takes is kept. */
+    // var, not const/let: renderWorkerPay can run before this line in the script's order.
+    var BALE_ON = !!SRV.BALE_ON;
+    var BALE = { cards: null, takes: {}, ask: 0 };
+    function resetBale() {
+        BALE = { cards: null, takes: {}, ask: BALE.ask + 1 };
+        paintBalePane();
+    }
+    async function loadBale(activityId) {
+        if (!BALE_ON) return;
+        const ask = ++BALE.ask;
+        try {
+            const res = await api(`${SRV.u_baleOwed}?scheduleId=${SCHEDULE_ID}` + (activityId ? `&activityId=${activityId}` : ''));
+            if (ask !== BALE.ask) return;
+            BALE.cards = (res.data && res.data.cards) || {};
+            Object.entries(BALE.cards).forEach(([id, c]) => { if (Number(c.take) > 0) BALE.takes[id] = String(c.take); });
+        } catch (_) {
+            if (ask === BALE.ask) BALE.cards = null;   // nothing sent at save: the task keeps what it takes
+        }
+        paintBalePane();
+    }
+    function baleLeft(id) {
+        const c = BALE.cards && BALE.cards[id];
+        return c ? Math.max(0, (Number(c.owed) || 0) - (Number(c.planned) || 0)) : 0;
+    }
+    function paintBalePane() {
+        const pane = $id('activityBalePane'), rows = $id('activityBaleRows');
+        if (!pane || !rows) return;
+        if (!BALE_ON || !BALE || MONEY_HIDDEN || !BALE.cards || activityMode === 'reminders') { pane.classList.add('hidden'); return; }
+        const typing = rows.contains(document.activeElement) ? document.activeElement.closest('[data-bale-row]')?.getAttribute('data-bale-row') : null;
+        const ids = getActivityWorkerIds().map(String).filter((id) => baleLeft(id) > 0.004 || Number(BALE.takes[id]) > 0);
+        pane.classList.toggle('hidden', !ids.length);
+        if (!ids.length) { rows.innerHTML = ''; return; }
+        // While a figure is being typed the row is only re-said, never redrawn: a redrawn input loses the caret.
+        if (typing && ids.includes(typing) && rows.querySelectorAll('[data-bale-row]').length === ids.length) {
+            ids.forEach(sayBaleRow);
+            return;
+        }
+        rows.innerHTML = ids.map((id) => {
+            const c = BALE.cards[id] || {};
+            const take = BALE.takes[id] ?? '';
+            return `<div class="act-bale-row" data-bale-row="${id}">
+                <div class="act-bale-top">
+                    <span class="act-bale-who"><b>${esc(WORKER_NAMES[id] || 'Worker')}</b><i data-bale-owes></i></span>
+                    <label class="act-bale-take"><span>${esc(((window.ANEE_REGION || {}).symbol) || '₱')}</span>
+                        <input type="number" class="form-input" data-bale-take min="0" step="any" inputmode="decimal" placeholder="0" value="${esc(take)}" aria-label="Take from ${esc(WORKER_NAMES[id] || 'their')} pay"></label>
+                </div>
+                <div class="act-bale-foot"><button type="button" class="act-bale-fill" data-bale-fill></button><span class="act-bale-say" data-bale-say></span></div>
+            </div>`;
+        }).join('');
+        ids.forEach(sayBaleRow);
+    }
+    function sayBaleRow(id) {
+        const row = $qs(`#activityBaleRows [data-bale-row="${id}"]`);
+        if (!row) return;
+        const c = BALE.cards[id] || {};
+        const pay = payFor(id);
+        const left = baleLeft(id);
+        const take = Number(BALE.takes[id]) || 0;
+        const owes = row.querySelector('[data-bale-owes]');
+        owes.textContent = 'Owes ' + money(c.owed) + (Number(c.planned) > 0 ? ', ' + money(c.planned) + ' planned on other tasks' : '') + (pay > 0 ? ' · Pay here ' + money(pay) : '');
+        const most = pay > 0 ? Math.min(pay, left) : left;
+        const fill = row.querySelector('[data-bale-fill]');
+        fill.hidden = !(most > 0.004) || Math.abs(most - take) < 0.005;
+        fill.textContent = 'Take ' + money(most);
+        fill.dataset.amount = most.toFixed(2);
+        const say = row.querySelector('[data-bale-say]');
+        let words = '', warn = false;
+        if (take > 0 && pay > 0 && take > pay + 0.004) { words = 'More than their pay here. Only ' + money(pay) + ' can be taken.'; warn = true; }
+        else if (take > 0 && take > left + 0.004) { words = 'More than they still owe (' + money(left) + ').'; warn = true; }
+        else if (take > 0 && pay > 0) words = 'Takes home ' + money(pay - take);
+        say.textContent = words;
+        say.classList.toggle('is-warn', warn);
+    }
+    function getBaleTakes() {
+        const out = {};
+        const on = new Set(getActivityWorkerIds().map(String));
+        Object.entries(BALE.takes).forEach(([id, v]) => {
+            const n = Number(v);
+            if (on.has(String(id)) && n > 0) out[id] = Math.round(n * 100) / 100;
+        });
+        return out;
+    }
+    $id('activityBaleRows')?.addEventListener('input', (e) => {
+        const input = e.target.closest('[data-bale-take]');
+        if (!input) return;
+        const id = input.closest('[data-bale-row]').getAttribute('data-bale-row');
+        BALE.takes[id] = input.value;
+        sayBaleRow(id);
+    });
+    $id('activityBaleRows')?.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-bale-fill]');
+        if (!b) return;
+        const row = b.closest('[data-bale-row]');
+        const id = row.getAttribute('data-bale-row');
+        BALE.takes[id] = b.dataset.amount;
+        row.querySelector('[data-bale-take]').value = b.dataset.amount;
+        sayBaleRow(id);
+    });
 
     // ---- Day 0 toggle visibility ----
     // Show unless a selected lot is already anchored by ANOTHER source
@@ -6813,6 +6922,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setActPane('details');
         $id('activityModeTabs')?.classList.remove('is-locked');
         setActivityLots([]);
+        resetBale();
         setWorkerPay({});
         setActivityWorkers([]);
         setActivityImages([]);
@@ -6868,6 +6978,7 @@ document.addEventListener('DOMContentLoaded', () => {
         openSheet('activitySheet');
         // The shed, fetched while the title is still being typed.
         ensureShelf();
+        loadBale(null);
     }
 
     async function openEditActivitySheet(id) {
@@ -6917,6 +7028,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setActivityLots(a.lotIds || (a.lots || []).map((l) => l.id));
             setWorkerPay(a.workerPay || {});
             setActivityWorkers(a.workerIds || (a.workers || []).map((w) => w.id));
+            loadBale(a.id);
             if (a.activityType === 'worker_payroll') setActPane('workers');
             // What an activity IS was decided when it was made. Offering to
             // change it here invites turning a day's payroll into an
@@ -7066,6 +7178,7 @@ document.addEventListener('DOMContentLoaded', () => {
             lotIds: getActivityLotIds(),   // empty = N/A (not lot-specific)
             workerIds: getActivityWorkerIds(),
             workerPay: getWorkerPay(),
+            ...(BALE_ON && BALE.cards && !MONEY_HIDDEN ? { baleTake: getBaleTakes() } : {}),
             items: (isService || isReminders) ? [] : items,
             reminders: isReminders ? getActivityReminders() : null,
             tags: window.smTags ? smTags.value($id('activityTagsMount')) : [],

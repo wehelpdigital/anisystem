@@ -7,6 +7,7 @@
         'settings' => ['label' => 'Settings', 'route' => 'sm.settings'],
         'lots' => ['label' => 'Lots', 'route' => 'sm.lots'],
         'workers' => ['label' => 'Workers', 'route' => 'sm.workers'],
+        'bale' => ['label' => 'Bale Record', 'route' => 'sm.bale'],
         'inventory' => ['label' => 'Inventory', 'route' => 'sm.inventory'],
         'documentation' => ['label' => 'Documentation', 'route' => 'sm.documentation'],
         'activities' => ['label' => 'Activities', 'route' => 'sm.activities'],
@@ -22,7 +23,7 @@
     // shell, so a chip left standing here is the door the hub tile and the
     // modules sheet already dropped — and both of these now answer 404.
     if (\App\Support\WorkerContext::activeGrant()) {
-        unset($modules['workers'], $modules['ai'], $modules['documentation']);
+        unset($modules['workers'], $modules['bale'], $modules['ai'], $modules['documentation']);
         // These two follow the grant: a worker the owner let in keeps the
         // name of the module they are standing in.
         foreach (['post-harvest' => 'observations', 'inventory' => 'inventory'] as $chip => $grantKey) {

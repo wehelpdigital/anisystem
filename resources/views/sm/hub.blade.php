@@ -37,6 +37,8 @@
     // is the owner's answer for this person, not a rule about workers.
     $doorOpen = [
         'workers' => ! $isWorker,
+        // What each worker borrowed (the Bale Record, 2026-12-24) is between the owner and that worker.
+        'bale' => ! $isWorker,
         // The shed is a grant level now, like Notes: the owner says who may
         // read the stock and who may write the ledger.
         'inventory' => $may('inventory'),
@@ -299,6 +301,18 @@
         $hubVidRung = \App\Support\Tier::scheduleUnlocksAt($schedule, 'videoRecording');
         $collabLocked = $hubLock('collab', 'The Collab Room comes with {plan}. It has team chat, a whiteboard and calls.');
         $hubTipKey = 'hubSeen:' . (int) auth()->id() . ':' . (int) $schedule->id . ':tip';
+        // What this season's crew still owes on the Bale Record, all seasons together (one statement).
+        $hubBaleOwed = 0.0;
+        if ($doorOpen['bale']) {
+            try {
+                $hubBalePeople = \App\Support\Bale::people((int) $schedule->anisystemUserId);
+                $hubBaleKeys = \App\Models\AsScheduleWorker::active()->where('croppingScheduleId', $schedule->id)->get(['id', 'globalWorkerId'])
+                    ->map(fn ($c) => \App\Support\Bale::personKey($c->globalWorkerId ? (int) $c->globalWorkerId : null, (int) $c->id))->unique();
+                $hubBaleOwed = (float) $hubBaleKeys->sum(fn ($k) => max(0, $hubBalePeople[$k]['owed'] ?? 0));
+            } catch (\Throwable $e) {
+                $hubBaleOwed = 0.0;
+            }
+        }
 
         // [id, name, line, icon html, href | button | sheet, badge | feed, count line, lock, extra attributes, face]
         $hubGroups = [
@@ -349,6 +363,9 @@
                 $doorOpen['workers'] ? ['name' => 'Workers', 'line' => 'Your crew on this season: their days and their pay.', 'icon' => $hubImg('tractor.png'),
                  'href' => $hubModule('workers'), 'count' => $hubCount((int) $schedule->workers_count, 'worker'),
                  'lock' => $hubLock('workers', 'Workers come with {plan}. Track your crew, their days and their pay.')] : null,
+                $doorOpen['bale'] ? ['name' => 'Bale Record', 'line' => 'Salary advances: what each worker borrowed, paid back and still owes.', 'icon' => $hubImg('icons/bale.svg'),
+                 'href' => $hubModule('bale'), 'count' => $hubBaleOwed > 0.004 ? \App\Support\Region::symbol() . number_format($hubBaleOwed, 2) . ' owed' : '',
+                 'lock' => $hubLock('workers', 'The Bale Record comes with {plan}. Keep what each worker borrowed and paid back.')] : null,
                 $doorOpen['inventory'] ? ['name' => 'Inventory', 'line' => 'Your stock, and what each activity uses.', 'icon' => $hubImg('sack.png'),
                  'href' => $hubModule('inventory'), 'lock' => $hubLock('inventory', 'Inventory comes with {plan}. Track your stock and what each activity uses.')] : null,
                 $doorOpen['documentation'] ? ['name' => 'Documentation', 'line' => 'The rules and records this season is kept by.', 'icon' => $hubImg('document.png'),

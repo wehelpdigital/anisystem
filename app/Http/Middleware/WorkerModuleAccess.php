@@ -181,6 +181,11 @@ class WorkerModuleAccess
         ['planport.*',                'owner'],
         // The Trash is the owner's: what anyone deleted on the farm, put back or deleted for good (2026-10-23).
         ['trash.*',                   'owner'],
+        // The Bale Record (what each worker borrowed) and Equipment (what the farm owns and who holds it) are the
+        // owner's books, 2026-12-24. Their controllers refuse a worker too.
+        ['sm.bale',                   'owner'],
+        ['sm.bale.*',                 'owner'],
+        ['equipment.*',               'owner'],
 
         // Reports wear many route names — one per engine — and a name left
         // off this list is a door with no lock, which is how the expenses
@@ -274,7 +279,7 @@ class WorkerModuleAccess
      * (WorkerContext::enterSeason) and this table is asked again.
      */
     private const SEASON_BY_ID = [
-        'sm.hub', 'sm.settings', 'sm.settings.logs', 'sm.reports', 'sm.ai', 'sm.weather.page', 'sm.lots', 'sm.workers',
+        'sm.hub', 'sm.settings', 'sm.settings.logs', 'sm.reports', 'sm.ai', 'sm.weather.page', 'sm.lots', 'sm.workers', 'sm.bale', 'sm.bale.list',
         'sm.inventory', 'sm.inventory.list', 'sm.documentation', 'sm.activities', 'sm.notes', 'sm.lots.map', 'sm.gallery',
         'sm.growth', 'sm.growth.card', 'sm.media', 'sm.collab', 'sm.activities.readiness', 'sm.post-harvest',
         'sm.labor.report', 'sm.expenses.report', 'sm.expenses.report.data', 'sm.profit.report', 'sm.profit.report.data',

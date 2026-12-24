@@ -1849,6 +1849,17 @@ class ActivityController extends BaseScheduleController
         }
 
         $fresh = $activity->fresh(['items.material', 'items.service', 'lots', 'workers']);
+
+        // Part of the pay goes to the bale (2026-12-24). Only a sheet that asked the Bale Record sends baleTake, so a
+        // save without it (a drag, a worker, a hidden money view) keeps what the task already takes.
+        if ($request->has('baleTake') && ! \App\Support\WorkerContext::inWorkerContext() && ! \App\Support\MoneyView::hidden()
+            && \App\Support\Tier::scheduleCan($schedule, 'workers')) {
+            try {
+                \App\Support\Bale::syncActivity($schedule, $fresh, (array) $request->input('baleTake', []));
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
         $data = $fresh->toArray();
         $data['tagList'] = \App\Support\ScheduleTags::forMany($schedule->id, 'activity', [(int) $fresh->id])[(int) $fresh->id] ?? [];
         $data['lotIds'] = $fresh->lots->pluck('id');

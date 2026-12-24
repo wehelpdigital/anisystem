@@ -708,7 +708,7 @@ class CroppingScheduleController extends Controller
     private const LOG_FAMILIES = [
         'activities' => ['sm.activities', 'sm.activity-versions'],
         'lots' => ['sm.lots'],
-        'workers' => ['sm.workers'],
+        'workers' => ['sm.workers', 'sm.bale'],
         'inventory' => ['sm.inventory'],
         'notes' => ['sm.notes', 'notes.hub', 'sm.board.save-notes'],
         'documents' => ['sm.doc-entries', 'sm.doc-tags', 'sm.documentation', 'sm.protocol.save', 'sm.protocol.download'],

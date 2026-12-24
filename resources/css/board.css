@@ -2687,6 +2687,53 @@ html.dark .wp-name { color: #e6eddd; }
 html.dark .wp-part { background: #1c2416; }
 html.dark .wp-part button.is-on { background: #243019; color: #bfe3a4; }
 
+/* Part of the pay goes to the bale (board.js paintBalePane, 2026-12-24).
+   One card under the worker checklist; each worker who owes gets a row
+   with what they owe, a box for what this task's pay takes, a one tap
+   fill and a line that says what they take home. Orange like the icon. */
+.act-bale { margin-top: .7rem; padding: .65rem .7rem .55rem; border-radius: .9rem; background: #fff7ec;
+    border: 1px solid #f6dcb8; animation: actBaleIn .32s cubic-bezier(.22,1,.36,1) both; }
+.act-bale.hidden { display: none; }
+.act-bale-head { display: flex; align-items: flex-start; gap: .55rem; }
+.act-bale-ico { flex: none; width: 1.8rem; height: 1.8rem; border-radius: .6rem; display: grid; place-items: center;
+    background: #fff; color: #c2610c; box-shadow: 0 1px 0 #f6dcb8; }
+.act-bale-ico svg { width: 1.15rem; height: 1.15rem; }
+.act-bale-t { min-width: 0; display: grid; gap: .1rem; }
+.act-bale-t b { font-size: .82rem; font-weight: 800; color: #7c3a06; }
+.act-bale-t i { font-style: normal; font-size: .7rem; line-height: 1.35; color: #9a6a3c; }
+.act-bale-rows { display: grid; gap: .4rem; margin-top: .55rem; }
+.act-bale-row { padding: .45rem .55rem; border-radius: .7rem; background: var(--color-white); border: 1px solid #f3e2c9;
+    animation: actBaleIn .28s cubic-bezier(.22,1,.36,1) both; }
+.act-bale-top { display: flex; align-items: center; gap: .6rem; }
+.act-bale-who { min-width: 0; flex: 1 1 auto; display: grid; }
+.act-bale-who b { font-size: .82rem; font-weight: 700; color: var(--color-gray-800); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.act-bale-who i { font-style: normal; font-size: .68rem; font-weight: 600; color: var(--color-gray-500); }
+.act-bale-take { flex: none; display: flex; align-items: center; gap: .25rem; }
+.act-bale-take span { font-size: .78rem; font-weight: 700; color: var(--color-gray-500); }
+.act-bale-take .form-input { width: 6.2rem; padding: .35rem .5rem; font-size: .85rem; text-align: right; }
+.act-bale-foot { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .55rem; margin-top: .3rem; min-height: 0; }
+.act-bale-foot:has(.act-bale-fill[hidden]):has(.act-bale-say:empty) { display: none; }
+.act-bale-fill { padding: .18rem .55rem; border-radius: 999px; font-size: .68rem; font-weight: 800; background: #fdebd3;
+    color: #9a4a08; transition: background .18s ease, transform .18s ease; }
+.act-bale-fill:hover { background: #fbdcb3; }
+.act-bale-fill:active { transform: scale(.96); }
+.act-bale-say { font-size: .7rem; font-weight: 600; color: #4a7c2a; transition: color .18s ease; }
+.act-bale-say.is-warn { color: #b42318; }
+@keyframes actBaleIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .act-bale, .act-bale-row { animation: none; } .act-bale-fill { transition: none; } }
+html.sm-still .act-bale, html.sm-still .act-bale-row { animation: none; }
+html.dark .act-bale { background: #211a10; border-color: #4a3518; }
+html.dark .act-bale-ico { background: #2d2213; color: #f0a35a; box-shadow: none; }
+html.dark .act-bale-t b { color: #f6c28b; }
+html.dark .act-bale-t i { color: #c9a47c; }
+html.dark .act-bale-row { background: #151b12; border-color: #3a2c17; }
+html.dark .act-bale-who b { color: #e6eddd; }
+html.dark .act-bale-who i, html.dark .act-bale-take span { color: #a3ae96; }
+html.dark .act-bale-fill { background: #3a2a14; color: #f6c28b; }
+html.dark .act-bale-fill:hover { background: #4a3518; }
+html.dark .act-bale-say { color: #9fd17a; }
+html.dark .act-bale-say.is-warn { color: #f19a91; }
+
 /* The sheet's cost line (paintSheetCost). Opens and shuts by its row
    height, so the fields below slide rather than jump. */
 #activitySheet .act-cost { display: grid; grid-template-rows: 1fr; opacity: 1;
