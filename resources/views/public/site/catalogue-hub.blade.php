@@ -29,6 +29,12 @@
     // The members' gate (2026-10-14): a guest sees the catalogue's first rows.
     $hg = \App\Support\ContentGate::hubApplies($section);
     $member = auth()->check() && ! $hg;
+    // The top of the page (2026-12-24): what the list is, and the ones people look for most, one tap away.
+    $topLine = $isPests
+        ? 'Common rice, corn, vegetable and fruit pests in the Philippines: find yours by photo or local name.'
+        : 'Common rice, corn, vegetable and fruit diseases in the Philippines: find yours by photo or local name.';
+    $topPicks = collect($isPests ? ['rice-bug', 'rice-black-bug', 'rice-stem-borer'] : ['rice-blast', 'rice-tungro', 'bacterial-leaf-blight'])
+        ->map(fn ($s) => $items->get($s))->filter();
 @endphp
 
 @section('title_full', $meta['metaTitle'] . ' | anee.io')
@@ -55,6 +61,8 @@
     <style>
         .wk-group p.ex { font-size: .86rem; line-height: 1.5; color: #4b5563; }
         .wk-group p.ex b { color: #14210c; }
+        .wk-top { line-height: 2; color: #374151; }
+        .wk-top a { font-weight: 800; color: #3d6823; text-decoration: underline; text-underline-offset: 3px; }
         .wk-tag.is-kind { left: auto; right: .55rem; }
         /* Two tags across a phone card ran into each other ("Vegetables"
            over "Water mold"): there the kind sits on the photo's lower edge. */
@@ -75,7 +83,12 @@
                 <div>
                     <span class="sp-chip">{{ $meta['kicker'] }}</span>
                     <h1 class="sp-h1 mt-3">{{ $meta['hubTitle'] }}</h1>
-                    <p class="sp-lead mt-4">{{ $meta['intro'] }}</p>
+                    <p class="sp-lead mt-4"><b>{{ $topLine }}</b> {{ $meta['intro'] }}</p>
+                    @if ($topPicks->count())
+                        <p class="wk-top mt-4">Read first:
+                            @foreach ($topPicks as $t)<a href="{{ $t['url'] }}">{{ $t['name'] }}</a>@if (! $loop->last), @endif @endforeach
+                        </p>
+                    @endif
                     <div class="wk-jump mt-6">
                         <a href="#catalogue"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path stroke-linecap="round" d="M20 20l-4.2-4.2"/></svg>Find a {{ $words['noun'] }}</a>
                         @if ($hg)
@@ -181,8 +194,10 @@
                         <div class="wk-in">
                             <b>{{ $w['name'] }}</b>
                             <em>{{ $w['sci'] }}</em>
-                            {{-- A few "local" fields are a sentence about the names ("Maya is the name for..."): those cards show the sign instead. --}}
-                            @if ($w['local'] !== '' && ! preg_match('/\b(is|are|call|called|means)\b/i', $w['local']))<p><span>Local names:</span> {{ $w['local'] }}</p>@elseif ($w['hint'] !== '')<p>{{ $w['hint'] }}</p>@endif
+                            {{-- The sign to look for on every card (2026-12-24), then the local names. A few "local" fields are a
+                                 sentence about the names ("Maya is the name for..."): those cards show the sign alone. --}}
+                            @if ($w['hint'] !== '')<p>{{ $w['hint'] }}</p>@endif
+                            @if ($w['local'] !== '' && ! preg_match('/\b(is|are|call|called|means)\b/i', $w['local']))<p><span>Local names:</span> {{ $w['local'] }}</p>@endif
                         </div>
                     </a>
                 @endforeach

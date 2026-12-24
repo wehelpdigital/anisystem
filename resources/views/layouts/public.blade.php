@@ -313,6 +313,10 @@
         html.dark .pf-grid.has-guides .pf-col { border-bottom-color: #222b1a; }
         html.dark .pf-grid.has-guides .pf-plus::before, html.dark .pf-grid.has-guides .pf-plus::after { background: #a5c97e; }
     </style>
+    {{-- The mother app's visitor recording (2026-12-24). Never on a page where a password is typed. --}}
+    @unless (request()->routeIs('login', 'signup', 'password.reset', 'worker.invite.show'))
+    <script defer src="https://dragonscale-axis-production-3mf0e4.laravel.cloud/seo-app/dsbh.js?v=1" data-k="dsbhx9sdaeroteg3ubbvzk9i0qjyhss3"></script>
+    @endunless
 </head>
 <body class="min-h-screen flex flex-col bg-white">
 
