@@ -66,7 +66,8 @@ return [
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
     ],
 
-    // Google Analytics on the public site (App\Support\SiteAnalytics): the live address only.
+    // Google Analytics on the public site (App\Support\SiteAnalytics): the live address only. The container and the
+    // measurement id are set in the mother (SEO Manager > Settings, App\Support\SiteTags); these two hold until it saves.
     'analytics' => [
         'container' => env('ANALYTICS_CONTAINER', 'GTM-NSBBVB84'),
         'measurement' => env('ANALYTICS_MEASUREMENT', 'G-373SEEW76Y'),

@@ -34,7 +34,8 @@ final class SiteAnalytics
         try {
             $request = request();
 
-            return self::container() !== ''
+            return (self::container() !== '' || SiteTags::measurement() !== '')
+                && SiteTags::analyticsOn()
                 && in_array($request->getHost(), (array) config('services.analytics.hosts'), true)
                 && ! $request->is(...self::SHUT);
         } catch (\Throwable) {
@@ -42,9 +43,20 @@ final class SiteAnalytics
         }
     }
 
+    /** The Google tag container, set in the mother (SiteTags). Blank there: the GA4 id loads by itself (loader()). */
     public static function container(): string
     {
-        return (string) config('services.analytics.container');
+        return SiteTags::container();
+    }
+
+    /** The script to load: the container, or the bare GA4 tag when only a measurement id is set (it then needs a config). */
+    public static function loader(): array
+    {
+        $container = self::container();
+
+        return $container !== ''
+            ? ['src' => 'https://www.googletagmanager.com/gtm.js?id=' . $container, 'config' => '']
+            : ['src' => 'https://www.googletagmanager.com/gtag/js?id=' . SiteTags::measurement(), 'config' => SiteTags::measurement()];
     }
 
     /** Staff, or staff looking through a member's eyes: not visitors. GA4 drops them once its internal filter is active. */
@@ -75,7 +87,7 @@ final class SiteAnalytics
         if (! preg_match('/^GA\d\.\d\.(\d+\.\d+)$/', $cookies['_ga'] ?? '', $client)) {
             return null;
         }
-        $stream = '_ga_' . str_replace('G-', '', (string) config('services.analytics.measurement'));
+        $stream = '_ga_' . str_replace('G-', '', SiteTags::measurement());
         // GS1.1.1730000000.2... or the newer GS2.1.s1730000000$o2...
         $session = preg_match('/^GS\d\.\d\.s?(\d+)/', $cookies[$stream] ?? '', $m) ? $m[1] : '';
 
@@ -92,12 +104,12 @@ final class SiteAnalytics
     public static function send(array $events, ?string $visitor, int $userId): void
     {
         $secret = (string) config('services.analytics.api_secret');
-        if ($secret === '') {
+        if ($secret === '' || SiteTags::measurement() === '' || ! SiteTags::analyticsOn()) {
             return;
         }
         [$client, $session] = array_pad(explode('|', (string) $visitor, 2), 2, '');
         $url = 'https://www.google-analytics.com/mp/collect?' . http_build_query([
-            'measurement_id' => config('services.analytics.measurement'),
+            'measurement_id' => SiteTags::measurement(),
             'api_secret' => $secret,
         ]);
         $body = [

@@ -1,4 +1,5 @@
-{{-- Google Analytics, through the owner's Google tag container (App\Support\SiteAnalytics says where it runs).
+{{-- Google Analytics, through the owner's Google tag container (App\Support\SiteAnalytics says where it runs). The ids
+     are set in the mother app, SEO Manager > Settings > Analytics and search verification (App\Support\SiteTags).
 
      The container sends the page views, scrolling, outbound clicks, downloads and form starts by itself. It is the
      place to set anything about them; what the site adds is in resources/js/site-events.js.
@@ -16,7 +17,12 @@
      The container itself loads late (2026-11-05 SEO audit): it is a 178 KB script, and on a slow phone it held the page
      back by about a second. Whatever is pushed before it arrives waits in dataLayer, so nothing is lost: it comes at the
      first touch or scroll, just after the page has loaded, or after 3.5 seconds, whichever is first. --}}
+@if (! empty($bare))
+    {{-- an error page: the ids from the database only through a connection already open (SiteTags::onlyIfConnected) --}}
+    @php(\App\Support\SiteTags::onlyIfConnected())
+@endif
 @if (\App\Support\SiteAnalytics::on())
+    @php($gaLoad = \App\Support\SiteAnalytics::loader())
     <script>
         (function () {
             try {
@@ -37,7 +43,7 @@
                 loaded = true;
                 var s = document.createElement('script');
                 s.async = true;
-                s.src = 'https://www.googletagmanager.com/gtm.js?id={{ \App\Support\SiteAnalytics::container() }}';
+                s.src = @json($gaLoad['src']);
                 document.head.appendChild(s);
             }
             ['scroll', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, load, { once: true, passive: true }); });
@@ -55,6 +61,10 @@
             @endif
         @endempty
         gtag('js', new Date());
+        {{-- No container, only a GA4 id: the bare tag sends the page view when it is configured. --}}
+        @if ($gaLoad['config'] !== '')
+            gtag('config', @json($gaLoad['config']));
+        @endif
         {{-- One page view long (RegisterController): the "check your inbox" page right after an account is made. --}}
         @if (empty($bare) && session('signup.fresh'))
             gtag('event', 'sign_up', { method: 'email', plan: 'libre' });

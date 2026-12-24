@@ -89,7 +89,9 @@ Route::get('/deploy-check', function (\Illuminate\Http\Request $request) {
         }, '', false) ?: 'unknown'), 0, 7),
         // When the build ran: Composer writes the autoloader then.
         'builtAt' => (string) (env('RAILWAY_DEPLOYMENT_ID') ?: (is_file(base_path('vendor/composer/autoload_real.php')) ? date('c', (int) filemtime(base_path('vendor/composer/autoload_real.php'))) : 'unknown')),
-        'analytics' => ['container' => config('services.analytics.container'), 'serverEvents' => filled(config('services.analytics.api_secret'))],
+        // Google Analytics (App\Support\SiteAnalytics): the ids the mother set (SiteTags), or the code's own until it saves them.
+        'analytics' => ['on' => \App\Support\SiteTags::analyticsOn(), 'container' => \App\Support\SiteAnalytics::container(), 'measurement' => \App\Support\SiteTags::measurement(),
+            'from' => \App\Support\SiteTags::stored() === null ? 'code' : 'mother', 'serverEvents' => filled(config('services.analytics.api_secret'))],
         // Meta's ads (App\Support\MetaAds): a Pixel id set in the mother, and the Conversions API token on this server.
         'meta' => ['pixel' => \App\Support\MetaAds::pixel() !== '', 'serverEvents' => filled(config('services.meta.capi_token')), 'testMode' => filled(config('services.meta.test_code'))],
         // Crawler addresses proven or refused today (App\Support\Crawler): Google must keep getting the guides' text.
