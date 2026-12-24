@@ -1122,5 +1122,7 @@
     window.hsPaint = paint;
     window.hsScenes = Object.keys(SC).filter((k) => k !== '_');
     document.addEventListener('hs:on', (e) => { paint(e.target); count(e.target); trim(e.target); });
-    document.querySelectorAll('[data-hs][data-warm]').forEach(paint);
+    // The first picture in a task of its own, after this file's own start (2026-12-24 PageSpeed: the two in one were
+    // the home page's longest task while it loads).
+    setTimeout(() => document.querySelectorAll('[data-hs][data-warm]').forEach(paint), 0);
 })();
