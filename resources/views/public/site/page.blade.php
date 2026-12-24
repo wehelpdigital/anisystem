@@ -37,6 +37,8 @@
     // A news roundup meets the gate as 'roundups' (2026-12-15, the owner: the roundups are for members).
     $gateSection = \App\Support\ContentGate::gateSection($page);
     $gateSplit = (! ($preview ?? false) && \App\Support\ContentGate::applies($gateSection)) ? \App\Support\ContentGate::split($blocks) : null;
+    // A variety's "Planting ...?" box stands where a guest can read it (PageExtras::lift).
+    $gateSplit = $gateSplit !== null ? \App\Support\PageExtras::lift($gateSplit) : null;
     // A member reads it all; a thin marker shows where a guest would stop.
     $memberSplit = ($gateSplit === null && ! ($preview ?? false) && \App\Support\ContentGate::opensFor($gateSection)) ? \App\Support\ContentGate::split($blocks) : null;
     // A free member on a pest, disease, weed or deficiency guide (2026-11-19): it reads in full but its solution part,

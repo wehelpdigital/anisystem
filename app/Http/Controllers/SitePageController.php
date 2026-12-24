@@ -197,7 +197,9 @@ class SitePageController extends Controller
                 $static[] = '/crop-varieties/' . $c['slug'];
             }
         }
-        $urls = array_map(fn ($p) => ['loc' => url($p), 'lastmod' => null], $static);
+        // The home page as browsers and Search Console write it, with its slash: url('/') drops it, and a checker that
+        // met "https://anee.io" here and "https://anee.io/" in Search Console read one page as two (2026-12-24).
+        $urls = array_map(fn ($p) => ['loc' => $p === '/' ? rtrim(url('/'), '/') . '/' : url($p), 'lastmod' => null], $static);
         // The homepage carries the film at its top (2026-12-06, App\Support\HeroFilm): a video sitemap entry for it.
         if (\App\Support\HeroFilm::shown()) {
             $urls[0]['video'] = \App\Support\HeroFilm::sitemap();
@@ -436,6 +438,8 @@ class SitePageController extends Controller
     private function draw(AsSitePage $page, bool $preview)
     {
         $blocks = is_array($page->blocks) ? $page->blocks : [];
+        // What every guide of its kind carries: sign up boxes, related pages, the farmers' questions (PageExtras).
+        $blocks = \App\Support\PageExtras::add($page, $blocks, \App\Support\ContentGate::guestView());
 
         return response()->view('public.site.page', [
             'page' => $page,

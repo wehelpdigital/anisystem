@@ -92,6 +92,12 @@ def url_map():
 
 LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 
+# The farmers' questions (2026-12-24): each answer page lives only in the database
+# (as_site_pages, section questions, written by DS AXIS or Anee), so no file here
+# lists them. /questions and any /question/{slug} count as a link target; the
+# mother app's page check (AneePages::links) makes sure the page is live.
+QUESTION = re.compile(r"^/(?:questions|question/[a-z0-9]+(?:-[a-z0-9]+)*)$")
+
 
 # No government body, state university or research institute is shown as the
 # source of a page (the owner, 2026-10-17): not in a sources block, not as an
@@ -396,7 +402,7 @@ def check(path, urls, focus_seen):
     for u in all_urls:
         if u.startswith("/"):
             base = u.split("#")[0].split("?")[0]
-            if base not in urls:
+            if base not in urls and not QUESTION.match(base):
                 errs.append("link to %s is not in the URL map" % u)
             if base == self_url:
                 warns.append("page links to itself")

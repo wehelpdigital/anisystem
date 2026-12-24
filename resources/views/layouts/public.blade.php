@@ -313,9 +313,12 @@
         html.dark .pf-grid.has-guides .pf-col { border-bottom-color: #222b1a; }
         html.dark .pf-grid.has-guides .pf-plus::before, html.dark .pf-grid.has-guides .pf-plus::after { background: #a5c97e; }
     </style>
-    {{-- The mother app's visitor recording (2026-12-24). Never on a page where a password is typed. --}}
+    {{-- The mother app's visitor recording (2026-12-24). Never on a page where a password is typed. It loads once
+         the page has loaded and the phone is idle: read at once it measured every heading while the page was still
+         being laid out, the longest task of the home page's start (PageSpeed, 2026-12-24). It finds its key by its
+         own address (dsbh.js scans the scripts), and counts the view from load as before. --}}
     @unless (request()->routeIs('login', 'signup', 'password.reset', 'worker.invite.show'))
-    <script defer src="https://dragonscale-axis-production-3mf0e4.laravel.cloud/seo-app/dsbh.js?v=1" data-k="dsbhx9sdaeroteg3ubbvzk9i0qjyhss3"></script>
+    <script>(function () { var go = function () { var s = document.createElement('script'); s.async = true; s.src = 'https://dragonscale-axis-production-3mf0e4.laravel.cloud/seo-app/dsbh.js?v=1'; s.setAttribute('data-k', 'dsbhx9sdaeroteg3ubbvzk9i0qjyhss3'); document.head.appendChild(s); }; var later = function () { if ('requestIdleCallback' in window) { requestIdleCallback(go, { timeout: 4000 }); } else { setTimeout(go, 1500); } }; if (document.readyState === 'complete') { later(); } else { addEventListener('load', later, { once: true }); } })();</script>
     @endunless
 </head>
 <body class="min-h-screen flex flex-col bg-white">

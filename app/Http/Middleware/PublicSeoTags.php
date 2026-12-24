@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\ImageSizes;
 use App\Support\ImageWords;
 use Closure;
 use Illuminate\Http\Request;
@@ -112,11 +113,12 @@ class PublicSeoTags
         // stays out of a screen reader's way, as its empty alt kept it. Then
         // a picture with alt words carries them as its title too. Markup
         // inside a script (a string the page builds later) is left alone.
-        return preg_replace_callback('#<script\b[^>]*>.*?</script>|<img\b([^>]*)>#is', function ($m) use ($fold) {
+        $sizes = new ImageSizes($request);
+        $html = preg_replace_callback('#<script\b[^>]*>.*?</script>|<img\b([^>]*)>#is', function ($m) use ($fold, $sizes) {
             if (strncasecmp($m[0][0], '<script', 7) === 0) {
                 return $m[0][0];
             }
-            $tag = $m[1][0];
+            $tag = $sizes->fit($m[1][0]);
             if ($fold !== false && $m[0][1] > $fold && ! preg_match('#\bloading\s*=#i', $tag)) {
                 $tag .= ' loading="lazy"' . (preg_match('#\bdecoding\s*=#i', $tag) ? '' : ' decoding="async"');
             }
@@ -133,6 +135,9 @@ class PublicSeoTags
 
             return '<img title="' . $a[1] . '"' . $tag . '>';
         }, $html, -1, $count, PREG_OFFSET_CAPTURE) ?? $html;
+        $sizes->keep();
+
+        return $html;
     }
 
     /**

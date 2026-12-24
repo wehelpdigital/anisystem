@@ -31,10 +31,12 @@
     // The members' gate (2026-10-14): a guest sees the finder's first rows.
     $hg = \App\Support\ContentGate::finderApplies('crop-varieties');
     $member = auth()->check() && ! $hg;
-    $metaTitle = collect([$title . ': Every Registered Variety', $title . ': Yield and Maturity', $title])->first(fn ($t) => mb_strlen($t) <= 60);
+    // A crop searched by other words keeps its own Google title and description (crops.json seoTitle and
+    // seoDescription; chili, 2026-12-24: farmers search "types of chili in the philippines" and "sili variety").
+    $metaTitle = $crop['seoTitle'] ?? collect([$title . ': Every Registered Variety', $title . ': Yield and Maturity', $title])->first(fn ($t) => mb_strlen($t) <= 60);
     // 120 to 156 characters where the crop's name allows (Yoast): the longest that fits.
     $descHead = 'Every registered ' . $lname . ($local ? ' (' . $local . ')' : '') . ' variety in the Philippines' . ($sold ? ', plus the seed farmers buy most' : '');
-    $desc = collect([
+    $desc = $crop['seoDescription'] ?? collect([
         $descHead . ': days to harvest, yield, ratings and where each grows best, with a finder to pick the right one.',
         $descHead . ': days to harvest, yield, ratings and where each grows best.',
         'Every registered ' . $lname . ($local ? ' (' . $local . ')' : '') . ' variety in the Philippines: days to harvest, yield, ratings and where each grows best, with a finder to pick the right one.',

@@ -91,13 +91,14 @@
                 : Plans::CREDITS_NOTE }}</p>
         @endif
         <div class="sp-gate-acts">
-            {{-- nofollow (2026-11-18): every guide's card links its own /signup?read= and /login?read= address, and
-                 robots.txt shuts both, so a crawler that followed them logged thousands of "blocked" pages. --}}
-            <a href="{{ $go }}" rel="nofollow" @if ($guestGo) data-read="{{ $here }}" @endif class="btn btn-accent sp-gate-go">{{ $upgrade
+            {{-- Plain /signup and /login since 2026-11-18 (the page to come back to rides on data-read, put on the link
+                 only when it is used), so there is no address per guide to keep crawlers out of, and no nofollow
+                 (2026-12-24: a site check counts nofollow on a link to our own page as a fault). --}}
+            <a href="{{ $go }}" @if ($guestGo) data-read="{{ $here }}" @endif class="btn btn-accent sp-gate-go">{{ $upgrade
                 ? ($tl ? 'Mag-upgrade sa ' . Plans::name($need) : 'Upgrade to ' . Plans::name($need))
                 : ($tl ? 'Buksan sa ' . Plans::money($now) : 'Unlock for ' . Plans::money($now)) }}</a>
             @guest
-                <a href="{{ route('login') }}" rel="nofollow" data-read="{{ $here }}" class="btn btn-outline">{{ $tl ? 'May account na ako' : 'I have an account' }}</a>
+                <a href="{{ route('login') }}" data-read="{{ $here }}" class="btn btn-outline">{{ $tl ? 'May account na ako' : 'I have an account' }}</a>
             @endguest
         </div>
         <p class="sp-gate-free">{{ $tl ? 'Puwedeng ihinto kahit kailan. Gumagana sa kahit anong phone.' : 'Nothing renews by itself. Works on any phone.' }}</p>

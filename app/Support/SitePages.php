@@ -690,6 +690,9 @@ class SitePages
         }
         Cache::forget('site-pages:list:features');
         Cache::forget('site-pages:list:questions');
+        // the farmers' questions placed on the guides, and the word weights they are placed by (PageExtras)
+        Cache::forget('page-extras:questions');
+        Cache::forget('page-extras:weights');
     }
 
     // ------------------------------------------------------------------

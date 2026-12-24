@@ -324,6 +324,12 @@ Site: / (home), /features, /pricing, /about, /tutorial, /contact, /signup,
 /best-farm-management-app-philippines, /best-farm-management-software-philippines,
 /best-farm-management-philippines
 
+Farmers' questions (2026-12-24): /questions is the list, and each answer lives at
+/question/{slug}, for example /question/high-yielding-rice-variety-philippines.
+These pages are only in the database (DS AXIS and Anee write them), so no file
+here names them: check.py accepts any /question/{slug}, and the mother app's
+page check refuses a link to one that is not live.
+
 How to plant (2026-10-19): /how-to-plant is the hub, and every crop has a page
 at /how-to-plant/{crop}, for example /how-to-plant/rice,
 /how-to-plant/yellow-corn, /how-to-plant/sweet-potato, /how-to-plant/mango.
