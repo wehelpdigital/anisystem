@@ -35,8 +35,30 @@
             } catch (e) { /* an old browser keeps the address, and the container's own filter hides the email */ }
         })();
     </script>
+    {{-- Robots that run scripts get no container, so they never reach Google Analytics (2026-12-25, the mother's SEO
+         plan "Find and remove robot or broken visits"). Only what no real visitor can be: a browser that says it is
+         automated, a robot or test tool by its own name, a phone with no touch screen, a Windows or Mac computer with a
+         phone sized screen (an iPhone asking for the desktop site says Macintosh, but it has touch), and an Android
+         phone with the 800x600 screen of a headless browser or an iPhone's 375x812. Without the container nothing in
+         dataLayer is sent. --}}
+    <script>
+        window.aneeRobot = (function () {
+            try {
+                // a phone's screen stands up; a computer zoomed far in still lies down, so it is never "small"
+                var n = navigator, ua = n.userAgent || '', w = screen.width, h = screen.height, small = w < h && w < 500 && h < 950;
+                if (n.webdriver === true) return true;
+                if (/headless|lighthouse|pagespeed|gtmetrix|pingdom|phantomjs|puppeteer|playwright|selenium|crawler|spider|slurp|[a-z]bot\/|\bbot\b/i.test(ua)) return true;
+                if (/iPhone|Android.+Mobile/.test(ua) && n.maxTouchPoints === 0) return true;
+                if (/Windows NT/.test(ua) && !/Edg\/|UCBrowser|Mobile/.test(ua) && small) return true;
+                if (/Macintosh/.test(ua) && n.maxTouchPoints === 0 && small) return true;
+                if (/Android/.test(ua) && ((w === 800 && h === 600) || (w === 375 && h === 812))) return true;
+            } catch (e) { /* an old browser counts as a person */ }
+            return false;
+        })();
+    </script>
     <script>
         (function () {
+            if (window.aneeRobot) return;
             var loaded = false;
             function load() {
                 if (loaded) return;
