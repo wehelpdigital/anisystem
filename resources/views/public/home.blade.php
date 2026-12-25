@@ -1823,7 +1823,8 @@
                     ['/blog/fertilizer-for-plants', 'Fertilizer for plants'], ['/blog/fungicides', 'Fungicide guide'], ['/blog/fertilizer-and-pesticide-authority', 'Fertilizer and Pesticide Authority'], ['/pests/rice-bug', 'Rice bug'],
                     ['/pests/rice-black-bug', 'Rice black bug'], ['/pests/thrips', 'Thrips insect'], ['/pests/fall-armyworm', 'Fall armyworm'], ['/pests/cutworm', 'Cutworm'],
                     ['/weeds/common-weeds-philippines', 'Common weeds in the Philippines'], ['/weeds/purple-nutsedge', 'Purple nutsedge'], ['/weeds/makahiya', 'Makahiya'],
-                    ['/crops/rice-varieties-philippines', 'Rice varieties in the Philippines'], ['/blog/palay-price-philippines', 'Palay price in the Philippines'],
+                    ['/crops/rice-varieties-philippines', 'Rice varieties in the Philippines'], ['/crop-varieties/sugarcane-phil-2009-1969', 'Phil 2009 1969 sugarcane'],
+                    ['/blog/palay-price-philippines', 'Palay price in the Philippines'],
                     ['/blog/fertilizer-price-philippines', 'Fertilizer price in the Philippines'], ['/blog/increase-rice-yield-per-hectare', 'Increase rice yield per hectare'],
                     ['/crops/corn-kernel', 'Corn kernel'], ['/crops/corn-seeds', 'Corn seeds'], ['/crops/vegetables-philippines', 'Vegetables in the Philippines'],
                 ] as $i => [$href, $label])
