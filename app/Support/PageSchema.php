@@ -89,22 +89,31 @@ class PageSchema
 
         // An answered question: the question the farmer asked, and the
         // answer's opening as the accepted one.
+        // Google wants a url on the asker (Search Console, 2026-12-25). A page made from Try and Ask Anee opens with
+        // the farmer's own words in a callout ("The question", "Ang tanong") and "Asked by a farmer with...": that
+        // farmer has no page of their own, so the url is the list of farmers' questions. A question page written for
+        // a search has no such callout (its callouts are field tips, which are no question): anee.io wrote that
+        // question, so anee.io is its author, and the title is its text.
         if ($isQuestion) {
-            $asked = collect($blocks)->first(fn ($b) => ($b['type'] ?? '') === 'callout');
+            $asked = collect($blocks)->first(fn ($b) => ($b['type'] ?? '') === 'callout'
+                && preg_match('/^\s*(the question|ang tanong)\s*$/iu', (string) ($b['title'] ?? '')));
             $webpage['mainEntity'] = [
                 '@type' => 'Question',
                 'name' => $page->title,
                 'text' => $asked ? SitePages::plain((string) ($asked['text'] ?? '')) : $page->title,
                 'answerCount' => 1,
                 'datePublished' => $published->toAtomString(),
-                'author' => ['@type' => 'Person', 'name' => 'A farmer'],
+                'author' => $asked
+                    ? ['@type' => 'Person', 'name' => $page->lang === 'tl' ? 'Isang magsasaka' : 'A farmer', 'url' => SitePages::url('questions')]
+                    : ['@type' => 'Organization', '@id' => $org, 'name' => 'anee.io', 'url' => $site . '/'],
                 'acceptedAnswer' => [
                     '@type' => 'Answer',
                     'text' => SitePages::plain((string) $page->excerpt),
                     'url' => $canonical,
                     'datePublished' => $published->toAtomString(),
                     'upvoteCount' => 0,
-                    'author' => ['@id' => $org],
+                    // written out, not only the @id, so the answer's author has its url where Google looks
+                    'author' => ['@type' => 'Organization', '@id' => $org, 'name' => 'anee.io', 'url' => $site . '/'],
                 ],
             ];
         }
