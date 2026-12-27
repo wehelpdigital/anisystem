@@ -3,12 +3,17 @@
 namespace App\Support\Mobile;
 
 use App\Models\AsScheduleActivity;
+use App\Models\AsScheduleWorker;
+use App\Support\Bale;
 use App\Support\CropStages;
 use App\Support\MoneyView;
 use App\Support\Region;
+use App\Support\ScheduleTeam;
+use App\Support\Tier;
 use App\Support\WorkerContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 
 /**
  * The website's screens as data for the phone app. Each takes what the page's own controller already gathered for its
@@ -68,6 +73,7 @@ final class MobileScreens
         return self::send([
             'summary' => ['today' => (int) $summary['today'], 'lots' => (int) $summary['lots'],
                 'workers' => (int) ($summary['workers'] ?? 0), 'running' => (int) $summary['active']],
+            'isWorker' => WorkerContext::activeGrant() !== null,
             'more' => $schedules->hasMorePages(),
             'seasons' => collect($schedules->items())->map(fn ($s) => [
                 'id' => (int) $s->id,
@@ -86,6 +92,94 @@ final class MobileScreens
                     'nextIn' => $r['nextIn'] === null ? null : (int) $r['nextIn'], 'harvestIn' => $r['harvestIn'] === null ? null : (int) $r['harvestIn'],
                     'late' => $r['late'] === null ? null : (int) $r['late']]), $cards[$s->id]['readings']),
             ])->all(),
+        ]);
+    }
+
+    /**
+     * A season's page: its card, and its tools in the four groups. The doors, locks and counts are sm/hub.blade.php's own
+     * rules ($doorOpen and $hubGroups there); a tool added there is added here too.
+     */
+    public static function hub(array $v): JsonResponse
+    {
+        $s = $v['schedule'];
+        $worker = WorkerContext::activeGrant() !== null;
+        $may = fn (string $key) => WorkerContext::canUseModule($key);
+        $count = fn ($n, string $one, ?string $many = null) => $n > 0 ? $n . ' ' . ((int) $n === 1 ? $one : ($many ?? Str::plural($one))) : '';
+        $module = fn (string $key) => '/app/sm-activities?id=' . $s->id . '&module=' . $key;
+        $lock = fn (string $key, string $say) => Tier::scheduleCan($s, $key) ? null : Tier::say(Tier::scheduleUnlocksAt($s, $key), $say);
+        $tile = fn (string $key, string $name, string $path, string $count = '', ?string $lock = null, int $badge = 0) => compact('key', 'name', 'path', 'count', 'lock', 'badge');
+        $page = '/app/sm-hub?id=' . $s->id;
+
+        $owed = $worker ? 0.0 : (float) rescue(function () use ($s) {
+            $people = Bale::people((int) $s->anisystemUserId);
+
+            return AsScheduleWorker::active()->where('croppingScheduleId', $s->id)->get(['id', 'globalWorkerId'])
+                ->map(fn ($c) => Bale::personKey($c->globalWorkerId ? (int) $c->globalWorkerId : null, (int) $c->id))->unique()
+                ->sum(fn ($k) => max(0, $people[$k]['owed'] ?? 0));
+        }, 0.0, false);
+
+        $collab = null;
+        if (! Tier::retired('collab')) {
+            $shut = $lock('collab', 'The Collab Room comes with {plan}. It has team chat, a whiteboard and calls.');
+            if ($shut || ScheduleTeam::hasTeam($s)) {
+                $collab = $tile('collab', 'Collab Room', '/app/sm-collab?id=' . $s->id, '', $shut, (int) $v['chatUnread']);
+            }
+        }
+
+        $groups = [
+            'today' => [
+                $tile('activities', 'Activities', '/app/sm-activities?id=' . $s->id, $count($s->activities_count, 'task'), null, (int) $v['dueToday']),
+                $v['tip'] ? $tile('tip', 'Tip of the Day', $page) : null,
+                $may('ai') ? $tile('ai', 'Chat Anee', $module('ai')) : null,
+                $collab,
+            ],
+            'harvest' => [
+                $may('camera') ? $tile('capture', 'Quick Capture', $page) : null,
+                $may('video') ? $tile('record', 'Quick Record', $page, '', $lock('videoRecording', 'Video recording comes with {plan}. Photos and voice notes work on every plan.')) : null,
+                $may('voice') ? $tile('voice', 'Quick Voice', $page) : null,
+                $may('notes') ? $tile('notes', 'Notes', $module('notes'), $count($v['notesCount'], 'note')) : null,
+                $tile('gallery', 'Gallery', $module('gallery'), $count($v['mediaCount'], 'item')),
+                $may('observations') ? $tile('post-harvest', 'Observations', $module('post-harvest'), $count($v['postHarvestCount'], 'record')) : null,
+            ],
+            'grow' => [
+                $tile('lots', 'Lots', $module('lots'), $count($s->lots_count, 'lot')),
+                $tile('growth', 'Growth Stages', $module('growth')),
+                $tile('weather', 'Weather', $module('weather')),
+                $may('maps') ? $tile('maps', 'Maps', route('maps.page', ['season' => $s->id], false), '', $lock('maps', 'Maps come with {plan}. Draw your fields, measure them and pin your lots.')) : null,
+                $may('draw') ? $tile('draw', 'Draw', route('draw.page', ['season' => $s->id], false)) : null,
+            ],
+            'plan' => [
+                $worker ? null : $tile('workers', 'Workers', $module('workers'), $count($s->workers_count, 'worker'), $lock('workers', 'Workers come with {plan}. Track your crew, their days and their pay.')),
+                $worker ? null : $tile('bale', 'Bale Record', $module('bale'), $owed > 0.004 ? Region::symbol() . number_format($owed, 2) . ' owed' : '', $lock('workers', 'The Bale Record comes with {plan}. Keep what each worker borrowed and paid back.')),
+                $may('inventory') ? $tile('inventory', 'Inventory', $module('inventory'), '', $lock('inventory', 'Inventory comes with {plan}. Track your stock and what each activity uses.')) : null,
+                $worker ? null : $tile('documentation', 'Documentation', $module('documentation'), $count($v['documentationCount'], 'entry', 'entries')),
+                $may('reports') ? $tile('reports', 'Reports', route('sm.reports', ['id' => $s->id], false)) : null,
+                $may('activities') ? $tile('tags', 'Tags', $module('tags')) : null,
+                $tile('settings', 'Settings', $module('settings')),
+            ],
+        ];
+
+        $zero = \App\Models\AsScheduleLot::where('croppingScheduleId', $s->id)->where('deleteStatus', 1)->whereNotNull('dayZeroDate')->min('dayZeroDate');
+        $starts = $zero ? Carbon::parse($zero) : $s->created_at;
+        $crops = $s->lots->pluck('crop')->filter()->unique()->filter(fn ($c) => CropStages::label($c))
+            ->map(fn ($c) => ['icon' => (string) CropStages::icon($c), 'name' => (string) CropStages::label($c)])->unique('name')->values()->all();
+
+        return self::send([
+            'id' => (int) $s->id,
+            'title' => (string) $s->title,
+            'about' => (string) $s->description,
+            'state' => ['setup' => 'Open', 'completed' => 'Closed', 'archived' => 'Archived'][$s->status] ?? ucfirst((string) $s->status),
+            'closed' => $s->isLocked(),
+            'archived' => $s->status === \App\Models\AsCroppingSchedule::STATUS_ARCHIVED,
+            'isWorker' => $worker,
+            'crops' => $crops,
+            'lots' => (int) $s->lots_count,
+            'workers' => (int) $s->workers_count,
+            'counter' => (string) ($s->dayType ?: 'DAS'),
+            'starts' => self::day($starts),
+            'ahead' => $zero && $starts->isAfter(now('Asia/Manila')->startOfDay()),
+            'tip' => $v['tip']['text'] ?? null,
+            'groups' => collect($groups)->map(fn ($tiles, $key) => ['key' => $key, 'tiles' => array_values(array_filter($tiles))])->filter(fn ($g) => $g['tiles'])->values()->all(),
         ]);
     }
 

@@ -644,6 +644,11 @@ class CroppingScheduleController extends Controller
                 ->whereColumn('r.messageId', 'as_schedule_messages.id')->where('r.userId', $meId))
             ->count(), 0, false);
 
+        // The phone app draws the same page itself (App\Support\Mobile\MobileScreens).
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::hub(compact('schedule', 'documentationCount', 'postHarvestCount', 'notesCount', 'mediaCount', 'tip', 'dueToday', 'chatUnread'));
+        }
+
         return view('sm.hub', compact('schedule', 'documentationCount', 'postHarvestCount', 'notesCount', 'mediaCount', 'tip', 'albumCount', 'dueToday', 'chatUnread'));
     }
 
