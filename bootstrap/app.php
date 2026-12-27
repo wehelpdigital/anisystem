@@ -46,7 +46,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // A Meta ad's click id kept as the _fbc cookie, plain like the Pixel's own (App\Support\MetaAds).
         $middleware->append(\App\Http\Middleware\KeepMetaClick::class);
         $middleware->encryptCookies(except: ['_fbc', '_fbp']);
+        // The phone app: its token is read before the web group, its member is put on the guard inside it (2026-12-27).
+        $middleware->append(\App\Http\Middleware\MobileSignIn::class);
+        $middleware->web(replace: [\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class => \App\Http\Middleware\FormToken::class]);
         $middleware->web(append: [
+            \App\Http\Middleware\MobileFarm::class,
             // Which country this request is in, before anything renders or
             // any route is generated (the public site's {face} default).
             \App\Http\Middleware\ResolveRegion::class,

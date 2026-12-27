@@ -261,6 +261,11 @@ class CroppingScheduleController extends Controller
         // What the Archives button says, and whether it is worth drawing.
         $archivedCount = AsCroppingSchedule::active()->forClient($ownerId)->archived()->count();
 
+        // The phone app draws the same list itself (App\Support\Mobile\MobileScreens).
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::seasons($schedules, $cards, $summary);
+        }
+
         return view('sm.index', compact('schedules', 'allSchedules', 'summary', 'cards', 'sorts', 'sort') + [
             'showArchived' => $showArchived,
             'archivedCount' => $archivedCount,

@@ -960,6 +960,11 @@ Route::post('/mother-api/paypal/check', [App\Http\Controllers\MotherOrdersContro
 Route::post('/admin/return', [App\Http\Controllers\Admin\AdminPanelController::class, 'stopImpersonating'])
     ->middleware('auth')->name('admin.return');
 
+// The phone app's sign in: a token instead of a cookie (App\Support\Mobile\MobileToken). No form, so no form token.
+Route::post('/mobile/login', [App\Http\Controllers\Auth\MobileLoginController::class, 'login'])
+    ->withoutMiddleware([Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
+    ->middleware('throttle:20,1')->name('mobile.login');
+
 Route::middleware(['auth', 'subscription'])->group(function () {
     Route::get('/app', [App\Http\Controllers\AppController::class, 'dashboard'])->name('app.dashboard');
     // The guide a guest was reading when they joined: back to it once, or let go (2026-10-14).

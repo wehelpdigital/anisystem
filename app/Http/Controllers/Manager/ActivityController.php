@@ -146,7 +146,7 @@ class ActivityController extends BaseScheduleController
             $schedule->activities->pluck('id')->map(fn ($v) => (int) $v)->all()
         );
 
-        return view('sm.activities', [
+        $board = [
             'savedWeatherDates' => $savedWeatherDates,
             'schedule'          => $schedule,
             'activityTags'      => $activityTags,
@@ -179,7 +179,13 @@ class ActivityController extends BaseScheduleController
             'waterTasks'      => AsScheduleActivity::WATER_TASKS,
             'itemCatalog'     => $moneyHidden ? array_merge($this->itemCatalog($schedule), ['prices' => []]) : $this->itemCatalog($schedule),
             'readiness'       => (new ScheduleReadinessService())->check($schedule),
-        ]);
+        ];
+        // The phone app draws the same facts itself (App\Support\Mobile\MobileScreens).
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::board($board);
+        }
+
+        return view('sm.activities', $board);
     }
 
     /**

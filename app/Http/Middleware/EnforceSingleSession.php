@@ -57,6 +57,11 @@ class EnforceSingleSession
 
     public function handle(Request $request, Closure $next): Response
     {
+        // The phone app holds a token, not the account's one browser session, so neither signs the other out.
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return $next($request);
+        }
+
         if ($this->isDevHost($request)) {
             return $next($request);
         }
