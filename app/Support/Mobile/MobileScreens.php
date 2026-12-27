@@ -179,6 +179,8 @@ final class MobileScreens
             'starts' => self::day($starts),
             'ahead' => $zero && $starts->isAfter(now('Asia/Manila')->startOfDay()),
             'tip' => $v['tip']['text'] ?? null,
+            'tipFrom' => (string) ($v['tip']['source'] ?? ''),
+            'tipCrop' => ($v['tip']['scope'] ?? '') === 'crop',
             'groups' => collect($groups)->map(fn ($tiles, $key) => ['key' => $key, 'tiles' => array_values(array_filter($tiles))])->filter(fn ($g) => $g['tiles'])->values()->all(),
         ]);
     }
@@ -252,6 +254,8 @@ final class MobileScreens
             $text = trim(html_entity_decode(strip_tags(str_replace(['</p>', '<br>', '</li>'], "\n", (string) $n->noteContent)), ENT_QUOTES, 'UTF-8'));
             if ($text !== '' || ! empty($n->media)) {
                 $days[$d]['notes'][] = $text !== '' ? $text : 'Photos';
+                $days[$d]['note'] = (string) $n->noteContent;
+                $days[$d]['noteMedia'] = count((array) $n->media);
             }
         }
         foreach ($v['inlineNotesByDate'] as $d => $rows) {
@@ -271,13 +275,18 @@ final class MobileScreens
         if ($money) {
             foreach ($v['expensesByDate'] as $d => $rows) {
                 $days[$d]['spent'] = ($days[$d]['spent'] ?? 0) + (float) $rows->sum('amount');
+                $days[$d]['expenses'] = $rows->map(fn ($e) => ['id' => (int) $e->id, 'amount' => (float) $e->amount, 'title' => '', 'note' => (string) $e->note])->values()->all();
             }
         }
-        foreach (array_keys($v['incomeSortByDate']->all()) as $d) {
+        foreach ($s->dayIncomes->groupBy(fn ($i) => $i->incomeDate->format('Y-m-d')) as $d => $rows) {
             $days[$d]['income'] = true;
+            if ($money) {
+                $days[$d]['incomes'] = $rows->map(fn ($i) => ['id' => (int) $i->id, 'amount' => (float) $i->amount, 'title' => (string) $i->title, 'note' => (string) $i->note])->values()->all();
+            }
         }
         foreach ($v['markersByDate'] as $d => $m) {
             $days[$d]['resume'] = true;
+            $days[$d]['marker'] = ['id' => (int) $m->id, 'note' => (string) $m->noteContent];
         }
 
         return self::send([
@@ -294,6 +303,46 @@ final class MobileScreens
             'stages' => (object) $stages,
             'activities' => $acts,
             'days' => (object) $days,
+            'drafts' => (int) $v['draftsCount'],
+            'closed' => $s->isLocked(),
+            'form' => WorkerContext::canEdit() ? self::form($s, $v, $money, $worker) : null,
         ]);
+    }
+
+    /** What the add and edit sheet offers: the same lists, words and locks as sm/partials/activities-sheets.blade.php. */
+    private static function form($s, array $v, bool $money, bool $worker): array
+    {
+        $pairs = fn (array $a) => collect($a)->map(fn ($label, $key) => ['key' => (string) $key, 'label' => $label])->values()->all();
+        $lock = fn (string $key, string $say) => Tier::scheduleCan($s, $key) ? null : Tier::say(Tier::scheduleUnlocksAt($s, $key), $say);
+        $names = $v['itemCatalog'];
+
+        return [
+            'types' => $pairs(array_diff_key($v['activityTypes'], array_flip(['irrigation', 'service', 'worker_payroll', 'reminder_checklist']))),
+            'sprays' => AsScheduleActivity::SPRAY_TYPES,
+            'directions' => $pairs(AsScheduleActivity::SPRAY_DIRECTIONS),
+            'water' => $pairs($v['waterTasks']),
+            'workers' => $s->workers->map(fn ($w) => ['id' => (int) $w->id, 'name' => (string) $w->workerName, 'half' => $money ? (float) $w->costPerHalfDay : 0.0])->values()->all(),
+            'workersLock' => $lock('workers', 'Workers come with {plan}. Track the crew, their days and their pay on every activity.'),
+            'items' => array_map(fn ($n) => ['name' => (string) $n, 'price' => $names['prices'][$n][0] ?? null, 'unit' => $names['units'][$n] ?? ''], $names['names']),
+            'itemsLock' => $lock('inventory', 'The Inventory comes with {plan}. Track your stock and what each activity uses.'),
+            'mayItems' => WorkerContext::canWriteModule('inventory'),
+            'units' => array_map(fn ($k) => \App\Models\AsInventoryItem::unitSays($k, false), array_keys(\App\Models\AsInventoryItem::UNITS)),
+            'money' => $money && \App\Support\MoneyView::writable(),
+        ];
+    }
+
+    /** The five day forecast and what each sky is called, for the greeting and the season cards. */
+    public static function weather(array $data): JsonResponse
+    {
+        $pick = fn ($a, array $keys) => $a ? array_intersect_key((array) $a, array_flip($keys)) : null;
+        $data['locations'] = (object) array_map(fn ($l) => $l + ['days' => []], array_map(fn ($l) => array_merge($l, [
+            'days' => array_map(fn ($d) => $pick($d, ['dow', 'date', 'code', 'max', 'min', 'pop', 'locked']), $l['days'] ?? []),
+            'now' => $pick($l['now'] ?? null, ['temp', 'feels', 'code', 'isDay', 'text']),
+        ]), $data['locations']));
+        $data['schedules'] = (object) $data['schedules'];
+        $data['skies'] = (object) \App\Models\AsWeatherScene::map();
+        $data['philippines'] = Region::ph();
+
+        return self::send($data);
     }
 }

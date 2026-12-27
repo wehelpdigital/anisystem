@@ -64,14 +64,15 @@ class WeatherController extends Controller
                 : ['ok' => false, 'place' => $info['label']];
         }
 
-        return response()->json([
-            'success' => true,
-            'data' => [
-                'located' => ! empty($resolved),
-                'locations' => $resolved,
-                'schedules' => array_map('array_values', $scheduleKeys),
-            ],
-        ]);
+        $data = [
+            'located' => ! empty($resolved),
+            'locations' => $resolved,
+            'schedules' => array_map('array_values', $scheduleKeys),
+        ];
+
+        return \App\Support\Mobile\Mobile::on($request)
+            ? \App\Support\Mobile\MobileScreens::weather($data)
+            : response()->json(['success' => true, 'data' => $data]);
     }
 
     /**
