@@ -1795,7 +1795,7 @@
                     <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Plan your crop {!! $arrow !!}</a>
                 </div>
                 @include('partials.cta-offer')
-                <p class="hp-cta-note">Pick your crop when you add a lot. The day counts and the growth stages follow.</p>
+                <p class="hp-cta-note">Pick your crop when you add a lot. The day counts and the growth stages follow. See the <a href="{{ route('best.app') }}">farm planning app made for Filipino farmers</a>.</p>
             </div>
         </div>
     </section>

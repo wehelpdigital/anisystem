@@ -2357,7 +2357,7 @@
             </button>
         </div>
         <div id="deleteVersionZone" class="rounded-xl border border-red-200 bg-red-50 p-3 hidden">
-            <p class="text-sm text-red-800 mb-2">Deleting this version also removes every activity in it. The Original version becomes active again.</p>
+            <p class="text-sm text-red-800 mb-2">Deleting this version also removes every activity in it. If it is the active one, the Original version becomes active again.</p>
             <button type="button" id="deleteVersionBtn" class="btn btn-danger-outline btn-sm">Delete This Version</button>
         </div>
         <p id="originalVersionHint" class="form-hint hidden">The Original version is the base plan. It cannot be deleted.</p>

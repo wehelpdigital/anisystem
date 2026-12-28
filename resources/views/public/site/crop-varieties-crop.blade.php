@@ -115,6 +115,12 @@
                 <div>
                     <span class="sp-chip">{{ $name }} varieties{{ $local ? ' · ' . $local : '' }}</span>
                     <h1 class="sp-h1 mt-3">{{ $title }}</h1>
+                    {{-- The search's answer first, for the crops that have one (crops.json "answer"; chili, 2026-12-29). --}}
+                    @if (! empty($crop['answer']))<p class="sp-lead mt-4">{{ $crop['answer'] }}</p>@endif
+                    {{-- The crop's scientific and local name, then its plant family (crops.json "about"), for the crops that have it. --}}
+                    @foreach ($crop['about'] ?? [] as $aboutLine)
+                        <p class="sp-lead mt-4">{{ $aboutLine }}</p>
+                    @endforeach
                     <p class="sp-lead mt-4">{{ $intro }}</p>
                     <div class="wk-jump mt-6">
                         <a href="#finder"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path stroke-linecap="round" d="M20 20l-4.2-4.2"/></svg>Find a variety</a>
@@ -146,6 +152,30 @@
             </div>
         </div>
     </section>
+
+    {{-- The varieties and their maturity in one table, for the crops that have one (crops.json "quick": variety slug, type, days). --}}
+    @if (! empty($crop['quick']['rows']))
+    <section class="bg-white border-b border-[#eef3e8]" id="maturity" style="scroll-margin-top: 5rem">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+            <div class="wk-sec-h"><h2>{{ $crop['quick']['title'] }}</h2></div>
+            <div class="sp-body mt-6"><div class="sp-table-wrap is-stack"><table class="sp-table">
+                <caption>{{ $crop['quick']['caption'] }}</caption>
+                <thead><tr>@foreach ($crop['quick']['head'] as $h)<th scope="col">{{ $h }}</th>@endforeach</tr></thead>
+                <tbody>
+                    @foreach ($crop['quick']['rows'] as [$qSlug, $qType, $qDays])
+                        @if ($qv = $all->firstWhere('slug', $qSlug))
+                            <tr>
+                                <td data-th="{{ $crop['quick']['head'][0] }}"><a href="{{ $S::url('crop-varieties', $qSlug) }}">{{ $qv['name'] }}</a></td>
+                                <td data-th="{{ $crop['quick']['head'][1] }}">{{ $qType }}</td>
+                                <td data-th="{{ $crop['quick']['head'][2] }}">{{ $qDays }}</td>
+                            </tr>
+                        @endif
+                    @endforeach
+                </tbody>
+            </table></div></div>
+        </div>
+    </section>
+    @endif
 
     {{-- The finder --}}
     <section class="bg-[#fbfcf9] border-b border-[#eef3e8]" id="finder" style="scroll-margin-top: 5rem">
@@ -193,7 +223,7 @@
             <div class="mt-12 wk-sec-h"><h2>Grow Your {{ $name }} Season with anee.io</h2>
                 <p>Variety Ranking in anee.io ranks the varieties for your own lot by yield, pest and weather tolerance before you buy seed, so you plant the one most likely to pay. Once you pick one, NPK Plus counts its fertilizer, anee.io dates every task from each lot's own planting day, from land preparation to harvest, and Anee, your smart farm technician, answers your questions about it.</p></div>
             <div class="rv-links">
-                @foreach (array_merge($guides, [['/crop-varieties', 'Every crop, every variety'], ['/features/variety-research', 'Variety Ranking: Anee compares varieties for your town'], ['/features/growth-stages-and-weather', 'Growth stages and weather for each lot']]) as [$href, $label])
+                @foreach (array_merge($guides, [['/crop-varieties', 'Every crop, every variety'], ['/features/variety-research', 'Variety Ranking: Anee compares varieties for your town'], ['/features/growth-stages-and-weather', 'Growth stages and weather for each lot'], ['/best-farm-management-app-philippines', 'A farm planning app made for Filipino farmers']]) as [$href, $label])
                     <a href="{{ url($href) }}">{{ $label }}<svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
                 @endforeach
             </div>

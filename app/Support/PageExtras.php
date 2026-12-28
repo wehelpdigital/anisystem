@@ -3,18 +3,18 @@
 namespace App\Support;
 
 use App\Models\AsSitePage;
-use Illuminate\Support\Str;
 
 /**
  * What every guide of a kind carries without anyone writing it into each page (2026-12-24, the owner's SEO action
  * plan in the mother app): added when the page is drawn, so a page edited in the mother app or written by DS AXIS
  * gets it too, and the stored blocks never change.
  *
- * - A rice variety page: a "Planting {variety}?" box below the maturity and yield facts (a guest only; behind the
- *   members' gate it stands at the end of the open part instead, see lift()).
+ * - A rice variety page: a "Planting {variety}?" box after the first table and again at the end of the page (a guest
+ *   only; behind the members' gate they stand at the end of the open part and below the gate instead, see lift()).
+ * - The banana farming guide: the steps from planting to harvest and the cost per hectare, before its first words.
  * - A fertilizer or palay price post: a box after the first table or the first answer (a guest only).
  * - A fertilizer or pest post: "Related" links to two or three matching rice variety or pest pages.
- * - A blog post: one line that links the farm management app page.
+ * - A blog post or a variety page: one line that links the farm management app page.
  * - A guide, post or variety: the farmers' questions on the same subject (a question page lives only in the
  *   database, so no page linked it).
  *
@@ -64,6 +64,9 @@ final class PageExtras
             $fert = $blog && self::isFertilizer($page);
             $pest = $blog && ! $fert && self::isPest($page);
 
+            if ($page->section === 'crops' && $page->slug === 'banana-farming-philippines') {
+                $blocks = self::bananaOpening($blocks);
+            }
             if ($guest && $page->section === 'rice-varieties' && ($box = self::varietyBox($page))) {
                 $blocks = self::insert($blocks, self::afterFacts($blocks), $box);
             }
@@ -81,9 +84,17 @@ final class PageExtras
                     ? 'Pinaplano mo ba ang buong taniman? Tingnan kung bakit anee.io ang pinipili ng mga magsasaka bilang [farm management app sa Pilipinas](/best-farm-management-app-philippines).'
                     : 'Planning the whole season? See why farmers pick anee.io as the [best farm management app in the Philippines](/best-farm-management-app-philippines).']);
             }
+            if (in_array($page->section, ['rice-varieties', 'crop-varieties'], true) && ! isset($linked['/best-farm-management-app-philippines'])) {
+                $blocks = self::insert($blocks, self::beforeQuestions($blocks), ['type' => 'text', 'extra' => 'app',
+                    'text' => 'Picked your variety? Plan its planting date, fertilizer and harvest with a [farm planning app made for Filipino farmers](/best-farm-management-app-philippines).']);
+            }
             if (in_array($page->section, self::ASKED_IN, true)
                 && ($asked = self::asked($page, $linked, $tl))) {
                 $blocks = self::insert($blocks, self::linksPlace($blocks), $asked);
+            }
+            // the variety's box once more, at the very end of the page
+            if ($guest && $page->section === 'rice-varieties' && ($box = self::varietyBox($page))) {
+                $blocks[] = ['extra' => 'plan-end'] + $box;
             }
         } catch (\Throwable $e) {
             report($e);
@@ -96,18 +107,62 @@ final class PageExtras
 
     /**
      * Behind the members' gate a guest sees only the opening: the variety's box moves from the blurred part to the end
-     * of the open one, where it can be read.
+     * of the open one, where it can be read, and the page's closing box to 'after', drawn below the gate.
      */
     public static function lift(array $split): array
     {
+        $split['after'] = [];
         foreach ($split['gated'] as $k => $b) {
             if (($b['extra'] ?? null) === 'plan') {
                 unset($split['gated'][$k]);
                 $split['open'][$k] = $b;
+            } elseif (($b['extra'] ?? null) === 'plan-end') {
+                unset($split['gated'][$k]);
+                $split['after'][$k] = $b;
             }
         }
 
         return $split;
+    }
+
+    // ------------------------------------------------------------------ the banana guide's opening
+
+    /**
+     * The banana guide opens with what its searches ask (2026-12-29): the steps from planting to harvest, then the cost
+     * per hectare. A stored page that already opens with a list of its own keeps that one.
+     * The steps are the page's own facts and /how-to-plant/banana's. The two costs are published budgets: lakatan 2013,
+     * PHP 873,198.05 (the banana industry roadmap 2021 to 2025), and saba, PHP 68,225 for one year (the saba roadmap
+     * 2014 to 2018). Their publishers are not named on the page (GovSource).
+     */
+    private static function bananaOpening(array $blocks): array
+    {
+        foreach (array_slice($blocks, 0, 4) as $b) {
+            if (in_array($b['type'] ?? '', ['list', 'steps'], true)) {
+                return $blocks;
+            }
+        }
+        $opening = [
+            ['type' => 'heading', 'extra' => 'opening', 'level' => 2, 'id' => 'planting-to-harvest', 'text' => 'How to grow bananas, from planting to harvest'],
+            ['type' => 'list', 'extra' => 'opening', 'ordered' => true, 'items' => [
+                '**Choose the variety and clean planting material.** Pick [a banana variety](/crop-varieties/banana) your buyer wants, then use disease free tissue culture plantlets or sword suckers from a healthy mat.',
+                '**Dig the holes.** Make each one 50 to 60 cm across and 60 to 80 cm deep.',
+                '**Plant when the rains begin.** Lakatan stands 2 by 2.5 meters to 3 by 3 meters apart, and saba is commonly set at 4 by 4 meters.',
+                '**Weed and feed.** Bananas take out more potassium than any other nutrient, so test the soil first, then count the fertilizer for your own lot with [NPK Plus](/features/npk-plus-calculator).',
+                '**Keep one follower sucker.** Cut the others at the ground, so they do not compete with the mother plant.',
+                '**Care for the bunch.** Remove the male bud after the last hand opens, prop the plant, and take off diseased leaves.',
+                '**Harvest.** Lakatan is ready 12 to 14 weeks after the bunch comes out, and saba after 20 to 24 weeks. From planting, the first bunch takes about 8 to 12 months for lakatan and 15 to 16 months for saba.',
+            ]],
+            ['type' => 'text', 'extra' => 'opening', 'text' => 'For each job with its day, see [how to plant banana step by step](/how-to-plant/banana).'],
+            ['type' => 'heading', 'extra' => 'opening', 'level' => 2, 'id' => 'cost-per-hectare', 'text' => 'How much does banana farming cost per hectare?'],
+            ['type' => 'text', 'extra' => 'opening', 'text' => "Published budgets for one hectare run from about PHP 68,000 for a year of saba to about PHP 873,000 to establish lakatan. Both are more than ten years old (lakatan is a 2013 figure, saba is from a 2014 to 2018 industry plan), so expect to pay more today.\n\n"
+                . 'The gap comes from the variety, the number of plants, the planting material, the fertilizer and the labor. Before you plant, price each of these in your own town, then record what you really spend in the anee.io [expenses report](/features/expenses-report).'],
+        ];
+        // the stored opening words get a heading of their own, so they do not read as part of the cost
+        if (($blocks[0]['type'] ?? '') !== 'heading') {
+            $opening[] = ['type' => 'heading', 'extra' => 'opening', 'level' => 2, 'id' => 'banana-farming-today', 'text' => 'Banana farming in the Philippines today'];
+        }
+
+        return array_merge($opening, $blocks);
     }
 
     // ------------------------------------------------------------------ the boxes
@@ -122,7 +177,7 @@ final class PageExtras
         $trade = trim((string) (($v['tradeNames'] ?? [])[0] ?? ''));
 
         return ['type' => 'cta', 'extra' => 'plan', 'title' => 'Planting ' . ($trade !== '' ? $trade . ' (' . $name . ')' : $name) . '?',
-            'text' => 'Track your planting date, fertilizer and harvest day in anee.io, each one counted from your own planting day.',
+            'text' => 'Plan your planting dates, fertilizer and harvest in anee.io.',
             'label' => 'Start now', 'url' => '/signup'];
     }
 
@@ -497,21 +552,9 @@ final class PageExtras
         return $blocks;
     }
 
-    /** A variety page: after its maturity part (the generator's "How many days ..." heading), else after the first table. */
+    /** A variety page: right after its first table (the key facts). */
     private static function afterFacts(array $blocks): int
     {
-        $from = null;
-        foreach ($blocks as $i => $b) {
-            if (($b['type'] ?? '') !== 'heading') {
-                continue;
-            }
-            if ($from !== null) {
-                return $i;
-            }
-            if (Str::startsWith(strtolower((string) ($b['text'] ?? '')), 'how many days')) {
-                $from = $i;
-            }
-        }
         foreach ($blocks as $i => $b) {
             if (($b['type'] ?? '') === 'table') {
                 return $i + 1;

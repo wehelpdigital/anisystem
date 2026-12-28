@@ -346,6 +346,24 @@ class AsScheduleActivity extends BaseModel
     }
 
     /**
+     * This task's workers, ready to be put on a copy of it: a half day stays a half day and an agreed pay stays
+     * agreed. A bare list of ids lost both (2026-12-29). $map turns old worker ids into new ones (a copied season);
+     * a worker it does not know is left out.
+     */
+    public function workersForCopy(?array $map = null): array
+    {
+        $rows = [];
+        foreach ($this->workers as $w) {
+            $id = $map === null ? $w->id : ($map[$w->id] ?? null);
+            if ($id) {
+                $rows[$id] = ['dayPart' => $w->pivot->dayPart, 'salaryAmount' => $w->pivot->salaryAmount];
+            }
+        }
+
+        return $rows;
+    }
+
+    /**
      * Public URL for the activity's reference image (or null if none).
      *
      * Through MediaStore, which is the one place that knows where a path

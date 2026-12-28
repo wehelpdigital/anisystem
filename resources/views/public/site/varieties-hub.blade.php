@@ -220,6 +220,7 @@
                     ['/blog/increase-rice-yield-per-hectare', 'Raise your rice yield per hectare, check by check'],
                     ['/land-preparation/rice-land-preparation', 'Land preparation for rice'],
                     ['/blog/best-time-to-plant-rice-philippines', 'The best time to plant rice in your province'],
+                    ['/best-farm-management-app-philippines', 'A farm planning app made for Filipino farmers'],
                 ] as [$href, $label])
                     <a href="{{ url($href) }}">{{ $label }}<svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
                 @endforeach
