@@ -1892,9 +1892,10 @@ class ActivityController extends BaseScheduleController
             'lotId'      => 'nullable|integer',
             'activityId' => 'nullable|integer',
             'media'          => 'nullable|array|max:20',
-            'media.*.type'   => 'required_with:media|in:image,video,drawing,map',
+            'media.*.type'   => 'required_with:media|in:image,video,drawing,map,audio',
             'media.*.path'   => 'required_with:media|string|max:500',
             'media.*.poster' => 'nullable|string|max:500',
+            'media.*.title' => 'nullable|string|max:191',
             // max:4000 counts the top level, which for a paged drawing is the
             // page list — the rule is what counts the objects inside them.
             'media.*.strokes' => ['nullable', 'array', 'max:4000', DrawStrokes::rule()],
@@ -2123,9 +2124,10 @@ class ActivityController extends BaseScheduleController
             'lotId'      => 'nullable|integer',
             'activityId' => 'nullable|integer',
             'media'          => 'nullable|array|max:20',
-            'media.*.type'   => 'required_with:media|in:image,video,drawing,map',
+            'media.*.type'   => 'required_with:media|in:image,video,drawing,map,audio',
             'media.*.path'   => 'required_with:media|string|max:500',
             'media.*.poster' => 'nullable|string|max:500',
+            'media.*.title' => 'nullable|string|max:191',
             // max:4000 counts the top level, which for a paged drawing is the
             // page list — the rule is what counts the objects inside them.
             'media.*.strokes' => ['nullable', 'array', 'max:4000', DrawStrokes::rule()],
@@ -2248,7 +2250,7 @@ class ActivityController extends BaseScheduleController
     private function normalizeNoteMedia($media, ?\App\Models\AsCroppingSchedule $schedule = null): ?array
     {
         return collect(is_array($media) ? $media : [])
-            ->filter(fn ($m) => in_array($m['type'] ?? '', ['image', 'video', 'drawing', 'map'], true) && filled($m['path'] ?? null))
+            ->filter(fn ($m) => in_array($m['type'] ?? '', ['image', 'video', 'drawing', 'map', 'audio'], true) && filled($m['path'] ?? null))
             ->map(function ($m) use ($schedule) {
                 $saveId = null;
                 if (($m['type'] ?? '') === 'map' && (int) ($m['saveId'] ?? 0) > 0
@@ -2263,6 +2265,7 @@ class ActivityController extends BaseScheduleController
                     'type' => $m['type'],
                     'path' => $m['path'],
                     'poster' => $m['poster'] ?? null,
+                    'title' => filled($m['title'] ?? null) ? mb_substr(trim((string) $m['title']), 0, 191) : null,
                     // What makes a drawing reopenable rather than just a picture.
                     'strokes' => ($m['type'] ?? '') === 'drawing' ? ($m['strokes'] ?? null) : null,
                     'saveId' => $saveId,
