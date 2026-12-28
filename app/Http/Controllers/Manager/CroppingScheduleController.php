@@ -657,7 +657,12 @@ class CroppingScheduleController extends Controller
     {
         // The observations count went with the row that showed it: that entry
         // only linked to the Post-harvest module, which has its own hub tile.
-        return view('sm.reports', ['schedule' => $this->findOwnedOrFail($request->query('id'))]);
+        $schedule = $this->findOwnedOrFail($request->query('id'));
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::reports($schedule);
+        }
+
+        return view('sm.reports', ['schedule' => $schedule]);
     }
 
     /** Toggle a schedule between 'setup' (editable) and 'completed' (locked). */

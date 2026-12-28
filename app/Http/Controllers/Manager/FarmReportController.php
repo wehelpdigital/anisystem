@@ -948,7 +948,7 @@ class FarmReportController extends BaseScheduleController
         }
 
         return $this->jsonOk('ok', ['data' => [
-            'id' => $r->id, 'title' => $r->title, 'report' => $r->report,
+            'id' => $r->id, 'title' => $r->title, 'description' => (string) $r->description, 'report' => $r->report,
             // What the report was narrowed to, so a saved one can say so.
             'params' => $r->params,
             'body' => $r->body,

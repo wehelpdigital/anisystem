@@ -681,6 +681,47 @@ final class MobileScreens
         ]);
     }
 
+    /** The season's reports and what each is made from: who may open and make them, and the lots and the crew to choose from. */
+    public static function reports($s): JsonResponse
+    {
+        $money = ! MoneyView::hidden();
+        $all = Tier::scheduleCan($s, 'reportsAll');
+        $rung = $all ? null : Tier::scheduleUnlocksAt($s, 'reportsAll');
+        // Each lot's own count word: a tree's age, DAT once a sown lot is transplanted, else what the lot or the season keeps.
+        [, $moved] = \App\Support\LotCalendar::effectiveAnchors($s);
+        $count = function ($lot) use ($s, $moved) {
+            $type = strtoupper((string) $lot->dayType);
+
+            return match (true) {
+                $type === 'TREE' || CropStages::isPerennial($lot->crop ?? null) => 'AGE',
+                isset($moved[$lot->id]) && ! in_array($type, ['DAP', 'DAS'], true) => 'DAT',
+                default => $type ?: strtoupper((string) ($s->dayType ?: 'DAS')),
+            };
+        };
+
+        return self::send([
+            'id' => (int) $s->id,
+            'title' => (string) $s->title,
+            'closed' => $s->isLocked(),
+            'symbol' => Region::symbol(),
+            'mayMake' => WorkerContext::canWriteModule('reports'),
+            'money' => $money,
+            'lock' => $all ? null : Tier::say($rung, 'The {report} comes with {plan}. Choose a plan above yours to open it.'),
+            'dayType' => (string) ($s->dayType ?: 'DAS'),
+            'chat' => WorkerContext::canUseModule('ai'),
+            'lots' => $s->lots->map(fn ($l) => [
+                'id' => (int) $l->id,
+                'name' => (string) $l->lotName,
+                'crop' => CropStages::label($l->crop) ?: 'No crop set',
+                'variety' => (string) $l->variety,
+                'count' => $count($l),
+                'harvested' => $l->harvestedAt?->format('M j'),
+            ])->values()->all(),
+            'workers' => ! $money ? [] : $s->workers->map(fn ($w) => ['id' => (int) $w->id, 'name' => (string) $w->workerName, 'rate' => (float) $w->costPerHalfDay])->values()->all(),
+            'kinds' => array_map(fn ($key, $k) => ['key' => (string) $key, 'icon' => $k['icon'], 'label' => $k['label']], array_keys(\App\Models\AsInventoryItem::KINDS), \App\Models\AsInventoryItem::KINDS),
+        ]);
+    }
+
     /** What a season keeps in its shed: the items, every change to them, and what each batch cost. */
     public static function inventory($s, array $shelf): JsonResponse
     {
