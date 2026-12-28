@@ -306,10 +306,7 @@ class ActivityVersionController extends BaseScheduleController
                 $copy->lots()->sync($lotIds);
             }
 
-            $workerIds = $source->workers->pluck('id')->all();
-            if (!empty($workerIds)) {
-                $copy->workers()->sync($workerIds);
-            }
+            $copy->workers()->sync($source->workersForCopy());
         }
 
         // Clone per-date notes attached to the source version.

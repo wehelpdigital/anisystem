@@ -2819,7 +2819,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (ex && typeof renderExpenseBlock === 'function') renderExpenseBlock(ex);
         const inc = row.querySelector('.day-income-block');
         const dk = row.getAttribute('data-date') || '';
-        if (inc && !MONEY_HIDDEN && !paintIncomeInto(inc, dk)) setTimeout(() => renderDayIncome(dk), 0);
+        if (inc && !MONEY_HIDDEN && !paintIncomeInto(inc, dk)) setTimeout(() => drawDayIncome(dk), 0);
         const iv = row.querySelector('.day-ivnotes');
         if (iv && typeof renderIvNotes === 'function') renderIvNotes(iv);
         if (typeof dressNote === 'function') { const n = row.querySelector('.date-note-block'); if (n && n.style.display !== 'none') dressNote(n); }
@@ -3056,7 +3056,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // until the next reload.
         const inBlock = el.querySelector('.day-income-block');
         if (!isNoDate && inBlock && !paintIncomeInto(inBlock, dateKey)) {
-            setTimeout(() => renderDayIncome(dateKey), 0);
+            setTimeout(() => drawDayIncome(dateKey), 0);
         }
         // The shed strip vanished on every rebuild before this: the shell was
         // built with an empty hidden host and nobody repainted it.
@@ -8172,6 +8172,29 @@ document.addEventListener('DOMContentLoaded', () => {
         return true;
     }
 
+    /* Every day's income in ONE question, asked once as the board opens. Each day used to ask for itself: a season
+     * of 150 days sent 150 requests before the farmer could do anything (2026-12-29). A day changed since then
+     * still asks for itself through renderDayIncome. If the one question fails, the days ask on their own again. */
+    let allIncomes = null;
+    function loadAllIncomes() {
+        return allIncomes || (allIncomes = api(U.dayIncomeList()).then((res) => {
+            const by = {};
+            (res.data || []).forEach((r) => { if (r.date) (by[r.date] = by[r.date] || []).push(r); });
+            Object.keys(by).forEach((d) => {
+                if (!DAY_INCOMES[d]) DAY_INCOMES[d] = { rows: by[d], total: by[d].reduce((t, r) => t + (Number(r.amount) || 0), 0) };
+            });
+            return true;
+        }).catch(() => { allIncomes = null; return false; }));
+    }
+    async function drawDayIncome(date) {
+        if (MONEY_HIDDEN || !date) return;
+        if (!DAY_INCOMES[date]) {
+            if (!await loadAllIncomes()) return renderDayIncome(date);
+            if (!DAY_INCOMES[date]) DAY_INCOMES[date] = { rows: [], total: 0 };
+        }
+        paintIncomeInto($qs(`#activitiesList .day-income-block[data-date="${date}"]`), date);
+    }
+
     async function renderDayIncome(date) {
         const host = $qs(`#activitiesList .day-income-block[data-date="${date}"]`);
         if (!host || MONEY_HIDDEN) return;
@@ -8212,6 +8235,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>`;
     }
     window.renderDayIncome = renderDayIncome;
+    window.drawDayIncome = drawDayIncome;
 
     /* ---- Saved weather for one day --------------------------------------
      * What the forecast said, as last written by a weather load. Read-only:
@@ -10217,7 +10241,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         $qsa('#activitiesList .day-expense-block').forEach(renderExpenseBlock);
         $qsa('#activitiesList .day-income-block[data-date]').forEach((el) => {
-            if (typeof window.renderDayIncome === 'function') window.renderDayIncome(el.getAttribute('data-date'));
+            if (typeof window.drawDayIncome === 'function') window.drawDayIncome(el.getAttribute('data-date'));
         });
         placeMoneyBlocks();
     }
@@ -13957,18 +13981,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     $id('deleteVersionBtn')?.addEventListener('click', async () => {
         if (!mayEditBoard()) return;
-        const active = activeVersionChip();
-        if (!active) return;
-        if (active.getAttribute('data-is-original') === '1') {
+        // The version whose pencil was tapped, not whichever one is active: the sheet opens for any of them.
+        const chip = $qs(`#versionStrip .version-chip[data-version-id="${$id('renameVersionId').value}"]`);
+        if (!chip) return;
+        const active = chip.getAttribute('data-is-active') === '1';
+        if (chip.getAttribute('data-is-original') === '1') {
             toast('The Original version cannot be deleted.', 'error');
             return;
         }
-        const id = active.getAttribute('data-version-id');
-        const name = active.getAttribute('data-version-name') || 'version';
+        const id = chip.getAttribute('data-version-id');
+        const name = chip.getAttribute('data-version-name') || 'version';
         const ok = await confirmAction({
             title: 'Delete version',
             message: `Delete the whole "${name}" version?`,
-            detail: 'All its activities are deleted with it, and the Original version becomes active again. The Undo button cannot bring it back.',
+            detail: `All its activities are deleted with it${active ? ', and the Original version becomes active again' : '. The version you are using stays as it is'}. The Undo button cannot bring it back.`,
             confirmText: 'Delete Version',
         });
         if (!ok) return;

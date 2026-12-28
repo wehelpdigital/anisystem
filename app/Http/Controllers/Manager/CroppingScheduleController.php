@@ -1010,7 +1010,7 @@ class CroppingScheduleController extends Controller
                     ]);
                     foreach ($a->items as $it) { $x = $it->replicate(); $x->activityId = $na->id; $x->save(); }
                     $na->lots()->attach($mapIds($a->lots->pluck('id'), $lotMap));
-                    $na->workers()->attach($mapIds($a->workers->pluck('id'), $workerMap));
+                    $na->workers()->attach($a->workersForCopy($workerMap));
                 }
 
                 // Date notes + progress markers (all versions)

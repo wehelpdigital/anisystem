@@ -1369,7 +1369,7 @@ class ActivityController extends BaseScheduleController
 
                 // Copy lot + worker pivots
                 $copy->lots()->sync($source->lots->pluck('id')->all());
-                $copy->workers()->sync($source->workers->pluck('id')->all());
+                $copy->workers()->sync($source->workersForCopy());
 
                 return $copy;
             });
@@ -2945,7 +2945,8 @@ class ActivityController extends BaseScheduleController
         $schedule = $this->schedule($request->query('id'));
 
         $validator = Validator::make($request->all(), [
-            'incomeDate' => 'required|date',
+            // Left out: every day of the season at once, for the board as it opens (it used to ask once per day).
+            'incomeDate' => 'nullable|date',
         ]);
         if ($validator->fails()) {
             return $this->jsonFail('Please check what you entered.', 422, ['errors' => $validator->errors()]);
@@ -2954,7 +2955,7 @@ class ActivityController extends BaseScheduleController
         $rows = \App\Models\AsScheduleDayIncome::active()
             ->forSchedule($schedule->id)
             ->forVersion($this->activeVersionIdFor($schedule->id))
-            ->whereDate('incomeDate', $request->input('incomeDate'))
+            ->when($request->filled('incomeDate'), fn ($q) => $q->whereDate('incomeDate', $request->input('incomeDate')))
             ->orderBy('sortOrder', 'asc')
             ->orderBy('id', 'asc')
             ->get()
