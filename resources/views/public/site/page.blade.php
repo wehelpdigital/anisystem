@@ -98,9 +98,19 @@
     // A variety page that shows a yield carries the note on where its t/ha
     // come from (partials/yield-note, 2026-10-15).
     $yieldNote = false;
+    // A rice variety's facts in one line under its heading (2026-12-29): the name on the seed bag, days, yield.
+    $factLine = null;
     if ($page->section === 'rice-varieties') {
         $yv = collect(\App\Support\RiceVarieties::all())->firstWhere('slug', $page->slug);
         $yieldNote = $yv && (($yv['yieldAvg'] ?? null) !== null || ($yv['yieldMax'] ?? null) !== null);
+        $factBits = array_filter([
+            is_numeric($yv['maturity'] ?? null) ? 'maturity ' . round((float) $yv['maturity']) . ' days after sowing' : null,
+            is_numeric($yv['yieldAvg'] ?? null) ? 'average yield ' . round((float) $yv['yieldAvg'], 1) . ' t/ha' : null,
+        ]);
+        if ($factBits) {
+            $sold = array_map(fn ($t) => preg_replace('/(?<=[A-Za-z0-9])-(?=[A-Za-z0-9])/', ' ', (string) $t), array_slice((array) ($yv['tradeNames'] ?? []), 0, 3));
+            $factLine = [$yv['name'] . ($sold ? ', sold as ' . collect($sold)->join(', ', ' or ') : ''), implode(', ', $factBits)];
+        }
     } elseif ($page->section === 'crop-varieties') {
         $yv = collect(\App\Support\CropVarieties::all())->firstWhere('slug', $page->slug);
         $yieldNote = $yv && (isset($yv['yield']['value']) || ! empty($yv['research']['facts']['yield']));
@@ -184,6 +194,7 @@
                         </a>
                     @endif
                     <h1 class="sp-h1 mt-3">{{ $page->title }}</h1>
+                    @if ($factLine)<p class="sp-lead mt-4"><b>{{ $factLine[0] }}:</b> {{ $factLine[1] }}.</p>@endif
                     @if ($page->excerpt)<p class="sp-lead mt-4">{!! $S::inline($page->excerpt) !!}</p>@endif
                     @if ($isFeature)
                         <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -243,6 +254,8 @@
                 </div>
             </div>
         </header>
+        {{-- The title and the answer are whole here: show them now, the rest streams in below (partials.boot-veil). --}}
+        <script>window.__bootEarly && window.__bootEarly();</script>
 
         {{-- A phone reaches the words sooner: less air between the picture and the contents. --}}
         <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-10 sm:py-14">

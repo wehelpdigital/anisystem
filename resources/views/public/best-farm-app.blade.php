@@ -176,6 +176,10 @@
         ];
     @endphp
     <script type="application/ld+json">{!! json_encode($bfSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    <style>
+        .bf-plan-sec { background: #f6faf1; }
+        .bf-plan-shot { display: block; width: min(15rem, 100%); height: auto; margin: 0 auto .4rem; border-radius: 1.4rem; border: 1px solid #dbe8cc; box-shadow: 0 24px 44px -32px rgb(20 33 12 / .7); }
+    </style>
 @endpush
 
 @section('content')
@@ -252,6 +256,46 @@
                     </ul>
                 </div>
             </article>
+        </div>
+    </section>
+
+    {{-- ================= THE FARM PLANNING APP (2026-12-29, people search "farm planning app") ================= --}}
+    @php
+        $planSteps = [
+            ['when', 'Plan the planting date', 'When to Plant scores each week for your town on rain, storms and the El Niño or La Niña outlook. It shows the best weeks first, with the day your crop should flower and the day you should harvest.',
+                $feat('when-to-plant-analysis'), 'How When to Plant works', 'When to Plant in anee.io on a phone: the best weeks to plant palay in Muñoz, Nueva Ecija, ranked, with the flowering and harvest dates'],
+            ['npk', 'Plan the fertilizer schedule', 'NPK Plus adds up the nutrients in your bags and tells you which one is short and which is over for your crop. It also says when to apply each fertilizer, so you can put each one on your calendar.',
+                $feat('npk-plus-calculator'), 'How NPK Plus works', 'NPK Plus in anee.io on a phone: nitrogen and potassium over, phosphorus short and zinc right for a rice plan, with when to apply each fertilizer'],
+            ['observations', 'Plan and record the harvest', 'Every task up to the harvest is dated from the day you plant each lot. On harvest day, write down the sacks, the moisture and the price, and compare your lots before you plan the next season.',
+                $feat('harvest-records'), 'How harvest records work', 'Harvest records in anee.io on a phone: the season total in kilos, its sale value and the sacks harvested from two lots'],
+        ];
+    @endphp
+    <section class="hp-sec bf-plan-sec" id="farm-planning-app">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="hp-head reveal">
+                <p class="hp-kick">Plan the season</p>
+                <h2 class="hp-h2">A farm planning app made for Filipino farmers</h2>
+                <p class="hp-p">anee.io is a farm planning app for palay, mais, gulay and fruit trees in the Philippines. You plan three things for each lot before the season starts: the planting date, the fertilizer schedule and the harvest.</p>
+            </div>
+            <div class="bf-farms">
+                @foreach ($planSteps as $i => [$key, $h, $p, $link, $linkWord, $alt])
+                    @php $shot = \App\Support\HowItWorks::shot($key); @endphp
+                    <article class="bf-farm reveal" style="--reveal-delay: {{ $i * 0.06 }}s">
+                        @if ($shot)
+                            <img src="{{ $shot[0] }}" @if ($shot[1]) srcset="{{ $shot[1] }}" sizes="(min-width: 1024px) 15rem, 60vw" @endif alt="{{ $alt }}" width="540" height="1169" loading="lazy" decoding="async" class="bf-plan-shot">
+                        @endif
+                        <h3>{{ $h }}</h3>
+                        <p>{{ $p }}</p>
+                        <a href="{{ $link }}" class="bf-more">{{ $linkWord }} {!! $arrow !!}</a>
+                    </article>
+                @endforeach
+            </div>
+            <div class="hp-cta is-tight">
+                <div class="hp-cta-row">
+                    <a href="{{ $signup }}" class="btn btn-accent btn-lg hp-go">Start now {!! $arrow !!}</a>
+                </div>
+                @include('partials.cta-offer')
+            </div>
         </div>
     </section>
 

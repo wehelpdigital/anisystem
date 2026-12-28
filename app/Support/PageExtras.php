@@ -14,7 +14,7 @@ use Illuminate\Support\Str;
  *   members' gate it stands at the end of the open part instead, see lift()).
  * - A fertilizer or palay price post: a box after the first table or the first answer (a guest only).
  * - A fertilizer or pest post: "Related" links to two or three matching rice variety or pest pages.
- * - A blog post: one line that links the farm management app page.
+ * - A blog post or a variety page: one line that links the farm management app page.
  * - A guide, post or variety: the farmers' questions on the same subject (a question page lives only in the
  *   database, so no page linked it).
  *
@@ -80,6 +80,10 @@ final class PageExtras
                 $blocks = self::insert($blocks, self::beforeQuestions($blocks), ['type' => 'text', 'extra' => 'app', 'text' => $tl
                     ? 'Pinaplano mo ba ang buong taniman? Tingnan kung bakit anee.io ang pinipili ng mga magsasaka bilang [farm management app sa Pilipinas](/best-farm-management-app-philippines).'
                     : 'Planning the whole season? See why farmers pick anee.io as the [best farm management app in the Philippines](/best-farm-management-app-philippines).']);
+            }
+            if (in_array($page->section, ['rice-varieties', 'crop-varieties'], true) && ! isset($linked['/best-farm-management-app-philippines'])) {
+                $blocks = self::insert($blocks, self::beforeQuestions($blocks), ['type' => 'text', 'extra' => 'app',
+                    'text' => 'Picked your variety? Plan its planting date, fertilizer and harvest with a [farm planning app made for Filipino farmers](/best-farm-management-app-philippines).']);
             }
             if (in_array($page->section, self::ASKED_IN, true)
                 && ($asked = self::asked($page, $linked, $tl))) {

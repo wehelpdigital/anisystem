@@ -130,6 +130,7 @@
                     @endif
                     <h1 class="sp-h1 mt-3">{{ $e['name'] }}</h1>
                     @if (trim($e['hint']) !== '')<p class="sp-lead mt-4">{{ $e['hint'] }}</p>@endif
+                    @if ($crops->count())<p class="sp-lead mt-4">{{ $isWeed ? 'A weed of ' : 'Found on ' }}{{ $crops->take(5)->map(fn ($c) => $F::cropWord($c))->unique()->join(', ', ' and ') }} in the Philippines.@if ($local !== '') Also called {{ rtrim($local, '. ') }}.@endif</p>@endif
                     <div class="sp-meta mt-4">
                         @if ($e['sci'] !== '' && $e['sci'] !== $e['name'])<span class="italic">{{ $e['sci'] }}</span>@endif
                         <span class="fs-kind" style="--g: {{ $hue }}">{{ $isWeed ? ($W::GROUPS[$e['group']]['label'] ?? '') . ($e['life'] !== '' ? ', ' . strtolower($e['life']) : '') : $e['kind'] }}</span>
@@ -144,6 +145,8 @@
                 @endif
             </div>
         </header>
+        {{-- The title and the answer are whole here: show them now, the rest streams in below (partials.boot-veil). --}}
+        <script>window.__bootEarly && window.__bootEarly();</script>
 
         <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-10 sm:py-14">
             <div class="sp-wrap">

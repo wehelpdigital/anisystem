@@ -126,6 +126,8 @@
             </div>
         </div>
     </section>
+    {{-- The title and the answer are whole here: show them now, the long catalogue streams in below (partials.boot-veil). --}}
+    <script>window.__bootEarly && window.__bootEarly();</script>
 
     {{-- The shelves: one card per crop group. --}}
     <section class="bg-white">
