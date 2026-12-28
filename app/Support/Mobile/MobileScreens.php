@@ -606,16 +606,69 @@ final class MobileScreens
                     'title' => (string) $i['caption'], 'about' => (string) $i['description'], 'team' => $i['team'],
                 ], $a['images']),
             ], $v['albums']),
-            'all' => array_map(fn ($m) => [
-                'id' => (int) $m['albumImageId'], 'kind' => $m['kind'], 'path' => (string) $m['path'], 'url' => (string) $m['url'], 'poster' => $m['posterUrl'],
-                'title' => (string) $m['title'], 'source' => $m['source'], 'when' => (string) $m['when'],
-                'save' => $m['kind'] === 'map' ? self::saveIn($m['href'] ?? null) : null,
-                'draw' => $m['kind'] === 'drawing' && preg_match('~[?&]open=(\d+(?::|%3A)\d+)~i', (string) ($m['href'] ?? ''), $hit) ? urldecode($hit[1]) : null,
-            ], $v['everything']),
-            'team' => array_map(fn ($m) => [
-                'kind' => $m['kind'], 'title' => (string) $m['title'], 'about' => (string) $m['note'], 'by' => (string) $m['by'], 'when' => (string) $m['when'],
-                'url' => (string) $m['url'], 'poster' => $m['posterUrl'], 'video' => $m['video'],
-            ], $v['teamBox']),
+            'all' => array_map(fn ($m) => ['id' => (int) $m['albumImageId']] + self::shot($m), $v['everything']),
+            'team' => array_map(fn ($m) => self::teamShot($m), $v['teamBox']),
+        ]);
+    }
+
+    private static function shot(array $m): array
+    {
+        return [
+            'kind' => $m['kind'], 'path' => (string) $m['path'], 'url' => (string) $m['url'], 'poster' => $m['posterUrl'],
+            'title' => (string) $m['title'], 'source' => $m['source'], 'when' => (string) $m['when'],
+            'save' => $m['kind'] === 'map' ? self::saveIn($m['href'] ?? null) : null,
+            'draw' => $m['kind'] === 'drawing' ? self::drawIn($m['href'] ?? null) : null,
+        ];
+    }
+
+    private static function drawIn(?string $href): ?string
+    {
+        return preg_match('~[?&]open=(\d+(?::|%3A)\d+)~i', (string) $href, $hit) ? urldecode($hit[1]) : null;
+    }
+
+    private static function teamShot(array $m): array
+    {
+        return [
+            'kind' => $m['kind'], 'title' => (string) $m['title'], 'about' => (string) $m['note'], 'by' => (string) $m['by'], 'when' => (string) $m['when'],
+            'url' => (string) $m['url'], 'poster' => $m['posterUrl'], 'video' => $m['video'], 'season' => (string) ($m['scheduleTitle'] ?? ''),
+        ];
+    }
+
+    /** Global Gallery: every season's pictures on one shelf, its albums, and where a picture of this phone may go. */
+    public static function galleryHub(array $all, array $albums, $into, bool $video): JsonResponse
+    {
+        return self::send([
+            'all' => array_map(fn ($m) => ['id' => (int) ($m['ownId'] ?? 0), 'season' => (string) $m['scheduleTitle']] + self::shot($m), $all),
+            'albums' => array_map(fn ($a) => [
+                'id' => (int) $a['id'], 'title' => (string) $a['title'], 'about' => (string) $a['description'], 'seasonId' => (int) $a['scheduleId'], 'season' => (string) $a['scheduleTitle'],
+                'images' => array_map(fn ($i) => ['id' => (int) $i['id'], 'kind' => $i['video'] ? 'video' : 'image', 'path' => $i['path'], 'url' => (string) $i['url'], 'poster' => $i['posterUrl'] ?? null, 'title' => (string) $i['caption']], $a['pictures']),
+            ], $albums),
+            'seasons' => $into->map(fn ($s) => ['id' => (int) $s->id, 'title' => (string) $s->title])->values()->all(),
+            'video' => $video,
+            'alone' => \App\Support\FarmShelf::stamp() ? 'Not tied to a cropping schedule. You and the farm owner can see it.' : 'Not tied to a cropping schedule. Only you can see it.',
+        ]);
+    }
+
+    public static function galleryTeam(array $rows): JsonResponse
+    {
+        return self::send(['team' => array_map(fn ($m) => self::teamShot($m), $rows)]);
+    }
+
+    /** Global Notes: your own notes, each season's notebook and the notes on days, on one shelf. */
+    public static function notesHub($rows): JsonResponse
+    {
+        $lock = Tier::farmCan('videoRecording') ? null : Tier::say(Tier::farmUnlocksAt('videoRecording'), 'Video recording comes with {plan}. Photos and voice notes stay yours on every plan.');
+
+        return self::send([
+            'pens' => ['note' => true, 'camera' => true, 'video' => true, 'voice' => false, 'videoLock' => $lock],
+            'notes' => $rows->map(fn ($r) => [
+                'id' => (int) $r['id'], 'kind' => $r['type'], 'shelf' => (string) ($r['shelf'] ?? ''), 'title' => (string) $r['title'], 'html' => \App\Support\CommunityText::safeHtml($r['body']),
+                'where' => (string) $r['address'], 'season' => $r['season'] ?? null, 'day' => $r['day'] ?? null, 'edited' => $r['ts']?->toIso8601String(), 'tags' => $r['tags'] ?? [],
+                'media' => array_merge($r['imageUrl'] ? [['type' => 'image', 'url' => $r['imageUrl']]] : [], array_map(fn ($m) => [
+                    'type' => (string) $m['type'], 'url' => (string) $m['url'], 'poster' => $m['posterUrl'], 'title' => (string) $m['title'],
+                    'save' => self::saveIn($m['mapUrl']), 'draw' => self::drawIn($m['drawUrl']),
+                ], $r['media'])),
+            ])->values()->all(),
         ]);
     }
 

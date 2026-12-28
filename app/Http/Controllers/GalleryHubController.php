@@ -40,6 +40,16 @@ class GalleryHubController extends Controller
 
         $items = $this->gather($kinds, $q);
 
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            $schedules = $this->schedules();
+            if ($request->query('tab') === 'team') {
+                return \App\Support\Mobile\MobileScreens::galleryTeam($this->teamBox($schedules, ''));
+            }
+            $into = $this->importSeasons($schedules);
+
+            return \App\Support\Mobile\MobileScreens::galleryHub(array_slice($items, 0, 2000), $this->albums($schedules, ''), $into, \App\Support\Tier::farmCan('videoRecording') || $this->importTakesVideo($into));
+        }
+
         // The messenger and the pickers ask for JSON and want the flat list of
         // everything; only the page itself has shelves.
         if ($request->wantsJson() || $request->boolean('json')) {

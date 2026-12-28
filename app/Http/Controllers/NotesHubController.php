@@ -86,7 +86,7 @@ class NotesHubController extends Controller
 
         // Per-schedule notebook notes.
         foreach (AsScheduleNote::active()->whereIn('croppingScheduleId', $scheduleIds)->where('croppingScheduleId', '!=', self::GLOBAL_SCHEDULE_ID)->orderByDesc('id')->get() as $n) {
-            $items->push($this->row(
+            $items->push(['season' => (int) $n->croppingScheduleId] + $this->row(
                 $n->id, 'schedule', $n->title, $n->body, $n->imagePath,
                 $titles[$n->croppingScheduleId] ?? 'Season',
                 route('sm.notes', ['id' => $n->croppingScheduleId]),
@@ -102,7 +102,7 @@ class NotesHubController extends Controller
                 continue;
             }
             $date = $n->noteDate?->format('M j, Y');
-            $items->push($this->row(
+            $items->push(['season' => (int) $n->croppingScheduleId, 'day' => $n->noteDate?->toDateString(), 'shelf' => 'day'] + $this->row(
                 $n->id, 'day', ($titles[$n->croppingScheduleId] ?? 'Season') . ' · ' . $date, $n->noteContent, null,
                 'Day note · ' . $date,
                 route('sm.activities', ['id' => $n->croppingScheduleId]),
@@ -121,7 +121,7 @@ class NotesHubController extends Controller
                 continue;
             }
             $date = $n->noteDate?->format('M j, Y');
-            $items->push($this->row(
+            $items->push(['season' => (int) $n->croppingScheduleId, 'day' => $n->noteDate?->toDateString(), 'shelf' => 'inote'] + $this->row(
                 $n->id,
                 'day',
                 $n->title ?: (($titles[$n->croppingScheduleId] ?? 'Season') . ' · ' . $date),
@@ -135,6 +135,9 @@ class NotesHubController extends Controller
         }
 
         $all = $items->sortByDesc(fn ($i) => $i['ts'])->values();
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::notesHub($all->take(1000));
+        }
 
         // One shelf out of three tables, so the page is cut here rather than
         // in SQL. A season's notes are a page at a time either way — the
@@ -165,7 +168,7 @@ class NotesHubController extends Controller
             'body' => 'nullable|string|max:20000',
             'imagePath' => 'nullable|string|max:500',
             'media'          => 'nullable|array|max:20',
-            'media.*.type'   => 'required_with:media|in:image,video',
+            'media.*.type'   => 'required_with:media|in:image,video,drawing',
             'media.*.path'   => 'required_with:media|string|max:500',
             'media.*.poster' => 'nullable|string|max:500',
             // A recording is asked for its name and story the moment it
@@ -173,6 +176,7 @@ class NotesHubController extends Controller
             // these two the typed name silently fell off the note.
             'media.*.title' => 'nullable|string|max:191',
             'media.*.description' => 'nullable|string|max:2000',
+            'media.*.strokes' => 'nullable|array',
         ]);
         if ($validator->fails()) {
             return response()->json(['success' => false, 'message' => 'Please check what you entered.', 'errors' => $validator->errors()], 422);
@@ -258,11 +262,13 @@ class NotesHubController extends Controller
     private function normalizeMedia($media): ?array
     {
         return collect(is_array($media) ? $media : [])
-            ->filter(fn ($m) => in_array($m['type'] ?? '', ['image', 'video'], true) && filled($m['path'] ?? null))
+            ->filter(fn ($m) => in_array($m['type'] ?? '', ['image', 'video', 'drawing'], true) && filled($m['path'] ?? null))
             ->map(fn ($m) => array_filter([
                 'type' => $m['type'], 'path' => $m['path'], 'poster' => $m['poster'] ?? null,
                 'title' => filled($m['title'] ?? null) ? trim((string) $m['title']) : null,
                 'description' => filled($m['description'] ?? null) ? trim((string) $m['description']) : null,
+                // A drawing kept with its strokes can be opened and changed in Draw later.
+                'strokes' => ($m['type'] === 'drawing' && is_array($m['strokes'] ?? null)) ? $m['strokes'] : null,
             ], fn ($v) => $v !== null))
             ->values()->all() ?: null;
     }
