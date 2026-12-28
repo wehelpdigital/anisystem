@@ -634,6 +634,29 @@ final class MobileScreens
         ]);
     }
 
+    /** What a season keeps in its shed: the items, every change to them, and what each batch cost. */
+    public static function inventory($s, array $shelf): JsonResponse
+    {
+        $pen = WorkerContext::canWriteModule('inventory');
+        $list = fn (array $map) => array_map(fn ($key, $v) => ['key' => (string) $key] + $v, array_keys($map), $map);
+
+        return self::send([
+            'id' => (int) $s->id,
+            'title' => (string) $s->title,
+            'closed' => $s->isLocked(),
+            'viewOnly' => ! $pen,
+            'mayWrite' => $pen && ! $s->isLocked(),
+            'symbol' => Region::symbol(),
+            'units' => $list(\App\Models\AsInventoryItem::UNITS),
+            'kinds' => $list(\App\Models\AsInventoryItem::KINDS),
+            'items' => $shelf['items'],
+            'moves' => $shelf['moves'],
+            'pricing' => array_values($shelf['pricing']),
+            'done' => (int) $shelf['doneActivities'],
+            'first' => $shelf['firstActivityDate'],
+        ]);
+    }
+
     /** Where every lot's crop is on a day: the stage, what it asks for, and the reading Anee gave when she was asked. */
     public static function growth($s, \Carbon\Carbon $on, array $rows): JsonResponse
     {

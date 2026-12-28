@@ -27,6 +27,10 @@ class InventoryController extends BaseScheduleController
     {
         $schedule = $this->schedule($request->query('id'));
 
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::inventory($schedule, $this->shelf($schedule));
+        }
+
         $items = AsInventoryItem::where('croppingScheduleId', $schedule->id)
             ->where('deleteStatus', 1)->orderBy('name')->get();
         $onHand = $this->stock->onHandFor($schedule->id);
@@ -69,6 +73,12 @@ class InventoryController extends BaseScheduleController
             return $this->jsonOk('ok', ['data' => ['days' => (object) \App\Support\DayStock::forBoard((int) $schedule->id)->all()]]);
         }
 
+        return $this->jsonOk('ok', ['data' => $this->shelf($schedule)]);
+    }
+
+    /** The items, the log, the prices and the season's past: what the browser and the app both draw. */
+    private function shelf($schedule): array
+    {
         /* The season's past, for the Start question. A first count on a board
          * with ticked activities has to ask WHEN counting begins — and "from
          * the beginning" needs to know where the beginning is. */
@@ -78,13 +88,13 @@ class InventoryController extends BaseScheduleController
             ->where('deleteStatus', 1)->whereNotNull('targetDate')
             ->min('targetDate');
 
-        return $this->jsonOk('ok', ['data' => [
+        return [
             'items' => $this->itemsPayload($schedule->id, $this->promisedFor($schedule)),
             'moves' => $this->movesPayload($schedule->id),
             'pricing' => $this->pricingPayload($schedule->id),
             'doneActivities' => $done,
             'firstActivityDate' => $first ? substr((string) $first, 0, 10) : null,
-        ]]);
+        ];
     }
 
     /**
