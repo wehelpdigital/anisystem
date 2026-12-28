@@ -1032,11 +1032,14 @@ class CroppingScheduleController extends Controller
                     $na->workers()->attach($a->workersForCopy($workerMap));
                 }
 
-                // Date notes + progress markers (all versions)
+                // Date notes + progress markers (all versions). What a deleted version left behind stays behind: it has
+                // no version to go to in the copy, and one such note stopped the whole season from being copied.
                 foreach (\App\Models\AsScheduleDateNote::where('croppingScheduleId', $old->id)->where('deleteStatus', 1)->get() as $n) {
+                    if ($n->versionId && ! isset($versionMap[$n->versionId])) continue;
                     $rep($n, ['versionId' => $n->versionId ? ($versionMap[$n->versionId] ?? null) : null]);
                 }
                 foreach (\App\Models\AsScheduleProgressMarker::where('croppingScheduleId', $old->id)->where('deleteStatus', 1)->get() as $n) {
+                    if ($n->versionId && ! isset($versionMap[$n->versionId])) continue;
                     $rep($n, ['versionId' => $n->versionId ? ($versionMap[$n->versionId] ?? null) : null]);
                 }
 
