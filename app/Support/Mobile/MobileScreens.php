@@ -350,6 +350,107 @@ final class MobileScreens
         ];
     }
 
+    /** The season's Gallery: its albums, everything that has a picture, and the Collab Room's own box. */
+    public static function gallery(array $v): JsonResponse
+    {
+        $s = $v['schedule'];
+        $open = ! $s->isLocked();
+
+        return self::send([
+            'id' => (int) $s->id,
+            'title' => (string) $s->title,
+            'closed' => ! $open,
+            'pens' => self::pens($s),
+            'mayEdit' => $open && WorkerContext::canEdit(),
+            'mayAdd' => $open && WorkerContext::canWriteModule('camera'),
+            'albums' => array_map(fn ($a) => [
+                'id' => (int) $a['id'],
+                'title' => (string) $a['title'],
+                'about' => (string) $a['description'],
+                'images' => array_map(fn ($i) => [
+                    'id' => (int) $i['id'], 'kind' => $i['kind'], 'path' => (string) $i['path'], 'url' => (string) $i['url'], 'poster' => $i['posterUrl'] ?? null,
+                    'title' => (string) $i['caption'], 'about' => (string) $i['description'], 'team' => $i['team'],
+                ], $a['images']),
+            ], $v['albums']),
+            'all' => array_map(fn ($m) => [
+                'id' => (int) $m['albumImageId'], 'kind' => $m['kind'], 'path' => (string) $m['path'], 'url' => (string) $m['url'], 'poster' => $m['posterUrl'],
+                'title' => (string) $m['title'], 'source' => $m['source'], 'when' => (string) $m['when'],
+            ], $v['everything']),
+            'team' => array_map(fn ($m) => [
+                'kind' => $m['kind'], 'title' => (string) $m['title'], 'about' => (string) $m['note'], 'by' => (string) $m['by'], 'when' => (string) $m['when'],
+                'url' => (string) $m['url'], 'poster' => $m['posterUrl'], 'video' => $m['video'],
+            ], $v['teamBox']),
+        ]);
+    }
+
+    /** The season's observations with their figures in words, its totals, and what each kind of observation asks. */
+    public static function observations($s, $rows, array $sum): JsonResponse
+    {
+        $kinds = \App\Models\AsSchedulePostHarvest::CATEGORIES;
+        $icons = ['yield' => '🌾', 'quality' => '✨', 'pest' => '🐛', 'weather' => '🌦️', 'storage' => '🏬', 'market' => '💰', 'lesson' => '📔', 'other' => '📝'];
+        $money = fn ($n) => Region::symbol() . number_format((float) $n, 2);
+        $plain = fn ($n) => $n === null ? '' : rtrim(rtrim(number_format((float) $n, 2, '.', ''), '0'), '.');
+        $fact = fn (string $label, string $value, bool $strong = false) => ['label' => $label, 'value' => $value, 'strong' => $strong];
+        $kind = fn ($p) => \App\Support\SeasonMedia::kindOf($p);
+
+        $totals = [];
+        foreach ($sum['yields'] as $unit => $n) {
+            $totals[] = $fact('Total (' . $unit . ')', number_format($n, 2), true);
+        }
+        if ($sum['revenue'] !== null) {
+            $totals[] = $fact('Sale value', $money($sum['revenue']), true);
+        }
+        if ($sum['avgMoisture'] !== null) {
+            $totals[] = $fact('Average moisture', $sum['avgMoisture'] . '%');
+        }
+        $totals[] = $fact('Observations', (string) $sum['count']);
+
+        return self::send([
+            'id' => (int) $s->id,
+            'title' => (string) $s->title,
+            'closed' => $s->isLocked(),
+            'symbol' => Region::symbol(),
+            'pens' => self::pens($s),
+            'mayWrite' => ! $s->isLocked() && WorkerContext::canWriteModule('observations'),
+            'units' => ['kg', 'sacks', Region::ph() ? 'cavans' : 'bushels', 'tons', 'pieces'],
+            'lots' => $s->lots->map(fn ($l) => ['id' => (int) $l->id, 'name' => (string) $l->lotName, 'about' => (string) (CropStages::label($l->crop) ?: 'No crop set')])->values()->all(),
+            'kinds' => collect($kinds)->map(fn ($name, $key) => [
+                'key' => $key, 'name' => $name, 'icon' => $icons[$key] ?? '📝',
+                'asks' => array_map(fn ($f) => [
+                    'key' => $f['key'], 'label' => $f['label'], 'type' => $f['type'], 'hint' => (string) $f['placeholder'], 'column' => $f['isColumn'],
+                    'options' => collect($f['options'] ?? [])->map(fn ($l, $k) => ['key' => (string) $k, 'label' => $l])->values()->all(),
+                ], \App\Support\PostHarvestFields::for($key)),
+            ])->values()->all(),
+            'totals' => $sum['count'] > 0 ? $totals : [],
+            'rows' => $rows->map(fn ($o) => [
+                'id' => (int) $o->id,
+                'title' => (string) $o->title,
+                'kind' => (string) $o->category,
+                'date' => self::day($o->observationDate),
+                'lotId' => $o->lotId ? (int) $o->lotId : null,
+                'facts' => array_values(array_filter([
+                    $o->yieldAmount !== null ? $fact('Yield', trim(number_format((float) $o->yieldAmount, 2) . ' ' . $o->yieldUnit), true) : null,
+                    $o->moisturePercent !== null ? $fact('Moisture', $plain($o->moisturePercent) . '%') : null,
+                    $o->pricePerUnit !== null ? $fact('Price', $money($o->pricePerUnit)) : null,
+                    $o->gross_value !== null ? $fact('Sale value', $money($o->gross_value), true) : null,
+                ])),
+                'details' => collect($o->details ?? [])->map(fn ($x, $k) => $fact(
+                    \App\Support\PostHarvestFields::questionFor((string) $o->category, $k) ?: $k,
+                    \App\Support\PostHarvestFields::labelFor((string) $o->category, $k, $x)))->values()->all(),
+                // What the form is filled with again: the columns and the answers of this kind, all as typed.
+                'answers' => (object) (array_filter([
+                    'yieldAmount' => $plain($o->yieldAmount), 'yieldUnit' => (string) $o->yieldUnit, 'moisturePercent' => $plain($o->moisturePercent),
+                    'pricePerUnit' => $plain($o->pricePerUnit), 'buyer' => (string) $o->buyer,
+                ], fn ($x) => $x !== '') + array_map('strval', (array) ($o->details ?? []))),
+                'buyer' => (string) $o->buyer,
+                'html' => (string) $o->notes,
+                'media' => collect(! empty($o->imagePaths) ? $o->imagePaths : [$o->imagePath])->filter()->map(fn ($p) => [
+                    'type' => $kind($p), 'url' => (string) \App\Support\MediaStore::url($p), 'keep' => ['type' => $kind($p), 'path' => $p],
+                ])->values()->all(),
+            ])->values()->all(),
+        ]);
+    }
+
     /** What this person may add here. A video needs its plan too, and [videoLock] says which. */
     private static function pens($s): array
     {

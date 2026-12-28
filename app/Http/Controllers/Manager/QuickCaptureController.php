@@ -354,6 +354,15 @@ class QuickCaptureController extends BaseScheduleController
                 ? trim((string) $request->input('title'))
                 : 'Quick capture · ' . Carbon::now()->format('M j, Y'));
 
+        // The app sends a long import in parts, some of them later: they all go to the one new album.
+        if ($request->boolean('albumSame')) {
+            $same = \App\Models\AsGalleryAlbum::where('croppingScheduleId', $schedule->id)->where('deleteStatus', 1)
+                ->where('userId', Auth::id())->where('title', $name)->orderByDesc('id')->first();
+            if ($same) {
+                return $same;
+            }
+        }
+
         // An album asked about on its own beats one inferred from the note.
         // Quick Record never asks, so the note stays the fallback there and
         // its albums keep the description they have always had.

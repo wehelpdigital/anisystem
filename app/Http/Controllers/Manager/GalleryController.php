@@ -55,6 +55,10 @@ class GalleryController extends BaseScheduleController
         }
         unset($al);
 
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::gallery(compact('schedule', 'albums', 'everything', 'teamBox'));
+        }
+
         return view('sm.gallery', [
             'schedule' => $schedule,
             'albums' => $albums,

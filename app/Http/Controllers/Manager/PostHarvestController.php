@@ -39,6 +39,10 @@ class PostHarvestController extends BaseScheduleController
             'category', 'lotId',
         ]));
 
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::observations($schedule, $all->get(), $summary);
+        }
+
         // The scroller asks for cards alone.
         if ($request->boolean('rows')) {
             return response()->view('sm.partials.post-harvest-rows', [
