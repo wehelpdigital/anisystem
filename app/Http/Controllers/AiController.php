@@ -119,6 +119,10 @@ class AiController extends Controller
     {
         // Anee comes with Libre + Anee and every plan above it; Libre alone has no chat.
         if (! $this->aiPayer()->canUseAi()) {
+            if (\App\Support\Mobile\Mobile::on($request)) {
+                return \App\Support\Mobile\MobileScreens::chatLocked();
+            }
+
             return view('ai.locked', ['tier' => $request->user()->planTier()]);
         }
 
@@ -139,7 +143,7 @@ class AiController extends Controller
             ? $this->resolveConversation($request, $userId)
             : ($fresh ? null : self::liveConversation((int) $userId, null));
 
-        return view('ai.index', [
+        $view = [
             'settings' => $settings,
             'balance' => $this->credits->balance($payerId),
             'aiUnlimited' => $this->credits->unlimited($payerId),
@@ -182,7 +186,9 @@ class AiController extends Controller
             'schedules' => $chrome === 'home'
                 ? collect()
                 : AsCroppingSchedule::active()->forClient($userId)->orderByDesc('id')->get(),
-        ]);
+        ];
+
+        return \App\Support\Mobile\Mobile::on($request) ? \App\Support\Mobile\MobileScreens::chat($view) : view('ai.index', $view);
     }
 
     /** Ask a question. Charges credits based on the tokens actually used. */
@@ -404,12 +410,14 @@ class AiController extends Controller
         if (function_exists('fastcgi_finish_request')) {
             ignore_user_abort(true);
             @set_time_limit(300);
-            $this->json(true, 'Anee is thinking…', [
+            $taken = $this->json(true, 'Anee is thinking…', [
                 'pending' => true,
                 'job' => $job->id,
                 'poll' => route('ai.ask.job', ['id' => $job->id]),
                 'conversationId' => $conversation->id,
-            ])->send();
+            ]);
+            \App\Support\Mobile\Mobile::sentEarly($request, $taken);
+            $taken->send();
             fastcgi_finish_request();
             $this->finishAskJob($job, $work);
             exit;
@@ -1288,7 +1296,7 @@ class AiController extends Controller
          * day there) or a path on this site; anything else is the hub. See
          * App\Support\BackTo — a `from` that can be anything is an open
          * redirect wearing a back arrow. */
-        return view('sm.ai', [
+        $view = [
             'backTo' => \App\Support\BackTo::url(route('sm.hub', ['id' => $schedule->id]), $schedule->id),
             'aiGone' => $this->goneShots($conversation
                 ? $conversation->messages()->reorder('id', 'desc')->limit(60)->get()
@@ -1316,7 +1324,9 @@ class AiController extends Controller
                 ->orderByDesc('updated_at')
                 ->limit(30)
                 ->get(),
-        ]);
+        ];
+
+        return \App\Support\Mobile\Mobile::on($request) ? \App\Support\Mobile\MobileScreens::chat($view) : view('sm.ai', $view);
     }
 
     /**

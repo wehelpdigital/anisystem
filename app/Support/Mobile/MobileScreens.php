@@ -384,6 +384,136 @@ final class MobileScreens
         ]);
     }
 
+    /** A chat's turns, as the chat page shows them. */
+    private static function turns($messages, array $gone, bool $free): array
+    {
+        return collect($messages)->map(fn ($m) => [
+            'id' => (int) $m->id,
+            'mine' => $m->role === 'user',
+            'text' => (string) $m->content,
+            'shots' => collect(array_filter((array) ($m->imagePaths ?: ($m->imagePath ? [$m->imagePath] : []))))
+                ->map(fn ($p) => empty($gone[$p]) ? (string) \App\Support\MediaStore::url($p) : '')->values()->all(),
+            'cost' => $m->role === 'assistant' && ! $free ? (int) ceil((float) $m->creditsCharged) : 0,
+            'day' => self::day($m->created_at),
+            'time' => (string) $m->created_at?->format('g:i A'),
+        ])->values()->all();
+    }
+
+    /** Anee's chat: hers to a farmer, or with a season, that season's own. Takes what either page gathered. */
+    public static function chat(array $v): JsonResponse
+    {
+        $set = $v['settings'];
+        $user = \Illuminate\Support\Facades\Auth::user();
+        $s = $v['schedule'] ?? null;
+        $c = $v['conversation'];
+        $free = (bool) $v['aiUnlimited'];
+        $dated = $s ? $s->activities->filter(fn ($a) => $a->targetDate)
+            ->sortBy(fn ($a) => self::day($a->targetDate) . str_pad((string) (int) $a->sequenceOrder, 6, '0', STR_PAD_LEFT)) : collect();
+
+        return self::send([
+            'name' => (string) $set->assistantName,
+            'face' => (string) $set->faceUrl(),
+            'usable' => (bool) $set->isUsable(),
+            'free' => $free,
+            'mine' => (bool) $v['aiPayerIsMe'],
+            'balance' => (float) $v['balance'],
+            'price' => [
+                'inK' => (float) $set->creditsPerInputK, 'outK' => (float) $set->creditsPerOutputK, 'photo' => (float) ($set->creditsPerImage ?? 0),
+                'halfOut' => (int) $set->maxOutputTokens / 2, 'overhead' => \App\Services\AiCreditService::overheadTokens($set), 'plan' => (int) ($v['planTokens'] ?? 0),
+            ],
+            'greeting' => $s ? 'Hi' : Region::t('greeting.day'),
+            'ph' => Region::ph(),
+            'watched' => \App\Support\FarmShelf::stamp() !== null,
+            'me' => ['initials' => (string) $user->initials, 'photo' => $user->avatarPath ? \App\Support\MediaStore::url($user->avatarPath) : null],
+            'season' => (string) ($s->title ?? ''),
+            'open' => $c ? ['id' => (int) $c->id, 'title' => (string) $c->title, 'link' => $c->link_label] : null,
+            'turns' => self::turns($v['messages'], $v['aiGone'], $free),
+            'chats' => $v['conversations']->map(fn ($x) => ['id' => (int) $x->id, 'title' => (string) ($x->title ?: 'New question'), 'when' => (string) $x->updated_at?->diffForHumans(), 'link' => $x->link_label])->values()->all(),
+            'workerChats' => $s || WorkerContext::inWorkerContext() ? 0 : \App\Models\AiConversation::active()->where('farmOwnerId', (int) $user->id)->count(),
+            'days' => $dated->map(fn ($a) => self::day($a->targetDate))->unique()->values()->all(),
+            'tasks' => $dated->map(fn ($a) => ['id' => (int) $a->id, 'title' => (string) $a->activityTitle, 'date' => self::day($a->targetDate)])->values()->all(),
+        ]);
+    }
+
+    /** No Anee on this farm's plan: the words of the locked page. */
+    public static function chatLocked(): JsonResponse
+    {
+        $grant = WorkerContext::activeGrant();
+
+        return self::send(['locked' => $grant
+            ? ['title' => "Not on this farm's plan", 'text' => 'Anee is not part of the plan ' . (optional($grant->boss)->full_name ?: 'this farm') . ' is on. Only the farm owner can change that. Ask them if you need it for your work.', 'mayBuy' => false]
+            : ['title' => 'Anee comes with every plan', 'text' => 'Your farm has no plan right now. ' . \App\Support\Plans::line(false), 'mayBuy' => true]]);
+    }
+
+    /** What the workers asked from their worker accounts. */
+    public static function workerChats($chats): JsonResponse
+    {
+        return self::send([
+            'more' => $chats->hasMorePages(),
+            'chats' => collect($chats->items())->map(fn ($c) => [
+                'id' => (int) $c->id, 'title' => (string) ($c->title ?: 'New question'), 'initials' => (string) (optional($c->user)->initials ?: '?'),
+                'when' => \App\Support\FarmShelf::dated($c->userId, (string) $c->updated_at?->diffForHumans()) . ($c->schedule ? ' · ' . $c->schedule->title : ''),
+            ])->all(),
+        ]);
+    }
+
+    public static function workerChat($c, $messages, ?string $season, $set): JsonResponse
+    {
+        return self::send([
+            'title' => (string) ($c->title ?: 'New question'),
+            'by' => 'By ' . (\App\Support\FarmShelf::by($c->userId) ?: 'you') . ($season ? ' · ' . $season : '') . '. To read only.',
+            'initials' => (string) (optional($c->user)->initials ?: '?'),
+            'face' => (string) $set->faceUrl(),
+            'turns' => array_map(fn ($t, $m) => ['time' => (string) $m->created_at?->timezone('Asia/Manila')->format('M j, g:i A')] + $t, self::turns($messages, [], true), $messages->all()),
+        ]);
+    }
+
+    /** My Credits: what is left, where the rest went, and the packs. */
+    public static function credits(array $v): JsonResponse
+    {
+        $set = $v['settings'];
+        $packs = $v['packs'];
+        $best = $packs->sortBy(fn ($p) => $p->credits > 0 ? Region::packPrice($p) / $p->credits : PHP_FLOAT_MAX)->first();
+
+        return self::send([
+            'balance' => (int) floor((float) $v['balance']),
+            'free' => (bool) $v['unlimited'],
+            'text' => $set ? (int) ceil($set->creditsPerInputK + $set->creditsPerOutputK * 0.6) : 0,
+            'photo' => $set ? (int) ceil($set->creditsPerImage) : 0,
+            'pay' => Region::payMethod(),
+            'pending' => $v['pending'] ? ['order' => (string) $v['pending']->orderNumber, 'credits' => (int) $v['pending']->credits, 'pack' => (string) $v['pending']->packName] : null,
+            'total' => (int) $v['ledger']->total(),
+            'more' => $v['ledger']->hasMorePages(),
+            'rows' => collect($v['ledger']->items())->map(fn ($r) => [
+                'id' => (int) $r->id,
+                'what' => (string) ($r->reason ?: ((float) $r->delta < 0 ? 'AI usage' : 'Credits added')),
+                'when' => $r->created_at?->format('M j, Y · g:ia') . ($r->source ? ' · ' . ucfirst($r->source) : ''),
+                'out' => (float) $r->delta < 0,
+                'much' => number_format(abs((float) $r->delta), 2),
+                'left' => ! $v['unlimited'] && $r->balanceAfter !== null ? number_format((float) $r->balanceAfter, 2) . ' left' : '',
+            ])->all(),
+            'packs' => $packs->map(function ($p) use ($best) {
+                $price = Region::packPrice($p);
+                $bonus = Region::ph() ? (int) $p->credits - (int) round($price) : 0;
+
+                return ['key' => (string) $p->packKey, 'name' => (string) $p->packName, 'credits' => (int) $p->credits, 'price' => Region::money($price),
+                    'each' => ($bonus > 0 ? '+' . number_format($bonus) . ' free · ' : '') . Region::money($p->credits > 0 ? $price / $p->credits : 0, 3) . ' per credit',
+                    'about' => (string) $p->description, 'best' => $best && $best->id === $p->id];
+            })->values()->all(),
+        ]);
+    }
+
+    /** A how-to page as its blocks, so the app can draw it itself. */
+    public static function howTo(string $title, ?string $summary, ?array $blocks): JsonResponse
+    {
+        return self::send(['title' => $title, 'summary' => (string) $summary, 'blocks' => collect($blocks ?? [])->filter(fn ($b) => is_array($b))->map(fn ($b) => [
+            'kind' => (string) ($b['kind'] ?? ''), 'text' => trim((string) ($b['text'] ?? '')), 'title' => (string) ($b['title'] ?? ''), 'tone' => (string) ($b['tone'] ?? ''),
+            'items' => array_values(array_filter(array_map(fn ($i) => trim((string) $i), (array) ($b['items'] ?? [])), fn ($i) => $i !== '')),
+            'url' => (string) ($b['url'] ?? ''), 'caption' => (string) ($b['caption'] ?? ''),
+            'film' => ($b['kind'] ?? '') === 'video' ? \App\Support\TutorialBlocks::youtubeId((string) ($b['url'] ?? '')) : '',
+        ])->values()->all()]);
+    }
+
     /** The season's Gallery: its albums, everything that has a picture, and the Collab Room's own box. */
     public static function gallery(array $v): JsonResponse
     {

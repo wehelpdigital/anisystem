@@ -33,7 +33,7 @@ class WorkerChatController extends Controller
             ->orderByDesc('updated_at')
             ->paginate(30);
 
-        return view('ai.worker-chats', ['chats' => $chats]);
+        return \App\Support\Mobile\Mobile::on(request()) ? \App\Support\Mobile\MobileScreens::workerChats($chats) : view('ai.worker-chats', ['chats' => $chats]);
     }
 
     public function show(int $id)
@@ -41,9 +41,14 @@ class WorkerChatController extends Controller
         $chat = AiConversation::active()->where('farmOwnerId', $this->owner())->where('id', $id)->first();
         abort_unless($chat, 404);
 
+        $messages = $chat->messages()->limit(400)->get();
+        if (\App\Support\Mobile\Mobile::on(request())) {
+            return \App\Support\Mobile\MobileScreens::workerChat($chat, $messages, $chat->schedule?->title, AiSetting::current());
+        }
+
         return view('ai.worker-chat', [
             'chat' => $chat,
-            'messages' => $chat->messages()->limit(400)->get(),
+            'messages' => $messages,
             'season' => $chat->schedule?->title,
             'settings' => AiSetting::current(),
         ]);

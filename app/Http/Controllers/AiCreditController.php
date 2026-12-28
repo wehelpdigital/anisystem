@@ -35,10 +35,14 @@ class AiCreditController extends Controller
         // A plan without Anee has no credits to keep: the locked page, which
         // sells the rung that opens her (2026-09-19, the owner's ask).
         if (! $user->canUseAi()) {
+            if (\App\Support\Mobile\Mobile::on($request)) {
+                return \App\Support\Mobile\MobileScreens::chatLocked();
+            }
+
             return view('ai.locked', ['tier' => $user->planTier()]);
         }
 
-        return view('ai.credits', [
+        $view = [
             'tab' => $request->query('tab') === 'buy' ? 'buy' : 'log',
             'canBuy' => $user->canUseAi(),
             'tier' => $user->planTier(),
@@ -54,7 +58,9 @@ class AiCreditController extends Controller
                 ->paginate(25, ['*'], 'credits')
                 ->withQueryString(),
             'pending' => $this->pendingPurchase($user->id),
-        ]);
+        ];
+
+        return \App\Support\Mobile\Mobile::on($request) ? \App\Support\Mobile\MobileScreens::credits($view) : view('ai.credits', $view);
     }
 
     /** A pack is bought at the checkout now (2026-09-30). */

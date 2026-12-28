@@ -40,7 +40,7 @@ class MobileSignIn
 
         // A save names itself (X-Anee-Once), so one whose answer was lost on the way can be sent again and is not done twice.
         $once = $request->isMethodSafe() ? '' : (string) $request->headers->get('X-Anee-Once', '');
-        $key = $once === '' ? null : 'mobile.once.' . sha1($user->id . '|' . $once);
+        $key = Mobile::onceKey($user, $once);
         if ($key && ($said = Cache::get($key))) {
             return response()->json($said);
         }
@@ -51,7 +51,7 @@ class MobileSignIn
         try {
             $response = $next($request);
             if ($key && $response instanceof JsonResponse && $response->isSuccessful()) {
-                Cache::put($key, $response->getData(true), now()->addDays(3));
+                Mobile::remember($key, $response);
             }
         } finally {
             if ($key) {

@@ -49,6 +49,9 @@ class HelpController extends Controller
     {
         $page = $this->pageFor(\App\Support\AneeChatGuide::MODULE, $this->device($request));
         $blocks = $page && $page->blocks ? $page->blocks : \App\Support\AneeChatGuide::BLOCKS;
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::howTo($page->title ?? \App\Support\AneeChatGuide::TITLE, $page ? $page->summary : \App\Support\AneeChatGuide::SUMMARY, $blocks);
+        }
 
         return response()->json(['success' => true, 'data' => [
             'title' => $page->title ?? \App\Support\AneeChatGuide::TITLE,
