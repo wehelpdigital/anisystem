@@ -66,6 +66,7 @@ class FieldHelperController extends Controller
                 'nutrients' => \App\Support\Mobile\MobileHelpers::deficiencies($book, $defaultCrop),
                 'weeds' => \App\Support\Mobile\MobileHelpers::weeds($book, $defaultCrop),
                 'varieties' => \App\Support\Mobile\MobileHelpers::varieties($vBook, $vCrops),
+                'compat' => \App\Support\Mobile\MobileHelpers::compat($book, (string) request('crop')),
                 default => null,
             };
             if ($app) {

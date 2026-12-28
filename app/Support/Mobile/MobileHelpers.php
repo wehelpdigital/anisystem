@@ -106,6 +106,21 @@ final class MobileHelpers
         return self::send($b + ['crops' => self::crops($crops)]);
     }
 
+    /** The Compatibility Checker's page: its crops, its words, how much the book holds and the farmer's own products. */
+    public static function compat(array $b, ?string $asked): JsonResponse
+    {
+        $n = $b['counts'];
+        $of = fn (string $shelf) => array_sum(array_intersect_key($n, array_flip(\App\Support\ProductLibrary::SHELVES[$shelf])));
+        $crop = FieldCatalogue::cropKey(strtolower((string) $asked));
+
+        return self::send([
+            'crops' => self::crops($b['crops']), 'crop' => isset($b['crops'][$crop]) ? $crop : $b['crop'],
+            'sprays' => $of('sprays'), 'ferts' => $of('fertilizers'), 'all' => array_sum($n),
+            'types' => (object) $b['types'], 'typesOwn' => $b['typesOwn'], 'formsOwn' => $b['formsOwn'], 'ingredients' => array_values($b['ingredients']),
+            'mine' => $b['mine'], 'jar' => \App\Support\CompatBook::rules()['jar'] ?? [], 'face' => \App\Models\AiSetting::current()->faceUrl(),
+        ]);
+    }
+
     /** Every variety's names, for the search across crops. */
     public static function varietyNames(array $items): JsonResponse
     {
