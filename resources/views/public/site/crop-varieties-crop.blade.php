@@ -115,6 +115,8 @@
                 <div>
                     <span class="sp-chip">{{ $name }} varieties{{ $local ? ' · ' . $local : '' }}</span>
                     <h1 class="sp-h1 mt-3">{{ $title }}</h1>
+                    {{-- The search's answer first, for the crops that have one (crops.json "answer"; chili, 2026-12-29). --}}
+                    @if (! empty($crop['answer']))<p class="sp-lead mt-4">{{ $crop['answer'] }}</p>@endif
                     {{-- The crop's scientific and local name, then its plant family (crops.json "about"), for the crops that have it. --}}
                     @foreach ($crop['about'] ?? [] as $aboutLine)
                         <p class="sp-lead mt-4">{{ $aboutLine }}</p>
@@ -150,6 +152,30 @@
             </div>
         </div>
     </section>
+
+    {{-- The varieties and their maturity in one table, for the crops that have one (crops.json "quick": variety slug, type, days). --}}
+    @if (! empty($crop['quick']['rows']))
+    <section class="bg-white border-b border-[#eef3e8]" id="maturity" style="scroll-margin-top: 5rem">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+            <div class="wk-sec-h"><h2>{{ $crop['quick']['title'] }}</h2></div>
+            <div class="sp-body mt-6"><div class="sp-table-wrap is-stack"><table class="sp-table">
+                <caption>{{ $crop['quick']['caption'] }}</caption>
+                <thead><tr>@foreach ($crop['quick']['head'] as $h)<th scope="col">{{ $h }}</th>@endforeach</tr></thead>
+                <tbody>
+                    @foreach ($crop['quick']['rows'] as [$qSlug, $qType, $qDays])
+                        @if ($qv = $all->firstWhere('slug', $qSlug))
+                            <tr>
+                                <td data-th="{{ $crop['quick']['head'][0] }}"><a href="{{ $S::url('crop-varieties', $qSlug) }}">{{ $qv['name'] }}</a></td>
+                                <td data-th="{{ $crop['quick']['head'][1] }}">{{ $qType }}</td>
+                                <td data-th="{{ $crop['quick']['head'][2] }}">{{ $qDays }}</td>
+                            </tr>
+                        @endif
+                    @endforeach
+                </tbody>
+            </table></div></div>
+        </div>
+    </section>
+    @endif
 
     {{-- The finder --}}
     <section class="bg-[#fbfcf9] border-b border-[#eef3e8]" id="finder" style="scroll-margin-top: 5rem">

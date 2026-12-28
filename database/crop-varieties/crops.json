@@ -238,7 +238,27 @@
       "choose": "Decide first between siling haba, the long green finger chili for cooking, and siling labuyo, the small hot one. Hybrids bear more and for longer, while open pollinated labuyo keeps its heat and lets you save seed.",
       "hub": "Siling haba and siling labuyo varieties, with days to first harvest, fruit size and heat.",
       "seoTitle": "Types of Chili in the Philippines: Sili Varieties and Seeds",
-      "seoDescription": "Types of chili (sili) in the Philippines: siling haba, siling labuyo and the hybrid seed farmers buy, with days to first harvest, yield and heat."
+      "seoDescription": "Types of chili (sili) in the Philippines: siling haba, siling labuyo and the hybrid seed farmers buy, with days to first harvest, yield and heat.",
+      "answer": "The two main types of chili in the Philippines are siling haba, the long green finger chili, and siling labuyo, the small hot one. Siling haba varieties like Django, Magnum and Panigang Best give a first harvest 40 to 55 days after transplanting. Labuyo types like Red Hot and Pinatubo take 60 to 80 days.",
+      "quick": {
+        "title": "Chili Varieties Grown in the Philippines and Their Maturity",
+        "caption": "Days from transplanting to the first harvest, by the seed sellers' own figures. Weather and care can move them.",
+        "head": ["Variety", "Type", "Days to first harvest"],
+        "rows": [
+          ["chili-django", "Siling haba", "40 to 45"],
+          ["chili-magnum", "Siling haba", "45 to 50"],
+          ["chili-panigang-best", "Siling haba", "50 to 55"],
+          ["chili-pimiento", "Siling haba", "About 53"],
+          ["chili-cindy-gang", "Siling haba", "55 to 60"],
+          ["chili-bicol-express", "Siling haba", "60 to 65"],
+          ["chili-inokra", "Siling haba", "60 to 65"],
+          ["chili-red-hot", "Labuyo type", "60 to 75"],
+          ["chili-cordelia", "Labuyo type", "66 to 75"],
+          ["chili-amphawa", "Small hot chili", "About 68"],
+          ["chili-pinatubo", "Labuyo type, longer fruit", "75 to 80"],
+          ["chili-tinghala", "Labuyo type", "75 to 80"]
+        ]
+      }
     },
     "bellpepper": {
       "name": "Bell pepper",

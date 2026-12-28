@@ -287,6 +287,10 @@
                     @if ($gateSplit !== null)
                         @include('public.site.blocks', ['blocks' => $gateSplit['open']])
                         @include('public.site.partials.content-gate', ['gated' => $gateSplit['gated'], 'gateSection' => $gateSection])
+                        {{-- A rice variety's closing "Planting ...?" box, below the gate where a guest can read it (PageExtras::lift). --}}
+                        @if ($gateSplit['after'])
+                            @include('public.site.blocks', ['blocks' => $gateSplit['after']])
+                        @endif
                     @elseif ($solutionRuns !== null)
                         @php $solFirst = true; @endphp
                         @foreach ($solutionRuns as $run)
