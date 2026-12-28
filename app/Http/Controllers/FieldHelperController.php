@@ -60,6 +60,18 @@ class FieldHelperController extends Controller
             $vBook = VarietyFinder::book($want !== '' ? $want : (string) $defaultCrop);
         }
 
+        if (\App\Support\Mobile\Mobile::on(request())) {
+            $app = match ($tool) {
+                'pests', 'diseases' => \App\Support\Mobile\MobileHelpers::problems($book, $defaultCrop),
+                'nutrients' => \App\Support\Mobile\MobileHelpers::deficiencies($book, $defaultCrop),
+                'weeds' => \App\Support\Mobile\MobileHelpers::weeds($book, $defaultCrop),
+                default => null,
+            };
+            if ($app) {
+                return $app;
+            }
+        }
+
         return view('field-helpers.index', [
             'tool' => $tool,
             'tools' => self::TOOLS,
