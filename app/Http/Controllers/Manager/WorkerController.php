@@ -72,6 +72,10 @@ class WorkerController extends BaseScheduleController
             }
         }
 
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::workers($schedule, $grantByWorker);
+        }
+
         return view('sm.workers', compact('schedule', 'grantByWorker'));
     }
 

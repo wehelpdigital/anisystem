@@ -597,6 +597,43 @@ final class MobileScreens
         ]);
     }
 
+    /** The people who work in a season: their pay, skills, week and days off, and where each one's login stands here. */
+    public static function workers($s, array $grants): JsonResponse
+    {
+        $logins = (bool) \Illuminate\Support\Facades\Auth::user()->canWorkerAccounts();
+        $here = $s->workers->pluck('globalWorkerId')->filter()->all();
+
+        return self::send([
+            'id' => (int) $s->id,
+            'title' => (string) $s->title,
+            'closed' => $s->isLocked(),
+            'symbol' => Region::symbol(),
+            'logins' => $logins,
+            'loginsWith' => $logins ? null : Tier::withPlan(Tier::unlocksAt('workerLogins')),
+            'waiting' => \App\Models\AsGlobalWorker::where('userId', $s->anisystemUserId)->where('deleteStatus', 1)->when($here, fn ($q) => $q->whereNotIn('id', $here))->count(),
+            'skills' => collect(AsScheduleWorker::SKILLS)->map(fn ($name, $key) => ['key' => $key, 'name' => $name])->values()->all(),
+            'rows' => $s->workers->sortBy([['priority', 'asc'], ['workerName', 'asc']])->map(function ($w) use ($grants, $s) {
+                $g = $grants[$w->id] ?? null;
+                $access = collect($g['access'] ?? []);
+                $at = $access->first(fn ($a) => (int) $a['scheduleId'] === (int) $s->id) ?? $access->firstWhere('all', true);
+
+                return [
+                    'id' => (int) $w->id,
+                    'name' => (string) $w->workerName,
+                    'email' => (string) $w->email,
+                    'phone' => (string) $w->phone,
+                    'pay' => (float) $w->costPerHalfDay,
+                    'skills' => array_values((array) ($w->skills ?? [])),
+                    'notes' => (string) $w->notes,
+                    'off' => $w->offDays->pluck('dayOfWeek')->map(fn ($d) => (int) $d)->unique()->sort()->values()->all(),
+                    'parts' => (object) (array) \App\Support\WorkDays::json($w->dayParts),
+                    'dates' => $w->offDates->map(fn ($d) => substr((string) $d->offDate, 0, 10))->sort()->values()->all(),
+                    'login' => $g ? ['status' => $g['status'], 'user' => $g['workerUserId'], 'here' => $at !== null, 'all' => (bool) ($at['all'] ?? false), 'summary' => (string) ($at['summary'] ?? '')] : null,
+                ];
+            })->values()->all(),
+        ]);
+    }
+
     /** Where every lot's crop is on a day: the stage, what it asks for, and the reading Anee gave when she was asked. */
     public static function growth($s, \Carbon\Carbon $on, array $rows): JsonResponse
     {
