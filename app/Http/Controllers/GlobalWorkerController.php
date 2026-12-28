@@ -33,8 +33,11 @@ class GlobalWorkerController extends Controller
         return WorkerContext::inWorkerContext() ? response()->json(['success' => false, 'message' => 'Only the farm owner manages the workers.'], 403) : null;
     }
 
-    public function page()
+    public function page(Request $request)
     {
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return $this->ownerOnly() ?? \App\Support\Mobile\MobileScreens::crew($this->list()->getData(true)['data']);
+        }
         if (WorkerContext::inWorkerContext()) {
             return redirect()->route('app.dashboard')->with('error', 'Only the farm owner manages the workers.');
         }

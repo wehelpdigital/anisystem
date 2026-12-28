@@ -910,6 +910,24 @@ final class MobileScreens
         ]);
     }
 
+    /** Global Workers: the farm's own people above the seasons, their logins, and what a login can be given. */
+    public static function crew(array $rows): JsonResponse
+    {
+        $logins = (bool) \Illuminate\Support\Facades\Auth::user()->canWorkerAccounts();
+
+        return self::send([
+            'symbol' => Region::symbol(),
+            'logins' => $logins,
+            'loginsWith' => $logins ? null : Tier::withPlan(Tier::unlocksAt('workerLogins')),
+            'skills' => collect(AsScheduleWorker::SKILLS)->map(fn ($name, $key) => ['key' => $key, 'name' => $name])->values()->all(),
+            'seasons' => \App\Models\AsCroppingSchedule::active()->where('anisystemUserId', \Illuminate\Support\Facades\Auth::id())->where('deleteStatus', 1)->orderByDesc('id')->get(['id', 'title', 'status'])
+                ->map(fn ($s) => ['id' => (int) $s->id, 'title' => (string) $s->title, 'closed' => $s->isLocked()])->values()->all(),
+            'groups' => collect(\App\Support\WorkerTools::GROUPS)->map(fn ($name, $group) => ['name' => $name,
+                'tools' => collect(\App\Support\WorkerTools::all())->filter(fn ($t) => $t[1] === $group)->map(fn ($t, $key) => ['key' => $key, 'name' => $t[0]])->values()->all()])->values()->all(),
+            'rows' => array_map(fn ($r) => ['dayParts' => (object) $r['dayParts']] + $r, $rows),
+        ]);
+    }
+
     /** The people who work in a season: their pay, skills, week and days off, and where each one's login stands here. */
     public static function workers($s, array $grants): JsonResponse
     {
@@ -932,6 +950,7 @@ final class MobileScreens
 
                 return [
                     'id' => (int) $w->id,
+                    'person' => $w->globalWorkerId ? (int) $w->globalWorkerId : null,
                     'name' => (string) $w->workerName,
                     'email' => (string) $w->email,
                     'phone' => (string) $w->phone,
