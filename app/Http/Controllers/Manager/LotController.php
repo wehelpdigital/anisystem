@@ -112,6 +112,9 @@ class LotController extends BaseScheduleController
         $lot = AsScheduleLot::where('croppingScheduleId', $schedule->id)
             ->where('deleteStatus', 1)
             ->findOrFail((int) $request->query('lot'));
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::lotMap($schedule, $lot);
+        }
 
         /* Where Back goes.
          *

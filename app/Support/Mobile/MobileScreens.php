@@ -451,6 +451,28 @@ final class MobileScreens
         ]);
     }
 
+    /** The shelf of maps, and how many shapes stand on the member's own canvas. */
+    public static function maps($season, array $saves, int $liveCount): JsonResponse
+    {
+        return self::send(['title' => (string) ($season->title ?? ''), 'saves' => $saves, 'liveCount' => $liveCount]);
+    }
+
+    /** What the map drawn for one lot needs to know of it. */
+    public static function lotMap($s, $lot): JsonResponse
+    {
+        return self::send([
+            'id' => (int) $lot->id,
+            'season' => (int) $s->id,
+            'name' => (string) $lot->lotName,
+            'pinned' => $lot->isPinned(),
+            'lat' => $lot->pinLat === null ? null : (float) $lot->pinLat,
+            'lng' => $lot->pinLng === null ? null : (float) $lot->pinLng,
+            'label' => $lot->pinLabel,
+            'mapSaveId' => $lot->mapSaveId ? (int) $lot->mapSaveId : null,
+            'mayDraw' => ! $s->isLocked() && WorkerContext::canWriteModule('maps'),
+        ]);
+    }
+
     /** The season's lots as their cards read, and everything the lot form offers: the crops in their families and this country's address lines. */
     public static function lots($s, array $farm): JsonResponse
     {

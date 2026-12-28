@@ -46,6 +46,10 @@ class ScheduleMapController extends BaseScheduleController
     public function page(Request $request)
     {
         $season = $this->seasonDoor($request);
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::maps($season, MapAccess::rows(($season ? MapAccess::choices($season->id) : MapAccess::shelf())
+                ->orderByDesc('id')->limit(200)->get()), $this->canvasQuery(null)->count());
+        }
 
         return view('sm.maps', [
             'schedule' => null,
