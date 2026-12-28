@@ -18,27 +18,8 @@
      has not opened yet gets a warning sheet (#hvEarlySheet) before the
      record opens; "Harvest anyway" goes on to it. --}}
 @php
-    [$hvZero] = \App\Support\LotCalendar::effectiveAnchors($schedule);
     $hvToday = now('Asia/Manila')->startOfDay();
-    $hvRows = $schedule->lots->map(function ($lot) use ($hvZero, $hvToday) {
-        $crop = $lot->crop;
-        $row = ['id' => (int) $lot->id, 'name' => $lot->lotName, 'crop' => $crop ? str_replace([' — ', ' / '], [', ', ' or '], \App\Support\CropStages::label($crop) ?: $crop) : 'No crop yet',
-            'icon' => $crop ? \App\Support\CropStages::icon($crop) : '🌱', 'tree' => \App\Support\CropStages::isPerennial($crop),
-            'orig' => null, 'real' => null, 'shift' => (int) ($lot->growthShiftDays ?? 0), 'realigned' => (bool) $lot->growthRealignedAt,
-            'delay' => max(0, (int) ($lot->delayDays ?? 0)), 'pct' => null, 'harvested' => $lot->harvestedAt];
-        $zero = $hvZero[$lot->id] ?? null;
-        $maturity = $lot->maturityDays();
-        if ($row['tree'] || ! $zero || ! $maturity) {
-            return $row;
-        }
-        $orig = $zero->copy()->startOfDay()->addDays($maturity + $row['delay']);
-        $row['orig'] = $orig;
-        $row['real'] = $row['realigned'] ? $orig->copy()->subDays($row['shift']) : null;
-        $day = $zero->copy()->startOfDay()->diffInDays($hvToday, false);
-        $row['pct'] = max(0, min(100, (int) round($day / max(1, $maturity) * 100)));
-
-        return $row;
-    });
+    $hvRows = \App\Support\HarvestDates::rows($schedule);
     $hvWhen = function ($d) use ($hvToday) {
         if (! $d) {
             return '';

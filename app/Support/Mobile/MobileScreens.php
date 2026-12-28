@@ -223,8 +223,16 @@ final class MobileScreens
             return ['id' => (int) $l->id, 'name' => (string) $l->lotName, 'dayType' => strtoupper($l->dayType ?: 'DAT'),
                 'delay' => (int) $l->delayDays, 'shift' => (int) $l->growthShiftDays, 'zero' => $zero[$l->id] ?? null,
                 'transplant' => $moved[$l->id] ?? null, 'stages' => $key,
-                'treeAge' => $l->treeAgeMonths()];
+                'treeAge' => $l->treeAgeMonths(), 'variety' => (string) $l->variety];
         })->values()->all();
+
+        // Who was marked off, by day: asked once, and only when a card carries a roster.
+        $out = $s->activities->contains(fn ($a) => $a->hasWorkerChecklist())
+            ? \App\Models\AsScheduleAttendance::where('croppingScheduleId', $s->id)->where('isPresent', false)->get(['workerId', 'workDate'])
+                ->mapWithKeys(fn ($r) => [self::day($r->workDate) . '|' . $r->workerId => true])->all()
+            : [];
+        $me = (int) (WorkerContext::activeGrant()?->scheduleWorkerId ?? 0);
+        $mayTick = WorkerContext::canEdit();
 
         // The board shows the version in use; drafts wait in their own list.
         $acts = $s->activities->map(fn ($a) => [
@@ -236,15 +244,30 @@ final class MobileScreens
             'priority' => (string) $a->priority,
             'type' => $a->activityType,
             'typeLabel' => AsScheduleActivity::ACTIVITY_TYPES[$a->activityType] ?? null,
+            'types' => $a->typeSlugs(),
+            'tags' => array_column($v['activityTags'][$a->id] ?? [], 'id'),
             'time' => $a->timeRequired,
             'done' => (bool) $a->isDone,
             'hidden' => (bool) $a->isHidden,
             'marker' => (int) $a->markerColor,
             'about' => trim(html_entity_decode(strip_tags(str_replace(['</p>', '<br>', '<br/>', '</li>'], "\n", (string) $a->description)), ENT_QUOTES, 'UTF-8')),
+            'html' => (string) $a->description,
+            'marks' => self::marks($a, $money),
+            'media' => array_map(fn ($m) => ['type' => $m['kind'], 'url' => (string) $m['url']], $a->imageList()),
+            'links' => array_values(array_map(fn ($t) => ['kind' => (string) ($t['kind'] ?? 'note'), 'ref' => (string) ($t['ref'] ?? ''),
+                'label' => (string) ($t['label'] ?? ''), 'url' => (string) ($t['url'] ?? '')], is_array($a->tags) ? $a->tags : [])),
             'lots' => $a->lots->pluck('id')->map(fn ($i) => (int) $i)->all(),
-            'workers' => $a->workers->map(fn ($w) => ['name' => (string) $w->workerName, 'part' => $a->dayPartFor($w)])->values()->all(),
+            'roster' => $a->hasWorkerChecklist(),
+            'workers' => $a->workers->map(fn ($w) => ['id' => (int) $w->id, 'name' => (string) $w->workerName, 'part' => $a->dayPartFor($w),
+                'off' => $a->targetDate && ! $w->isAvailableOn($a->targetDate),
+                'here' => ! isset($out[self::day($a->targetDate) . '|' . $w->id]),
+                'me' => $me === (int) $w->id,
+                'tick' => $mayTick || ($me === (int) $w->id && $a->workerSelfCheck),
+                'pay' => $money ? (float) $a->workerPay($w) : null])->values()->all(),
+            'errands' => $a->activityType !== 'reminder_checklist' ? [] : array_map(fn ($r) => $money ? $r : ['kind' => 'none', 'amount' => 0.0] + $r, $a->reminderList()),
             'items' => $a->items->map(fn ($i) => ['name' => (string) $i->displayName(),
-                'qty' => $i->quantity !== null ? (float) $i->quantity : null, 'unit' => (string) ($i->unitOfMeasure ?? '')])->filter(fn ($i) => $i['name'] !== '')->values()->all(),
+                'qty' => $i->quantity !== null ? (float) $i->quantity : null, 'unit' => (string) $i->displayUnit(),
+                'price' => $money && $i->unitPrice !== null ? (float) $i->unitPrice : null])->filter(fn ($i) => $i['name'] !== '')->values()->all(),
             'labour' => $money ? (float) $a->labourTotal() : 0.0,
             'cost' => $money ? (float) $a->labourTotal() + (float) $a->goodsTotal() + (float) $a->errandSpend() : 0.0,
         ])->values()->all();
@@ -290,6 +313,11 @@ final class MobileScreens
             'id' => (int) $s->id,
             'title' => (string) $s->title,
             'version' => (string) ($version->versionName ?? 'Original'),
+            'versions' => $s->versions->map(fn ($x) => ['id' => (int) $x->id, 'name' => (string) $x->versionName, 'about' => (string) $x->description,
+                'original' => (bool) $x->isOriginal, 'active' => (bool) $x->isActive])->values()->all(),
+            'kinds' => (object) $s->activities->flatMap(fn ($a) => $a->typeSlugs())->unique()->mapWithKeys(fn ($k) => [$k => AsScheduleActivity::ACTIVITY_TYPES[$k] ?? ucfirst(str_replace(['_', '-'], ' ', $k))])->all(),
+            'tags' => collect($v['activityTags'])->flatten(1)->unique('id')->sortBy('name')->values()->all(),
+            'harvest' => self::harvest($s, $worker),
             'symbol' => Region::symbol(),
             'mayEdit' => WorkerContext::canEdit(),
             'mayDrag' => WorkerContext::canEdit() && ! $worker,
@@ -318,6 +346,33 @@ final class MobileScreens
             'lots' => array_map(fn ($l) => ['id' => $l['id'], 'name' => $l['name'], 'icon' => $l['icon'], 'about' => implode(', ', array_filter([$l['crop'], $l['size']]))], $lots),
             'notes' => $rows->map(fn ($r) => self::note($r['kind'], $r['m']))->values()->all(),
         ]);
+    }
+
+    /** The small badges under a task's name, in the card's order: what kind of work, where the spray goes, and which count starts on it. */
+    private static function marks(AsScheduleActivity $a, bool $money): array
+    {
+        $out = [];
+        if ($w = $a->waterTaskMeta()) {
+            $out[] = ['as' => 'water', 'says' => $w['label'], 'color' => $w['color']];
+        } elseif ($a->activityType === 'service') {
+            $out[] = ['as' => 'service', 'says' => trim('Service ' . ($money && $a->servicePrice !== null ? \App\Support\Region::symbol() . number_format((float) $a->servicePrice, 2) : ''))];
+        } elseif (! in_array($a->activityType, ['worker_payroll', 'reminder_checklist'], true)) {
+            if ($kind = AsScheduleActivity::ACTIVITY_TYPES[$a->activityType] ?? null) {
+                $out[] = ['as' => 'type', 'says' => $kind];
+            }
+            $spray = array_filter(array_map(fn ($d) => AsScheduleActivity::SPRAY_DIRECTIONS[$d] ?? null, (array) ($a->sprayDirections ?? [])));
+            if ($spray) {
+                $out[] = ['as' => 'spray', 'says' => implode(', ', $spray)];
+            }
+        }
+        if ($a->isDayZero) {
+            $out[] = ['as' => 'zero', 'says' => ($a->lots->count() && $a->lots->every(fn ($l) => $l->dayType === 'DAP') ? 'DAP' : 'DAS') . ' 0'];
+        }
+        if ($a->isTransplant) {
+            $out[] = ['as' => 'moved', 'says' => 'DAT 0'];
+        }
+
+        return $out;
     }
 
     /** One note, whichever of the three shelves it lives on. A day read as one from several says all their ids. */
@@ -564,6 +619,36 @@ final class MobileScreens
         ]);
     }
 
+    /** Each lot's harvest, and what its harvest record asks when this person may mark one. */
+    private static function harvest($s, bool $worker): array
+    {
+        $may = WorkerContext::canEdit() && ! $s->isLocked();
+        $heads = ['yield' => ['🌾', 'The harvest', 'What came off the field.'], 'quality' => ['✨', 'Quality', 'How good it was.'],
+            'storage' => ['🏬', 'Drying and storage', 'How it was dried and where it is kept.'], 'market' => ['💰', 'Selling and price', 'What was sold, and for how much.']];
+
+        return [
+            'lots' => \App\Support\HarvestDates::rows($s)->map(fn ($r) => ['orig' => self::day($r['orig']), 'real' => self::day($r['real']), 'harvested' => self::day($r['harvested'])] + $r)->values()->all(),
+            'mayMark' => $may,
+            'seeRecord' => WorkerContext::canUseModule('observations'),
+            'mayClose' => ! $worker && ! $s->isLocked(),
+            'units' => self::units(),
+            'parts' => $may ? array_map(fn ($k) => ['key' => $k, 'icon' => $heads[$k][0], 'name' => $heads[$k][1], 'says' => $heads[$k][2], 'asks' => self::asks($k)], \App\Support\PostHarvestFields::HARVEST) : [],
+        ];
+    }
+
+    private static function units(): array
+    {
+        return ['kg', 'sacks', Region::ph() ? 'cavans' : 'bushels', 'tons', 'pieces'];
+    }
+
+    private static function asks(string $kind): array
+    {
+        return array_map(fn ($f) => [
+            'key' => $f['key'], 'label' => $f['label'], 'type' => $f['type'], 'hint' => (string) $f['placeholder'], 'column' => $f['isColumn'],
+            'options' => collect($f['options'] ?? [])->map(fn ($l, $k) => ['key' => (string) $k, 'label' => $l])->values()->all(),
+        ], \App\Support\PostHarvestFields::for($kind));
+    }
+
     /** The season's observations with their figures in words, its totals, and what each kind of observation asks. */
     public static function observations($s, $rows, array $sum): JsonResponse
     {
@@ -593,14 +678,11 @@ final class MobileScreens
             'symbol' => Region::symbol(),
             'pens' => self::pens($s),
             'mayWrite' => ! $s->isLocked() && WorkerContext::canWriteModule('observations'),
-            'units' => ['kg', 'sacks', Region::ph() ? 'cavans' : 'bushels', 'tons', 'pieces'],
+            'units' => self::units(),
             'lots' => $s->lots->map(fn ($l) => ['id' => (int) $l->id, 'name' => (string) $l->lotName, 'about' => (string) (CropStages::label($l->crop) ?: 'No crop set')])->values()->all(),
             'kinds' => collect($kinds)->map(fn ($name, $key) => [
                 'key' => $key, 'name' => $name, 'icon' => $icons[$key] ?? '📝',
-                'asks' => array_map(fn ($f) => [
-                    'key' => $f['key'], 'label' => $f['label'], 'type' => $f['type'], 'hint' => (string) $f['placeholder'], 'column' => $f['isColumn'],
-                    'options' => collect($f['options'] ?? [])->map(fn ($l, $k) => ['key' => (string) $k, 'label' => $l])->values()->all(),
-                ], \App\Support\PostHarvestFields::for($key)),
+                'asks' => self::asks($key),
             ])->values()->all(),
             'totals' => $sum['count'] > 0 ? $totals : [],
             'rows' => $rows->map(fn ($o) => [
