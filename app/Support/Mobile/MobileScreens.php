@@ -324,7 +324,8 @@ final class MobileScreens
     private static function note(string $kind, $n): array
     {
         $media = (array) $n->media;
-        if ($kind === 'note' && filled($n->imagePath)) {
+        $front = $kind === 'note' && filled($n->imagePath) ? 1 : 0;
+        if ($front) {
             array_unshift($media, ['type' => 'image', 'path' => $n->imagePath]);
         }
 
@@ -339,12 +340,14 @@ final class MobileScreens
             'activityId' => $kind !== 'note' && $n->activityId ? (int) $n->activityId : null,
             'sort' => $kind === 'inote' ? (int) $n->sortKey : 0,
             'edited' => $n->updated_at?->toIso8601String(),
-            'media' => collect($media)->filter(fn ($m) => ! empty($m['path']))->map(fn ($m) => [
+            'media' => collect($media)->filter(fn ($m) => ! empty($m['path']))->map(fn ($m, $i) => [
                 'type' => preg_match('~/map-[A-Za-z0-9]+\.png$~', (string) $m['path']) ? 'map' : (string) ($m['type'] ?? 'image'),
                 'url' => (string) \App\Support\MediaStore::url($m['path']),
                 'poster' => ! empty($m['poster']) ? \App\Support\MediaStore::url($m['poster']) : null,
                 'title' => (string) ($m['title'] ?? ''),
                 'save' => self::mapOf($m, (int) $n->croppingScheduleId),
+                // A drawing opens in Draw, by its note and its place in it. Only the notebook's can be named so.
+                'draw' => $kind === 'note' && ($m['type'] ?? '') === 'drawing' && WorkerContext::canUseModule('draw') ? $n->id . ':' . ($i - $front) : null,
                 // Sent back as it came when the note is saved, so a drawing keeps its strokes and a map its map.
                 'keep' => (object) array_intersect_key($m, array_flip(['type', 'path', 'poster', 'title', 'description', 'strokes', 'saveId'])),
             ])->values()->all(),
@@ -369,6 +372,16 @@ final class MobileScreens
     private static function saveIn(?string $href): ?int
     {
         return preg_match('~[?&]save=(\d+)~', (string) $href, $hit) ? (int) $hit[1] : null;
+    }
+
+    /** The Draw shelf: your own drawings and every season's, or one season's. */
+    public static function drawings($season, array $rows): JsonResponse
+    {
+        return self::send([
+            'title' => (string) ($season->title ?? ''),
+            'mayWrite' => \App\Support\WorkerContext::canWriteModule('draw'),
+            'drawings' => array_map(fn ($d) => \Illuminate\Support\Arr::except($d, ['sortKey']), $rows),
+        ]);
     }
 
     /** The season's Gallery: its albums, everything that has a picture, and the Collab Room's own box. */
@@ -397,6 +410,7 @@ final class MobileScreens
                 'id' => (int) $m['albumImageId'], 'kind' => $m['kind'], 'path' => (string) $m['path'], 'url' => (string) $m['url'], 'poster' => $m['posterUrl'],
                 'title' => (string) $m['title'], 'source' => $m['source'], 'when' => (string) $m['when'],
                 'save' => $m['kind'] === 'map' ? self::saveIn($m['href'] ?? null) : null,
+                'draw' => $m['kind'] === 'drawing' && preg_match('~[?&]open=(\d+(?::|%3A)\d+)~i', (string) ($m['href'] ?? ''), $hit) ? urldecode($hit[1]) : null,
             ], $v['everything']),
             'team' => array_map(fn ($m) => [
                 'kind' => $m['kind'], 'title' => (string) $m['title'], 'about' => (string) $m['note'], 'by' => (string) $m['by'], 'when' => (string) $m['when'],

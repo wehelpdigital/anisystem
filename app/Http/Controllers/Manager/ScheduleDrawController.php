@@ -40,7 +40,7 @@ class ScheduleDrawController extends BaseScheduleController
         $season = null;
         if ((int) $request->query('season') > 0) {
             $season = $this->schedule((int) $request->query('season'));
-            abort_unless(\App\Support\WorkerContext::canUseModule('draw'), 403);
+            abort_unless(\App\Support\WorkerContext::canUseModule('draw'), 403, 'The farm owner has not given you access to Draw in this season.');
         }
         $drawings = [];
         $collect = function ($holder, int $scheduleId, ?string $season, string $source, string $title, string $words, ?string $noteHref) use (&$drawings) {
@@ -133,6 +133,10 @@ class ScheduleDrawController extends BaseScheduleController
 
         // One shelf, newest first, wherever each drawing lives.
         usort($drawings, fn ($a, $b) => $b['sortKey'] <=> $a['sortKey']);
+
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::drawings($season, $drawings);
+        }
 
         return view('sm.draw', [
             'schedule' => null,
