@@ -33,6 +33,11 @@ class HatianController extends Controller
         $owner = ! WorkerContext::inWorkerContext();
         $can = $owner && Tier::can('workers');
 
+        if (\App\Support\Mobile\Mobile::on(request())) {
+            return $this->json(true, 'ok', ['quick' => Hatian::QUICK, 'defaults' => Hatian::DEFAULTS, 'roster' => $owner ? $this->roster() : [], 'owner' => $owner, 'canWorkers' => $can,
+                'workersPlan' => $owner && ! $can ? Tier::planName(Tier::unlocksAt('workers')) : ''] + $this->shelf(1));
+        }
+
         return view('hatian.index', ['modes' => Hatian::MODES, 'paid' => Hatian::PAID, 'quick' => Hatian::QUICK, 'defaults' => Hatian::DEFAULTS,
             'roster' => $owner ? $this->roster() : [], 'owner' => $owner, 'canWorkers' => $can,
             'workersPlan' => $owner && ! $can ? Tier::planName(Tier::unlocksAt('workers')) : null]);

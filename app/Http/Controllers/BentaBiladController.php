@@ -21,6 +21,10 @@ class BentaBiladController extends Controller
 
     public function page()
     {
+        if (\App\Support\Mobile\Mobile::on(request())) {
+            return $this->json(true, 'ok', ['defaults' => BentaBilad::DEFAULTS, 'evenShare' => BentaBilad::EVEN_SHARE, 'evenPesos' => BentaBilad::EVEN_PESOS, 'drySackKg' => BentaBilad::DRY_SACK_KG] + $this->shelf(1));
+        }
+
         return view('benta-bilad.index', [
             'harvester' => BentaBilad::HARVESTER,
             'labor' => BentaBilad::LABOR,
