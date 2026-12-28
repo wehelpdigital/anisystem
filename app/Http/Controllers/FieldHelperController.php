@@ -65,6 +65,7 @@ class FieldHelperController extends Controller
                 'pests', 'diseases' => \App\Support\Mobile\MobileHelpers::problems($book, $defaultCrop),
                 'nutrients' => \App\Support\Mobile\MobileHelpers::deficiencies($book, $defaultCrop),
                 'weeds' => \App\Support\Mobile\MobileHelpers::weeds($book, $defaultCrop),
+                'varieties' => \App\Support\Mobile\MobileHelpers::varieties($vBook, $vCrops),
                 default => null,
             };
             if ($app) {
@@ -91,6 +92,9 @@ class FieldHelperController extends Controller
     public function data(string $tool)
     {
         abort_unless($tool === 'varieties', 404);
+        if (request()->boolean('index') && \App\Support\Mobile\Mobile::on(request())) {
+            return \App\Support\Mobile\MobileHelpers::varietyNames(VarietyFinder::index());
+        }
         $payload = request()->boolean('index')
             ? ['success' => true, 'items' => VarietyFinder::index()]
             : ['success' => true] + VarietyFinder::book((string) request()->query('crop', 'rice'));

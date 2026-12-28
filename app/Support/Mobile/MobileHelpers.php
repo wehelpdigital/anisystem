@@ -12,7 +12,7 @@ use Illuminate\Http\JsonResponse;
 final class MobileHelpers
 {
     /** What is a list of names to something, and must stay one when it is empty. */
-    private const MAPS = ['aiBy', 'ranks', 'ai_by', 'cards', 'ip', 'pi', 'pp', 'wp', 'nc', 'resist', 'on', 'only', 'critical', 'classes', 'herb'];
+    private const MAPS = ['aiBy', 'ranks', 'ai_by', 'cards', 'ip', 'pi', 'pp', 'wp', 'nc', 'resist', 'on', 'only', 'critical', 'classes', 'herb', 'tr'];
 
     private static function maps(array $a): array
     {
@@ -98,6 +98,18 @@ final class MobileHelpers
             'modes' => (object) WeedControl::MODES,
             'facets' => self::facets($b['facets']), 'products' => $b['products'], 'mobility' => $b['mobility'] ?? null,
         ]);
+    }
+
+    /** One crop's varieties, and every crop that has some. */
+    public static function varieties(array $b, array $crops): JsonResponse
+    {
+        return self::send($b + ['crops' => self::crops($crops)]);
+    }
+
+    /** Every variety's names, for the search across crops. */
+    public static function varietyNames(array $items): JsonResponse
+    {
+        return self::send(['items' => array_map(fn ($r) => array_map('strval', $r), $items)]);
     }
 
     /** The page and the licence of a photo, for the credit under it: known for the catalogue's own photos, not for a page's own picture. */
