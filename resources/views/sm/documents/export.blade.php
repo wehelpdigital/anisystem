@@ -581,7 +581,7 @@
         @php
             // Index per-date notes once so each date-block can render its
             // commentary in O(1) without re-querying inside the loop.
-            $dateNotesByDate = $schedule->dateNotes->keyBy(fn ($n) => $n->noteDate->format('Y-m-d'));
+            $dateNotesByDate = \App\Models\AsScheduleDateNote::byDay($schedule->dateNotes);
             // Active-version global note (free-form, version-wide commentary)
             $exportActiveVersion = $schedule->versions->firstWhere('isActive', true)
                 ?? $schedule->versions->firstWhere('isOriginal', true)

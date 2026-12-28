@@ -1487,7 +1487,7 @@
             }
 
             // Index per-date notes once so every block lookup is O(1).
-            $presentationNotesByDate = $schedule->dateNotes->keyBy(fn ($n) => $n->noteDate->format('Y-m-d'));
+            $presentationNotesByDate = \App\Models\AsScheduleDateNote::byDay($schedule->dateNotes);
         @endphp
 
         @if(count($timeline) === 0)

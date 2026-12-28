@@ -830,7 +830,7 @@ class DocumentController extends BaseScheduleController
         // A worker's slides leave out the days still being planned (WorkerDays).
         \App\Support\WorkerDays::trimSchedule($schedule);
         $irrigationsByDate = \App\Support\WorkerDays::trimByDate($this->resolveIrrigationsByDate($schedule), (int) $schedule->id);
-        $dateNotesByDate   = $schedule->dateNotes->keyBy(fn ($n) => $n->noteDate->format('Y-m-d'));
+        $dateNotesByDate   = \App\Models\AsScheduleDateNote::byDay($schedule->dateNotes);
 
         // Collect every calendar day that needs a slide: anything spanned
         // by an activity, any day with irrigation, any day with a note.

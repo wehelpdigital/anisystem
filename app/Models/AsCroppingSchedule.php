@@ -238,7 +238,8 @@ class AsCroppingSchedule extends BaseModel
                     ->where('as_schedule_activity_versions.isActive', 1)
                     ->where('as_schedule_activity_versions.deleteStatus', 1);
             })
-            ->orderBy('noteDate', 'asc');
+            ->orderBy('noteDate', 'asc')
+            ->orderBy('as_schedule_date_notes.id', 'asc');
     }
 
     /**

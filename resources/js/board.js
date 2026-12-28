@@ -3368,6 +3368,7 @@ document.addEventListener('DOMContentLoaded', () => {
             try { hasMedia = (JSON.parse(media) || []).length > 0; } catch (_) { hasMedia = false; }
             if (key && el.style.display !== 'none' && (content !== '' || hasMedia)) {
                 notesByDate[key] = { html: content, media };
+                _dateNoteIdsFor(key);
             }
         });
         // Inline notes sit BETWEEN the cards, so the wipe below takes them with
@@ -9770,6 +9771,21 @@ document.addEventListener('DOMContentLoaded', () => {
         try { return JSON.parse(block.getAttribute('data-media') || '[]'); } catch (_) { return []; }
     }
 
+    // The saved notes a day's block speaks for. A plan can leave a day one note
+    // per lot and the block reads them as one, so saving, moving and deleting
+    // name them all. Kept beside the board because a redraw rebuilds the block.
+    const _dateNoteIds = {};
+    function _dateNoteIdsFor(dateKey) {
+        const block = $qs(`#activitiesList .date-note-block[data-date="${dateKey}"][data-ids]`);
+        if (block) _dateNoteIds[dateKey] = (block.getAttribute('data-ids') || '').split(',').map(Number).filter(Boolean);
+        return _dateNoteIds[dateKey] || [];
+    }
+    function _setDateNoteId(dateKey, id) {
+        _dateNoteIds[dateKey] = id ? [Number(id)] : [];
+        const block = $qs(`#activitiesList .date-note-block[data-date="${dateKey}"]`);
+        if (block) block.setAttribute('data-ids', _dateNoteIds[dateKey].join(','));
+    }
+
     function _refreshDateNoteUI(dateKey, content, media) {
         const btn = $qs(`#activitiesList .date-note-btn[data-date="${dateKey}"]`);
         const block = $qs(`#activitiesList .date-note-block[data-date="${dateKey}"]`);
@@ -9917,8 +9933,9 @@ document.addEventListener('DOMContentLoaded', () => {
     async function saveDateNoteMedia(dateKey, body, media, lotId, activityId) {
         if (!mayWriteNotes()) return;   // the editor's own Save, behind every door that opens it
         try {
-            const res = await api(U.dateNoteSave(), { method: 'POST', body: { noteDate: dateKey, noteContent: body, media, lotId: lotId || null, activityId: activityId || null } });
+            const res = await api(U.dateNoteSave(), { method: 'POST', body: { noteDate: dateKey, noteIds: _dateNoteIdsFor(dateKey), noteContent: body, media, lotId: lotId || null, activityId: activityId || null } });
             const data = res && res.data;
+            _setDateNoteId(dateKey, data && data.id);
             _refreshDateNoteUI(dateKey, data ? (data.noteContent || '') : '', data ? data.media : []);
             toast(data ? 'Note saved.' : 'Note cleared.');
         } catch (err) { toast(err.message, 'error'); }
@@ -9972,7 +9989,8 @@ document.addEventListener('DOMContentLoaded', () => {
             : confirm('Delete the note for this day?');
         if (!ok) return;
         try {
-            await api(U.dateNoteDelete(), { method: 'DELETE', body: { noteDate: dateKey } });
+            await api(U.dateNoteDelete(), { method: 'DELETE', body: { noteDate: dateKey, noteIds: _dateNoteIdsFor(dateKey) } });
+            _setDateNoteId(dateKey, 0);
             // Animate the note out before hiding it (the block is reused, so clean
             // up the leave class afterwards).
             const block = $qs(`#activitiesList .date-note-block[data-date="${dateKey}"]`);
@@ -10045,10 +10063,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!dateKey) return;
         btn.disabled = true;
         try {
-            const res = await api(U.dateNoteSave(), { method: 'POST', body: { noteDate: dateKey, noteContent: content, tags: window.smTags ? smTags.value($id('dateNoteTagsMount')) : [] } });
+            const res = await api(U.dateNoteSave(), { method: 'POST', body: { noteDate: dateKey, noteIds: _dateNoteIdsFor(dateKey), noteContent: content, tags: window.smTags ? smTags.value($id('dateNoteTagsMount')) : [] } });
             // This sheet edits only the words; the server keeps the note's
             // attachments and its answer says what the note now holds.
             const d = res && res.data;
+            _setDateNoteId(dateKey, d && d.id);
             _refreshDateNoteUI(dateKey, d ? (d.noteContent || '') : '', d ? (d.media || []) : []);
             toast(d ? 'Note saved.' : 'Note cleared.');
             closeSheet('dateNoteSheet');
@@ -10066,7 +10085,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!dateKey) return;
         btn.disabled = true;
         try {
-            await api(U.dateNoteDelete(), { method: 'DELETE', body: { noteDate: dateKey } });
+            await api(U.dateNoteDelete(), { method: 'DELETE', body: { noteDate: dateKey, noteIds: _dateNoteIdsFor(dateKey) } });
+            _setDateNoteId(dateKey, 0);
             _refreshDateNoteUI(dateKey, '');
             toast('Note cleared.');
             closeSheet('dateNoteSheet');
@@ -11651,9 +11671,11 @@ document.addEventListener('DOMContentLoaded', () => {
         _setMoving(srcBlk, true);
         try {
             const mediaSend = media.map((m) => ({ type: m.type, path: m.path, poster: m.poster || null, strokes: m.strokes || null, saveId: m.saveId || null }));
-            await api(U.dateNoteSave(), { method: 'POST', body: { noteDate: targetDate, noteContent: content, media: mediaSend } });
-            await api(U.dateNoteDelete(), { method: 'DELETE', body: { noteDate: sourceDate } });
+            const moved = await api(U.dateNoteSave(), { method: 'POST', body: { noteDate: targetDate, noteContent: content, media: mediaSend } });
+            await api(U.dateNoteDelete(), { method: 'DELETE', body: { noteDate: sourceDate, noteIds: _dateNoteIdsFor(sourceDate) } });
             _setMoving(srcBlk, false);
+            _setDateNoteId(sourceDate, 0);
+            _setDateNoteId(targetDate, moved && moved.data && moved.data.id);
             _refreshDateNoteUI(sourceDate, '', []);
             _refreshDateNoteUI(targetDate, content, media);
             _land($qs(`#activitiesList .date-note-block[data-date="${targetDate}"]`));
@@ -12352,6 +12374,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Upgrade the legacy per-day note (text + drawings + media) into
                 // a positioned inline note.
                 const dnContent = cur.note.getAttribute('data-content') || '';
+                const dnIds = (cur.note.getAttribute('data-ids') || '').split(',').map(Number).filter(Boolean);
+                const dnGone = dnIds.length ? dnIds : _dateNoteIdsFor(cur.origDate);
                 let dnMedia = []; try { dnMedia = JSON.parse(cur.note.getAttribute('data-media') || '[]'); } catch (_) { /* noop */ }
                 const el = buildInlineNote('', dnContent, dnMedia, newDate);
                 cur.note.replaceWith(el);
@@ -12370,7 +12394,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Only retire the old per-day note once the inline copy saved.
                     // Unreachable without MAY_NOTE: saveInlineNote answers false.
                     _refreshDateNoteUI(cur.origDate, '');
-                    api(U.dateNoteDelete(), { method: 'DELETE', body: { noteDate: cur.origDate } }).catch(() => {});
+                    api(U.dateNoteDelete(), { method: 'DELETE', body: { noteDate: cur.origDate, noteIds: dnGone } }).catch(() => {});
                 });
                 return;
             }
