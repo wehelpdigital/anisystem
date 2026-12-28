@@ -242,7 +242,7 @@ final class MobileScreens
             'about' => trim(html_entity_decode(strip_tags(str_replace(['</p>', '<br>', '<br/>', '</li>'], "\n", (string) $a->description)), ENT_QUOTES, 'UTF-8')),
             'lots' => $a->lots->pluck('id')->map(fn ($i) => (int) $i)->all(),
             'workers' => $a->workers->map(fn ($w) => ['name' => (string) $w->workerName, 'part' => $a->dayPartFor($w)])->values()->all(),
-            'items' => $a->items->map(fn ($i) => ['name' => $i->itemType === 'material' ? ($i->material->materialName ?? '') : ($i->service->serviceName ?? ''),
+            'items' => $a->items->map(fn ($i) => ['name' => (string) $i->displayName(),
                 'qty' => $i->quantity !== null ? (float) $i->quantity : null, 'unit' => (string) ($i->unitOfMeasure ?? '')])->filter(fn ($i) => $i['name'] !== '')->values()->all(),
             'labour' => $money ? (float) $a->labourTotal() : 0.0,
             'cost' => $money ? (float) $a->labourTotal() + (float) $a->goodsTotal() + (float) $a->errandSpend() : 0.0,
@@ -250,10 +250,14 @@ final class MobileScreens
 
         // What a day holds besides its tasks: its note, its stock lines, its money, and a "resume here" mark.
         $days = [];
-        foreach ($v['dateNotesByDate'] as $d => $n) {
+        foreach ($s->dateNotes as $n) {
+            $d = $n->noteDate->format('Y-m-d');
             $text = trim(html_entity_decode(strip_tags(str_replace(['</p>', '<br>', '</li>'], "\n", (string) $n->noteContent)), ENT_QUOTES, 'UTF-8'));
             if ($text !== '' || ! empty($n->media)) {
                 $days[$d]['notes'][] = $text !== '' ? $text : 'Photos';
+                // A save finds a day's note by its date alone, so with two of them (a plan brought in per lot) it could
+                // write over the other one. The app then shows both and changes neither.
+                $days[$d]['noteMany'] = isset($days[$d]['note']);
                 $days[$d]['note'] = (string) $n->noteContent;
                 $days[$d]['noteMedia'] = count((array) $n->media);
             }
