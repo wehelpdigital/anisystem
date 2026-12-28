@@ -634,6 +634,40 @@ final class MobileScreens
         ]);
     }
 
+    /** The season's papers: each with a kind, words and files. */
+    public static function documents($s): JsonResponse
+    {
+        $locked = ! \App\Support\Tier::scheduleCan($s, 'docUploads');
+        $rung = \App\Support\Tier::scheduleUnlocksAt($s, 'docUploads');
+        $tags = \App\Support\ScheduleTags::forMany((int) $s->id, 'doc', $s->docEntries->pluck('id')->all());
+
+        return self::send([
+            'id' => (int) $s->id,
+            'title' => (string) $s->title,
+            'closed' => $s->isLocked(),
+            'mayWrite' => ! $s->isLocked(),
+            'fileLock' => $locked ? \App\Support\Tier::say($rung, 'Attaching files comes with {plan}. Your text still saves.') : null,
+            'fileHint' => $locked ? \App\Support\Tier::say($rung, 'File attachments come with {plan}. Tap to see it.') : null,
+            'kinds' => $s->docTags->map(fn ($t) => ['id' => (int) $t->id, 'name' => (string) $t->name])->values()->all(),
+            'papers' => $s->docEntries->map(fn ($e) => [
+                'id' => (int) $e->id,
+                'type' => (string) $e->type,
+                'tagId' => $e->tagId ? (int) $e->tagId : null,
+                'typeLabel' => (string) $e->type_label,
+                'title' => (string) $e->title,
+                'html' => (string) $e->content,
+                'tags' => collect($tags[$e->id] ?? [])->map(fn ($t) => (string) data_get($t, 'name'))->values()->all(),
+                'files' => collect($e->files ?? [])->map(fn ($f) => [
+                    'path' => (string) ($f['path'] ?? ''),
+                    'name' => (string) ($f['name'] ?? 'file'),
+                    'size' => (int) ($f['size'] ?? 0),
+                    'mime' => (string) ($f['mime'] ?? ''),
+                    'url' => isset($f['path']) ? \App\Support\MediaStore::url($f['path']) : null,
+                ])->values()->all(),
+            ])->values()->all(),
+        ]);
+    }
+
     /** What a season keeps in its shed: the items, every change to them, and what each batch cost. */
     public static function inventory($s, array $shelf): JsonResponse
     {

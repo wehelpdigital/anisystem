@@ -16,6 +16,10 @@ class DocumentationController extends BaseScheduleController
         $schedule = $this->scheduleFromRequest($request, 'id');
         $schedule->load(['protocol', 'docTags', 'docEntries.tag']);
 
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::documents($schedule);
+        }
+
         return view('sm.documentation', [
             'schedule' => $schedule,
         ]);
