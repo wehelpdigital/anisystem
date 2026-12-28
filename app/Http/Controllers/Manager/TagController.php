@@ -20,6 +20,9 @@ class TagController extends BaseScheduleController
     public function page(Request $request)
     {
         $schedule = $this->schedule($request->query('id'));
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::tags($schedule);
+        }
 
         return view('sm.tags', ['schedule' => $schedule]);
     }

@@ -519,6 +519,31 @@ final class MobileScreens
     }
 
     /** What this person may add here. A video needs its plan too, and [videoLock] says which. */
+    /** Every tag of the season with what it is tied to, so a tag opens without asking again. */
+    public static function tags($s): JsonResponse
+    {
+        $tags = \App\Models\AsScheduleTag::forSchedule($s->id)->where('deleteStatus', 1)->withCount('links')->orderBy('name')->get();
+        $links = \App\Models\AsScheduleTagLink::whereIn('tagId', $tags->pluck('id'))->get(['tagId', 'kind', 'refId']);
+        $things = [];
+        foreach ($links->groupBy('kind') as $kind => $rows) {
+            foreach (\App\Support\TagItems::describe($s, (string) $kind, $rows->pluck('refId')->unique()->values()->all()) as $t) {
+                $things[$kind . ':' . $t['refId']] = ['kind' => $t['kind'], 'refId' => $t['refId'], 'icon' => $t['icon'], 'title' => $t['title'], 'sub' => (string) $t['sub'], 'when' => self::day($t['when'] ?? null)];
+            }
+        }
+        $of = $links->groupBy('tagId');
+
+        return self::send([
+            'id' => (int) $s->id,
+            'title' => (string) $s->title,
+            'closed' => $s->isLocked(),
+            'mayEdit' => ! $s->isLocked() && WorkerContext::canEdit(),
+            'tags' => $tags->map(fn ($t) => [
+                'id' => (int) $t->id, 'name' => (string) $t->name, 'count' => (int) $t->links_count,
+                'items' => collect($of[$t->id] ?? [])->map(fn ($l) => $things[$l->kind . ':' . $l->refId] ?? null)->filter()->sortByDesc('when')->values()->all(),
+            ])->values()->all(),
+        ]);
+    }
+
     private static function pens($s): array
     {
         return [
