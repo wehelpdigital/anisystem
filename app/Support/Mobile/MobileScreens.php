@@ -506,12 +506,27 @@ final class MobileScreens
     /** A how-to page as its blocks, so the app can draw it itself. */
     public static function howTo(string $title, ?string $summary, ?array $blocks): JsonResponse
     {
-        return self::send(['title' => $title, 'summary' => (string) $summary, 'blocks' => collect($blocks ?? [])->filter(fn ($b) => is_array($b))->map(fn ($b) => [
+        return self::send(['title' => $title, 'summary' => (string) $summary, 'blocks' => self::blocks($blocks)]);
+    }
+
+    /** The guide behind a module's question mark, and the guides of the others. */
+    public static function help(string $module, ?\App\Models\AsTutorialPage $page): JsonResponse
+    {
+        $name = \App\Models\AsTutorialPage::label($module);
+
+        return self::send(['name' => $name, 'title' => (string) ($page->title ?? 'How to use ' . $name), 'summary' => (string) ($page->summary ?? ''), 'blocks' => self::blocks($page?->blocks),
+            'others' => \App\Models\AsTutorialPage::active()->where('moduleKey', '!=', $module)->where('device', 'mobile')->orderBy('moduleKey')->get(['moduleKey', 'title'])
+                ->map(fn ($o) => ['key' => (string) $o->moduleKey, 'title' => (string) $o->title])->all()]);
+    }
+
+    private static function blocks(?array $blocks): array
+    {
+        return collect($blocks ?? [])->filter(fn ($b) => is_array($b))->map(fn ($b) => [
             'kind' => (string) ($b['kind'] ?? ''), 'text' => trim((string) ($b['text'] ?? '')), 'title' => (string) ($b['title'] ?? ''), 'tone' => (string) ($b['tone'] ?? ''),
             'items' => array_values(array_filter(array_map(fn ($i) => trim((string) $i), (array) ($b['items'] ?? [])), fn ($i) => $i !== '')),
             'url' => (string) ($b['url'] ?? ''), 'caption' => (string) ($b['caption'] ?? ''),
             'film' => ($b['kind'] ?? '') === 'video' ? \App\Support\TutorialBlocks::youtubeId((string) ($b['url'] ?? '')) : '',
-        ])->values()->all()]);
+        ])->values()->all();
     }
 
     /** The season's Gallery: its albums, everything that has a picture, and the Collab Room's own box. */

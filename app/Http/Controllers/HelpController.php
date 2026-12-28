@@ -23,6 +23,9 @@ class HelpController extends Controller
 
         $device = $this->device($request);
         $page = $this->pageFor($module, $device);
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::help($module, $page);
+        }
 
         return view('help.show', [
             'moduleKey' => $module,
@@ -98,6 +101,9 @@ class HelpController extends Controller
      */
     private function device(Request $request): string
     {
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return 'mobile';
+        }
         $asked = strtolower((string) $request->query('device'));
         if ($request->boolean('preview') && in_array($asked, AsTutorialPage::DEVICES, true)) {
             return $asked;
