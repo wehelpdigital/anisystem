@@ -40,6 +40,9 @@ class NoteController extends BaseScheduleController
             $items->push(['kind' => 'inote', 'm' => $n, 'ts' => $n->updated_at?->timestamp ?? 0]);
         }
         $all = $items->sortByDesc('ts')->values();
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::notes($schedule, $all, self::lotsOf($schedule->id));
+        }
 
         $perPage = 15;
         $pageNo = max(1, (int) $request->query('page', 1));

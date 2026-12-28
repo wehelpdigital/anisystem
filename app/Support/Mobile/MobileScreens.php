@@ -172,6 +172,7 @@ final class MobileScreens
             'closed' => $s->isLocked(),
             'archived' => $s->status === \App\Models\AsCroppingSchedule::STATUS_ARCHIVED,
             'isWorker' => $worker,
+            'pens' => self::pens($s),
             'crops' => $crops,
             'lots' => (int) $s->lots_count,
             'workers' => (int) $s->workers_count,
@@ -250,22 +251,14 @@ final class MobileScreens
 
         // What a day holds besides its tasks: its note, its stock lines, its money, and a "resume here" mark.
         $days = [];
-        foreach ($s->dateNotes as $n) {
-            $d = $n->noteDate->format('Y-m-d');
-            $text = trim(html_entity_decode(strip_tags(str_replace(['</p>', '<br>', '</li>'], "\n", (string) $n->noteContent)), ENT_QUOTES, 'UTF-8'));
-            if ($text !== '' || ! empty($n->media)) {
-                $days[$d]['notes'][] = $text !== '' ? $text : 'Photos';
-                // A save finds a day's note by its date alone, so with two of them (a plan brought in per lot) it could
-                // write over the other one. The app then shows both and changes neither.
-                $days[$d]['noteMany'] = isset($days[$d]['note']);
-                $days[$d]['note'] = (string) $n->noteContent;
-                $days[$d]['noteMedia'] = count((array) $n->media);
+        foreach (\App\Models\AsScheduleDateNote::byDay($s->dateNotes) as $d => $n) {
+            if (trim(strip_tags((string) $n->noteContent)) !== '' || ! empty($n->media)) {
+                $days[$d]['notes'][] = self::note('day', $n);
             }
         }
         foreach ($v['inlineNotesByDate'] as $d => $rows) {
             foreach ($rows as $n) {
-                $text = trim(html_entity_decode(strip_tags(str_replace(['</p>', '<br>', '</li>'], "\n", (string) $n->content)), ENT_QUOTES, 'UTF-8'));
-                $days[$d]['notes'][] = $text !== '' ? $text : 'Photos';
+                $days[$d]['notes'][] = self::note('inote', $n);
             }
         }
         foreach ($v['dayInventoryNotes'] as $d => $rows) {
@@ -309,8 +302,64 @@ final class MobileScreens
             'days' => (object) $days,
             'drafts' => (int) $v['draftsCount'],
             'closed' => $s->isLocked(),
+            'pens' => self::pens($s),
             'form' => WorkerContext::canEdit() ? self::form($s, $v, $money, $worker) : null,
         ]);
+    }
+
+    /** The season's notes: its notebook, its days' notes and the notes between a day's work, newest change first. */
+    public static function notes($s, $rows, array $lots): JsonResponse
+    {
+        return self::send([
+            'id' => (int) $s->id,
+            'title' => (string) $s->title,
+            'closed' => $s->isLocked(),
+            'pens' => self::pens($s),
+            'lots' => array_map(fn ($l) => ['id' => $l['id'], 'name' => $l['name'], 'icon' => $l['icon'], 'about' => implode(', ', array_filter([$l['crop'], $l['size']]))], $lots),
+            'notes' => $rows->map(fn ($r) => self::note($r['kind'], $r['m']))->values()->all(),
+        ]);
+    }
+
+    /** One note, whichever of the three shelves it lives on. A day read as one from several says all their ids. */
+    private static function note(string $kind, $n): array
+    {
+        $media = (array) $n->media;
+        if ($kind === 'note' && filled($n->imagePath)) {
+            array_unshift($media, ['type' => 'image', 'path' => $n->imagePath]);
+        }
+
+        return [
+            'id' => (int) $n->id,
+            'ids' => $kind === 'day' ? ($n->dayIds ?: [(int) $n->id]) : [],
+            'kind' => $kind,
+            'title' => (string) ($kind === 'day' ? '' : $n->title),
+            'html' => (string) ($kind === 'note' ? $n->body : ($kind === 'day' ? $n->noteContent : $n->content)),
+            'date' => self::day($n->noteDate ?? $n->created_at),
+            'lotId' => $n->lotId ? (int) $n->lotId : null,
+            'activityId' => $kind !== 'note' && $n->activityId ? (int) $n->activityId : null,
+            'sort' => $kind === 'inote' ? (int) $n->sortKey : 0,
+            'edited' => $n->updated_at?->toIso8601String(),
+            'media' => collect($media)->filter(fn ($m) => ! empty($m['path']))->map(fn ($m) => [
+                'type' => preg_match('~/map-[A-Za-z0-9]+\.png$~', (string) $m['path']) ? 'map' : (string) ($m['type'] ?? 'image'),
+                'url' => (string) \App\Support\MediaStore::url($m['path']),
+                'poster' => ! empty($m['poster']) ? \App\Support\MediaStore::url($m['poster']) : null,
+                'title' => (string) ($m['title'] ?? ''),
+                // Sent back as it came when the note is saved, so a drawing keeps its strokes and a map its map.
+                'keep' => (object) array_intersect_key($m, array_flip(['type', 'path', 'poster', 'title', 'description', 'strokes', 'saveId'])),
+            ])->values()->all(),
+        ];
+    }
+
+    /** What this person may add here. A video needs its plan too, and [videoLock] says which. */
+    private static function pens($s): array
+    {
+        return [
+            'note' => WorkerContext::canWriteModule('notes'),
+            'camera' => WorkerContext::canWriteModule('camera'),
+            'video' => WorkerContext::canWriteModule('video'),
+            'voice' => WorkerContext::canWriteModule('voice'),
+            'videoLock' => Tier::scheduleCan($s, 'videoRecording') ? null : Tier::say(Tier::scheduleUnlocksAt($s, 'videoRecording'), 'Video recording comes with {plan}. Photos and voice notes work on every plan.'),
+        ];
     }
 
     /** What the add and edit sheet offers: the same lists, words and locks as sm/partials/activities-sheets.blade.php. */
