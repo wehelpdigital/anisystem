@@ -31,7 +31,8 @@ class ContactListController extends Controller
         $q = trim((string) $request->query('q', ''));
         $tag = trim((string) $request->query('tag', ''));
         $page = max(1, (int) $request->query('page', 1));
-        $per = 30;
+        // The phone app keeps the whole book, so it searches and filters without a signal.
+        $per = \App\Support\Mobile\Mobile::on($request) ? 2000 : 30;
 
         $base = AsContact::active()->where(\App\Support\FarmShelf::mine($userId));
 
