@@ -634,6 +634,19 @@ final class MobileScreens
         ]);
     }
 
+    /** What the crew borrowed and paid back. The owner's alone. */
+    public static function bale($s): JsonResponse
+    {
+        $methods = \App\Models\AsBaleEntry::METHODS;
+
+        return self::send([
+            'id' => (int) $s->id,
+            'title' => (string) $s->title,
+            'symbol' => Region::symbol(),
+            'methods' => array_map(fn ($k, $v) => ['key' => $k, 'label' => $v], array_keys($methods), $methods),
+        ] + \App\Support\Bale::season($s));
+    }
+
     /** The season's papers: each with a kind, words and files. */
     public static function documents($s): JsonResponse
     {

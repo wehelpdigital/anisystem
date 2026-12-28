@@ -30,6 +30,9 @@ class BaleController extends BaseScheduleController
     /** GET /app/sm-bale?id={scheduleId} */
     public function page(Request $request)
     {
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return $this->refuseWorker() ?? \App\Support\Mobile\MobileScreens::bale($this->schedule($request->query('id')));
+        }
         if ($no = $this->workerNoAccess('the Bale Record')) {
             return $no;
         }
@@ -83,13 +86,15 @@ class BaleController extends BaseScheduleController
     }
 
     /** Photos may be ones already on the entry, or ones this person just uploaded here. Nothing else. */
-    private function photos(Request $request, array $kept = []): array
+    private function photos(Request $request, int $scheduleId, array $kept = []): array
     {
+        // The app has no session between two requests: a photo it sent is known by lying in this season's own folder.
+        $here = \App\Support\Mobile\Mobile::on($request) ? '#^(mm:)?([\w-]+/)*bale/' . $scheduleId . '/[\w-]+\.\w+$#D' : null;
         $mine = (array) $request->session()->get('bale.uploads', []);
 
         return array_values(array_unique(array_filter(
             (array) $request->input('images', []),
-            fn ($p) => is_string($p) && (in_array($p, $kept, true) || in_array($p, $mine, true))
+            fn ($p) => is_string($p) && (in_array($p, $kept, true) || in_array($p, $mine, true) || ($here && preg_match($here, $p)))
         )));
     }
 
@@ -131,7 +136,7 @@ class BaleController extends BaseScheduleController
             'entryDate' => $request->input('entryDate'),
             'method' => $request->input('method') ?: null,
             'note' => trim((string) $request->input('note')) ?: null,
-            'images' => $this->photos($request) ?: null,
+            'images' => $this->photos($request, (int) $schedule->id) ?: null,
             'createdBy' => (int) Auth::id(),
             'deleteStatus' => 1,
         ]);
@@ -172,7 +177,7 @@ class BaleController extends BaseScheduleController
             'entryDate' => $request->input('entryDate'),
             'method' => $request->input('method') ?: null,
             'note' => trim((string) $request->input('note')) ?: null,
-            'images' => $this->photos($request, (array) ($entry->images ?? [])) ?: null,
+            'images' => $this->photos($request, (int) $schedule->id, (array) ($entry->images ?? [])) ?: null,
         ]);
 
         return $this->jsonOk('Saved.', ['data' => Bale::season($schedule)]);
