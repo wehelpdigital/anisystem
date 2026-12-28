@@ -17,8 +17,14 @@ use Illuminate\Support\Facades\Validator;
  */
 class FarmLotController extends Controller
 {
-    public function page()
+    public function page(Request $request)
     {
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            $owner = WorkerContext::effectiveOwnerId();
+
+            return $this->json(true, 'ok', ['bank' => \App\Support\Mobile\MobileScreens::fieldBank(), 'rows' => FieldProfile::saved($owner, 200), 'ready' => FarmLots::ready()]);
+        }
+
         return view('farm-lots.index');
     }
 

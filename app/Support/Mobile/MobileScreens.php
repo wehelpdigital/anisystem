@@ -720,6 +720,34 @@ final class MobileScreens
         return self::send(['title' => (string) ($season->title ?? ''), 'saves' => $saves, 'liveCount' => $liveCount]);
     }
 
+    /**
+     * The field questions as the app asks them, the same bank the website prints in its page: the groups in order, the
+     * questions with their answers, and the units a lot's size is given in. The lots themselves ride along on Global Lots.
+     */
+    public static function fieldBank(): array
+    {
+        $groups = [];
+        foreach (\App\Support\FieldProfile::GROUPS as $k => $g) {
+            $groups[] = ['key' => $k, 'name' => $g[0], 'line' => $g[1]];
+        }
+        $asks = [];
+        foreach (\App\Support\FieldProfile::QUESTIONS as $k => $q) {
+            $picks = [];
+            foreach ($q['o'] as $v => $o) {
+                $picks[] = ['key' => (string) $v, 'name' => $o[0], 'line' => $o[1] ?? '', 'rice' => ($o[2] ?? null) === 'rice'];
+            }
+            $asks[] = ['key' => $k, 'page' => $q['page'], 'short' => $q['short'], 'ask' => $q['q'], 'why' => $q['why'], 'picks' => $picks,
+                'rice' => ($q['only'] ?? null) === 'rice', 'many' => ! empty($q['multi']), 'none' => $q['none'] ?? null, 'ph' => ! empty($q['ph']),
+                'after' => $q['if'][0] ?? null, 'waits' => array_values((array) ($q['if'][1] ?? []))];
+        }
+        $units = [];
+        foreach (\App\Support\FarmLots::AREA_UNITS as $k => $u) {
+            $units[] = ['key' => $k, 'name' => $u[0], 'short' => $u[1], 'ha' => $u[2], 'line' => $u[3]];
+        }
+
+        return ['groups' => $groups, 'asks' => $asks, 'units' => $units, 'others' => array_map(fn ($o) => $o[0], \App\Support\FieldProfile::OTHER), 'ph' => Region::ph()];
+    }
+
     /** What the map drawn for one lot needs to know of it. */
     public static function lotMap($s, $lot): JsonResponse
     {
