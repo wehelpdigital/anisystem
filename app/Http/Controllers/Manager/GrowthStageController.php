@@ -26,6 +26,10 @@ class GrowthStageController extends BaseScheduleController
         $schedule = $this->scheduleFromRequest($request, 'id');
         $on = $this->askedDate($request);
 
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::growth($schedule, $on, $this->rowsFor($schedule, $on));
+        }
+
         return view('sm.growth', [
             'schedule' => $schedule,
             'on' => $on,

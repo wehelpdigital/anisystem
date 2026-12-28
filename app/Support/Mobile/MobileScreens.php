@@ -577,7 +577,82 @@ final class MobileScreens
         ];
     }
 
-    /** The five day forecast and what each sky is called, for the greeting and the season cards. */
+    /** Where every lot's crop is on a day: the stage, what it asks for, and the reading Anee gave when she was asked. */
+    public static function growth($s, \Carbon\Carbon $on, array $rows): JsonResponse
+    {
+        $locked = ! Tier::scheduleCan($s, 'ai');
+
+        return self::send([
+            'id' => (int) $s->id,
+            'title' => (string) $s->title,
+            'on' => $on->toDateString(),
+            'today' => $on->isToday(),
+            'closed' => $s->isLocked(),
+            'lock' => $locked ? Tier::say(Tier::scheduleUnlocksAt($s, 'ai'), "Realign by Anee comes with {plan}. Add Anee and she reads your lot's whole history to say where the crop really is.") : null,
+            'price' => \App\Support\AiPricing::credits('realign'),
+            'chat' => ! $locked && WorkerContext::canUseModule('ai'),
+            'lots' => array_map(function ($r) {
+                $age = $r['age'];
+                $st = $r['blocked'] ? null : $r['stage'];
+                $months = ($age['counter'] ?? '') === 'AGE';
+                $years = $months ? intdiv((int) $age['day'], 12) : 0;
+                $unit = $st['unit'] ?? 'day';
+
+                return [
+                    'id' => (int) $r['lot']->id,
+                    'name' => (string) $r['lot']->lotName,
+                    'icon' => (string) $r['icon'],
+                    'crop' => $r['cropLabel'] ?: 'No crop set',
+                    'mode' => \App\Http\Controllers\Manager\GrowthStageController::counterSays($r['lot']->dayType),
+                    'age' => $r['age'] ? (string) ($years >= 2 ? $years : $r['age']['day']) : null,
+                    'ageSays' => ! $r['age'] ? '' : ($months ? ($years >= 2 ? 'years old' : 'months') : (string) $r['age']['counter']),
+                    'counter' => (string) ($r['age']['counter'] ?? ''),
+                    'blocked' => $r['blocked'],
+                    'stage' => $st['label'] ?? '',
+                    'what' => $st['what'] ?? '',
+                    'progress' => $st['progress'] ?? null,
+                    'next' => ! $st ? '' : ucfirst($unit) . ' ' . ($st['dayInStage'] + 1) . ' of this stage · ' . ($st['next']
+                        ? $st['next']['label'] . ' in about ' . $st['next']['inDays'] . ' ' . Str::plural($unit, $st['next']['inDays'])
+                        : ($unit === 'month' ? 'last stage' : 'harvest window')),
+                    'needs' => ! $r['tips']['do'] ? (string) ($st['needs'] ?? '') : '',
+                    'do' => array_values($r['tips']['do']),
+                    'watch' => array_values($r['tips']['watch']),
+                    'steps' => array_map(fn ($t) => ['label' => (string) $t['label'], 'from' => (int) $t['from'], 'now' => (bool) $t['isNow'], 'past' => (bool) $t['isPast']], array_values($r['timeline'])),
+                    'tree' => (bool) $r['isTree'],
+                    'calendar' => $st ? trim($r['age']['counter'] . ' ' . $r['age']['day'] . ': ' . $st['label']) : '',
+                    'reading' => self::reading($r['realign']),
+                ];
+            }, $rows),
+        ]);
+    }
+
+    /** One of Anee's readings with every part it may have, whatever its age: an old one lacks the later parts. */
+    public static function reading(?array $r): ?array
+    {
+        if (! $r) {
+            return null;
+        }
+        $list = fn (string $k) => array_values(array_map('strval', (array) ($r[$k] ?? [])));
+
+        return [
+            'shift' => (int) ($r['shiftDays'] ?? 0),
+            'at' => (string) ($r['at'] ?? $r['asOf'] ?? ''),
+            'summary' => (string) ($r['summary'] ?? ''),
+            'run' => (int) ($r['runId'] ?? 0),
+            'stage' => (string) ($r['stageLabel'] ?? ''),
+            'day' => (int) ($r['physiologicalDay'] ?? (($r['calendarDay'] ?? 0) + ($r['shiftDays'] ?? 0))),
+            'calendarDay' => (int) ($r['calendarDay'] ?? 0),
+            'calendarStage' => (string) ($r['calendarStageLabel'] ?? ''),
+            'counter' => (string) ($r['counter'] ?? 'Day'),
+            'sure' => max(0, min(100, (int) ($r['confidence'] ?? 0))),
+            'why' => $list('reasons'),
+            'do' => $list('recommendations'),
+            'watch' => $list('watch'),
+            'maturity' => (int) ($r['maturity'] ?? 0),
+            'stages' => array_values($r['stages'] ?? []),
+        ];
+    }
+
     /** The forecast of every place a season has lots in, six days and the hours of each. */
     public static function seasonWeather($s, array $data): JsonResponse
     {
@@ -610,6 +685,7 @@ final class MobileScreens
         ]);
     }
 
+    /** The five day forecast and what each sky is called, for the greeting and the season cards. */
     public static function weather(array $data): JsonResponse
     {
         $pick = fn ($a, array $keys) => $a ? array_intersect_key((array) $a, array_flip($keys)) : null;

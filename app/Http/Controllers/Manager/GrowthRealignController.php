@@ -76,7 +76,7 @@ class GrowthRealignController extends BaseScheduleController
             'blocked' => \App\Support\WorkerContext::inWorkerContext() && ! \App\Support\WorkerContext::canWriteModule('ai')
                 ? 'The farm owner has not given you Anee in this season, and Realign is hers.'
                 : (CropStages::normalize($lot->crop) ? null : $this->whyNot($lot)),
-            'realign' => $this->applied($lot),
+            'realign' => $this->answered($lot),
         ]]);
     }
 
@@ -170,7 +170,7 @@ class GrowthRealignController extends BaseScheduleController
             'status' => 'ready', 'id' => $r->id, 'credits' => (float) $r->credits,
             'result' => $r->result,
             'lot' => $lot ? ['id' => (int) $lot->id, 'name' => $lot->lotName] : null,
-            'realign' => $lot ? $this->applied($lot) : null,
+            'realign' => $lot ? $this->answered($lot) : null,
         ]]);
     }
 
@@ -335,6 +335,12 @@ class GrowthRealignController extends BaseScheduleController
 
         // Handed back with the stage table, the way every page draws it.
         return $lot->realignPayload() ?? $applied;
+    }
+
+    /** The same, in the shape its asker draws: the app wants every part there. */
+    private function answered(AsScheduleLot $lot): ?array
+    {
+        return \App\Support\Mobile\Mobile::on() ? \App\Support\Mobile\MobileScreens::reading($this->applied($lot)) : $this->applied($lot);
     }
 
     /** The applied answer as the pages draw it (with the crop's stage table), or null. */
