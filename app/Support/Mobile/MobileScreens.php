@@ -928,6 +928,26 @@ final class MobileScreens
         ]);
     }
 
+    /** Equipment: what the farm owns and who holds it, with the kinds, units, people and seasons its forms ask from. */
+    public static function equipment(array $now): JsonResponse
+    {
+        $me = \Illuminate\Support\Facades\Auth::id();
+        $kit = \App\Support\EquipmentTypes::forBrowser();
+        $list = fn (array $of) => collect($of)->map(fn ($x, $key) => ['key' => $key] + array_diff_key($x, ['svg' => 1]))->values()->all();
+
+        return self::send($now + [
+            'symbol' => Region::symbol(),
+            'kinds' => $list($kit['types']),
+            'cats' => $list($kit['cats']),
+            'units' => $kit['units'],
+            'conditions' => collect(\App\Models\AsEquipment::CONDITIONS)->map(fn ($name, $key) => ['key' => $key, 'name' => $name])->values()->all(),
+            'seasons' => \App\Models\AsCroppingSchedule::active()->where('anisystemUserId', $me)->where('deleteStatus', 1)->orderByDesc('id')->limit(8)->get(['id', 'title'])
+                ->map(fn ($s) => ['id' => (int) $s->id, 'title' => (string) $s->title])->values()->all(),
+            'workers' => \App\Models\AsGlobalWorker::where('userId', $me)->where('deleteStatus', 1)->orderBy('workerName')->get(['id', 'workerName'])
+                ->map(fn ($w) => ['id' => (int) $w->id, 'name' => (string) $w->workerName])->values()->all(),
+        ]);
+    }
+
     /** The people who work in a season: their pay, skills, week and days off, and where each one's login stands here. */
     public static function workers($s, array $grants): JsonResponse
     {

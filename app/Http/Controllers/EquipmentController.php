@@ -57,8 +57,11 @@ class EquipmentController extends Controller
         return response()->json(['success' => false, 'message' => $message], $code);
     }
 
-    public function page()
+    public function page(Request $request)
     {
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return $this->ownerOnly() ?? \App\Support\Mobile\MobileScreens::equipment($this->payload());
+        }
         if (WorkerContext::inWorkerContext()) {
             return redirect()->route('app.dashboard')->with('error', 'Only the farm owner manages the equipment.');
         }
@@ -262,11 +265,13 @@ class EquipmentController extends Controller
     /** Only photos this owner uploaded here, or ones the record already had. */
     private function photos(Request $request, array $kept = []): array
     {
+        // The app has no session between two requests: a photo it sent is known by lying in this owner's own folder.
+        $here = \App\Support\Mobile\Mobile::on($request) ? '#^(mm:)?([\w-]+/)*equipment/' . $this->me() . '/[\w-]+\.\w+$#D' : null;
         $mine = (array) $request->session()->get('equipment.uploads', []);
 
         return array_slice(array_values(array_unique(array_filter(
             (array) $request->input('images', []),
-            fn ($p) => is_string($p) && (in_array($p, $kept, true) || in_array($p, $mine, true))
+            fn ($p) => is_string($p) && (in_array($p, $kept, true) || in_array($p, $mine, true) || ($here && preg_match($here, $p)))
         ))), 0, self::MAX_PHOTOS);
     }
 
