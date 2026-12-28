@@ -88,7 +88,7 @@ class ActivityController extends BaseScheduleController
             ->where('isDraft', 1)
             ->count();
 
-        $dateNotesByDate = $schedule->dateNotes->keyBy(fn ($n) => $n->noteDate->format('Y-m-d'));
+        $dateNotesByDate = \App\Models\AsScheduleDateNote::byDay($schedule->dateNotes);
         $markersByDate = $schedule->progressMarkers->keyBy(fn ($m) => $m->markerDate->format('Y-m-d'));
         $expensesByDate = $schedule->dayExpenses->groupBy(fn ($e) => $e->expenseDate->format('Y-m-d'));
         /* Where each day's two strips sit. The income strip's CONTENTS are
@@ -1913,11 +1913,11 @@ class ActivityController extends BaseScheduleController
         // descriptions. No text, no drawing and no media clears the note.
         $content = \App\Support\HtmlSanitizer::rich($request->input('noteContent'));
 
-        $existing = AsScheduleDateNote::active()
-            ->forSchedule($schedule->id)
-            ->forVersion($versionId)
-            ->whereDate('noteDate', $noteDate)
-            ->first();
+        // A day may hold several (a plan writes one per lot) and the page reads
+        // them as one: what was read together is saved together, into the first.
+        $shown = $this->dayNotesShown($request, (int) $schedule->id, (int) $versionId, $noteDate);
+        $existing = $shown->first();
+        $kept = $shown->flatMap(fn ($n) => is_array($n->media) ? $n->media : [])->values()->all();
 
         // A request that says nothing about media is editing the words only —
         // the plain note sheet and "move note to date" both did, and writing
@@ -1925,11 +1925,11 @@ class ActivityController extends BaseScheduleController
         // Clearing attachments is said explicitly with media: [].
         $media = $request->has('media')
             ? $this->normalizeNoteMedia($request->input('media'), $schedule)
-            : (is_array($existing?->media) && $existing->media !== [] ? $existing->media : null);
+            : ($kept ?: null);
 
         if (! $this->noteHasBody($content) && empty($media)) {
             if ($existing) {
-                $existing->update(['deleteStatus' => 0]);
+                $shown->each(fn ($n) => $n->update(['deleteStatus' => 0]));
                 // Emptying a note is still an edit — the day loses its note
                 // block, and a board that only hears about notes being written
                 // keeps showing words nobody can find any more.
@@ -1941,7 +1941,16 @@ class ActivityController extends BaseScheduleController
         $tags = $this->noteTags($request, (int) $schedule->id, $versionId, $noteDate);
 
         if ($existing) {
-            $existing->update(['noteContent' => $content, 'media' => $media] + $tags);
+            \Illuminate\Support\Facades\DB::transaction(function () use ($shown, $existing, $content, $media, $tags) {
+                $existing->update(['noteContent' => $content, 'media' => $media] + $tags);
+                foreach ($shown->slice(1) as $other) {
+                    // The day's one note now carries its words, and its tags.
+                    foreach (\App\Models\AsScheduleTagLink::where('kind', 'daynote')->where('refId', $other->id)->pluck('tagId') as $tagId) {
+                        \App\Models\AsScheduleTagLink::firstOrCreate(['tagId' => $tagId, 'kind' => 'daynote', 'refId' => $existing->id]);
+                    }
+                    $other->update(['deleteStatus' => 0]);
+                }
+            });
             $note = $existing;
         } else {
             $note = AsScheduleDateNote::create([
@@ -1973,6 +1982,25 @@ class ActivityController extends BaseScheduleController
     }
 
     /**
+     * The day's notes the writer was looking at: the ones the page names
+     * (noteIds). A page from before 2026-12-28 names none and showed only the
+     * newest, so only that one is touched and the others stay as they are.
+     */
+    private function dayNotesShown(Request $request, int $scheduleId, int $versionId, string $noteDate): \Illuminate\Support\Collection
+    {
+        $all = AsScheduleDateNote::active()
+            ->forSchedule($scheduleId)
+            ->forVersion($versionId)
+            ->whereDate('noteDate', $noteDate)
+            ->orderBy('id')
+            ->get();
+        $ids = array_map('intval', array_filter((array) $request->input('noteIds', []), 'is_scalar'));
+        $named = $all->whereIn('id', $ids)->values();
+
+        return $named->isNotEmpty() ? $named : $all->take(-1)->values();
+    }
+
+    /**
      * Soft-delete the per-date note for the active version. Idempotent.
      */
     public function deleteDateNote(Request $request)
@@ -1991,11 +2019,8 @@ class ActivityController extends BaseScheduleController
             return $this->jsonFail('This season has no active plan version.', 422);
         }
 
-        AsScheduleDateNote::active()
-            ->forSchedule($schedule->id)
-            ->forVersion($versionId)
-            ->whereDate('noteDate', $request->input('noteDate'))
-            ->update(['deleteStatus' => 0]);
+        $this->dayNotesShown($request, (int) $schedule->id, (int) $versionId, $request->input('noteDate'))
+            ->each(fn ($n) => $n->update(['deleteStatus' => 0]));
         $this->broadcastBoard($schedule, 'reload', ['noteDate' => $request->input('noteDate')], $versionId);
 
         return $this->jsonOk('Note deleted.');
