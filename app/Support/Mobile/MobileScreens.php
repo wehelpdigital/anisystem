@@ -451,6 +451,73 @@ final class MobileScreens
         ]);
     }
 
+    /** The season's lots as their cards read, and everything the lot form offers: the crops in their families and this country's address lines. */
+    public static function lots($s, array $farm): JsonResponse
+    {
+        $open = ! $s->isLocked();
+        $worker = WorkerContext::inWorkerContext();
+        $maps = WorkerContext::moduleAccess('maps');
+        $divisions = Region::divisions();
+        $n = fn ($v) => $v === null ? '' : rtrim(rtrim(number_format((float) $v, 4, '.', ''), '0'), '.');
+
+        return self::send([
+            'id' => (int) $s->id,
+            'title' => (string) $s->title,
+            'closed' => ! $open,
+            'worker' => $worker,
+            'mayEdit' => $open && ! $worker,
+            'mayAttach' => $open && $maps === 'edit' && WorkerContext::canEdit(),
+            'mayOpenMap' => $maps !== 'none',
+            'seasonCrop' => CropStages::normalize($s->cropType),
+            'cropHint' => (string) Region::t('cropSearch'),
+            'words' => (object) Region::lot(),
+            'places' => $divisions['mode'],
+            'provinces' => array_values($divisions['list']),
+            'crops' => collect(CropStages::grouped())->map(fn ($rows, $group) => [
+                'name' => (string) $group,
+                'crops' => array_map(function ($c) {
+                    $years = $c['bearingAt'] ? rtrim(rtrim(number_format($c['bearingAt'] / 12, 1), '0'), '.') : null;
+
+                    return [
+                        'key' => (string) $c['value'], 'name' => (string) $c['label'], 'icon' => (string) $c['icon'], 'tree' => (bool) $c['perennial'],
+                        'about' => $c['perennial']
+                            ? ($years ? 'Tree · bears at about ' . $years . ' years old' : 'Tree · counted by age')
+                            : trim(($c['maturity'] ? $c['maturity'] . ' days to harvest' : '') . ' · counted in ' . $c['counter'], ' ·'),
+                        'days' => $c['maturity'] ? (int) $c['maturity'] : null,
+                        'bears' => $years,
+                        'counters' => array_values(\App\Support\CropCatalog::countersFor($c['value'])),
+                    ];
+                }, $rows),
+            ])->values()->all(),
+            'rows' => $s->lots->map(fn ($l) => [
+                'id' => (int) $l->id,
+                'name' => (string) $l->lotName,
+                'size' => $n($l->lotSize),
+                'unit' => (string) $l->lotSizeUnit,
+                'crop' => CropStages::normalize($l->crop),
+                'cropName' => CropStages::label($l->crop),
+                'cropIcon' => CropStages::icon($l->crop),
+                'variety' => (string) $l->variety,
+                'barangay' => (string) $l->locBarangay,
+                'zone' => (string) $l->locZone,
+                'town' => (string) $l->locTown,
+                'province' => (string) $l->locProvince,
+                'address' => (string) $l->full_address,
+                'counter' => (string) ($l->dayType ?: 'DAT'),
+                'days' => $l->daysToMaturity ? (int) $l->daysToMaturity : null,
+                'months' => $l->treeAgeMonths(),
+                'planted' => self::day($l->treePlantedAt),
+                'notes' => (string) $l->notes,
+                'pinned' => $l->isPinned(),
+                'pinName' => (string) $l->pinLabel,
+                'mapsHref' => $l->mapsHref(),
+                'map' => $l->mapSaveId ? (int) $l->mapSaveId : null,
+                'harvested' => $l->harvestedAt?->format('M j, Y'),
+                'farm' => \App\Support\LotSync::card($farm[$l->id] ?? null),
+            ])->values()->all(),
+        ]);
+    }
+
     /** What this person may add here. A video needs its plan too, and [videoLock] says which. */
     private static function pens($s): array
     {

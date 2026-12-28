@@ -89,6 +89,9 @@ class LotController extends BaseScheduleController
         // Every lot of the season is one of the farm's lots, with the answers kept there (2026-10-30, the owner).
         $farmLots = \App\Support\LotSync::season($schedule);
         $schedule->load(['lots', 'defaultGroupings.lots']);
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::lots($schedule, $farmLots);
+        }
 
         return view('sm.lots', compact('schedule', 'farmLots'));
     }
