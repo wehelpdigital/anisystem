@@ -95,6 +95,12 @@ class WeatherController extends Controller
             ->firstOrFail();
         \App\Support\WorkerContext::enterSeason((int) $schedule->id);
 
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            $request->merge(['scheduleId' => (int) $schedule->id, 'hourly' => 1]);
+
+            return \App\Support\Mobile\MobileScreens::seasonWeather($schedule, $this->scheduleForecast($request)->getData(true)['data']);
+        }
+
         return view('sm.weather', ['schedule' => $schedule]);
     }
 

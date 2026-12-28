@@ -578,6 +578,38 @@ final class MobileScreens
     }
 
     /** The five day forecast and what each sky is called, for the greeting and the season cards. */
+    /** The forecast of every place a season has lots in, six days and the hours of each. */
+    public static function seasonWeather($s, array $data): JsonResponse
+    {
+        $pick = fn ($a, array $keys) => array_intersect_key((array) $a, array_flip($keys));
+        $ph = Region::ph();
+        $places = [];
+        foreach ($data['locations'] as $key => $l) {
+            if (empty($l['ok'])) {
+                continue;
+            }
+            $places[] = [
+                'place' => (string) ($l['place'] ?? ''),
+                'fetchedAt' => $l['fetchedAt'] ?? null,
+                'now' => empty($l['now']) ? null : $pick($l['now'], ['temp', 'feels', 'code', 'isDay', 'text']),
+                'lots' => collect($data['lots'])->where('locationKey', $key)->pluck('name')->values()->all(),
+                'days' => array_map(fn ($d) => $pick($d, ['dow', 'date', 'isToday', 'code', 'text', 'max', 'min', 'pop', 'locked']), $l['days'] ?? []),
+                'hours' => (object) array_map(fn ($rows) => array_map(fn ($h) => $pick($h, ['hour', 'code', 'text', 'night', 'temp', 'pop', 'isNow']), $rows), $l['hoursByDay'] ?? []),
+            ];
+        }
+        $at = Region::address();
+
+        return self::send([
+            'id' => (int) $s->id,
+            'title' => (string) $s->title,
+            'philippines' => $ph,
+            'skies' => (object) \App\Models\AsWeatherScene::map(),
+            'places' => $places,
+            'lock' => Tier::say(Tier::scheduleUnlocksAt($s, 'weatherDays'), 'The full forecast comes with {plan}. Your plan shows today and tomorrow.'),
+            'needs' => $ph ? 'town and province' : strtolower(($at['city']['label'] ?? 'city') . ' and ' . ($at['region']['label'] ?? 'state')),
+        ]);
+    }
+
     public static function weather(array $data): JsonResponse
     {
         $pick = fn ($a, array $keys) => $a ? array_intersect_key((array) $a, array_flip($keys)) : null;
