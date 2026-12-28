@@ -577,6 +577,26 @@ final class MobileScreens
         ];
     }
 
+    /** What a season is called, how its days are counted, its morning email, and whether its diary may be opened. */
+    public static function settings($s): JsonResponse
+    {
+        $worker = WorkerContext::inWorkerContext();
+        $rung = Tier::scheduleCan($s, 'auditLogs') ? null : Tier::scheduleUnlocksAt($s, 'auditLogs');
+
+        return self::send([
+            'id' => (int) $s->id,
+            'title' => (string) $s->title,
+            'closed' => $s->isLocked(),
+            'about' => (string) $s->description,
+            'dayType' => (string) ($s->dayType ?: 'DAS'),
+            'workersDaily' => (bool) $s->notifyWorkersDaily,
+            'teamDaily' => (bool) $s->notifyOwnerDaily,
+            'clock' => Region::ph() ? 'Philippine time' : 'Manila time (UTC+8)',
+            'worker' => $worker,
+            'lock' => $rung ? Tier::say($rung, 'Logs come with {plan}. See every change and who made it.') : null,
+        ]);
+    }
+
     /** Where every lot's crop is on a day: the stage, what it asks for, and the reading Anee gave when she was asked. */
     public static function growth($s, \Carbon\Carbon $on, array $rows): JsonResponse
     {

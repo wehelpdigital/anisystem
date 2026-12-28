@@ -708,6 +708,10 @@ class CroppingScheduleController extends Controller
         $schedule = $this->findOwnedOrFail($request->query('id'));
         $schedule->load(['lots', 'defaultGroupings.lots']);
 
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::settings($schedule);
+        }
+
         return view('sm.settings', compact('schedule'));
     }
 
