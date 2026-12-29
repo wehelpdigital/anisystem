@@ -117,7 +117,9 @@ final class PageViews
             $raw = (string) $request->input('path', '');
             $parts = parse_url($raw);
             $path = '/' . ltrim((string) ($parts['path'] ?? ''), '/');
-            if (! $user || ! str_starts_with($path, '/app') || ! self::countsFor($request, $user, $path)) {
+            // The phone app says every screen here, its account and buying screens too.
+            $own = str_starts_with($path, '/app') || (Mobile\Mobile::on($request) && preg_match('#^/(account|plans|checkout)(/|$)#', $path));
+            if (! $user || ! $own || ! self::countsFor($request, $user, $path)) {
                 return;
             }
             parse_str((string) ($parts['query'] ?? ''), $all);
