@@ -29,6 +29,10 @@ class HowToPlantController extends Controller
         $crop = HowToPlant::has($want) ? $want : (isset($crops['rice']) ? 'rice' : array_key_first($crops));
         $guide = $crop ? HowToPlant::guide($crop) : null;
 
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileHelpers::howTo($crops, $guide, $guide ? HowToPlant::wayKey($guide, $crop, (string) $request->query('way', '')) : null);
+        }
+
         return view('how-to-plant.index', [
             'crops' => $crops,
             'crop' => $crop,
@@ -114,8 +118,10 @@ class HowToPlantController extends Controller
         $watering = count(array_filter($tasks, fn ($t) => ! isset($t['kind']) && preg_match('/_w\d+$/', (string) $t['id'])));
         $steps = count(array_filter($tasks, fn ($t) => ! isset($t['kind']))) - $watering;
 
-        return $this->json(true, 'A new protocol was made with ' . $steps . ' steps' . ($watering ? ' and ' . $watering . ' watering ' . ($watering === 1 ? 'task' : 'tasks') : '') . '.', [
-            'protocolId' => (int) $p->id, 'title' => $p->title, 'steps' => $steps, 'watering' => $watering, 'url' => route('pb.open', ['id' => $p->id]),
+        $says = 'A new protocol was made with ' . $steps . ' steps' . ($watering ? ' and ' . $watering . ' watering ' . ($watering === 1 ? 'task' : 'tasks') : '') . '.';
+
+        return $this->json(true, $says, [
+            'protocolId' => (int) $p->id, 'title' => $p->title, 'steps' => $steps, 'watering' => $watering, 'url' => route('pb.open', ['id' => $p->id]), 'says' => $says,
         ]);
     }
 
