@@ -1166,6 +1166,8 @@ Route::middleware(['auth', 'subscription'])->group(function () {
     Route::get('/app/sky-weather/list', [App\Http\Controllers\SkyWeatherController::class, 'list'])->name('sky.list');
     Route::get('/app/sky-weather/one/{id}', [App\Http\Controllers\SkyWeatherController::class, 'one'])->whereNumber('id')->name('sky.one');
     Route::delete('/app/sky-weather/{id}', [App\Http\Controllers\SkyWeatherController::class, 'destroy'])->whereNumber('id')->name('sky.delete');
+    // One guide of the site, as blocks the phone app draws itself.
+    Route::get('/app/guide/{section}/{slug}', [App\Http\Controllers\MobileGuideController::class, 'show'])->where(['section' => '[a-z\-]+', 'slug' => '[a-z0-9\-]+'])->name('mobile.guide');
     // The Stash (2026-10-07): partners' resources, shelved, searched and read in the app.
     Route::get('/app/stash/read/{id}', [App\Http\Controllers\StashController::class, 'read'])->whereNumber('id')->name('stash.read');
     // Anee Knowledgebase (2026-10-30): anee.io's own guides, a shelf at a time, read in a full window.
