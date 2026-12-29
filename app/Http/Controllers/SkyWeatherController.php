@@ -86,7 +86,7 @@ class SkyWeatherController extends Controller
             'canUse' => $canUse,
             'whyNot' => $canUse ? null : (! Tier::farmCan('aiAnalyses') ? 'Anee\'s weather reading comes with ' . Tier::withPlan(Tier::farmUnlocksAt('aiAnalyses')) . '.' : Tier::aneeNeeds($payer)),
             'lots' => $this->lots(),
-        ]);
+        ] + (\App\Support\Mobile\Mobile::on(request()) ? ['skies' => \App\Models\AsWeatherScene::map(), 'aneeFace' => $settings->faceUrl()] : []));
     }
 
     /** The farmer's lots, with where they are and how old the crop is. */
