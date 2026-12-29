@@ -26,6 +26,9 @@ class SeedSpacingController extends Controller
     public function page()
     {
         $this->gate();
+        if (\App\Support\Mobile\Mobile::on(request())) {
+            return $this->json(true, 'ok', ['boot' => SeedSpacing::boot()] + $this->shelf(1));
+        }
 
         return view('seed-spacing.index', ['boot' => SeedSpacing::boot()]);
     }
