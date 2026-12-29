@@ -968,6 +968,13 @@ Route::post('/admin/return', [App\Http\Controllers\Admin\AdminPanelController::c
 Route::post('/mobile/login', [App\Http\Controllers\Auth\MobileLoginController::class, 'login'])
     ->withoutMiddleware([Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
     ->middleware('throttle:20,1')->name('mobile.login');
+// Signing up in the app, and a forgotten password: the website's own controllers, answered in JSON (MobileSignup).
+Route::withoutMiddleware([Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])->group(function () {
+    Route::get('/mobile/signup', fn () => App\Support\Mobile\MobileSignup::form())->middleware('throttle:60,1,app-form')->name('mobile.signup.form');
+    Route::get('/mobile/signup/plans', fn (Illuminate\Http\Request $r) => App\Support\Mobile\MobileSignup::plans($r))->middleware('throttle:60,1,app-form')->name('mobile.signup.plans');
+    Route::post('/mobile/signup', [App\Http\Controllers\Auth\RegisterController::class, 'register'])->middleware('throttle:10,1,app-signup')->name('mobile.signup.send');
+    Route::post('/mobile/forgot', [App\Http\Controllers\Auth\ForgotPasswordController::class, 'sendResetLink'])->middleware('throttle:6,1,app-forgot')->name('mobile.forgot');
+});
 
 Route::middleware(['auth', 'subscription'])->group(function () {
     Route::get('/app', [App\Http\Controllers\AppController::class, 'dashboard'])->name('app.dashboard');

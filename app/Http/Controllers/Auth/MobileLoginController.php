@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\SuperAdminBridge;
-use App\Support\EmailConfirm;
+use App\Support\Mobile\MobileSignup;
 use App\Support\Mobile\MobileToken;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -39,16 +39,7 @@ class MobileLoginController extends Controller
         if (! in_array($user->status, ['pending', 'active'], true)) {
             return $this->no('Your account is disabled.', 403);
         }
-        if ($user->status === 'pending' || EmailConfirm::needed($user)) {
-            return $this->no('Your registration is not complete yet. Finish it on the anee.io website, then log in here.', 403);
-        }
-
-        return response()->json(['success' => true, 'token' => MobileToken::make($user), 'user' => [
-            'id' => (int) $user->id,
-            'firstName' => (string) $user->firstName,
-            'name' => $user->full_name,
-            'initials' => $user->initials,
-        ]]);
+        return response()->json(['success' => true, 'token' => MobileToken::make($user), 'user' => MobileSignup::user($user, $request)]);
     }
 
     private function no(string $message, int $status)

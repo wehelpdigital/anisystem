@@ -37,6 +37,8 @@ class RegisterController extends Controller
      */
     public function register(Request $request)
     {
+        // The app's own door has no form token, so only the app may knock (a page elsewhere cannot send its header).
+        abort_if($request->routeIs('mobile.signup.send') && ! \App\Support\Mobile\MobileSignup::guest($request), 404);
         // The country first: the phone rule is the country's. Unknown or
         // missing, it is where the visitor is reading from.
         $country = \App\Support\Region::valid($request->input('country')) ?: \App\Support\Region::code();
@@ -62,6 +64,10 @@ class RegisterController extends Controller
 
         if ($pending) {
             if (! \Illuminate\Support\Facades\Hash::check((string) $request->input('password'), (string) $pending->password)) {
+                if (\App\Support\Mobile\MobileSignup::guest($request)) {
+                    throw \Illuminate\Validation\ValidationException::withMessages(['email' => 'This email already started a sign up. Log in with its password to finish it.']);
+                }
+
                 return back()->withInput($request->except('password'))->withErrors([
                     'email' => 'This email already started a sign up. Log in with its password to finish it.',
                 ]);
@@ -77,6 +83,9 @@ class RegisterController extends Controller
             WelcomeController::keep((int) $pending->id, $request);
             if ($request->filled('plan')) {
                 $request->session()->put('signup.plan', $request->input('plan'));
+            }
+            if (\App\Support\Mobile\MobileSignup::guest($request)) {
+                return \App\Support\Mobile\MobileSignup::in($pending, $request, 'Welcome back. Your registration is not complete yet: pay for your plan, then verify your account.');
             }
             $this->signIn($pending, $request);
 
@@ -151,6 +160,9 @@ class RegisterController extends Controller
         // The team hears of every new account (2026-12-01), after this page has answered.
         \App\Support\SignupAlert::later($user, $request, 'email');
 
+        if (\App\Support\Mobile\MobileSignup::guest($request)) {
+            return \App\Support\Mobile\MobileSignup::in($user, $request, 'Your account is saved. Next, pay for your plan.');
+        }
         // Signed in as a pending account: it reaches the payment and the code page, nothing else (EnsureEmailConfirmed).
         $this->signIn($user, $request);
         $request->session()->put('signup.email', $user->email);
@@ -173,6 +185,9 @@ class RegisterController extends Controller
     {
         \App\Support\ContentGate::remember($request->query('read'));
         $user = $request->user();
+        if (\App\Support\Mobile\Mobile::on($request) && ! ($this->unproven($user) && ($user->status !== 'pending' || \App\Support\SignupFlow::paid($user)))) {
+            return \App\Support\Mobile\MobileSignup::state($user, $request);
+        }
         if ($user && ! $this->unproven($user)) {
             // Finished already (a payment after Google or an old link finished it): the ads hear of it on the next page.
             $request->session()->reflash();
@@ -190,6 +205,9 @@ class RegisterController extends Controller
             } catch (\Throwable $e) {
                 // The page offers a new code.
             }
+        }
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileSignup::state($user, $request, $sent);
         }
         $order = $user ? \App\Models\AsOrder::where('userId', $user->id)->where('kind', 'plan')
             ->whereIn('status', [\App\Models\AsOrder::REVIEW, \App\Models\AsOrder::APPROVED])->latest('id')->first() : null;
@@ -229,9 +247,12 @@ class RegisterController extends Controller
             return redirect()->route('login')->with('error', 'Log in to get your code.');
         }
         if (! $this->unproven($user)) {
-            return redirect()->route('verify.notice');
+            return \App\Support\Mobile\Mobile::on($request) ? \App\Support\Mobile\MobileSignup::state($user, $request) : redirect()->route('verify.notice');
         }
         $sent = \App\Support\EmailConfirm::sendCode($user);
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileSignup::state($user, $request, true, $sent ? 'A new code is on its way to ' . $user->email . '.' : 'A code went out less than a minute ago. Look in your inbox, or ask again in a minute.');
+        }
 
         return redirect()->route('verify.notice')
             ->with($sent ? 'vn.sent' : 'vn.rest', true)
@@ -245,8 +266,8 @@ class RegisterController extends Controller
     public function code(Request $request)
     {
         $user = $request->user();
-        if (! $this->unproven($user)) {
-            return redirect()->route('verify.notice');
+        if (! $this->unproven($user) || ($user->status === 'pending' && \App\Support\Mobile\Mobile::on($request) && ! \App\Support\SignupFlow::paid($user))) {
+            return \App\Support\Mobile\Mobile::on($request) ? \App\Support\Mobile\MobileSignup::state($user, $request) : redirect()->route('verify.notice');
         }
         if ($user->status === 'pending' && ! \App\Support\SignupFlow::paid($user)) {
             return redirect()->to(\App\Support\SignupFlow::next($user, $request));
@@ -260,6 +281,10 @@ class RegisterController extends Controller
                 default => 'That code has run out. Tap "Send a new code" and use the new one.',
             };
 
+            if (\App\Support\Mobile\Mobile::on($request)) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['code' => $say]);
+            }
+
             return redirect()->route('verify.notice')->withErrors(['code' => $say]);
         }
 
@@ -269,6 +294,9 @@ class RegisterController extends Controller
         } else {
             // An account that had a login but never proved its address: proven now (2026-11-19).
             $user->forceFill(['emailVerifiedAt' => now()])->saveQuietly();
+        }
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileSignup::state($user->fresh(), $request, false, $fresh ? 'Your registration is complete. Welcome to anee.io!' : 'Email confirmed. Thank you!');
         }
         $request->session()->regenerate();
         $user->forceFill(['currentSessionId' => $request->session()->getId()])->saveQuietly();
@@ -281,7 +309,7 @@ class RegisterController extends Controller
     {
         $user = $request->user();
         if ($user->status !== 'pending') {
-            return redirect()->route('verify.notice');
+            return \App\Support\Mobile\Mobile::on($request) ? \App\Support\Mobile\MobileSignup::state($user, $request) : redirect()->route('verify.notice');
         }
         $request->merge(['email' => trim((string) $request->input('email'))]);
         $data = $request->validate([
@@ -305,6 +333,9 @@ class RegisterController extends Controller
             $request->session()->put('signup.email', $user->email);
         }
         $sent = \App\Support\EmailConfirm::sendCode($user, true);
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileSignup::state($user, $request, (bool) $sent, 'We sent a new code to ' . $user->email . '.');
+        }
 
         return redirect()->route('verify.notice')->with('vn.sent', $sent)
             ->with('success', 'We sent a new code to ' . $user->email . '.');

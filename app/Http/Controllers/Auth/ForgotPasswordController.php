@@ -36,6 +36,10 @@ class ForgotPasswordController extends Controller
             Log::warning('Password reset link failed: '.$e->getMessage());
         }
 
+        if ($request->routeIs('mobile.forgot')) {
+            return response()->json(['success' => true, 'message' => 'If that email is registered with us, a password reset link has been sent. Please check your inbox.']);
+        }
+
         return back()->with('success', 'If that email is registered with us, a password reset link has been sent. Please check your inbox.');
     }
 }

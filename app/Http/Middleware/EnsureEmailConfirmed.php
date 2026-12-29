@@ -51,7 +51,9 @@ class EnsureEmailConfirmed
             ? 'Your registration is not complete yet. Pay for your plan, then verify your account.'
             : 'Please confirm your email first. Type the 3 digit code we send to your inbox.';
         if ($request->expectsJson() || $request->ajax()) {
-            return response()->json(['success' => false, 'message' => $say, 'needConfirm' => true, 'url' => $to], 401);
+            return response()->json(['success' => false, 'message' => $say, 'needConfirm' => true, 'url' => $to],
+                // The app reads a 401 as "log in again"; 428 is "finish this first".
+                \App\Support\Mobile\Mobile::on($request) ? 428 : 401);
         }
 
         return redirect()->to($to)->with('error', $say);

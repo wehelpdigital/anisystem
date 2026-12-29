@@ -52,6 +52,16 @@ final class Offer
 
             return max($kept, self::graceEnd() ?? 0);
         }
+        // The app before anyone signed in: the clock of this phone.
+        if ($key = Mobile\MobileSignup::clockKey($request)) {
+            $kept = (int) \Illuminate\Support\Facades\Cache::get($key, 0);
+            if ($kept === 0 || time() >= $kept + self::REST_SECONDS) {
+                $kept = self::deadlineFrom(time());
+                \Illuminate\Support\Facades\Cache::put($key, $kept, $kept + self::REST_SECONDS - time());
+            }
+
+            return $kept;
+        }
         $kept = (int) $request->cookie(self::COOKIE, 0);
         // a cookie from before 2026-12-23 lived 30 days: its clock counts only until a day after it ran out
         if ($kept > 1_700_000_000 && time() < $kept + self::REST_SECONDS) {
