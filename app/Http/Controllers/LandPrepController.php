@@ -119,6 +119,8 @@ class LandPrepController extends Controller
         }
 
         return $this->json(true, 'ok', [
+            // The app has no page to carry the crop list.
+            'crops' => \App\Support\Mobile\Mobile::on() ? array_values(array_map(fn ($k, $c) => ['key' => $k, 'label' => $c[1], 'local' => $c[0], 'icon' => $c[2], 'group' => $c[3]], array_keys(FieldCatalogue::crops()), FieldCatalogue::crops())) : null,
             'methods' => $methods,
             'lead' => $lead,
             'riceFacts' => array_map(fn ($m) => array_filter(['age' => $m['seedlingAge'] ?? null, 'rate' => $m['seedRate'] ?? null, 'spacing' => $m['spacing'] ?? null, 'stand' => $m['plantStand'] ?? null]), $rice),
