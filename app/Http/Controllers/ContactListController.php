@@ -267,9 +267,14 @@ class ContactListController extends Controller
                 ->pluck('name');
         }
 
+        // How many towns each province has, in the order of the names: the phone app says it under each (Land Prep Planner).
+        $sizes = $province === '' && \App\Support\Mobile\Mobile::on($request)
+            ? \App\Models\AsLocation::where('type', 'city')->selectRaw('province, count(*) as n')->groupBy('province')->pluck('n', 'province')
+            : null;
+
         return response()->json([
             'success' => true,
-            'data' => ['items' => $names->values()],
+            'data' => ['items' => $names->values()] + ($sizes ? ['sizes' => $names->map(fn ($n) => (int) ($sizes[$n] ?? 0))->values()] : []),
         ]);
     }
 }
