@@ -43,20 +43,24 @@ final class SiteAnalytics
         }
     }
 
-    /** The Google tag container, set in the mother (SiteTags). Blank there: the GA4 id loads by itself (loader()). */
+    /** The Google tag container, set in the mother (SiteTags). It loads only when the GA4 id is blank (loader()). */
     public static function container(): string
     {
         return SiteTags::container();
     }
 
-    /** The script to load: the container, or the bare GA4 tag when only a measurement id is set (it then needs a config). */
+    /**
+     * The script to load: the GA4 tag itself, configured on the page (2026-12-29, the owner), so the page view always
+     * comes before any event. The container loads only when no measurement id is set: both together would count every
+     * page view twice, because the container holds a tag for the same id.
+     */
     public static function loader(): array
     {
-        $container = self::container();
+        $measurement = SiteTags::measurement();
 
-        return $container !== ''
-            ? ['src' => 'https://www.googletagmanager.com/gtm.js?id=' . $container, 'config' => '']
-            : ['src' => 'https://www.googletagmanager.com/gtag/js?id=' . SiteTags::measurement(), 'config' => SiteTags::measurement()];
+        return $measurement !== ''
+            ? ['src' => 'https://www.googletagmanager.com/gtag/js?id=' . $measurement, 'config' => $measurement]
+            : ['src' => 'https://www.googletagmanager.com/gtm.js?id=' . self::container(), 'config' => ''];
     }
 
     /** Staff, or staff looking through a member's eyes: not visitors. GA4 drops them once its internal filter is active. */

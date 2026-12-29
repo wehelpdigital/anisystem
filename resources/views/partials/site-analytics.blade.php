@@ -1,5 +1,6 @@
-{{-- Google Analytics, through the owner's Google tag container (App\Support\SiteAnalytics says where it runs). The ids
-     are set in the mother app, SEO Manager > Settings > Analytics and search verification (App\Support\SiteTags).
+{{-- Google Analytics (App\Support\SiteAnalytics says where it runs). The ids are set in the mother app, SEO Manager >
+     Settings > Analytics and search verification (App\Support\SiteTags). Since 2026-12-29 the GA4 tag loads directly;
+     the Google tag container only when no GA4 id is set. "The container" below means whichever of the two loads.
 
      The container sends the page views, scrolling, outbound clicks, downloads and form starts by itself. It is the
      place to set anything about them; what the site adds is in resources/js/site-events.js.
@@ -83,9 +84,10 @@
             @endif
         @endempty
         gtag('js', new Date());
-        {{-- No container, only a GA4 id: the bare tag sends the page view when it is configured. --}}
+        {{-- The GA4 tag sends the page view when it is configured, so this stays ahead of every event. Never for a
+             robot: the ads' tag on some pages would send it even though our own script is not loaded. --}}
         @if ($gaLoad['config'] !== '')
-            gtag('config', @json($gaLoad['config']));
+            if (!window.aneeRobot) gtag('config', @json($gaLoad['config']));
         @endif
         {{-- One page view long (RegisterController): the "check your inbox" page right after an account is made. --}}
         @if (empty($bare) && session('signup.fresh'))
