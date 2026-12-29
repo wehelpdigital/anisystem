@@ -29,7 +29,12 @@ class MarketPriceController extends Controller
     {
         $this->gate();
 
-        return view('market-prices.index', ['catalog' => MarketBook::ready() ? MarketBook::catalog() : []]);
+        $catalog = MarketBook::ready() ? MarketBook::catalog() : [];
+        if (\App\Support\Mobile\Mobile::on(request())) {
+            return $this->json(true, 'ok', ['catalog' => $catalog, 'saved' => $this->shelf(1)]);
+        }
+
+        return view('market-prices.index', ['catalog' => $catalog]);
     }
 
     /** The places an item has prices for. */
