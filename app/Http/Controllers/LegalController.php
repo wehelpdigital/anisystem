@@ -90,6 +90,11 @@ class LegalController extends Controller
             ) ?? $html;
         }
 
+        // The phone app reads it in its own page, signed in or not (the EULA is read before there is an account).
+        if (request()->headers->get('X-Anee-App') === '1') {
+            return \App\Support\Mobile\MobileLegal::page($page, $html, $toc, $pages);
+        }
+
         return view('legal.show', [
             'page' => $page,
             'html' => $html,
