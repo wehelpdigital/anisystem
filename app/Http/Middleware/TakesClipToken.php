@@ -21,6 +21,22 @@ class TakesClipToken
 {
     public function handle(Request $request, Closure $next)
     {
+        // An album takes several clips beside its photos: each comes under the number it has in the album.
+        if ($request->isMethod('post') && is_array($many = $request->input('clipTokens')) && Auth::check()) {
+            $clips = [];
+            foreach (array_slice(array_filter($many, 'is_string'), 0, 4, true) as $i => $token) {
+                $upload = ClipUpload::read((string) $token, (int) Auth::id());
+                if (! $upload || blank($upload['m'])) {
+                    return response()->json(['success' => false, 'message' => 'One of the videos was sent too long ago. Please choose it again.'], 422);
+                }
+                $clips[(int) $i] = new StoredClip($upload);
+            }
+            $request->request->remove('clipTokens');
+            $request->files->set('clips', $clips);
+            (function () { $this->convertedFiles = null; })->call($request);
+
+            return $next($request);
+        }
         if (! $request->isMethod('post') || ! $request->has('clipToken') || ! Auth::check()) {
             return $next($request);
         }
