@@ -345,7 +345,8 @@ final class MobileScreens
             'days' => (object) $days,
             'drafts' => (int) $v['draftsCount'],
             'closed' => $s->isLocked(),
-            'pens' => self::pens($s),
+            'pens' => self::pens($s) + ['draw' => WorkerContext::canWriteModule('draw'), 'maps' => WorkerContext::canWriteModule('maps'), 'stock' => WorkerContext::canWriteModule('inventory')],
+            'skies' => array_values((array) ($v['savedWeatherDates'] ?? [])),
             'form' => WorkerContext::canEdit() ? self::form($s, $v, $money, $worker) : null,
         ]);
     }
