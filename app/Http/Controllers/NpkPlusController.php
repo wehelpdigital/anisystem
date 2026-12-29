@@ -347,7 +347,7 @@ class NpkPlusController extends Controller
 
         return $this->json(true, 'ok', ['id' => $r->id, 'title' => $r->title, 'crop' => $r->crop, 'areaHa' => (float) $r->areaHa, 'targetYield' => $r->targetYield !== null ? (float) $r->targetYield : null,
             'lines' => json_decode((string) $r->lines, true), 'soil' => json_decode((string) $r->soil, true), 'result' => json_decode((string) $r->result, true),
-            'analysis' => $analysis ? ['id' => $analysis->id, 'report' => json_decode((string) $analysis->report, true), 'params' => json_decode((string) $analysis->params, true)] : null]);
+            'analysis' => $analysis ? ['id' => $analysis->id, 'report' => json_decode((string) $analysis->report, true), 'params' => self::explained(json_decode((string) $analysis->params, true))] : null]);
     }
 
     public function destroy(int $id)
@@ -693,8 +693,14 @@ class NpkPlusController extends Controller
             return $this->json(false, $r->error ?: 'The reading failed and nothing was charged. Please try again.', ['status' => 'failed'], 422);
         }
 
-        return $this->json(true, 'Ready.', ['status' => 'ready', 'id' => (int) $r->id, 'report' => json_decode($r->report, true), 'params' => json_decode($r->params, true),
+        return $this->json(true, 'Ready.', ['status' => 'ready', 'id' => (int) $r->id, 'report' => json_decode($r->report, true), 'params' => self::explained(json_decode($r->params, true)),
             'charged' => (float) $r->credits, 'balance' => round($this->credits->balance($this->payer()->id), 2)]);
+    }
+
+    /** The field's answers with what each means, for the phone app, which draws them itself. */
+    private static function explained(?array $params): ?array
+    {
+        return $params && \App\Support\Mobile\Mobile::on() ? $params + ['fieldProfileMeans' => \App\Support\Mobile\MobileScreens::explained($params['fieldProfileSaid'] ?? [])] : $params;
     }
 
     private function payer(): User
