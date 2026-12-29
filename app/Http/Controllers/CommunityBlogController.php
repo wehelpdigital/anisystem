@@ -90,6 +90,10 @@ class CommunityBlogController extends Controller
         // "All" counts every live article, a hand written one with no category too.
         $all = ($cat === '' && $q === '') ? $posts->total() : AsCommunityBlogPost::active()->published()->count();
 
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileBlog::index($posts, $cats, (int) $all);
+        }
+
         return view('community.blog.index', ['posts' => $posts, 'q' => $q, 'cats' => $cats, 'cat' => $cat, 'all' => $all]);
     }
 
@@ -136,6 +140,10 @@ class CommunityBlogController extends Controller
             ->orderByDesc('publishedAt')->orderByDesc('id')
             ->limit(3)->get();
 
+        if (\App\Support\Mobile\Mobile::on()) {
+            return \App\Support\Mobile\MobileBlog::show($post, $comments, $minutes, $publicUrl, $next);
+        }
+
         return view('community.blog.show', [
             'post' => $post,
             'comments' => $comments,
@@ -176,6 +184,10 @@ class CommunityBlogController extends Controller
         ]);
         $comment->setRelation('author', Auth::user());
         $comment->reactionSummary = ['counts' => [], 'mine' => null];
+
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileBlog::said($comment);
+        }
 
         return response()->json([
             'success' => true,

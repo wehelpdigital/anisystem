@@ -44,6 +44,8 @@ final class MobileScreens
             'seasons' => (int) $v['scheduleCount'],
             'daysLeft' => $worker || $user->isSuperAdmin() || ! $sub ? null : $sub->daysRemaining(),
             'dueToday' => (int) $v['dueToday'],
+            // How many articles came since the blog was last opened (the number on its seat of the bar).
+            'blogNew' => (int) rescue(fn () => app(\App\Services\CommunityUnreadService::class)->blogCount((int) $user->id), 0, false),
             'dueTomorrow' => (int) $v['dueTomorrow'],
             'next' => $v['nextAhead'] ? ['title' => $v['nextAhead']['title'], 'date' => self::day($v['nextAhead']['date']),
                 'seasonId' => $v['nextAhead']['scheduleId'], 'season' => $v['nextAhead']['schedule']] : null,

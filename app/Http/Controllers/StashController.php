@@ -37,6 +37,11 @@ class StashController extends Controller
         $years = DB::table('as_stash_items')->where('partner', $partner)->where('type', $type)->where('deleteStatus', 1)->whereNotNull('publishedOn')
             ->selectRaw('distinct year(publishedOn) as y')->orderByDesc('y')->pluck('y')->map(fn ($y) => (int) $y)->all();
 
+        if (\App\Support\Mobile\Mobile::on()) {
+            return response()->json(['success' => true, 'at' => now()->toIso8601String(), 'data' => ['name' => $p['name'], 'full' => $p['full'], 'url' => $p['url'],
+                'logo' => asset($p['logo']), 'label' => $t['label'], 'about' => $t['about'], 'years' => $years]]);
+        }
+
         return view('stash.shelf', ['partnerKey' => $partner, 'typeKey' => $type, 'partner' => $p, 'type' => $t, 'years' => $years]);
     }
 
@@ -72,6 +77,12 @@ class StashController extends Controller
         abort_unless($r, 404);
         $p = Stash::partner($r->partner);
         $t = Stash::type($r->partner, $r->type);
+
+        if (\App\Support\Mobile\Mobile::on()) {
+            return response()->json(['success' => true, 'at' => now()->toIso8601String(), 'data' => ['id' => (int) $r->id, 'title' => (string) $r->title, 'slug' => (string) $r->slug,
+                'blurb' => \Illuminate\Support\Str::limit((string) $r->blurb, 500), 'date' => $r->publishedOn ? Carbon::parse($r->publishedOn)->format('F Y') : null, 'ready' => $r->status === 'ready',
+                'bytes' => (int) $r->bytes, 'pages' => (int) $r->pages, 'name' => $p['name'] ?? 'The Stash', 'full' => $p['full'] ?? '', 'label' => $t['label'] ?? '', 'source' => $r->sourcePost]]);
+        }
 
         return view('stash.read', ['item' => $r, 'partner' => $p, 'type' => $t,
             'date' => $r->publishedOn ? Carbon::parse($r->publishedOn)->format('F Y') : null]);
