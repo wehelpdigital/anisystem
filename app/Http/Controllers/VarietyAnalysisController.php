@@ -488,7 +488,7 @@ class VarietyAnalysisController extends Controller
             'params' => $params,
             'charged' => (float) $r->credits,
             'balance' => round($this->credits->balance($this->payer()->id), 2),
-        ]);
+        ] + self::fieldDetail(json_decode($r->params, true) ?: []));
     }
 
     public function list()
@@ -525,7 +525,13 @@ class VarietyAnalysisController extends Controller
             'params' => $params,
             'report' => self::withRecords(json_decode($r->report, true) ?: [], $params),
             'credits' => (float) $r->credits,
-        ]);
+        ] + self::fieldDetail($params));
+    }
+
+    /** The lot's answers explained, for the phone app, which draws them itself. */
+    private static function fieldDetail(array $params): array
+    {
+        return \App\Support\Mobile\Mobile::on() ? ['detail' => \App\Support\Mobile\MobileScreens::explained($params['fieldProfileSaid'] ?? [])] : [];
     }
 
     /**
