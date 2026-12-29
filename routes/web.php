@@ -826,6 +826,8 @@ Route::middleware(['auth', 'subscription'])->group(function () {
     // Top-bar notification bell.
     Route::get('/notifications', [App\Http\Controllers\NotificationController::class, 'index'])->name('notifications.index');
     Route::get('/notifications/count', [App\Http\Controllers\NotificationController::class, 'count'])->name('notifications.count');
+    // The phone app's "did anything change?", asked every few seconds while it is open (App\Support\FarmPulse).
+    Route::get('/app/pulse', fn () => response()->json(['success' => true, 'data' => ['at' => App\Support\FarmPulse::read()]]))->name('app.pulse');
     Route::post('/notifications/read', [App\Http\Controllers\NotificationController::class, 'markRead'])->name('notifications.read');
     Route::post('/notifications/read-all', [App\Http\Controllers\NotificationController::class, 'markAllRead'])->name('notifications.read-all');
     Route::post('/notifications/seen', [App\Http\Controllers\NotificationController::class, 'markSeen'])->name('notifications.seen');

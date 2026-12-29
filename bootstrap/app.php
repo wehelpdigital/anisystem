@@ -92,6 +92,8 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\TrackJourney::class,
             // What a member does in the app: every write, said plainly, for the admin panel's Activity page (2026-11-26).
             \App\Http\Middleware\RecordsUserActions::class,
+            // Any save moves the farm's mark, which the phone app watches (2026-12-30).
+            \App\Http\Middleware\BeatsFarmPulse::class,
         ]);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('app.dashboard'));

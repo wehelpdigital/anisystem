@@ -117,6 +117,7 @@ class NotificationService
      */
     private function push(AnisystemNotification $note): void
     {
+        \App\Support\FarmPulse::beat((int) $note->userId);
         $driver = config('broadcasting.default');
         $ready = in_array($driver, ['pusher', 'reverb', 'ably'], true)
             && filled(config("broadcasting.connections.$driver.key"));
