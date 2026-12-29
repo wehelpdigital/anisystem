@@ -19,7 +19,9 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '{{ $gTag }}');
+{{-- partials.site-analytics already configured this id: a second config would count the page view twice. --}}
+@if (! (\App\Support\SiteAnalytics::on() && $gTag === \App\Support\SiteTags::measurement())) gtag('config', '{{ $gTag }}'); @endif
+
 @if ($awTag !== '' && $awTag !== $gTag) gtag('config', '{{ $awTag }}'); @endif
 @if ($signedUp)
 gtag('event', 'sign_up', { method: 'email' });
