@@ -440,7 +440,7 @@ class WhenToPlantController extends Controller
             'params' => json_decode($r->params, true),
             'charged' => (float) $r->credits,
             'balance' => round($this->credits->balance($this->payer()->id), 2),
-        ]);
+        ] + self::fieldDetail(json_decode($r->params, true) ?: []));
     }
 
     /** Keep one. */
@@ -500,6 +500,12 @@ class WhenToPlantController extends Controller
         ])->values()]);
     }
 
+    /** The lot's answers explained, for the phone app, which draws them itself. */
+    private static function fieldDetail(array $params): array
+    {
+        return \App\Support\Mobile\Mobile::on() ? ['detail' => \App\Support\Mobile\MobileScreens::explained($params['fieldProfileSaid'] ?? [])] : [];
+    }
+
     public function one(int $id)
     {
         $r = DB::table('as_plant_analyses')->where(\App\Support\FarmShelf::mine(Auth::id()))
@@ -514,7 +520,7 @@ class WhenToPlantController extends Controller
             'params' => json_decode($r->params, true),
             'report' => self::withMarket(json_decode($r->report, true) ?: [], json_decode($r->params, true) ?: []),
             'credits' => (float) $r->credits,
-        ]);
+        ] + self::fieldDetail(json_decode($r->params, true) ?: []));
     }
 
     /**
