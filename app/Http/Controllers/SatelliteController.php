@@ -101,6 +101,11 @@ class SatelliteController extends Controller
 
     public function options()
     {
+        // The phone app opens the page by its options.
+        $app = \App\Support\Mobile\Mobile::on();
+        if ($app) {
+            $this->guardTier();
+        }
         $payer = $this->payer();
         $settings = AiSetting::current();
         $canUse = $payer->canUseAi() && $settings->isUsable();
@@ -124,7 +129,7 @@ class SatelliteController extends Controller
             'mapsKey' => (string) config('services.google_maps.key'),
             'mapId' => (string) config('services.google_maps.map_id'),
             'today' => now('Asia/Manila')->toDateString(),
-        ]);
+        ] + ($app ? ['skies' => \App\Models\AsWeatherScene::map()] : []));
     }
 
     /** Find a place by its words (OpenStreetMap through our server). */
@@ -407,7 +412,7 @@ class SatelliteController extends Controller
             'report' => json_decode($r->report, true), 'params' => json_decode($r->params, true),
             'charged' => (float) $r->credits, 'at' => \App\Support\FarmShelf::dated($r->userId ?? null, \Illuminate\Support\Carbon::parse($r->created_at)->timezone('Asia/Manila')->format('M j, Y g:i A')),
             'balance' => round($this->credits->balance($this->payer()->id), 2),
-        ]);
+        ] + (\App\Support\Mobile\Mobile::on() ? ['detail' => \App\Support\Mobile\MobileScreens::explained((json_decode($r->params, true) ?: [])['fieldProfileSaid'] ?? [])] : []));
     }
 
     public function list(Request $request)

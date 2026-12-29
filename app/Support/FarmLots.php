@@ -140,7 +140,8 @@ final class FarmLots
             'ageDays' => $age,
             'stale' => $age >= self::STALE_DAYS,
             'staleOn' => $at->copy()->addDays(self::STALE_DAYS)->format('M j, Y'),
-        ];
+            // The phone app has no FieldProfile script: what the answers fill in a tool, and the answers in words.
+        ] + (\App\Support\Mobile\Mobile::on() ? ['legacy' => FieldProfile::legacy($row['answers'] ?? []), 'pairs' => FieldProfile::pairs($row['answers'] ?? [], $row['crop'] ?? null)] : []);
     }
 
     /** One lot of an owner's, as the pages see it, or null. */

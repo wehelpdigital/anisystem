@@ -774,6 +774,48 @@ final class MobileScreens
     }
 
     /**
+     * The answers of a field (FieldProfile::pairs) as a report lists them, each with what it means:
+     * meaning() of partials/field-profile-card, which has no script on the phone. Change both together.
+     */
+    public static function explained($pairs): array
+    {
+        $icons = ['soil' => '🟤', 'water' => '💧', 'acid' => '🧪', 'land' => '⛰️', 'last' => '🌾', 'weeds' => '🌿', 'problems' => '🐛'];
+        $byShort = [];
+        foreach (\App\Support\FieldProfile::QUESTIONS as $key => $q) {
+            $byShort[$q['short']] ??= $key;
+        }
+
+        return array_values(array_map(function ($p) use ($icons, $byShort) {
+            [$k, $v] = [(string) ($p[0] ?? ''), (string) ($p[1] ?? '')];
+            $row = fn (string $icon, array $lines) => ['name' => $k, 'says' => $v, 'icon' => $icon, 'lines' => array_values(array_filter($lines, fn ($l) => $l[1] !== ''))];
+            if ($k === 'Known pH') {
+                $ph = (float) $v;
+
+                return $row('🧪', [['', ! is_numeric(substr(ltrim($v), 0, 1)) ? '' : ($ph < 5.5 ? 'Acidic: lime about a month before planting helps the crop use its fertilizer.'
+                    : ($ph > 7.5 ? 'Alkaline: zinc and iron get locked up, so micronutrients help.' : 'A good range for most crops.'))]]);
+            }
+            if (preg_match('/^(Older soil test|Soil test)/', $k)) {
+                return $row('🧪', [['', 'Measured, so Anee counts the fertilizer from these numbers instead of guessing.']]);
+            }
+            if (! ($key = $byShort[$k] ?? null)) {
+                return $row('🌱', []);
+            }
+            $q = \App\Support\FieldProfile::QUESTIONS[$key];
+            $m = \App\Support\FieldProfile::MEANS[$key] ?? [];
+            $icon = $icons[$q['page'] ?? ''] ?? '🌱';
+            if (isset($m['_'])) {
+                return $row($icon, [['', $m['_']]]);
+            }
+            $picked = array_keys(array_filter($q['o'] ?? [], fn ($o, $x) => ! empty($o[0]) && isset($m[$x]) && str_contains(', ' . $v . ', ', ', ' . $o[0] . ', '), ARRAY_FILTER_USE_BOTH));
+            if (count($picked) < 2) {
+                return $row($icon, [['', $picked ? $m[$picked[0]] : (string) ($q['why'] ?? '')]]);
+            }
+
+            return $row($icon, array_map(fn ($o) => [$q['o'][$o][0], str_starts_with($m[$o], 'Anee') ? $m[$o] : mb_strtolower(mb_substr($m[$o], 0, 1)) . mb_substr($m[$o], 1)], $picked));
+        }, array_filter((array) $pairs, 'is_array')));
+    }
+
+    /**
      * The field questions as the app asks them, the same bank the website prints in its page: the groups in order, the
      * questions with their answers, and the units a lot's size is given in. The lots themselves ride along on Global Lots.
      */
