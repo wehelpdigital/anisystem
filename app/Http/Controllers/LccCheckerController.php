@@ -75,6 +75,11 @@ class LccCheckerController extends Controller
 
     public function page()
     {
+        // The phone app opens on one answer: the varieties, the price and the checks.
+        if (\App\Support\Mobile\Mobile::on(request())) {
+            return $this->json(true, 'ok', ['varieties' => self::varieties()] + $this->options()->getData(true)['data']);
+        }
+
         return view('lcc-checker.index', [
             'varieties' => self::varieties(),
             'today' => now('Asia/Manila')->toDateString(),
