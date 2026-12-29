@@ -35,6 +35,9 @@ class HeatMapController extends Controller
     public function page()
     {
         $this->gate();
+        if (\App\Support\Mobile\Mobile::on(request())) {
+            return $this->json(true, 'ok', ['ready' => true]);
+        }
 
         return view('heat-map.index');
     }
