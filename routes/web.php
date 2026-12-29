@@ -689,6 +689,8 @@ Route::middleware(['auth', 'subscription'])->group(function () {
     Route::post('/app/worker-switch-farm', [App\Http\Controllers\AccountController::class, 'switchFarm'])->name('worker.switch');
     Route::put('/account/profile', [App\Http\Controllers\AccountController::class, 'updateProfile'])->name('account.profile.update');
     Route::put('/account/password', [App\Http\Controllers\AccountController::class, 'updatePassword'])->name('account.password.update');
+    // The phone app's account menu: the farms to stand in and what waits (named account.* so it opens with no plan).
+    Route::get('/account/menu', fn (Illuminate\Http\Request $r) => App\Support\Mobile\MobileAccount::menu($r->user()))->name('account.menu');
     // How the app behaves for this person — accessibility lives here.
     Route::get('/account/settings', [App\Http\Controllers\SettingsController::class, 'index'])->name('account.settings');
     Route::get('/account/subscription', [App\Http\Controllers\AccountController::class, 'subscription'])->name('account.subscription');
@@ -704,7 +706,9 @@ Route::middleware(['auth', 'subscription'])->group(function () {
     Route::get('/app/maps', [App\Http\Controllers\Manager\ScheduleMapController::class, 'page'])->name('maps.page');
     Route::get('/app/draw', [App\Http\Controllers\Manager\ScheduleDrawController::class, 'page'])->name('draw.page');
     // The dashboard's two explainers (2026-10-28), fetched the first time each opens (partials/story-modal).
-    Route::get('/app/how-tour', fn () => view('app.how-tour'))->name('how.tour');
+    Route::get('/app/how-tour', fn (Illuminate\Http\Request $r) => App\Support\Mobile\Mobile::on($r) ? App\Support\Mobile\MobileTour::tour() : view('app.how-tour'))->name('how.tour');
+    // The album as the phone app plays it.
+    Route::get('/app/album', fn () => App\Support\Mobile\MobileTour::album())->name('mobile.album');
     Route::get('/app/auto/how', fn () => view('auto.how-story'))->name('auto.how');
     // Anee Auto (2026-10-12): Anee plans the season and keeps planning it.
     // Locked for everyone but admins while it is being built (App\Support\AutoLock).

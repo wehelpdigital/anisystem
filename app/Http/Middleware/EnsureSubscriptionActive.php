@@ -55,6 +55,8 @@ class EnsureSubscriptionActive
                     'paywall' => true,
                     'message' => $worker ? 'This farm\'s plan has ended. Only the farm owner can open it again.' : 'Choose a plan to open your farm again. Everything you saved is kept.',
                     'url' => $to,
+                    // The phone app's door says who can open it.
+                    'data' => ['worker' => $worker],
                 ], 402);
             }
 

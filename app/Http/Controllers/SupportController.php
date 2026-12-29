@@ -23,7 +23,7 @@ class SupportController extends Controller
             ->orderByDesc('updated_at')
             ->get();
 
-        return view('support.index', ['tickets' => $tickets]);
+        return \App\Support\Mobile\Mobile::on($request) ? \App\Support\Mobile\MobileAccount::tickets($tickets) : view('support.index', ['tickets' => $tickets]);
     }
 
     public function store(Request $request)
@@ -54,6 +54,10 @@ class SupportController extends Controller
             'deleteStatus' => 1,
         ]);
 
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileAccount::said('Ticket sent. Our team will reply here.', ['id' => (int) $ticket->id]);
+        }
+
         return redirect()->route('support.show', ['id' => $ticket->id])->with('success', 'Ticket sent. Our team will reply here.');
     }
 
@@ -62,7 +66,7 @@ class SupportController extends Controller
         $ticket = SupportTicket::active()->where('userId', (int) Auth::id())->where('id', $id)->firstOrFail();
         $messages = $ticket->messages()->orderBy('id')->get();
 
-        return view('support.show', ['ticket' => $ticket, 'messages' => $messages]);
+        return \App\Support\Mobile\Mobile::on($request) ? \App\Support\Mobile\MobileAccount::thread($ticket, $messages) : view('support.show', ['ticket' => $ticket, 'messages' => $messages]);
     }
 
     public function reply(Request $request, int $id)
@@ -81,6 +85,6 @@ class SupportController extends Controller
         ]);
         $ticket->update(['status' => 'open', 'lastReplyAt' => Carbon::now()]);
 
-        return redirect()->route('support.show', ['id' => $ticket->id]);
+        return \App\Support\Mobile\Mobile::on($request) ? \App\Support\Mobile\MobileAccount::said('Reply sent.') : redirect()->route('support.show', ['id' => $ticket->id]);
     }
 }

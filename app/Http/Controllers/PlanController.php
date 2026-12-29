@@ -32,10 +32,14 @@ class PlanController extends Controller
         $to = Plans::alias((string) $request->query('to', ''));
         $start = in_array($to, $ladder, true) && array_search($to, $ladder, true) + 1 > $rank ? $to : ($ladder[$rank] ?? null);
         if ($start === null) {
+            if (\App\Support\Mobile\Mobile::on($request)) {
+                return \App\Support\Mobile\MobileAccount::said('Your plan already has every tool.', ['mode' => 'top', 'steps' => []]);
+            }
+
             return redirect()->route('account.subscription')->with('success', 'Your plan already has every tool.');
         }
 
-        return view('plans.choose', [
+        $view = [
             'start' => $start,
             'now' => $grace ? 'none' : $now,
             'nowName' => ! $grace && in_array($now, $ladder, true) ? Plans::name($now) : null,
@@ -44,7 +48,9 @@ class PlanController extends Controller
             // The free week the old free plan's members were given (database/migrations/..._the_free_plan_ends).
             'grace' => $grace,
             'ended' => $now === 'none' && Subscription::where('userId', $user->id)->where('deleteStatus', 1)->exists(),
-        ]);
+        ];
+
+        return \App\Support\Mobile\Mobile::on($request) ? \App\Support\Mobile\MobileAccount::plans($view, $user) : view('plans.choose', $view);
     }
 
     /** A worker whose farm's plan has ended: only the farm owner can open it again. */
@@ -52,6 +58,10 @@ class PlanController extends Controller
     {
         if (! $request->user()) {
             return redirect()->route('login');
+        }
+
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileAccount::farmEnded((string) (\App\Support\WorkerContext::activeGrant()?->boss?->full_name ?? ''));
         }
 
         return view('plans.ended', [

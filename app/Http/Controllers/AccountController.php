@@ -14,6 +14,10 @@ class AccountController extends Controller
 
     public function index(Request $request)
     {
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileAccount::profile($request->user());
+        }
+
         return view('account.index', [
             'user' => $request->user(),
         ]);
@@ -167,6 +171,10 @@ class AccountController extends Controller
             \App\Support\Newsletter\Audience::touchUser((int) $request->user()->id);
         }
 
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileAccount::said('Profile updated.');
+        }
+
         return redirect()->route('account.index')->with('success', 'Profile updated.');
     }
 
@@ -228,12 +236,21 @@ class AccountController extends Controller
         $user = $request->user();
 
         if (! Hash::check($data['current_password'], $user->password)) {
+            if (\App\Support\Mobile\Mobile::on($request)) {
+                return response()->json(['success' => false, 'message' => 'Your current password is incorrect.', 'errors' => ['current_password' => ['Your current password is incorrect.']]], 422);
+            }
+
             return back()->withErrors([
                 'current_password' => 'Your current password is incorrect.',
             ]);
         }
 
         $user->update(['password' => $data['password']]);
+
+        // The token carries a print of the password: this phone gets a new one, every other phone logs in again.
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileAccount::said('Password updated.')->header('X-Anee-Token', \App\Support\Mobile\MobileToken::make($user->fresh()));
+        }
 
         return redirect()->route('account.index')->with('success', 'Password updated.');
     }
@@ -258,7 +275,7 @@ class AccountController extends Controller
         $now = \Carbon\Carbon::now('Asia/Manila');
         app(\App\Services\OrderService::class)->expireStale($user);
 
-        return view('account.subscription', [
+        $view = [
             'user' => $user,
             'subscription' => $subscription,
             // The plan in force, and any lined up after it (2026-09-30).
@@ -268,7 +285,9 @@ class AccountController extends Controller
             'orders' => \App\Models\AsOrder::where('userId', $user->id)->where('status', '!=', \App\Models\AsOrder::CANCELLED)->latest('id')->limit(10)->get(),
             'reviewPlan' => app(\App\Services\OrderService::class)->inReview($user, 'plan'),
             'locked' => (bool) session('locked'),
-        ]);
+        ];
+
+        return \App\Support\Mobile\Mobile::on($request) ? \App\Support\Mobile\MobileAccount::subscription($view) : view('account.subscription', $view);
     }
 
     public function refreshSubscription(Request $request)

@@ -39,13 +39,25 @@ class CheckoutController extends Controller
         $itemKey = $order?->itemKey ?? (string) $request->query('item', '');
         $item = ManualPay::item($itemKey);
         if (! $order && ! $item) {
+            if (\App\Support\Mobile\Mobile::on($request)) {
+                return response()->json(['success' => false, 'message' => 'That plan or pack is not on sale.'], 422);
+            }
+
             return redirect()->route('plans.choose')->with('error', 'That plan or pack is not on sale.');
         }
         if (! $order && $item['kind'] === 'credits' && ! $user->canUseAi()) {
+            if (\App\Support\Mobile\Mobile::on($request)) {
+                return response()->json(['success' => false, 'message' => 'Credits are spent with Anee, who comes with every plan.'], 422);
+            }
+
             return redirect()->route('ai.credits', ['tab' => 'buy']);
         }
         // The field helpers come with every plan: nothing to buy.
         if (! $order && $item['kind'] === 'addon' && \App\Support\FieldPack::inPlan($user)) {
+            if (\App\Support\Mobile\Mobile::on($request)) {
+                return response()->json(['success' => false, 'message' => 'Your plan already has the field helpers.'], 422);
+            }
+
             return redirect()->route('app.dashboard')->with('success', 'Your plan already has the field helpers.');
         }
         // A plan page for a plan already waiting for a decision shows that
@@ -58,7 +70,7 @@ class CheckoutController extends Controller
         $methods = ManualPay::methods();
         $price = $order ? (float) $order->price : (float) ($item['price'] ?? 0);
 
-        return view('checkout.index', [
+        $view = [
             'user' => $user,
             'item' => $item,
             'order' => $order,
@@ -74,7 +86,9 @@ class CheckoutController extends Controller
             'isPh' => Region::ph(),
             'current' => $user->planTier(),
             'signup' => $signup,
-        ]);
+        ];
+
+        return \App\Support\Mobile\Mobile::on($request) ? \App\Support\Mobile\MobileAccount::checkout($view) : view('checkout.index', $view);
     }
 
     /** The PayPal buttons were pressed: PayPal opens an order for ours, and its id goes back to the buttons. */

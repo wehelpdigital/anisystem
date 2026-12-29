@@ -42,6 +42,16 @@ final class Offer
     public static function endsAt(?Request $request = null): int
     {
         $request ??= request();
+        // The phone app carries no cookies: its member's clock is kept here, under the same rules (fresh a day after it ran out).
+        if (Mobile\Mobile::on($request) && ($id = (int) \Illuminate\Support\Facades\Auth::id())) {
+            $kept = (int) \Illuminate\Support\Facades\Cache::get('offer.app.' . $id, 0);
+            if ($kept === 0 || time() >= $kept + self::REST_SECONDS) {
+                $kept = self::deadlineFrom(time());
+                \Illuminate\Support\Facades\Cache::put('offer.app.' . $id, $kept, $kept + self::REST_SECONDS - time());
+            }
+
+            return max($kept, self::graceEnd() ?? 0);
+        }
         $kept = (int) $request->cookie(self::COOKIE, 0);
         // a cookie from before 2026-12-23 lived 30 days: its clock counts only until a day after it ran out
         if ($kept > 1_700_000_000 && time() < $kept + self::REST_SECONDS) {

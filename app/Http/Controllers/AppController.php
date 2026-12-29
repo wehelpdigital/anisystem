@@ -172,11 +172,6 @@ class AppController extends Controller
             $s->id => $s->lots->contains(fn ($l) => filled($l->geocode_query)),
         ])->all();
 
-        // The phone app's home screen: the same day, drawn by the app (App\Support\Mobile\MobileScreens).
-        if (\App\Support\Mobile\Mobile::on($request)) {
-            return \App\Support\Mobile\MobileScreens::home(compact('user', 'subscription', 'scheduleCount', 'dueToday', 'dueTomorrow', 'nextAhead', 'latestSchedules', 'scheduleCrops', 'scheduleNext'));
-        }
-
         // Every on-shelf season, for the Global & Quick Tools schedule picker.
         $allSchedules = $schedulesQ()->orderByDesc('id')->get(['id', 'title']);
 
@@ -220,6 +215,11 @@ class AppController extends Controller
             }
         }
 
+
+        // The phone app's home screen: the same day, drawn by the app (App\Support\Mobile\MobileScreens).
+        if (\App\Support\Mobile\Mobile::on($request)) {
+            return \App\Support\Mobile\MobileScreens::home(compact('user', 'subscription', 'scheduleCount', 'dueToday', 'dueTomorrow', 'nextAhead', 'latestSchedules', 'scheduleCrops', 'scheduleNext', 'latestBlog', 'latestNews', 'newsList'));
+        }
 
         $meId = (int) $user->id;
 

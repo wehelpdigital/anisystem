@@ -36,6 +36,8 @@ final class MobileScreens
         $user = $v['user'];
         $sub = $v['subscription'] ?? null;
         $worker = WorkerContext::inWorkerContext();
+        $chat = Tier::farmCan('chat');
+        $tip = \App\Support\FarmTips::forToday((int) $user->id, $v['latestSchedules']->first());
 
         return self::send([
             'user' => ['id' => (int) $user->id, 'firstName' => (string) $user->firstName, 'name' => $user->full_name, 'initials' => $user->initials],
@@ -46,6 +48,17 @@ final class MobileScreens
             'dueToday' => (int) $v['dueToday'],
             // How many articles came since the blog was last opened (the number on its seat of the bar).
             'blogNew' => (int) rescue(fn () => app(\App\Services\CommunityUnreadService::class)->blogCount((int) $user->id), 0, false),
+            // The windows of the dashboard's Today icons: the tip, the way in to Anee, the farm news and the blog.
+            'tip' => ['text' => (string) $tip['text'], 'source' => (string) $tip['source'], 'crop' => $tip['scope'] === 'crop',
+                'ask' => ! WorkerContext::activeGrant() && $chat && $v['latestSchedules']->isNotEmpty() ? (int) $v['latestSchedules']->first()->id : null],
+            // Level Up Farmers: joined, never, or empty while the person has not answered.
+            'group' => (string) \App\Support\GroupInvite::answer(),
+            'chatWith' => $chat ? '' : Tier::withPlan(Tier::farmUnlocksAt('chat')),
+            'blog' => collect($v['latestBlog'] ?? [])->map(fn ($p) => MobileBlog::card($p) + ['at' => (int) optional($p->publishedAt)->timestamp])->values()->all(),
+            'news' => empty($v['latestNews']) ? null : ['id' => (int) $v['latestNews']['post']->id, 'title' => (string) $v['latestNews']['post']->title,
+                'cover' => (string) ($v['latestNews']['post']->covers()[0]['url'] ?? ''), 'range' => (string) $v['latestNews']['range'], 'stories' => array_values((array) $v['latestNews']['stories']),
+                'all' => collect($v['newsList'])->map(fn ($p) => ['id' => (int) $p->id, 'title' => (string) $p->title,
+                    'day' => (string) optional($p->publishedAt)->timezone('Asia/Manila')?->format('M j'), 'at' => (int) optional($p->publishedAt)->timestamp])->values()->all()],
             'dueTomorrow' => (int) $v['dueTomorrow'],
             'next' => $v['nextAhead'] ? ['title' => $v['nextAhead']['title'], 'date' => self::day($v['nextAhead']['date']),
                 'seasonId' => $v['nextAhead']['scheduleId'], 'season' => $v['nextAhead']['schedule']] : null,
