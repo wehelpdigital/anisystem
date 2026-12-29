@@ -112,12 +112,19 @@ class ProtocolBuilderController extends Controller
 
     public function page()
     {
+        if (\App\Support\Mobile\Mobile::on()) {
+            return $this->json(true, '', ['options' => $this->phoneOptions(), 'rows' => $this->list()->getData(true)['data']['rows']]);
+        }
+
         return view('protocol-builder.index', ['options' => $this->options()]);
     }
 
     public function open(int $id)
     {
         $p = $this->mine($id);
+        if (\App\Support\Mobile\Mobile::on()) {
+            return $p ? $this->json(true, '', ['protocol' => $this->shape($p, true), 'options' => $this->phoneOptions($p), 'stages' => $this->stagesFor($p->crop)]) : $this->gone($id);
+        }
         if (! $p) {
             abort(404);
         }
@@ -1734,6 +1741,19 @@ PROMPT;
             'aneeFace' => $settings->faceUrl(),
             'isWorker' => WorkerContext::inWorkerContext(),
             'creditsUrl' => route('ai.credits'),
+        ];
+    }
+
+    /** The page's options for the phone app: the crops in their families, and the words of a locked review. */
+    private function phoneOptions(?AsProtocol $p = null): array
+    {
+        $at = Tier::farmUnlocksAt('aiAnalyses');
+
+        return array_diff_key($this->options($p), ['crops' => 1, 'aneeFace' => 1, 'creditsUrl' => 1]) + [
+            'families' => \App\Support\Mobile\MobileScreens::cropFamilies(),
+            'cropHint' => (string) \App\Support\Region::t('cropSearch'),
+            'reviewPlan' => (string) Tier::planName($at),
+            'lockSay' => "Anee's review comes with " . Tier::withPlan($at) . ". She checks every task against the crop's stages and says what is good, what is missing and what could go wrong.",
         ];
     }
 

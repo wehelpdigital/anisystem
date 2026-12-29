@@ -859,6 +859,27 @@ final class MobileScreens
         ]);
     }
 
+    /** Every crop in its family, with how it is counted and how long it grows. */
+    public static function cropFamilies(): array
+    {
+        return collect(CropStages::grouped())->map(fn ($rows, $group) => [
+            'name' => (string) $group,
+            'crops' => array_map(function ($c) {
+                $years = $c['bearingAt'] ? rtrim(rtrim(number_format($c['bearingAt'] / 12, 1), '0'), '.') : null;
+
+                return [
+                    'key' => (string) $c['value'], 'name' => (string) $c['label'], 'icon' => (string) $c['icon'], 'tree' => (bool) $c['perennial'],
+                    'about' => $c['perennial']
+                        ? ($years ? 'Tree · bears at about ' . $years . ' years old' : 'Tree · counted by age')
+                        : trim(($c['maturity'] ? $c['maturity'] . ' days to harvest' : '') . ' · counted in ' . $c['counter'], ' ·'),
+                    'days' => $c['maturity'] ? (int) $c['maturity'] : null,
+                    'bears' => $years,
+                    'counters' => array_values(\App\Support\CropCatalog::countersFor($c['value'])),
+                ];
+            }, $rows),
+        ])->values()->all();
+    }
+
     /** The season's lots as their cards read, and everything the lot form offers: the crops in their families and this country's address lines. */
     public static function lots($s, array $farm): JsonResponse
     {
@@ -881,22 +902,7 @@ final class MobileScreens
             'words' => (object) Region::lot(),
             'places' => $divisions['mode'],
             'provinces' => array_values($divisions['list']),
-            'crops' => collect(CropStages::grouped())->map(fn ($rows, $group) => [
-                'name' => (string) $group,
-                'crops' => array_map(function ($c) {
-                    $years = $c['bearingAt'] ? rtrim(rtrim(number_format($c['bearingAt'] / 12, 1), '0'), '.') : null;
-
-                    return [
-                        'key' => (string) $c['value'], 'name' => (string) $c['label'], 'icon' => (string) $c['icon'], 'tree' => (bool) $c['perennial'],
-                        'about' => $c['perennial']
-                            ? ($years ? 'Tree · bears at about ' . $years . ' years old' : 'Tree · counted by age')
-                            : trim(($c['maturity'] ? $c['maturity'] . ' days to harvest' : '') . ' · counted in ' . $c['counter'], ' ·'),
-                        'days' => $c['maturity'] ? (int) $c['maturity'] : null,
-                        'bears' => $years,
-                        'counters' => array_values(\App\Support\CropCatalog::countersFor($c['value'])),
-                    ];
-                }, $rows),
-            ])->values()->all(),
+            'crops' => self::cropFamilies(),
             'rows' => $s->lots->map(fn ($l) => [
                 'id' => (int) $l->id,
                 'name' => (string) $l->lotName,
