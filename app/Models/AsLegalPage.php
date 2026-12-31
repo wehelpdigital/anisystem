@@ -34,6 +34,8 @@ class AsLegalPage extends BaseModel
         'about' => 'About anee.io',
         // 2026-11-06: where a picture's license points (App\Support\PictureRights).
         'pictures' => 'Pictures on anee.io',
+        // 2026-12-31: the address Google Play asks for, how an account is deleted without the app.
+        'delete-account' => 'Delete Your anee.io Account',
     ];
 
     /** Short names for the page switcher. */
@@ -44,13 +46,14 @@ class AsLegalPage extends BaseModel
         'cookies' => 'Cookies',
         'about' => 'About',
         'pictures' => 'Pictures',
+        'delete-account' => 'Delete account',
     ];
 
     /** The day the standard wording was last revised (shown when it stands in). */
     public const DEFAULTS_DATE = '2026-09-25';
 
     /** A page whose standard wording came later than the rest. */
-    private const DEFAULT_DATES = ['terms' => '2026-12-21', 'eula' => '2026-10-28', 'privacy' => '2026-12-21', 'cookies' => '2026-12-21', 'about' => '2026-12-21', 'pictures' => '2026-11-06'];
+    private const DEFAULT_DATES = ['terms' => '2026-12-21', 'eula' => '2026-10-28', 'privacy' => '2026-12-21', 'cookies' => '2026-12-21', 'about' => '2026-12-21', 'pictures' => '2026-11-06', 'delete-account' => '2026-12-31'];
 
     public function scopePublished($q)
     {
