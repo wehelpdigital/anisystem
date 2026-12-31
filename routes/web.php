@@ -659,7 +659,7 @@ Route::post('/pv', App\Http\Controllers\PageViewProofController::class)->middlew
 // the plans and support open.
 Route::middleware(['auth', 'subscription'])->group(function () {
     // The season shell's module switch, told to the Interests report (App\Support\PageViews::seen, 2026-11-23).
-    Route::post('/app/page-seen', App\Http\Controllers\PageSeenController::class)->middleware('throttle:120,1')->name('pageviews.seen');
+    Route::post('/app/page-seen', App\Http\Controllers\PageSeenController::class)->middleware('throttle:120,1,page-seen')->name('pageviews.seen');
     // What the page noticed: windows opened, locked doors tapped, its own errors (App\Support\UserActions, 2026-11-26).
     Route::post('/app/track', App\Http\Controllers\TrackController::class)->middleware('throttle:60,1')->name('track');
     // Orders paid by hand (2026-09-30): one page from choosing how to pay to
