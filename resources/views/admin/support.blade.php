@@ -41,6 +41,16 @@
             </div>
         </div>
         <div class="ad-more" id="tkMore" hidden><span class="ad-spin"></span> Loading more…</div>
+
+        {{-- Tick tickets on the list (their box on the left), then close them
+             in one go. The Open count drops at once; a client who writes
+             again on a closed ticket opens it again by themselves. --}}
+        <div class="tk-bulk" id="tkBulk" hidden role="region" aria-label="Ticked tickets">
+            <span><b id="tkBulkN">0</b> ticked</span>
+            <button type="button" class="btn btn-white btn-sm" id="tkBulkAll">Tick all shown</button>
+            <button type="button" class="btn btn-white btn-sm" id="tkBulkClear">Untick</button>
+            <button type="button" class="btn btn-primary btn-sm" id="tkBulkClose">Close them</button>
+        </div>
     </div>
 
     <div id="tabCanned" class="hidden">
@@ -98,6 +108,27 @@
     .tk-group-body > div { min-height: 0; }
     .tk-row { padding-left: 2rem; background: var(--color-gray-50); }
     .tk-row:hover { background: var(--color-gray-100); }
+    /* A ticket's line: its tick box, the row that opens it, and its own
+       Close. The box sits outside the row's button, never inside it. */
+    .tk-line { display: flex; align-items: stretch; background: var(--color-gray-50);
+        border-bottom: 1px solid var(--color-gray-100);
+        transition: background-color .28s cubic-bezier(.22,1,.36,1); }
+    .tk-line:last-child { border-bottom: 0; }
+    .tk-line:hover, .tk-line.is-picked { background: var(--color-gray-100); }
+    .tk-line > .tk-row { flex: 1 1 auto; min-width: 0; padding-left: .1rem; border-bottom: 0; background: transparent; }
+    .tk-line > .tk-row:hover { background: transparent; }
+    .tk-pick { flex: none; width: 2.6rem; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .tk-pick input { width: 1.05rem; height: 1.05rem; accent-color: var(--color-brand-600); cursor: pointer; }
+    .tk-close-one { flex: none; align-self: center; margin-right: .7rem; }
+    @media (max-width: 479px) { .tk-close-one { display: none; } }
+    /* The ticked tickets' bar, over the bottom of the list. */
+    .tk-bulk { position: fixed; z-index: 45; left: 50%; transform: translateX(-50%);
+        bottom: calc(.9rem + env(safe-area-inset-bottom, 0px));
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .45rem;
+        width: max-content; max-width: calc(100vw - 1.5rem); padding: .55rem .7rem; border-radius: 1rem;
+        background: #111827; color: #fff; font-size: .85rem; box-shadow: 0 12px 32px rgb(0 0 0 / .28); }
+    .tk-bulk[hidden] { display: none; }
+    .tk-bulk b { font-weight: 800; }
     .tk-chev { width: 1rem; height: 1rem; color: var(--color-gray-400);
         transition: transform .28s cubic-bezier(.22,1,.36,1); }
     .tk-group.is-folded .tk-chev { transform: rotate(-90deg); }
@@ -142,7 +173,7 @@
     .cn-bin { display: inline-flex; align-items: center; justify-content: center; }
     .cn-bin svg { width: 1rem; height: 1rem; }
     .cn-bin:hover { color: #dc2626; }
-    @media (prefers-reduced-motion: reduce) { .tk-group-body, .tk-chev, .tk-toolbar button { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .tk-group-body, .tk-chev, .tk-toolbar button, .tk-line { transition: none; } }
 </style>
 @endpush
 
@@ -188,17 +219,25 @@
         one: (id) => '{{ url('/admin/data/ticket') }}/' + id,
         reply: (id) => '{{ url('/admin/ticket') }}/' + id + '/reply',
         status: (id) => '{{ url('/admin/ticket') }}/' + id + '/status',
+        closeMany: '{{ route('admin.tickets.close') }}',
         canned: '{{ route('admin.data.canned') }}',
         cannedSave: '{{ route('admin.canned.save') }}',
         cannedDel: (id) => '{{ url('/admin/canned') }}/' + id,
         media: '{{ route('admin.ticket.media') }}',
     };
     const BADGE = { open: 'is-open', answered: 'is-answered', closed: 'is-closed' };
+    /* The tickets ticked on the list, by id. A new list (search, a chip, a
+       reply) starts with none. */
+    const picked = new Set();
     let status = '';
     let clientFilter = new URLSearchParams(location.search).get('client') || '';
 
     /* ---------------- the grouped list ---------------- */
     const ticketRow = (t) => `
+        <div class="tk-line${picked.has(t.id) ? ' is-picked' : ''}" data-line="${t.id}">
+        ${t.status !== 'closed'
+            ? `<label class="tk-pick" title="Tick it to close it with others"><input type="checkbox" data-pick="${t.id}" aria-label="Tick ${esc(t.no)}"${picked.has(t.id) ? ' checked' : ''}></label>`
+            : '<span class="tk-pick" aria-hidden="true"></span>'}
         <button type="button" class="ad-row tk-row" data-ticket="${t.id}">
             <span class="ad-mid">
                 <span class="ad-name">${esc(t.subject)}</span>
@@ -208,7 +247,9 @@
                 <span class="ad-badge ${BADGE[t.status] || 'is-closed'}">${esc(t.status)}</span>
                 ${t.messages ? `<span class="block text-xs text-gray-400 mt-0.5">${t.messages} message${t.messages === 1 ? '' : 's'}</span>` : ''}
             </span>
-        </button>`;
+        </button>
+        ${t.status !== 'closed' ? `<button type="button" class="btn btn-white btn-sm tk-close-one" data-close-one="${t.id}" data-no="${esc(t.no)}">Close</button>` : ''}
+        </div>`;
 
     const groupRow = (g) => `
         <div class="tk-group" data-group="${g.clientId}">
@@ -241,6 +282,67 @@
             }
         },
         empty: () => $id('tkEmpty').classList.remove('hidden'),
+    });
+    const feedReset = feed.reset;
+    feed.reset = () => { picked.clear(); syncBulk(); feedReset(); };
+
+    /* ---------------- tick and close ---------------- */
+    function syncBulk() {
+        $id('tkBulkN').textContent = picked.size;
+        $id('tkBulk').hidden = picked.size === 0;
+        $id('tkBulkClose').textContent = picked.size === 1 ? 'Close it' : 'Close them';
+    }
+    $id('tkList').addEventListener('change', (e) => {
+        const box = e.target.closest('[data-pick]');
+        if (!box) return;
+        const id = Number(box.getAttribute('data-pick'));
+        if (box.checked) picked.add(id); else picked.delete(id);
+        box.closest('.tk-line')?.classList.toggle('is-picked', box.checked);
+        syncBulk();
+    });
+    $id('tkBulkAll').addEventListener('click', () => {
+        document.querySelectorAll('#tkList [data-pick]').forEach((box) => {
+            box.checked = true;
+            picked.add(Number(box.getAttribute('data-pick')));
+            box.closest('.tk-line')?.classList.add('is-picked');
+        });
+        syncBulk();
+    });
+    $id('tkBulkClear').addEventListener('click', () => {
+        picked.clear();
+        document.querySelectorAll('#tkList [data-pick]').forEach((box) => {
+            box.checked = false;
+            box.closest('.tk-line')?.classList.remove('is-picked');
+        });
+        syncBulk();
+    });
+
+    async function closeTickets(ids, what, btn) {
+        const ok = await confirmAction({
+            title: ids.length === 1 ? `Close ${what}?` : `Close ${ids.length} tickets?`,
+            message: (ids.length === 1 ? 'It moves to Closed' : 'They move to Closed') + ' and leave the Open count.',
+            detail: 'If the client writes again on a closed ticket, it opens again by itself.',
+            confirmText: ids.length === 1 ? 'Close it' : 'Close them',
+            confirmClass: 'btn-primary',
+        });
+        if (!ok) return;
+        if (btn) btn.disabled = true;
+        try {
+            const res = await api(U.closeMany, { method: 'POST', body: { ids } });
+            toast(res.message);
+            if (CUR && ids.includes(CUR.id)) { CUR.status = 'closed'; paint(); }
+            feed.reset();
+        } catch (err) { toast(err.message, 'error'); }
+        finally { if (btn) btn.disabled = false; }
+    }
+    $id('tkBulkClose').addEventListener('click', (e) => {
+        if (!picked.size) return;
+        closeTickets([...picked], 'this ticket', e.currentTarget);
+    });
+    $id('tkList').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-close-one]');
+        if (!b) return;
+        closeTickets([Number(b.getAttribute('data-close-one'))], 'ticket ' + b.getAttribute('data-no'), b);
     });
 
     $id('tkClientChip').classList.toggle('hidden', !clientFilter);

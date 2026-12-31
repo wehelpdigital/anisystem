@@ -305,6 +305,43 @@ class AdminSupportController extends Controller
             ? 'Ticket closed.' : 'Ticket reopened.', 'data' => $this->row($t->fresh()->load('user'))]);
     }
 
+    /**
+     * Close several tickets at once: the ones ticked on the list, or the one
+     * whose Close was pressed on its row. A ticket closed already stays as it
+     * is and is only counted. Closing is never final: a client who writes on
+     * a closed ticket opens it again (SupportController::reply).
+     */
+    public function closeMany(Request $request)
+    {
+        $data = $request->validate([
+            'ids' => 'required|array|min:1|max:200',
+            'ids.*' => 'integer|min:1',
+        ], [
+            'ids.required' => 'Tick the tickets to close first.',
+            'ids.max' => 'Close at most 200 tickets at a time.',
+        ]);
+
+        $ids = array_values(array_unique(array_map('intval', $data['ids'])));
+        $found = SupportTicket::active()->whereIn('id', $ids)->get(['id', 'status']);
+        $toClose = $found->where('status', '!=', 'closed')->pluck('id')->all();
+        $already = $found->count() - count($toClose);
+
+        if (! $toClose) {
+            return response()->json(['success' => false, 'message' => $found->isEmpty()
+                ? 'Those tickets were not found. Refresh the list.'
+                : ($found->count() === 1 ? 'That ticket is closed already.' : 'Those tickets are closed already.')], 409);
+        }
+
+        SupportTicket::active()->whereIn('id', $toClose)->update(['status' => 'closed']);
+
+        $n = count($toClose);
+        $message = ($n === 1 ? '1 ticket closed.' : "{$n} tickets closed.")
+            . ($already ? ' ' . ($already === 1 ? '1 was closed already.' : "{$already} were closed already.") : '');
+
+        return response()->json(['success' => true, 'message' => $message,
+            'data' => ['closed' => $n, 'already' => $already, 'ids' => $toClose]]);
+    }
+
     private function row(SupportTicket $t): array
     {
         return [
