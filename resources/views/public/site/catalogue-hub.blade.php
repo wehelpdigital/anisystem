@@ -33,8 +33,11 @@
     $topLine = $isPests
         ? 'Common rice, corn, vegetable and fruit pests in the Philippines: find yours by photo or local name.'
         : 'Common rice, corn, vegetable and fruit diseases in the Philippines: find yours by photo or local name.';
-    $topPicks = collect($isPests ? ['rice-bug', 'rice-black-bug', 'rice-stem-borer'] : ['rice-blast', 'rice-tungro', 'bacterial-leaf-blight'])
-        ->map(fn ($s) => $items->get($s))->filter();
+    // By the names people type (2026-12-31); the catalogue's search knows these names too.
+    $topPicks = collect($isPests
+        ? ['rice-bug' => 'Rice bug (alitangya)', 'rice-black-bug' => 'Rice black bug', 'rice-stem-borer' => 'Rice stem borer', 'golden-apple-snail' => 'Golden apple snail (kuhol)']
+        : ['rice-blast' => 'Rice blast', 'sheath-blight' => 'Sheath blight', 'tobacco-mosaic' => 'Tobacco mosaic'])
+        ->filter(fn ($label, $slug) => $items->has($slug));
 @endphp
 
 @section('title_full', $meta['metaTitle'] . ' | anee.io')
@@ -63,6 +66,10 @@
         .wk-group p.ex b { color: #14210c; }
         .wk-top { line-height: 2; color: #374151; }
         .wk-top a { font-weight: 800; color: #3d6823; text-decoration: underline; text-underline-offset: 3px; }
+        .wk-find { display: flex; gap: .5rem; max-width: 30rem; }
+        .wk-find .wk-search { flex: 1; }
+        .wk-find button { flex: none; padding: .7rem 1.15rem; border-radius: 999px; font-size: .92rem; font-weight: 800; color: #fff; background: #2d5016; }
+        .wk-find button:hover { background: #3d6823; }
         .wk-tag.is-kind { left: auto; right: .55rem; }
         /* Two tags across a phone card ran into each other ("Vegetables"
            over "Water mold"): there the kind sits on the photo's lower edge. */
@@ -85,10 +92,24 @@
                     <h1 class="sp-h1 mt-3">{{ $meta['hubTitle'] }}</h1>
                     <p class="sp-lead mt-4"><b>{{ $topLine }}</b> {{ $meta['intro'] }}</p>
                     @if ($topPicks->count())
-                        <p class="wk-top mt-4">Read first:
-                            @foreach ($topPicks as $t)<a href="{{ $t['url'] }}">{{ $t['name'] }}</a>@if (! $loop->last), @endif @endforeach
+                        <p class="wk-top mt-4">Most searched:
+                            @foreach ($topPicks as $slug => $label)<a href="{{ $items[$slug]['url'] }}">{{ $label }}</a>@if (! $loop->last), @endif @endforeach
                         </p>
                     @endif
+                    {{-- The catalogue's own search and crop chips, within reach of the first screen (2026-12-31). --}}
+                    <form class="wk-find mt-4" id="wkFind" role="search" method="get" action="{{ $S::url($section) }}#catalogue">
+                        <label class="wk-search">
+                            <span class="sr-only">Search the {{ $words['nouns'] }} by name or crop</span>
+                            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path stroke-linecap="round" d="M20 20l-4.2-4.2"/></svg>
+                            <input type="search" name="q" id="wkFindQ" placeholder="{{ ucfirst($words['noun']) }} or crop name" autocomplete="off">
+                        </label>
+                        <button type="submit">Search</button>
+                    </form>
+                    <div class="sp-cats wk-cats mt-3" role="group" aria-label="Show the {{ $words['nouns'] }} of one crop">
+                        @foreach (['rice', 'corn', 'vegetables'] as $g)
+                            @if ($count($g))<button type="button" data-show-group="{{ $g }}">{{ $shelfTag($g) }} <i>{{ $count($g) }}</i></button>@endif
+                        @endforeach
+                    </div>
                     <div class="wk-jump mt-6">
                         <a href="#catalogue"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path stroke-linecap="round" d="M20 20l-4.2-4.2"/></svg>Find a {{ $words['noun'] }}</a>
                         @if ($hg)
@@ -183,7 +204,7 @@
                 @foreach ($items as $w)
                     @php($gh = $F::SHELVES[$w['group']][2])
                     <a href="{{ $w['url'] }}" class="wk-card" style="--g: {{ $gh }}" data-group="{{ $w['group'] }}" data-shelves="{{ implode(' ', $w['shelves']) }}"
-                       data-q="{{ \Illuminate\Support\Str::lower($w['name'] . ' ' . $w['sci'] . ' ' . $w['local'] . ' ' . $w['kind'] . ' ' . collect($w['crops'])->map(fn ($c) => implode(' ', array_slice($F::crops()[$c] ?? [], 0, 2)))->join(' ')) }}">
+                       data-q="{{ \Illuminate\Support\Str::lower($w['name'] . ' ' . $w['sci'] . ' ' . $w['local'] . ' ' . $topPicks->get($w['slug'], '') . ' ' . $w['kind'] . ' ' . collect($w['crops'])->map(fn ($c) => implode(' ', array_slice($F::crops()[$c] ?? [], 0, 2)))->join(' ')) }}">
                         <span class="wk-ph">
                             @if ($w['thumb'])
                                 <img src="{{ $w['thumb'] }}" alt="{{ $w['alt'] }}" loading="lazy" width="480" height="360" referrerpolicy="no-referrer">
@@ -310,10 +331,22 @@
     const setGroup = (g) => { group = g; cats.querySelectorAll('button').forEach((b) => b.classList.toggle('is-on', b.dataset.group === g)); apply(); };
     cats.addEventListener('click', (e) => { const b = e.target.closest('button[data-group]'); if (b) setGroup(b.dataset.group); });
     q.addEventListener('input', apply);
+    const toCatalogue = () => document.getElementById('catalogue').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     document.querySelectorAll('[data-show-group]').forEach((b) => b.addEventListener('click', () => {
         setGroup(b.dataset.showGroup);
-        document.getElementById('catalogue').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        toCatalogue();
     }));
+    // The search at the top of the page: the same search, over every crop. Sent before this script ran, it comes back as ?q=.
+    const findQ = document.getElementById('wkFindQ');
+    document.getElementById('wkFind').addEventListener('submit', (e) => {
+        e.preventDefault();
+        q.value = findQ.value;
+        findQ.blur();
+        setGroup('');
+        toCatalogue();
+    });
+    const asked = new URLSearchParams(location.search).get('q');
+    if (asked) q.value = findQ.value = asked;
     const want = new URLSearchParams(location.search).get('group');
     if (want && cats.querySelector('[data-group="' + CSS.escape(want) + '"]')) setGroup(want); else apply();
     booted = true;

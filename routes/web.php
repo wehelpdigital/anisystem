@@ -880,6 +880,7 @@ Route::middleware(['auth', 'admin.panel'])->prefix('admin')->group(function () {
     Route::get('/data/ticket/{id}', [App\Http\Controllers\Admin\AdminSupportController::class, 'one'])->whereNumber('id')->name('admin.data.ticket');
     Route::post('/ticket/{id}/reply', [App\Http\Controllers\Admin\AdminSupportController::class, 'reply'])->whereNumber('id')->name('admin.ticket.reply');
     Route::put('/ticket/{id}/status', [App\Http\Controllers\Admin\AdminSupportController::class, 'setStatus'])->whereNumber('id')->name('admin.ticket.status');
+    Route::post('/tickets/close', [App\Http\Controllers\Admin\AdminSupportController::class, 'closeMany'])->name('admin.tickets.close');
     Route::put('/client/{id}/admin', [App\Http\Controllers\Admin\AdminPanelController::class, 'setAdmin'])->whereNumber('id')->name('admin.client.admin');
     Route::get('/data/canned', [App\Http\Controllers\Admin\AdminSupportController::class, 'canned'])->name('admin.data.canned');
     Route::post('/canned', [App\Http\Controllers\Admin\AdminSupportController::class, 'saveCanned'])->name('admin.canned.save');
