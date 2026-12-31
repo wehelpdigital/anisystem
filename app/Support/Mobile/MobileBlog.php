@@ -87,6 +87,9 @@ final class MobileBlog
         return [
             'id' => (int) $c->id,
             'name' => $u?->full_name ?: 'Member',
+            // To hide a member by, and to know one's own.
+            'who' => (int) $u?->id,
+            'own' => $u && (int) $u->id === (int) auth()->id(),
             'initials' => (string) ($u?->initials ?? '?'),
             'hue' => (int) substr(CommunityAvatar::hue($u?->full_name ?: '?'), 4),
             'photo' => $u?->is_assistant ? \App\Models\AiSetting::current()?->faceUrl() : ($u?->avatarPath ? MediaStore::url($u->avatarPath) : null),
