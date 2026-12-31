@@ -301,7 +301,8 @@ final class MobileScreens
         }
         foreach ($v['dayInventoryNotes'] as $d => $rows) {
             foreach ($rows as $m) {
-                $days[$d]['stock'][] = ['name' => $m['name'], 'says' => $m['says'], 'in' => (bool) $m['isIn']];
+                // Its number, so a line can be carried to another day, and its place between the tasks, so an undo can put it back.
+                $days[$d]['stock'][] = ['id' => (int) $m['id'], 'name' => $m['name'], 'says' => $m['says'], 'in' => (bool) $m['isIn'], 'seat' => $m['boardSort']];
                 if ($money && $m['isIn'] && ! $m['activityId'] && $m['reason'] === \App\Models\AsInventoryMove::IN) {
                     $days[$d]['spent'] = ($days[$d]['spent'] ?? 0) + (float) $m['amount'];
                 }
