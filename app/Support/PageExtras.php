@@ -557,7 +557,8 @@ final class PageExtras
     {
         foreach ($blocks as $i => $b) {
             if (($b['type'] ?? '') === 'table') {
-                return $i + 1;
+                // words right under the table explain it: the box comes after them
+                return $i + (($blocks[$i + 1]['type'] ?? '') === 'text' ? 2 : 1);
             }
         }
 

@@ -56,6 +56,19 @@
             } catch (e) { /* an old browser counts as a person */ }
             return false;
         })();
+        @if (empty($bare) && \App\Support\SiteAnalytics::internal())
+            window.aneeRobot = true; // our own staff are not visitors either
+        @endif
+        {{-- Screens that robots use but a few real people may too (2027-01-02: 1280x1200 on Windows, 96 visits in a week
+             and 0 seconds; square screens; 375x812 iPhones; a 393x851 web view that names no app). They are counted from their first
+             touch, scroll or key, which those robots never make, so no real visitor is lost. --}}
+        window.aneeDoubt = !window.aneeRobot && (function () {
+            try {
+                var ua = navigator.userAgent || '', w = screen.width, h = screen.height;
+                return w === h || (w === 1280 && h === 1200) || (/iPhone/.test(ua) && w === 375 && h === 812)
+                    || (/; wv\)/.test(ua) && w === 393 && h === 851 && !/FBA[NV]|FB_IAB|Instagram|Messenger|Viber|TikTok|musical_ly|Line\/|GSA\//i.test(ua));
+            } catch (e) { return false; }
+        })();
     </script>
     <script>
         (function () {
@@ -70,6 +83,7 @@
                 document.head.appendChild(s);
             }
             ['scroll', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, load, { once: true, passive: true }); });
+            if (window.aneeDoubt) return;
             addEventListener('load', function () { setTimeout(load, 300); }, { once: true });
             setTimeout(load, 3500);
         })();
@@ -79,15 +93,23 @@
         function gtag(){dataLayer.push(arguments);}
         @empty($bare)
             gtag('set', 'user_properties', { member_status: '{{ \App\Support\SiteAnalytics::memberStatus() }}' });
-            @if (\App\Support\SiteAnalytics::internal())
-                gtag('set', 'traffic_type', 'internal');
-            @endif
         @endempty
         gtag('js', new Date());
         {{-- The GA4 tag sends the page view when it is configured, so this stays ahead of every event. Never for a
              robot: the ads' tag on some pages would send it even though our own script is not loaded. --}}
         @if ($gaLoad['config'] !== '')
             if (!window.aneeRobot) gtag('config', @json($gaLoad['config']));
+            {{-- Back to a tab left for half an hour or more: Google starts a new visit there, and without a page view its
+                 landing page read "(not set)" (29 visits in four weeks, 2027-01-02). So the page is told again first. --}}
+            (function () {
+                if (window.aneeRobot) return;
+                var last = Date.now(), seen = function () {
+                    if (Date.now() - last > 1800000) gtag('event', 'page_view', { page_title: document.title, page_location: location.href });
+                    last = Date.now();
+                };
+                ['scroll', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, seen, { capture: true, passive: true }); });
+                document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') seen(); }, true);
+            })();
         @endif
         {{-- One page view long (RegisterController): the "check your inbox" page right after an account is made. --}}
         @if (empty($bare) && session('signup.fresh'))

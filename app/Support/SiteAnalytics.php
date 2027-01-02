@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\AsOrder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Http;
 
 /**
@@ -63,12 +64,26 @@ final class SiteAnalytics
             : ['src' => 'https://www.googletagmanager.com/gtm.js?id=' . self::container(), 'config' => ''];
     }
 
-    /** Staff, or staff looking through a member's eyes: not visitors. GA4 drops them once its internal filter is active. */
+    /** Marks a browser staff have signed in on, for a year. Says only that, never who. */
+    private const STAFF = 'anee_staff';
+
+    /**
+     * Staff, or staff looking through a member's eyes: not visitors, so nothing of theirs is counted. Their browser is
+     * remembered after the first signed in page: signed out, the office's own checks were 70 "Google" visits in four
+     * weeks (2027-01-02).
+     */
     public static function internal(): bool
     {
         $user = auth()->user();
+        if (($user && $user->isSuperAdmin()) || session()->has('admin_impersonator')) {
+            if (! request()->hasCookie(self::STAFF)) {
+                Cookie::queue(self::STAFF, '1', 60 * 24 * 365);
+            }
 
-        return ($user && $user->isSuperAdmin()) || session()->has('admin_impersonator');
+            return true;
+        }
+
+        return request()->cookie(self::STAFF) === '1';
     }
 
     /** Someone already signed in, reading the public site: split from the people the site is trying to win. */
